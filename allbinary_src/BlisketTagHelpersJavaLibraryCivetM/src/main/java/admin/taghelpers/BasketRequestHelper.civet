@@ -1,0 +1,326 @@
+"civet esCompat"
+
+/*
+                * 
+                *  AllBinary Open License Version 1
+                *  Copyright (c) 2011 AllBinary
+                *  
+                *  By agreeing to this license you and any business entity you represent are
+                *  legally bound to the AllBinary Open License Version 1 legal agreement.
+                *  
+                *  You may obtain the AllBinary Open License Version 1 legal agreement from
+                *  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+                *  
+                *  Created By: Travis Berthelot  
+        */
+
+/* Generated Code Do Not Modify */
+
+
+
+
+import { Exception } from '../../java/lang/Exception.js';
+
+import { HashMap } from '../../java/util/HashMap.js';
+//not GWT import const HashMap
+
+import { HttpServletRequest } from '../../javax/servlet/http/HttpServletRequest.js';
+//not GWT import const HttpServletRequest
+
+import { PageContext } from '../../javax/servlet/jsp/PageContext.js';
+//not GWT import const PageContext
+
+import { StoreFront } from '../../org/allbinary/business/context/modules/storefront/StoreFront.js';
+//not GWT import const StoreFront
+
+import { StoreFrontData } from '../../org/allbinary/business/context/modules/storefront/StoreFrontData.js';
+//not GWT import const StoreFrontData
+
+import { StoreFrontFactory } from '../../org/allbinary/business/context/modules/storefront/StoreFrontFactory.js';
+//not GWT import const StoreFrontFactory
+
+import { StoreFrontInterface } from '../../org/allbinary/business/context/modules/storefront/StoreFrontInterface.js';
+//not GWT import const StoreFrontInterface
+
+import { BasketData } from '../../org/allbinary/business/user/commerce/inventory/basket/BasketData.js';
+//not GWT import const BasketData
+
+import { BasketInterface } from '../../org/allbinary/business/user/commerce/inventory/basket/BasketInterface.js';
+//not GWT import const BasketInterface
+
+import { BasicItemData } from '../../org/allbinary/business/user/commerce/inventory/item/BasicItemData.js';
+//not GWT import const BasicItemData
+
+import { InventoryEntityFactory } from '../../org/allbinary/data/tables/user/commerce/inventory/item/InventoryEntityFactory.js';
+//not GWT import const InventoryEntityFactory
+
+import { WeblisketSession } from '../../org/allbinary/logic/communication/http/request/session/WeblisketSession.js';
+//not GWT import const WeblisketSession
+
+//not plain js import { LogUtil } 
+const LogUtil: typeof import('../../org/allbinary/logic/communication/log/LogUtil.js').LogUtil = globalThis.org.allbinary.logic.communication.log.LogUtil;
+type LogUtil<T = any, U = any> = import('../../org/allbinary/logic/communication/log/LogUtil.js').LogUtil;
+
+import { LogConfigTypeFactory } from '../../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.js';
+//not GWT import const LogConfigTypeFactory
+
+import { LogConfigTypes } from '../../org/allbinary/logic/communication/log/config/type/LogConfigTypes.js';
+//not GWT import const LogConfigTypes
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+//Current folder imports from return types, extended types, and scope (deduplicated)
+import { TagHelper } from './TagHelper.js';
+//sameFolderImports - not GWT import - same folder const TagHelper
+
+export class BasketRequestHelper extends TagHelper {
+
+
+    readonly logUtil: LogUtil = LogUtil.getInstance()!;
+
+    readonly basicItemData: BasicItemData = BasicItemData.getInstance()!;
+
+    private readonly weblisketSession: WeblisketSession;
+
+    private readonly storeFrontInterface: StoreFrontInterface;
+
+    private readonly propertiesHashMap: HashMap<any, any>;
+
+    private readonly pageContext: PageContext;
+
+    private readonly request: HttpServletRequest;
+
+    private id: string;
+
+    private num: string;
+
+    private readonly MAX: number = 200;
+
+    public constructor(propertiesHashMap: HashMap<any, any>, pageContext: PageContext){
+
+        super();
+        this.propertiesHashMap= propertiesHashMap;
+
+        this.pageContext= pageContext;
+
+        this.request= pageContext!.getRequest() as HttpServletRequest;
+
+
+        let storeName: string = propertiesHashMap!.get(StoreFrontData.getInstance()!.NAME) as string;;
+
+
+        if(storeName != 
+            null
+        ) {
+            this.storeFrontInterface= StoreFrontFactory.getInstance(storeName);
+
+
+        }
+
+        else {
+            this.storeFrontInterface= new StoreFront();
+
+
+        }
+
+        this.weblisketSession= new WeblisketSession(propertiesHashMap, pageContext);
+
+        this.getFormData();
+
+    }
+
+
+    getFormData(){
+        this.id= this.request.getParameter(this.basicItemData!.ID);
+
+        this.num= this.request.getParameter(BasketData.ITEMTOTALINBASKET);
+
+    }
+
+
+    public addItemToBasket(): Boolean{
+
+        try { 
+            if(this.id != 
+                null
+                && this.num != 
+                null
+            ) {
+
+                let basket: BasketInterface = this.weblisketSession!.getOrder()!.getBasket()!;;
+
+
+                if(InventoryEntityFactory.getInstance()!.getInventoryEntityInstance()!.getItem(this.id) == 
+                    null
+                ) {
+
+
+
+                    //if statement needs to be on the same line and ternary does not work the same way.
+                    return false;
+
+
+                }
+
+                basket.addItem(this.id, this.num);
+
+
+            }
+
+
+            if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLTAGS)) {
+                this.logUtil!.putF("Successfully added item to Basket", this, "addItemToBasket()");
+
+
+            }
+
+
+
+
+            //if statement needs to be on the same line and ternary does not work the same way.
+            return true;
+
+        }
+        catch (caught: any) {
+            {
+                const e = caught;
+
+
+                if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLTAGSERROR)) {
+                    this.logUtil!.put(this.commonStrings!.EXCEPTION, this, "addItemToBasket()", e);
+
+
+                }
+
+
+
+
+                //if statement needs to be on the same line and ternary does not work the same way.
+                return false;
+
+
+            }
+        }
+
+    }
+
+
+    public removeItemFromBasket(): Boolean{
+
+        try { 
+            if(this.id != 
+                null
+            ) {
+
+                let basket: BasketInterface = this.weblisketSession!.getOrder()!.getBasket()!;;
+
+                basket.removeItem(this.id);
+
+
+            }
+
+
+            if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLTAGS)) {
+                this.logUtil!.putF("Successfully removed item from Basket", this, "removeItemFromBasket()");
+
+
+            }
+
+
+
+
+            //if statement needs to be on the same line and ternary does not work the same way.
+            return true;
+
+        }
+        catch (caught: any) {
+            {
+                const e = caught;
+
+
+                if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLTAGSERROR)) {
+                    this.logUtil!.put(this.commonStrings!.EXCEPTION, this, "removeItemFromBasket()", e);
+
+
+                }
+
+
+
+
+                //if statement needs to be on the same line and ternary does not work the same way.
+                return false;
+
+
+            }
+        }
+
+    }
+
+
+    public adjustBasket(): Boolean{
+
+        try { 
+            let basket: BasketInterface = this.weblisketSession!.getOrder()!.getBasket()!;;
+
+
+            if(this.id != 
+                null
+                && this.num != 
+                null
+            )
+                basket.adjustItem(this.id, this.num)
+
+            if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLTAGS)) {
+                this.logUtil!.putF("Successfull Adjusted Basket", this, "adjustBasket()");
+
+
+            }
+
+
+
+
+            //if statement needs to be on the same line and ternary does not work the same way.
+            return true;
+
+        }
+        catch (caught: any) {
+            {
+                const e = caught;
+
+
+                if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLTAGSERROR)) {
+                    this.logUtil!.put(this.commonStrings!.EXCEPTION, this, "adjustBasket()", e);
+
+
+                }
+
+
+
+
+                //if statement needs to be on the same line and ternary does not work the same way.
+                return false;
+
+
+            }
+        }
+
+    }
+
+
+}
+

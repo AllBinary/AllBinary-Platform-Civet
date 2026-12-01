@@ -1,0 +1,372 @@
+"civet esCompat"
+
+/*
+                *  
+                *  AllBinary Open License Version 1 
+                *  Copyright (c) 2022 AllBinary 
+                *   
+                *  By agreeing to this license you and any business entity you represent are 
+                *  legally bound to the AllBinary Open License Version 1 legal agreement. 
+                *   
+                *  You may obtain the AllBinary Open License Version 1 legal agreement from 
+                *  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+                *   
+                *  Created By: Travis Berthelot    
+        */
+
+/* Generated Code Do Not Modify */
+
+
+
+
+import { Object } from '../../../../java/lang/Object.js';
+
+import { Throwable } from '../../../../java/lang/Throwable.js';
+
+import { Exception } from '../../../../java/lang/Exception.js';
+
+import { Graphics } from '../../../../javax/microedition/lcdui/Graphics.js';
+//not GWT import const Graphics
+
+import { Image } from '../../../../javax/microedition/lcdui/Image.js';
+//not GWT import const Image
+
+import { Anchor } from '../../../../org/allbinary/graphics/Anchor.js';
+//not GWT import const Anchor
+
+import { BasicColor } from '../../../../org/allbinary/graphics/color/BasicColor.js';
+//not GWT import const BasicColor
+
+//not plain js import { CommonStrings } 
+const CommonStrings: typeof import('../../string/CommonStrings.js').CommonStrings = globalThis.org.allbinary.string.CommonStrings;
+type CommonStrings<T = any, U = any> = import('../../string/CommonStrings.js').CommonStrings;
+
+//not plain js import { LogUtil } 
+const LogUtil: typeof import('../../logic/communication/log/LogUtil.js').LogUtil = globalThis.org.allbinary.logic.communication.log.LogUtil;
+type LogUtil<T = any, U = any> = import('../../logic/communication/log/LogUtil.js').LogUtil;
+
+//not plain js import { StringMaker } 
+const StringMaker: typeof import('../../logic/string/StringMaker.js').StringMaker = globalThis.org.allbinary.logic.string.StringMaker;
+type StringMaker<T = any, U = any> = import('../../logic/string/StringMaker.js').StringMaker;
+
+import { PlaynImage } from '../../../../org/microemu/device/playn/PlaynImage.js';
+//not GWT import const PlaynImage
+
+import { ResourceCallbackStrings } from '../../../../org/microemu/device/ResourceCallbackStrings.js';
+//not GWT import const ResourceCallbackStrings
+
+//not plain js import { Callback } 
+const Callback: typeof import('../../../../playn/core/Callback.js').Callback = globalThis.playn.core.Callback;
+type Callback<T = any, U = any> = import('../../../../playn/core/Callback.js').Callback;
+
+//not plain js import { Canvas } 
+const Canvas: typeof import('../../../../playn/core/Canvas.js').Canvas = globalThis.playn.core.Canvas;
+type Canvas<T = any, U = any> = import('../../../../playn/core/Canvas.js').Canvas;
+
+//not plain js import { CoreImage } 
+const CoreImage: typeof import('../../../../playn/core/CoreImage.js').CoreImage = globalThis.playn.core.CoreImage;
+type CoreImage<T = any, U = any> = import('../../../../playn/core/CoreImage.js').CoreImage;
+
+//not plain js import { ImageImpl } 
+const ImageImpl: typeof import('../../../../playn/core/ImageImpl.js').ImageImpl = globalThis.playn.core.ImageImpl;
+type ImageImpl<T = any, U = any> = import('../../../../playn/core/ImageImpl.js').ImageImpl;
+
+//not plain js import { HTMLPlaynUtil } 
+const HTMLPlaynUtil: typeof import('../../../../playn/html/HTMLPlaynUtil.js').HTMLPlaynUtil = globalThis.playn.html.HTMLPlaynUtil;
+type HTMLPlaynUtil<T = any, U = any> = import('../../../../playn/html/HTMLPlaynUtil.js').HTMLPlaynUtil;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+//Current folder imports from return types, extended types, and scope (deduplicated)
+//import { ImageCopyCallback } from './ImageCopyCallback.js';
+//sameFolderImports - not GWT import - same folder const ImageCopyCallback
+type ImageCopyCallback = InstanceType<ImageModifierUtil['ImageCopyCallback']>;
+
+export class ImageModifierUtil
+    extends Object {
+
+
+    public static getInstanceOrCreate(): ImageModifierUtil{
+
+
+
+        //if statement needs to be on the same line and ternary does not work the same way.
+        return new ImageModifierUtil();
+
+    }
+
+
+    //inner= member=true isStatic=
+    ImageCopyCallback = (() => {
+            const outer$ImageModifierUtil = this; return class
+                extends Object
+                implements Callback {
+
+                /*Static stuff is not allowed for TypeScript inner classes*//**/
+
+
+                private readonly imageModifierUtil: ImageModifierUtil;
+
+                private readonly imageArray: Image[];
+
+                private readonly index: number;
+
+                private readonly image: Image;
+
+                private readonly image3: CoreImage;
+
+                constructor(imageModifierUtil: ImageModifierUtil, imageArray: Image[], index: number, image: Image, image3: CoreImage){
+
+                    super();
+                    this.imageModifierUtil= imageModifierUtil;
+
+                    this.imageArray= imageArray;
+
+                    this.index= index;
+
+                    this.image= image;
+
+                    this.image3= image3;
+
+                }
+
+
+                public onSuccess(resource: any){
+
+                    let logUtil: LogUtil = LogUtil.getInstance()!;;
+
+
+                    let resourceCallbackStrings: ResourceCallbackStrings = this.imageModifierUtil!.resourceCallbackStrings;;
+
+                    logUtil!.putF(resourceCallbackStrings!.DONE + this.image.getName(), this, resourceCallbackStrings!.HANDLE_IMAGE);
+
+                    this.imageModifierUtil!.copy(this.imageArray, this.index, this.image, this.image3);
+
+                }
+
+
+                public onFailure(e: Throwable){
+
+                    let logUtil: LogUtil = LogUtil.getInstance()!;;
+
+
+                    let resourceCallbackStrings: ResourceCallbackStrings = this.imageModifierUtil!.resourceCallbackStrings;;
+
+                    logUtil!.put(new StringMaker().append(this.imageModifierUtil!.commonStrings!.EXCEPTION_LABEL)!.append(resourceCallbackStrings!.ERROR)!.append(this.image.getName())!.toString(), this, resourceCallbackStrings!.HANDLE_IMAGE, e);
+
+                }
+
+
+            }; })();
+    readonly logUtil: LogUtil = LogUtil.getInstance()!;
+
+    private readonly commonStrings: CommonStrings = CommonStrings.getInstance()!;
+
+    private readonly resourceCallbackStrings: ResourceCallbackStrings = ResourceCallbackStrings.getInstance()!;
+
+    private readonly playnUtil: HTMLPlaynUtil = HTMLPlaynUtil.getInstance()!;
+
+    private alphaArray: boolean[];
+
+    public setColor(unusedOriginalImage: Image, image: Image, imageIndex: number, basicColor: BasicColor){
+    }
+
+
+    public changeColor(unusedOriginalImage: Image, image: Image, imageIndex: number, basicColor: BasicColor){
+    }
+
+
+    public setAlpha(originalImage: Image, image: Image, imageIndex: number, alpha: number){
+
+        let alphaF: number = alpha;;
+
+
+        let alphaFloat: number = alphaF / 255;;
+
+        this.setAlphaF(originalImage, image, imageIndex, alphaFloat);
+
+    }
+
+
+    public setAlphaF(originalImage: Image, image: Image, imageIndex: number, alpha: number){
+
+        if(this.alphaArray[imageIndex]) {
+            this.alphaArray[imageIndex]= false;
+
+            this.setAlpha2(originalImage, image, imageIndex, alpha);
+
+
+        }
+
+    }
+
+
+    public setAlpha2(originalImage: Image, image: Image, imageIndex: number, alpha: number){
+
+        let htmlImage: PlaynImage = image as PlaynImage;;
+
+
+        let canvasImage: ImageImpl = htmlImage!.getImage() as ImageImpl;;
+
+
+        let originalPlaynImage: CoreImage = (originalImage as PlaynImage).getImage() as CoreImage;;
+
+
+        let canvas: Canvas = this.playnUtil!.getCanvas(canvasImage)!;;
+
+        canvas.clear();
+
+        canvas.setAlpha(alpha);
+
+        canvas.draw(originalPlaynImage, 0, 0);
+
+    }
+
+
+    public setAlpha3(image: Image, alpha: number){
+
+        let alphaF: number = alpha;;
+
+
+        let alphaFloat: number = alphaF / 255;;
+
+
+        let htmlImage: PlaynImage = image as PlaynImage;;
+
+
+        let canvasImage: ImageImpl = htmlImage!.getImage() as ImageImpl;;
+
+
+        let canvas: Canvas = this.playnUtil!.getCanvas(canvasImage)!;;
+
+        canvas.setAlpha(alphaFloat);
+
+    }
+
+
+    public getImageArray(originalImageArray: Image[]): Image[]{
+
+        let size: number = originalImageArray!.length;;
+
+        this.alphaArray= new Array(size).fill(false);
+
+
+        let imageArray: Image[] = new Array(size);;
+
+
+
+
+
+        for (
+            let index: number = 0;index < size; index++) {
+            imageArray[index]= originalImageArray[index]!;
+
+            this.handleImage(imageArray, index, originalImageArray[index]!);
+
+        }
+
+
+
+
+        //if statement needs to be on the same line and ternary does not work the same way.
+        return imageArray;
+
+    }
+
+
+    public handleImage(imageArray: Image[], index: number, image: Image){
+
+        let image3: CoreImage = (image as PlaynImage).getImage() as CoreImage;;
+
+
+        if(image3 != 
+            null
+        ) {
+
+            if(image3.isReady() || image3.width() + image3.height() <= 0 || image.getName() == this.resourceCallbackStrings!.FROM_DATA) {
+                this.copy(imageArray, index, image, image3);
+
+
+            }
+
+            else {
+
+                let callback: Callback = new this.ImageCopyCallback(this, imageArray, index, image, image3);;
+
+                image3.addCallback(callback);
+
+
+            }
+
+
+        }
+
+        else {
+            this.logUtil!.putF(this.resourceCallbackStrings!.NULL + image.isMutable(), this, this.resourceCallbackStrings!.HANDLE_IMAGE);
+
+
+        }
+
+    }
+
+
+    public copy(imageArray: Image[], index: number, image: Image, image3: CoreImage){
+
+        try { 
+            let image2: Image = Image.createImageWH(globalThis.Math.trunc(image3.width()), globalThis.Math.trunc(image3.height()))!;;
+
+
+            let graphics: Graphics = image2.getGraphics()!;;
+
+            graphics.drawImage(image, 0, 0, Anchor.TOP_LEFT);
+
+            imageArray[index]= image2;
+
+        }
+        catch (caught: any) {
+            {
+                const e = caught;
+
+                this.logUtil!.putF(this.commonStrings!.EXCEPTION_LABEL + this.resourceCallbackStrings!.DONE, this, this.resourceCallbackStrings!.HANDLE_IMAGE);
+
+
+            }
+        }
+
+    }
+
+
+    public reset(){
+
+        let size: number = this.alphaArray!.length;;
+
+
+
+
+
+        for (
+            let index: number = 0;index < size; index++) {
+            this.alphaArray[index]= true;
+
+        }
+
+    }
+
+
+}
+

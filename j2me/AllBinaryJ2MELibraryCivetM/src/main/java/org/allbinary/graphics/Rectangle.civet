@@ -1,0 +1,183 @@
+"civet esCompat"
+
+/*
+                * 
+                *  AllBinary Open License Version 1
+                *  Copyright (c) 2011 AllBinary
+                *  
+                *  By agreeing to this license you and any business entity you represent are
+                *  legally bound to the AllBinary Open License Version 1 legal agreement.
+                *  
+                *  You may obtain the AllBinary Open License Version 1 legal agreement from
+                *  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+                *  
+                *  Created By: Travis Berthelot  
+        */
+
+/* Generated Code Do Not Modify */
+
+
+
+
+import { Object } from '../../../java/lang/Object.js';
+
+//not plain js import { StringMaker } 
+const StringMaker: typeof import('../logic/string/StringMaker.js').StringMaker = globalThis.org.allbinary.logic.string.StringMaker;
+type StringMaker<T = any, U = any> = import('../logic/string/StringMaker.js').StringMaker;
+
+//not plain js import { CommonLabels } 
+const CommonLabels: typeof import('../string/CommonLabels.js').CommonLabels = globalThis.org.allbinary.string.CommonLabels;
+type CommonLabels<T = any, U = any> = import('../string/CommonLabels.js').CommonLabels;
+
+//not plain js import { CommonSeps } 
+const CommonSeps: typeof import('../string/CommonSeps.js').CommonSeps = globalThis.org.allbinary.string.CommonSeps;
+type CommonSeps<T = any, U = any> = import('../string/CommonSeps.js').CommonSeps;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+//Current folder imports from return types, extended types, and scope (deduplicated)
+import { GPoint } from './GPoint.js';
+//sameFolderImports - not GWT import - same folder const GPoint
+
+export class Rectangle
+    extends Object {
+
+
+    private point: GPoint;
+
+    private width: number;
+
+    private height: number;
+
+    public constructor(point: GPoint, width: number, height: number){
+
+        super();
+        this.point= point;
+
+        this.width= width;
+
+        this.height= height;
+
+    }
+
+
+    public getPoint(): GPoint{
+
+
+
+        //if statement needs to be on the same line and ternary does not work the same way.
+        return this.point;
+
+    }
+
+
+    public setPoint(point: GPoint){
+        this.point= point;
+
+    }
+
+
+    public getMaxX(): number{
+
+
+
+        //if statement needs to be on the same line and ternary does not work the same way.
+        return this.point.getX() + this.width;
+
+    }
+
+
+    public getMaxY(): number{
+
+
+
+        //if statement needs to be on the same line and ternary does not work the same way.
+        return this.point.getY() + this.height;
+
+    }
+
+
+    public getWidth(): number{
+
+
+
+        //if statement needs to be on the same line and ternary does not work the same way.
+        return this.width;
+
+    }
+
+
+    public setWidth(width: number){
+        this.width= width;
+
+    }
+
+
+    public getHeight(): number{
+
+
+
+        //if statement needs to be on the same line and ternary does not work the same way.
+        return this.height;
+
+    }
+
+
+    public setHeight(height: number){
+        this.height= height;
+
+    }
+
+
+    public toString(): string{
+
+        let stringBuffer: StringMaker = new StringMaker();;
+
+        stringBuffer!.append(this.getPoint()!.toString());
+
+        stringBuffer!.append(CommonSeps.getInstance()!.SPACE);
+
+        stringBuffer!.append(CommonLabels.getInstance()!.WIDTH_LABEL);
+
+        stringBuffer!.appendint(this.getWidth());
+
+        stringBuffer!.append(CommonSeps.getInstance()!.SPACE);
+
+        stringBuffer!.append(CommonLabels.getInstance()!.HEIGHT_LABEL);
+
+        stringBuffer!.appendint(this.getHeight());
+
+        stringBuffer!.append(" MaxX: ");
+
+        stringBuffer!.appendint(this.getMaxX());
+
+        stringBuffer!.append(" MaxY: ");
+
+        stringBuffer!.appendint(this.getMaxY());
+
+
+
+
+        //if statement needs to be on the same line and ternary does not work the same way.
+        return stringBuffer!.toString();;
+
+    }
+
+
+}
+

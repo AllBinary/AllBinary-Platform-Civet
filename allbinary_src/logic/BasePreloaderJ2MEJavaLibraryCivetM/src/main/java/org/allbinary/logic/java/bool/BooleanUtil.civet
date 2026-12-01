@@ -1,0 +1,193 @@
+"civet esCompat"
+
+/*
+                * 
+                *  AllBinary Open License Version 1
+                *  Copyright (c) 2011 AllBinary
+                *  
+                *  By agreeing to this license you and any business entity you represent are
+                *  legally bound to the AllBinary Open License Version 1 legal agreement.
+                *  
+                *  You may obtain the AllBinary Open License Version 1 legal agreement from
+                *  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+                *  
+                *  Created By: Travis Berthelot  
+        */
+
+/* Generated Code Do Not Modify */
+
+
+
+
+import { Object } from '../../../../../java/lang/Object.js';
+
+import { Exception } from '../../../../../java/lang/Exception.js';
+
+import { TsUtil } from '../../../../../org/allbinary/TsUtil.js';
+//not GWT import const TsUtil
+
+//not plain js import { StringMaker } 
+const StringMaker: typeof import('../../string/StringMaker.js').StringMaker = globalThis.org.allbinary.logic.string.StringMaker;
+type StringMaker<T = any, U = any> = import('../../string/StringMaker.js').StringMaker;
+
+import { StringValidationUtil } from '../../../../../org/allbinary/logic/string/StringValidationUtil.js';
+//not GWT import const StringValidationUtil
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+//Current folder imports from return types, extended types, and scope (deduplicated)
+import { BooleanFactory } from './BooleanFactory.js';
+//sameFolderImports - not GWT import - same folder const BooleanFactory
+
+export class BooleanUtil
+    extends Object {
+
+
+    private static readonly instance: BooleanUtil = new BooleanUtil();
+
+    public static getInstance(): BooleanUtil{
+
+
+
+        //if statement needs to be on the same line and ternary does not work the same way.
+        return BooleanUtil.instance;
+
+    }
+
+
+    private readonly tsUtil: TsUtil = TsUtil.getInstance()!;
+
+    private constructor(){
+
+        super();
+    }
+
+
+    //@Throws(Exception.constructor)
+
+    public getFromString(booleanString: string): boolean{
+
+        let stringValidationUtil: StringValidationUtil = StringValidationUtil.getInstance()!;;
+
+
+        let booleanFactory: BooleanFactory = BooleanFactory.getInstance()!;;
+
+
+        if(stringValidationUtil!.isEmpty(booleanString)) {
+
+
+
+            //if statement needs to be on the same line and ternary does not work the same way.
+            return false;
+
+
+        }
+
+
+        let booleanStringLowerCase: string = booleanString!.toLowerCase()!;;
+
+
+        if(this.tsUtil!.compareTo(booleanStringLowerCase, booleanFactory!.TRUE_STRING) == 0) {
+
+
+
+            //if statement needs to be on the same line and ternary does not work the same way.
+            return true;
+
+
+        }
+
+        else  if(this.tsUtil!.compareTo(booleanStringLowerCase, booleanFactory!.FALSE_STRING) == 0) {
+
+
+
+            //if statement needs to be on the same line and ternary does not work the same way.
+            return false;
+
+
+        }
+
+        else {
+
+
+
+            throw new Exception("Invalid booleanString - Must be true or false");
+
+
+        }
+
+    }
+
+
+    //@Throws(Exception.constructor)
+
+    public isStringBoolean(booleanString: string): boolean{
+
+        let booleanFactory: BooleanFactory = BooleanFactory.getInstance()!;;
+
+
+        let booleanStringLowerCase: string = booleanString!.toLowerCase()!;;
+
+
+        if(booleanStringLowerCase!.compareTo(booleanFactory!.TRUE_STRING) == 0 || booleanStringLowerCase!.compareTo(booleanFactory!.FALSE_STRING) == 0) {
+
+
+
+            //if statement needs to be on the same line and ternary does not work the same way.
+            return true;
+
+
+        }
+
+
+
+
+        //if statement needs to be on the same line and ternary does not work the same way.
+        return false;
+
+    }
+
+
+    public toStringFromBooleanArray(booleanArray: boolean[]): string{
+
+        let stringMaker: StringMaker = new StringMaker();;
+
+
+        let size: number = booleanArray!.length;;
+
+
+
+
+
+        for (
+            let index: number = 0;index < size; index++) {
+            stringMaker!.appendboolean(booleanArray[index]!);
+
+        }
+
+
+
+
+        //if statement needs to be on the same line and ternary does not work the same way.
+        return stringMaker!.toString();;
+
+    }
+
+
+}
+

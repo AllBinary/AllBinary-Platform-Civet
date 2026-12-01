@@ -1,0 +1,195 @@
+"civet esCompat"
+
+/*
+                * 
+                *  AllBinary Open License Version 1
+                *  Copyright (c) 2011 AllBinary
+                *  
+                *  By agreeing to this license you and any business entity you represent are
+                *  legally bound to the AllBinary Open License Version 1 legal agreement.
+                *  
+                *  You may obtain the AllBinary Open License Version 1 legal agreement from
+                *  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+                *  
+                *  Created By: Travis Berthelot  
+        */
+
+/* Generated Code Do Not Modify */
+
+
+
+
+import { Exception } from '../../../../java/lang/Exception.js';
+
+import { HttpServletRequest } from '../../../../javax/servlet/http/HttpServletRequest.js';
+//not GWT import const HttpServletRequest
+
+import { StreetAddress } from '../../../../org/allbinary/business/user/address/StreetAddress.js';
+//not GWT import const StreetAddress
+
+import { StreetAddressData } from '../../../../org/allbinary/business/user/address/StreetAddressData.js';
+//not GWT import const StreetAddressData
+
+import { DomNodeInterface } from '../../../../org/allbinary/data/tree/dom/DomNodeInterface.js';
+//not GWT import const DomNodeInterface
+
+//not plain js import { LogUtil } 
+const LogUtil: typeof import('../../../../org/allbinary/logic/communication/log/LogUtil.js').LogUtil = globalThis.org.allbinary.logic.communication.log.LogUtil;
+type LogUtil<T = any, U = any> = import('../../../../org/allbinary/logic/communication/log/LogUtil.js').LogUtil;
+
+import { TransformInfoInterface } from '../../../../org/allbinary/logic/visual/transform/info/TransformInfoInterface.js';
+//not GWT import const TransformInfoInterface
+
+import { Document } from '../../../../org/w3c/dom/Document.js';
+//not GWT import const Document
+
+import { Node } from '../../../../org/w3c/dom/Node.js';
+//not GWT import const Node
+
+import { HttpStoreComponentView } from '../../../../views/business/context/modules/storefront/HttpStoreComponentView.js';
+//not GWT import const HttpStoreComponentView
+
+import { StatesView } from '../../../../views/generic/address/StatesView.js';
+//not GWT import const StatesView
+
+import { LogConfigTypeFactory } from '../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.js';
+//not GWT import const LogConfigTypeFactory
+
+import { LogConfigTypes } from '../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypes.js';
+//not GWT import const LogConfigTypes
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+//Current folder imports from return types, extended types, and scope (deduplicated)
+
+export class BillingAddressView extends HttpStoreComponentView implements DomNodeInterface {
+
+
+    readonly logUtil: LogUtil = LogUtil.getInstance()!;
+
+    private request: HttpServletRequest;
+
+    streetAddress: StreetAddress;
+
+    public constructor(transformInfoInterface: TransformInfoInterface){
+        super(transformInfoInterface);
+
+
+        //For kotlin this is before the body of the constructor.
+
+        this.request= this.getPageContext()!.getRequest() as HttpServletRequest;
+
+    }
+
+
+    getRequest(): HttpServletRequest{
+
+
+
+        //if statement needs to be on the same line and ternary does not work the same way.
+        return this.request;
+
+    }
+
+
+    //@Throws(Exception.constructor)
+
+    public toXmlNode(document: Document): Node{
+
+        try { 
+            let formNode: Node = document.createElement(StreetAddressData.FORM)!;;
+
+            formNode!.appendChild(this.streetAddress!.toXmlNode(document));
+
+
+
+
+            //if statement needs to be on the same line and ternary does not work the same way.
+            return formNode;
+
+        }
+        catch (caught: any) {
+            {
+                const e = caught;
+
+
+                if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.XSLLOGGINGERROR)) {
+                    this.logUtil!.put(this.commonStrings!.FAILURE, this, "toXmlNode", e);
+
+
+                }
+
+
+
+
+                throw e;
+
+
+            }
+        }
+
+    }
+
+
+    public addDomNodeInterfaces(){
+        this.addDomNodeInterface(this as DomNodeInterface);
+
+        this.addDomNodeInterface(new StatesView() as DomNodeInterface);
+
+    }
+
+
+    //@Throws(Exception.constructor)
+
+    public view(): string{
+
+        try {
+            this.addDomNodeInterfaces();
+
+
+
+
+            //if statement needs to be on the same line and ternary does not work the same way.
+            return super.view();;
+
+        }
+        catch (caught: any) {
+            {
+                const e = caught;
+
+
+                if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.TAGHELPERERROR)) {
+                    this.logUtil!.put(this.commonStrings!.EXCEPTION, this, "view()", e);
+
+
+                }
+
+
+
+
+                throw e;
+
+
+            }
+        }
+
+    }
+
+
+}
+

@@ -1,0 +1,159 @@
+"civet esCompat"
+
+/*
+                * 
+                *  AllBinary Open License Version 1
+                *  Copyright (c) 2011 AllBinary
+                *  
+                *  By agreeing to this license you and any business entity you represent are
+                *  legally bound to the AllBinary Open License Version 1 legal agreement.
+                *  
+                *  You may obtain the AllBinary Open License Version 1 legal agreement from
+                *  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+                *  
+                *  Created By: Travis Berthelot  
+        */
+
+/* Generated Code Do Not Modify */
+
+
+
+
+import { Object } from '../../../java/lang/Object.js';
+
+import { Enumeration } from '../../../java/util/Enumeration.js';
+//not GWT import const Enumeration
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+//Current folder imports from return types, extended types, and scope (deduplicated)
+//not plain js - same folder import { EnumerationUtil } 
+const EnumerationUtil: typeof import('./EnumerationUtil.js').EnumerationUtil = globalThis.org.allbinary.util.EnumerationUtil;
+type EnumerationUtil<T = any, U = any> = import('./EnumerationUtil.js').EnumerationUtil;
+//not plain js - same folder import { ABHashtable } 
+const ABHashtable: typeof import('./ABHashtable.js').ABHashtable = globalThis.org.allbinary.util.ABHashtable;
+type ABHashtable<T = any, U = any> = import('./ABHashtable.js').ABHashtable;
+//not plain js - same folder import { BasicArrayListS } 
+const BasicArrayListS: typeof import('./BasicArrayListS.js').BasicArrayListS = globalThis.org.allbinary.util.BasicArrayListS;
+type BasicArrayListS<T = any, U = any> = import('./BasicArrayListS.js').BasicArrayListS;
+//not plain js - same folder import { BasicArrayList } 
+const BasicArrayList: typeof import('./BasicArrayList.js').BasicArrayList = globalThis.org.allbinary.util.BasicArrayList;
+type BasicArrayList<T = any, U = any> = import('./BasicArrayList.js').BasicArrayList;
+
+export class HashtableUtil
+    extends Object {
+
+
+    private static readonly instance: HashtableUtil = new HashtableUtil();
+
+    public static getInstance(): HashtableUtil{
+
+
+
+        //if statement needs to be on the same line and ternary does not work the same way.
+        return HashtableUtil.instance;
+
+    }
+
+
+    private readonly enumerationUtil: EnumerationUtil = EnumerationUtil.getInstance()!;
+
+    public putAll(fromHashtable: ABHashtable<any, any>, hashtable: ABHashtable<any, any>){
+
+        let enumeration: Enumeration<any> = fromHashtable!.keys()!;;
+
+
+        let keyCanBeNull: any;;
+
+
+        let valueCanBeNull: any;;
+
+
+        while(this.enumerationUtil!.hasMoreElements(enumeration)) {
+            keyCanBeNull= this.enumerationUtil!.nextElement(enumeration)!;
+
+            valueCanBeNull= hashtable.get(keyCanBeNull);
+
+
+            if(valueCanBeNull == 
+                null
+            ) {
+
+            }
+
+            else {
+                hashtable.put(keyCanBeNull, valueCanBeNull);
+
+
+            }
+
+        }
+
+    }
+
+
+    public getKeysAsArray(hashtable: ABHashtable<any, any>): any[]{
+
+        let objectArray: any[] = new Array(hashtable.size());;
+
+
+        let index: number = 0;;
+
+
+        let enumeration: Enumeration<any> = hashtable.keys()!;;
+
+
+        while(this.enumerationUtil!.hasMoreElements(enumeration)) {
+            objectArray[index++]= this.enumerationUtil!.nextElement(enumeration)!;
+
+        }
+
+
+
+
+        //if statement needs to be on the same line and ternary does not work the same way.
+        return objectArray;
+
+    }
+
+
+    public getKeysAsList(hashtable: ABHashtable<any, any>): BasicArrayList{
+
+        let list: BasicArrayList = new BasicArrayListS(hashtable.size());;
+
+
+        let enumeration: Enumeration<any> = hashtable.keys()!;;
+
+
+        while(this.enumerationUtil!.hasMoreElements(enumeration)) {
+            list.add(this.enumerationUtil!.nextElement(enumeration)!);
+
+        }
+
+
+
+
+        //if statement needs to be on the same line and ternary does not work the same way.
+        return list;
+
+    }
+
+
+}
+

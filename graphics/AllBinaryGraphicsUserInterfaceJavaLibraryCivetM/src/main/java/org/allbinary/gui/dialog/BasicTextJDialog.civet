@@ -1,0 +1,201 @@
+"civet esCompat"
+
+/*
+                * 
+                *  AllBinary Open License Version 1
+                *  Copyright (c) 2011 AllBinary
+                *  
+                *  By agreeing to this license you and any business entity you represent are
+                *  legally bound to the AllBinary Open License Version 1 legal agreement.
+                *  
+                *  You may obtain the AllBinary Open License Version 1 legal agreement from
+                *  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+                *  
+                *  Created By: Travis Berthelot  
+        */
+
+/* Generated Code Do Not Modify */
+
+
+
+
+const Short = (globalThis.java?.lang?.Short ?? class {}) as typeof globalThis.java.lang.Short;
+
+//not plain js import { ARunnable } 
+const ARunnable: typeof import('../../thread/ARunnable.js').ARunnable = globalThis.org.allbinary.thread.ARunnable;
+type ARunnable<T = any, U = any> = import('../../thread/ARunnable.js').ARunnable;
+
+import { EventQueue } from '../../../../java/awt/EventQueue.js';
+//not GWT import const EventQueue
+
+import { Frame } from '../../../../java/awt/Frame.js';
+//not GWT import const Frame
+
+import { ActionEvent } from '../../../../java/awt/event/ActionEvent.js';
+//not GWT import const ActionEvent
+
+import { ActionListener } from '../../../../java/awt/event/ActionListener.js';
+//not GWT import const ActionListener
+
+import { GroupLayout } from '../../../../javax/swing/GroupLayout.js';
+//not GWT import const GroupLayout
+
+import { JButton } from '../../../../javax/swing/JButton.js';
+//not GWT import const JButton
+
+import { JDialog } from '../../../../javax/swing/JDialog.js';
+//not GWT import const JDialog
+
+import { JFrame } from '../../../../javax/swing/JFrame.js';
+//not GWT import const JFrame
+
+import { JLabel } from '../../../../javax/swing/JLabel.js';
+//not GWT import const JLabel
+
+import { WindowConstants } from '../../../../javax/swing/WindowConstants.js';
+//not GWT import const WindowConstants
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+//Current folder imports from return types, extended types, and scope (deduplicated)
+import { CloseJDialogListenerInterface } from './CloseJDialogListenerInterface.js';
+//sameFolderImports - not GWT import - same folder const CloseJDialogListenerInterface
+
+export class BasicTextJDialog extends JDialog {
+
+
+    public static main(args: string[]){
+        EventQueue.invokeLater(new class extends ARunnable {
+
+                public run(){
+                    new BasicTextJDialog(new JFrame(), true, "Test").setVisible(true);
+
+                }
+
+            }());
+
+    }
+
+
+    private closeListenerInterface: CloseJDialogListenerInterface;
+
+    public constructor(...args: any[]) {
+        if(args.length === 3) {
+            const parent = args[0];
+            const modal = args[1];
+            const text = args[2];
+            super(parent, modal);
+            this.constructor$0(parent, modal, text);
+
+        }
+        else if(args.length === 1) {
+            const text = args[0];
+            super();
+            this.constructor$1(text);
+
+        }
+
+    }
+
+    private constructor$0(parent: Frame, modal: boolean, text: string): void {
+
+
+        //For kotlin this is before the body of the constructor.
+
+        this.initComponents();
+
+        this.setText(text);
+
+
+    }
+
+    public setText(text: string){
+        this.textJLabel!.setText(text);
+
+    }
+
+
+    public addCloseListener(closeListenerInterface: CloseJDialogListenerInterface){
+        this.closeListenerInterface= closeListenerInterface;
+
+    }
+
+
+    private constructor$1(text: string): void {
+        this.initComponents();
+
+        this.textJLabel!.setText(text);
+
+
+    }
+
+    initComponents(){
+        this.jButton1= new JButton();
+
+        this.textJLabel= new JLabel();
+
+        setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+
+        this.jButton1!.setText("OK");
+
+        this.jButton1!.addActionListener(new class extends ActionListener {
+
+                public actionPerformed(evt: ActionEvent){
+                    jButton1ActionPerformed(evt);
+
+                }
+
+            }());
+
+        this.textJLabel!.setText("No Text Set");
+
+
+        let layout: GroupLayout = new GroupLayout(getContentPane());;
+
+        getContentPane()!.setLayout(layout);
+
+        layout.setHorizontalGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING)!.addGroup(layout.createSequentialGroup()!.addGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING)!.addGroup(layout.createSequentialGroup()!.addGap(80, 80, 80)!.addComponent(this.jButton1))!.addGroup(layout.createSequentialGroup()!.addContainerGap()!.addComponent(this.textJLabel, GroupLayout.DEFAULT_SIZE, 184, Short.MAX_VALUE)))!.addContainerGap()));
+
+        layout.setVerticalGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING)!.addGroup(layout.createSequentialGroup()!.addGap(20, 20, 20)!.addComponent(this.textJLabel, GroupLayout.PREFERRED_SIZE, 20, GroupLayout.PREFERRED_SIZE)!.addGap(30, 30, 30)!.addComponent(this.jButton1)));
+
+        pack();
+
+    }
+
+
+    jButton1ActionPerformed(evt: ActionEvent){
+        this.setVisible(false);
+
+
+        if(this.closeListenerInterface != 
+            null
+        ) {
+            this.closeListenerInterface!.onClose();
+
+
+        }
+
+    }
+
+
+    private jButton1: JButton;
+
+    private textJLabel: JLabel;
+
+}
+

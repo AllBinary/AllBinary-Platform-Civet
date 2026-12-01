@@ -1,0 +1,165 @@
+"civet esCompat"
+
+/*
+                * 
+                *  AllBinary Open License Version 1
+                *  Copyright (c) 2011 AllBinary
+                *  
+                *  By agreeing to this license you and any business entity you represent are
+                *  legally bound to the AllBinary Open License Version 1 legal agreement.
+                *  
+                *  You may obtain the AllBinary Open License Version 1 legal agreement from
+                *  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+                *  
+                *  Created By: Travis Berthelot  
+        */
+
+/* Generated Code Do Not Modify */
+
+
+
+
+import { Exception } from '../../../../java/lang/Exception.js';
+
+import { AllBinaryLayer } from '../../../../org/allbinary/layer/AllBinaryLayer.js';
+//not GWT import const AllBinaryLayer
+
+import { AllBinaryEventObject } from '../../../../org/allbinary/logic/util/event/AllBinaryEventObject.js';
+//not GWT import const AllBinaryEventObject
+
+import { EventListenerInterface } from '../../../../org/allbinary/logic/util/event/EventListenerInterface.js';
+//not GWT import const EventListenerInterface
+
+import { EventStrings } from '../../../../org/allbinary/logic/util/event/EventStrings.js';
+//not GWT import const EventStrings
+
+import { BasicEventHandler } from '../../../../org/allbinary/logic/util/event/handler/BasicEventHandler.js';
+//not GWT import const BasicEventHandler
+
+//not plain js import { BasicArrayList } 
+const BasicArrayList: typeof import('../../util/BasicArrayList.js').BasicArrayList = globalThis.org.allbinary.util.BasicArrayList;
+type BasicArrayList<T = any, U = any> = import('../../util/BasicArrayList.js').BasicArrayList;
+
+//not plain js import { BasicArrayListD } 
+const BasicArrayListD: typeof import('../../util/BasicArrayListD.js').BasicArrayListD = globalThis.org.allbinary.util.BasicArrayListD;
+type BasicArrayListD<T = any, U = any> = import('../../util/BasicArrayListD.js').BasicArrayListD;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+//Current folder imports from return types, extended types, and scope (deduplicated)
+import { ViewPositionEvent } from './ViewPositionEvent.js';
+//sameFolderImports - not GWT import - same folder const ViewPositionEvent
+import { ViewPositionEventListenerInterface } from './ViewPositionEventListenerInterface.js';
+//sameFolderImports - not GWT import - same folder const ViewPositionEventListenerInterface
+
+export class ViewPositionEventHandler extends BasicEventHandler {
+
+
+    private static SINGLETON: ViewPositionEventHandler = new ViewPositionEventHandler();
+
+    public static getInstance(): ViewPositionEventHandler{
+
+
+
+        //if statement needs to be on the same line and ternary does not work the same way.
+        return ViewPositionEventHandler.SINGLETON;
+
+    }
+
+
+    private readonly list: BasicArrayList = new BasicArrayListD();
+
+    private constructor(){
+
+        super();
+    }
+
+
+    public addListener(layerInterface: AllBinaryLayer){
+
+        if(!this.list.contains(layerInterface)) {
+            this.list.add(layerInterface);
+
+
+        }
+
+    }
+
+
+    public removeAllListeners(){
+        this.list.clear();
+
+        super.removeAllListeners();
+
+    }
+
+
+    public removeListener(eventListenerInterface: EventListenerInterface){
+        this.list.remove(eventListenerInterface);
+
+        super.removeListener(eventListenerInterface);
+
+    }
+
+
+    //@Throws(Exception.constructor)
+
+    public fireEvent(eventObject: AllBinaryEventObject){
+
+
+
+
+        for (
+            let index: number = this.list.size()!;--index >= 0; ) {
+
+            try { 
+                let layerInterface: AllBinaryLayer = this.list.objectArray[index]! as AllBinaryLayer;;
+
+                layerInterface!.onChangeEvent(eventObject as ViewPositionEvent);
+
+            }
+            catch (caught: any) {
+                {
+                    const e = caught;
+
+                    this.logUtil!.put(this.commonStrings!.EXCEPTION, this, EventStrings.getInstance()!.FIRE_EVENT, e);
+
+
+                }
+            }
+
+        }
+
+        super.fireEvent(eventObject);
+
+    }
+
+
+    //@Throws(Exception.constructor)
+
+    process(eventObject: AllBinaryEventObject, eventListenerInterface: EventListenerInterface){
+
+        let viewPositionEventListenerInterface: ViewPositionEventListenerInterface = (eventListenerInterface as ViewPositionEventListenerInterface);;
+
+        viewPositionEventListenerInterface!.onChangeEvent(eventObject as ViewPositionEvent);
+
+    }
+
+
+}
+

@@ -1,0 +1,430 @@
+"civet esCompat"
+
+/*
+                * 
+                *  AllBinary Open License Version 1
+                *  Copyright (c) 2011 AllBinary
+                *  
+                *  By agreeing to this license you and any business entity you represent are
+                *  legally bound to the AllBinary Open License Version 1 legal agreement.
+                *  
+                *  You may obtain the AllBinary Open License Version 1 legal agreement from
+                *  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+                *  
+                *  Created By: Travis Berthelot  
+        */
+
+/* Generated Code Do Not Modify */
+
+
+
+
+import { Exception } from '../../../../../../../../../../java/lang/Exception.js';
+
+const Short = (globalThis.java?.lang?.Short ?? class {}) as typeof globalThis.java.lang.Short;
+
+//not plain js import { BasicArrayList } 
+const BasicArrayList: typeof import('../../../../../../../../util/BasicArrayList.js').BasicArrayList = globalThis.org.allbinary.util.BasicArrayList;
+type BasicArrayList<T = any, U = any> = import('../../../../../../../../util/BasicArrayList.js').BasicArrayList;
+
+//not plain js import { BasicArrayListD } 
+const BasicArrayListD: typeof import('../../../../../../../../util/BasicArrayListD.js').BasicArrayListD = globalThis.org.allbinary.util.BasicArrayListD;
+type BasicArrayListD<T = any, U = any> = import('../../../../../../../../util/BasicArrayListD.js').BasicArrayListD;
+
+import { swing } from '../../../../../../../../../../javax/swing.js';
+//not GWT import const swing
+
+import { InputImageType } from '../../../../../../../../../../org/allbinary/input/media/image/InputImageType.js';
+//not GWT import const InputImageType
+
+//not plain js import { LogUtil } 
+const LogUtil: typeof import('../../../../../../../../logic/communication/log/LogUtil.js').LogUtil = globalThis.org.allbinary.logic.communication.log.LogUtil;
+type LogUtil<T = any, U = any> = import('../../../../../../../../logic/communication/log/LogUtil.js').LogUtil;
+
+//not plain js import { CommonStrings } 
+const CommonStrings: typeof import('../../../../../../../../string/CommonStrings.js').CommonStrings = globalThis.org.allbinary.string.CommonStrings;
+type CommonStrings<T = any, U = any> = import('../../../../../../../../string/CommonStrings.js').CommonStrings;
+
+import { Dimension } from '../../../../../../../../../../java/awt/Dimension.js';
+//not GWT import const Dimension
+
+import { Insets } from '../../../../../../../../../../java/awt/Insets.js';
+//not GWT import const Insets
+
+import { ActionEvent } from '../../../../../../../../../../java/awt/event/ActionEvent.js';
+//not GWT import const ActionEvent
+
+import { ActionListener } from '../../../../../../../../../../java/awt/event/ActionListener.js';
+//not GWT import const ActionListener
+
+import { AbstractListModel } from '../../../../../../../../../../javax/swing/AbstractListModel.js';
+//not GWT import const AbstractListModel
+
+import { BorderFactory } from '../../../../../../../../../../javax/swing/BorderFactory.js';
+//not GWT import const BorderFactory
+
+import { GroupLayout } from '../../../../../../../../../../javax/swing/GroupLayout.js';
+//not GWT import const GroupLayout
+
+import { JButton } from '../../../../../../../../../../javax/swing/JButton.js';
+//not GWT import const JButton
+
+import { JCheckBox } from '../../../../../../../../../../javax/swing/JCheckBox.js';
+//not GWT import const JCheckBox
+
+import { JDialog } from '../../../../../../../../../../javax/swing/JDialog.js';
+//not GWT import const JDialog
+
+import { JLabel } from '../../../../../../../../../../javax/swing/JLabel.js';
+//not GWT import const JLabel
+
+import { JList } from '../../../../../../../../../../javax/swing/JList.js';
+//not GWT import const JList
+
+import { JPanel } from '../../../../../../../../../../javax/swing/JPanel.js';
+//not GWT import const JPanel
+
+import { JScrollPane } from '../../../../../../../../../../javax/swing/JScrollPane.js';
+//not GWT import const JScrollPane
+
+import { LayoutStyle } from '../../../../../../../../../../javax/swing/LayoutStyle.js';
+//not GWT import const LayoutStyle
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+//Current folder imports from return types, extended types, and scope (deduplicated)
+import { ImageActionScriptOutputInterface } from './ImageActionScriptOutputInterface.js';
+//sameFolderImports - not GWT import - same folder const ImageActionScriptOutputInterface
+import { ImageTypes } from './ImageTypes.js';
+//sameFolderImports - not GWT import - same folder const ImageTypes
+import { DefaultListModel } from './DefaultListModel.js';
+//sameFolderImports - not GWT import - same folder const DefaultListModel
+
+export class ImageActionScriptOutputJPanel extends JPanel {
+
+
+    readonly logUtil: LogUtil = LogUtil.getInstance()!;
+
+    readonly commonStrings: CommonStrings = CommonStrings.getInstance()!;
+
+    private capturedImageActionScriptOutputInterface: ImageActionScriptOutputInterface;
+
+    public constructor(capturedImageActionScriptOutputInterface: ImageActionScriptOutputInterface){
+
+        super();
+        this.logUtil!.putF(this.commonStrings!.START, this, this.commonStrings!.CONSTRUCTOR);
+
+        this.initComponents();
+
+        this.capturedImageActionScriptOutputInterface= capturedImageActionScriptOutputInterface;
+
+        this.set();
+
+    }
+
+
+    set(){
+        this.setImageTypeJlistModel();
+
+
+        let imageTypes: ImageTypes = this.capturedImageActionScriptOutputInterface!.getImageTypes()!;;
+
+
+        let vector: BasicArrayList = imageTypes!.getVector()!;;
+
+
+        let selectedArray: number[] = new Array(vector.size()).fill(0);;
+
+
+        let size: number = vector.size()!;;
+
+
+
+
+
+        for (
+            let index: number = 0;index < size; index++) {
+
+            let imageType: InputImageType = vector.get(index) as InputImageType;;
+
+            selectedArray[index++]= imageType!.getIndex();
+
+        }
+
+        this.itemTypesJList!.setSelectedIndices(selectedArray);
+
+
+        if(this.capturedImageActionScriptOutputInterface!.isSaved()) {
+            this.saveJCheckBox!.setSelected(true);
+
+
+        }
+
+
+        if(this.capturedImageActionScriptOutputInterface!.isSaved()) {
+            this.displayJCheckBox!.setSelected(true);
+
+
+        }
+
+        this.capturedImageActionScriptOutputInterface!.log();
+
+    }
+
+
+    update(){
+
+        let anyType: any[] = this.itemTypesJList!.getSelectedValues()!;;
+
+
+        let imageTypes: ImageTypes = anyType.slice(, ).join('')!;;
+
+        this.capturedImageActionScriptOutputInterface!.setImageTypes(imageTypes);
+
+
+        if(this.saveJCheckBox!.isSelected()) {
+            this.capturedImageActionScriptOutputInterface!.setSaved(true);
+
+
+        }
+
+        else {
+            this.capturedImageActionScriptOutputInterface!.setSaved(false);
+
+
+        }
+
+
+        if(this.displayJCheckBox!.isSelected()) {
+            this.capturedImageActionScriptOutputInterface!.setDisplay(true);
+
+
+        }
+
+        else {
+            this.capturedImageActionScriptOutputInterface!.setDisplay(false);
+
+
+        }
+
+        this.capturedImageActionScriptOutputInterface!.log();
+
+    }
+
+
+    setImageTypeJlistModel(){
+
+        let defaultListModel: DefaultListModel = new DefaultListModel();;
+
+
+        let vector: BasicArrayList = InputImageType.getAllAsVector()!;;
+
+
+        let size: number = vector.size()!;;
+
+
+
+
+
+        for (
+            let index: number = 0;index < size; index++) {
+
+            let imageType: InputImageType = vector.get(index) as InputImageType;;
+
+            defaultListModel!.addElement(imageType!.getName());
+
+        }
+
+        this.itemTypesJList!.setModel(defaultListModel);
+
+    }
+
+
+    public getCapturedImageActionJDialog(): JDialog{
+
+
+
+        //if statement needs to be on the same line and ternary does not work the same way.
+        return this.capturedImageActionJDialog;
+
+    }
+
+
+    public setCapturedImageActionJDialog(capturedImageActionJDialog: JDialog){
+        this.capturedImageActionJDialog= capturedImageActionJDialog;
+
+    }
+
+
+    initComponents(){
+        this.capturedImageActionJDialog= new JDialog();
+
+        this.titleJLabel= new JLabel();
+
+        this.okJButton= new JButton();
+
+        this.saveJCheckBox= new JCheckBox();
+
+        this.displayJCheckBox= new JCheckBox();
+
+        this.jScrollPane1= new JScrollPane();
+
+        this.itemTypesJList= new JList();
+
+        this.capturedImageActionJButton= new JButton();
+
+        this.jLabel1= new JLabel();
+
+        this.capturedImageActionJDialog!.setMinimumSize(new Dimension(250, 250));
+
+        this.titleJLabel!.setText("Image Output Options");
+
+        this.okJButton!.setText("OK");
+
+        this.okJButton!.addActionListener(new class extends ActionListener {
+
+                public actionPerformed(evt: ActionEvent){
+                    okJButtonActionPerformed(evt);
+
+                }
+
+            }());
+
+        this.saveJCheckBox!.setText("Save To File");
+
+        this.saveJCheckBox!.setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 0));
+
+        this.saveJCheckBox!.setMargin(new Insets(0, 0, 0, 0));
+
+        this.displayJCheckBox!.setText("Display");
+
+        this.displayJCheckBox!.setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 0));
+
+        this.displayJCheckBox!.setMargin(new Insets(0, 0, 0, 0));
+
+        this.displayJCheckBox!.addActionListener(new class extends ActionListener {
+
+                public actionPerformed(evt: ActionEvent){
+                    displayJCheckBoxActionPerformed(evt);
+
+                }
+
+            }());
+
+        this.itemTypesJList!.setModel(new class extends AbstractListModel {
+
+                strings: string[] = 
+                    [
+                    "Item 1","Item 2","Item 3","Item 4","Item 5"
+                ];
+                public getSize(): number{
+
+
+
+                    //if statement needs to be on the same line and ternary does not work the same way.
+                    return this.strings.length;
+
+                }
+
+                public getElementAt(i: number): any{
+
+
+
+                    //if statement needs to be on the same line and ternary does not work the same way.
+                    return this.strings[i]!;
+
+                }
+
+            }());
+
+        this.jScrollPane1!.setViewportView(this.itemTypesJList);
+
+
+        let capturedImageActionJDialogLayout: GroupLayout = new GroupLayout(this.capturedImageActionJDialog!.getContentPane());;
+
+        this.capturedImageActionJDialog!.getContentPane()!.setLayout(capturedImageActionJDialogLayout);
+
+        capturedImageActionJDialogLayout!.setHorizontalGroup(capturedImageActionJDialogLayout!.createParallelGroup(GroupLayout.Alignment.LEADING)!.addGroup(capturedImageActionJDialogLayout!.createSequentialGroup()!.addGroup(capturedImageActionJDialogLayout!.createParallelGroup(GroupLayout.Alignment.LEADING)!.addGroup(capturedImageActionJDialogLayout!.createSequentialGroup()!.addGap(61, 61, 61)!.addComponent(this.titleJLabel))!.addGroup(capturedImageActionJDialogLayout!.createSequentialGroup()!.addContainerGap()!.addGroup(capturedImageActionJDialogLayout!.createParallelGroup(GroupLayout.Alignment.LEADING)!.addGroup(capturedImageActionJDialogLayout!.createParallelGroup(GroupLayout.Alignment.LEADING)!.addComponent(this.displayJCheckBox)!.addComponent(this.saveJCheckBox, GroupLayout.Alignment.TRAILING))!.addGroup(capturedImageActionJDialogLayout!.createSequentialGroup()!.addGap(84, 84, 84)!.addComponent(this.okJButton))))!.addGroup(capturedImageActionJDialogLayout!.createSequentialGroup()!.addContainerGap()!.addComponent(this.jScrollPane1, GroupLayout.DEFAULT_SIZE, 216, Short.MAX_VALUE)))!.addContainerGap()));
+
+        capturedImageActionJDialogLayout!.setVerticalGroup(capturedImageActionJDialogLayout!.createParallelGroup(GroupLayout.Alignment.LEADING)!.addGroup(capturedImageActionJDialogLayout!.createSequentialGroup()!.addComponent(this.titleJLabel)!.addGap(5, 5, 5)!.addComponent(this.jScrollPane1, GroupLayout.DEFAULT_SIZE, 105, Short.MAX_VALUE)!.addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)!.addComponent(this.saveJCheckBox)!.addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)!.addComponent(this.displayJCheckBox)!.addGap(9, 9, 9)!.addComponent(this.okJButton)!.addContainerGap()));
+
+        setMinimumSize(new Dimension(100, 0));
+
+        this.capturedImageActionJButton!.setText("Edit");
+
+        this.capturedImageActionJButton!.addActionListener(new class extends ActionListener {
+
+                public actionPerformed(evt: ActionEvent){
+                    capturedImageActionJButtonActionPerformed(evt);
+
+                }
+
+            }());
+
+        this.jLabel1!.setText("Capture Image:");
+
+
+        let layout: GroupLayout = new GroupLayout(this);;
+
+        this.setLayout(layout);
+
+        layout.setHorizontalGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING)!.addGroup(layout.createSequentialGroup()!.addComponent(this.jLabel1)!.addPreferredGap(LayoutStyle.ComponentPlacement.RELATED, GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)!.addComponent(this.capturedImageActionJButton)));
+
+        layout.setVerticalGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING)!.addGroup(layout.createParallelGroup(GroupLayout.Alignment.BASELINE)!.addComponent(this.jLabel1)!.addComponent(this.capturedImageActionJButton)));
+
+    }
+
+
+    displayJCheckBoxActionPerformed(evt: ActionEvent){
+    }
+
+
+    okJButtonActionPerformed(evt: ActionEvent){
+        this.update();
+
+        this.getCapturedImageActionJDialog()!.setVisible(false);
+
+    }
+
+
+    capturedImageActionJButtonActionPerformed(evt: ActionEvent){
+        this.getCapturedImageActionJDialog()!.setVisible(true);
+
+    }
+
+
+    private capturedImageActionJButton: JButton;
+
+    private capturedImageActionJDialog: JDialog;
+
+    private displayJCheckBox: JCheckBox;
+
+    private itemTypesJList: JList;
+
+    private jLabel1: JLabel;
+
+    private jScrollPane1: JScrollPane;
+
+    private okJButton: JButton;
+
+    private saveJCheckBox: JCheckBox;
+
+    private titleJLabel: JLabel;
+
+}
+

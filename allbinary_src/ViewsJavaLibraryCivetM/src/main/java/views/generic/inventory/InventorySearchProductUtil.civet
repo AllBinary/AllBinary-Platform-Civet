@@ -1,0 +1,190 @@
+"civet esCompat"
+
+/*
+                * 
+                *  AllBinary Open License Version 1
+                *  Copyright (c) 2011 AllBinary
+                *  
+                *  By agreeing to this license you and any business entity you represent are
+                *  legally bound to the AllBinary Open License Version 1 legal agreement.
+                *  
+                *  You may obtain the AllBinary Open License Version 1 legal agreement from
+                *  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+                *  
+                *  Created By: Travis Berthelot  
+        */
+
+/* Generated Code Do Not Modify */
+
+
+
+
+import { Object } from '../../../java/lang/Object.js';
+
+import { Exception } from '../../../java/lang/Exception.js';
+
+//not plain js import { BasicArrayListD } 
+const BasicArrayListD: typeof import('../../../org/allbinary/util/BasicArrayListD.js').BasicArrayListD = globalThis.org.allbinary.util.BasicArrayListD;
+type BasicArrayListD<T = any, U = any> = import('../../../org/allbinary/util/BasicArrayListD.js').BasicArrayListD;
+
+import { BasicItemView } from '../../../org/allbinary/business/user/commerce/inventory/item/BasicItemView.js';
+//not GWT import const BasicItemView
+
+import { ItemInterface } from '../../../org/allbinary/business/user/commerce/inventory/item/ItemInterface.js';
+//not GWT import const ItemInterface
+
+import { InventoryEntity } from '../../../org/allbinary/data/tables/user/commerce/inventory/item/InventoryEntity.js';
+//not GWT import const InventoryEntity
+
+import { InventoryEntityFactory } from '../../../org/allbinary/data/tables/user/commerce/inventory/item/InventoryEntityFactory.js';
+//not GWT import const InventoryEntityFactory
+
+import { XmlDocumentHelper } from '../../../org/allbinary/data/tree/dom/document/XmlDocumentHelper.js';
+//not GWT import const XmlDocumentHelper
+
+//not plain js import { LogUtil } 
+const LogUtil: typeof import('../../../org/allbinary/logic/communication/log/LogUtil.js').LogUtil = globalThis.org.allbinary.logic.communication.log.LogUtil;
+type LogUtil<T = any, U = any> = import('../../../org/allbinary/logic/communication/log/LogUtil.js').LogUtil;
+
+import { SearchRequest } from '../../../org/allbinary/logic/control/search/SearchRequest.js';
+//not GWT import const SearchRequest
+
+import { AbeClientInformationInterface } from '../../../org/allbinary/logic/system/security/licensing/AbeClientInformationInterface.js';
+//not GWT import const AbeClientInformationInterface
+
+import { StoreTransformer } from '../../../org/allbinary/logic/visual/transform/StoreTransformer.js';
+//not GWT import const StoreTransformer
+
+import { TransformDocumentInterface } from '../../../org/allbinary/logic/visual/transform/data/TransformDocumentInterface.js';
+//not GWT import const TransformDocumentInterface
+
+import { TransformStoreDocumentFactory } from '../../../org/allbinary/logic/visual/transform/data/TransformStoreDocumentFactory.js';
+//not GWT import const TransformStoreDocumentFactory
+
+import { TransformInfoHttpSearch } from '../../../org/allbinary/logic/visual/transform/info/TransformInfoHttpSearch.js';
+//not GWT import const TransformInfoHttpSearch
+
+import { TransformInfoInterface } from '../../../org/allbinary/logic/visual/transform/info/TransformInfoInterface.js';
+//not GWT import const TransformInfoInterface
+
+//not plain js import { CommonStrings } 
+const CommonStrings: typeof import('../../../org/allbinary/string/CommonStrings.js').CommonStrings = globalThis.org.allbinary.string.CommonStrings;
+type CommonStrings<T = any, U = any> = import('../../../org/allbinary/string/CommonStrings.js').CommonStrings;
+
+import { LogConfigTypeFactory } from '../../../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.js';
+//not GWT import const LogConfigTypeFactory
+
+import { LogConfigTypes } from '../../../org/allbinary/logic/communication/log/config/type/LogConfigTypes.js';
+//not GWT import const LogConfigTypes
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+//Current folder imports from return types, extended types, and scope (deduplicated)
+
+export class InventorySearchProductUtil
+    extends Object {
+
+
+    private static readonly instance: InventorySearchProductUtil = new InventorySearchProductUtil();
+
+    public static getInstance(): InventorySearchProductUtil{
+
+
+
+        //if statement needs to be on the same line and ternary does not work the same way.
+        return InventorySearchProductUtil.instance;
+
+    }
+
+
+    readonly logUtil: LogUtil = LogUtil.getInstance()!;
+
+    private readonly commonStrings: CommonStrings = CommonStrings.getInstance()!;
+
+    private readonly ITEM_NOT_FOUND: string = "Item Not Found.";
+
+    //@Throws(Exception.constructor)
+
+    public getProduct(abeClientInformation: AbeClientInformationInterface, searchRequest: SearchRequest, product: string): string{
+
+        try { 
+            let inventoryEntityInterface: InventoryEntity = InventoryEntityFactory.getInstance()!.getInventoryEntityInstance()!;;
+
+
+            let itemInterface: ItemInterface = inventoryEntityInterface!.getItem(product)!;;
+
+
+            if(itemInterface != 
+                null
+            ) {
+
+                let viewDocumentInterface: TransformDocumentInterface = TransformStoreDocumentFactory.getInstance(searchRequest)!;;
+
+                viewDocumentInterface!.getBaseNode()!.appendChild(new BasicItemView(itemInterface, new BasicArrayListD()).toXmlNode(viewDocumentInterface!.getDoc()));
+
+
+                let success: string = XmlDocumentHelper.toString(viewDocumentInterface!.getDoc())!;;
+
+
+                let outputStr: string = new StoreTransformer(abeClientInformation, new TransformInfoHttpSearch(searchRequest) as TransformInfoInterface).translate(success)!;;
+
+
+
+
+                //if statement needs to be on the same line and ternary does not work the same way.
+                return outputStr;
+
+
+            }
+
+            else {
+
+
+
+                //if statement needs to be on the same line and ternary does not work the same way.
+                return this.ITEM_NOT_FOUND;
+
+
+            }
+
+        }
+        catch (caught: any) {
+            {
+                const e = caught;
+
+
+                if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.PRODUCTSEARCHLOGGINGERROR)) {
+                    this.logUtil!.put(this.commonStrings!.FAILURE, this, "getProduct", e);
+
+
+                }
+
+
+
+
+                throw new Exception("Failed to getProduct");
+
+
+            }
+        }
+
+    }
+
+
+}
+

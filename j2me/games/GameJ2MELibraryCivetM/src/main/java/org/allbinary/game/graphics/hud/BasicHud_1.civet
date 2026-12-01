@@ -1,0 +1,511 @@
+"civet esCompat"
+
+/*
+                * 
+                *  AllBinary Open License Version 1
+                *  Copyright (c) 2011 AllBinary
+                *  
+                *  By agreeing to this license you and any business entity you represent are
+                *  legally bound to the AllBinary Open License Version 1 legal agreement.
+                *  
+                *  You may obtain the AllBinary Open License Version 1 legal agreement from
+                *  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+                *  
+                *  Created By: Travis Berthelot   
+        */
+
+/* Generated Code Do Not Modify */
+
+
+
+
+import { Object } from '../../../../../java/lang/Object.js';
+
+import { Exception } from '../../../../../java/lang/Exception.js';
+
+import { Graphics } from '../../../../../javax/microedition/lcdui/Graphics.js';
+//not GWT import const Graphics
+
+import { Anchor } from '../../../../../org/allbinary/graphics/Anchor.js';
+//not GWT import const Anchor
+
+import { GPoint } from '../../../../../org/allbinary/graphics/GPoint.js';
+//not GWT import const GPoint
+
+import { PointFactory } from '../../../../../org/allbinary/graphics/PointFactory.js';
+//not GWT import const PointFactory
+
+import { BasicColor } from '../../../../../org/allbinary/graphics/color/BasicColor.js';
+//not GWT import const BasicColor
+
+import { BasicColorFactory } from '../../../../../org/allbinary/graphics/color/BasicColorFactory.js';
+//not GWT import const BasicColorFactory
+
+import { BasicColorSetUtil } from '../../../../../org/allbinary/graphics/color/BasicColorSetUtil.js';
+//not GWT import const BasicColorSetUtil
+
+import { CanvasStrings } from '../../../../../org/allbinary/graphics/displayable/CanvasStrings.js';
+//not GWT import const CanvasStrings
+
+import { DisplayInfoSingleton } from '../../../../../org/allbinary/graphics/displayable/DisplayInfoSingleton.js';
+//not GWT import const DisplayInfoSingleton
+
+import { DisplayChangeEvent } from '../../../../../org/allbinary/graphics/displayable/event/DisplayChangeEvent.js';
+//not GWT import const DisplayChangeEvent
+
+import { MyFontProcessor } from '../../../../../org/allbinary/graphics/font/MyFontProcessor.js';
+//not GWT import const MyFontProcessor
+
+import { UpdateMyFontInterface } from '../../../../../org/allbinary/graphics/font/UpdateMyFontInterface.js';
+//not GWT import const UpdateMyFontInterface
+
+import { UpdateMyFontProcessor } from '../../../../../org/allbinary/graphics/font/UpdateMyFontProcessor.js';
+//not GWT import const UpdateMyFontProcessor
+
+//not plain js import { ForcedLogUtil } 
+const ForcedLogUtil: typeof import('../../../logic/communication/log/ForcedLogUtil.js').ForcedLogUtil = globalThis.org.allbinary.logic.communication.log.ForcedLogUtil;
+type ForcedLogUtil<T = any, U = any> = import('../../../logic/communication/log/ForcedLogUtil.js').ForcedLogUtil;
+
+//not plain js import { LogUtil } 
+const LogUtil: typeof import('../../../logic/communication/log/LogUtil.js').LogUtil = globalThis.org.allbinary.logic.communication.log.LogUtil;
+type LogUtil<T = any, U = any> = import('../../../logic/communication/log/LogUtil.js').LogUtil;
+
+//not plain js import { StringMaker } 
+const StringMaker: typeof import('../../../logic/string/StringMaker.js').StringMaker = globalThis.org.allbinary.logic.string.StringMaker;
+type StringMaker<T = any, U = any> = import('../../../logic/string/StringMaker.js').StringMaker;
+
+import { AllBinaryEventObject } from '../../../../../org/allbinary/logic/util/event/AllBinaryEventObject.js';
+//not GWT import const AllBinaryEventObject
+
+import { EventStrings } from '../../../../../org/allbinary/logic/util/event/EventStrings.js';
+//not GWT import const EventStrings
+
+//not plain js import { CommonStrings } 
+const CommonStrings: typeof import('../../../string/CommonStrings.js').CommonStrings = globalThis.org.allbinary.string.CommonStrings;
+type CommonStrings<T = any, U = any> = import('../../../string/CommonStrings.js').CommonStrings;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+//Current folder imports from return types, extended types, and scope (deduplicated)
+import { HudGraphicsPosition } from './HudGraphicsPosition.js';
+//sameFolderImports - not GWT import - same folder const HudGraphicsPosition
+import { BasicHudFactory } from './BasicHudFactory.js';
+//sameFolderImports - not GWT import - same folder const BasicHudFactory
+
+export class BasicHud_1
+    extends Object
+    implements UpdateMyFontInterface {
+
+
+    readonly logUtil: LogUtil = LogUtil.getInstance()!;
+
+    readonly commonStrings: CommonStrings = CommonStrings.getInstance()!;
+
+    readonly canvasStrings: CanvasStrings = CanvasStrings.getInstance()!;
+
+    readonly basicSetColorUtil: BasicColorSetUtil = BasicColorSetUtil.getInstance()!;
+
+    private readonly displayInfo: DisplayInfoSingleton = DisplayInfoSingleton.getInstance()!;
+
+    private readonly updateMyFontProcessor: MyFontProcessor = new UpdateMyFontProcessor(this);
+
+    private myFontProcessor: MyFontProcessor = this.updateMyFontProcessor;
+
+    private location: number= 0;
+
+    private direction: number= 0;
+
+    private bufferZone: number= 0;
+
+    private hudGraphicsPosition: HudGraphicsPosition = HudGraphicsPosition.NULL_HUD_GRAPHICS_POSITION;
+
+    private x: number= 0;
+
+    private y: number= 0;
+
+    private basicColor: BasicColor = BasicColorFactory.getInstance()!.BLACK;
+
+    private color: number;
+
+    updateMaxWidth: number= 0;
+
+    updateMaxHeight: number= 0;
+
+    public constructor(location: number, direction: number, bufferZone: number, basicColor: BasicColor){
+
+        super();
+        this.setLocation(location);
+
+        this.setDirection(direction);
+
+        this.setBufferZone(bufferZone);
+
+        this.onDisplayChangeEvent(DisplayInfoSingleton.getInstance()!.displayChangeEvent);
+
+        this.setBasicColorP(basicColor);
+
+        this.color= basicColor!.intValue();
+
+    }
+
+
+    public updateMeasurement(graphics: Graphics){
+
+        try {
+            this.hudGraphicsPosition= this.getHudGraphicsPositionWH(this.displayInfo!.getLastWidth(), this.displayInfo!.getLastHeight(), this.updateMaxWidth, this.updateMaxHeight);
+
+            this.x= this.hudGraphicsPosition!.getPoint()!.getX();
+
+            this.setY(this.hudGraphicsPosition!.getPoint()!.getY());
+
+        }
+        catch (caught: any) {
+            {
+                const e = caught;
+
+
+                let commonStrings: CommonStrings = CommonStrings.getInstance()!;;
+
+                this.logUtil!.put(commonStrings!.EXCEPTION, this, this.canvasStrings!.ON_DISPLAY_CHANGE_EVENT, e);
+
+
+            }
+        }
+
+        this.myFontProcessor= MyFontProcessor.getInstance();
+
+    }
+
+
+    public getLocation(): number{
+
+
+
+        //if statement needs to be on the same line and ternary does not work the same way.
+        return this.location;
+
+    }
+
+
+    public getDirection(): number{
+
+
+
+        //if statement needs to be on the same line and ternary does not work the same way.
+        return this.direction;
+
+    }
+
+
+    //@Throws(Exception.constructor)
+
+    getHudGraphicsPositionWH(width: number, height: number, maxWidth: number, maxHeight: number): HudGraphicsPosition{
+
+        let x: number = 0;;
+
+
+        let y: number = 0;;
+
+
+        let anchor: number = 0;;
+
+
+        let basicHudFactory: BasicHudFactory = BasicHudFactory.getInstance()!;;
+
+
+        if(basicHudFactory!.BOTTOMLEFT == this.getLocation()) {
+            x= this.bufferZone + 2;
+
+            y= height - maxHeight - this.bufferZone;
+
+            anchor= Graphics.BOTTOM&Graphics.LEFT;
+
+
+        }
+
+        else  if(basicHudFactory!.BOTTOMRIGHT == this.getLocation()) {
+            x= width - maxWidth;
+
+            y= height - maxHeight - this.bufferZone;
+
+            anchor= Graphics.BOTTOM&Graphics.RIGHT;
+
+
+        }
+
+        else  if(basicHudFactory!.TOPLEFT == this.getLocation()) {
+            x= this.bufferZone + 2;
+
+            y= this.bufferZone + 5;
+
+            anchor= Anchor.TOP_LEFT;
+
+
+        }
+
+        else  if(basicHudFactory!.TOPRIGHT == this.getLocation()) {
+            x= width - maxWidth;
+
+            y= this.bufferZone + 5;
+
+            anchor= Graphics.TOP&Graphics.RIGHT;
+
+
+        }
+
+        else  if(basicHudFactory!.TOPCENTER == this.getLocation()) {
+            x= (globalThis.Math.trunc((width - maxWidth) / 2));
+
+            y= this.bufferZone + 5;
+
+            anchor= Graphics.TOP&Graphics.HCENTER;
+
+
+        }
+
+        else  if(basicHudFactory!.BOTTOMCENTER == this.getLocation()) {
+            x= (globalThis.Math.trunc((width - maxWidth) / 2));
+
+            y= height - maxHeight - this.bufferZone;
+
+            anchor= Graphics.BOTTOM&Graphics.HCENTER;
+
+
+        }
+
+        else  if(basicHudFactory!.ABSOLUTE == this.getLocation()) {
+            x= maxHeight;
+
+            y= maxWidth;
+
+            anchor= 0;
+
+
+        }
+
+
+
+
+        //if statement needs to be on the same line and ternary does not work the same way.
+        return new HudGraphicsPosition(this.getPoint(x, y), anchor);
+
+    }
+
+
+    public onEvent(eventObject: AllBinaryEventObject){
+        ForcedLogUtil.log(EventStrings.getInstance()!.PERFORMANCE_MESSAGE, this);
+
+    }
+
+
+    public onDisplayChangeEvent(displayChangeEvent: DisplayChangeEvent){
+        this.myFontProcessor= this.updateMyFontProcessor;
+
+    }
+
+
+    getPoint(x: number, y: number): GPoint{
+
+
+
+        //if statement needs to be on the same line and ternary does not work the same way.
+        return PointFactory.getInstance()!.createXY(x, y);;
+
+    }
+
+
+    public getBufferZone(): number{
+
+
+
+        //if statement needs to be on the same line and ternary does not work the same way.
+        return this.bufferZone;
+
+    }
+
+
+    public setBufferZone(bufferZone: number){
+        this.bufferZone= bufferZone;
+
+    }
+
+
+    public setLocation(location: number){
+        this.location= location;
+
+    }
+
+
+    public setDirection(direction: number){
+        this.direction= direction;
+
+    }
+
+
+    getHudGraphicsPosition(): HudGraphicsPosition{
+
+
+
+        //if statement needs to be on the same line and ternary does not work the same way.
+        return this.hudGraphicsPosition;
+
+    }
+
+
+    public getColor(): number{
+
+
+
+        //if statement needs to be on the same line and ternary does not work the same way.
+        return this.color;
+
+    }
+
+
+    public getX(): number{
+
+
+
+        //if statement needs to be on the same line and ternary does not work the same way.
+        return this.x;
+
+    }
+
+
+    public setX(x: number){
+        this.x= x;
+
+    }
+
+
+    public setBasicColorP(basicColor: BasicColor){
+        this.basicColor= basicColor;
+
+    }
+
+
+    public getBasicColorP(): BasicColor{
+
+
+
+        //if statement needs to be on the same line and ternary does not work the same way.
+        return this.basicColor;
+
+    }
+
+
+    setY(y: number){
+        this.y= y;
+
+    }
+
+
+    getY(): number{
+
+
+
+        //if statement needs to be on the same line and ternary does not work the same way.
+        return this.y;
+
+    }
+
+
+    public paintSSO(graphics: Graphics, string: string, string2: string, offset: number){
+        this.myFontProcessor!.process(graphics);
+
+        this.basicSetColorUtil!.setBasicColorP(graphics, this.getBasicColorP());
+
+        graphics.drawString(string, this.x, this.getY(), this.hudGraphicsPosition!.getAnchor());
+
+        graphics.drawString(string2, this.x + offset, this.getY(), this.hudGraphicsPosition!.getAnchor());
+
+    }
+
+
+    public paintSSOO(graphics: Graphics, string: string, string2: string, offset: number, offset2: number){
+        this.myFontProcessor!.process(graphics);
+
+        graphics.setColor(this.getColor());
+
+        graphics.drawString(string, this.x + offset, this.getY(), this.hudGraphicsPosition!.getAnchor());
+
+        graphics.drawString(string2, this.x + offset2, this.getY(), this.hudGraphicsPosition!.getAnchor());
+
+    }
+
+
+    public paintDXY(graphics: Graphics, charArray: string[], offset: number, len: number, charArray2: string[], offset2: number, len2: number, xOffset: number, xOffset2: number){
+        this.myFontProcessor!.process(graphics);
+
+        this.basicSetColorUtil!.setBasicColorP(graphics, this.getBasicColorP());
+
+
+        let y: number = this.getY()!;;
+
+        graphics.drawChars(charArray, offset, len, this.x + xOffset, y, this.hudGraphicsPosition!.getAnchor());
+
+        graphics.drawChars(charArray2, offset2, len2, this.x + xOffset2, y, this.hudGraphicsPosition!.getAnchor());
+
+    }
+
+
+    public paintDX(graphics: Graphics, charArray: string[], offset: number, len: number, charArray2: string[], offset2: number, len2: number, xOffset: number){
+        this.myFontProcessor!.process(graphics);
+
+        this.basicSetColorUtil!.setBasicColorP(graphics, this.getBasicColorP());
+
+
+        let y: number = this.getY()!;;
+
+        graphics.drawChars(charArray, offset, len, this.x, y, this.hudGraphicsPosition!.getAnchor());
+
+        graphics.drawChars(charArray2, offset2, len2, this.x + xOffset, y, this.hudGraphicsPosition!.getAnchor());
+
+    }
+
+
+    public paintOffsetAndLength(graphics: Graphics, charArray: string[], offset: number, len: number){
+        this.myFontProcessor!.process(graphics);
+
+        this.basicSetColorUtil!.setBasicColorP(graphics, this.getBasicColorP());
+
+
+        let y: number = this.getY()!;;
+
+        graphics.drawChars(charArray, offset, len, this.x, y, this.hudGraphicsPosition!.getAnchor());
+
+    }
+
+
+    offsetY: number= 0;
+
+    public paintString(graphics: Graphics, string: string){
+        this.myFontProcessor!.process(graphics);
+
+        this.basicSetColorUtil!.setBasicColorP(graphics, this.getBasicColorP());
+
+
+        let y: number = this.getY() + this.offsetY;;
+
+        graphics.drawString(string, this.x, y, this.hudGraphicsPosition!.getAnchor());
+
+    }
+
+
+}
+

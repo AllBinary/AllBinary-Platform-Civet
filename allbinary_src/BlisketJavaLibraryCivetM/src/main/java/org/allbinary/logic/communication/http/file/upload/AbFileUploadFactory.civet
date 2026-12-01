@@ -1,0 +1,211 @@
+"civet esCompat"
+
+/*
+                * 
+                *  AllBinary Open License Version 1
+                *  Copyright (c) 2011 AllBinary
+                *  
+                *  By agreeing to this license you and any business entity you represent are
+                *  legally bound to the AllBinary Open License Version 1 legal agreement.
+                *  
+                *  You may obtain the AllBinary Open License Version 1 legal agreement from
+                *  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+                *  
+                *  Created By: Travis Berthelot  
+        */
+
+/* Generated Code Do Not Modify */
+
+
+
+
+import { Object } from '../../../../../../../java/lang/Object.js';
+
+import { Exception } from '../../../../../../../java/lang/Exception.js';
+
+import { ArrayList } from '../../../../../../../java/util/ArrayList.js';
+//not GWT import const ArrayList
+
+import { List } from '../../../../../../../java/util/List.js';
+//not GWT import const List
+
+import { HttpServletRequest } from '../../../../../../../javax/servlet/http/HttpServletRequest.js';
+//not GWT import const HttpServletRequest
+
+import { AbFileItemFactory } from '../../../../../../../org/allbinary/logic/communication/http/AbFileItemFactory.js';
+//not GWT import const AbFileItemFactory
+
+//not plain js import { LogUtil } 
+const LogUtil: typeof import('../../../log/LogUtil.js').LogUtil = globalThis.org.allbinary.logic.communication.log.LogUtil;
+type LogUtil<T = any, U = any> = import('../../../log/LogUtil.js').LogUtil;
+
+//not plain js import { CommonStrings } 
+const CommonStrings: typeof import('../../../../../string/CommonStrings.js').CommonStrings = globalThis.org.allbinary.string.CommonStrings;
+type CommonStrings<T = any, U = any> = import('../../../../../string/CommonStrings.js').CommonStrings;
+
+import { FileItemIterator } from '../../../../../../../org/apache/commons/fileupload/FileItemIterator.js';
+//not GWT import const FileItemIterator
+
+import { FileItemStream } from '../../../../../../../org/apache/commons/fileupload/FileItemStream.js';
+//not GWT import const FileItemStream
+
+import { FileItemUtil } from '../../../../../../../org/apache/commons/fileupload/FileItemUtil.js';
+//not GWT import const FileItemUtil
+
+import { LogConfigTypeFactory } from '../../../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.js';
+//not GWT import const LogConfigTypeFactory
+
+import { LogConfigTypes } from '../../../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypes.js';
+//not GWT import const LogConfigTypes
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+//Current folder imports from return types, extended types, and scope (deduplicated)
+import { AbFileUpload } from './AbFileUpload.js';
+//sameFolderImports - not GWT import - same folder const AbFileUpload
+import { HttpFileUploadUtil } from './HttpFileUploadUtil.js';
+//sameFolderImports - not GWT import - same folder const HttpFileUploadUtil
+import { AbFileItem } from './AbFileItem.js';
+//sameFolderImports - not GWT import - same folder const AbFileItem
+
+export class AbFileUploadFactory
+    extends Object {
+
+
+    private static readonly instance: AbFileUploadFactory = new AbFileUploadFactory();
+
+    public static getInstance(): AbFileUploadFactory{
+
+
+
+        //if statement needs to be on the same line and ternary does not work the same way.
+        return AbFileUploadFactory.instance;
+
+    }
+
+
+    readonly logUtil: LogUtil = LogUtil.getInstance()!;
+
+    private constructor(){
+
+        super();
+    }
+
+
+    //@Throws(Exception.constructor)
+
+    public getFileItemStreamList(httpServletRequest: HttpServletRequest): List{
+
+        try { 
+            let fileUpload: AbFileUpload = new AbFileUpload(new AbFileItemFactory());;
+
+
+            let iterator: FileItemIterator = fileUpload!.getItemIterator(httpServletRequest)!;;
+
+
+            let items: List = new ArrayList();;
+
+
+            while(iterator.hasNext()) {
+
+                let fileItemStream: FileItemStream = iterator.next()!;;
+
+                HttpFileUploadUtil.log(fileItemStream);
+
+
+                let fileItem: AbFileItem = new AbFileItem(fileItemStream!.getName(), fileItemStream!.getFieldName(), FileItemUtil.getInstance()!.getBytes(fileItemStream));;
+
+                items.add(fileItem);
+
+            }
+
+
+
+
+            //if statement needs to be on the same line and ternary does not work the same way.
+            return items;
+
+        }
+        catch (caught: any) {
+            {
+                const e = caught;
+
+
+                if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.HTTPERROR)) {
+
+                    let commonStrings: CommonStrings = CommonStrings.getInstance()!;;
+
+                    this.logUtil!.put(commonStrings!.EXCEPTION, this, "get()", e);
+
+
+                }
+
+
+
+
+                throw e;
+
+
+            }
+        }
+
+    }
+
+
+    //@Throws(Exception.constructor)
+
+    public getFileItemList(httpServletRequest: HttpServletRequest): List{
+
+        try { 
+            let abFileUpload: AbFileUpload = new AbFileUpload(new AbFileItemFactory());;
+
+
+
+
+            //if statement needs to be on the same line and ternary does not work the same way.
+            return abFileUpload!.parseRequest(httpServletRequest);;
+
+        }
+        catch (caught: any) {
+            {
+                const e = caught;
+
+
+                let commonStrings: CommonStrings = CommonStrings.getInstance()!;;
+
+
+                if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.HTTPERROR)) {
+                    this.logUtil!.put(commonStrings!.EXCEPTION, this, "get()", e);
+
+
+                }
+
+
+
+
+                throw e;
+
+
+            }
+        }
+
+    }
+
+
+}
+

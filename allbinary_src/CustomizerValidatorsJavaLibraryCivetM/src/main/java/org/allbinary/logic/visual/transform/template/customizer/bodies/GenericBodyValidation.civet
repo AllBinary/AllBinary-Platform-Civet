@@ -1,0 +1,311 @@
+"civet esCompat"
+
+/*
+                * 
+                *  AllBinary Open License Version 1
+                *  Copyright (c) 2011 AllBinary
+                *  
+                *  By agreeing to this license you and any business entity you represent are
+                *  legally bound to the AllBinary Open License Version 1 legal agreement.
+                *  
+                *  You may obtain the AllBinary Open License Version 1 legal agreement from
+                *  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+                *  
+                *  Created By: Travis Berthelot  
+        */
+
+/* Generated Code Do Not Modify */
+
+
+
+
+import { Exception } from '../../../../../../../../java/lang/Exception.js';
+
+import { HashMap } from '../../../../../../../../java/util/HashMap.js';
+//not GWT import const HashMap
+
+import { DomData } from '../../../../../../../../org/allbinary/data/tree/dom/DomData.js';
+//not GWT import const DomData
+
+import { DomNodeHelper } from '../../../../../../../../org/allbinary/data/tree/dom/DomNodeHelper.js';
+//not GWT import const DomNodeHelper
+
+import { DomNodeInterface } from '../../../../../../../../org/allbinary/data/tree/dom/DomNodeInterface.js';
+//not GWT import const DomNodeInterface
+
+import { DomSearchHelper } from '../../../../../../../../org/allbinary/data/tree/dom/DomSearchHelper.js';
+//not GWT import const DomSearchHelper
+
+import { ModDomHelper } from '../../../../../../../../org/allbinary/data/tree/dom/ModDomHelper.js';
+//not GWT import const ModDomHelper
+
+//not plain js import { LogUtil } 
+const LogUtil: typeof import('../../../../../communication/log/LogUtil.js').LogUtil = globalThis.org.allbinary.logic.communication.log.LogUtil;
+type LogUtil<T = any, U = any> = import('../../../../../communication/log/LogUtil.js').LogUtil;
+
+import { AbSqlData } from '../../../../../../../../org/allbinary/logic/communication/sql/AbSqlData.js';
+//not GWT import const AbSqlData
+
+import { Validation } from '../../../../../../../../org/allbinary/logic/control/validate/Validation.js';
+//not GWT import const Validation
+
+//not plain js import { StringMaker } 
+const StringMaker: typeof import('../../../../../string/StringMaker.js').StringMaker = globalThis.org.allbinary.logic.string.StringMaker;
+type StringMaker<T = any, U = any> = import('../../../../../string/StringMaker.js').StringMaker;
+
+//not plain js import { StringUtil } 
+const StringUtil: typeof import('../../../../../string/StringUtil.js').StringUtil = globalThis.org.allbinary.logic.string.StringUtil;
+type StringUtil<T = any, U = any> = import('../../../../../string/StringUtil.js').StringUtil;
+
+import { StringValidationUtil } from '../../../../../../../../org/allbinary/logic/string/StringValidationUtil.js';
+//not GWT import const StringValidationUtil
+
+import { Document } from '../../../../../../../../org/w3c/dom/Document.js';
+//not GWT import const Document
+
+import { Node } from '../../../../../../../../org/w3c/dom/Node.js';
+//not GWT import const Node
+
+import { NodeList } from '../../../../../../../../org/w3c/dom/NodeList.js';
+//not GWT import const NodeList
+
+import { LogConfigTypeFactory } from '../../../../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.js';
+//not GWT import const LogConfigTypeFactory
+
+import { LogConfigTypes } from '../../../../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypes.js';
+//not GWT import const LogConfigTypes
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+//Current folder imports from return types, extended types, and scope (deduplicated)
+import { BodyData } from './BodyData.js';
+//sameFolderImports - not GWT import - same folder const BodyData
+
+export class GenericBodyValidation extends Validation implements DomNodeInterface {
+
+
+    readonly logUtil: LogUtil = LogUtil.getInstance()!;
+
+    private body: string;
+
+    public constructor(...args: any[]) {
+        super();if(args.length === 0) {
+
+            this.constructor$0();
+
+        }
+        else if(args.length === 1 && args[0] instanceof Document) {
+
+            this.constructor$1(args[0]);
+
+        }
+        else if(args.length === 1) {
+
+            this.constructor$2(args[0]);
+
+        }
+
+    }
+
+    private constructor$0(): void {
+        this.body= StringUtil.getInstance()!.EMPTY_STRING;
+
+
+    }
+
+    private constructor$1(document: Document): void {
+
+        let nodeList: NodeList = document.getElementsByTagName(BodyData.getInstance()!.NAME)!;;
+
+
+
+
+
+        for (
+            let index: number = 0;index < nodeList!.getLength(); index++) {
+
+            let aBodyNode: Node = nodeList!.item(index)!;;
+
+
+            let aBodyValueNode: Node = DomSearchHelper.getNode(DomData.VALUE, aBodyNode!.getChildNodes())!;;
+
+            this.body= DomNodeHelper.getTextNodeValue(aBodyValueNode);
+
+        }
+
+
+    }
+
+    private constructor$2(hashMap: HashMap<any, any>): void {
+        this.getFormData(hashMap);
+
+
+    }
+
+    //@Throws(Exception.constructor)
+
+    public getFormData(hashMap: HashMap<any, any>){
+        this.body= hashMap!.get(BodyData.getInstance()!.NAME) as string;
+
+    }
+
+
+    public isValid(): Boolean{
+
+        try { 
+            let isValid: Boolean = Boolean.TRUE;;
+
+
+            if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.VIEW)) {
+                this.logUtil!.putF(this.commonStrings!.START, this, this.commonStrings!.IS_VALID);
+
+
+            }
+
+
+            if(!StringValidationUtil.getInstance()!.isValidNotRequired(this.body, BodyData.getInstance()!.MIN, AbSqlData.MAXBLOB)) {
+                isValid= false;
+
+
+            }
+
+
+            if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.VIEW)) {
+                this.logUtil!.putF("BodyValidation: " + isValid, this, this.commonStrings!.IS_VALID);
+
+
+            }
+
+
+
+
+            //if statement needs to be on the same line and ternary does not work the same way.
+            return isValid;
+
+        }
+        catch (caught: any) {
+            {
+                const e = caught;
+
+
+                if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLTAGSERROR)) {
+                    this.logUtil!.put("Failed to validate form", this, this.commonStrings!.IS_VALID, e);
+
+
+                }
+
+
+
+
+                //if statement needs to be on the same line and ternary does not work the same way.
+                return false;
+
+
+            }
+        }
+
+    }
+
+
+    public validationInfo(): string{
+
+        try { 
+            let stringBuffer: StringMaker = new StringMaker();;
+
+
+
+            {
+                stringBuffer!.append("Error: Data submitted is < ");
+
+                stringBuffer!.appendint(BodyData.getInstance()!.MIN);
+
+                stringBuffer!.append(" or > ");
+
+                stringBuffer!.appendint(AbSqlData.MAXBLOB);
+
+
+            }
+
+
+
+
+            //if statement needs to be on the same line and ternary does not work the same way.
+            return stringBuffer!.toString();;
+
+        }
+        catch (caught: any) {
+            {
+                const e = caught;
+
+
+                if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLTAGSERROR)) {
+                    this.logUtil!.put("Failed to generate validation error info", this, "validationInfo()", e);
+
+
+                }
+
+
+
+
+                //if statement needs to be on the same line and ternary does not work the same way.
+                return "Error Validating Form";
+
+
+            }
+        }
+
+    }
+
+
+    public toValidationInfoDoc(): Document{
+
+
+
+        //if statement needs to be on the same line and ternary does not work the same way.
+        return null;
+
+    }
+
+
+    public toValidationInfoNode(document: Document): Node{
+
+
+
+        //if statement needs to be on the same line and ternary does not work the same way.
+        return null;
+
+    }
+
+
+    //@Throws(Exception.constructor)
+
+    public toXmlNode(document: Document): Node{
+
+        let node: Node = ModDomHelper.createNameValueNodes(document, BodyData.getInstance()!.NAME, this.body)!;;
+
+
+
+
+        //if statement needs to be on the same line and ternary does not work the same way.
+        return node;
+
+    }
+
+
+}
+

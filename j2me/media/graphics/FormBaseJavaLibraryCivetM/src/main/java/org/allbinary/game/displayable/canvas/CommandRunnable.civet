@@ -1,0 +1,119 @@
+"civet esCompat"
+
+/*
+                * 
+                *  AllBinary Open License Version 1
+                *  Copyright (c) 2011 AllBinary
+                *  
+                *  By agreeing to this license you and any business entity you represent are
+                *  legally bound to the AllBinary Open License Version 1 legal agreement.
+                *  
+                *  You may obtain the AllBinary Open License Version 1 legal agreement from
+                *  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+                *  
+                *  Created By: Travis Berthelot  
+        */
+
+/* Generated Code Do Not Modify */
+
+
+
+
+import { Object } from '../../../../../java/lang/Object.js';
+
+import { Exception } from '../../../../../java/lang/Exception.js';
+
+import { Runnable } from '../../../../../java/lang/Runnable.js';
+
+import { Command } from '../../../../../javax/microedition/lcdui/Command.js';
+//not GWT import const Command
+
+import { CommandListener } from '../../../../../javax/microedition/lcdui/CommandListener.js';
+//not GWT import const CommandListener
+
+import { MyCanvas } from '../../../../../org/allbinary/graphics/displayable/MyCanvas.js';
+//not GWT import const MyCanvas
+
+//not plain js import { LogUtil } 
+const LogUtil: typeof import('../../../logic/communication/log/LogUtil.js').LogUtil = globalThis.org.allbinary.logic.communication.log.LogUtil;
+type LogUtil<T = any, U = any> = import('../../../logic/communication/log/LogUtil.js').LogUtil;
+
+//not plain js import { CommonStrings } 
+const CommonStrings: typeof import('../../../string/CommonStrings.js').CommonStrings = globalThis.org.allbinary.string.CommonStrings;
+type CommonStrings<T = any, U = any> = import('../../../string/CommonStrings.js').CommonStrings;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+//Current folder imports from return types, extended types, and scope (deduplicated)
+import { CommandFormInputProcessor } from './CommandFormInputProcessor.js';
+//sameFolderImports - not GWT import - same folder const CommandFormInputProcessor
+
+export class CommandRunnable
+    extends Object
+    implements Runnable {
+
+
+    readonly logUtil: LogUtil = LogUtil.getInstance()!;
+
+    readonly commonStrings: CommonStrings = CommonStrings.getInstance()!;
+
+    private readonly commandFormInputProcessor: CommandFormInputProcessor;
+
+    private readonly command: Command;
+
+    public constructor(commandFormInputProcessor: CommandFormInputProcessor, command: Command){
+
+        super();
+        this.commandFormInputProcessor= commandFormInputProcessor;
+
+        this.command= command;
+
+    }
+
+
+    public run(){
+
+        try {
+            this.logUtil!.putF(this.commonStrings!.START_RUNNABLE, this, this.commonStrings!.RUN);
+
+
+            let canvas: MyCanvas = this.commandFormInputProcessor!.getCanvas()!;;
+
+
+            let commandListener: CommandListener = canvas.getCustomCommandListener()!;;
+
+            commandListener!.commandAction(this.command, canvas);
+
+            this.logUtil!.putF(this.commonStrings!.END_RUNNABLE, this, this.commonStrings!.RUN);
+
+        }
+        catch (caught: any) {
+            {
+                const e = caught;
+
+                this.logUtil!.put(this.commonStrings!.EXCEPTION, this, this.commonStrings!.RUN, e);
+
+
+            }
+        }
+
+    }
+
+
+}
+

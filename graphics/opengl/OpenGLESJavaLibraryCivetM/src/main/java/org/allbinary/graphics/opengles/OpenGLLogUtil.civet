@@ -1,0 +1,166 @@
+"civet esCompat"
+
+/* Generated Code Do Not Modify */
+
+
+
+
+import { Object } from '../../../../java/lang/Object.js';
+
+import { GL10 } from '../../../../javax/microedition/khronos/opengles/GL10.js';
+//not GWT import const GL10
+
+import { Image } from '../../../../javax/microedition/lcdui/Image.js';
+//not GWT import const Image
+
+import { OpenGLStrings } from '../../../../org/allbinary/image/opengles/OpenGLStrings.js';
+//not GWT import const OpenGLStrings
+
+//not plain js import { StringMaker } 
+const StringMaker: typeof import('../../logic/string/StringMaker.js').StringMaker = globalThis.org.allbinary.logic.string.StringMaker;
+type StringMaker<T = any, U = any> = import('../../logic/string/StringMaker.js').StringMaker;
+
+//not plain js import { ForcedLogUtil } 
+const ForcedLogUtil: typeof import('../../logic/communication/log/ForcedLogUtil.js').ForcedLogUtil = globalThis.org.allbinary.logic.communication.log.ForcedLogUtil;
+type ForcedLogUtil<T = any, U = any> = import('../../logic/communication/log/ForcedLogUtil.js').ForcedLogUtil;
+
+//not plain js import { PreLogUtil } 
+const PreLogUtil: typeof import('../../logic/communication/log/PreLogUtil.js').PreLogUtil = globalThis.org.allbinary.logic.communication.log.PreLogUtil;
+type PreLogUtil<T = any, U = any> = import('../../logic/communication/log/PreLogUtil.js').PreLogUtil;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+//Current folder imports from return types, extended types, and scope (deduplicated)
+
+export class OpenGLLogUtil
+    extends Object {
+
+
+    private static readonly instance: OpenGLLogUtil = new OpenGLLogUtil();
+
+    public static getInstance(): OpenGLLogUtil{
+
+
+
+        //if statement needs to be on the same line and ternary does not work the same way.
+        return OpenGLLogUtil.instance;
+
+    }
+
+
+    private readonly MAX_TEXTURE: string = " Max Texture Size: ";
+    logError(...args: any[]): any {
+
+
+        if (args.length === 1) return this.logError$overload1(args[0]);
+
+        if (args.length === 2) return this.logError$overload2(args[0], args[1]);
+
+        throw new TypeError('No matching overload: logError'); }
+
+    public logError$overload1(gl: GL10){
+
+        let error: number = gl.glGetError()!;;
+
+
+        if(error != GL10.GL_NO_ERROR) {
+
+            let stringBuffer: StringMaker = new StringMaker();;
+
+            stringBuffer!.append(OpenGLStrings.getInstance()!.GL_ERROR_LABEL);
+
+            stringBuffer!.appendint(error);
+
+
+            if(error == 1281) {
+                stringBuffer!.append(this.MAX_TEXTURE);
+
+
+                let maxTextureSize: number[] = new Array(1).fill(0);;
+
+                gl.glGetIntegerv(GL10.GL_MAX_TEXTURE_SIZE, maxTextureSize, 0);
+
+                stringBuffer!.appendint(maxTextureSize[0]!);
+
+
+            }
+
+
+            if(error == 1280) {
+                PreLogUtil.put(stringBuffer!.toString(), this, OpenGLStrings.getInstance()!.SET);
+
+
+            }
+
+            else {
+                ForcedLogUtil.log(stringBuffer!.toString(), this);
+
+
+            }
+
+
+        }
+
+    }
+
+
+    private readonly LOG_ERROR: string = "logError";
+
+    private readonly IMAGE: string = " Image: ";
+
+    public logError$overload2(gl: GL10, image: Image){
+
+        let error: number = gl.glGetError()!;;
+
+
+        if(error != GL10.GL_NO_ERROR) {
+
+            let stringBuffer: StringMaker = new StringMaker();;
+
+            stringBuffer!.append(OpenGLStrings.getInstance()!.GL_ERROR_LABEL);
+
+            stringBuffer!.appendint(error);
+
+
+            if(error == 1281) {
+                stringBuffer!.append(this.MAX_TEXTURE);
+
+
+                let maxTextureSize: number[] = new Array(1).fill(0);;
+
+                gl.glGetIntegerv(GL10.GL_MAX_TEXTURE_SIZE, maxTextureSize, 0);
+
+                stringBuffer!.appendint(maxTextureSize[0]!);
+
+
+            }
+
+            stringBuffer!.append(this.IMAGE);
+
+            stringBuffer!.append(image.toString());
+
+            PreLogUtil.put(stringBuffer!.toString(), this, this.LOG_ERROR);
+
+
+        }
+
+    }
+
+
+}
+

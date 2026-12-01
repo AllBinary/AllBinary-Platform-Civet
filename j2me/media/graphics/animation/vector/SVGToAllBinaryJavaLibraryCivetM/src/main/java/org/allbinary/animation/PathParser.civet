@@ -1,0 +1,376 @@
+"civet esCompat"
+
+/* Generated Code Do Not Modify */
+
+
+
+
+import { Object } from '../../../java/lang/Object.js';
+
+//import { Double } from '../../../java/lang/Double.js';
+const Double = (globalThis.java?.lang?.Double ?? class {}) as typeof globalThis.java.lang.Double;
+
+//not plain js import { BasicArrayList } 
+const BasicArrayList: typeof import('../util/BasicArrayList.js').BasicArrayList = globalThis.org.allbinary.util.BasicArrayList;
+type BasicArrayList<T = any, U = any> = import('../util/BasicArrayList.js').BasicArrayList;
+
+//not plain js import { BasicArrayListD } 
+const BasicArrayListD: typeof import('../util/BasicArrayListD.js').BasicArrayListD = globalThis.org.allbinary.util.BasicArrayListD;
+type BasicArrayListD<T = any, U = any> = import('../util/BasicArrayListD.js').BasicArrayListD;
+
+//not plain js import { StdUtil } 
+const StdUtil: typeof import('../logic/StdUtil.js').StdUtil = globalThis.org.allbinary.logic.StdUtil;
+type StdUtil<T = any, U = any> = import('../logic/StdUtil.js').StdUtil;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+//Current folder imports from return types, extended types, and scope (deduplicated)
+import { StringBuffer } from './StringBuffer.js';
+//sameFolderImports - not GWT import - same folder const StringBuffer
+import { FixedPoint } from './FixedPoint.js';
+//sameFolderImports - not GWT import - same folder const FixedPoint
+import { PGUtil } from './PGUtil.js';
+//sameFolderImports - not GWT import - same folder const PGUtil
+
+export class PathParser
+    extends Object {
+
+
+    static tokenize(d: string): string[]{
+
+        let tokens: BasicArrayList = new BasicArrayListD();;
+
+
+        let sb: StringBuffer = new StringBuffer();;
+
+
+
+
+
+        for (
+            let i: number = 0;i < d.length; i++) {
+
+            let c: string = d[i]!;;
+
+
+            if(c == ' ' || c == ',' || c == '\t' || c == '\n' || c == '\r') {
+
+                if(sb.length() > 0) {
+                    tokens.add(sb.toString());
+
+                    sb.setLength(0);
+
+
+                }
+
+
+            }
+
+            else  if(c == 'M' || c == 'm' || c == 'L' || c == 'l' || c == 'V' || c == 'v' || c == 'C' || c == 'c' || c == 'Z' || c == 'z') {
+
+                if(sb.length() > 0) {
+                    tokens.add(sb.toString());
+
+                    sb.setLength(0);
+
+
+                }
+
+                tokens.add(c.slice(, ).join(''));
+
+
+            }
+
+            else {
+                sb.append(c);
+
+
+            }
+
+        }
+
+
+        if(sb.length() > 0)
+            tokens.add(sb.toString())
+
+        let res: string[] = new Array(tokens.size());;
+
+        tokens.toArrayType(res);
+
+
+
+
+        //if statement needs to be on the same line and ternary does not work the same way.
+        return res;
+
+    }
+
+
+    public static parsePath(d: string, outX: number[], outY: number[], maxPoints: number): number{
+
+        let tokens: string[] = tokenize(d)!;;
+
+
+        let count: number[] = [0];;
+
+
+        let fixedPoint: FixedPoint = FixedPoint.getInstance()!;;
+
+
+        let curX: number = 0;let curY: number = 0;;
+
+
+        let startX: number = 0;let startY: number = 0;;
+
+
+        let idx: number = 0;;
+
+
+        while(idx < tokens.length) {
+
+            let tok: string = tokens[idx++]!;;
+
+
+            let cmd: string = tok[0]!;;
+
+
+            if(cmd == 'M' || cmd == 'm') {
+
+                let x: number = fixedPoint!.toFixed(Double.parseDouble(tokens[idx++]!))!;;
+
+
+                let y: number = fixedPoint!.toFixed(Double.parseDouble(tokens[idx++]!))!;;
+
+
+                if(cmd == 'm') {
+                    x += curX;
+
+                    y += curY;
+
+
+                }
+
+                curX= x;
+
+                curY= y;
+
+                startX= x;
+
+                startY= y;
+
+                outX[count[0]]= curX;
+
+                outY[count[0]]= curY;
+
+                count[0]++;
+
+
+            }
+
+            else  if(cmd == 'L' || cmd == 'l') {
+
+                let x: number = fixedPoint!.toFixed(Double.parseDouble(tokens[idx++]!))!;;
+
+
+                let y: number = fixedPoint!.toFixed(Double.parseDouble(tokens[idx++]!))!;;
+
+
+                if(cmd == 'l') {
+                    x += curX;
+
+                    y += curY;
+
+
+                }
+
+                curX= x;
+
+                curY= y;
+
+                outX[count[0]]= curX;
+
+                outY[count[0]]= curY;
+
+                count[0]++;
+
+
+            }
+
+            else  if(cmd == 'V' || cmd == 'v') {
+
+                let y: number = fixedPoint!.toFixed(Double.parseDouble(tokens[idx++]!))!;;
+
+
+                if(cmd == 'v') {
+                    y += curY;
+
+
+                }
+
+                curY= y;
+
+                outX[count[0]]= curX;
+
+                outY[count[0]]= curY;
+
+                count[0]++;
+
+
+            }
+
+            else  if(cmd == 'C' || cmd == 'c') {
+
+                let x1: number = fixedPoint!.toFixed(Double.parseDouble(tokens[idx++]!))!;;
+
+
+                let y1: number = fixedPoint!.toFixed(Double.parseDouble(tokens[idx++]!))!;;
+
+
+                let x2: number = fixedPoint!.toFixed(Double.parseDouble(tokens[idx++]!))!;;
+
+
+                let y2: number = fixedPoint!.toFixed(Double.parseDouble(tokens[idx++]!))!;;
+
+
+                let x3: number = fixedPoint!.toFixed(Double.parseDouble(tokens[idx++]!))!;;
+
+
+                let y3: number = fixedPoint!.toFixed(Double.parseDouble(tokens[idx++]!))!;;
+
+
+                if(cmd == 'c') {
+                    x1 += curX;
+
+                    y1 += curY;
+
+                    x2 += curX;
+
+                    y2 += curY;
+
+                    x3 += curX;
+
+                    y3 += curY;
+
+
+                }
+
+                PGUtil.getInstance()!.flattenCubicBezier(curX, curY, x1, y1, x2, y2, x3, y3, outX, outY, count, maxPoints);
+
+                curX= x3;
+
+                curY= y3;
+
+
+            }
+
+            else  if(cmd == 'Z' || cmd == 'z') {
+                curX= startX;
+
+                curY= startY;
+
+                outX[count[0]]= curX;
+
+                outY[count[0]]= curY;
+
+                count[0]++;
+
+
+            }
+
+
+            while(idx < tokens.length && !isCommand(tokens[idx]!)) {
+
+                if(cmd == 'M' || cmd == 'm' || cmd == 'L' || cmd == 'l') {
+
+                    let x: number = fixedPoint!.toFixed(Double.parseDouble(tokens[idx++]!))!;;
+
+
+                    let y: number = fixedPoint!.toFixed(Double.parseDouble(tokens[idx++]!))!;;
+
+
+                    if(cmd == 'm' || cmd == 'l') {
+                        x += curX;
+
+                        y += curY;
+
+
+                    }
+
+                    curX= x;
+
+                    curY= y;
+
+                    outX[count[0]]= curX;
+
+                    outY[count[0]]= curY;
+
+                    count[0]++;
+
+
+                }
+
+                else  if(cmd == 'V' || cmd == 'v') {
+
+                    let y: number = fixedPoint!.toFixed(Double.parseDouble(tokens[idx++]!))!;;
+
+
+                    if(cmd == 'v') {
+                        y += curY;
+
+
+                    }
+
+                    curY= y;
+
+                    outX[count[0]]= curX;
+
+                    outY[count[0]]= curY;
+
+                    count[0]++;
+
+
+                }
+
+            }
+
+        }
+
+
+
+
+        //if statement needs to be on the same line and ternary does not work the same way.
+        return count[0]!;
+
+    }
+
+
+    static isCommand(tok: string): boolean{
+
+        let c: string = tok[0]!;;
+
+
+
+
+        //if statement needs to be on the same line and ternary does not work the same way.
+        return "MmLlVvCcZz".indexOf(c) >= 0;
+
+    }
+
+
+}
+

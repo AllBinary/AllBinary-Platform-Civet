@@ -1,0 +1,257 @@
+"civet esCompat"
+
+/*
+                * 
+                *  AllBinary Open License Version 1
+                *  Copyright (c) 2011 AllBinary
+                *  
+                *  By agreeing to this license you and any business entity you represent are
+                *  legally bound to the AllBinary Open License Version 1 legal agreement.
+                *  
+                *  You may obtain the AllBinary Open License Version 1 legal agreement from
+                *  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+                *  
+                *  Created By: Travis Berthelot  
+        */
+
+/* Generated Code Do Not Modify */
+
+
+
+
+import { Object } from '../java/lang/Object.js';
+
+import { Exception } from '../java/lang/Exception.js';
+
+import { HashMap } from '../java/util/HashMap.js';
+//not GWT import const HashMap
+
+import { PageContext } from '../javax/servlet/jsp/PageContext.js';
+//not GWT import const PageContext
+
+//not plain js import { LogUtil } 
+const LogUtil: typeof import('../org/allbinary/logic/communication/log/LogUtil.js').LogUtil = globalThis.org.allbinary.logic.communication.log.LogUtil;
+type LogUtil<T = any, U = any> = import('../org/allbinary/logic/communication/log/LogUtil.js').LogUtil;
+
+import { AbeClientInformationInterface } from '../org/allbinary/logic/system/security/licensing/AbeClientInformationInterface.js';
+//not GWT import const AbeClientInformationInterface
+
+import { ServiceClientInformationInterfaceFactory } from '../org/allbinary/logic/system/security/licensing/ServiceClientInformationInterfaceFactory.js';
+//not GWT import const ServiceClientInformationInterfaceFactory
+
+import { TransformFactory } from '../org/allbinary/logic/visual/transform/TransformFactory.js';
+//not GWT import const TransformFactory
+
+import { TransformInterface } from '../org/allbinary/logic/visual/transform/TransformInterface.js';
+//not GWT import const TransformInterface
+
+import { TransformDocumentInterface } from '../org/allbinary/logic/visual/transform/data/TransformDocumentInterface.js';
+//not GWT import const TransformDocumentInterface
+
+import { TransformInfoInterface } from '../org/allbinary/logic/visual/transform/info/TransformInfoInterface.js';
+//not GWT import const TransformInfoInterface
+
+//not plain js import { CommonStrings } 
+const CommonStrings: typeof import('../org/allbinary/string/CommonStrings.js').CommonStrings = globalThis.org.allbinary.string.CommonStrings;
+type CommonStrings<T = any, U = any> = import('../org/allbinary/string/CommonStrings.js').CommonStrings;
+
+import { Document } from '../org/w3c/dom/Document.js';
+//not GWT import const Document
+
+import { LogConfigTypeFactory } from '../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.js';
+//not GWT import const LogConfigTypeFactory
+
+import { LogConfigTypes } from '../org/allbinary/logic/communication/log/config/type/LogConfigTypes.js';
+//not GWT import const LogConfigTypes
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+//Current folder imports from return types, extended types, and scope (deduplicated)
+
+export class ViewHelper
+    extends Object
+    implements TransformInterface {
+
+
+    readonly logUtil: LogUtil = LogUtil.getInstance()!;
+
+    readonly commonStrings: CommonStrings = CommonStrings.getInstance()!;
+
+    private readonly abeClientInformation: AbeClientInformationInterface = ServiceClientInformationInterfaceFactory.getInstance()!;
+
+    private componentInterface: TransformInterface;
+
+    public constructor(hashMap: HashMap<any, any>, pageContext: PageContext){
+
+        super();
+        this.componentInterface= TransformFactory.getInstance()!.getInstance(this.abeClientInformation, hashMap, pageContext);
+
+    }
+
+
+    public NO_TYPE: number = 0;
+
+    public getTypeId(): number{
+
+
+
+        //if statement needs to be on the same line and ternary does not work the same way.
+        return this.NO_TYPE;
+
+    }
+
+
+    //@Throws(Exception.constructor)
+
+    public view(): string{
+
+        try { 
+
+
+            //if statement needs to be on the same line and ternary does not work the same way.
+            return this.componentInterface!.view();;
+
+        }
+        catch (caught: any) {
+            {
+                const e = caught;
+
+
+                let error: string = "Failed to View: ";;
+
+
+                if(this.componentInterface != 
+                    null
+                )
+                    error += this.componentInterface!.constructor.name.toString()!
+                else {
+                    error += "Unknown";
+
+
+                }
+
+
+                if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLTAGSERROR)) {
+                    this.logUtil!.put(this.commonStrings!.EXCEPTION, this, "view()", e);
+
+
+                }
+
+
+
+
+                throw e;
+
+
+            }
+        }
+
+    }
+
+
+    //@Throws(Exception.constructor)
+
+    public toXmlDoc(): Document{
+
+        try { 
+
+
+            throw new Exception("Hmm: " + this.componentInterface!.getTransformDocumentInterface()!.getDoc());
+
+        }
+        catch (caught: any) {
+            {
+                const e = caught;
+
+
+                let error: string = "Failed to View: ";;
+
+
+                if(this.componentInterface != 
+                    null
+                )
+                    error += this.componentInterface!.constructor.name.toString()!
+                else {
+                    error += "Unknown";
+
+
+                }
+
+
+                if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLTAGSERROR)) {
+                    this.logUtil!.put(this.commonStrings!.EXCEPTION, this, "view()", e);
+
+
+                }
+
+
+
+
+                throw e;
+
+
+            }
+        }
+
+    }
+
+
+    public getViewObject(): TransformInterface{
+
+
+
+        //if statement needs to be on the same line and ternary does not work the same way.
+        return this.componentInterface;
+
+    }
+
+
+    //@Throws(Exception.constructor)
+
+    public getTransformInfoInterface(): TransformInfoInterface{
+
+
+
+        //if statement needs to be on the same line and ternary does not work the same way.
+        return this.componentInterface!.getTransformInfoInterface();;
+
+    }
+
+
+    public getTransformDocumentInterface(): TransformDocumentInterface{
+
+
+
+        //if statement needs to be on the same line and ternary does not work the same way.
+        return null;
+
+    }
+
+
+    public setTransformDocumentInterface(viewDocumentInterface: TransformDocumentInterface){
+
+
+
+        //if statement needs to be on the same line and ternary does not work the same way.
+        return ;
+
+    }
+
+
+}
+

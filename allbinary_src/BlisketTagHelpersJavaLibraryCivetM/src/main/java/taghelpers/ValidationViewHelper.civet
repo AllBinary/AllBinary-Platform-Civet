@@ -1,0 +1,235 @@
+"civet esCompat"
+
+/*
+                * 
+                *  AllBinary Open License Version 1
+                *  Copyright (c) 2011 AllBinary
+                *  
+                *  By agreeing to this license you and any business entity you represent are
+                *  legally bound to the AllBinary Open License Version 1 legal agreement.
+                *  
+                *  You may obtain the AllBinary Open License Version 1 legal agreement from
+                *  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+                *  
+                *  Created By: Travis Berthelot  
+        */
+
+/* Generated Code Do Not Modify */
+
+
+
+
+import { Exception } from '../java/lang/Exception.js';
+
+import { HashMap } from '../java/util/HashMap.js';
+//not GWT import const HashMap
+
+import { PageContext } from '../javax/servlet/jsp/PageContext.js';
+//not GWT import const PageContext
+
+//not plain js import { LogUtil } 
+const LogUtil: typeof import('../org/allbinary/logic/communication/log/LogUtil.js').LogUtil = globalThis.org.allbinary.logic.communication.log.LogUtil;
+type LogUtil<T = any, U = any> = import('../org/allbinary/logic/communication/log/LogUtil.js').LogUtil;
+
+import { ValidationComponentInterface } from '../org/allbinary/logic/control/validate/ValidationComponentInterface.js';
+//not GWT import const ValidationComponentInterface
+
+import { Document } from '../org/w3c/dom/Document.js';
+//not GWT import const Document
+
+import { Node } from '../org/w3c/dom/Node.js';
+//not GWT import const Node
+
+import { LogConfigTypeFactory } from '../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.js';
+//not GWT import const LogConfigTypeFactory
+
+import { LogConfigTypes } from '../org/allbinary/logic/communication/log/config/type/LogConfigTypes.js';
+//not GWT import const LogConfigTypes
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+//Current folder imports from return types, extended types, and scope (deduplicated)
+import { ViewHelper } from './ViewHelper.js';
+//sameFolderImports - not GWT import - same folder const ViewHelper
+
+export class ValidationViewHelper extends ViewHelper implements ValidationComponentInterface {
+
+
+    readonly logUtil: LogUtil = LogUtil.getInstance()!;
+
+    private viewInterface: ValidationComponentInterface;
+
+    public constructor(hashMap: HashMap<any, any>, pageContext: PageContext){
+        super(hashMap, pageContext);
+
+
+        //For kotlin this is before the body of the constructor.
+
+        this.viewInterface= this.getViewObject() as ValidationComponentInterface;
+
+
+        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.TAGHELPER)) {
+            this.logUtil!.putF(this.commonStrings!.START, this, this.commonStrings!.CONSTRUCTOR);
+
+
+        }
+
+    }
+
+
+    public isValid(): Boolean{
+
+        try { 
+            if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.TAGHELPER)) {
+                this.logUtil!.putF("Started", this, this.commonStrings!.IS_VALID);
+
+
+            }
+
+
+
+
+            //if statement needs to be on the same line and ternary does not work the same way.
+            return this.viewInterface!.isValid();;
+
+        }
+        catch (caught: any) {
+            {
+                const e = caught;
+
+
+                if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLTAGSERROR)) {
+                    this.logUtil!.put(this.commonStrings!.EXCEPTION, this, this.commonStrings!.IS_VALID, e);
+
+
+                }
+
+
+
+
+                //if statement needs to be on the same line and ternary does not work the same way.
+                return false;
+
+
+            }
+        }
+
+    }
+
+
+    public validationInfo(): string{
+
+        try { 
+
+
+            //if statement needs to be on the same line and ternary does not work the same way.
+            return this.viewInterface!.validationInfo();;
+
+        }
+        catch (caught: any) {
+            {
+                const e = caught;
+
+
+                if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLTAGSERROR)) {
+                    this.logUtil!.put(this.commonStrings!.EXCEPTION, this, "validationInfo()", e);
+
+
+                }
+
+
+
+
+                //if statement needs to be on the same line and ternary does not work the same way.
+                return "Unknown Validation Error";
+
+
+            }
+        }
+
+    }
+
+
+    public toValidationInfoDoc(): Document{
+
+        try { 
+
+
+            //if statement needs to be on the same line and ternary does not work the same way.
+            return this.viewInterface!.toValidationInfoDoc();;
+
+        }
+        catch (caught: any) {
+            {
+                const e = caught;
+
+
+                if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLTAGSERROR)) {
+                    this.logUtil!.put(this.commonStrings!.EXCEPTION, this, "toValidationInfoDoc()", e);
+
+
+                }
+
+
+
+
+                //if statement needs to be on the same line and ternary does not work the same way.
+                return null;
+
+
+            }
+        }
+
+    }
+
+
+    public toValidationInfoNode(document: Document): Node{
+
+        try { 
+
+
+            //if statement needs to be on the same line and ternary does not work the same way.
+            return this.viewInterface!.toValidationInfoNode(document);;
+
+        }
+        catch (caught: any) {
+            {
+                const e = caught;
+
+
+                if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLTAGSERROR)) {
+                    this.logUtil!.put(this.commonStrings!.EXCEPTION, this, "toValidationInfoNode()", e);
+
+
+                }
+
+
+
+
+                //if statement needs to be on the same line and ternary does not work the same way.
+                return null;
+
+
+            }
+        }
+
+    }
+
+
+}
+

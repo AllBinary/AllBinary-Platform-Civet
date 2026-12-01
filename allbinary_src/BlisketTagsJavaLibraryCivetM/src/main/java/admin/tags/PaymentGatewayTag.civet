@@ -1,0 +1,235 @@
+"civet esCompat"
+
+/*
+                * 
+                *  AllBinary Open License Version 1
+                *  Copyright (c) 2011 AllBinary
+                *  
+                *  By agreeing to this license you and any business entity you represent are
+                *  legally bound to the AllBinary Open License Version 1 legal agreement.
+                *  
+                *  You may obtain the AllBinary Open License Version 1 legal agreement from
+                *  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+                *  
+                *  Created By: Travis Berthelot  
+        */
+
+/* Generated Code Do Not Modify */
+
+
+
+
+//import { Class } from '../../java/lang/Class.js';
+const Class = (globalThis.java?.lang?.Class ?? class {}) as typeof globalThis.java.lang.Class;
+type Class<T = any, U = any> = typeof Class extends abstract new (...args: any[]) => infer Instance ? Instance : typeof Class;
+
+import { Exception } from '../../java/lang/Exception.js';
+
+import { Method } from '../../java/lang/reflect/Method.js';
+//not GWT import const Method
+
+import { JspTagException } from '../../javax/servlet/jsp/JspTagException.js';
+//not GWT import const JspTagException
+
+import { PaymentGatewayHelperFactory } from '../../admin/taghelpers/PaymentGatewayHelperFactory.js';
+//not GWT import const PaymentGatewayHelperFactory
+
+import { AbResponseHandler } from '../../org/allbinary/logic/communication/http/request/AbResponseHandler.js';
+//not GWT import const AbResponseHandler
+
+//not plain js import { LogUtil } 
+const LogUtil: typeof import('../../org/allbinary/logic/communication/log/LogUtil.js').LogUtil = globalThis.org.allbinary.logic.communication.log.LogUtil;
+type LogUtil<T = any, U = any> = import('../../org/allbinary/logic/communication/log/LogUtil.js').LogUtil;
+
+import { LicensingException } from '../../org/allbinary/logic/system/security/licensing/LicensingException.js';
+//not GWT import const LicensingException
+
+import { GLOBALS2 } from '../../org/allbinary/globals/GLOBALS2.js';
+//not GWT import const GLOBALS2
+
+import { LogConfigTypeFactory } from '../../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.js';
+//not GWT import const LogConfigTypeFactory
+
+import { LogConfigTypes } from '../../org/allbinary/logic/communication/log/config/type/LogConfigTypes.js';
+//not GWT import const LogConfigTypes
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+//Current folder imports from return types, extended types, and scope (deduplicated)
+import { TableTag } from './TableTag.js';
+//sameFolderImports - not GWT import - same folder const TableTag
+
+export class PaymentGatewayTag extends TableTag {
+
+
+    readonly logUtil: LogUtil = LogUtil.getInstance()!;
+
+    public constructor(){
+
+        super();
+        this.setTagHelperFactory(new PaymentGatewayHelperFactory());
+
+        this.setTagRequestHelperFactory(new PaymentGatewayHelperFactory());
+
+    }
+
+
+    //@Throws(LicensingException.constructor, Exception.constructor)
+
+    public process(): string{
+
+        try { 
+            let anyType: any = new PaymentGatewayHelperFactory().getInstance(this.getPropertiesHashMap(), this.pageContext)!;;
+
+
+            let helperClass: Function = anyType!.constructor!;;
+
+
+            let method: Method = helperClass!.getMethod(commonStrings!.PROCESS, 
+                null)!;;
+
+
+            let result: string = method.invoke(anyType, 
+                null) as string;;
+
+
+
+
+            //if statement needs to be on the same line and ternary does not work the same way.
+            return result;
+
+        }
+        catch (caught: any) {
+            if (caught instanceof LicensingException) {
+                const e = caught;
+
+                this.logUtil!.put("LicensingException", this, this.commonStrings!.PROCESS, e);
+
+
+
+
+                throw e;
+
+
+            }
+            else {
+                const e = caught;
+
+
+                if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLTAGSERROR)) {
+                    this.logUtil!.put(this.commonStrings!.EXCEPTION, this, this.commonStrings!.PROCESS, e);
+
+
+                }
+
+
+
+
+                throw e;
+
+
+            }
+        }
+
+    }
+
+
+    //@Throws(JspTagException.constructor)
+
+    public doStartTag(): number{
+
+        try { 
+            if(this.isEnabled()) {
+
+                if(this.getCommand()!.compareTo(GLOBALS2.AUTHORIZEORDEREVALBODYONERROR) == 0 || this.getCommand()!.compareTo(GLOBALS2.AUTHORIZEORDERANDEVALBODY) == 0 || this.getCommand()!.compareTo(GLOBALS2.AUTHORIZEFORMEVALBODYONERROR) == 0) {
+
+                    let output: string = this.process()!;;
+
+
+
+                    {
+                        this.pageContext!.getOut()!.print(output + "<br />");
+
+
+                    }
+
+
+                    if(this.getCommand()!.compareTo(GLOBALS2.AUTHORIZEORDEREVALBODYONERROR) == 0) {
+
+
+
+                        //if statement needs to be on the same line and ternary does not work the same way.
+                        return this.SKIP_BODY;
+
+
+                    }
+
+                    else {
+
+
+
+                        //if statement needs to be on the same line and ternary does not work the same way.
+                        return this.EVAL_BODY_INCLUDE;
+
+
+                    }
+
+
+                }
+
+                else {
+
+
+
+                    //if statement needs to be on the same line and ternary does not work the same way.
+                    return super.doStartTag();;
+
+
+                }
+
+
+            }
+
+
+
+
+            //if statement needs to be on the same line and ternary does not work the same way.
+            return SKIP_BODY;
+
+        }
+        catch (caught: any) {
+            {
+                const e = caught;
+
+                AbResponseHandler.sendJspTagRedirect(this.pageContext, e);
+
+
+
+
+                //if statement needs to be on the same line and ternary does not work the same way.
+                return SKIP_BODY;
+
+
+            }
+        }
+
+    }
+
+
+}
+

@@ -1,0 +1,264 @@
+"civet esCompat"
+
+/*
+                * 
+                *  AllBinary Open License Version 1
+                *  Copyright (c) 2011 AllBinary
+                *  
+                *  By agreeing to this license you and any business entity you represent are
+                *  legally bound to the AllBinary Open License Version 1 legal agreement.
+                *  
+                *  You may obtain the AllBinary Open License Version 1 legal agreement from
+                *  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+                *  
+                *  Created By: Travis Berthelot  
+        */
+
+/* Generated Code Do Not Modify */
+
+
+
+
+import { Object } from '../../../../../../../../java/lang/Object.js';
+
+import { Exception } from '../../../../../../../../java/lang/Exception.js';
+
+import { StoreFrontFactory } from '../../../../../../../../org/allbinary/business/context/modules/storefront/StoreFrontFactory.js';
+//not GWT import const StoreFrontFactory
+
+import { StoreFrontInterface } from '../../../../../../../../org/allbinary/business/context/modules/storefront/StoreFrontInterface.js';
+//not GWT import const StoreFrontInterface
+
+import { UserInterface } from '../../../../../../../../org/allbinary/business/user/UserInterface.js';
+//not GWT import const UserInterface
+
+import { OrderHistory } from '../../../../../../../../org/allbinary/business/user/commerce/inventory/order/OrderHistory.js';
+//not GWT import const OrderHistory
+
+import { UserEntityFactory } from '../../../../../../../../org/allbinary/data/tables/user/UserEntityFactory.js';
+//not GWT import const UserEntityFactory
+
+//not plain js import { LogUtil } 
+const LogUtil: typeof import('../../../../../../logic/communication/log/LogUtil.js').LogUtil = globalThis.org.allbinary.logic.communication.log.LogUtil;
+type LogUtil<T = any, U = any> = import('../../../../../../logic/communication/log/LogUtil.js').LogUtil;
+
+import { UserEmailEventNameData } from '../../../../../../../../org/allbinary/logic/communication/smtp/event/UserEmailEventNameData.js';
+//not GWT import const UserEmailEventNameData
+
+import { UserEmailEventHandler } from '../../../../../../../../org/allbinary/logic/communication/smtp/event/handler/UserEmailEventHandler.js';
+//not GWT import const UserEmailEventHandler
+
+import { AdminUserEmailEventHandlerSingletons } from '../../../../../../../../org/allbinary/logic/communication/smtp/event/handler/factory/AdminUserEmailEventHandlerSingletons.js';
+//not GWT import const AdminUserEmailEventHandlerSingletons
+
+import { StoreAdminUserEmailEventHandlerSingletons } from '../../../../../../../../org/allbinary/logic/communication/smtp/event/handler/factory/StoreAdminUserEmailEventHandlerSingletons.js';
+//not GWT import const StoreAdminUserEmailEventHandlerSingletons
+
+import { UserEmailEventHandlerSingletons } from '../../../../../../../../org/allbinary/logic/communication/smtp/event/handler/factory/UserEmailEventHandlerSingletons.js';
+//not GWT import const UserEmailEventHandlerSingletons
+
+import { AdminEmailInfo } from '../../../../../../../../org/allbinary/logic/communication/smtp/info/AdminEmailInfo.js';
+//not GWT import const AdminEmailInfo
+
+import { BasicEmailInfo } from '../../../../../../../../org/allbinary/logic/communication/smtp/info/BasicEmailInfo.js';
+//not GWT import const BasicEmailInfo
+
+import { EmailInfo } from '../../../../../../../../org/allbinary/logic/communication/smtp/info/EmailInfo.js';
+//not GWT import const EmailInfo
+
+import { StoreEmailInfo } from '../../../../../../../../org/allbinary/logic/communication/smtp/info/StoreEmailInfo.js';
+//not GWT import const StoreEmailInfo
+
+import { AbeClientInformationInterface } from '../../../../../../../../org/allbinary/logic/system/security/licensing/AbeClientInformationInterface.js';
+//not GWT import const AbeClientInformationInterface
+
+//not plain js import { CommonStrings } 
+const CommonStrings: typeof import('../../../../../../string/CommonStrings.js').CommonStrings = globalThis.org.allbinary.string.CommonStrings;
+type CommonStrings<T = any, U = any> = import('../../../../../../string/CommonStrings.js').CommonStrings;
+
+import { LogConfigTypeFactory } from '../../../../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.js';
+//not GWT import const LogConfigTypeFactory
+
+import { LogConfigTypes } from '../../../../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypes.js';
+//not GWT import const LogConfigTypes
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+//Current folder imports from return types, extended types, and scope (deduplicated)
+
+export class OrderStatusEmail
+    extends Object {
+
+
+    readonly logUtil: LogUtil = LogUtil.getInstance()!;
+
+    readonly commonStrings: CommonStrings = CommonStrings.getInstance()!;
+
+    private readonly abeClientInformation: AbeClientInformationInterface;
+
+    private orderHistory: OrderHistory;
+
+    private storeFrontInterface: StoreFrontInterface;
+
+    private user: UserInterface;
+
+    public constructor(abeClientInformation: AbeClientInformationInterface, orderHistory: OrderHistory){
+
+        super();
+        this.abeClientInformation= abeClientInformation;
+
+        this.orderHistory= orderHistory;
+
+
+        let storeName: string = orderHistory!.getStoreName()!;;
+
+        this.storeFrontInterface= StoreFrontFactory.getInstance(storeName);
+
+        this.user= UserEntityFactory.getInstance()!.getUser(orderHistory!.getUserName());
+
+    }
+
+
+    //@Throws(Exception.constructor)
+
+    public process(){
+        this.notifyStoreAdmin();
+
+        this.notifyUser();
+
+    }
+
+
+    //@Throws(Exception.constructor)
+
+    notifyStoreAdmin(){
+
+        try { 
+            if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.EMAILLOGGING)) {
+                this.logUtil!.putF("Order Email", this, "emailStoreAdmin");
+
+
+            }
+
+
+            let adminEmailSubject: string = "Order " + this.orderHistory!.getStatus() + " Attempt";;
+
+
+            let adminEmailTextBody: string = "Order attempt: " + this.orderHistory!.getId() + " Preprocessing by: " + this.user.getUserName();;
+
+
+            let adminBasicEmailInfo: BasicEmailInfo = new AdminEmailInfo(adminEmailSubject, adminEmailTextBody) as BasicEmailInfo;;
+
+
+            let storeAdminBasicEmailInfo: BasicEmailInfo = new StoreEmailInfo(this.storeFrontInterface, adminEmailSubject, adminEmailTextBody) as BasicEmailInfo;;
+
+
+            let storeAdminEmailInfo: EmailInfo = new EmailInfo(storeAdminBasicEmailInfo);;
+
+
+            let adminEmailInfo: EmailInfo = new EmailInfo(adminBasicEmailInfo);;
+
+
+            let userEmailEventNameData: UserEmailEventNameData = UserEmailEventNameData.getInstance(this.orderHistory!.getStatus())!;;
+
+
+            let adminUserEmailEventHandler: UserEmailEventHandler = AdminUserEmailEventHandlerSingletons.getInstance()!.getInstance(this.abeClientInformation, userEmailEventNameData)!;;
+
+
+            let storeAdminUserEmailEventHandler: UserEmailEventHandler = StoreAdminUserEmailEventHandlerSingletons.getInstance()!.getInstance(userEmailEventNameData, this.abeClientInformation, this.storeFrontInterface)!;;
+
+            storeAdminUserEmailEventHandler!.receiveEmailInfo(userEmailEventNameData, storeAdminEmailInfo);
+
+            adminUserEmailEventHandler!.receiveEmailInfo(userEmailEventNameData, adminEmailInfo);
+
+        }
+        catch (caught: any) {
+            {
+                const e = caught;
+
+
+                if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.EMAILLOGGINGERROR)) {
+                    this.logUtil!.put(this.commonStrings!.EXCEPTION, this, "emailAdmin", e);
+
+
+                }
+
+
+            }
+        }
+
+    }
+
+
+    //@Throws(Exception.constructor)
+
+    notifyUser(){
+
+        try { 
+            if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.EMAILLOGGING)) {
+                this.logUtil!.putF("Email User", this, "notifyUser()");
+
+
+            }
+
+
+            let subject: string = "Order " + this.orderHistory!.getStatus() + " Attempt";;
+
+
+            let textBody: string = "Order attempt: " + this.orderHistory!.getId() + " Preprocessing by: " + this.user.getUserName();;
+
+
+            let basicEmailInfo: BasicEmailInfo = new StoreEmailInfo(this.storeFrontInterface, subject, textBody) as BasicEmailInfo;;
+
+
+            let emailInfo: EmailInfo = new EmailInfo(basicEmailInfo);;
+
+
+            let userEmailEventNameData: UserEmailEventNameData = UserEmailEventNameData.getInstance(this.orderHistory!.getStatus())!;;
+
+
+            let userEmailEventHandler: UserEmailEventHandler = UserEmailEventHandlerSingletons.getInstance()!.getInstance(this.abeClientInformation, userEmailEventNameData, this.user)!;;
+
+            userEmailEventHandler!.receiveEmailInfo(userEmailEventNameData, emailInfo);
+
+        }
+        catch (caught: any) {
+            {
+                const e = caught;
+
+
+                if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.EMAILLOGGINGERROR)) {
+                    this.logUtil!.put(this.commonStrings!.EXCEPTION, this, "notifyUser", e);
+
+
+                }
+
+
+
+
+                throw e;
+
+
+            }
+        }
+
+    }
+
+
+}
+

@@ -1,0 +1,212 @@
+"civet esCompat"
+
+/*
+                *  
+                *  AllBinary Open License Version 1 
+                *  Copyright (c) 2002 AllBinary 
+                *   
+                *  By agreeing to this license you and any business entity you represent are 
+                *  legally bound to the AllBinary Open License Version 1 legal agreement. 
+                *   
+                *  You may obtain the AllBinary Open License Version 1 legal agreement from 
+                *  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+                *   
+                *  Created By: Travis Berthelot    
+        */
+
+/* Generated Code Do Not Modify */
+
+
+
+
+import { Exception } from '../../../../../java/lang/Exception.js';
+
+import { Command } from '../../../../../javax/microedition/lcdui/Command.js';
+//not GWT import const Command
+
+import { CommandListener } from '../../../../../javax/microedition/lcdui/CommandListener.js';
+//not GWT import const CommandListener
+
+import { Form } from '../../../../../javax/microedition/lcdui/Form.js';
+//not GWT import const Form
+
+import { NullCommandListener } from '../../../../../javax/microedition/lcdui/NullCommandListener.js';
+//not GWT import const NullCommandListener
+
+import { Processor } from '../../../../../org/allbinary/canvas/Processor.js';
+//not GWT import const Processor
+
+import { MenuListener } from '../../../../../org/allbinary/game/displayable/canvas/MenuListener.js';
+//not GWT import const MenuListener
+
+import { BasicColor } from '../../../../../org/allbinary/graphics/color/BasicColor.js';
+//not GWT import const BasicColor
+
+import { BasicColorFactory } from '../../../../../org/allbinary/graphics/color/BasicColorFactory.js';
+//not GWT import const BasicColorFactory
+
+import { MyCommandInterface } from '../../../../../org/allbinary/graphics/displayable/command/MyCommandInterface.js';
+//not GWT import const MyCommandInterface
+
+//not plain js import { NullUtil } 
+const NullUtil: typeof import('../../../logic/NullUtil.js').NullUtil = globalThis.org.allbinary.logic.NullUtil;
+type NullUtil<T = any, U = any> = import('../../../logic/NullUtil.js').NullUtil;
+
+//not plain js import { LogUtil } 
+const LogUtil: typeof import('../../../logic/communication/log/LogUtil.js').LogUtil = globalThis.org.allbinary.logic.communication.log.LogUtil;
+type LogUtil<T = any, U = any> = import('../../../logic/communication/log/LogUtil.js').LogUtil;
+
+//not plain js import { StringUtil } 
+const StringUtil: typeof import('../../../logic/string/StringUtil.js').StringUtil = globalThis.org.allbinary.logic.string.StringUtil;
+type StringUtil<T = any, U = any> = import('../../../logic/string/StringUtil.js').StringUtil;
+
+//not plain js import { CommonStrings } 
+const CommonStrings: typeof import('../../../string/CommonStrings.js').CommonStrings = globalThis.org.allbinary.string.CommonStrings;
+type CommonStrings<T = any, U = any> = import('../../../string/CommonStrings.js').CommonStrings;
+
+//not plain js import { StdUtil } 
+const StdUtil: typeof import('../../../logic/StdUtil.js').StdUtil = globalThis.org.allbinary.logic.StdUtil;
+type StdUtil<T = any, U = any> = import('../../../logic/StdUtil.js').StdUtil;
+
+//not plain js import { ABStack } 
+const ABStack: typeof import('../../../util/ABStack.js').ABStack = globalThis.org.allbinary.util.ABStack;
+type ABStack<T = any, U = any> = import('../../../util/ABStack.js').ABStack;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+//Current folder imports from return types, extended types, and scope (deduplicated)
+import { ScreenRepaintProcessorFactory } from './ScreenRepaintProcessorFactory.js';
+//sameFolderImports - not GWT import - same folder const ScreenRepaintProcessorFactory
+
+export class CommandForm extends Form implements MyCommandInterface, MenuListener {
+
+
+    private static NULL_COMMAND_FORM: any = NullUtil.getInstance()!.NULL_OBJECT;
+
+    public static getNullCommandForm(): CommandForm{
+
+        if(CommandForm.NULL_COMMAND_FORM == NullUtil.getInstance()!.NULL_OBJECT) {
+            CommandForm.NULL_COMMAND_FORM= new CommandForm(NullCommandListener.NULL_COMMAND_LISTENER, StringUtil.getInstance()!.EMPTY_STRING, BasicColorFactory.getInstance()!.BLACK, BasicColorFactory.getInstance()!.WHITE);
+
+
+        }
+
+
+
+
+        //if statement needs to be on the same line and ternary does not work the same way.
+        return CommandForm.NULL_COMMAND_FORM as CommandForm;
+
+    }
+
+
+    readonly logUtil: LogUtil = LogUtil.getInstance()!;
+
+    readonly commonStrings: CommonStrings = CommonStrings.getInstance()!;
+
+    private readonly repaintProcessor: Processor = ScreenRepaintProcessorFactory.getInstance()!.create(this)!;
+
+    private commandStack: ABStack<any>;
+
+    public constructor(commandListener: CommandListener, formTitle: string, backgrounBasicColor: BasicColor, foregroundBasicColor: BasicColor){
+        super(formTitle);
+
+
+        //For kotlin this is before the body of the constructor.
+
+        this.commandStack= StdUtil.getInstance()!.createStack();
+
+
+        try {
+            this.repaintProcessor!.process();
+
+        }
+        catch (caught: any) {
+            {
+                const e = caught;
+
+                this.logUtil!.put(this.commonStrings!.EXCEPTION, this, this.commonStrings!.CONSTRUCTOR, e);
+
+
+            }
+        }
+
+    }
+
+
+    public initCommands(cmdListener: CommandListener){
+    }
+
+
+    public open(){
+        this.logUtil!.putF(this.commonStrings!.START, this, "open");
+
+    }
+
+
+    public close(){
+        this.logUtil!.putF(this.commonStrings!.START, this, this.commonStrings!.CLOSE);
+
+    }
+
+
+    //@Throws(Exception.constructor)
+
+    public update(){
+        this.repaintProcessor!.process();
+
+    }
+
+
+    public getSourceId(): number{
+
+
+
+        //if statement needs to be on the same line and ternary does not work the same way.
+        return 0;
+
+    }
+
+
+    public addCommand(command: Command){
+        this.commandStack!.push(command);
+
+        super.addCommand(command);
+
+    }
+
+
+    public removeAllCommands(){
+
+        let size: number = this.commandStack!.size()!;;
+
+
+
+
+
+        for (
+            let index: number = 0;index < size; index++) {
+            super.removeCommand(this.commandStack!.pop() as Command);
+
+        }
+
+    }
+
+
+}
+

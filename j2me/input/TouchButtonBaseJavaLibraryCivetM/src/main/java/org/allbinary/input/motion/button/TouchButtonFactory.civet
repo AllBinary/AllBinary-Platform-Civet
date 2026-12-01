@@ -1,0 +1,173 @@
+"civet esCompat"
+
+/*
+                * 
+                *  AllBinary Open License Version 1
+                *  Copyright (c) 2011 AllBinary
+                *  
+                *  By agreeing to this license you and any business entity you represent are
+                *  legally bound to the AllBinary Open License Version 1 legal agreement.
+                *  
+                *  You may obtain the AllBinary Open License Version 1 legal agreement from
+                *  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+                *  
+                *  Created By: Travis Berthelot  
+        */
+
+/* Generated Code Do Not Modify */
+
+
+
+
+import { Object } from '../../../../../java/lang/Object.js';
+
+import { Exception } from '../../../../../java/lang/Exception.js';
+
+//not plain js import { BasicArrayList } 
+const BasicArrayList: typeof import('../../../util/BasicArrayList.js').BasicArrayList = globalThis.org.allbinary.util.BasicArrayList;
+type BasicArrayList<T = any, U = any> = import('../../../util/BasicArrayList.js').BasicArrayList;
+
+//not plain js import { BasicArrayListUtil } 
+const BasicArrayListUtil: typeof import('../../../util/BasicArrayListUtil.js').BasicArrayListUtil = globalThis.org.allbinary.util.BasicArrayListUtil;
+type BasicArrayListUtil<T = any, U = any> = import('../../../util/BasicArrayListUtil.js').BasicArrayListUtil;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+//Current folder imports from return types, extended types, and scope (deduplicated)
+
+export class TouchButtonFactory
+    extends Object {
+
+
+    private static readonly SINGLETON: TouchButtonFactory = new TouchButtonFactory();
+
+    public static getInstance(): TouchButtonFactory{
+
+
+
+        //if statement needs to be on the same line and ternary does not work the same way.
+        return TouchButtonFactory.SINGLETON;
+
+    }
+
+
+    private LIST: BasicArrayList = BasicArrayListUtil.getInstance()!.getImmutableInstance()!;
+
+    private list: BasicArrayList = this.LIST;
+
+    private savedList: BasicArrayList = this.LIST;
+
+    private constructor(){
+
+        super();
+    }
+
+
+    public defaultList(){
+        this.list= this.LIST;
+
+        this.toggle(false, this.LIST);
+
+    }
+
+
+    private saved: boolean = false;
+    //@Synchronized //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
+
+    public toggle(save: boolean, list: BasicArrayList){
+
+        if(list != BasicArrayListUtil.getInstance()!.getImmutableInstance()) {
+            this.savedList= list;
+
+
+            if(!this.saved) {
+                this.list= this.savedList;
+
+
+            }
+
+
+        }
+
+        else {
+
+            if(save) {
+
+                if(!this.saved) {
+                    this.saved= true;
+
+                    this.savedList= this.list;
+
+                    this.list= this.LIST;
+
+
+                }
+
+                else {
+
+                }
+
+
+            }
+
+            else {
+                this.list= this.savedList;
+
+                this.saved= false;
+
+
+            }
+
+
+        }
+
+    }
+
+
+    //@Throws(Exception.constructor)
+
+    public setList(list: BasicArrayList){
+
+        if(list == 
+            null
+        ) {
+
+
+
+            throw new Exception("Null List");
+
+
+        }
+
+        this.list= list;
+
+    }
+
+
+    getList(): BasicArrayList{
+
+
+
+        //if statement needs to be on the same line and ternary does not work the same way.
+        return this.list;
+
+    }
+
+
+}
+

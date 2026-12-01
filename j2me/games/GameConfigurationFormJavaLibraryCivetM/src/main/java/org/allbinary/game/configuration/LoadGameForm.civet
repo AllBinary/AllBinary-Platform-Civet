@@ -1,0 +1,272 @@
+"civet esCompat"
+
+/*
+                * 
+                *  AllBinary Open License Version 1
+                *  Copyright (c) 2011 AllBinary
+                *  
+                *  By agreeing to this license you and any business entity you represent are
+                *  legally bound to the AllBinary Open License Version 1 legal agreement.
+                *  
+                *  You may obtain the AllBinary Open License Version 1 legal agreement from
+                *  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+                *  
+                *  Created By: Travis Berthelot  
+        */
+
+/* Generated Code Do Not Modify */
+
+
+
+
+import { Exception } from '../../../../java/lang/Exception.js';
+
+import { Integer } from '../../../../java/lang/Integer.js';
+
+import { Choice, ChoiceI } from '../../../../javax/microedition/lcdui/Choice.js';
+//not GWT import const Choice
+
+import { ChoiceGroup } from '../../../../javax/microedition/lcdui/ChoiceGroup.js';
+//not GWT import const ChoiceGroup
+
+import { CommandListener } from '../../../../javax/microedition/lcdui/CommandListener.js';
+//not GWT import const CommandListener
+
+import { Item } from '../../../../javax/microedition/lcdui/Item.js';
+//not GWT import const Item
+
+import { NullImage } from '../../../../javax/microedition/lcdui/NullImage.js';
+//not GWT import const NullImage
+
+import { StringItem } from '../../../../javax/microedition/lcdui/StringItem.js';
+//not GWT import const StringItem
+
+import { MIDPUtil } from '../../../../org/allbinary/MIDPUtil.js';
+//not GWT import const MIDPUtil
+
+import { GameCommandsFactory } from '../../../../org/allbinary/game/commands/GameCommandsFactory.js';
+//not GWT import const GameCommandsFactory
+
+import { GamePersistanceSingleton } from '../../../../org/allbinary/game/configuration/persistance/GamePersistanceSingleton.js';
+//not GWT import const GamePersistanceSingleton
+
+import { BasicColor } from '../../../../org/allbinary/graphics/color/BasicColor.js';
+//not GWT import const BasicColor
+
+import { CommandForm } from '../../../../org/allbinary/graphics/displayable/screen/CommandForm.js';
+//not GWT import const CommandForm
+
+//not plain js import { StringMaker } 
+const StringMaker: typeof import('../../logic/string/StringMaker.js').StringMaker = globalThis.org.allbinary.logic.string.StringMaker;
+type StringMaker<T = any, U = any> = import('../../logic/string/StringMaker.js').StringMaker;
+
+//not plain js import { StringUtil } 
+const StringUtil: typeof import('../../logic/string/StringUtil.js').StringUtil = globalThis.org.allbinary.logic.string.StringUtil;
+type StringUtil<T = any, U = any> = import('../../logic/string/StringUtil.js').StringUtil;
+
+//not plain js import { BasicArrayList } 
+const BasicArrayList: typeof import('../../util/BasicArrayList.js').BasicArrayList = globalThis.org.allbinary.util.BasicArrayList;
+type BasicArrayList<T = any, U = any> = import('../../util/BasicArrayList.js').BasicArrayList;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+//Current folder imports from return types, extended types, and scope (deduplicated)
+
+export class LoadGameForm extends CommandForm {
+
+
+    private readonly meUtil: MIDPUtil = MIDPUtil.getInstance()!;
+
+    private areChoices: boolean= false;
+
+    public constructor(commandListener: CommandListener, title: string, backgrounBasicColor: BasicColor, foregroundBasicColor: BasicColor){
+        super(commandListener, title, backgrounBasicColor, foregroundBasicColor);
+
+
+        //For kotlin this is before the body of the constructor.
+
+        this.logUtil!.putF(this.commonStrings!.START, this, this.commonStrings!.CONSTRUCTOR);
+
+        this.update();
+
+        this.initCommands(commandListener);
+
+    }
+
+
+    public initCommands(cmdListener: CommandListener){
+
+        let gameCommandsFactory: GameCommandsFactory = GameCommandsFactory.getInstance()!;;
+
+        this.removeAllCommands();
+
+        this.addCommand(gameCommandsFactory!.LOAD_FILE);
+
+        this.addCommand(gameCommandsFactory!.DELETE_FILE);
+
+        this.addCommand(gameCommandsFactory!.CLOSE_AND_SHOW_GAME_CANVAS);
+
+        this.setCommandListener(cmdListener);
+
+    }
+
+
+    //@Throws(Exception.constructor)
+
+    public update(){
+
+        let list: BasicArrayList = GamePersistanceSingleton.getInstance()!.getIds()!;;
+
+        this.deleteAll();
+
+
+        if(list.size() > 0) {
+            this.add(list, "Select A Saved Game", ChoiceI.EXCLUSIVE);
+
+            this.areChoices= true;
+
+
+        }
+
+        else {
+            this.meUtil!.appendItem(this, new StringItem("No Saved Games", StringUtil.getInstance()!.EMPTY_STRING, Item.PLAIN));
+
+            this.areChoices= false;
+
+
+        }
+
+        super.update();
+
+    }
+
+
+    add(list: BasicArrayList, name: string, option: number){
+
+        let choiceGroup: ChoiceGroup = this.getChoiceGroup(list, name, option)!;;
+
+
+        if(list.size() > 0) {
+            choiceGroup!.setSelectedIndex(0, true);
+
+
+        }
+
+        this.meUtil!.appendItem(this, choiceGroup);
+
+    }
+
+
+    getChoiceGroup(list: BasicArrayList, name: string, option: number): ChoiceGroup{
+
+        let METHOD_NAME: string = "getChoiceGroup";;
+
+
+        let ADDING_CHOICE: string = "Adding Choice: ";;
+
+
+        let choiceGroup: ChoiceGroup = new ChoiceGroup(name, option, StringUtil.getInstance()!.getArrayInstance(), NullImage.NULL_IMAGE_ARRAY);;
+
+
+        let size: number = list.size()!;;
+
+
+
+
+
+        for (
+            let index: number = 0;index < size; index++) {
+
+            let anyType: any = list.objectArray[index]!;;
+
+            this.logUtil!.putF(new StringMaker().append(ADDING_CHOICE)!.append(anyType!.toString())!.toString(), this, METHOD_NAME);
+
+            choiceGroup!.append(anyType!.toString(), NullImage.NULL_IMAGE);
+
+        }
+
+
+
+
+        //if statement needs to be on the same line and ternary does not work the same way.
+        return choiceGroup;
+
+    }
+
+
+    public getSelectedId(): number{
+
+        if(this.areChoices) {
+
+            let choiceGroup: ChoiceGroup = this.get(0) as ChoiceGroup;;
+
+
+
+
+            //if statement needs to be on the same line and ternary does not work the same way.
+            return choiceGroup!.getSelectedIndex();;
+
+
+        }
+
+        else {
+
+
+
+            //if statement needs to be on the same line and ternary does not work the same way.
+            return  -1;
+
+
+        }
+
+    }
+
+
+    public getSelectedText(): number{
+
+        if(this.areChoices) {
+
+            let choiceGroup: ChoiceGroup = this.get(0) as ChoiceGroup;;
+
+
+            let value: number = Integer.valueOf(choiceGroup!.getString(choiceGroup!.getSelectedIndex()))!.intValue()!;;
+
+
+
+
+            //if statement needs to be on the same line and ternary does not work the same way.
+            return value;
+
+
+        }
+
+        else {
+
+
+
+            //if statement needs to be on the same line and ternary does not work the same way.
+            return  -1;
+
+
+        }
+
+    }
+
+
+}
+

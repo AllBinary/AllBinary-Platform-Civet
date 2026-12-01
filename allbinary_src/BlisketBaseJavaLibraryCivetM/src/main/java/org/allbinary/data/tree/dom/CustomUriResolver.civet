@@ -1,0 +1,209 @@
+"civet esCompat"
+
+/*
+                * 
+                *  AllBinary Open License Version 1
+                *  Copyright (c) 2011 AllBinary
+                *  
+                *  By agreeing to this license you and any business entity you represent are
+                *  legally bound to the AllBinary Open License Version 1 legal agreement.
+                *  
+                *  You may obtain the AllBinary Open License Version 1 legal agreement from
+                *  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+                *  
+                *  Created By: Travis Berthelot   
+        */
+
+/* Generated Code Do Not Modify */
+
+
+
+
+import { Object } from '../../../../../java/lang/Object.js';
+
+import { Exception } from '../../../../../java/lang/Exception.js';
+
+import { Source } from '../../../../../javax/xml/transform/Source.js';
+//not GWT import const Source
+
+import { TransformerException } from '../../../../../javax/xml/transform/TransformerException.js';
+//not GWT import const TransformerException
+
+import { URIResolver } from '../../../../../javax/xml/transform/URIResolver.js';
+//not GWT import const URIResolver
+
+import { StreamSource } from '../../../../../javax/xml/transform/stream/StreamSource.js';
+//not GWT import const StreamSource
+
+import { FREEBLISKET_PATH_GLOBALS } from '../../../../../org/allbinary/globals/FREEBLISKET_PATH_GLOBALS.js';
+//not GWT import const FREEBLISKET_PATH_GLOBALS
+
+import { URLGLOBALS } from '../../../../../org/allbinary/globals/URLGLOBALS.js';
+//not GWT import const URLGLOBALS
+
+//not plain js import { LogUtil } 
+const LogUtil: typeof import('../../../logic/communication/log/LogUtil.js').LogUtil = globalThis.org.allbinary.logic.communication.log.LogUtil;
+type LogUtil<T = any, U = any> = import('../../../logic/communication/log/LogUtil.js').LogUtil;
+
+import { CryptFileReader } from '../../../../../org/allbinary/logic/control/crypt/file/CryptFileReader.js';
+//not GWT import const CryptFileReader
+
+import { AbFilePath } from '../../../../../org/allbinary/logic/io/path/AbFilePath.js';
+//not GWT import const AbFilePath
+
+import { AbPath } from '../../../../../org/allbinary/logic/io/path/AbPath.js';
+//not GWT import const AbPath
+
+//not plain js import { AbPathData } 
+const AbPathData: typeof import('../../../logic/io/path/AbPathData.js').AbPathData = globalThis.org.allbinary.logic.io.path.AbPathData;
+type AbPathData<T = any, U = any> = import('../../../logic/io/path/AbPathData.js').AbPathData;
+
+//not plain js import { StringMaker } 
+const StringMaker: typeof import('../../../logic/string/StringMaker.js').StringMaker = globalThis.org.allbinary.logic.string.StringMaker;
+type StringMaker<T = any, U = any> = import('../../../logic/string/StringMaker.js').StringMaker;
+
+import { TransformInfoTemplateData } from '../../../../../org/allbinary/logic/visual/transform/info/template/TransformInfoTemplateData.js';
+//not GWT import const TransformInfoTemplateData
+
+import { LogConfigTypeFactory } from '../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.js';
+//not GWT import const LogConfigTypeFactory
+
+import { LogConfigTypes } from '../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypes.js';
+//not GWT import const LogConfigTypes
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+//Current folder imports from return types, extended types, and scope (deduplicated)
+import { URIResolverStrings } from './URIResolverStrings.js';
+//sameFolderImports - not GWT import - same folder const URIResolverStrings
+import { BasicUriResolver } from './BasicUriResolver.js';
+//sameFolderImports - not GWT import - same folder const BasicUriResolver
+
+export class CustomUriResolver
+    extends Object
+    implements URIResolver {
+
+
+    readonly logUtil: LogUtil = LogUtil.getInstance()!;
+
+    private readonly uriResolverStrings: URIResolverStrings = URIResolverStrings.getInstance()!;
+
+    private path: string;
+
+    private basicURIResolver: BasicUriResolver;
+
+    public constructor(path: string, basicURIResolver: BasicUriResolver){
+
+        super();
+        this.path= path;
+
+        this.basicURIResolver= basicURIResolver;
+
+    }
+
+
+    //@Throws(TransformerException.constructor)
+
+    public resolve(href: string, base: string): Source{
+
+        try { 
+            let stringBuffer: StringMaker = new StringMaker();;
+
+            stringBuffer!.append(this.path);
+
+            stringBuffer!.append(AbPathData.getInstance()!.SEPARATOR);
+
+            stringBuffer!.append(href);
+
+
+            let fileAbPath: AbPath = new AbFilePath(stringBuffer!.toString()) as AbPath;;
+
+
+            if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.XMLLOGGING)) {
+                stringBuffer!.delete(0, stringBuffer!.length());
+
+                stringBuffer!.append(this.uriResolverStrings!.ATTEMPT);
+
+                stringBuffer!.append(href);
+
+                stringBuffer!.append(this.uriResolverStrings!.BASE);
+
+                stringBuffer!.append(base);
+
+                stringBuffer!.append(this.uriResolverStrings!.NEW_PATH);
+
+                stringBuffer!.append(fileAbPath!.toString());
+
+                stringBuffer!.append(this.uriResolverStrings!.NOTE);
+
+                stringBuffer!.append(FREEBLISKET_PATH_GLOBALS.getInstance()!.XSLPATH);
+
+                stringBuffer!.append(this.uriResolverStrings!.URL_GLOBAL);
+
+                stringBuffer!.append(this.uriResolverStrings!.REQUIRED_EXTENSION);
+
+                stringBuffer!.append(this.basicURIResolver!.getExtension());
+
+
+            }
+
+
+
+
+            //if statement needs to be on the same line and ternary does not work the same way.
+            return new StreamSource(new CryptFileReader(TransformInfoTemplateData.getInstance()!.UNCRYPTED_EXTENSION, TransformInfoTemplateData.getInstance()!.ENCRYPTED_EXTENSION).getInputStream(fileAbPath));
+
+        }
+        catch (caught: any) {
+            if (caught instanceof TransformerException) {
+                const e = caught;
+
+
+
+
+                throw e;
+
+
+            }
+            else {
+                const e = caught;
+
+
+
+
+                throw new TransformerException(e);
+
+
+            }
+        }
+
+    }
+
+
+    public toString(): string{
+
+
+
+        //if statement needs to be on the same line and ternary does not work the same way.
+        return this.path;
+
+    }
+
+
+}
+

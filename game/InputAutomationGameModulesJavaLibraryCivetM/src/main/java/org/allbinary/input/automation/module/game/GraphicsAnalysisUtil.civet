@@ -1,0 +1,124 @@
+"civet esCompat"
+
+/*
+                * 
+                *  AllBinary Open License Version 1
+                *  Copyright (c) 2011 AllBinary
+                *  
+                *  By agreeing to this license you and any business entity you represent are
+                *  legally bound to the AllBinary Open License Version 1 legal agreement.
+                *  
+                *  You may obtain the AllBinary Open License Version 1 legal agreement from
+                *  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+                *  
+                *  Created By: Travis Berthelot  
+        */
+
+/* Generated Code Do Not Modify */
+
+
+
+
+import { Object } from '../../../../../../java/lang/Object.js';
+
+import { Exception } from '../../../../../../java/lang/Exception.js';
+
+import { Integer } from '../../../../../../java/lang/Integer.js';
+
+import { awt } from '../../../../../../java/awt.js';
+//not GWT import const awt
+
+import { BufferedImage } from '../../../../../../java/awt/image/BufferedImage.js';
+//not GWT import const BufferedImage
+
+import { ColorCacheFactory } from '../../../../../../org/allbinary/graphics/color/ColorCacheFactory.js';
+//not GWT import const ColorCacheFactory
+
+import { ColorCacheable } from '../../../../../../org/allbinary/graphics/color/ColorCacheable.js';
+//not GWT import const ColorCacheable
+
+import { AutomaticCacheInterface } from '../../../../../../org/allbinary/logic/util/cache/AutomaticCacheInterface.js';
+//not GWT import const AutomaticCacheInterface
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+//Current folder imports from return types, extended types, and scope (deduplicated)
+import { Color } from './Color.js';
+//sameFolderImports - not GWT import - same folder const Color
+
+export class GraphicsAnalysisUtil
+    extends Object {
+
+
+    private static readonly MAX: number = 122;
+
+    //@Throws(Exception.constructor)
+
+    public static getNominator(bufferedImage: BufferedImage, min_x: Integer, max_x: Integer, y: Integer): number{
+
+
+
+
+        for (
+            let index: number = max_x.intValue()!;index > min_x.intValue(); index -= 1) {
+
+            let colorInteger: Integer = Integer.valueOf(bufferedImage!.getRGB(index, y.intValue()))!;;
+
+
+            let automaticCacheInterface: AutomaticCacheInterface = ColorCacheFactory.getInstance()!;;
+
+
+            let colorCacheable: ColorCacheable = automaticCacheInterface!.get(colorInteger) as ColorCacheable;;
+
+
+            let color: Color = colorCacheable!.getColor()!;;
+
+
+            if(color.getRed() < GraphicsAnalysisUtil.MAX && color.getGreen() < GraphicsAnalysisUtil.MAX && color.getBlue() < GraphicsAnalysisUtil.MAX) {
+
+            }
+
+            else {
+
+
+
+                //if statement needs to be on the same line and ternary does not work the same way.
+                return index - min_x.intValue();
+
+
+            }
+
+        }
+
+
+
+
+        //if statement needs to be on the same line and ternary does not work the same way.
+        return 0;
+
+    }
+
+
+    private constructor(){
+
+        super();
+    }
+
+
+}
+

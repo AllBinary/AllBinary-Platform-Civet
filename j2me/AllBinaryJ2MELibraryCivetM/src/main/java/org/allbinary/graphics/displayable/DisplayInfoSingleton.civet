@@ -1,0 +1,924 @@
+"civet esCompat"
+
+/*
+                *  
+                *  AllBinary Open License Version 1 
+                *  Copyright (c) 2011 AllBinary 
+                *   
+                *  By agreeing to this license you and any business entity you represent are 
+                *  legally bound to the AllBinary Open License Version 1 legal agreement. 
+                *   
+                *  You may obtain the AllBinary Open License Version 1 legal agreement from 
+                *  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+                *   
+                *  Created By: Travis Berthelot    
+        */
+
+/* Generated Code Do Not Modify */
+
+
+
+
+import { Object } from '../../../../java/lang/Object.js';
+
+import { Exception } from '../../../../java/lang/Exception.js';
+
+import { Displayable } from '../../../../javax/microedition/lcdui/Displayable.js';
+//not GWT import const Displayable
+
+import { AndroidUtil } from '../../../../org/allbinary/AndroidUtil.js';
+//not GWT import const AndroidUtil
+
+import { Features } from '../../../../org/allbinary/game/configuration/feature/Features.js';
+//not GWT import const Features
+
+import { DisplayChangeEvent } from '../../../../org/allbinary/graphics/displayable/event/DisplayChangeEvent.js';
+//not GWT import const DisplayChangeEvent
+
+import { DisplayChangeEventHandler } from '../../../../org/allbinary/graphics/displayable/event/DisplayChangeEventHandler.js';
+//not GWT import const DisplayChangeEventHandler
+
+import { LastDisplayChangeEventHandler } from '../../../../org/allbinary/graphics/displayable/event/LastDisplayChangeEventHandler.js';
+//not GWT import const LastDisplayChangeEventHandler
+
+import { OpenGLFeatureFactory } from '../../../../org/allbinary/graphics/opengles/OpenGLFeatureFactory.js';
+//not GWT import const OpenGLFeatureFactory
+
+import { SWTJOGLProcessor } from '../../../../org/allbinary/graphics/threed/SWTJOGLProcessor.js';
+//not GWT import const SWTJOGLProcessor
+
+//not plain js import { LogUtil } 
+const LogUtil: typeof import('../../logic/communication/log/LogUtil.js').LogUtil = globalThis.org.allbinary.logic.communication.log.LogUtil;
+type LogUtil<T = any, U = any> = import('../../logic/communication/log/LogUtil.js').LogUtil;
+
+//not plain js import { PreLogUtil } 
+const PreLogUtil: typeof import('../../logic/communication/log/PreLogUtil.js').PreLogUtil = globalThis.org.allbinary.logic.communication.log.PreLogUtil;
+type PreLogUtil<T = any, U = any> = import('../../logic/communication/log/PreLogUtil.js').PreLogUtil;
+
+//not plain js import { StringMaker } 
+const StringMaker: typeof import('../../logic/string/StringMaker.js').StringMaker = globalThis.org.allbinary.logic.string.StringMaker;
+type StringMaker<T = any, U = any> = import('../../logic/string/StringMaker.js').StringMaker;
+
+import { GenericOperatingSystem } from '../../../../org/allbinary/logic/system/os/GenericOperatingSystem.js';
+//not GWT import const GenericOperatingSystem
+
+import { OperatingSystemFactory } from '../../../../org/allbinary/logic/system/os/OperatingSystemFactory.js';
+//not GWT import const OperatingSystemFactory
+
+//not plain js import { CommonLabels } 
+const CommonLabels: typeof import('../../string/CommonLabels.js').CommonLabels = globalThis.org.allbinary.string.CommonLabels;
+type CommonLabels<T = any, U = any> = import('../../string/CommonLabels.js').CommonLabels;
+
+//not plain js import { CommonSeps } 
+const CommonSeps: typeof import('../../string/CommonSeps.js').CommonSeps = globalThis.org.allbinary.string.CommonSeps;
+type CommonSeps<T = any, U = any> = import('../../string/CommonSeps.js').CommonSeps;
+
+//not plain js import { CommonStrings } 
+const CommonStrings: typeof import('../../string/CommonStrings.js').CommonStrings = globalThis.org.allbinary.string.CommonStrings;
+type CommonStrings<T = any, U = any> = import('../../string/CommonStrings.js').CommonStrings;
+
+//not plain js import { BasicArrayList } 
+const BasicArrayList: typeof import('../../util/BasicArrayList.js').BasicArrayList = globalThis.org.allbinary.util.BasicArrayList;
+type BasicArrayList<T = any, U = any> = import('../../util/BasicArrayList.js').BasicArrayList;
+
+//not plain js import { BasicArrayListD } 
+const BasicArrayListD: typeof import('../../util/BasicArrayListD.js').BasicArrayListD = globalThis.org.allbinary.util.BasicArrayListD;
+type BasicArrayListD<T = any, U = any> = import('../../util/BasicArrayListD.js').BasicArrayListD;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+//Current folder imports from return types, extended types, and scope (deduplicated)
+import { BaseScalable } from './BaseScalable.js';
+//sameFolderImports - not GWT import - same folder const BaseScalable
+import { ScalableListener } from './ScalableListener.js';
+//sameFolderImports - not GWT import - same folder const ScalableListener
+
+export class DisplayInfoSingleton
+    extends Object {
+
+
+    private static readonly SINGLETON: DisplayInfoSingleton = new DisplayInfoSingleton();
+
+    public static getInstance(): DisplayInfoSingleton{
+
+
+
+        //if statement needs to be on the same line and ternary does not work the same way.
+        return DisplayInfoSingleton.SINGLETON;
+
+    }
+
+
+    readonly logUtil: LogUtil = LogUtil.getInstance()!;
+
+    private readonly commonLabels: CommonLabels = CommonLabels.getInstance()!;
+
+    private readonly commonSeps: CommonSeps = CommonSeps.getInstance()!;
+
+    private readonly commonStrings: CommonStrings = CommonStrings.getInstance()!;
+
+    public readonly ORIENTATION: string = "ORIENTATION";
+
+    public readonly ADJUSTING_FOR_SCALING_IN_PORTRAIT: string = "Adjusting for Scaling in portrait display ratio: ";
+
+    public readonly ADJUSTING_FOR_SCALING_IN_LANDSCAPE: string = "Adjusting for Scaling in landscape display ratio: ";
+
+    private last: number[] = new Array(4).fill(0);
+
+    private lastHalf: number[] = new Array(4).fill(0);
+
+    private full: number[] = new Array(4).fill(0);
+
+    private top: number= 0;
+
+    private left: number= 0;
+
+    private xOffset: number= 0;
+
+    private yOffset: number= 0;
+
+    private scaleLargestTo: number= 0.0;
+
+    public readonly WIDTH: number = 0;
+
+    public readonly HEIGHT: number = 1;
+
+    public readonly CUSTOM_WIDTH: number = 2;
+
+    public readonly CUSTOM_HEIGHT: number = 3;
+
+    private scalableListener: BaseScalable = new BaseScalable();
+
+    private displayRatio: number= 0.0;
+
+    private ratio: number = 1.0;
+
+    private constructor(){
+
+        super();
+
+        let size: number = this.last.length;;
+
+
+
+
+
+        for (
+            let index: number = 0;index < size; index++) {
+            this.last[index]= 0;
+
+            this.lastHalf[index]= 0;
+
+            this.full[index]= 0;
+
+        }
+
+
+        if(AndroidUtil.isAndroid()) {
+            this.scaleLargestTo= 640;
+
+
+        }
+
+        else {
+            this.scaleLargestTo= 1080;
+
+
+        }
+
+    }
+
+
+    public getLastHalf(): number[]{
+
+
+
+        //if statement needs to be on the same line and ternary does not work the same way.
+        return this.lastHalf;
+
+    }
+
+
+    public getLast(): number[]{
+
+
+
+        //if statement needs to be on the same line and ternary does not work the same way.
+        return this.last;
+
+    }
+
+
+    public getFull(): number[]{
+
+
+
+        //if statement needs to be on the same line and ternary does not work the same way.
+        return this.full;
+
+    }
+
+
+    public getScaleLargestTo(): number{
+
+
+
+        //if statement needs to be on the same line and ternary does not work the same way.
+        return this.scaleLargestTo;
+
+    }
+
+
+    public setScaleLargestTo(scaleLargestTo: number){
+        this.scaleLargestTo= scaleLargestTo;
+
+    }
+
+
+    private readonly SET_LAST_SIZE_METHOD_NAME: string = "setLastSize";
+
+    private readonly FULL_WIDTH: string = " FullWidth: ";
+
+    private readonly FULL_HEIGHT: string = " FullHeight: ";
+
+    private readonly LAST_WIDTH: string = "LastWidth: ";
+
+    private readonly LAST_HEIGHT: string = " LastHeight: ";
+
+    private readonly PORTRAIT: string = "Portrait";
+
+    private readonly LANDSCAPE: string = "Landscape";
+
+    public setLastSize(aLastWidth: number, aLastHeight: number, reason: string){
+
+        if(this.full[this.WIDTH] != aLastWidth || this.full[this.HEIGHT] != aLastHeight) {
+            this.setLastSizeForce(aLastWidth, aLastHeight, reason);
+
+
+        }
+
+    }
+
+
+    setLastSizeForce(aLastWidth: number, aLastHeight: number, reason: string){
+
+        let stringMaker: StringMaker = new StringMaker();;
+
+        this.logUtil!.putF(stringMaker!.append(CommonLabels.getInstance()!.START_LABEL)!.append(reason)!.toString(), this, this.SET_LAST_SIZE_METHOD_NAME);
+
+
+        let aFullWidth: number = aLastWidth;;
+
+
+        let aFullHeight: number = aLastHeight;;
+
+        stringMaker!.delete(0, stringMaker!.length());
+
+        this.logUtil!.putF(stringMaker!.append(this.FULL_WIDTH)!.appendint(aFullWidth)!.append(this.FULL_HEIGHT)!.appendint(aFullHeight)!.append(this.toString())!.toString(), this, this.SET_LAST_SIZE_METHOD_NAME);
+
+
+        let operatingSystemInterface: GenericOperatingSystem = OperatingSystemFactory.getInstance()!.getOperatingSystemInstance()!;;
+
+
+        if(operatingSystemInterface!.isOverScan()) {
+            aLastWidth= aLastWidth * operatingSystemInterface!.getOverScanXPercent() / 100;
+
+            aLastHeight= aLastHeight * operatingSystemInterface!.getOverScanYPercent() / 100;
+
+
+        }
+
+
+        if(operatingSystemInterface!.isScalable()) {
+
+            if(this.isPortraitWH(aLastWidth, aLastHeight)) {
+
+                if(aLastHeight > this.scaleLargestTo) {
+                    this.displayRatio= this.scaleLargestTo / aLastHeight;
+
+                    this.ratio= aLastHeight / this.scaleLargestTo;
+
+                    stringMaker!.delete(0, stringMaker!.length());
+
+                    this.logUtil!.putF(stringMaker!.append(this.ADJUSTING_FOR_SCALING_IN_PORTRAIT)!.appendfloat(this.displayRatio)!.toString(), this, this.SET_LAST_SIZE_METHOD_NAME);
+
+                    aLastWidth= globalThis.Math.trunc((aLastWidth * this.displayRatio));
+
+                    aLastHeight= globalThis.Math.trunc((aLastHeight * this.displayRatio));
+
+                    this.scalableListener!.scale(this.ratio);
+
+
+                }
+
+                else {
+                    this.ratio= 1.0;
+
+                    this.scalableListener!.scale(this.ratio);
+
+
+                }
+
+
+            }
+
+            else {
+
+                if(aLastWidth > this.scaleLargestTo) {
+                    this.displayRatio= this.scaleLargestTo / aLastWidth;
+
+                    this.ratio= aLastWidth / this.scaleLargestTo;
+
+                    stringMaker!.delete(0, stringMaker!.length());
+
+                    this.logUtil!.putF(stringMaker!.append(this.ADJUSTING_FOR_SCALING_IN_LANDSCAPE)!.appendfloat(this.displayRatio)!.toString(), this, this.SET_LAST_SIZE_METHOD_NAME);
+
+                    aLastWidth= globalThis.Math.trunc((aLastWidth * this.displayRatio));
+
+                    aLastHeight= globalThis.Math.trunc((aLastHeight * this.displayRatio));
+
+                    this.scalableListener!.scale(this.ratio);
+
+
+                }
+
+                else {
+                    this.ratio= 1.0;
+
+                    this.scalableListener!.scale(this.ratio);
+
+
+                }
+
+
+            }
+
+
+        }
+
+        stringMaker!.delete(0, stringMaker!.length());
+
+        this.logUtil!.putF(stringMaker!.append(this.LAST_WIDTH)!.appendint(aLastWidth)!.append(this.LAST_HEIGHT)!.appendint(aLastHeight)!.toString(), this, this.SET_LAST_SIZE_METHOD_NAME);
+
+        this.xOffset= aFullWidth - aLastWidth;
+
+        this.yOffset= aFullHeight - aLastHeight;
+
+        this.left= this.scalableListener!.getLeft(this.xOffset);
+
+        this.top= this.scalableListener!.getTop(this.yOffset);
+
+        this.full[this.WIDTH]= aFullWidth;
+
+        this.full[this.HEIGHT]= aFullHeight;
+
+        this.last[this.WIDTH]= aLastWidth;
+
+        this.lastHalf[this.WIDTH]= (this.last[this.WIDTH]>>1);
+
+        this.last[this.HEIGHT]= aLastHeight;
+
+        this.lastHalf[this.HEIGHT]= (this.last[this.HEIGHT]>>1);
+
+        SWTJOGLProcessor.getInstance()!.setCustom(aLastWidth, aLastHeight, this.ratio);
+
+        this.add(this.SET_LAST_SIZE_METHOD_NAME);
+
+    }
+
+
+    public isPortraitWH(lastWidth: number, lastHeight: number): boolean{
+
+        if(lastHeight > lastWidth) {
+
+
+
+            //if statement needs to be on the same line and ternary does not work the same way.
+            return true;
+
+
+        }
+
+        else {
+
+
+
+            //if statement needs to be on the same line and ternary does not work the same way.
+            return false;
+
+
+        }
+
+    }
+
+
+    public isPortrait(): boolean{
+
+
+
+        //if statement needs to be on the same line and ternary does not work the same way.
+        return this.isPortraitWH(this.last[this.WIDTH]!, this.last[this.HEIGHT]!);;
+
+    }
+
+
+    public readonly displayChangeEvent: DisplayChangeEvent = new DisplayChangeEvent(this);
+
+    private readonly FIRE_METHOD_NAME: string = "fire";
+
+    private readonly REASON: string = "reason: ";
+
+    private readonly UPDATE_FROM_ORIENTATION_CHANGE: string = "Updating from Orientation Change ";
+
+    private readonly list: BasicArrayList = new BasicArrayListD();
+
+    public add(reason: string){
+
+        let stringMaker: StringMaker = new StringMaker();;
+
+        this.logUtil!.putF(stringMaker!.append(this.REASON)!.append(reason)!.toString(), this, this.FIRE_METHOD_NAME);
+
+        stringMaker!.delete(0, stringMaker!.length());
+
+        this.logUtil!.putF(this.toStringAppend(stringMaker), this, this.FIRE_METHOD_NAME);
+
+        this.list.add(reason);
+
+    }
+
+
+    public process(){
+
+        try { 
+            if(this.list.size() > 0) {
+                this.processForced();
+
+
+            }
+
+            this.list.clear();
+
+        }
+        catch (caught: any) {
+            {
+                const e = caught;
+
+                PreLogUtil.putOE(this.commonStrings!.EXCEPTION, this, this.FIRE_METHOD_NAME, e);
+
+
+            }
+        }
+
+    }
+
+
+    public processForced(){
+
+        try { 
+            let swtJOGLProcessor: SWTJOGLProcessor = SWTJOGLProcessor.getInstance()!;;
+
+            swtJOGLProcessor!.clear();
+
+            DisplayChangeEventHandler.getInstance()!.fireEvent(this.displayChangeEvent);
+
+            LastDisplayChangeEventHandler.getInstance()!.fireEvent(this.displayChangeEvent);
+
+            swtJOGLProcessor!.onSurfaceChanged();
+
+        }
+        catch (caught: any) {
+            {
+                const e = caught;
+
+                PreLogUtil.putOE(this.commonStrings!.EXCEPTION, this, this.FIRE_METHOD_NAME, e);
+
+
+            }
+        }
+
+    }
+
+
+    public update(displayable: Displayable, reason: string){
+
+        let aLastWidth: number = displayable.getWidth()!;;
+
+
+        let aLastHeight: number = displayable.getHeight()!;;
+
+
+        let aFullWidth: number = aLastWidth;;
+
+
+        let aFullHeight: number = aLastHeight;;
+
+
+        let stringMaker: StringMaker = new StringMaker();;
+
+        this.logUtil!.putF(stringMaker!.append(CommonLabels.getInstance()!.START_LABEL)!.append(reason)!.append(this.LAST_WIDTH)!.appendint(aLastWidth)!.append(this.LAST_HEIGHT)!.appendint(aLastHeight)!.append(this.commonSeps!.SPACE)!.append(this.toString())!.toString(), this, this.commonStrings!.UPDATE);
+
+
+        if(aLastWidth > 0 && aLastHeight > 0) {
+
+            let features: Features = Features.getInstance()!;;
+
+
+            let openGLFeatureFactory: OpenGLFeatureFactory = OpenGLFeatureFactory.getInstance()!;;
+
+
+            if(!features.isDefault(openGLFeatureFactory!.OPENGL) || this.last[this.WIDTH] != aLastWidth || this.last[this.HEIGHT] != aLastHeight) {
+                stringMaker!.delete(0, stringMaker!.length());
+
+                this.logUtil!.putF(stringMaker!.append(this.UPDATE_FROM_ORIENTATION_CHANGE)!.toString(), this, this.commonStrings!.UPDATE);
+
+
+                let operatingSystemInterface: GenericOperatingSystem = OperatingSystemFactory.getInstance()!.getOperatingSystemInstance()!;;
+
+
+                if(operatingSystemInterface!.isOverScan()) {
+                    aLastWidth= aLastWidth * operatingSystemInterface!.getOverScanXPercent() / 100;
+
+                    aLastHeight= aLastHeight * operatingSystemInterface!.getOverScanYPercent() / 100;
+
+
+                }
+
+
+                if(operatingSystemInterface!.isScalable()) {
+
+                    if(this.isPortraitWH(aLastWidth, aLastHeight)) {
+
+                        if(aLastHeight > this.scaleLargestTo) {
+                            this.displayRatio= this.scaleLargestTo / aLastHeight;
+
+                            this.ratio= aLastHeight / this.scaleLargestTo;
+
+                            stringMaker!.delete(0, stringMaker!.length());
+
+                            this.logUtil!.putF(stringMaker!.append(this.ADJUSTING_FOR_SCALING_IN_PORTRAIT)!.appendfloat(this.displayRatio)!.toString(), this, this.commonStrings!.UPDATE);
+
+                            aLastWidth= globalThis.Math.trunc((aLastWidth * this.displayRatio));
+
+                            aLastHeight= globalThis.Math.trunc((aLastHeight * this.displayRatio));
+
+                            this.scalableListener!.scale(this.ratio);
+
+
+                        }
+
+                        else {
+                            this.ratio= 1.0;
+
+                            this.scalableListener!.scale(this.ratio);
+
+
+                        }
+
+
+                    }
+
+                    else {
+
+                        if(aLastWidth > this.scaleLargestTo) {
+                            this.displayRatio= this.scaleLargestTo / aLastWidth;
+
+                            this.ratio= aLastWidth / this.scaleLargestTo;
+
+                            stringMaker!.delete(0, stringMaker!.length());
+
+                            this.logUtil!.putF(stringMaker!.append(this.ADJUSTING_FOR_SCALING_IN_LANDSCAPE)!.appendfloat(this.displayRatio)!.toString(), this, this.commonStrings!.UPDATE);
+
+                            aLastWidth= globalThis.Math.trunc((aLastWidth * this.displayRatio));
+
+                            aLastHeight= globalThis.Math.trunc((aLastHeight * this.displayRatio));
+
+                            this.scalableListener!.scale(this.ratio);
+
+
+                        }
+
+                        else {
+                            this.ratio= 1.0;
+
+                            this.scalableListener!.scale(this.ratio);
+
+
+                        }
+
+
+                    }
+
+
+                }
+
+                stringMaker!.delete(0, stringMaker!.length());
+
+                this.logUtil!.putF(stringMaker!.append(this.UPDATE_FROM_ORIENTATION_CHANGE)!.append(this.LAST_WIDTH)!.appendint(aLastWidth)!.append(this.LAST_HEIGHT)!.appendint(aLastHeight)!.toString(), this, this.commonStrings!.UPDATE);
+
+                this.xOffset= aFullWidth - aLastWidth;
+
+                this.yOffset= aFullHeight - aLastHeight;
+
+                this.left= this.scalableListener!.getLeft(this.xOffset);
+
+                this.top= this.scalableListener!.getTop(this.yOffset);
+
+                this.full[this.WIDTH]= aFullWidth;
+
+                this.full[this.HEIGHT]= aFullHeight;
+
+                this.last[this.WIDTH]= aLastWidth;
+
+                this.lastHalf[this.WIDTH]= (this.last[this.WIDTH]>>1);
+
+                this.last[this.HEIGHT]= aLastHeight;
+
+                this.lastHalf[this.HEIGHT]= (this.last[this.HEIGHT]>>1);
+
+                SWTJOGLProcessor.getInstance()!.setCustom(aLastWidth, aLastHeight, this.ratio);
+
+                this.add(this.commonStrings!.UPDATE);
+
+
+            }
+
+
+        }
+
+    }
+
+
+    private readonly DISPLAY_INFO: string = "Display Info: ";
+
+    private readonly FULL: string = "full";
+
+    private readonly LAST: string = "last";
+
+    private readonly LAST_HALF: string = "lastHalf";
+
+    public toString(): string{
+
+        let stringBuffer: StringMaker = new StringMaker();;
+
+
+
+
+        //if statement needs to be on the same line and ternary does not work the same way.
+        return this.toStringAppend(stringBuffer);;
+
+    }
+
+
+    public toStringAppend(stringBuffer: StringMaker): string{
+        stringBuffer!.append(this.DISPLAY_INFO);
+
+        stringBuffer!.append(this.FULL);
+
+        stringBuffer!.append(this.commonLabels!.WIDTH_LABEL);
+
+        stringBuffer!.appendint(this.full[this.WIDTH]!);
+
+        stringBuffer!.append(this.commonSeps!.SPACE);
+
+        stringBuffer!.append(this.FULL);
+
+        stringBuffer!.append(this.commonLabels!.HEIGHT_LABEL);
+
+        stringBuffer!.appendint(this.full[this.HEIGHT]!);
+
+        stringBuffer!.append(this.commonSeps!.SPACE);
+
+        stringBuffer!.append(this.LAST);
+
+        stringBuffer!.append(this.commonLabels!.WIDTH_LABEL);
+
+        stringBuffer!.appendint(this.last[this.WIDTH]!);
+
+        stringBuffer!.append(this.commonSeps!.SPACE);
+
+        stringBuffer!.append(this.LAST);
+
+        stringBuffer!.append(this.commonLabels!.HEIGHT_LABEL);
+
+        stringBuffer!.appendint(this.last[this.HEIGHT]!);
+
+        stringBuffer!.append(this.commonSeps!.SPACE);
+
+        stringBuffer!.append(this.LAST_HALF);
+
+        stringBuffer!.append(this.commonLabels!.WIDTH_LABEL);
+
+        stringBuffer!.appendint(this.lastHalf[this.WIDTH]!);
+
+        stringBuffer!.append(this.commonSeps!.SPACE);
+
+        stringBuffer!.append(this.LAST_HALF);
+
+        stringBuffer!.append(this.commonLabels!.HEIGHT_LABEL);
+
+        stringBuffer!.appendint(this.lastHalf[this.HEIGHT]!);
+
+        stringBuffer!.append(this.commonSeps!.SPACE);
+
+        stringBuffer!.append((this.isPortrait() ? this.PORTRAIT : this.LANDSCAPE));
+
+
+
+
+        //if statement needs to be on the same line and ternary does not work the same way.
+        return stringBuffer!.toString();;
+
+    }
+
+
+    public getTop(): number{
+
+
+
+        //if statement needs to be on the same line and ternary does not work the same way.
+        return this.top;
+
+    }
+
+
+    public getLeft(): number{
+
+
+
+        //if statement needs to be on the same line and ternary does not work the same way.
+        return this.left;
+
+    }
+
+
+    public getLastWidth(): number{
+
+
+
+        //if statement needs to be on the same line and ternary does not work the same way.
+        return this.last[this.WIDTH]!;
+
+    }
+
+
+    public getLastHeight(): number{
+
+
+
+        //if statement needs to be on the same line and ternary does not work the same way.
+        return this.last[this.HEIGHT]!;
+
+    }
+
+
+    public getLastHalfWidth(): number{
+
+
+
+        //if statement needs to be on the same line and ternary does not work the same way.
+        return this.lastHalf[this.WIDTH]!;
+
+    }
+
+
+    public getLastHalfHeight(): number{
+
+
+
+        //if statement needs to be on the same line and ternary does not work the same way.
+        return this.lastHalf[this.HEIGHT]!;
+
+    }
+
+
+    public getCustomLastWidth(): number{
+
+
+
+        //if statement needs to be on the same line and ternary does not work the same way.
+        return this.last[this.CUSTOM_WIDTH]!;
+
+    }
+
+
+    public getCustomLastHeight(): number{
+
+
+
+        //if statement needs to be on the same line and ternary does not work the same way.
+        return this.last[this.CUSTOM_HEIGHT]!;
+
+    }
+
+
+    public getRawLastWidth(): number{
+
+
+
+        //if statement needs to be on the same line and ternary does not work the same way.
+        return this.last[this.WIDTH]!;
+
+    }
+
+
+    public getRawLastHeight(): number{
+
+
+
+        //if statement needs to be on the same line and ternary does not work the same way.
+        return this.last[this.HEIGHT]!;
+
+    }
+
+
+    public setCustom(width: number, height: number){
+        this.last[this.CUSTOM_WIDTH]= width;
+
+        this.lastHalf[this.CUSTOM_WIDTH]= (this.last[this.CUSTOM_WIDTH]>>1);
+
+        this.last[this.CUSTOM_HEIGHT]= height;
+
+        this.lastHalf[this.CUSTOM_HEIGHT]= (this.last[this.CUSTOM_HEIGHT]>>1);
+
+    }
+
+
+    public setScalableListener(scalableListener: BaseScalable){
+        this.scalableListener= scalableListener;
+
+    }
+
+
+    public getScalableListener(): ScalableListener{
+
+
+
+        //if statement needs to be on the same line and ternary does not work the same way.
+        return this.scalableListener;
+
+    }
+
+
+    public getRatio(): number{
+
+
+
+        //if statement needs to be on the same line and ternary does not work the same way.
+        return this.ratio;
+
+    }
+
+
+    public getDisplayRatio(): number{
+
+
+
+        //if statement needs to be on the same line and ternary does not work the same way.
+        return this.displayRatio;
+
+    }
+
+
+    public setOffset(left: number, top: number){
+        this.left= left;
+
+    }
+
+
+    public getxOffset(): number{
+
+
+
+        //if statement needs to be on the same line and ternary does not work the same way.
+        return this.xOffset;
+
+    }
+
+
+    public getyOffset(): number{
+
+
+
+        //if statement needs to be on the same line and ternary does not work the same way.
+        return this.yOffset;
+
+    }
+
+
+}
+

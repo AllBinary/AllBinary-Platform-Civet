@@ -1,0 +1,197 @@
+"civet esCompat"
+
+/*
+                * 
+                *  AllBinary Open License Version 1
+                *  Copyright (c) 2011 AllBinary
+                *  
+                *  By agreeing to this license you and any business entity you represent are
+                *  legally bound to the AllBinary Open License Version 1 legal agreement.
+                *  
+                *  You may obtain the AllBinary Open License Version 1 legal agreement from
+                *  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+                *  
+                *  Created By: Travis Berthelot  
+        */
+
+/* Generated Code Do Not Modify */
+
+
+
+
+import { Object } from '../../../java/lang/Object.js';
+
+
+
+
+//not plain js import { StringMaker } 
+const StringMaker: typeof import('../logic/string/StringMaker.js').StringMaker = globalThis.org.allbinary.logic.string.StringMaker;
+type StringMaker<T = any, U = any> = import('../logic/string/StringMaker.js').StringMaker;
+
+//not plain js import { PositionStrings } 
+const PositionStrings: typeof import('../math/PositionStrings.js').PositionStrings = globalThis.org.allbinary.math.PositionStrings;
+type PositionStrings<T = any, U = any> = import('../math/PositionStrings.js').PositionStrings;
+
+//not plain js import { CommonSeps } 
+const CommonSeps: typeof import('../string/CommonSeps.js').CommonSeps = globalThis.org.allbinary.string.CommonSeps;
+type CommonSeps<T = any, U = any> = import('../string/CommonSeps.js').CommonSeps;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+//Current folder imports from return types, extended types, and scope (deduplicated)
+
+export class GPoint
+    extends Object {
+
+
+    public static getInstance(point: GPoint): GPoint{
+
+
+
+        //if statement needs to be on the same line and ternary does not work the same way.
+        return new GPoint(point.getX(), point.getY(), point.getZ());
+
+    }
+
+
+    private static readonly POINT_LABEL: string = "Point: ";
+
+    public static toStringStatic(x: number, y: number, z: number): string{
+
+        let stringBuffer: StringMaker = new StringMaker();;
+
+
+        let positionStrings: PositionStrings = PositionStrings.getInstance()!;;
+
+        stringBuffer!.append(GPoint.POINT_LABEL);
+
+        stringBuffer!.append(positionStrings!.X_LABEL);
+
+        stringBuffer!.appendint(x);
+
+        stringBuffer!.append(CommonSeps.getInstance()!.SPACE);
+
+        stringBuffer!.append(positionStrings!.Y_LABEL);
+
+        stringBuffer!.appendint(y);
+
+        stringBuffer!.append(CommonSeps.getInstance()!.SPACE);
+
+        stringBuffer!.append(positionStrings!.Z_LABEL);
+
+        stringBuffer!.appendint(z);
+
+
+
+
+        //if statement needs to be on the same line and ternary does not work the same way.
+        return stringBuffer!.toString();;
+
+    }
+
+
+    private readonly x: number;
+
+    private readonly y: number;
+
+    private readonly z: number;
+
+    public constructor(x: number, y: number, z: number){
+
+        super();
+        this.x= x;
+
+        this.y= y;
+
+        this.z= z;
+
+    }
+
+
+    public getX(): number{
+
+
+
+        //if statement needs to be on the same line and ternary does not work the same way.
+        return this.x;
+
+    }
+
+
+    public getY(): number{
+
+
+
+        //if statement needs to be on the same line and ternary does not work the same way.
+        return this.y;
+
+    }
+
+
+    public getZ(): number{
+
+
+
+        //if statement needs to be on the same line and ternary does not work the same way.
+        return this.z;
+
+    }
+
+
+    public getRawX(): number{
+
+
+
+        //if statement needs to be on the same line and ternary does not work the same way.
+        return this.x;
+
+    }
+
+
+    public getRawY(): number{
+
+
+
+        //if statement needs to be on the same line and ternary does not work the same way.
+        return this.y;
+
+    }
+
+
+    public getRawZ(): number{
+
+
+
+        //if statement needs to be on the same line and ternary does not work the same way.
+        return this.z;
+
+    }
+
+
+    public toString(): string{
+
+
+
+        //if statement needs to be on the same line and ternary does not work the same way.
+        return GPoint.toStringStatic(this.getX(), this.getY(), this.getZ());;
+
+    }
+
+
+}
+

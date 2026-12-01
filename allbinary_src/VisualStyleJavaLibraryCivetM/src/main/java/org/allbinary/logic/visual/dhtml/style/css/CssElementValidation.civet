@@ -1,0 +1,202 @@
+"civet esCompat"
+
+/*
+                * 
+                *  AllBinary Open License Version 1
+                *  Copyright (c) 2011 AllBinary
+                *  
+                *  By agreeing to this license you and any business entity you represent are
+                *  legally bound to the AllBinary Open License Version 1 legal agreement.
+                *  
+                *  You may obtain the AllBinary Open License Version 1 legal agreement from
+                *  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+                *  
+                *  Created By: Travis Berthelot  
+        */
+
+/* Generated Code Do Not Modify */
+
+
+
+
+import { Exception } from '../../../../../../../java/lang/Exception.js';
+
+//not plain js import { LogUtil } 
+const LogUtil: typeof import('../../../../communication/log/LogUtil.js').LogUtil = globalThis.org.allbinary.logic.communication.log.LogUtil;
+type LogUtil<T = any, U = any> = import('../../../../communication/log/LogUtil.js').LogUtil;
+
+import { ValidationInterface } from '../../../../../../../org/allbinary/logic/control/validate/ValidationInterface.js';
+//not GWT import const ValidationInterface
+
+//not plain js import { StringMaker } 
+const StringMaker: typeof import('../../../../string/StringMaker.js').StringMaker = globalThis.org.allbinary.logic.string.StringMaker;
+type StringMaker<T = any, U = any> = import('../../../../string/StringMaker.js').StringMaker;
+
+import { Document } from '../../../../../../../org/w3c/dom/Document.js';
+//not GWT import const Document
+
+import { Node } from '../../../../../../../org/w3c/dom/Node.js';
+//not GWT import const Node
+
+import { LogConfigTypeFactory } from '../../../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.js';
+//not GWT import const LogConfigTypeFactory
+
+import { LogConfigTypes } from '../../../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypes.js';
+//not GWT import const LogConfigTypes
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+//Current folder imports from return types, extended types, and scope (deduplicated)
+import { CssElementView } from './CssElementView.js';
+//sameFolderImports - not GWT import - same folder const CssElementView
+
+export class CssElementValidation extends CssElementView implements ValidationInterface {
+
+
+    readonly logUtil: LogUtil = LogUtil.getInstance()!;
+
+    public constructor(){
+        super();
+
+
+        //For kotlin this is before the body of the constructor.
+
+    }
+
+
+    public constructor(node: Node){
+        super(node);
+
+
+        //For kotlin this is before the body of the constructor.
+
+    }
+
+
+    public isValid(): Boolean{
+
+        try { 
+            let valid: Boolean = Boolean.TRUE;;
+
+
+            if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.VIEW)) {
+                this.logUtil!.putF("CssElementValidation", this, this.commonStrings!.IS_VALID);
+
+
+            }
+
+
+            if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.VIEW)) {
+                this.logUtil!.putF("CssElementValidation: " + valid, this, this.commonStrings!.IS_VALID);
+
+
+            }
+
+
+
+
+            //if statement needs to be on the same line and ternary does not work the same way.
+            return valid;
+
+        }
+        catch (caught: any) {
+            {
+                const e = caught;
+
+
+                if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.VIEWERROR)) {
+                    this.logUtil!.put("Failed to validate data", this, this.commonStrings!.IS_VALID, e);
+
+
+                }
+
+
+
+
+                //if statement needs to be on the same line and ternary does not work the same way.
+                return false;
+
+
+            }
+        }
+
+    }
+
+
+    public validationInfo(): string{
+
+        try { 
+            let stringBuffer: StringMaker = new StringMaker();;
+
+            stringBuffer!.append(this.getValue());
+
+            stringBuffer!.append(" Css Style is not valid.");
+
+
+
+
+            //if statement needs to be on the same line and ternary does not work the same way.
+            return stringBuffer!.toString();;
+
+        }
+        catch (caught: any) {
+            {
+                const e = caught;
+
+
+                if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.VIEWERROR)) {
+                    this.logUtil!.put("Failed to generate validation info error", this, "validationInfo()", e);
+
+
+                }
+
+
+
+
+                //if statement needs to be on the same line and ternary does not work the same way.
+                return "Error Validating Data";
+
+
+            }
+        }
+
+    }
+
+
+    public toValidationInfoDoc(): Document{
+
+
+
+        //if statement needs to be on the same line and ternary does not work the same way.
+        return null;
+
+    }
+
+
+    public toValidationInfoNode(document: Document): Node{
+
+
+
+        //if statement needs to be on the same line and ternary does not work the same way.
+        return null;
+
+    }
+
+
+}
+

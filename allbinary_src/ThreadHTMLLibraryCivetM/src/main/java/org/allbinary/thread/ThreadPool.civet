@@ -1,0 +1,392 @@
+"civet esCompat"
+
+/*
+                * 
+                *  AllBinary Open License Version 1
+                *  Copyright (c) 2011 AllBinary
+                *  
+                *  By agreeing to this license you and any business entity you represent are
+                *  legally bound to the AllBinary Open License Version 1 legal agreement.
+                *  
+                *  You may obtain the AllBinary Open License Version 1 legal agreement from
+                *  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+                *  
+                *  Created By: Travis Berthelot  
+        */
+
+/* Generated Code Do Not Modify */
+
+
+
+
+import { Object } from '../../../java/lang/Object.js';
+
+import { Exception } from '../../../java/lang/Exception.js';
+
+import { InterruptedException } from '../../../java/lang/InterruptedException.js';
+
+import { Runnable } from '../../../java/lang/Runnable.js';
+
+//not plain js import { LogUtil } 
+const LogUtil: typeof import('../logic/communication/log/LogUtil.js').LogUtil = globalThis.org.allbinary.logic.communication.log.LogUtil;
+type LogUtil<T = any, U = any> = import('../logic/communication/log/LogUtil.js').LogUtil;
+
+//not plain js import { CommonStrings } 
+const CommonStrings: typeof import('../string/CommonStrings.js').CommonStrings = globalThis.org.allbinary.string.CommonStrings;
+type CommonStrings<T = any, U = any> = import('../string/CommonStrings.js').CommonStrings;
+
+//not plain js import { BasicArrayList } 
+const BasicArrayList: typeof import('../util/BasicArrayList.js').BasicArrayList = globalThis.org.allbinary.util.BasicArrayList;
+type BasicArrayList<T = any, U = any> = import('../util/BasicArrayList.js').BasicArrayList;
+
+//not plain js import { BasicArrayListD } 
+const BasicArrayListD: typeof import('../util/BasicArrayListD.js').BasicArrayListD = globalThis.org.allbinary.util.BasicArrayListD;
+type BasicArrayListD<T = any, U = any> = import('../util/BasicArrayListD.js').BasicArrayListD;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+//Current folder imports from return types, extended types, and scope (deduplicated)
+//not plain js - same folder import { NullRunnable } 
+const NullRunnable: typeof import('./NullRunnable.js').NullRunnable = globalThis.org.allbinary.thread.NullRunnable;
+type NullRunnable<T = any, U = any> = import('./NullRunnable.js').NullRunnable;
+import { ThreadPoolStrings } from './ThreadPoolStrings.js';
+//sameFolderImports - not GWT import - same folder const ThreadPoolStrings
+import { ThreadObjectUtil } from './ThreadObjectUtil.js';
+//sameFolderImports - not GWT import - same folder const ThreadObjectUtil
+import { PriorityRunnable } from './PriorityRunnable.js';
+//sameFolderImports - not GWT import - same folder const PriorityRunnable
+
+export class ThreadPool
+    extends Object {
+
+
+    public static readonly NORMAL_PRIORITY: number = 5;
+
+    readonly logUtil: LogUtil = LogUtil.getInstance()!;
+
+    readonly commonStrings: CommonStrings = CommonStrings.getInstance()!;
+
+    readonly NULL_RUNNABLE: NullRunnable = NullRunnable.getInstance()!;
+
+    readonly threadPoolStrings: ThreadPoolStrings = ThreadPoolStrings.getInstance()!;
+
+    readonly threadObjectUtil: ThreadObjectUtil = ThreadObjectUtil.getInstance()!;
+
+    private isAlive: boolean= false;
+
+    private taskQueue: BasicArrayList = new BasicArrayListD();
+
+    private numThreads: number= 0;
+
+    private runningTask: boolean= false;
+
+    public constructor(poolName: string, numThreads: number, priority: number){
+
+        super();
+    }
+
+
+    private currentPriorityRunnable: PriorityRunnable = this.threadObjectUtil!.NULL_PRIORITY_RUNNABLE;
+
+    //@Throws(Exception.constructor)
+
+    public runAPriorityTask(){
+
+        if(!this.currentPriorityRunnable!.isDone()) {
+            this.currentPriorityRunnable!.run();
+
+
+        }
+
+        else {
+
+            let runnable: Runnable = this.getTask()!;;
+
+
+            if(runnable == this.NULL_RUNNABLE) {
+
+
+
+                //if statement needs to be on the same line and ternary does not work the same way.
+                return ;
+
+
+            }
+
+            this.currentPriorityRunnable= runnable as PriorityRunnable;
+
+
+            if(!(this.currentPriorityRunnable == this.threadObjectUtil!.NULL_PRIORITY_RUNNABLE)) {
+                this.currentPriorityRunnable!.reset();
+
+                this.currentPriorityRunnable!.run();
+
+
+            }
+
+
+        }
+
+    }
+
+
+    //@Throws(Exception.constructor)
+
+    public runATask(){
+
+        let runnable: Runnable = this.getTask()!;;
+
+
+        if(runnable != 
+            null
+        ) {
+            runnable.run();
+
+
+        }
+
+    }
+
+
+    public init(){
+
+        if(!this.isAlive) {
+            this.isAlive= true;
+
+            this.taskQueue= new BasicArrayListD();
+
+
+        }
+
+    }
+
+    //@Synchronized //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
+
+    public runTaskWithPriority(task: PriorityRunnable){
+
+        if(!this.isAlive) {
+            this.init();
+
+
+        }
+
+
+        if(task != 
+            null
+        ) {
+
+            let size: number = this.taskQueue!.size()!;;
+
+
+            let runnable: PriorityRunnable;;
+
+
+            let lowerPriorityRunnable: PriorityRunnable = this.threadObjectUtil!.NULL_PRIORITY_RUNNABLE;;
+
+
+
+
+
+            for (
+                let index: number = 0;index < size; index++) {
+                runnable= this.taskQueue!.get(index) as PriorityRunnable;
+
+
+                if(runnable.getPriority() > task.getPriority()) {
+                    lowerPriorityRunnable= runnable;
+
+                    break;
+
+
+
+                }
+
+            }
+
+
+            if(lowerPriorityRunnable == this.threadObjectUtil!.NULL_PRIORITY_RUNNABLE) {
+                this.taskQueue!.add(task);
+
+
+            }
+
+            else {
+
+                let index: number = this.taskQueue!.indexOf(lowerPriorityRunnable)!;;
+
+                this.taskQueue!.addAt(index, task);
+
+
+            }
+
+
+        }
+
+    }
+
+    //@Synchronized //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
+
+    public runTask(task: Runnable){
+
+        if(!this.isAlive) {
+            this.init();
+
+
+        }
+
+
+        if(task != 
+            null
+        ) {
+            this.taskQueue!.add(task);
+
+
+        }
+
+    }
+
+
+    //@Throws(InterruptedException.constructor)
+    //@Synchronized //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
+
+    getTask(): Runnable{
+
+        if(this.taskQueue!.isEmpty()) {
+
+
+
+            //if statement needs to be on the same line and ternary does not work the same way.
+            return this.NULL_RUNNABLE;
+
+
+        }
+
+
+
+
+        //if statement needs to be on the same line and ternary does not work the same way.
+        return this.taskQueue!.removeAt(0) as Runnable;
+
+    }
+
+    //@Synchronized //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
+
+    public clear(){
+        this.taskQueue!.clear();
+
+    }
+
+    //@Synchronized //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
+
+    public close(){
+
+        if(this.isAlive) {
+            this.isAlive= false;
+
+            this.taskQueue!.clear();
+
+            this.currentPriorityRunnable= this.threadObjectUtil!.NULL_PRIORITY_RUNNABLE;
+
+
+        }
+
+    }
+
+
+    public join(){
+        this.isAlive= false;
+
+        this.taskQueue!.clear();
+
+        this.currentPriorityRunnable= this.threadObjectUtil!.NULL_PRIORITY_RUNNABLE;
+
+    }
+
+
+    public isBusy(): boolean{
+
+        if(!this.isAlive) {
+
+
+
+            //if statement needs to be on the same line and ternary does not work the same way.
+            return false;
+
+
+        }
+
+
+        if(this.taskQueue!.size() > 0) {
+
+
+
+            //if statement needs to be on the same line and ternary does not work the same way.
+            return true;
+
+
+        }
+
+
+        if(this.runningTask) {
+
+
+
+            //if statement needs to be on the same line and ternary does not work the same way.
+            return true;
+
+
+        }
+
+
+
+
+        //if statement needs to be on the same line and ternary does not work the same way.
+        return false;
+
+    }
+
+
+    threadStarted(){
+    }
+
+
+    threadStopped(){
+
+        if(this.numThreads == 1) {
+            this.isAlive= false;
+
+            this.taskQueue!.clear();
+
+            this.currentPriorityRunnable= this.threadObjectUtil!.NULL_PRIORITY_RUNNABLE;
+
+
+        }
+
+    }
+
+
+    startTask(task: Runnable){
+    }
+
+
+    completedTask(task: Runnable){
+    }
+
+
+}
+

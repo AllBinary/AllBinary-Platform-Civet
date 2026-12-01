@@ -1,0 +1,172 @@
+"civet esCompat"
+
+/*
+                * 
+                *  AllBinary Open License Version 1
+                *  Copyright (c) 2011 AllBinary
+                *  
+                *  By agreeing to this license you and any business entity you represent are
+                *  legally bound to the AllBinary Open License Version 1 legal agreement.
+                *  
+                *  You may obtain the AllBinary Open License Version 1 legal agreement from
+                *  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+                *  
+                *  Created By: Travis Berthelot  
+        */
+
+/* Generated Code Do Not Modify */
+
+
+
+
+import { Font } from '../../../../../javax/microedition/lcdui/Font.js';
+//not GWT import const Font
+
+import { Graphics } from '../../../../../javax/microedition/lcdui/Graphics.js';
+//not GWT import const Graphics
+
+import { Anchor } from '../../../../../org/allbinary/graphics/Anchor.js';
+//not GWT import const Anchor
+
+import { BasicColor } from '../../../../../org/allbinary/graphics/color/BasicColor.js';
+//not GWT import const BasicColor
+
+import { DisplayInfoSingleton } from '../../../../../org/allbinary/graphics/displayable/DisplayInfoSingleton.js';
+//not GWT import const DisplayInfoSingleton
+
+import { MyFontProcessor } from '../../../../../org/allbinary/graphics/font/MyFontProcessor.js';
+//not GWT import const MyFontProcessor
+
+import { UpdateMyFontInterface } from '../../../../../org/allbinary/graphics/font/UpdateMyFontInterface.js';
+//not GWT import const UpdateMyFontInterface
+
+import { UpdateMyFontProcessor } from '../../../../../org/allbinary/graphics/font/UpdateMyFontProcessor.js';
+//not GWT import const UpdateMyFontProcessor
+
+import { Paintable } from '../../../../../org/allbinary/graphics/paint/Paintable.js';
+//not GWT import const Paintable
+
+//not plain js import { NullUtil } 
+const NullUtil: typeof import('../../../logic/NullUtil.js').NullUtil = globalThis.org.allbinary.logic.NullUtil;
+type NullUtil<T = any, U = any> = import('../../../logic/NullUtil.js').NullUtil;
+
+//not plain js import { StringUtil } 
+const StringUtil: typeof import('../../../logic/string/StringUtil.js').StringUtil = globalThis.org.allbinary.logic.string.StringUtil;
+type StringUtil<T = any, U = any> = import('../../../logic/string/StringUtil.js').StringUtil;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+//Current folder imports from return types, extended types, and scope (deduplicated)
+
+export class HelpPaintable extends Paintable implements UpdateMyFontInterface {
+
+
+    readonly displayInfo: DisplayInfoSingleton = DisplayInfoSingleton.getInstance()!;
+
+    readonly updateMyFontProcessor: MyFontProcessor = new UpdateMyFontProcessor(this);
+
+    myFontProcessor: MyFontProcessor = this.updateMyFontProcessor;
+
+    anchor: number = Anchor.TOP_LEFT;
+
+    readonly title: string;
+
+    inputInfo: string[] = StringUtil.getInstance()!.getArrayInstance()!;
+
+    basicColor: BasicColor;
+
+    titleBeginWidth: number= 0;
+
+    private beginWidthArray: number[] = NullUtil.getInstance()!.NULL_INT_ARRAY;
+
+    private charHeight: number= 0;
+
+    public constructor(title: string, backgroundBasicColor: BasicColor, basicColor: BasicColor){
+
+        super();
+        this.title= title;
+
+        this.basicColor= basicColor;
+
+    }
+
+
+    public updateMeasurement(graphics: Graphics){
+
+        let font: Font = graphics.getFont()!;;
+
+        this.titleBeginWidth= (font.stringWidth(this.title)>>1);
+
+        this.charHeight= font.getHeight();
+
+
+        let size: number = this.inputInfo!.length;;
+
+
+
+
+
+        for (
+            let index: number = 0;index < size; index++) {
+            this.beginWidthArray[index]= (font.stringWidth(this.inputInfo[index]!)>>1);
+
+        }
+
+        this.myFontProcessor= MyFontProcessor.getInstance();
+
+    }
+
+
+    public setInputInfoP(inputInfo: string[]){
+        this.inputInfo= inputInfo;
+
+        this.beginWidthArray= new Array(this.inputInfo!.length).fill(0);
+
+        this.myFontProcessor= this.updateMyFontProcessor;
+
+    }
+
+
+    public paint(graphics: Graphics){
+        this.myFontProcessor!.process(graphics);
+
+
+        let halfWidth: number = this.displayInfo!.getLastHalfWidth()!;;
+
+        graphics.setColor(this.basicColor!.intValue());
+
+        graphics.drawString(this.title, halfWidth - this.titleBeginWidth, this.charHeight, this.anchor);
+
+
+        let size: number = this.inputInfo!.length;;
+
+
+
+
+
+        for (
+            let index: number = 0;index < size; index++) {
+            graphics.drawString(this.inputInfo[index]!, halfWidth - this.beginWidthArray[index], (index + 3) * this.charHeight, this.anchor);
+
+        }
+
+    }
+
+
+}
+

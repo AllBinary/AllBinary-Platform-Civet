@@ -1,0 +1,697 @@
+"civet esCompat"
+
+/*
+                * 
+                *  AllBinary Open License Version 1
+                *  Copyright (c) 2011 AllBinary
+                *  
+                *  By agreeing to this license you and any business entity you represent are
+                *  legally bound to the AllBinary Open License Version 1 legal agreement.
+                *  
+                *  You may obtain the AllBinary Open License Version 1 legal agreement from
+                *  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+                *  
+                *  Created By: Travis Berthelot  
+        */
+
+/* Generated Code Do Not Modify */
+
+
+
+
+import { Exception } from '../../../../../../../../../java/lang/Exception.js';
+
+import { Long } from '../../../../../../../../../java/lang/Long.js';
+
+import { Calendar } from '../../../../../../../../../java/util/Calendar.js';
+//not GWT import const Calendar
+
+import { HashMap } from '../../../../../../../../../java/util/HashMap.js';
+//not GWT import const HashMap
+
+//not plain js import { BasicArrayList } 
+const BasicArrayList: typeof import('../../../../../../../util/BasicArrayList.js').BasicArrayList = globalThis.org.allbinary.util.BasicArrayList;
+type BasicArrayList<T = any, U = any> = import('../../../../../../../util/BasicArrayList.js').BasicArrayList;
+
+//not plain js import { BasicArrayListD } 
+const BasicArrayListD: typeof import('../../../../../../../util/BasicArrayListD.js').BasicArrayListD = globalThis.org.allbinary.util.BasicArrayListD;
+type BasicArrayListD<T = any, U = any> = import('../../../../../../../util/BasicArrayListD.js').BasicArrayListD;
+
+import { StoreFrontData } from '../../../../../../../../../org/allbinary/business/context/modules/storefront/StoreFrontData.js';
+//not GWT import const StoreFrontData
+
+import { EntryData } from '../../../../../../../../../org/allbinary/business/entry/EntryData.js';
+//not GWT import const EntryData
+
+import { UserDbInitInfo } from '../../../../../../../../../org/allbinary/business/init/db/UserDbInitInfo.js';
+//not GWT import const UserDbInitInfo
+
+import { UserData } from '../../../../../../../../../org/allbinary/business/user/UserData.js';
+//not GWT import const UserData
+
+import { PaymentData } from '../../../../../../../../../org/allbinary/business/user/commerce/money/payment/PaymentData.js';
+//not GWT import const PaymentData
+
+import { PaymentGatewayData } from '../../../../../../../../../org/allbinary/business/user/commerce/money/payment/gateway/PaymentGatewayData.js';
+//not GWT import const PaymentGatewayData
+
+import { PaymentGatewayEncryptedMapping } from '../../../../../../../../../org/allbinary/business/user/commerce/money/payment/gateway/PaymentGatewayEncryptedMapping.js';
+//not GWT import const PaymentGatewayEncryptedMapping
+
+import { PaymentGatewayInterface } from '../../../../../../../../../org/allbinary/business/user/commerce/money/payment/gateway/PaymentGatewayInterface.js';
+//not GWT import const PaymentGatewayInterface
+
+import { PaymentGatewayInterfaceFactory } from '../../../../../../../../../org/allbinary/business/user/commerce/money/payment/gateway/PaymentGatewayInterfaceFactory.js';
+//not GWT import const PaymentGatewayInterfaceFactory
+
+import { BasicPaymentType } from '../../../../../../../../../org/allbinary/business/user/commerce/money/payment/types/BasicPaymentType.js';
+//not GWT import const BasicPaymentType
+
+import { BasicPaymentTypeUtil } from '../../../../../../../../../org/allbinary/business/user/commerce/money/payment/types/BasicPaymentTypeUtil.js';
+//not GWT import const BasicPaymentTypeUtil
+
+import { PaymentGatewayIdGenerator } from '../../../../../../../../../org/allbinary/data/generator/PaymentGatewayIdGenerator.js';
+//not GWT import const PaymentGatewayIdGenerator
+
+//not plain js import { StdUtil } 
+const StdUtil: typeof import('../../../../../../../logic/StdUtil.js').StdUtil = globalThis.org.allbinary.logic.StdUtil;
+type StdUtil<T = any, U = any> = import('../../../../../../../logic/StdUtil.js').StdUtil;
+
+//not plain js import { LogUtil } 
+const LogUtil: typeof import('../../../../../../../logic/communication/log/LogUtil.js').LogUtil = globalThis.org.allbinary.logic.communication.log.LogUtil;
+type LogUtil<T = any, U = any> = import('../../../../../../../logic/communication/log/LogUtil.js').LogUtil;
+
+import { AbSqlBean } from '../../../../../../../../../org/allbinary/logic/communication/sql/AbSqlBean.js';
+//not GWT import const AbSqlBean
+
+import { SuperCrypt } from '../../../../../../../../../org/allbinary/logic/control/crypt/SuperCrypt.js';
+//not GWT import const SuperCrypt
+
+//not plain js import { StringMaker } 
+const StringMaker: typeof import('../../../../../../../logic/string/StringMaker.js').StringMaker = globalThis.org.allbinary.logic.string.StringMaker;
+type StringMaker<T = any, U = any> = import('../../../../../../../logic/string/StringMaker.js').StringMaker;
+
+import { LogConfigTypeFactory } from '../../../../../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.js';
+//not GWT import const LogConfigTypeFactory
+
+import { LogConfigTypes } from '../../../../../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypes.js';
+//not GWT import const LogConfigTypes
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+//Current folder imports from return types, extended types, and scope (deduplicated)
+import { PaymentGatewayEntityInterface } from './PaymentGatewayEntityInterface.js';
+//sameFolderImports - not GWT import - same folder const PaymentGatewayEntityInterface
+
+export class PaymentGatewayEntity extends AbSqlBean implements PaymentGatewayEntityInterface {
+
+
+    readonly logUtil: LogUtil = LogUtil.getInstance()!;
+
+    private readonly tableName: string = "paymentgateways";
+
+    public constructor(){
+        super(new UserDbInitInfo());
+
+
+        //For kotlin this is before the body of the constructor.
+
+        this.setTableName(this.tableName);
+
+
+        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLLOGGING)) {
+            this.logUtil!.putF(this.commonStrings!.CONSTRUCTOR, this, this.commonStrings!.CONSTRUCTOR);
+
+
+        }
+
+    }
+
+
+    public add(paymentGatewayInterface: PaymentGatewayInterface){
+
+        try { 
+            if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLLOGGING)) {
+                this.logUtil!.putF(this.commonStrings!.START, this, "add");
+
+
+            }
+
+
+            let vector: BasicArrayList = new BasicArrayListD();;
+
+            vector.add(new PaymentGatewayIdGenerator().getNext());
+
+            vector.addAllList(new PaymentGatewayEncryptedMapping(paymentGatewayInterface).toVector());
+
+
+            let calendar: Calendar = Calendar.getInstance()!;;
+
+
+            let time: string = new Long(calendar.getTimeInMillis()).toString();;
+
+            vector.add(time);
+
+            vector.add(time);
+
+            super.insert(vector);
+
+
+            if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLLOGGING)) {
+                this.logUtil!.putF(this.commonStrings!.END, this, "add");
+
+
+            }
+
+        }
+        catch (caught: any) {
+            {
+                const e = caught;
+
+
+                if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLLOGGING)) {
+                    this.logUtil!.put(this.commonStrings!.FAILURE, this, "add", e);
+
+
+                }
+
+
+            }
+        }
+
+    }
+
+
+    public update(paymentGatewayInterface: PaymentGatewayInterface){
+
+        try { 
+            let calendar: Calendar = Calendar.getInstance()!;;
+
+
+            let time: string = new Long(calendar.getTimeInMillis()).toString();;
+
+            paymentGatewayInterface!.setLastModified(time);
+
+
+            let whereKeyValuePairs: HashMap<any, any> = StdUtil.getInstance()!.createHashMap()!;;
+
+            whereKeyValuePairs!.put(StoreFrontData.getInstance()!.NAME.toString(), paymentGatewayInterface!.getStoreName());
+
+            whereKeyValuePairs!.put(PaymentGatewayData.NAME.toString(), paymentGatewayInterface!.getName());
+
+
+            if(whereKeyValuePairs!.get(EntryData.getInstance()!.TIMECREATED) != 
+                null
+            ) {
+
+
+
+                throw new Exception("Don't update TimeCreated for update");
+
+
+            }
+
+
+            let updateHashMap: HashMap<any, any> = new PaymentGatewayEncryptedMapping(paymentGatewayInterface).toHashMap()!;;
+
+            super.updateWhere(whereKeyValuePairs, updateHashMap);
+
+
+            if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLLOGGING)) {
+                this.logUtil!.putF(this.commonStrings!.SUCCESS, this, "update");
+
+
+            }
+
+        }
+        catch (caught: any) {
+            {
+                const e = caught;
+
+
+                if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLLOGGING)) {
+                    this.logUtil!.put(this.commonStrings!.FAILURE, this, "update", e);
+
+
+                }
+
+
+            }
+        }
+
+    }
+
+
+    public getPaymentGatewayInterface(storeName: string, paymentType: BasicPaymentType): PaymentGatewayInterface{
+
+        try { 
+            let paymentGatewayHashMap: HashMap<any, any> = StdUtil.getInstance()!.createHashMap()!;;
+
+
+            let whereKeyAndValue: HashMap<any, any> = StdUtil.getInstance()!.createHashMap()!;;
+
+            whereKeyAndValue!.put(StoreFrontData.getInstance()!.NAME.toString(), storeName);
+
+            whereKeyAndValue!.put(PaymentGatewayData.NAME.toString(), paymentType!.getName());
+
+            paymentGatewayHashMap= super.getRow(whereKeyAndValue);
+
+
+            if(paymentGatewayHashMap != 
+                null
+            ) {
+
+                let userName: string = paymentGatewayHashMap!.get(UserData.USERNAME.toString()) as string;;
+
+
+                let password: string = paymentGatewayHashMap!.get(UserData.PASSWORD.toString()) as string;;
+
+
+                let special1: string = paymentGatewayHashMap!.get(PaymentGatewayData.SPECIAL1.toString()) as string;;
+
+
+                let special2: string = paymentGatewayHashMap!.get(PaymentGatewayData.SPECIAL2.toString()) as string;;
+
+
+                let special3: string = paymentGatewayHashMap!.get(PaymentGatewayData.SPECIAL3.toString()) as string;;
+
+
+                let special4: string = paymentGatewayHashMap!.get(PaymentGatewayData.SPECIAL4.toString()) as string;;
+
+
+                let special5: string = paymentGatewayHashMap!.get(PaymentGatewayData.SPECIAL5.toString()) as string;;
+
+
+                let special6: string = paymentGatewayHashMap!.get(PaymentGatewayData.SPECIAL6.toString()) as string;;
+
+
+                let special7: string = paymentGatewayHashMap!.get(PaymentGatewayData.SPECIAL7.toString()) as string;;
+
+
+                let special8: string = paymentGatewayHashMap!.get(PaymentGatewayData.SPECIAL8.toString()) as string;;
+
+
+                let special9: string = paymentGatewayHashMap!.get(PaymentGatewayData.SPECIAL9.toString()) as string;;
+
+
+                let superCrypt: SuperCrypt = new SuperCrypt(PaymentGatewayData.CRYPTNUM);;
+
+                paymentGatewayHashMap!.put(UserData.USERNAME.toString(), superCrypt!.decrypt(userName));
+
+                paymentGatewayHashMap!.put(UserData.PASSWORD.toString(), superCrypt!.decrypt(password));
+
+                paymentGatewayHashMap!.put(PaymentGatewayData.SPECIAL1.toString(), superCrypt!.decrypt(special1));
+
+                paymentGatewayHashMap!.put(PaymentGatewayData.SPECIAL2.toString(), superCrypt!.decrypt(special2));
+
+                paymentGatewayHashMap!.put(PaymentGatewayData.SPECIAL3.toString(), superCrypt!.decrypt(special3));
+
+                paymentGatewayHashMap!.put(PaymentGatewayData.SPECIAL4.toString(), superCrypt!.decrypt(special4));
+
+                paymentGatewayHashMap!.put(PaymentGatewayData.SPECIAL5.toString(), superCrypt!.decrypt(special5));
+
+                paymentGatewayHashMap!.put(PaymentGatewayData.SPECIAL6.toString(), superCrypt!.decrypt(special6));
+
+                paymentGatewayHashMap!.put(PaymentGatewayData.SPECIAL7.toString(), superCrypt!.decrypt(special7));
+
+                paymentGatewayHashMap!.put(PaymentGatewayData.SPECIAL8.toString(), superCrypt!.decrypt(special8));
+
+                paymentGatewayHashMap!.put(PaymentGatewayData.SPECIAL9.toString(), superCrypt!.decrypt(special9));
+
+
+                let paymentGatewayInterface: PaymentGatewayInterface = new PaymentGatewayInterfaceFactory().getInstance(paymentGatewayHashMap)!;;
+
+
+                if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLLOGGING)) {
+                    this.logUtil!.putF(this.commonStrings!.SUCCESS, this, "getPaymentGatewayInterface()");
+
+
+                }
+
+
+
+
+                //if statement needs to be on the same line and ternary does not work the same way.
+                return paymentGatewayInterface;
+
+
+            }
+
+            else {
+
+
+
+                //if statement needs to be on the same line and ternary does not work the same way.
+                return new PaymentGatewayInterfaceFactory().getInstance(paymentType);;
+
+
+            }
+
+        }
+        catch (caught: any) {
+            {
+                const e = caught;
+
+
+                if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLLOGGING)) {
+                    this.logUtil!.put("Command Failed for paymentType: " + paymentType!.getName(), this, "getPaymentGatewayInterface", e);
+
+
+                }
+
+
+
+
+                //if statement needs to be on the same line and ternary does not work the same way.
+                return null;
+
+
+            }
+        }
+
+    }
+
+
+    public findPaymentTypeVectorByStore(storeName: string): BasicArrayList{
+
+        try { 
+            let paymentGatewayNameVector: BasicArrayList = new BasicArrayListD();;
+
+            paymentGatewayNameVector= super.getColumnWhere(PaymentGatewayData.NAME.toString(), StoreFrontData.getInstance()!.NAME.toString(), storeName);
+
+
+            if(paymentGatewayNameVector != 
+                null
+            ) {
+
+                let paymentGatewayVector: BasicArrayList = new BasicArrayListD();;
+
+
+                let size: number = paymentGatewayNameVector!.size()!;;
+
+
+
+
+
+                for (
+                    let i: number = 0;i < size; i++) {
+
+                    let paymentTypeString: string = paymentGatewayNameVector!.get(i) as string;;
+
+
+                    let paymentType: BasicPaymentType = BasicPaymentTypeUtil.getInstance()!.get(paymentTypeString)!;;
+
+                    paymentGatewayVector!.add(paymentType);
+
+                }
+
+
+                if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLLOGGING)) {
+                    this.logUtil!.putF(this.commonStrings!.SUCCESS, this, "findPaymentTypeVectorByStore()");
+
+
+                }
+
+
+
+
+                //if statement needs to be on the same line and ternary does not work the same way.
+                return paymentGatewayVector;
+
+
+            }
+
+            else {
+
+
+
+                //if statement needs to be on the same line and ternary does not work the same way.
+                return new BasicArrayListD();
+
+
+            }
+
+        }
+        catch (caught: any) {
+            {
+                const e = caught;
+
+
+                if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLLOGGING)) {
+                    this.logUtil!.put(this.commonStrings!.FAILURE, this, "findPaymentTypeVectorByStore", e);
+
+
+                }
+
+
+
+
+                //if statement needs to be on the same line and ternary does not work the same way.
+                return null;
+
+
+            }
+        }
+
+    }
+
+
+    public remove(storeName: string, paymentType: BasicPaymentType){
+
+        try { 
+            let whereHashMap: HashMap<any, any> = StdUtil.getInstance()!.createHashMap()!;;
+
+            whereHashMap!.put(StoreFrontData.getInstance()!.NAME.toString(), storeName);
+
+            whereHashMap!.put(PaymentGatewayData.NAME.toString(), paymentType!.getName());
+
+            super.deleteWhere(whereHashMap);
+
+
+            if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLLOGGING)) {
+                this.logUtil!.putF(this.commonStrings!.SUCCESS, this, "remove");
+
+
+            }
+
+        }
+        catch (caught: any) {
+            {
+                const e = caught;
+
+
+                if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLLOGGING)) {
+                    this.logUtil!.put(this.commonStrings!.FAILURE, this, "remove", e);
+
+
+                }
+
+
+            }
+        }
+
+    }
+
+
+    public createTableStatement(): string{
+
+        let stringBuffer: StringMaker = new StringMaker();;
+
+        stringBuffer!.append(this.sqlStrings!.CREATE_TABLE);
+
+        stringBuffer!.append(this.tableName);
+
+        stringBuffer!.append(this.sqlStrings!.START);
+
+        stringBuffer!.append(PaymentGatewayData.ID.toString());
+
+        stringBuffer!.append(this.sqlTypeStrings!.MAX_BIG_INT_UNSIGNED_AUTO_INCREMENT_NOT_NULL);
+
+        stringBuffer!.append(EntryData.getInstance()!.ENABLE);
+
+        stringBuffer!.append(this.sqlTypeStrings!.MAX_CHAR_COLUMN_NOT_NULL);
+
+        stringBuffer!.append(StoreFrontData.getInstance()!.NAME);
+
+        stringBuffer!.append(this.sqlTypeStrings!.MAX_CHAR_COLUMN_NOT_NULL);
+
+        stringBuffer!.append(PaymentGatewayData.NAME.toString());
+
+        stringBuffer!.append(this.sqlTypeStrings!.MAX_CHAR_COLUMN_NOT_NULL);
+
+        stringBuffer!.append(PaymentData.METHOD);
+
+        stringBuffer!.append(this.sqlTypeStrings!.MAX_CHAR_COLUMN_NOT_NULL);
+
+        stringBuffer!.append(PaymentGatewayData.MODE.toString());
+
+        stringBuffer!.append(this.sqlTypeStrings!.MAX_CHAR_COLUMN_NOT_NULL);
+
+        stringBuffer!.append(PaymentGatewayData.TESTPROTOCOL.toString());
+
+        stringBuffer!.append(this.sqlTypeStrings!.MAX_CHAR_COLUMN_NOT_NULL);
+
+        stringBuffer!.append(PaymentGatewayData.TESTSERVER.toString());
+
+        stringBuffer!.append(this.sqlTypeStrings!.MAX_CHAR_COLUMN_NOT_NULL);
+
+        stringBuffer!.append(PaymentGatewayData.TESTPORT.toString());
+
+        stringBuffer!.append(this.sqlTypeStrings!.MAX_CHAR_COLUMN_NOT_NULL);
+
+        stringBuffer!.append(PaymentGatewayData.TESTPATH.toString());
+
+        stringBuffer!.append(this.sqlTypeStrings!.MAX_CHAR_COLUMN_NOT_NULL);
+
+        stringBuffer!.append(PaymentGatewayData.SERVERPROTOCOL.toString());
+
+        stringBuffer!.append(this.sqlTypeStrings!.MAX_CHAR_COLUMN_NOT_NULL);
+
+        stringBuffer!.append(PaymentGatewayData.SERVER.toString());
+
+        stringBuffer!.append(this.sqlTypeStrings!.MAX_CHAR_COLUMN_NOT_NULL);
+
+        stringBuffer!.append(PaymentGatewayData.SERVERPORT.toString());
+
+        stringBuffer!.append(this.sqlTypeStrings!.MAX_CHAR_COLUMN_NOT_NULL);
+
+        stringBuffer!.append(PaymentGatewayData.SERVERPATH.toString());
+
+        stringBuffer!.append(this.sqlTypeStrings!.MAX_CHAR_COLUMN_NOT_NULL);
+
+        stringBuffer!.append(UserData.USERNAME);
+
+        stringBuffer!.append(this.sqlTypeStrings!.MAX_CHAR_COLUMN_NOT_NULL);
+
+        stringBuffer!.append(UserData.PASSWORD);
+
+        stringBuffer!.append(this.sqlTypeStrings!.MAX_CHAR_COLUMN_NOT_NULL);
+
+        stringBuffer!.append(PaymentGatewayData.TIMEOUT.toString());
+
+        stringBuffer!.append(this.sqlTypeStrings!.MAX_CHAR_COLUMN_NOT_NULL);
+
+        stringBuffer!.append(PaymentGatewayData.PROXYPROTOCOL.toString());
+
+        stringBuffer!.append(this.sqlTypeStrings!.MAX_CHAR_COLUMN_NOT_NULL);
+
+        stringBuffer!.append(PaymentGatewayData.PROXYSERVER.toString());
+
+        stringBuffer!.append(this.sqlTypeStrings!.MAX_CHAR_COLUMN_NOT_NULL);
+
+        stringBuffer!.append(PaymentGatewayData.PROXYPORT.toString());
+
+        stringBuffer!.append(this.sqlTypeStrings!.MAX_CHAR_COLUMN_NOT_NULL);
+
+        stringBuffer!.append(PaymentGatewayData.PROXYPATH.toString());
+
+        stringBuffer!.append(this.sqlTypeStrings!.MAX_CHAR_COLUMN_NOT_NULL);
+
+        stringBuffer!.append(PaymentGatewayData.PROXYUSERNAME.toString());
+
+        stringBuffer!.append(this.sqlTypeStrings!.MAX_CHAR_COLUMN_NOT_NULL);
+
+        stringBuffer!.append(PaymentGatewayData.PROXYPASSWORD.toString());
+
+        stringBuffer!.append(this.sqlTypeStrings!.MAX_CHAR_COLUMN_NOT_NULL);
+
+        stringBuffer!.append(PaymentGatewayData.PROXYTIMEOUT.toString());
+
+        stringBuffer!.append(this.sqlTypeStrings!.MAX_CHAR_COLUMN_NOT_NULL);
+
+        stringBuffer!.append(PaymentGatewayData.SPECIAL1.toString());
+
+        stringBuffer!.append(this.sqlTypeStrings!.MAX_CHAR_COLUMN_NOT_NULL);
+
+        stringBuffer!.append(PaymentGatewayData.SPECIAL2.toString());
+
+        stringBuffer!.append(this.sqlTypeStrings!.MAX_CHAR_COLUMN_NOT_NULL);
+
+        stringBuffer!.append(PaymentGatewayData.SPECIAL3.toString());
+
+        stringBuffer!.append(this.sqlTypeStrings!.MAX_CHAR_COLUMN_NOT_NULL);
+
+        stringBuffer!.append(PaymentGatewayData.SPECIAL4.toString());
+
+        stringBuffer!.append(this.sqlTypeStrings!.MAX_CHAR_COLUMN_NOT_NULL);
+
+        stringBuffer!.append(PaymentGatewayData.SPECIAL5.toString());
+
+        stringBuffer!.append(this.sqlTypeStrings!.MAX_CHAR_COLUMN_NOT_NULL);
+
+        stringBuffer!.append(PaymentGatewayData.SPECIAL6.toString());
+
+        stringBuffer!.append(this.sqlTypeStrings!.MAX_CHAR_COLUMN_NOT_NULL);
+
+        stringBuffer!.append(PaymentGatewayData.SPECIAL7.toString());
+
+        stringBuffer!.append(this.sqlTypeStrings!.MAX_CHAR_COLUMN_NOT_NULL);
+
+        stringBuffer!.append(PaymentGatewayData.SPECIAL8.toString());
+
+        stringBuffer!.append(this.sqlTypeStrings!.MAX_CHAR_COLUMN_NOT_NULL);
+
+        stringBuffer!.append(PaymentGatewayData.SPECIAL9.toString());
+
+        stringBuffer!.append(this.sqlTypeStrings!.MAX_CHAR_COLUMN_NOT_NULL);
+
+        stringBuffer!.append(EntryData.getInstance()!.LASTMODIFIED);
+
+        stringBuffer!.append(this.sqlTypeStrings!.MAX_BIG_INT_UNSIGNED_NOT_NULL);
+
+        stringBuffer!.append(EntryData.getInstance()!.TIMECREATED);
+
+        stringBuffer!.append(this.sqlTypeStrings!.MAX_BIG_INT_UNSIGNED_NOT_NULL);
+
+        stringBuffer!.append(this.sqlStrings!.PRIMARY_KEY);
+
+        stringBuffer!.append(PaymentGatewayData.ID.toString());
+
+        stringBuffer!.append(this.sqlStrings!.END);
+
+
+
+
+        //if statement needs to be on the same line and ternary does not work the same way.
+        return stringBuffer!.toString();;
+
+    }
+
+
+    public createTable(): string{
+
+
+
+        //if statement needs to be on the same line and ternary does not work the same way.
+        return super.createTable(this.createTableStatement());;
+
+    }
+
+
+    public dropTable(): string{
+
+
+
+        //if statement needs to be on the same line and ternary does not work the same way.
+        return super.dropTable();;
+
+    }
+
+
+}
+

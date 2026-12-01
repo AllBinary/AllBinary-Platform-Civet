@@ -1,0 +1,257 @@
+"civet esCompat"
+
+/*
+                *  
+                *  To change this license header, choose License Headers in Project Properties. 
+                *  To change this template file, choose Tools | Templates  and open the template in the editor.  
+        */
+
+/* Generated Code Do Not Modify */
+
+
+
+
+import { Object } from '../../../../java/lang/Object.js';
+
+import { Exception } from '../../../../java/lang/Exception.js';
+
+import { BufferedImage } from '../../../../java/awt/image/BufferedImage.js';
+//not GWT import const BufferedImage
+
+import { File } from '../../../../java/io/File.js';
+//not GWT import const File
+
+import { IOException } from '../../../../java/io/IOException.js';
+//not GWT import const IOException
+
+import { Iterator } from '../../../../java/util/Iterator.js';
+//not GWT import const Iterator
+
+import { IIOImage } from '../../../../javax/imageio/IIOImage.js';
+//not GWT import const IIOImage
+
+import { ImageIO } from '../../../../javax/imageio/ImageIO.js';
+//not GWT import const ImageIO
+
+import { ImageWriteParam } from '../../../../javax/imageio/ImageWriteParam.js';
+//not GWT import const ImageWriteParam
+
+import { ImageWriter } from '../../../../javax/imageio/ImageWriter.js';
+//not GWT import const ImageWriter
+
+import { ImageOutputStream } from '../../../../javax/imageio/stream/ImageOutputStream.js';
+//not GWT import const ImageOutputStream
+
+//not plain js import { LogUtil } 
+const LogUtil: typeof import('../../logic/communication/log/LogUtil.js').LogUtil = globalThis.org.allbinary.logic.communication.log.LogUtil;
+type LogUtil<T = any, U = any> = import('../../logic/communication/log/LogUtil.js').LogUtil;
+
+import { AbFileOutputStream } from '../../../../org/allbinary/logic/io/AbFileOutputStream.js';
+//not GWT import const AbFileOutputStream
+
+import { StreamUtil } from '../../../../org/allbinary/logic/io/StreamUtil.js';
+//not GWT import const StreamUtil
+
+import { AbFile } from '../../../../org/allbinary/logic/io/file/AbFile.js';
+//not GWT import const AbFile
+
+//not plain js import { CommonStrings } 
+const CommonStrings: typeof import('../../string/CommonStrings.js').CommonStrings = globalThis.org.allbinary.string.CommonStrings;
+type CommonStrings<T = any, U = any> = import('../../string/CommonStrings.js').CommonStrings;
+
+import { PNGImageWriter } from '../../../../org/apache/batik/ext/awt/image/codec/png/PNGImageWriter.js';
+//not GWT import const PNGImageWriter
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+//Current folder imports from return types, extended types, and scope (deduplicated)
+
+export class ImagePersistanceUtil
+    extends Object {
+
+
+    private static readonly instance: ImagePersistanceUtil = new ImagePersistanceUtil();
+
+    public static getInstance(): ImagePersistanceUtil{
+
+
+
+        //if statement needs to be on the same line and ternary does not work the same way.
+        return ImagePersistanceUtil.instance;
+
+    }
+
+
+    readonly logUtil: LogUtil = LogUtil.getInstance()!;
+
+    private readonly commonStrings: CommonStrings = CommonStrings.getInstance()!;
+
+    //@Throws(Exception.constructor)
+
+    public saveWithBatik(file: AbFile, bufferedImage: BufferedImage){
+
+        let batikPNGImageWriter: PNGImageWriter = new PNGImageWriter();;
+
+
+        let fileOutputStream: AbFileOutputStream = AbFileOutputStream.createFromAbFile(file)!;;
+
+
+        try {
+            batikPNGImageWriter!.writeImage(bufferedImage, fileOutputStream);
+
+        }
+        finally {
+            fileOutputStream!.flush();
+
+            StreamUtil.getInstance()!.close(fileOutputStream);
+
+        }
+        this.logUtil!.putF("Wrote Image: " + file.getAbsolutePath(), this, this.commonStrings!.SAVE);
+
+    }
+
+    saveWithImageIO(...args: any[]): any {
+
+
+        if (args.length === 2 && typeof args[0] === 'string') return this.saveWithImageIO$overload1(args[0], args[1]);
+
+        if (args.length === 2) return this.saveWithImageIO$overload2(args[0], args[1]);
+
+        throw new TypeError('No matching overload: saveWithImageIO'); }
+
+    public saveWithImageIO$overload1(filePath: string, bufferedImage: BufferedImage){
+        this.saveWithImageIO(new File(filePath), bufferedImage);
+
+    }
+
+
+    public saveWithImageIO$overload2(file: File, bufferedImage: BufferedImage){
+
+        let writer: ImageWriter = 
+            null;;
+
+
+        let ios: ImageOutputStream = 
+            null;;
+
+
+        try { 
+            let iter: Iterator = ImageIO.getImageWritersByFormatName("jpeg")!;;
+
+
+            if(!iter.hasNext()) {
+                this.logUtil!.putF("Unable to save image to jpeg file type.", this, this.commonStrings!.SAVE);
+
+
+
+
+                //if statement needs to be on the same line and ternary does not work the same way.
+                return ;
+
+
+            }
+
+            writer= iter.next() as ImageWriter;
+
+            ios= ImageIO.createImageOutputStream(file);
+
+            writer.setOutput(ios);
+
+
+            let iwp: ImageWriteParam = writer.getDefaultWriteParam()!;;
+
+            iwp.setCompressionMode(ImageWriteParam.MODE_EXPLICIT);
+
+            iwp.setCompressionQuality(0.95);
+
+            writer.write(
+                null, new IIOImage(bufferedImage, 
+                    null, 
+                    null), iwp);
+
+            this.logUtil!.putF("Wrote Image: " + file.getAbsolutePath(), this, this.commonStrings!.SAVE);
+
+        }
+        catch (caught: any) {
+            {
+                const e = caught;
+
+                this.logUtil!.put(this.commonStrings!.EXCEPTION, this, this.commonStrings!.SAVE, e);
+
+
+            }
+        }
+        finally { 
+            try { 
+                if(ios != 
+                    null
+                ) {
+                    ios.flush();
+
+
+                    try { 
+                        if(ios != 
+                            null
+                        ) {
+                            this.logUtil!.putF(ios.toString(), ios, this.commonStrings!.CLOSE);
+
+                            ios.close();
+
+
+                        }
+
+                    }
+                    catch (caught: any) {
+                        {
+                            const e = caught;
+
+                            this.logUtil!.put(this.commonStrings!.EXCEPTION, ios, this.commonStrings!.CLOSE, e);
+
+
+                        }
+                    }
+
+
+                }
+
+
+                if(writer != 
+                    null
+                ) {
+                    writer.dispose();
+
+
+                }
+
+            }
+            catch (caught: any) {
+                if (caught instanceof IOException) {
+                    const e2 = caught;
+
+                    this.logUtil!.put(this.commonStrings!.EXCEPTION, this, this.commonStrings!.SAVE, e2);
+
+
+                }
+                else { throw caught; } }
+
+        }
+    }
+
+
+}
+

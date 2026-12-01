@@ -1,0 +1,131 @@
+"civet esCompat"
+
+/*
+                * 
+                *  AllBinary Open License Version 1
+                *  Copyright (c) 2011 AllBinary
+                *  
+                *  By agreeing to this license you and any business entity you represent are
+                *  legally bound to the AllBinary Open License Version 1 legal agreement.
+                *  
+                *  You may obtain the AllBinary Open License Version 1 legal agreement from
+                *  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+                *  
+                *  Created By: Travis Berthelot  
+        */
+
+/* Generated Code Do Not Modify */
+
+
+
+
+import { Object } from '../../../../java/lang/Object.js';
+
+//not plain js import { StringUtil } 
+const StringUtil: typeof import('../../logic/string/StringUtil.js').StringUtil = globalThis.org.allbinary.logic.string.StringUtil;
+type StringUtil<T = any, U = any> = import('../../logic/string/StringUtil.js').StringUtil;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+//Current folder imports from return types, extended types, and scope (deduplicated)
+import { BasicColor } from './BasicColor.js';
+//sameFolderImports - not GWT import - same folder const BasicColor
+import { BasicColorFactory } from './BasicColorFactory.js';
+//sameFolderImports - not GWT import - same folder const BasicColorFactory
+
+export class SmallBasicColorCacheFactory
+    extends Object {
+
+
+    private static readonly instance: SmallBasicColorCacheFactory = new SmallBasicColorCacheFactory();
+
+    public static getInstance(): SmallBasicColorCacheFactory{
+
+
+
+        //if statement needs to be on the same line and ternary does not work the same way.
+        return SmallBasicColorCacheFactory.instance;
+
+    }
+
+
+    private readonly SIZE: number = 255;
+
+    private readonly INDEX_TO_COLOR: number[] = new Array(this.SIZE).fill(0);
+
+    private readonly BASIC_COLOR_ARRAY: BasicColor[] = new Array(this.SIZE);
+
+    private colorIndex: number = 0;
+
+    private constructor(){
+
+        super();
+    }
+
+
+    public add(basicDefaultColor: BasicColor){
+        this.BASIC_COLOR_ARRAY[this.colorIndex]= basicDefaultColor;
+
+        this.INDEX_TO_COLOR[this.colorIndex]= basicDefaultColor!.intValue();
+
+        this.colorIndex++;
+
+    }
+
+
+    public getAndOrCreate(colorAsInt: number): BasicColor{
+
+        let basicColor: BasicColor;;
+
+
+
+
+
+        for (
+            let index: number = 0;index < this.SIZE; index++) {
+
+            if(this.INDEX_TO_COLOR[index] == colorAsInt) {
+
+
+
+                //if statement needs to be on the same line and ternary does not work the same way.
+                return this.BASIC_COLOR_ARRAY[index]!;
+
+
+            }
+
+        }
+
+
+        let ALPHA_MASK: number = globalThis.Math.trunc(0xFF000000);;
+
+        basicColor= BasicColorFactory.getInstance()!.createInstanceAN(colorAsInt&ALPHA_MASK, colorAsInt&0x00FFFFFF, StringUtil.getInstance()!.EMPTY_STRING);
+
+        this.add(basicColor);
+
+
+
+
+        //if statement needs to be on the same line and ternary does not work the same way.
+        return basicColor;
+
+    }
+
+
+}
+

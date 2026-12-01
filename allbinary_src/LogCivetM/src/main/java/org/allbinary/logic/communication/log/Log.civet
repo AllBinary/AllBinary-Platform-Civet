@@ -1,0 +1,149 @@
+"civet esCompat"
+
+/*
+                * 
+                *  AllBinary Open License Version 1
+                *  Copyright (c) 2011 AllBinary
+                *  
+                *  By agreeing to this license you and any business entity you represent are
+                *  legally bound to the AllBinary Open License Version 1 legal agreement.
+                *  
+                *  You may obtain the AllBinary Open License Version 1 legal agreement from
+                *  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+                *  
+                *  Created By: Travis Berthelot  
+        */
+
+/* Generated Code Do Not Modify */
+
+
+
+
+import { Object } from '../../../../../java/lang/Object.js';
+
+//import { Class } from '../../../../../java/lang/Class.js';
+const Class = (globalThis.java?.lang?.Class ?? class {}) as typeof globalThis.java.lang.Class;
+type Class<T = any, U = any> = typeof Class extends abstract new (...args: any[]) => infer Instance ? Instance : typeof Class;
+
+//not plain js import { CommonStrings } 
+const CommonStrings: typeof import('../../../string/CommonStrings.js').CommonStrings = globalThis.org.allbinary.string.CommonStrings;
+type CommonStrings<T = any, U = any> = import('../../../string/CommonStrings.js').CommonStrings;
+
+//not plain js import { LogFormatUtil } 
+const LogFormatUtil: typeof import('./LogFormatUtil.js').LogFormatUtil = globalThis.org.allbinary.logic.communication.log.LogFormatUtil;
+type LogFormatUtil<T = any, U = any> = import('./LogFormatUtil.js').LogFormatUtil;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+//Current folder imports from return types, extended types, and scope (deduplicated)
+
+export class Log
+    extends Object {
+
+
+    private readonly logFormatUtil: LogFormatUtil = LogFormatUtil.getInstance()!;
+
+    private readonly specialMessage: string;
+
+    private readonly anyType: any;
+
+    private readonly functionName: string;
+
+    private readonly exception: any;
+
+    public constructor(specialMessage: string, anyType: any, functionName: string, exception: any){
+
+        super();
+        this.specialMessage= specialMessage;
+
+        this.anyType= anyType;
+
+        this.functionName= functionName;
+
+        this.exception= exception;
+
+    }
+
+
+    public getSpecialMessage(): string{
+
+
+
+        //if statement needs to be on the same line and ternary does not work the same way.
+        return this.specialMessage;
+
+    }
+
+
+    public getObject(): any{
+
+
+
+        //if statement needs to be on the same line and ternary does not work the same way.
+        return this.anyType;
+
+    }
+
+
+    public getFunctionName(): string{
+
+
+
+        //if statement needs to be on the same line and ternary does not work the same way.
+        return this.functionName;
+
+    }
+
+
+    public getThrowable(): any{
+
+
+
+        //if statement needs to be on the same line and ternary does not work the same way.
+        return this.exception;
+
+    }
+
+
+    public toString(): string{
+
+        let className: string = CommonStrings.getInstance()!.EMPTY;;
+
+
+        let clazz: Function = this.anyType!.constructor!;;
+
+
+        if(clazz.toString()! != 
+            null
+        ) {
+            className= clazz.toString()!;
+
+
+        }
+
+
+
+
+        //if statement needs to be on the same line and ternary does not work the same way.
+        return this.logFormatUtil!.get(className, this.functionName, this.specialMessage, this.exception);;
+
+    }
+
+
+}
+

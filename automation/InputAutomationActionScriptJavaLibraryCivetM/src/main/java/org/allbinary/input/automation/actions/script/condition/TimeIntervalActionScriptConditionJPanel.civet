@@ -1,0 +1,253 @@
+"civet esCompat"
+
+/*
+                * 
+                *  AllBinary Open License Version 1
+                *  Copyright (c) 2011 AllBinary
+                *  
+                *  By agreeing to this license you and any business entity you represent are
+                *  legally bound to the AllBinary Open License Version 1 legal agreement.
+                *  
+                *  You may obtain the AllBinary Open License Version 1 legal agreement from
+                *  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+                *  
+                *  Created By: Travis Berthelot  
+        */
+
+/* Generated Code Do Not Modify */
+
+
+
+
+import { Integer } from '../../../../../../../java/lang/Integer.js';
+
+const Short = (globalThis.java?.lang?.Short ?? class {}) as typeof globalThis.java.lang.Short;
+
+//not plain js import { LogUtil } 
+const LogUtil: typeof import('../../../../../logic/communication/log/LogUtil.js').LogUtil = globalThis.org.allbinary.logic.communication.log.LogUtil;
+type LogUtil<T = any, U = any> = import('../../../../../logic/communication/log/LogUtil.js').LogUtil;
+
+//not plain js import { CommonStrings } 
+const CommonStrings: typeof import('../../../../../string/CommonStrings.js').CommonStrings = globalThis.org.allbinary.string.CommonStrings;
+type CommonStrings<T = any, U = any> = import('../../../../../string/CommonStrings.js').CommonStrings;
+
+import { Dimension } from '../../../../../../../java/awt/Dimension.js';
+//not GWT import const Dimension
+
+import { ActionEvent } from '../../../../../../../java/awt/event/ActionEvent.js';
+//not GWT import const ActionEvent
+
+import { ActionListener } from '../../../../../../../java/awt/event/ActionListener.js';
+//not GWT import const ActionListener
+
+import { GroupLayout } from '../../../../../../../javax/swing/GroupLayout.js';
+//not GWT import const GroupLayout
+
+import { JButton } from '../../../../../../../javax/swing/JButton.js';
+//not GWT import const JButton
+
+import { JDialog } from '../../../../../../../javax/swing/JDialog.js';
+//not GWT import const JDialog
+
+import { JLabel } from '../../../../../../../javax/swing/JLabel.js';
+//not GWT import const JLabel
+
+import { JPanel } from '../../../../../../../javax/swing/JPanel.js';
+//not GWT import const JPanel
+
+import { JTextField } from '../../../../../../../javax/swing/JTextField.js';
+//not GWT import const JTextField
+
+import { LayoutStyle } from '../../../../../../../javax/swing/LayoutStyle.js';
+//not GWT import const LayoutStyle
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+//Current folder imports from return types, extended types, and scope (deduplicated)
+import { TimeIntervalActionScriptConditionInterface } from './TimeIntervalActionScriptConditionInterface.js';
+//sameFolderImports - not GWT import - same folder const TimeIntervalActionScriptConditionInterface
+
+export class TimeIntervalActionScriptConditionJPanel extends JPanel {
+
+
+    readonly logUtil: LogUtil = LogUtil.getInstance()!;
+
+    readonly commonStrings: CommonStrings = CommonStrings.getInstance()!;
+
+    private timeIntervalActionScriptConditionInterface: TimeIntervalActionScriptConditionInterface;
+
+    public constructor(timeIntervalActionScriptConditionInterface: TimeIntervalActionScriptConditionInterface){
+
+        super();
+        this.logUtil!.putF(this.commonStrings!.START, this, this.commonStrings!.CONSTRUCTOR);
+
+        this.initComponents();
+
+        this.timeIntervalActionScriptConditionInterface= timeIntervalActionScriptConditionInterface;
+
+        this.set();
+
+    }
+
+
+    set(){
+        this.getTimeIntervalJTextField()!.setText(this.timeIntervalActionScriptConditionInterface!.getTimeDelayHelper()!.delay.toString());
+
+        this.timeIntervalActionScriptConditionInterface!.log();
+
+    }
+
+
+    update(){
+        this.timeIntervalActionScriptConditionInterface!.getTimeDelayHelper()!.delay= Integer.valueOf(this.getTimeIntervalJTextField()!.getText());
+
+        this.timeIntervalActionScriptConditionInterface!.log();
+
+    }
+
+
+    public getTimeIntervalJTextField(): JTextField{
+
+
+
+        //if statement needs to be on the same line and ternary does not work the same way.
+        return this.timeIntervalJTextField;
+
+    }
+
+
+    public setTimeIntervalJTextField(timeIntervalJTextField: JTextField){
+        this.timeIntervalJTextField= timeIntervalJTextField;
+
+    }
+
+
+    public getTimeIntervalActionJDialog(): JDialog{
+
+
+
+        //if statement needs to be on the same line and ternary does not work the same way.
+        return this.timeIntervalActionJDialog;
+
+    }
+
+
+    public setTimeIntervalActionJDialog(timeIntervalActionJDialog: JDialog){
+        this.timeIntervalActionJDialog= timeIntervalActionJDialog;
+
+    }
+
+
+    initComponents(){
+        this.timeIntervalActionJDialog= new JDialog();
+
+        this.titleJLabel= new JLabel();
+
+        this.okJButton= new JButton();
+
+        this.jLabel2= new JLabel();
+
+        this.timeIntervalJTextField= new JTextField();
+
+        this.timeIntervalActionJButton= new JButton();
+
+        this.jLabel1= new JLabel();
+
+        this.timeIntervalActionJDialog!.setMinimumSize(new Dimension(250, 150));
+
+        this.titleJLabel!.setText("Time Interval Condition Options");
+
+        this.okJButton!.setText("OK");
+
+        this.okJButton!.addActionListener(new class extends ActionListener {
+
+                public actionPerformed(evt: ActionEvent){
+                    okJButtonActionPerformed(evt);
+
+                }
+
+            }());
+
+        this.jLabel2!.setText("Time (ms):");
+
+
+        let timeIntervalActionJDialogLayout: GroupLayout = new GroupLayout(this.timeIntervalActionJDialog!.getContentPane());;
+
+        this.timeIntervalActionJDialog!.getContentPane()!.setLayout(timeIntervalActionJDialogLayout);
+
+        timeIntervalActionJDialogLayout!.setHorizontalGroup(timeIntervalActionJDialogLayout!.createParallelGroup(GroupLayout.Alignment.LEADING)!.addGroup(timeIntervalActionJDialogLayout!.createSequentialGroup()!.addGroup(timeIntervalActionJDialogLayout!.createParallelGroup(GroupLayout.Alignment.TRAILING)!.addGroup(GroupLayout.Alignment.LEADING, timeIntervalActionJDialogLayout!.createSequentialGroup()!.addGap(82, 82, 82)!.addComponent(this.okJButton))!.addGroup(GroupLayout.Alignment.LEADING, timeIntervalActionJDialogLayout!.createSequentialGroup()!.addGap(32, 32, 32)!.addGroup(timeIntervalActionJDialogLayout!.createParallelGroup(GroupLayout.Alignment.LEADING)!.addGroup(timeIntervalActionJDialogLayout!.createSequentialGroup()!.addComponent(this.jLabel2)!.addGap(16, 16, 16)!.addComponent(this.timeIntervalJTextField, GroupLayout.DEFAULT_SIZE, 85, Short.MAX_VALUE))!.addComponent(this.titleJLabel))))!.addContainerGap(36, Short.MAX_VALUE)));
+
+        timeIntervalActionJDialogLayout!.setVerticalGroup(timeIntervalActionJDialogLayout!.createParallelGroup(GroupLayout.Alignment.LEADING)!.addGroup(timeIntervalActionJDialogLayout!.createSequentialGroup()!.addContainerGap()!.addComponent(this.titleJLabel)!.addGap(20, 20, 20)!.addGroup(timeIntervalActionJDialogLayout!.createParallelGroup(GroupLayout.Alignment.BASELINE)!.addComponent(this.jLabel2)!.addComponent(this.timeIntervalJTextField, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE))!.addGap(15, 15, 15)!.addComponent(this.okJButton)!.addContainerGap()));
+
+        setMinimumSize(new Dimension(100, 0));
+
+        this.timeIntervalActionJButton!.setText("Edit");
+
+        this.timeIntervalActionJButton!.addActionListener(new class extends ActionListener {
+
+                public actionPerformed(evt: ActionEvent){
+                    timeIntervalActionJButtonActionPerformed(evt);
+
+                }
+
+            }());
+
+        this.jLabel1!.setText("Time Interval:");
+
+
+        let layout: GroupLayout = new GroupLayout(this);;
+
+        this.setLayout(layout);
+
+        layout.setHorizontalGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING)!.addGroup(layout.createSequentialGroup()!.addComponent(this.jLabel1)!.addPreferredGap(LayoutStyle.ComponentPlacement.RELATED, GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)!.addComponent(this.timeIntervalActionJButton)));
+
+        layout.setVerticalGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING)!.addGroup(layout.createParallelGroup(GroupLayout.Alignment.BASELINE)!.addComponent(this.jLabel1)!.addComponent(this.timeIntervalActionJButton)));
+
+    }
+
+
+    okJButtonActionPerformed(evt: ActionEvent){
+        this.update();
+
+        this.getTimeIntervalActionJDialog()!.setVisible(false);
+
+    }
+
+
+    timeIntervalActionJButtonActionPerformed(evt: ActionEvent){
+        this.getTimeIntervalActionJDialog()!.setVisible(true);
+
+    }
+
+
+    private jLabel1: JLabel;
+
+    private jLabel2: JLabel;
+
+    private okJButton: JButton;
+
+    private timeIntervalActionJButton: JButton;
+
+    private timeIntervalActionJDialog: JDialog;
+
+    private timeIntervalJTextField: JTextField;
+
+    private titleJLabel: JLabel;
+
+}
+

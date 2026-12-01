@@ -1,0 +1,263 @@
+"civet esCompat"
+
+/*
+                * 
+                *  AllBinary Open License Version 1
+                *  Copyright (c) 2011 AllBinary
+                *  
+                *  By agreeing to this license you and any business entity you represent are
+                *  legally bound to the AllBinary Open License Version 1 legal agreement.
+                *  
+                *  You may obtain the AllBinary Open License Version 1 legal agreement from
+                *  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+                *  
+                *  Created By: Travis Berthelot  
+        */
+
+/* Generated Code Do Not Modify */
+
+
+
+
+//import { NumberFormatException } from '../../../../../../java/lang/NumberFormatException.js';
+const NumberFormatException = (globalThis.java?.lang?.NumberFormatException ?? class {}) as typeof globalThis.java.lang.NumberFormatException;
+
+import { Integer } from '../../../../../../java/lang/Integer.js';
+
+import { ABTextFieldItem } from '../../../../../../org/allbinary/graphics/form/item/ABTextFieldItem.js';
+//not GWT import const ABTextFieldItem
+
+import { ValidatorBase } from '../../../../../../org/allbinary/logic/control/validate/ValidatorBase.js';
+//not GWT import const ValidatorBase
+
+import { BooleanFactory } from '../../../../../../org/allbinary/logic/java/bool/BooleanFactory.js';
+//not GWT import const BooleanFactory
+
+import { SmallIntegerSingletonFactory } from '../../../../../../org/allbinary/logic/math/SmallIntegerSingletonFactory.js';
+//not GWT import const SmallIntegerSingletonFactory
+
+//not plain js import { StringMaker } 
+const StringMaker: typeof import('../../../../logic/string/StringMaker.js').StringMaker = globalThis.org.allbinary.logic.string.StringMaker;
+type StringMaker<T = any, U = any> = import('../../../../logic/string/StringMaker.js').StringMaker;
+
+//not plain js import { BasicArrayList } 
+const BasicArrayList: typeof import('../../../../util/BasicArrayList.js').BasicArrayList = globalThis.org.allbinary.util.BasicArrayList;
+type BasicArrayList<T = any, U = any> = import('../../../../util/BasicArrayList.js').BasicArrayList;
+
+//not plain js import { BasicArrayListD } 
+const BasicArrayListD: typeof import('../../../../util/BasicArrayListD.js').BasicArrayListD = globalThis.org.allbinary.util.BasicArrayListD;
+type BasicArrayListD<T = any, U = any> = import('../../../../util/BasicArrayListD.js').BasicArrayListD;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+//Current folder imports from return types, extended types, and scope (deduplicated)
+
+export class NumberTextFieldItemValidator extends ValidatorBase {
+
+
+    private readonly textFieldItem: ABTextFieldItem;
+
+    private readonly min: number;
+
+    private readonly max: number;
+
+    private readonly maxChars: number;
+
+    public constructor(textFieldItem: ABTextFieldItem, maxChars: number, min: number, max: number){
+
+        super();
+        this.textFieldItem= textFieldItem;
+
+        this.min= min;
+
+        this.max= max;
+
+        this.maxChars= maxChars;
+
+    }
+
+
+    isNumberValid(value: Integer): Boolean{
+
+
+
+        //if statement needs to be on the same line and ternary does not work the same way.
+        return BooleanFactory.getInstance()!.TRUE;
+
+    }
+
+
+    toNumberVector(value: Integer): BasicArrayList{
+
+
+
+        //if statement needs to be on the same line and ternary does not work the same way.
+        return new BasicArrayListD();
+
+    }
+
+
+    public isValid(): Boolean{
+
+        let result: Boolean = BooleanFactory.getInstance()!.TRUE;;
+
+
+        let string: string = this.textFieldItem!.getString()!;;
+
+
+        let textLength: number = string.length!;;
+
+
+        if(textLength > 0 && textLength < this.maxChars) {
+
+            try {
+                Integer.parseInt(this.textFieldItem!.getString());
+
+            }
+            catch (caught: any) {
+                if (caught instanceof NumberFormatException) {
+                    const e = caught;
+
+                    result= BooleanFactory.getInstance()!.FALSE;
+
+
+                }
+                else { throw caught; } }
+
+
+        }
+
+        else {
+
+            if(textLength < 1) {
+                result= BooleanFactory.getInstance()!.FALSE;
+
+
+            }
+
+            else  if(textLength > this.maxChars) {
+                result= BooleanFactory.getInstance()!.FALSE;
+
+
+            }
+
+
+        }
+
+
+
+
+        //if statement needs to be on the same line and ternary does not work the same way.
+        return result;
+
+    }
+
+
+    public toList(): BasicArrayList{
+
+        let list: BasicArrayList = new BasicArrayListD();;
+
+
+        let string: string = this.textFieldItem!.getString()!;;
+
+
+        let textLength: number = string.length!;;
+
+
+        let label: string = this.textFieldItem!.getLabel()!;;
+
+
+        let name: string = label.substring(0, label.length - 2)!;;
+
+
+        let smallIntegerSingletonFactory: SmallIntegerSingletonFactory = SmallIntegerSingletonFactory.getInstance()!;;
+
+
+        let stringMaker: StringMaker = new StringMaker();;
+
+
+        if(textLength > 0 && textLength < this.maxChars) {
+
+            try { 
+                let number: Integer = smallIntegerSingletonFactory!.createInstance(Integer.parseInt(this.textFieldItem!.getString()))!;;
+
+
+                if(number.intValue() > this.min) {
+                    stringMaker!.delete(0, stringMaker!.length());
+
+                    list.add(stringMaker!.append(name)!.append(" is to small")!.toString());
+
+
+                }
+
+                else  if(number.intValue() > this.max) {
+                    stringMaker!.delete(0, stringMaker!.length());
+
+                    list.add(stringMaker!.append(name)!.append(" is to large")!.toString());
+
+
+                }
+
+            }
+            catch (caught: any) {
+                if (caught instanceof NumberFormatException) {
+                    const e = caught;
+
+                    stringMaker!.delete(0, stringMaker!.length());
+
+                    list.add(stringMaker!.append(name)!.append(" is not a number")!.toString());
+
+
+                }
+                else { throw caught; } }
+
+
+        }
+
+        else {
+
+            if(textLength < 1) {
+                stringMaker!.delete(0, stringMaker!.length());
+
+                list.add(stringMaker!.append(name)!.append(" is to short")!.toString());
+
+
+            }
+
+            else  if(textLength > this.maxChars) {
+                stringMaker!.delete(0, stringMaker!.length());
+
+                list.add(stringMaker!.append(name)!.append(" is to long")!.toString());
+
+
+            }
+
+
+        }
+
+
+
+
+        //if statement needs to be on the same line and ternary does not work the same way.
+        return list;
+
+    }
+
+
+}
+

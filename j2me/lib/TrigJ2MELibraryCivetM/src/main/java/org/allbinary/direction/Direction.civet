@@ -1,0 +1,153 @@
+"civet esCompat"
+
+/*
+                * 
+                *  AllBinary Open License Version 1
+                *  Copyright (c) 2011 AllBinary
+                *  
+                *  By agreeing to this license you and any business entity you represent are
+                *  legally bound to the AllBinary Open License Version 1 legal agreement.
+                *  
+                *  You may obtain the AllBinary Open License Version 1 legal agreement from
+                *  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+                *  
+                *  Created By: Travis Berthelot  
+        */
+
+/* Generated Code Do Not Modify */
+
+
+
+
+import { Object } from '../../../java/lang/Object.js';
+
+//not plain js import { StringMaker } 
+const StringMaker: typeof import('../logic/string/StringMaker.js').StringMaker = globalThis.org.allbinary.logic.string.StringMaker;
+type StringMaker<T = any, U = any> = import('../logic/string/StringMaker.js').StringMaker;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+//Current folder imports from return types, extended types, and scope (deduplicated)
+
+export class Direction
+    extends Object {
+
+
+    private static directionArray: Direction[] = new Array(13);
+
+    public static getInstance(direction: number): Direction{
+
+
+
+        //if statement needs to be on the same line and ternary does not work the same way.
+        return Direction.directionArray[direction]!;
+
+    }
+
+
+    private name: string;
+
+    private otherName: string;
+
+    private value: number;
+
+    private frameFactor: number;
+
+    constructor(name: string, otherName: string, value: number, frameFactor: number){
+
+        super();
+        this.name= name;
+
+        this.otherName= otherName;
+
+        this.value= value;
+
+        this.frameFactor= frameFactor;
+
+        Direction.directionArray[value]= this;
+
+    }
+
+
+    public getValue(): number{
+
+
+
+        //if statement needs to be on the same line and ternary does not work the same way.
+        return this.value;
+
+    }
+
+
+    public getFrameFactor(): number{
+
+
+
+        //if statement needs to be on the same line and ternary does not work the same way.
+        return this.frameFactor;
+
+    }
+
+
+    public getOtherName(): string{
+
+
+
+        //if statement needs to be on the same line and ternary does not work the same way.
+        return this.otherName;
+
+    }
+
+
+    public getName(): string{
+
+
+
+        //if statement needs to be on the same line and ternary does not work the same way.
+        return this.name;
+
+    }
+
+
+    public toString(): string{
+
+        let stringBuffer: StringMaker = new StringMaker();;
+
+        stringBuffer!.append("Direction: ");
+
+        stringBuffer!.append(this.getName());
+
+        stringBuffer!.append(" Or: ");
+
+        stringBuffer!.append(this.getOtherName());
+
+        stringBuffer!.append(" Value: ");
+
+        stringBuffer!.appendint(this.value);
+
+
+
+
+        //if statement needs to be on the same line and ternary does not work the same way.
+        return stringBuffer!.toString();;
+
+    }
+
+
+}
+

@@ -1,0 +1,171 @@
+"civet esCompat"
+
+/*
+                * 
+                *  AllBinary Open License Version 1
+                *  Copyright (c) 2011 AllBinary
+                *  
+                *  By agreeing to this license you and any business entity you represent are
+                *  legally bound to the AllBinary Open License Version 1 legal agreement.
+                *  
+                *  You may obtain the AllBinary Open License Version 1 legal agreement from
+                *  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+                *  
+                *  Created By: Travis Berthelot  
+        */
+
+/* Generated Code Do Not Modify */
+
+
+
+
+import { Object } from '../../../../../../java/lang/Object.js';
+
+import { Exception } from '../../../../../../java/lang/Exception.js';
+
+//not plain js import { LogUtil } 
+const LogUtil: typeof import('../../../communication/log/LogUtil.js').LogUtil = globalThis.org.allbinary.logic.communication.log.LogUtil;
+type LogUtil<T = any, U = any> = import('../../../communication/log/LogUtil.js').LogUtil;
+
+import { LogConfigTypeFactory } from '../../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.js';
+//not GWT import const LogConfigTypeFactory
+
+import { LogConfigTypes } from '../../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypes.js';
+//not GWT import const LogConfigTypes
+
+import { GenericOperatingSystem } from '../../../../../../org/allbinary/logic/system/os/GenericOperatingSystem.js';
+//not GWT import const GenericOperatingSystem
+
+import { NoOperatingSystem } from '../../../../../../org/allbinary/logic/system/os/NoOperatingSystem.js';
+//not GWT import const NoOperatingSystem
+
+import { OperatingSystems } from '../../../../../../org/allbinary/logic/system/os/OperatingSystems.js';
+//not GWT import const OperatingSystems
+
+//not plain js import { SystemProperties } 
+const SystemProperties: typeof import('../SystemProperties.js').SystemProperties = globalThis.org.allbinary.logic.system.os.SystemProperties;
+type SystemProperties<T = any, U = any> = import('../SystemProperties.js').SystemProperties;
+
+//not plain js import { CommonStrings } 
+const CommonStrings: typeof import('../../../../string/CommonStrings.js').CommonStrings = globalThis.org.allbinary.string.CommonStrings;
+type CommonStrings<T = any, U = any> = import('../../../../string/CommonStrings.js').CommonStrings;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+//Current folder imports from return types, extended types, and scope (deduplicated)
+import { LinuxOS } from './LinuxOS.js';
+//sameFolderImports - not GWT import - same folder const LinuxOS
+
+export class LinuxOperatingSystemFactory
+    extends Object {
+
+
+    private static readonly instance: LinuxOperatingSystemFactory = new LinuxOperatingSystemFactory();
+
+    public static getInstance(): LinuxOperatingSystemFactory{
+
+
+
+        //if statement needs to be on the same line and ternary does not work the same way.
+        return LinuxOperatingSystemFactory.instance;
+
+    }
+
+
+    readonly logUtil: LogUtil = LogUtil.getInstance()!;
+
+    private constructor(){
+
+        super();
+    }
+
+
+    public getOperatingSystemInstance(): GenericOperatingSystem{
+
+        try { 
+            let operatingSystems: OperatingSystems = OperatingSystems.getInstance()!;;
+
+
+            let osName: string = SystemProperties.getInstance()!.getName()!;;
+
+
+            let operatingSystemInterface: GenericOperatingSystem;;
+
+
+            if(osName!.compareTo(operatingSystems!.LINUX) == 0) {
+                operatingSystemInterface= new LinuxOS();
+
+
+            }
+
+            else {
+
+                if(operatingSystems!.isUnknownSpecificOSAllowed()) {
+                    operatingSystemInterface= new LinuxOS();
+
+
+                }
+
+                else {
+
+
+
+                    throw new Exception("Specific Linux OS Not Supported: " + osName);
+
+
+                }
+
+
+            }
+
+
+
+
+            //if statement needs to be on the same line and ternary does not work the same way.
+            return operatingSystemInterface;
+
+        }
+        catch (caught: any) {
+            {
+                const e = caught;
+
+
+                if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.FACTORYERROR)) {
+
+                    let commonStrings: CommonStrings = CommonStrings.getInstance()!;;
+
+                    this.logUtil!.put(commonStrings!.EXCEPTION, this, commonStrings!.GET_INSTANCE, e);
+
+
+                }
+
+
+
+
+                //if statement needs to be on the same line and ternary does not work the same way.
+                return NoOperatingSystem.NO_OPERATING_SYSTEM;
+
+
+            }
+        }
+
+    }
+
+
+}
+

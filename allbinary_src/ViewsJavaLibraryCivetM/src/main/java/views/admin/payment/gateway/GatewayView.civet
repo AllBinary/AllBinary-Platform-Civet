@@ -1,0 +1,140 @@
+"civet esCompat"
+
+/*
+                * 
+                *  AllBinary Open License Version 1
+                *  Copyright (c) 2011 AllBinary
+                *  
+                *  By agreeing to this license you and any business entity you represent are
+                *  legally bound to the AllBinary Open License Version 1 legal agreement.
+                *  
+                *  You may obtain the AllBinary Open License Version 1 legal agreement from
+                *  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+                *  
+                *  Created By: Travis Berthelot  
+        */
+
+/* Generated Code Do Not Modify */
+
+
+
+
+import { Exception } from '../../../../java/lang/Exception.js';
+
+import { HttpServletRequest } from '../../../../javax/servlet/http/HttpServletRequest.js';
+//not GWT import const HttpServletRequest
+
+import { PaymentGatewayInterface } from '../../../../org/allbinary/business/user/commerce/money/payment/gateway/PaymentGatewayInterface.js';
+//not GWT import const PaymentGatewayInterface
+
+import { BasicPaymentTypeUtil } from '../../../../org/allbinary/business/user/commerce/money/payment/types/BasicPaymentTypeUtil.js';
+//not GWT import const BasicPaymentTypeUtil
+
+import { PaymentGatewayEntityFactory } from '../../../../org/allbinary/data/tables/user/commerce/money/payment/gateway/PaymentGatewayEntityFactory.js';
+//not GWT import const PaymentGatewayEntityFactory
+
+//not plain js import { LogUtil } 
+const LogUtil: typeof import('../../../../org/allbinary/logic/communication/log/LogUtil.js').LogUtil = globalThis.org.allbinary.logic.communication.log.LogUtil;
+type LogUtil<T = any, U = any> = import('../../../../org/allbinary/logic/communication/log/LogUtil.js').LogUtil;
+
+import { StringValidationUtil } from '../../../../org/allbinary/logic/string/StringValidationUtil.js';
+//not GWT import const StringValidationUtil
+
+import { TransformInfoInterface } from '../../../../org/allbinary/logic/visual/transform/info/TransformInfoInterface.js';
+//not GWT import const TransformInfoInterface
+
+import { LogConfigTypeFactory } from '../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.js';
+//not GWT import const LogConfigTypeFactory
+
+import { LogConfigTypes } from '../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypes.js';
+//not GWT import const LogConfigTypes
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+//Current folder imports from return types, extended types, and scope (deduplicated)
+import { PaymentGatewayViewAbstract } from './PaymentGatewayViewAbstract.js';
+//sameFolderImports - not GWT import - same folder const PaymentGatewayViewAbstract
+import { PaymentGatewayComponent } from './PaymentGatewayComponent.js';
+//sameFolderImports - not GWT import - same folder const PaymentGatewayComponent
+
+export class GatewayView extends PaymentGatewayViewAbstract {
+
+
+    readonly logUtil: LogUtil = LogUtil.getInstance()!;
+
+    public constructor(transformInfoInterface: TransformInfoInterface){
+        super(transformInfoInterface);
+
+
+        //For kotlin this is before the body of the constructor.
+
+    }
+
+
+    public getFormData(request: HttpServletRequest){
+        super.getFormData(request);
+
+
+        if(StringValidationUtil.getInstance()!.isEmpty(this.getPaymentGatewayPrimaryKey()!.getName())) {
+            this.getPaymentGatewayPrimaryKey()!.setName(this.getWeblisketSession()!.getPaymentMethod());
+
+
+        }
+
+    }
+
+
+    //@Throws(Exception.constructor)
+
+    public view(): string{
+
+        try { 
+            let paymentGatewayInterface: PaymentGatewayInterface = PaymentGatewayEntityFactory.getInstance()!.getPaymentGatewayInterface(this.getPaymentGatewayPrimaryKey()!.getStoreName(), BasicPaymentTypeUtil.getInstance()!.get(this.getPaymentGatewayPrimaryKey()!.getName()))!;;
+
+
+
+
+            //if statement needs to be on the same line and ternary does not work the same way.
+            return new PaymentGatewayComponent(this.getTransformInfoInterface(), paymentGatewayInterface).view();;
+
+        }
+        catch (caught: any) {
+            {
+                const e = caught;
+
+
+                if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.VIEWERROR)) {
+                    this.logUtil!.put(this.commonStrings!.EXCEPTION, this, "edit()", e);
+
+
+                }
+
+
+
+
+                throw e;
+
+
+            }
+        }
+
+    }
+
+
+}
+

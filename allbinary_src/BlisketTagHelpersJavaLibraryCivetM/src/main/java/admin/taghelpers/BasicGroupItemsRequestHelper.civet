@@ -1,0 +1,403 @@
+"civet esCompat"
+
+/*
+                * 
+                *  AllBinary Open License Version 1
+                *  Copyright (c) 2011 AllBinary
+                *  
+                *  By agreeing to this license you and any business entity you represent are
+                *  legally bound to the AllBinary Open License Version 1 legal agreement.
+                *  
+                *  You may obtain the AllBinary Open License Version 1 legal agreement from
+                *  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+                *  
+                *  Created By: Travis Berthelot  
+        */
+
+/* Generated Code Do Not Modify */
+
+
+
+
+import { Exception } from '../../java/lang/Exception.js';
+
+import { Long } from '../../java/lang/Long.js';
+
+import { Calendar } from '../../java/util/Calendar.js';
+//not GWT import const Calendar
+
+import { HashMap } from '../../java/util/HashMap.js';
+//not GWT import const HashMap
+
+//not plain js import { BasicArrayList } 
+const BasicArrayList: typeof import('../../org/allbinary/util/BasicArrayList.js').BasicArrayList = globalThis.org.allbinary.util.BasicArrayList;
+type BasicArrayList<T = any, U = any> = import('../../org/allbinary/util/BasicArrayList.js').BasicArrayList;
+
+//not plain js import { BasicArrayListD } 
+const BasicArrayListD: typeof import('../../org/allbinary/util/BasicArrayListD.js').BasicArrayListD = globalThis.org.allbinary.util.BasicArrayListD;
+type BasicArrayListD<T = any, U = any> = import('../../org/allbinary/util/BasicArrayListD.js').BasicArrayListD;
+
+import { HttpServletRequest } from '../../javax/servlet/http/HttpServletRequest.js';
+//not GWT import const HttpServletRequest
+
+import { PageContext } from '../../javax/servlet/jsp/PageContext.js';
+//not GWT import const PageContext
+
+import { EntryData } from '../../org/allbinary/business/entry/EntryData.js';
+//not GWT import const EntryData
+
+import { BasicItemData } from '../../org/allbinary/business/user/commerce/inventory/item/BasicItemData.js';
+//not GWT import const BasicItemData
+
+import { BasicGroupItemData } from '../../org/allbinary/business/user/commerce/inventory/item/group/BasicGroupItemData.js';
+//not GWT import const BasicGroupItemData
+
+import { BasicGroupItemsEntityFactory } from '../../org/allbinary/data/tables/user/commerce/inventory/item/groups/BasicGroupItemsEntityFactory.js';
+//not GWT import const BasicGroupItemsEntityFactory
+
+//not plain js import { StdUtil } 
+const StdUtil: typeof import('../../org/allbinary/logic/StdUtil.js').StdUtil = globalThis.org.allbinary.logic.StdUtil;
+type StdUtil<T = any, U = any> = import('../../org/allbinary/logic/StdUtil.js').StdUtil;
+
+//not plain js import { LogUtil } 
+const LogUtil: typeof import('../../org/allbinary/logic/communication/log/LogUtil.js').LogUtil = globalThis.org.allbinary.logic.communication.log.LogUtil;
+type LogUtil<T = any, U = any> = import('../../org/allbinary/logic/communication/log/LogUtil.js').LogUtil;
+
+//not plain js import { StringMaker } 
+const StringMaker: typeof import('../../org/allbinary/logic/string/StringMaker.js').StringMaker = globalThis.org.allbinary.logic.string.StringMaker;
+type StringMaker<T = any, U = any> = import('../../org/allbinary/logic/string/StringMaker.js').StringMaker;
+
+//not plain js import { CommonSeps } 
+const CommonSeps: typeof import('../../org/allbinary/string/CommonSeps.js').CommonSeps = globalThis.org.allbinary.string.CommonSeps;
+type CommonSeps<T = any, U = any> = import('../../org/allbinary/string/CommonSeps.js').CommonSeps;
+
+import { LogConfigTypeFactory } from '../../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.js';
+//not GWT import const LogConfigTypeFactory
+
+import { LogConfigTypes } from '../../org/allbinary/logic/communication/log/config/type/LogConfigTypes.js';
+//not GWT import const LogConfigTypes
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+//Current folder imports from return types, extended types, and scope (deduplicated)
+import { ModifyTable } from './ModifyTable.js';
+//sameFolderImports - not GWT import - same folder const ModifyTable
+
+export class BasicGroupItemsRequestHelper extends ModifyTable {
+
+
+    readonly logUtil: LogUtil = LogUtil.getInstance()!;
+
+    readonly basicItemData: BasicItemData = BasicItemData.getInstance()!;
+
+    private request: HttpServletRequest;
+
+    private id: string;
+
+    private itemOne: string;
+
+    private itemTwo: string;
+
+    private itemThree: string;
+
+    private itemFour: string;
+
+    private itemFive: string;
+
+    private itemSix: string;
+
+    private itemSeven: string;
+
+    private itemEight: string;
+
+    private itemNine: string;
+
+    private itemTen: string;
+
+    private timeEntered: string;
+
+    private lastModified: string;
+
+    public constructor(hashMap: HashMap<any, any>, pageContext: PageContext){
+
+        super();
+        this.request= pageContext!.getRequest() as HttpServletRequest;
+
+        this.getFormData();
+
+    }
+
+
+    public getFormData(){
+        this.id= this.request.getParameter(this.basicItemData!.ID);
+
+        this.itemOne= this.request.getParameter(BasicGroupItemData.ITEM_ONE);
+
+        this.itemTwo= this.request.getParameter(BasicGroupItemData.ITEM_TWO);
+
+        this.itemThree= this.request.getParameter(BasicGroupItemData.ITEM_THREE);
+
+        this.itemFour= this.request.getParameter(BasicGroupItemData.ITEM_FOUR);
+
+        this.itemFive= this.request.getParameter(BasicGroupItemData.ITEM_FIVE);
+
+        this.itemSix= this.request.getParameter(BasicGroupItemData.ITEM_SIX);
+
+        this.itemSeven= this.request.getParameter(BasicGroupItemData.ITEM_SEVEN);
+
+        this.itemEight= this.request.getParameter(BasicGroupItemData.ITEM_EIGHT);
+
+        this.itemNine= this.request.getParameter(BasicGroupItemData.ITEM_NINE);
+
+        this.itemTen= this.request.getParameter(BasicGroupItemData.ITEM_TEN);
+
+        this.timeEntered= this.request.getParameter(EntryData.getInstance()!.TIMECREATED);
+
+        this.lastModified= this.request.getParameter(EntryData.getInstance()!.LASTMODIFIED);
+
+    }
+
+
+    getHashMap(): HashMap<any, any>{
+
+        let values: HashMap<any, any> = StdUtil.getInstance()!.createHashMap()!;;
+
+        values.put(this.basicItemData!.ID, this.id);
+
+        values.put(BasicGroupItemData.ITEM_ONE, this.itemOne);
+
+        values.put(BasicGroupItemData.ITEM_TWO, this.itemTwo);
+
+        values.put(BasicGroupItemData.ITEM_THREE, this.itemThree);
+
+        values.put(BasicGroupItemData.ITEM_FOUR, this.itemFour);
+
+        values.put(BasicGroupItemData.ITEM_FIVE, this.itemFive);
+
+        values.put(BasicGroupItemData.ITEM_SIX, this.itemSix);
+
+        values.put(BasicGroupItemData.ITEM_SEVEN, this.itemSeven);
+
+        values.put(BasicGroupItemData.ITEM_EIGHT, this.itemEight);
+
+        values.put(BasicGroupItemData.ITEM_NINE, this.itemNine);
+
+        values.put(BasicGroupItemData.ITEM_TEN, this.itemTen);
+
+
+        let calendar: Calendar = Calendar.getInstance()!;;
+
+
+        let time: string = new Long(calendar.getTimeInMillis()).toString();;
+
+        values.put(EntryData.getInstance()!.LASTMODIFIED, time);
+
+
+
+
+        //if statement needs to be on the same line and ternary does not work the same way.
+        return values;
+
+    }
+
+
+    public insert(): string{
+
+        try { 
+            let calendar: Calendar = Calendar.getInstance()!;;
+
+
+            let time: string = new Long(calendar.getTimeInMillis()).toString();;
+
+
+            let values: BasicArrayList = new BasicArrayListD();;
+
+            values.add(this.id);
+
+            values.add(this.itemOne);
+
+            values.add(this.itemTwo);
+
+            values.add(this.itemThree);
+
+            values.add(this.itemFour);
+
+            values.add(this.itemFive);
+
+            values.add(this.itemSix);
+
+            values.add(this.itemSeven);
+
+            values.add(this.itemEight);
+
+            values.add(this.itemNine);
+
+            values.add(this.itemTen);
+
+            values.add(time);
+
+            values.add(time);
+
+            BasicGroupItemsEntityFactory.getInstance()!.getBasicGroupItemsEntityInstance()!.insert(values);
+
+
+            let success: string = "Successfully inserted " + this.id + " into items table";;
+
+
+            if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLTAGS)) {
+                this.logUtil!.putF(success, this, "insert()");
+
+
+            }
+
+
+
+
+            //if statement needs to be on the same line and ternary does not work the same way.
+            return success;
+
+        }
+        catch (caught: any) {
+            {
+                const e = caught;
+
+
+                let error: string = "Failed to insert " + this.id + " into items table";;
+
+
+                if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLTAGSERROR)) {
+                    this.logUtil!.put(this.commonStrings!.EXCEPTION, this, "inserts()", e);
+
+
+                }
+
+
+
+
+                //if statement needs to be on the same line and ternary does not work the same way.
+                return error;
+
+
+            }
+        }
+
+    }
+
+
+    public delete(): string{
+
+        try {
+            BasicGroupItemsEntityFactory.getInstance()!.getBasicGroupItemsEntityInstance()!.delete(this.id);
+
+
+            let success: string = "Successfully deleted";;
+
+
+            if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLTAGS)) {
+                this.logUtil!.putF(success, this, "delete()");
+
+
+            }
+
+
+
+
+            //if statement needs to be on the same line and ternary does not work the same way.
+            return success;
+
+        }
+        catch (caught: any) {
+            {
+                const e = caught;
+
+
+                let error: string = "Failed to delete";;
+
+
+                if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLTAGSERROR)) {
+                    this.logUtil!.put(this.commonStrings!.EXCEPTION, this, "delete()", e);
+
+
+                }
+
+
+
+
+                //if statement needs to be on the same line and ternary does not work the same way.
+                return error;
+
+
+            }
+        }
+
+    }
+
+
+    public update(): string{
+
+        try { 
+            let success: string = "Update Pricing Successful";;
+
+
+            let values: HashMap<any, any> = this.getHashMap()!;;
+
+            BasicGroupItemsEntityFactory.getInstance()!.getBasicGroupItemsEntityInstance()!.update(values);
+
+
+            if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLTAGS)) {
+                this.logUtil!.putF(new StringMaker().append(this.id)!.append(CommonSeps.getInstance()!.SPACE)!.append(success)!.toString(), this, "update()");
+
+
+            }
+
+
+
+
+            //if statement needs to be on the same line and ternary does not work the same way.
+            return success;
+
+        }
+        catch (caught: any) {
+            {
+                const e = caught;
+
+
+                let error: string = "Failed to update: " + this.id;;
+
+
+                if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLTAGSERROR)) {
+                    this.logUtil!.put(this.commonStrings!.EXCEPTION, this, "update()", e);
+
+
+                }
+
+
+
+
+                //if statement needs to be on the same line and ternary does not work the same way.
+                return error;
+
+
+            }
+        }
+
+    }
+
+
+}
+

@@ -1,0 +1,239 @@
+"civet esCompat"
+
+/*
+                * 
+                *  AllBinary Open License Version 1
+                *  Copyright (c) 2011 AllBinary
+                *  
+                *  By agreeing to this license you and any business entity you represent are
+                *  legally bound to the AllBinary Open License Version 1 legal agreement.
+                *  
+                *  You may obtain the AllBinary Open License Version 1 legal agreement from
+                *  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+                *  
+                *  Created By: Travis Berthelot   
+        */
+
+/* Generated Code Do Not Modify */
+
+
+
+
+import { Object } from '../../../../../../java/lang/Object.js';
+
+import { Exception } from '../../../../../../java/lang/Exception.js';
+
+import { HashMap } from '../../../../../../java/util/HashMap.js';
+//not GWT import const HashMap
+
+//not plain js import { BasicArrayList } 
+const BasicArrayList: typeof import('../../../../util/BasicArrayList.js').BasicArrayList = globalThis.org.allbinary.util.BasicArrayList;
+type BasicArrayList<T = any, U = any> = import('../../../../util/BasicArrayList.js').BasicArrayList;
+
+//not plain js import { BasicArrayListD } 
+const BasicArrayListD: typeof import('../../../../util/BasicArrayListD.js').BasicArrayListD = globalThis.org.allbinary.util.BasicArrayListD;
+type BasicArrayListD<T = any, U = any> = import('../../../../util/BasicArrayListD.js').BasicArrayListD;
+
+import { DomSearchHelper } from '../../../../../../org/allbinary/data/tree/dom/DomSearchHelper.js';
+//not GWT import const DomSearchHelper
+
+import { XmlDocumentHelper } from '../../../../../../org/allbinary/data/tree/dom/document/XmlDocumentHelper.js';
+//not GWT import const XmlDocumentHelper
+
+import { NameSpaceRequestParamData } from '../../../../../../org/allbinary/logic/communication/http/request/NameSpaceRequestParamData.js';
+//not GWT import const NameSpaceRequestParamData
+
+//not plain js import { LogUtil } 
+const LogUtil: typeof import('../../../communication/log/LogUtil.js').LogUtil = globalThis.org.allbinary.logic.communication.log.LogUtil;
+type LogUtil<T = any, U = any> = import('../../../communication/log/LogUtil.js').LogUtil;
+
+import { CssElementData } from '../../../../../../org/allbinary/logic/visual/dhtml/style/css/CssElementData.js';
+//not GWT import const CssElementData
+
+import { CssElementsValidationFactory } from '../../../../../../org/allbinary/logic/visual/dhtml/style/css/CssElementsValidationFactory.js';
+//not GWT import const CssElementsValidationFactory
+
+//not plain js import { CommonStrings } 
+const CommonStrings: typeof import('../../../../string/CommonStrings.js').CommonStrings = globalThis.org.allbinary.string.CommonStrings;
+type CommonStrings<T = any, U = any> = import('../../../../string/CommonStrings.js').CommonStrings;
+
+import { Document } from '../../../../../../org/w3c/dom/Document.js';
+//not GWT import const Document
+
+import { Node } from '../../../../../../org/w3c/dom/Node.js';
+//not GWT import const Node
+
+import { NodeList } from '../../../../../../org/w3c/dom/NodeList.js';
+//not GWT import const NodeList
+
+import { LogConfigTypeFactory } from '../../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.js';
+//not GWT import const LogConfigTypeFactory
+
+import { LogConfigTypes } from '../../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypes.js';
+//not GWT import const LogConfigTypes
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+//Current folder imports from return types, extended types, and scope (deduplicated)
+import { StylesData } from './StylesData.js';
+//sameFolderImports - not GWT import - same folder const StylesData
+import { StyleData } from './StyleData.js';
+//sameFolderImports - not GWT import - same folder const StyleData
+
+export class StylesValidationFactory
+    extends Object {
+
+
+    private static readonly instance: StylesValidationFactory = new StylesValidationFactory();
+    static getInstance(...args: any[]): any {
+
+
+        if (args.length === 0) return this.getInstance$overload1();
+
+        if (args.length === 1) return this.getInstance$overload3(args[0]);
+
+        throw new TypeError('No matching overload: getInstance'); }
+
+    public static getInstance$overload1(): StylesValidationFactory{
+
+
+
+        //if statement needs to be on the same line and ternary does not work the same way.
+        return StylesValidationFactory.instance;
+
+    }
+
+
+    //@Throws(Exception.constructor)
+
+    public static getInstance$overload3(hashMap: HashMap<any, any>): BasicArrayList{
+
+        let stylesDocument: Document = hashMap!.get(NameSpaceRequestParamData.DOCUMENT) as Document;;
+
+
+
+
+        //if statement needs to be on the same line and ternary does not work the same way.
+        return StylesValidationFactory.getInstance()!.getInstance(stylesDocument);;
+
+    }
+
+
+    readonly logUtil: LogUtil = LogUtil.getInstance()!;
+
+    private constructor(){
+
+        super();
+    }
+
+    getInstance(...args: any[]): any {
+
+
+        if (args.length === 1) return this.getInstance$overload2(args[0]);
+
+        throw new TypeError('No matching overload: getInstance'); }
+
+    //@Throws(Exception.constructor)
+
+    public getInstance$overload2(document: Document): BasicArrayList{
+
+        let commonStrings: CommonStrings = CommonStrings.getInstance()!;;
+
+
+        let nodeList: NodeList = document.getElementsByTagName(StylesData.getInstance()!.NAME)!;;
+
+
+        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.VIEW)) {
+            this.logUtil!.putF("Style Present: " + XmlDocumentHelper.toString(document), this, commonStrings!.GET_INSTANCE);
+
+
+        }
+
+
+        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.VIEW)) {
+            this.logUtil!.putF("Styles Present: " + nodeList!.getLength(), this, commonStrings!.GET_INSTANCE);
+
+
+        }
+
+
+
+
+
+        for (
+            let index: number = 0;index < nodeList!.getLength(); index++) {
+
+            let stylesNode: Node = nodeList!.item(index)!;;
+
+
+            let styleNodeList: BasicArrayList = DomSearchHelper.getAllNodes(StyleData.getInstance()!.NAME, stylesNode!.getChildNodes())!;;
+
+
+            if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.VIEW)) {
+                this.logUtil!.putF("Number Of Style Nodes Present: " + styleNodeList!.size(), this, commonStrings!.GET_INSTANCE);
+
+
+            }
+
+
+
+
+
+            for (
+                let styleNodesIndex: number = 0;styleNodesIndex < styleNodeList!.size(); styleNodesIndex++) {
+
+                let styleNode: Node = styleNodeList!.get(styleNodesIndex) as Node;;
+
+
+                let cssElementStyleNodeList: BasicArrayList = DomSearchHelper.getAllNodes(CssElementData.getInstance()!.NAME, styleNode!.getChildNodes())!;;
+
+
+                if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.VIEW)) {
+                    this.logUtil!.putF("Number Of Element Nodes Present: " + cssElementStyleNodeList!.size(), this, commonStrings!.GET_INSTANCE);
+
+
+                }
+
+
+
+
+                //if statement needs to be on the same line and ternary does not work the same way.
+                return CssElementsValidationFactory.getInstance(cssElementStyleNodeList);;
+
+            }
+
+        }
+
+
+        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.VIEW)) {
+            this.logUtil!.putF("No Style Present", this, commonStrings!.GET_INSTANCE);
+
+
+        }
+
+
+
+
+        //if statement needs to be on the same line and ternary does not work the same way.
+        return new BasicArrayListD();
+
+    }
+
+
+}
+

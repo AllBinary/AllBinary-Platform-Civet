@@ -1,0 +1,237 @@
+"civet esCompat"
+
+/*
+                * 
+                *  AllBinary Open License Version 1
+                *  Copyright (c) 2011 AllBinary
+                *  
+                *  By agreeing to this license you and any business entity you represent are
+                *  legally bound to the AllBinary Open License Version 1 legal agreement.
+                *  
+                *  You may obtain the AllBinary Open License Version 1 legal agreement from
+                *  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+                *  
+                *  Created By: Travis Berthelot  
+        */
+
+/* Generated Code Do Not Modify */
+
+
+
+
+import { MouseEvent } from '../../../../../../../../../../java/awt/event/MouseEvent.js';
+//not GWT import const MouseEvent
+
+import { swing } from '../../../../../../../../../../javax/swing.js';
+//not GWT import const swing
+
+import { DefaultMutableTreeNode } from '../../../../../../../../../../javax/swing/tree/DefaultMutableTreeNode.js';
+//not GWT import const DefaultMutableTreeNode
+
+import { DefaultTreeModel } from '../../../../../../../../../../javax/swing/tree/DefaultTreeModel.js';
+//not GWT import const DefaultTreeModel
+
+import { TreePath } from '../../../../../../../../../../javax/swing/tree/TreePath.js';
+//not GWT import const TreePath
+
+import { JTreeInterface } from '../../../../../../../../../../org/allbinary/input/automation/actions/script/JTreeInterface.js';
+//not GWT import const JTreeInterface
+
+import { CustomTreeNodeInterface } from '../../../../../../../../../../org/allbinary/input/automation/actions/script/condition/CustomTreeNodeInterface.js';
+//not GWT import const CustomTreeNodeInterface
+
+//not plain js import { LogUtil } 
+const LogUtil: typeof import('../../../../../../../../logic/communication/log/LogUtil.js').LogUtil = globalThis.org.allbinary.logic.communication.log.LogUtil;
+type LogUtil<T = any, U = any> = import('../../../../../../../../logic/communication/log/LogUtil.js').LogUtil;
+
+//not plain js import { CommonStrings } 
+const CommonStrings: typeof import('../../../../../../../../string/CommonStrings.js').CommonStrings = globalThis.org.allbinary.string.CommonStrings;
+type CommonStrings<T = any, U = any> = import('../../../../../../../../string/CommonStrings.js').CommonStrings;
+
+import { Dimension } from '../../../../../../../../../../java/awt/Dimension.js';
+//not GWT import const Dimension
+
+import { GridLayout } from '../../../../../../../../../../java/awt/GridLayout.js';
+//not GWT import const GridLayout
+
+import { MouseAdapter } from '../../../../../../../../../../java/awt/event/MouseAdapter.js';
+//not GWT import const MouseAdapter
+
+import { JPanel } from '../../../../../../../../../../javax/swing/JPanel.js';
+//not GWT import const JPanel
+
+import { JScrollPane } from '../../../../../../../../../../javax/swing/JScrollPane.js';
+//not GWT import const JScrollPane
+
+import { JTree } from '../../../../../../../../../../javax/swing/JTree.js';
+//not GWT import const JTree
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+//Current folder imports from return types, extended types, and scope (deduplicated)
+import { GenericProfileActionScript } from './GenericProfileActionScript.js';
+//sameFolderImports - not GWT import - same folder const GenericProfileActionScript
+import { JPopupMenu } from './JPopupMenu.js';
+//sameFolderImports - not GWT import - same folder const JPopupMenu
+import { JComponent } from './JComponent.js';
+//sameFolderImports - not GWT import - same folder const JComponent
+
+export class GenericProfileActionScriptJPanel extends JPanel implements JTreeInterface {
+
+
+    readonly logUtil: LogUtil = LogUtil.getInstance()!;
+
+    private readonly commonStrings: CommonStrings = CommonStrings.getInstance()!;
+
+    private defaultMutableTreeNode: DefaultMutableTreeNode = new DefaultMutableTreeNode("Root");
+
+    private genericProfileActionScript: GenericProfileActionScript;
+
+    public constructor(){
+
+        super();
+        this.logUtil!.putF(this.commonStrings!.START, this, this.commonStrings!.CONSTRUCTOR);
+
+        this.initComponents();
+
+    }
+
+
+    public updateJTree(){
+
+        let defaultTreeModel: DefaultTreeModel = new DefaultTreeModel(this.getGenericProfileActionScript());;
+
+        this.getActionScriptJTree()!.setModel(defaultTreeModel);
+
+        this.repaint();
+
+        this.logUtil!.putF("Updated UI", this, "updateJTree");
+
+    }
+
+
+    public getGenericProfileActionScript(): GenericProfileActionScript{
+
+
+
+        //if statement needs to be on the same line and ternary does not work the same way.
+        return this.genericProfileActionScript;
+
+    }
+
+
+    public setGenericProfileActionScript(genericProfileActionScript: GenericProfileActionScript){
+        this.genericProfileActionScript= genericProfileActionScript;
+
+    }
+
+
+    public getActionScriptJTree(): JTree{
+
+
+
+        //if statement needs to be on the same line and ternary does not work the same way.
+        return this.actionScriptJTree;
+
+    }
+
+
+    public setActionScriptJTree(actionScriptJTree: JTree){
+        this.actionScriptJTree= actionScriptJTree;
+
+    }
+
+
+    initComponents(){
+        this.jScrollPane1= new JScrollPane();
+
+        this.actionScriptJTree= new JTree();
+
+        setLayout(new GridLayout(1, 0));
+
+        this.actionScriptJTree!.setPreferredSize(new Dimension(500, 500));
+
+        this.actionScriptJTree!.addMouseListener(new class extends MouseAdapter {
+
+                public mouseClicked(evt: MouseEvent){
+                    actionScriptJTreeMouseClicked(evt);
+
+                }
+
+                public mouseReleased(evt: MouseEvent){
+                    actionScriptJTreeMouseReleased(evt);
+
+                }
+
+            }());
+
+        this.jScrollPane1!.setViewportView(this.actionScriptJTree);
+
+        add(this.jScrollPane1);
+
+    }
+
+
+    actionScriptJTreeMouseReleased(evt: MouseEvent){
+
+        let button: number = evt.getButton()!;;
+
+
+        if(button == MouseEvent.BUTTON3) {
+
+            let treePath: TreePath = this.getActionScriptJTree()!.getSelectionPath()!;;
+
+
+            if(treePath != 
+                null
+            ) {
+
+                let anyType: any = treePath!.getLastPathComponent()!;;
+
+
+                if(anyType instanceof CustomTreeNodeInterface) {
+
+                    let customTreeNodeInterface: CustomTreeNodeInterface = anyType as CustomTreeNodeInterface;;
+
+
+                    let jPopupMenu: JPopupMenu = customTreeNodeInterface!.getJPopupMenu()!;;
+
+                    jPopupMenu!.show(evt.getSource() as JComponent, evt.getX(), evt.getY());
+
+
+                }
+
+
+            }
+
+
+        }
+
+    }
+
+
+    actionScriptJTreeMouseClicked(evt: MouseEvent){
+    }
+
+
+    private actionScriptJTree: JTree;
+
+    private jScrollPane1: JScrollPane;
+
+}
+

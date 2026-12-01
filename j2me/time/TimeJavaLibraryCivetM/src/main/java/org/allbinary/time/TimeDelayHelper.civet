@@ -1,0 +1,397 @@
+"civet esCompat"
+
+/*
+                * 
+                *  AllBinary Open License Version 1
+                *  Copyright (c) 2011 AllBinary
+                *  
+                *  By agreeing to this license you and any business entity you represent are
+                *  legally bound to the AllBinary Open License Version 1 legal agreement.
+                *  
+                *  You may obtain the AllBinary Open License Version 1 legal agreement from
+                *  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+                *  
+                *  Created By: Travis Berthelot  
+        */
+
+/* Generated Code Do Not Modify */
+
+
+
+
+import { Object } from '../../../java/lang/Object.js';
+
+import { System } from '../../../java/lang/System.js';
+
+import { Long } from '../../../java/lang/Long.js';
+
+//not plain js import { StringMaker } 
+const StringMaker: typeof import('../logic/string/StringMaker.js').StringMaker = globalThis.org.allbinary.logic.string.StringMaker;
+type StringMaker<T = any, U = any> = import('../logic/string/StringMaker.js').StringMaker;
+
+//not plain js import { StringUtil } 
+const StringUtil: typeof import('../logic/string/StringUtil.js').StringUtil = globalThis.org.allbinary.logic.string.StringUtil;
+type StringUtil<T = any, U = any> = import('../logic/string/StringUtil.js').StringUtil;
+
+//not plain js import { CommonLabels } 
+const CommonLabels: typeof import('../string/CommonLabels.js').CommonLabels = globalThis.org.allbinary.string.CommonLabels;
+type CommonLabels<T = any, U = any> = import('../string/CommonLabels.js').CommonLabels;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+//Current folder imports from return types, extended types, and scope (deduplicated)
+
+export class TimeDelayHelper
+    extends Object {
+
+
+    private startTime: number =  -1;
+
+    private elapsedTimeAtPause: number = Long.MIN_VALUE;
+
+    public delay: number;
+
+    public constructor(delay: number){
+
+        super();
+        this.delay= delay;
+
+        this.setStartTimeTNT();
+
+    }
+
+
+    public isTimeTNT(): boolean{
+
+        let currentTime: number = Date.now()!;;
+
+
+        if(currentTime - this.startTime > this.delay) {
+            this.startTime= currentTime;
+
+
+
+
+            //if statement needs to be on the same line and ternary does not work the same way.
+            return true;
+
+
+        }
+
+
+
+
+        //if statement needs to be on the same line and ternary does not work the same way.
+        return false;
+
+    }
+
+
+    public isTimeSinceTNT(delay: number): boolean{
+
+        let currentTime: number = Date.now()!;;
+
+
+        if(currentTime - this.startTime > delay) {
+            this.startTime= currentTime;
+
+
+
+
+            //if statement needs to be on the same line and ternary does not work the same way.
+            return true;
+
+
+        }
+
+
+
+
+        //if statement needs to be on the same line and ternary does not work the same way.
+        return false;
+
+    }
+
+
+    public isTime(currentTime: number): boolean{
+
+        if(currentTime - this.startTime > this.delay) {
+            this.startTime= currentTime;
+
+
+
+
+            //if statement needs to be on the same line and ternary does not work the same way.
+            return true;
+
+
+        }
+
+
+
+
+        //if statement needs to be on the same line and ternary does not work the same way.
+        return false;
+
+    }
+
+
+    public isTimeWithoutReset(currentTime: number): boolean{
+
+        if(currentTime - this.startTime > this.delay) {
+
+
+
+            //if statement needs to be on the same line and ternary does not work the same way.
+            return true;
+
+
+        }
+
+
+
+
+        //if statement needs to be on the same line and ternary does not work the same way.
+        return false;
+
+    }
+
+
+    public isTimeSince(delay: number, currentTime: number): boolean{
+
+        if(currentTime - this.startTime > this.delay) {
+            this.startTime= currentTime;
+
+
+
+
+            //if statement needs to be on the same line and ternary does not work the same way.
+            return true;
+
+
+        }
+
+
+
+
+        //if statement needs to be on the same line and ternary does not work the same way.
+        return false;
+
+    }
+
+
+    public getElapsedTNT(): number{
+
+
+
+        //if statement needs to be on the same line and ternary does not work the same way.
+        return Date.now() - this.startTime;
+
+    }
+
+
+    public getElapsed(currentTime: number): number{
+
+
+
+        //if statement needs to be on the same line and ternary does not work the same way.
+        return currentTime - this.startTime;
+
+    }
+
+
+    public isElapsed(currentTime: number, time: number): boolean{
+
+        if(this.getElapsed(currentTime) > time) {
+
+
+
+            //if statement needs to be on the same line and ternary does not work the same way.
+            return true;
+
+
+        }
+
+        else {
+
+
+
+            //if statement needs to be on the same line and ternary does not work the same way.
+            return false;
+
+
+        }
+
+    }
+
+
+    public isElapsedTNT(time: number): boolean{
+
+        if(this.getElapsedTNT() > time) {
+
+
+
+            //if statement needs to be on the same line and ternary does not work the same way.
+            return true;
+
+
+        }
+
+        else {
+
+
+
+            //if statement needs to be on the same line and ternary does not work the same way.
+            return false;
+
+
+        }
+
+    }
+
+
+    public setStartTime(startTime: number){
+        this.startTime= startTime;
+
+    }
+
+
+    public getStartTime(): number{
+
+
+
+        //if statement needs to be on the same line and ternary does not work the same way.
+        return this.startTime;
+
+    }
+
+
+    public setStartTimeTNT(){
+        this.startTime= Date.now();
+
+    }
+
+
+    public pause(){
+        this.elapsedTimeAtPause= this.getElapsedTNT();
+
+        this.startTime= Long.MAX_VALUE;
+
+    }
+
+
+    public resume(): boolean{
+
+        if(this.elapsedTimeAtPause != Long.MIN_VALUE) {
+            this.startTime= Date.now() + this.elapsedTimeAtPause;
+
+            this.elapsedTimeAtPause= Long.MIN_VALUE;
+
+            this.setStartTimeTNT();
+
+
+
+
+            //if statement needs to be on the same line and ternary does not work the same way.
+            return true;
+
+
+        }
+
+
+
+
+        //if statement needs to be on the same line and ternary does not work the same way.
+        return false;
+
+    }
+
+
+    public toStringAt(currentTime: number): string{
+
+        let elapsed: number = this.getElapsed(currentTime)!;;
+
+
+        if(elapsed > 0) {
+
+            let commonLabels: CommonLabels = CommonLabels.getInstance()!;;
+
+
+            let elapsedAsString: string = (elapsed).toString()!;;
+
+
+
+
+            //if statement needs to be on the same line and ternary does not work the same way.
+            return new StringMaker().append(commonLabels!.START)!.appendlong(this.startTime)!.append(commonLabels!.CURRENT)!.appendlong(currentTime)!.append(commonLabels!.ELAPSED)!.append(elapsedAsString)!.toString();;
+
+
+        }
+
+        else {
+
+
+
+            //if statement needs to be on the same line and ternary does not work the same way.
+            return StringUtil.getInstance()!.EMPTY_STRING;
+
+
+        }
+
+    }
+
+
+    public toString(): string{
+
+        let currentTime: number = Date.now()!;;
+
+
+        let elapsed: number = this.getElapsed(currentTime)!;;
+
+
+        if(elapsed > 0) {
+
+            let commonLabels: CommonLabels = CommonLabels.getInstance()!;;
+
+
+            let elapsedAsString: string = (elapsed).toString()!;;
+
+
+
+
+            //if statement needs to be on the same line and ternary does not work the same way.
+            return new StringMaker().append(commonLabels!.START)!.appendlong(this.startTime)!.append(commonLabels!.CURRENT)!.appendlong(currentTime)!.append(commonLabels!.ELAPSED)!.append(elapsedAsString)!.toString();;
+
+
+        }
+
+        else {
+
+
+
+            //if statement needs to be on the same line and ternary does not work the same way.
+            return StringUtil.getInstance()!.EMPTY_STRING;
+
+
+        }
+
+    }
+
+
+}
+

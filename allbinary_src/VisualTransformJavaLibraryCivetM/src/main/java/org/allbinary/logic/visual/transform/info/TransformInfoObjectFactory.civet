@@ -1,0 +1,263 @@
+"civet esCompat"
+
+/*
+                * 
+                *  AllBinary Open License Version 1
+                *  Copyright (c) 2011 AllBinary
+                *  
+                *  By agreeing to this license you and any business entity you represent are
+                *  legally bound to the AllBinary Open License Version 1 legal agreement.
+                *  
+                *  You may obtain the AllBinary Open License Version 1 legal agreement from
+                *  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+                *  
+                *  Created By: Travis Berthelot  
+        */
+
+/* Generated Code Do Not Modify */
+
+
+
+
+import { Object } from '../../../../../../java/lang/Object.js';
+
+//import { Class } from '../../../../../../java/lang/Class.js';
+const Class = (globalThis.java?.lang?.Class ?? class {}) as typeof globalThis.java.lang.Class;
+type Class<T = any, U = any> = typeof Class extends abstract new (...args: any[]) => infer Instance ? Instance : typeof Class;
+
+import { Exception } from '../../../../../../java/lang/Exception.js';
+
+//not plain js import { LogUtil } 
+const LogUtil: typeof import('../../../communication/log/LogUtil.js').LogUtil = globalThis.org.allbinary.logic.communication.log.LogUtil;
+type LogUtil<T = any, U = any> = import('../../../communication/log/LogUtil.js').LogUtil;
+
+//not plain js import { StringMaker } 
+const StringMaker: typeof import('../../../string/StringMaker.js').StringMaker = globalThis.org.allbinary.logic.string.StringMaker;
+type StringMaker<T = any, U = any> = import('../../../string/StringMaker.js').StringMaker;
+
+import { AbeFactory } from '../../../../../../org/allbinary/logic/system/loader/AbeFactory.js';
+//not GWT import const AbeFactory
+
+import { AbeClientInformationInterface } from '../../../../../../org/allbinary/logic/system/security/licensing/AbeClientInformationInterface.js';
+//not GWT import const AbeClientInformationInterface
+
+import { LicensingException } from '../../../../../../org/allbinary/logic/system/security/licensing/LicensingException.js';
+//not GWT import const LicensingException
+
+import { TransformInterface } from '../../../../../../org/allbinary/logic/visual/transform/TransformInterface.js';
+//not GWT import const TransformInterface
+
+//not plain js import { CommonStrings } 
+const CommonStrings: typeof import('../../../../string/CommonStrings.js').CommonStrings = globalThis.org.allbinary.string.CommonStrings;
+type CommonStrings<T = any, U = any> = import('../../../../string/CommonStrings.js').CommonStrings;
+
+import { LogConfigTypeFactory } from '../../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.js';
+//not GWT import const LogConfigTypeFactory
+
+import { LogConfigTypes } from '../../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypes.js';
+//not GWT import const LogConfigTypes
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+//Current folder imports from return types, extended types, and scope (deduplicated)
+import { TransformInfoInterface } from './TransformInfoInterface.js';
+//sameFolderImports - not GWT import - same folder const TransformInfoInterface
+
+export class TransformInfoObjectFactory
+    extends Object {
+
+
+    private static readonly instance: TransformInfoObjectFactory = new TransformInfoObjectFactory();
+    static getInstance(...args: any[]): any {
+
+
+        if (args.length === 0) return this.getInstance$overload1();
+
+        throw new TypeError('No matching overload: getInstance'); }
+
+    public static getInstance$overload1(): TransformInfoObjectFactory{
+
+
+
+        //if statement needs to be on the same line and ternary does not work the same way.
+        return TransformInfoObjectFactory.instance;
+
+    }
+
+
+    readonly logUtil: LogUtil = LogUtil.getInstance()!;
+
+    private constructor(){
+
+        super();
+    }
+
+    getInstance(...args: any[]): any {
+
+
+        if (args.length === 2) return this.getInstance$overload2(args[0], args[1]);
+
+        throw new TypeError('No matching overload: getInstance'); }
+
+    //@Throws(Exception.constructor)
+
+    public getInstance$overload2(abeClientInformation: AbeClientInformationInterface, transformInfoInterface: TransformInfoInterface): TransformInterface{
+
+        try { 
+            if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.TAGHELPERFACTORY)) {
+
+                let commonStrings: CommonStrings = CommonStrings.getInstance()!;;
+
+                this.logUtil!.putF("Creating View: " + transformInfoInterface!.getName(), this, commonStrings!.GET_INSTANCE);
+
+
+            }
+
+
+            let params: any[] = new Array(1);;
+
+
+            let classes: Function[] = new Array(1);;
+
+            classes[0]= 
+            //Otherwise - expression - AssignExpr - value - ClassExpr
+            ;
+
+            params[0]= transformInfoInterface;
+
+
+            let anyType: TransformInterface = AbeFactory.getInstance()!.getInstance(abeClientInformation, transformInfoInterface!.getObjectFile(), classes, params) as TransformInterface;;
+
+
+            if(anyType == 
+                null
+            ) {
+
+                if(transformInfoInterface != 
+                    null
+                ) {
+
+                    let stringBuffer: StringMaker = new StringMaker();;
+
+                    stringBuffer!.append("\nNo Such View Name: ");
+
+                    stringBuffer!.append(transformInfoInterface!.getName());
+
+                    stringBuffer!.append("\nNo Such View Object: ");
+
+                    stringBuffer!.append(transformInfoInterface!.getObjectFile());
+
+
+
+
+                    throw new Exception(stringBuffer!.toString());
+
+
+                }
+
+                else {
+
+
+
+                    throw new Exception("No Such View Object since transformInfo is null");
+
+
+                }
+
+
+            }
+
+
+
+
+            //if statement needs to be on the same line and ternary does not work the same way.
+            return anyType;
+
+        }
+        catch (caught: any) {
+            if (caught instanceof LicensingException) {
+                const e = caught;
+
+
+                let error: string = "Failed To Get Instance: ";;
+
+
+                if(transformInfoInterface != 
+                    null
+                ) {
+                    error= error + transformInfoInterface!.getName();
+
+
+                }
+
+
+                if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.TAGHELPERFACTORYERROR)) {
+
+                    let commonStrings: CommonStrings = CommonStrings.getInstance()!;;
+
+                    this.logUtil!.put(error, this, commonStrings!.GET_INSTANCE, e);
+
+
+                }
+
+
+
+
+                throw e;
+
+
+            }
+            else {
+                const e = caught;
+
+
+                let error: string = "Failed To Get Instance: ";;
+
+
+                if(transformInfoInterface != 
+                    null
+                ) {
+                    error= error + transformInfoInterface!.getName();
+
+
+                }
+
+
+                if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.TAGHELPERFACTORYERROR)) {
+
+                    let commonStrings: CommonStrings = CommonStrings.getInstance()!;;
+
+                    this.logUtil!.put(error, this, commonStrings!.GET_INSTANCE, e);
+
+
+                }
+
+
+
+
+                throw e;
+
+
+            }
+        }
+
+    }
+
+
+}
+

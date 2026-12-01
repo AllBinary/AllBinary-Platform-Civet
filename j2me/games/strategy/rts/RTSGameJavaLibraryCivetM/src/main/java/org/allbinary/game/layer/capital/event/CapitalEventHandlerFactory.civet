@@ -1,0 +1,100 @@
+"civet esCompat"
+
+/*
+                *  
+                *  AllBinary Open License Version 1 
+                *  Copyright (c) 2003 AllBinary 
+                *   
+                *  By agreeing to this license you and any business entity you represent are 
+                *  legally bound to the AllBinary Open License Version 1 legal agreement. 
+                *   
+                *  You may obtain the AllBinary Open License Version 1 legal agreement from 
+                *  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+                *   
+                *  Created By: Travis Berthelot    
+        */
+
+/* Generated Code Do Not Modify */
+
+
+
+
+import { Object } from '../../../../../../java/lang/Object.js';
+
+import { Group } from '../../../../../../org/allbinary/game/identification/Group.js';
+//not GWT import const Group
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+//Current folder imports from return types, extended types, and scope (deduplicated)
+import { CapitalEventHandler } from './CapitalEventHandler.js';
+//sameFolderImports - not GWT import - same folder const CapitalEventHandler
+
+export class CapitalEventHandlerFactory
+    extends Object {
+
+
+    private static readonly capitalEventHandlerArray: CapitalEventHandler[] = new Array(10);
+
+    private static initResult: number = CapitalEventHandlerFactory.init();
+    private static init(): number { 
+
+
+
+
+
+        for (
+            let index: number = CapitalEventHandlerFactory.capitalEventHandlerArray!.length - 1;index >= 0; index--) {
+            CapitalEventHandlerFactory.capitalEventHandlerArray[index]= new CapitalEventHandler();
+
+        }
+
+
+
+        return 0;
+    }
+
+    public static getInstance(groupInterface: Group): CapitalEventHandler{
+
+        let groupId: number = globalThis.Math.trunc(groupInterface!.getGroupId());;
+
+
+
+
+        //if statement needs to be on the same line and ternary does not work the same way.
+        return CapitalEventHandlerFactory.capitalEventHandlerArray[groupId]!;
+
+    }
+
+
+    public static removeAll(){
+
+
+
+
+        for (
+            let index: number = CapitalEventHandlerFactory.capitalEventHandlerArray!.length - 1;index >= 0; index--) {
+            CapitalEventHandlerFactory.capitalEventHandlerArray[index]!.removeAllListeners();
+
+        }
+
+    }
+
+
+}
+

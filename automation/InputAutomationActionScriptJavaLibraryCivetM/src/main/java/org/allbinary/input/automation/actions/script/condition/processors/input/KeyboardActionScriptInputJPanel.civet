@@ -1,0 +1,698 @@
+"civet esCompat"
+
+/*
+                * 
+                *  AllBinary Open License Version 1
+                *  Copyright (c) 2011 AllBinary
+                *  
+                *  By agreeing to this license you and any business entity you represent are
+                *  legally bound to the AllBinary Open License Version 1 legal agreement.
+                *  
+                *  You may obtain the AllBinary Open License Version 1 legal agreement from
+                *  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+                *  
+                *  Created By: Travis Berthelot  
+        */
+
+/* Generated Code Do Not Modify */
+
+
+
+
+import { Exception } from '../../../../../../../../../java/lang/Exception.js';
+
+import { Integer } from '../../../../../../../../../java/lang/Integer.js';
+
+const Short = (globalThis.java?.lang?.Short ?? class {}) as typeof globalThis.java.lang.Short;
+
+import { swing } from '../../../../../../../../../javax/swing.js';
+//not GWT import const swing
+
+import { KeySingletonFactory } from '../../../../../../../../../org/allbinary/input/KeySingletonFactory.js';
+//not GWT import const KeySingletonFactory
+
+import { InputRobot } from '../../../../../../../../../org/allbinary/input/automation/robot/InputRobot.js';
+//not GWT import const InputRobot
+
+import { InputRobotFactory } from '../../../../../../../../../org/allbinary/input/automation/robot/InputRobotFactory.js';
+//not GWT import const InputRobotFactory
+
+import { TempInputRobotNames } from '../../../../../../../../../org/allbinary/input/automation/robot/TempInputRobotNames.js';
+//not GWT import const TempInputRobotNames
+
+//not plain js import { LogUtil } 
+const LogUtil: typeof import('../../../../../../../logic/communication/log/LogUtil.js').LogUtil = globalThis.org.allbinary.logic.communication.log.LogUtil;
+type LogUtil<T = any, U = any> = import('../../../../../../../logic/communication/log/LogUtil.js').LogUtil;
+
+import { StringValidationUtil } from '../../../../../../../../../org/allbinary/logic/string/StringValidationUtil.js';
+//not GWT import const StringValidationUtil
+
+//not plain js import { CommonPhoneStrings } 
+const CommonPhoneStrings: typeof import('../../../../../../../string/CommonPhoneStrings.js').CommonPhoneStrings = globalThis.org.allbinary.string.CommonPhoneStrings;
+type CommonPhoneStrings<T = any, U = any> = import('../../../../../../../string/CommonPhoneStrings.js').CommonPhoneStrings;
+
+//not plain js import { CommonStrings } 
+const CommonStrings: typeof import('../../../../../../../string/CommonStrings.js').CommonStrings = globalThis.org.allbinary.string.CommonStrings;
+type CommonStrings<T = any, U = any> = import('../../../../../../../string/CommonStrings.js').CommonStrings;
+
+import { Dimension } from '../../../../../../../../../java/awt/Dimension.js';
+//not GWT import const Dimension
+
+import { Insets } from '../../../../../../../../../java/awt/Insets.js';
+//not GWT import const Insets
+
+import { ActionEvent } from '../../../../../../../../../java/awt/event/ActionEvent.js';
+//not GWT import const ActionEvent
+
+import { ActionListener } from '../../../../../../../../../java/awt/event/ActionListener.js';
+//not GWT import const ActionListener
+
+import { BorderFactory } from '../../../../../../../../../javax/swing/BorderFactory.js';
+//not GWT import const BorderFactory
+
+import { GroupLayout } from '../../../../../../../../../javax/swing/GroupLayout.js';
+//not GWT import const GroupLayout
+
+import { JButton } from '../../../../../../../../../javax/swing/JButton.js';
+//not GWT import const JButton
+
+import { JComboBox } from '../../../../../../../../../javax/swing/JComboBox.js';
+//not GWT import const JComboBox
+
+import { JDialog } from '../../../../../../../../../javax/swing/JDialog.js';
+//not GWT import const JDialog
+
+import { JLabel } from '../../../../../../../../../javax/swing/JLabel.js';
+//not GWT import const JLabel
+
+import { JPanel } from '../../../../../../../../../javax/swing/JPanel.js';
+//not GWT import const JPanel
+
+import { JRadioButton } from '../../../../../../../../../javax/swing/JRadioButton.js';
+//not GWT import const JRadioButton
+
+import { JTextField } from '../../../../../../../../../javax/swing/JTextField.js';
+//not GWT import const JTextField
+
+import { LayoutStyle } from '../../../../../../../../../javax/swing/LayoutStyle.js';
+//not GWT import const LayoutStyle
+
+import { SwingConstants } from '../../../../../../../../../javax/swing/SwingConstants.js';
+//not GWT import const SwingConstants
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+//Current folder imports from return types, extended types, and scope (deduplicated)
+import { KeyboardActionScriptInputInterface } from './KeyboardActionScriptInputInterface.js';
+//sameFolderImports - not GWT import - same folder const KeyboardActionScriptInputInterface
+import { DefaultComboBoxModel } from './DefaultComboBoxModel.js';
+//sameFolderImports - not GWT import - same folder const DefaultComboBoxModel
+import { KeyNameDefaultComboBoxModelFactory } from './KeyNameDefaultComboBoxModelFactory.js';
+//sameFolderImports - not GWT import - same folder const KeyNameDefaultComboBoxModelFactory
+import { KeyCharDefaultComboBoxModelFactory } from './KeyCharDefaultComboBoxModelFactory.js';
+//sameFolderImports - not GWT import - same folder const KeyCharDefaultComboBoxModelFactory
+import { ComboBoxModel } from './ComboBoxModel.js';
+//sameFolderImports - not GWT import - same folder const ComboBoxModel
+
+export class KeyboardActionScriptInputJPanel extends JPanel {
+
+
+    readonly logUtil: LogUtil = LogUtil.getInstance()!;
+
+    readonly commonStrings: CommonStrings = CommonStrings.getInstance()!;
+
+    private keyActionScriptInputInterface: KeyboardActionScriptInputInterface;
+
+    public constructor(keyActionScriptInputInterface: KeyboardActionScriptInputInterface){
+
+        super();
+        this.logUtil!.putF(this.commonStrings!.START, this, this.commonStrings!.CONSTRUCTOR);
+
+        this.initComponents();
+
+        this.keyActionScriptInputInterface= keyActionScriptInputInterface;
+
+
+        let defaultComboBoxModel: DefaultComboBoxModel = new DefaultComboBoxModel();;
+
+        defaultComboBoxModel!.addElement(TempInputRobotNames.DX_NAME);
+
+        defaultComboBoxModel!.addElement(InputRobot.NAME);
+
+        this.inputAutomationTypeJComboBox!.setModel(defaultComboBoxModel);
+
+        this.keyNameJComboBox!.setModel(KeyNameDefaultComboBoxModelFactory.getInstance());
+
+        this.keyIntegerJComboBox!.setModel(KeyCharDefaultComboBoxModelFactory.getInstance());
+
+
+        if(this.keyActionScriptInputInterface!.isNormal()) {
+            this.normalJRadioButton!.setSelected(true);
+
+            this.pressJRadioButton!.setSelected(false);
+
+            this.releaseJRadioButton!.setSelected(false);
+
+
+        }
+
+        else  if(this.keyActionScriptInputInterface!.isPress()) {
+            this.normalJRadioButton!.setSelected(false);
+
+            this.pressJRadioButton!.setSelected(true);
+
+            this.releaseJRadioButton!.setSelected(false);
+
+
+        }
+
+        else  if(this.keyActionScriptInputInterface!.isRelease()) {
+            this.normalJRadioButton!.setSelected(false);
+
+            this.pressJRadioButton!.setSelected(false);
+
+            this.releaseJRadioButton!.setSelected(true);
+
+
+        }
+
+        this.set();
+
+    }
+
+
+    set(){
+
+        let inputTypeComboBoxModel: ComboBoxModel = this.inputAutomationTypeJComboBox!.getModel()!;;
+
+        inputTypeComboBoxModel!.setSelectedItem(this.keyActionScriptInputInterface!.getInputRobotInterface()!.getName());
+
+        this.textJTextField!.setText(this.keyActionScriptInputInterface!.getText());
+
+        this.delayJTextField!.setText(this.keyActionScriptInputInterface!.getDelayBetweenKeys().toString());
+
+        this.timeJTextField!.setText(this.keyActionScriptInputInterface!.getTime().toString());
+
+        this.keyActionScriptInputInterface!.log();
+
+    }
+
+
+    //@Throws(Exception.constructor)
+
+    updateInputType(){
+
+        let comboBoxModel: ComboBoxModel = this.inputAutomationTypeJComboBox!.getModel()!;;
+
+
+        let selectedItem: string = comboBoxModel!.getSelectedItem() as string;;
+
+
+        if(!StringValidationUtil.getInstance()!.isEmpty(selectedItem)) {
+            this.keyActionScriptInputInterface!.setInputRobotInterface(InputRobotFactory.getInstance()!.get(selectedItem));
+
+
+        }
+
+    }
+
+
+    getSelectedKey(): Integer{
+
+        let comboBoxModel: ComboBoxModel = this.keyNameJComboBox!.getModel()!;;
+
+
+        let selectedItem: string = comboBoxModel!.getSelectedItem() as string;;
+
+
+        if(!StringValidationUtil.getInstance()!.isEmpty(selectedItem)) {
+
+
+
+            //if statement needs to be on the same line and ternary does not work the same way.
+            return KeySingletonFactory.getHashtable()!.get(selectedItem) as Integer;
+
+
+        }
+
+
+
+
+        //if statement needs to be on the same line and ternary does not work the same way.
+        return null;
+
+    }
+
+
+    updateKeys(){
+
+        let text: string = this.textJTextField!.getText()!;;
+
+        this.keyActionScriptInputInterface!.setText(text);
+
+    }
+
+
+    //@Throws(Exception.constructor)
+
+    update(){
+        this.updateInputType();
+
+        this.updateKeys();
+
+        this.keyActionScriptInputInterface!.setTime(Integer.valueOf(this.timeJTextField!.getText())!.intValue());
+
+        this.keyActionScriptInputInterface!.log();
+
+    }
+
+
+    public getKeyActionJDialog(): JDialog{
+
+
+
+        //if statement needs to be on the same line and ternary does not work the same way.
+        return this.keyActionJDialog;
+
+    }
+
+
+    public setKeyActionJDialog(keyActionJDialog: JDialog){
+        this.keyActionJDialog= keyActionJDialog;
+
+    }
+
+
+    initComponents(){
+        this.keyActionJDialog= new JDialog();
+
+        this.titleJLabel= new JLabel();
+
+        this.addKeyJLabel= new JLabel();
+
+        this.keyNameJComboBox= new JComboBox();
+
+        this.timeJTextField= new JTextField();
+
+        this.holdTimeJLabel= new JLabel();
+
+        this.inputAutomationTypeJComboBox= new JComboBox();
+
+        this.inputTypeJLabel= new JLabel();
+
+        this.delayJTextField= new JTextField();
+
+        this.delayBetweenJLabel= new JLabel();
+
+        this.testJLabel= new JLabel();
+
+        this.textJTextField= new JTextField();
+
+        this.pressJRadioButton= new JRadioButton();
+
+        this.releaseJRadioButton= new JRadioButton();
+
+        this.normalJRadioButton= new JRadioButton();
+
+        this.simultaneousJRadioButton= new JRadioButton();
+
+        this.sequenceJRadioButton= new JRadioButton();
+
+        this.jPanel1= new JPanel();
+
+        this.okJButton= new JButton();
+
+        this.keyIntegerJComboBox= new JComboBox();
+
+        this.keyActionJButton= new JButton();
+
+        this.jLabel1= new JLabel();
+
+        this.keyActionJDialog!.setMinimumSize(new Dimension(255, 280));
+
+        this.titleJLabel!.setHorizontalAlignment(SwingConstants.CENTER);
+
+        this.titleJLabel!.setText("Keyboard Input Options");
+
+        this.addKeyJLabel!.setText("Add Key:");
+
+        this.keyNameJComboBox!.addActionListener(new class extends ActionListener {
+
+                public actionPerformed(evt: ActionEvent){
+                    keyNameJComboBoxActionPerformed(evt);
+
+                }
+
+            }());
+
+        this.timeJTextField!.setText(CommonPhoneStrings.getInstance()!.ZERO);
+
+        this.holdTimeJLabel!.setText("Hold Time (ms):");
+
+        this.inputTypeJLabel!.setText("Input Type:");
+
+        this.delayJTextField!.setText(CommonPhoneStrings.getInstance()!.ZERO);
+
+        this.delayBetweenJLabel!.setText("Delay Between Keys (ms):");
+
+        this.testJLabel!.setText("Text:");
+
+        this.textJTextField!.setText(CommonPhoneStrings.getInstance()!.ZERO);
+
+        this.pressJRadioButton!.setText("Press");
+
+        this.pressJRadioButton!.setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 0));
+
+        this.pressJRadioButton!.setMargin(new Insets(0, 0, 0, 0));
+
+        this.pressJRadioButton!.addActionListener(new class extends ActionListener {
+
+                public actionPerformed(evt: ActionEvent){
+                    pressJRadioButtonActionPerformed(evt);
+
+                }
+
+            }());
+
+        this.releaseJRadioButton!.setText("Release");
+
+        this.releaseJRadioButton!.setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 0));
+
+        this.releaseJRadioButton!.setMargin(new Insets(0, 0, 0, 0));
+
+        this.releaseJRadioButton!.addActionListener(new class extends ActionListener {
+
+                public actionPerformed(evt: ActionEvent){
+                    releaseJRadioButtonActionPerformed(evt);
+
+                }
+
+            }());
+
+        this.normalJRadioButton!.setSelected(true);
+
+        this.normalJRadioButton!.setText("Normal");
+
+        this.normalJRadioButton!.setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 0));
+
+        this.normalJRadioButton!.setMargin(new Insets(0, 0, 0, 0));
+
+        this.normalJRadioButton!.addActionListener(new class extends ActionListener {
+
+                public actionPerformed(evt: ActionEvent){
+                    normalJRadioButtonActionPerformed(evt);
+
+                }
+
+            }());
+
+        this.simultaneousJRadioButton!.setSelected(true);
+
+        this.simultaneousJRadioButton!.setText("Simultaneous");
+
+        this.simultaneousJRadioButton!.setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 0));
+
+        this.simultaneousJRadioButton!.setMargin(new Insets(0, 0, 0, 0));
+
+        this.simultaneousJRadioButton!.addActionListener(new class extends ActionListener {
+
+                public actionPerformed(evt: ActionEvent){
+                    simultaneousJRadioButtonActionPerformed(evt);
+
+                }
+
+            }());
+
+        this.sequenceJRadioButton!.setText("Sequence");
+
+        this.sequenceJRadioButton!.setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 0));
+
+        this.sequenceJRadioButton!.setMargin(new Insets(0, 0, 0, 0));
+
+        this.sequenceJRadioButton!.addActionListener(new class extends ActionListener {
+
+                public actionPerformed(evt: ActionEvent){
+                    sequenceJRadioButtonActionPerformed(evt);
+
+                }
+
+            }());
+
+        this.okJButton!.setText("OK");
+
+        this.okJButton!.setHorizontalTextPosition(SwingConstants.CENTER);
+
+        this.okJButton!.addActionListener(new class extends ActionListener {
+
+                public actionPerformed(evt: ActionEvent){
+                    okJButtonActionPerformed(evt);
+
+                }
+
+            }());
+
+        this.jPanel1!.add(this.okJButton);
+
+        this.keyIntegerJComboBox!.addActionListener(new class extends ActionListener {
+
+                public actionPerformed(evt: ActionEvent){
+                    keyIntegerJComboBoxActionPerformed(evt);
+
+                }
+
+            }());
+
+
+        let keyActionJDialogLayout: GroupLayout = new GroupLayout(this.keyActionJDialog!.getContentPane());;
+
+        this.keyActionJDialog!.getContentPane()!.setLayout(keyActionJDialogLayout);
+
+        keyActionJDialogLayout!.setHorizontalGroup(keyActionJDialogLayout!.createParallelGroup(GroupLayout.Alignment.LEADING)!.addGroup(keyActionJDialogLayout!.createSequentialGroup()!.addContainerGap()!.addGroup(keyActionJDialogLayout!.createParallelGroup(GroupLayout.Alignment.LEADING)!.addGroup(keyActionJDialogLayout!.createSequentialGroup()!.addGroup(keyActionJDialogLayout!.createParallelGroup(GroupLayout.Alignment.LEADING, false)!.addComponent(this.addKeyJLabel, GroupLayout.DEFAULT_SIZE, GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)!.addComponent(this.inputTypeJLabel, GroupLayout.DEFAULT_SIZE, GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))!.addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)!.addGroup(keyActionJDialogLayout!.createParallelGroup(GroupLayout.Alignment.TRAILING)!.addComponent(this.inputAutomationTypeJComboBox, 0, 148, Short.MAX_VALUE)!.addComponent(this.textJTextField, GroupLayout.Alignment.LEADING, GroupLayout.DEFAULT_SIZE, 148, Short.MAX_VALUE)!.addGroup(keyActionJDialogLayout!.createSequentialGroup()!.addComponent(this.keyNameJComboBox, 0, 101, Short.MAX_VALUE)!.addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)!.addComponent(this.keyIntegerJComboBox, GroupLayout.PREFERRED_SIZE, 41, GroupLayout.PREFERRED_SIZE))))!.addComponent(this.testJLabel, GroupLayout.PREFERRED_SIZE, 60, GroupLayout.PREFERRED_SIZE)!.addGroup(keyActionJDialogLayout!.createSequentialGroup()!.addComponent(this.normalJRadioButton)!.addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)!.addComponent(this.pressJRadioButton)!.addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)!.addComponent(this.releaseJRadioButton)!.addPreferredGap(LayoutStyle.ComponentPlacement.RELATED, 48, GroupLayout.PREFERRED_SIZE))!.addGroup(GroupLayout.Alignment.TRAILING, keyActionJDialogLayout!.createSequentialGroup()!.addComponent(this.holdTimeJLabel)!.addGap(22, 22, 22)!.addComponent(this.timeJTextField, GroupLayout.DEFAULT_SIZE, 113, Short.MAX_VALUE))!.addGroup(keyActionJDialogLayout!.createSequentialGroup()!.addComponent(this.delayBetweenJLabel)!.addPreferredGap(LayoutStyle.ComponentPlacement.RELATED, 15, Short.MAX_VALUE)!.addComponent(this.delayJTextField, GroupLayout.PREFERRED_SIZE, 68, GroupLayout.PREFERRED_SIZE))!.addGroup(keyActionJDialogLayout!.createSequentialGroup()!.addComponent(this.simultaneousJRadioButton)!.addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)!.addComponent(this.sequenceJRadioButton)))!.addContainerGap())!.addComponent(this.titleJLabel, GroupLayout.Alignment.TRAILING, GroupLayout.DEFAULT_SIZE, 229, Short.MAX_VALUE)!.addComponent(this.jPanel1, GroupLayout.DEFAULT_SIZE, 229, Short.MAX_VALUE));
+
+        keyActionJDialogLayout!.setVerticalGroup(keyActionJDialogLayout!.createParallelGroup(GroupLayout.Alignment.LEADING)!.addGroup(keyActionJDialogLayout!.createSequentialGroup()!.addComponent(this.titleJLabel)!.addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)!.addGroup(keyActionJDialogLayout!.createParallelGroup(GroupLayout.Alignment.BASELINE)!.addComponent(this.inputTypeJLabel)!.addComponent(this.inputAutomationTypeJComboBox, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE))!.addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)!.addGroup(keyActionJDialogLayout!.createParallelGroup(GroupLayout.Alignment.BASELINE)!.addComponent(this.addKeyJLabel)!.addComponent(this.keyIntegerJComboBox, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)!.addComponent(this.keyNameJComboBox, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE))!.addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)!.addGroup(keyActionJDialogLayout!.createParallelGroup(GroupLayout.Alignment.BASELINE)!.addComponent(this.testJLabel)!.addComponent(this.textJTextField, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE))!.addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)!.addGroup(keyActionJDialogLayout!.createParallelGroup(GroupLayout.Alignment.BASELINE)!.addComponent(this.pressJRadioButton)!.addComponent(this.normalJRadioButton)!.addComponent(this.releaseJRadioButton))!.addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)!.addGroup(keyActionJDialogLayout!.createParallelGroup(GroupLayout.Alignment.BASELINE)!.addComponent(this.holdTimeJLabel)!.addComponent(this.timeJTextField, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE))!.addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)!.addGroup(keyActionJDialogLayout!.createParallelGroup(GroupLayout.Alignment.BASELINE)!.addComponent(this.delayBetweenJLabel)!.addComponent(this.delayJTextField, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE))!.addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)!.addGroup(keyActionJDialogLayout!.createParallelGroup(GroupLayout.Alignment.BASELINE)!.addComponent(this.simultaneousJRadioButton)!.addComponent(this.sequenceJRadioButton))!.addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)!.addComponent(this.jPanel1, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)!.addContainerGap()));
+
+        setMinimumSize(new Dimension(100, 0));
+
+        this.keyActionJButton!.setText("Edit");
+
+        this.keyActionJButton!.addActionListener(new class extends ActionListener {
+
+                public actionPerformed(evt: ActionEvent){
+                    keyActionJButtonActionPerformed(evt);
+
+                }
+
+            }());
+
+        this.jLabel1!.setText("Key:");
+
+
+        let layout: GroupLayout = new GroupLayout(this);;
+
+        this.setLayout(layout);
+
+        layout.setHorizontalGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING)!.addGroup(layout.createSequentialGroup()!.addComponent(this.jLabel1)!.addPreferredGap(LayoutStyle.ComponentPlacement.RELATED, 49, Short.MAX_VALUE)!.addComponent(this.keyActionJButton)));
+
+        layout.setVerticalGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING)!.addGroup(layout.createParallelGroup(GroupLayout.Alignment.BASELINE)!.addComponent(this.jLabel1)!.addComponent(this.keyActionJButton)));
+
+    }
+
+
+    prependText(integer: Integer){
+
+        if(integer != 
+            null
+        ) {
+
+            let newKey: string = "&#" + integer.toString() + ";";;
+
+            this.textJTextField!.setText(newKey + this.textJTextField!.getText());
+
+
+        }
+
+    }
+
+
+    keyIntegerJComboBoxActionPerformed(evt: ActionEvent){
+        this.keyIntegerJComboBox!.getSelectedIndex();
+
+        this.keyNameJComboBox!.setSelectedIndex(this.keyIntegerJComboBox!.getSelectedIndex());
+
+    }
+
+
+    sequenceJRadioButtonActionPerformed(evt: ActionEvent){
+
+        if(this.sequenceJRadioButton!.isSelected()) {
+            this.delayJTextField!.setText(CommonPhoneStrings.getInstance()!.ONE);
+
+            this.simultaneousJRadioButton!.setSelected(false);
+
+
+        }
+
+    }
+
+
+    simultaneousJRadioButtonActionPerformed(evt: ActionEvent){
+
+        if(this.simultaneousJRadioButton!.isSelected()) {
+            this.delayJTextField!.setText(CommonPhoneStrings.getInstance()!.ZERO);
+
+            this.sequenceJRadioButton!.setSelected(false);
+
+
+        }
+
+    }
+
+
+    keyNameJComboBoxActionPerformed(evt: ActionEvent){
+
+        let integer: Integer = this.getSelectedKey()!;;
+
+        this.prependText(integer);
+
+        this.keyIntegerJComboBox!.setSelectedIndex(this.keyNameJComboBox!.getSelectedIndex());
+
+    }
+
+
+    okJButtonActionPerformed(evt: ActionEvent){
+
+        try {
+            this.update();
+
+            this.getKeyActionJDialog()!.setVisible(false);
+
+        }
+        catch (caught: any) {
+            {
+                const e = caught;
+
+                this.logUtil!.put(this.commonStrings!.EXCEPTION, this, "okButtonActionPerformed", e);
+
+
+            }
+        }
+
+    }
+
+
+    keyActionJButtonActionPerformed(evt: ActionEvent){
+        this.getKeyActionJDialog()!.setVisible(true);
+
+    }
+
+
+    normalJRadioButtonActionPerformed(evt: ActionEvent){
+
+        if(this.normalJRadioButton!.isSelected()) {
+            this.keyActionScriptInputInterface!.setNormal();
+
+            this.pressJRadioButton!.setSelected(false);
+
+            this.releaseJRadioButton!.setSelected(false);
+
+
+        }
+
+    }
+
+
+    releaseJRadioButtonActionPerformed(evt: ActionEvent){
+
+        if(this.releaseJRadioButton!.isSelected()) {
+            this.keyActionScriptInputInterface!.setRelease(true);
+
+            this.keyActionScriptInputInterface!.setPress(false);
+
+            this.pressJRadioButton!.setSelected(false);
+
+            this.normalJRadioButton!.setSelected(false);
+
+
+        }
+
+    }
+
+
+    pressJRadioButtonActionPerformed(evt: ActionEvent){
+
+        if(this.pressJRadioButton!.isSelected()) {
+            this.keyActionScriptInputInterface!.setPress(true);
+
+            this.keyActionScriptInputInterface!.setRelease(false);
+
+            this.releaseJRadioButton!.setSelected(false);
+
+            this.normalJRadioButton!.setSelected(false);
+
+
+        }
+
+    }
+
+
+    private addKeyJLabel: JLabel;
+
+    private delayBetweenJLabel: JLabel;
+
+    private delayJTextField: JTextField;
+
+    private holdTimeJLabel: JLabel;
+
+    private inputAutomationTypeJComboBox: JComboBox;
+
+    private inputTypeJLabel: JLabel;
+
+    private jLabel1: JLabel;
+
+    private jPanel1: JPanel;
+
+    private keyActionJButton: JButton;
+
+    private keyActionJDialog: JDialog;
+
+    private keyIntegerJComboBox: JComboBox;
+
+    private keyNameJComboBox: JComboBox;
+
+    private normalJRadioButton: JRadioButton;
+
+    private okJButton: JButton;
+
+    private pressJRadioButton: JRadioButton;
+
+    private releaseJRadioButton: JRadioButton;
+
+    private sequenceJRadioButton: JRadioButton;
+
+    private simultaneousJRadioButton: JRadioButton;
+
+    private testJLabel: JLabel;
+
+    private textJTextField: JTextField;
+
+    private timeJTextField: JTextField;
+
+    private titleJLabel: JLabel;
+
+}
+

@@ -1,0 +1,287 @@
+"civet esCompat"
+
+/*
+                * 
+                *  AllBinary Open License Version 1
+                *  Copyright (c) 2011 AllBinary
+                *  
+                *  By agreeing to this license you and any business entity you represent are
+                *  legally bound to the AllBinary Open License Version 1 legal agreement.
+                *  
+                *  You may obtain the AllBinary Open License Version 1 legal agreement from
+                *  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+                *  
+                *  Created By: Travis Berthelot  
+        */
+
+/* Generated Code Do Not Modify */
+
+
+
+
+import { Exception } from '../java/lang/Exception.js';
+
+import { HashMap } from '../java/util/HashMap.js';
+//not GWT import const HashMap
+
+import { HttpServletRequest } from '../javax/servlet/http/HttpServletRequest.js';
+//not GWT import const HttpServletRequest
+
+import { HttpServletResponse } from '../javax/servlet/http/HttpServletResponse.js';
+//not GWT import const HttpServletResponse
+
+import { PageContext } from '../javax/servlet/jsp/PageContext.js';
+//not GWT import const PageContext
+
+import { TagHelper } from '../admin/taghelpers/TagHelper.js';
+//not GWT import const TagHelper
+
+import { StoreFrontData } from '../org/allbinary/business/context/modules/storefront/StoreFrontData.js';
+//not GWT import const StoreFrontData
+
+import { StoreFrontFactory } from '../org/allbinary/business/context/modules/storefront/StoreFrontFactory.js';
+//not GWT import const StoreFrontFactory
+
+import { StoreFrontInterface } from '../org/allbinary/business/context/modules/storefront/StoreFrontInterface.js';
+//not GWT import const StoreFrontInterface
+
+import { StreetAddress } from '../org/allbinary/business/user/address/StreetAddress.js';
+//not GWT import const StreetAddress
+
+import { BasicItemData } from '../org/allbinary/business/user/commerce/inventory/item/BasicItemData.js';
+//not GWT import const BasicItemData
+
+import { AcceptableResponseGenerator } from '../org/allbinary/logic/communication/http/AcceptableResponseGenerator.js';
+//not GWT import const AcceptableResponseGenerator
+
+import { WeblisketSession } from '../org/allbinary/logic/communication/http/request/session/WeblisketSession.js';
+//not GWT import const WeblisketSession
+
+//not plain js import { LogUtil } 
+const LogUtil: typeof import('../org/allbinary/logic/communication/log/LogUtil.js').LogUtil = globalThis.org.allbinary.logic.communication.log.LogUtil;
+type LogUtil<T = any, U = any> = import('../org/allbinary/logic/communication/log/LogUtil.js').LogUtil;
+
+import { SearchParams } from '../org/allbinary/logic/control/search/SearchParams.js';
+//not GWT import const SearchParams
+
+import { SearchRequest } from '../org/allbinary/logic/control/search/SearchRequest.js';
+//not GWT import const SearchRequest
+
+//not plain js import { StringUtil } 
+const StringUtil: typeof import('../org/allbinary/logic/string/StringUtil.js').StringUtil = globalThis.org.allbinary.logic.string.StringUtil;
+type StringUtil<T = any, U = any> = import('../org/allbinary/logic/string/StringUtil.js').StringUtil;
+
+import { TransformInfoData } from '../org/allbinary/logic/visual/transform/info/TransformInfoData.js';
+//not GWT import const TransformInfoData
+
+import { InventoryViewFactory } from '../views/admin/inventory/listings/InventoryViewFactory.js';
+//not GWT import const InventoryViewFactory
+
+import { InventoryViewSearchInterface } from '../views/admin/inventory/listings/InventoryViewSearchInterface.js';
+//not GWT import const InventoryViewSearchInterface
+
+import { LogConfigTypeFactory } from '../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.js';
+//not GWT import const LogConfigTypeFactory
+
+import { LogConfigTypes } from '../org/allbinary/logic/communication/log/config/type/LogConfigTypes.js';
+//not GWT import const LogConfigTypes
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+//Current folder imports from return types, extended types, and scope (deduplicated)
+
+export class InventoryHelper extends TagHelper {
+
+
+    readonly logUtil: LogUtil = LogUtil.getInstance()!;
+
+    readonly basicItemData: BasicItemData = BasicItemData.getInstance()!;
+
+    private weblisketSession: WeblisketSession;
+
+    private response: HttpServletResponse;
+
+    private request: HttpServletRequest;
+
+    private streetAddress: StreetAddress;
+
+    private id: string;
+
+    private searchRequest: SearchRequest;
+
+    public constructor(propertiesHashMap: HashMap<any, any>, pageContext: PageContext){
+
+        super();
+        this.response= pageContext!.getResponse() as HttpServletResponse;
+
+        this.request= pageContext!.getRequest() as HttpServletRequest;
+
+
+        let storeName: string = propertiesHashMap!.get(StoreFrontData.getInstance()!.NAME) as string;;
+
+
+        let xslFile: string = propertiesHashMap!.get(TransformInfoData.getInstance()!.TEMPLATEFILENAME) as string;;
+
+
+        if(storeName != 
+            null
+        ) {
+
+            let storeFrontInterface: StoreFrontInterface = StoreFrontFactory.getInstance(storeName)!;;
+
+
+            let contentType: string = AcceptableResponseGenerator.getInstance()!.get(this.request)!;;
+
+
+            let searchParams: SearchParams = new SearchParams(this.request);;
+
+            this.searchRequest= new SearchRequest(storeFrontInterface, searchParams, xslFile, contentType, propertiesHashMap, pageContext);
+
+
+        }
+
+        this.getFormData();
+
+    }
+
+
+    getFormData(){
+        this.id= this.request.getParameter(this.basicItemData!.ID);
+
+    }
+
+
+    public viewSummary(): string{
+
+        try { 
+            let inventoryViewSearchInterface: InventoryViewSearchInterface = InventoryViewFactory.getInstance(this.searchRequest)!;;
+
+
+            let result: string = inventoryViewSearchInterface!.getProduct(this.id)!;;
+
+
+            if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLTAGS)) {
+                this.logUtil!.putF("Successfull Inventory View Summary", this, "viewSummary()");
+
+
+            }
+
+
+
+
+            //if statement needs to be on the same line and ternary does not work the same way.
+            return result;
+
+        }
+        catch (caught: any) {
+            {
+                const e = caught;
+
+
+                let error: string = "Failed to View Summary";;
+
+
+                if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLTAGSERROR)) {
+                    this.logUtil!.put(this.commonStrings!.EXCEPTION, this, "viewSummary()", e);
+
+
+                }
+
+
+
+
+                //if statement needs to be on the same line and ternary does not work the same way.
+                return error + "<br>" + "Exception: " + e + "<br>";
+
+
+            }
+        }
+
+    }
+
+
+    public search(): string{
+
+        try { 
+            let stringUtil: StringUtil = StringUtil.getInstance()!;;
+
+
+            let keywords: string = this.searchRequest!.getParams()!.get()!.get(this.basicItemData!.KEYWORDS) as string;;
+
+
+            if(keywords == 
+                null
+                || keywords.compareTo(stringUtil!.EMPTY_STRING) == 0) {
+
+
+
+                //if statement needs to be on the same line and ternary does not work the same way.
+                return "Please enter a keyword in the search field above the Search button.";
+
+
+            }
+
+
+            let inventoryViewSearchInterface: InventoryViewSearchInterface = InventoryViewFactory.getInstance(this.searchRequest)!;;
+
+
+            let result: string = inventoryViewSearchInterface!.searchSingleDynamicPage()!;;
+
+
+            if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLTAGS)) {
+                this.logUtil!.putF("Successful Inventory Dynamic Search", this, "searchSingleDynamicPage()");
+
+
+            }
+
+
+
+
+            //if statement needs to be on the same line and ternary does not work the same way.
+            return result;
+
+        }
+        catch (caught: any) {
+            {
+                const e = caught;
+
+
+                let error: string = "Failed to search Inventory by keyword";;
+
+
+                if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLTAGSERROR)) {
+                    this.logUtil!.put(this.commonStrings!.EXCEPTION, this, "searchSingleDynamicPage()", e);
+
+
+                }
+
+
+
+
+                //if statement needs to be on the same line and ternary does not work the same way.
+                return error + "<br>" + "Exception: " + e + "<br>";
+
+
+            }
+        }
+
+    }
+
+
+}
+

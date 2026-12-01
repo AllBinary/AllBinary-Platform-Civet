@@ -1,0 +1,155 @@
+"civet esCompat"
+
+/*
+                * 
+                *  AllBinary Open License Version 1
+                *  Copyright (c) 2011 AllBinary
+                *  
+                *  By agreeing to this license you and any business entity you represent are
+                *  legally bound to the AllBinary Open License Version 1 legal agreement.
+                *  
+                *  You may obtain the AllBinary Open License Version 1 legal agreement from
+                *  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+                *  
+                *  Created By: Travis Berthelot  
+        */
+
+/* Generated Code Do Not Modify */
+
+
+
+
+import { Object } from '../../../../../java/lang/Object.js';
+
+//import { Class } from '../../../../../java/lang/Class.js';
+const Class = (globalThis.java?.lang?.Class ?? class {}) as typeof globalThis.java.lang.Class;
+type Class<T = any, U = any> = typeof Class extends abstract new (...args: any[]) => infer Instance ? Instance : typeof Class;
+
+import { Constructor } from '../../../../../java/lang/reflect/Constructor.js';
+//not GWT import const Constructor
+
+//not plain js import { StringMaker } 
+const StringMaker: typeof import('../../string/StringMaker.js').StringMaker = globalThis.org.allbinary.logic.string.StringMaker;
+type StringMaker<T = any, U = any> = import('../../string/StringMaker.js').StringMaker;
+
+//not plain js import { CommonSeps } 
+const CommonSeps: typeof import('../../../string/CommonSeps.js').CommonSeps = globalThis.org.allbinary.string.CommonSeps;
+type CommonSeps<T = any, U = any> = import('../../../string/CommonSeps.js').CommonSeps;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+//Current folder imports from return types, extended types, and scope (deduplicated)
+
+export class ConstructorUtil
+    extends Object {
+
+
+    public static viewAll(myClass: Function, lineBreak: string): string{
+
+        let stringBuffer: StringMaker = new StringMaker();;
+
+
+        let constructor: Constructor[] = myClass!.getConstructors()!;;
+
+        stringBuffer!.append("Constructors: ");
+
+        stringBuffer!.append(lineBreak);
+
+
+
+
+
+        for (
+            let index: number = 0;index < constructor.length; index++) {
+            stringBuffer!.append(ConstructorUtil.view(constructor[index]!, lineBreak));
+
+        }
+
+
+
+
+        //if statement needs to be on the same line and ternary does not work the same way.
+        return stringBuffer!.toString();;
+
+    }
+
+
+    public static view(constructor: Constructor, lineBreak: string): string{
+
+        if(constructor != 
+            null
+        ) {
+
+            let commonSeps: CommonSeps = CommonSeps.getInstance()!;;
+
+
+            let stringBuffer: StringMaker = new StringMaker();;
+
+            stringBuffer!.append(constructor.getName());
+
+
+            let classes: Function[] = constructor.getParameterTypes()!;;
+
+
+
+
+
+            for (
+                let index: number = 0;index < classes.length; index++) {
+                stringBuffer!.append(commonSeps!.SPACE);
+
+                stringBuffer!.append(classes[index]!.getName());
+
+                stringBuffer!.append(commonSeps!.COLON);
+
+                stringBuffer!.appendint(index);
+
+            }
+
+            stringBuffer!.append(lineBreak);
+
+
+
+
+            //if statement needs to be on the same line and ternary does not work the same way.
+            return stringBuffer!.toString();;
+
+
+        }
+
+        else {
+
+
+
+            //if statement needs to be on the same line and ternary does not work the same way.
+            return "Constructor Null";
+
+
+        }
+
+    }
+
+
+    private constructor(){
+
+        super();
+    }
+
+
+}
+

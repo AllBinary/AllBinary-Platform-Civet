@@ -1,0 +1,596 @@
+"civet esCompat"
+
+/*
+                *  
+                *  AllBinary Open License Version 1 
+                *  Copyright (c) 2022 AllBinary 
+                *   
+                *  By agreeing to this license you and any business entity you represent are 
+                *  legally bound to the AllBinary Open License Version 1 legal agreement. 
+                *   
+                *  You may obtain the AllBinary Open License Version 1 legal agreement from 
+                *  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+                *   
+                *  Created By: Travis Berthelot    
+        */
+
+/* Generated Code Do Not Modify */
+
+
+
+
+import { Exception } from '../../../../java/lang/Exception.js';
+
+import { System } from '../../../../java/lang/System.js';
+
+import { Integer } from '../../../../java/lang/Integer.js';
+
+import { Float } from '../../../../java/lang/Float.js';
+
+const Short = (globalThis.java?.lang?.Short ?? class {}) as typeof globalThis.java.lang.Short;
+
+import { Thread } from '../../../../java/lang/Thread.js';
+
+import { BufferedImage } from '../../../../java/awt/image/BufferedImage.js';
+//not GWT import const BufferedImage
+
+import { Raster } from '../../../../java/awt/image/Raster.js';
+//not GWT import const Raster
+
+import { File } from '../../../../java/io/File.js';
+//not GWT import const File
+
+//not plain js import { LogUtil } 
+const LogUtil: typeof import('../../logic/communication/log/LogUtil.js').LogUtil = globalThis.org.allbinary.logic.communication.log.LogUtil;
+type LogUtil<T = any, U = any> = import('../../logic/communication/log/LogUtil.js').LogUtil;
+
+import { FileWrapperUtil } from '../../../../org/allbinary/logic/io/file/FileWrapperUtil.js';
+//not GWT import const FileWrapperUtil
+
+import { ImagePersistanceUtil } from '../../../../org/allbinary/media/image/ImagePersistanceUtil.js';
+//not GWT import const ImagePersistanceUtil
+
+import { ImageProcessorInput } from '../../../../org/allbinary/media/image/ImageProcessorInput.js';
+//not GWT import const ImageProcessorInput
+
+import { ImageProcessorInputCompositeInterface } from '../../../../org/allbinary/media/image/ImageProcessorInputCompositeInterface.js';
+//not GWT import const ImageProcessorInputCompositeInterface
+
+import { ImageUtil } from '../../../../org/allbinary/media/image/ImageUtil.js';
+//not GWT import const ImageUtil
+
+//not plain js import { CommonStrings } 
+const CommonStrings: typeof import('../../string/CommonStrings.js').CommonStrings = globalThis.org.allbinary.string.CommonStrings;
+type CommonStrings<T = any, U = any> = import('../../string/CommonStrings.js').CommonStrings;
+
+import { Dimension } from '../../../../java/awt/Dimension.js';
+//not GWT import const Dimension
+
+import { ActionEvent } from '../../../../java/awt/event/ActionEvent.js';
+//not GWT import const ActionEvent
+
+import { ActionListener } from '../../../../java/awt/event/ActionListener.js';
+//not GWT import const ActionListener
+
+import { DefaultComboBoxModel } from '../../../../javax/swing/DefaultComboBoxModel.js';
+//not GWT import const DefaultComboBoxModel
+
+import { GroupLayout } from '../../../../javax/swing/GroupLayout.js';
+//not GWT import const GroupLayout
+
+import { JButton } from '../../../../javax/swing/JButton.js';
+//not GWT import const JButton
+
+import { JComboBox } from '../../../../javax/swing/JComboBox.js';
+//not GWT import const JComboBox
+
+import { JLabel } from '../../../../javax/swing/JLabel.js';
+//not GWT import const JLabel
+
+import { JPanel } from '../../../../javax/swing/JPanel.js';
+//not GWT import const JPanel
+
+import { JTextField } from '../../../../javax/swing/JTextField.js';
+//not GWT import const JTextField
+
+import { LayoutStyle } from '../../../../javax/swing/LayoutStyle.js';
+//not GWT import const LayoutStyle
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+//Current folder imports from return types, extended types, and scope (deduplicated)
+
+export class ResizeImageJPanel extends JPanel implements ImageProcessorInputCompositeInterface {
+
+
+    readonly logUtil: LogUtil = LogUtil.getInstance()!;
+
+    private readonly commonStrings: CommonStrings = CommonStrings.getInstance()!;
+
+    private imageProcessorInput: ImageProcessorInput;
+
+    public constructor(imageProcessorInput: ImageProcessorInput){
+        super();
+
+
+        //For kotlin this is before the body of the constructor.
+
+        initComponents();
+
+        this.imageProcessorInput= imageProcessorInput;
+
+
+        let numberStringArray: string[] = new Array(101);;
+
+        numberStringArray[0]= Integer.toString( -1);
+
+
+
+
+
+        for (
+            let index: number = 1;index < 100; index++) {
+            numberStringArray[index]= index.toString();
+
+        }
+
+        this.jComboBox1!.setModel(new DefaultComboBoxModel(numberStringArray));
+
+
+        let araster: Raster = this.imageProcessorInput!.getBufferedImageArray()[0]!.getAlphaRaster()!;;
+
+
+        if(araster == 
+            null
+        ) {
+            console.log("there is no Alpha channel!!!!!!!!!");
+
+
+        }
+
+        else {
+            console.log("Alpha channel found !");
+
+
+        }
+
+    }
+
+
+    public process(){
+        new class extends Thread {
+
+            public run(){
+
+                let logUtil: LogUtil = LogUtil.getInstance()!;;
+
+
+                try { 
+                    let imageUtil: ImageUtil = ImageUtil.getInstance()!;;
+
+
+                    let percent: Integer = Integer.valueOf(outer$ResizeImageJPanel.jComboBox1!.getSelectedItem() as string)!;;
+
+
+                    let percentAsFloat: number = Float.parseFloat(outer$ResizeImageJPanel.floatPercentJTextField!.getText())!;;
+
+
+                    let imageProcessorInput: ImageProcessorInput = outer$ResizeImageJPanel.getImageProcessorInput()!;;
+
+
+                    let files: File[] = imageProcessorInput!.getFiles()!;;
+
+
+                    let generatedBufferedImageArray: BufferedImage[] = 
+                        null;;
+
+
+                    if(percentAsFloat!.intValue() !=  -1) {
+                        generatedBufferedImageArray= imageUtil!.createBufferedImage2(imageProcessorInput!.getBufferedImageArray(), percentAsFloat, true);
+
+
+                    }
+
+                    else  if(percent.intValue() !=  -1) {
+                        generatedBufferedImageArray= imageUtil!.createBufferedImageForResize(imageProcessorInput!.getBufferedImageArray(), percent, true);
+
+
+                    }
+
+                    else {
+
+                        let width: Integer = Integer.valueOf(outer$ResizeImageJPanel.jTextField1!.getText() as string)!;;
+
+
+                        let height: Integer = Integer.valueOf(outer$ResizeImageJPanel.jTextField2!.getText() as string)!;;
+
+                        generatedBufferedImageArray= imageUtil!.createBufferedImage3(imageProcessorInput!.getBufferedImageArray(), width, height, true);
+
+
+                    }
+
+
+                    let araster: Raster = generatedBufferedImageArray[0]!.getAlphaRaster()!;;
+
+
+                    if(araster == 
+                        null
+                    ) {
+                        console.log("No Alpha Channel In Result");
+
+
+                    }
+
+                    else {
+                        console.log("Found Alpha Channel In Result");
+
+
+                    }
+
+
+                    let imagePersistanceUtil: ImagePersistanceUtil = ImagePersistanceUtil.getInstance()!;;
+
+
+
+
+
+                    for (
+                        let index: number = 0;index < generatedBufferedImageArray!.length; index++) {
+                        imagePersistanceUtil!.saveWithBatik(FileWrapperUtil.wrapFile(files[index]!), generatedBufferedImageArray[index]!);
+
+                    }
+
+                    outer$ResizeImageJPanel.getParent()!.repaint();
+
+                }
+                catch (caught: any) {
+                    {
+                        const e = caught;
+
+                        logUtil!.put(commonStrings!.EXCEPTION, this, commonStrings!.RUN, e);
+
+
+                    }
+                }
+
+            }
+
+        }().start();
+
+    }
+
+
+    public update(){
+        new class extends Thread {
+
+            public run(){
+
+                let logUtil: LogUtil = LogUtil.getInstance()!;;
+
+
+                try { 
+                    let imageProcessorInput: ImageProcessorInput = outer$ResizeImageJPanel.getImageProcessorInput()!;;
+
+
+                    let size: number = imageProcessorInput!.getBufferedImageArray()!.length;;
+
+
+                    let bufferedImageArray: BufferedImage[] = imageProcessorInput!.getBufferedImageArray()!;;
+
+
+                    let bufferedImage: BufferedImage;;
+
+
+
+
+
+                    for (
+                        let index: number = 0;index < size; index++) {
+                        bufferedImage= bufferedImageArray[0]!;
+
+                        outer$ResizeImageJPanel.jTextField1!.setText(bufferedImage!.getWidth().toString());
+
+                        outer$ResizeImageJPanel.jTextField2!.setText(bufferedImage!.getHeight().toString());
+
+                    }
+
+                    outer$ResizeImageJPanel.getParent()!.repaint();
+
+                }
+                catch (caught: any) {
+                    {
+                        const e = caught;
+
+                        logUtil!.put(commonStrings!.EXCEPTION, this, commonStrings!.RUN, e);
+
+
+                    }
+                }
+
+            }
+
+        }().start();
+
+    }
+
+
+    public updateFor16Above(){
+        new class extends Thread {
+
+            public run(){
+
+                let logUtil: LogUtil = LogUtil.getInstance()!;;
+
+
+                try { 
+                    let imageProcessorInput: ImageProcessorInput = outer$ResizeImageJPanel.getImageProcessorInput()!;;
+
+
+                    let size: number = imageProcessorInput!.getBufferedImageArray()!.length;;
+
+
+                    let bufferedImageArray: BufferedImage[] = imageProcessorInput!.getBufferedImageArray()!;;
+
+
+                    let bufferedImage: BufferedImage;;
+
+
+
+
+
+                    for (
+                        let index: number = 0;index < size; index++) {
+                        bufferedImage= bufferedImageArray[0]!;
+
+                        outer$ResizeImageJPanel.jTextField1!.setText(bufferedImage!.getWidth() / 16 * 16.toString());
+
+                        outer$ResizeImageJPanel.jTextField2!.setText(bufferedImage!.getHeight() / 16 * 16.toString());
+
+                    }
+
+                    outer$ResizeImageJPanel.getParent()!.repaint();
+
+                }
+                catch (caught: any) {
+                    {
+                        const e = caught;
+
+                        logUtil!.put(commonStrings!.EXCEPTION, this, commonStrings!.RUN, e);
+
+
+                    }
+                }
+
+            }
+
+        }().start();
+
+    }
+
+
+    public updateFor16Below(){
+        new class extends Thread {
+
+            public run(){
+
+                let logUtil: LogUtil = LogUtil.getInstance()!;;
+
+
+                try { 
+                    let imageProcessorInput: ImageProcessorInput = outer$ResizeImageJPanel.getImageProcessorInput()!;;
+
+
+                    let size: number = imageProcessorInput!.getBufferedImageArray()!.length;;
+
+
+                    let bufferedImageArray: BufferedImage[] = imageProcessorInput!.getBufferedImageArray()!;;
+
+
+                    let bufferedImage: BufferedImage;;
+
+
+
+
+
+                    for (
+                        let index: number = 0;index < size; index++) {
+                        bufferedImage= bufferedImageArray[0]!;
+
+                        outer$ResizeImageJPanel.jTextField1!.setText(((bufferedImage!.getWidth() / 16) + 1) * 16.toString());
+
+                        outer$ResizeImageJPanel.jTextField2!.setText(((bufferedImage!.getHeight() / 16) + 1) * 16.toString());
+
+                    }
+
+                    outer$ResizeImageJPanel.getParent()!.repaint();
+
+                }
+                catch (caught: any) {
+                    {
+                        const e = caught;
+
+                        logUtil!.put(commonStrings!.EXCEPTION, this, commonStrings!.RUN, e);
+
+
+                    }
+                }
+
+            }
+
+        }().start();
+
+    }
+
+
+    public getImageProcessorInput(): ImageProcessorInput{
+
+
+
+        //if statement needs to be on the same line and ternary does not work the same way.
+        return this.imageProcessorInput;
+
+    }
+
+
+    public setImageProcessorInput(imageProcessorInput: ImageProcessorInput){
+        this.imageProcessorInput= imageProcessorInput;
+
+    }
+
+
+    initComponents(){
+        this.jLabel1= new JLabel();
+
+        this.jComboBox1= new JComboBox();
+
+        this.aboveJButton= new JButton();
+
+        this.jTextField1= new JTextField();
+
+        this.jLabel2= new JLabel();
+
+        this.jLabel3= new JLabel();
+
+        this.jTextField2= new JTextField();
+
+        this.updateJButton= new JButton();
+
+        this.floatPercentJTextField= new JTextField();
+
+        this.adjustFor16AboveJButton= new JButton();
+
+        this.adjustFor16BelowJButton= new JButton();
+
+        this.jLabel1!.setText("Percent:");
+
+        this.jComboBox1!.setModel(new DefaultComboBoxModel([
+                    "Item 1","Item 2","Item 3","Item 4"
+        ]));
+
+        this.aboveJButton!.setText("Process");
+
+        this.aboveJButton!.addActionListener(new class extends ActionListener {
+
+                public actionPerformed(evt: ActionEvent){
+                    aboveJButtonActionPerformed(evt);
+
+                }
+
+            }());
+
+        this.jLabel2!.setText("Width:");
+
+        this.jLabel3!.setText("Height:");
+
+        this.updateJButton!.setText("Update");
+
+        this.updateJButton!.addActionListener(new class extends ActionListener {
+
+                public actionPerformed(evt: ActionEvent){
+                    updateJButtonActionPerformed(evt);
+
+                }
+
+            }());
+
+        this.floatPercentJTextField!.setText("-1.000000");
+
+        this.floatPercentJTextField!.setMinimumSize(new Dimension(120, 22));
+
+        this.adjustFor16AboveJButton!.setText("Adjust for 16 Above");
+
+        this.adjustFor16AboveJButton!.addActionListener(new class extends ActionListener {
+
+                public actionPerformed(evt: ActionEvent){
+                    adjustFor16AboveJButtonActionPerformed(evt);
+
+                }
+
+            }());
+
+        this.adjustFor16BelowJButton!.setText("Adjust for 16 Below");
+
+        this.adjustFor16BelowJButton!.addActionListener(new class extends ActionListener {
+
+                public actionPerformed(evt: ActionEvent){
+                    adjustFor16BelowJButtonActionPerformed(evt);
+
+                }
+
+            }());
+
+
+        let layout: GroupLayout = new GroupLayout(this);;
+
+        this.setLayout(layout);
+
+        layout.setHorizontalGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING)!.addGroup(layout.createSequentialGroup()!.addContainerGap()!.addGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING)!.addComponent(this.jLabel1)!.addComponent(this.jLabel2)!.addComponent(this.jLabel3))!.addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)!.addGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING, false)!.addComponent(this.jComboBox1, 0, GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)!.addComponent(this.jTextField1)!.addComponent(this.jTextField2))!.addPreferredGap(LayoutStyle.ComponentPlacement.UNRELATED)!.addGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING)!.addComponent(this.floatPercentJTextField, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)!.addComponent(this.adjustFor16AboveJButton)!.addComponent(this.adjustFor16BelowJButton))!.addContainerGap(GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))!.addGroup(layout.createSequentialGroup()!.addComponent(this.updateJButton)!.addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)!.addComponent(this.aboveJButton)!.addGap(0, 250, Short.MAX_VALUE)));
+
+        layout.setVerticalGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING)!.addGroup(layout.createSequentialGroup()!.addContainerGap()!.addGroup(layout.createParallelGroup(GroupLayout.Alignment.BASELINE)!.addComponent(this.jLabel1)!.addComponent(this.jComboBox1, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)!.addComponent(this.floatPercentJTextField, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE))!.addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)!.addGroup(layout.createParallelGroup(GroupLayout.Alignment.BASELINE)!.addComponent(this.jTextField1, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)!.addComponent(this.jLabel2)!.addComponent(this.adjustFor16AboveJButton))!.addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)!.addGroup(layout.createParallelGroup(GroupLayout.Alignment.BASELINE)!.addComponent(this.jLabel3)!.addComponent(this.jTextField2, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)!.addComponent(this.adjustFor16BelowJButton))!.addGap(18, 18, 18)!.addGroup(layout.createParallelGroup(GroupLayout.Alignment.BASELINE)!.addComponent(this.aboveJButton)!.addComponent(this.updateJButton))!.addContainerGap(175, Short.MAX_VALUE)));
+
+    }
+
+
+    aboveJButtonActionPerformed(evt: ActionEvent){
+        this.process();
+
+    }
+
+
+    updateJButtonActionPerformed(evt: ActionEvent){
+        this.update();
+
+    }
+
+
+    adjustFor16AboveJButtonActionPerformed(evt: ActionEvent){
+        this.updateFor16Above();
+
+    }
+
+
+    adjustFor16BelowJButtonActionPerformed(evt: ActionEvent){
+        this.updateFor16Below();
+
+    }
+
+
+    private aboveJButton: JButton;
+
+    private adjustFor16AboveJButton: JButton;
+
+    private adjustFor16BelowJButton: JButton;
+
+    private floatPercentJTextField: JTextField;
+
+    private jComboBox1: JComboBox<string>;
+
+    private jLabel1: JLabel;
+
+    private jLabel2: JLabel;
+
+    private jLabel3: JLabel;
+
+    private jTextField1: JTextField;
+
+    private jTextField2: JTextField;
+
+    private updateJButton: JButton;
+
+}
+

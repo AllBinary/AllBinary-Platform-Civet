@@ -1,0 +1,383 @@
+"civet esCompat"
+
+/*
+                * 
+                *  AllBinary Open License Version 1
+                *  Copyright (c) 2011 AllBinary
+                *  
+                *  By agreeing to this license you and any business entity you represent are
+                *  legally bound to the AllBinary Open License Version 1 legal agreement.
+                *  
+                *  You may obtain the AllBinary Open License Version 1 legal agreement from
+                *  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+                *  
+                *  Created By: Travis Berthelot  
+        */
+
+/* Generated Code Do Not Modify */
+
+
+
+
+import { Object } from '../../../../../../../../java/lang/Object.js';
+
+import { Exception } from '../../../../../../../../java/lang/Exception.js';
+
+import { Float } from '../../../../../../../../java/lang/Float.js';
+
+import { StoreFrontInterface } from '../../../../../../../../org/allbinary/business/context/modules/storefront/StoreFrontInterface.js';
+//not GWT import const StoreFrontInterface
+
+import { StreetAddress } from '../../../../../../../../org/allbinary/business/user/address/StreetAddress.js';
+//not GWT import const StreetAddress
+
+import { StreetAddressData } from '../../../../../../../../org/allbinary/business/user/address/StreetAddressData.js';
+//not GWT import const StreetAddressData
+
+import { TaxData } from '../../../../../../../../org/allbinary/business/user/commerce/money/tax/components/TaxData.js';
+//not GWT import const TaxData
+
+import { DomNodeHelper } from '../../../../../../../../org/allbinary/data/tree/dom/DomNodeHelper.js';
+//not GWT import const DomNodeHelper
+
+import { DomSearchHelper } from '../../../../../../../../org/allbinary/data/tree/dom/DomSearchHelper.js';
+//not GWT import const DomSearchHelper
+
+import { DomDocumentHelper } from '../../../../../../../../org/allbinary/data/tree/dom/document/DomDocumentHelper.js';
+//not GWT import const DomDocumentHelper
+
+import { XmlDocumentHelper } from '../../../../../../../../org/allbinary/data/tree/dom/document/XmlDocumentHelper.js';
+//not GWT import const XmlDocumentHelper
+
+import { FREEBLISKET_PATH_GLOBALS } from '../../../../../../../../org/allbinary/globals/FREEBLISKET_PATH_GLOBALS.js';
+//not GWT import const FREEBLISKET_PATH_GLOBALS
+
+import { URLGLOBALS } from '../../../../../../../../org/allbinary/globals/URLGLOBALS.js';
+//not GWT import const URLGLOBALS
+
+//not plain js import { LogUtil } 
+const LogUtil: typeof import('../../../../../../logic/communication/log/LogUtil.js').LogUtil = globalThis.org.allbinary.logic.communication.log.LogUtil;
+type LogUtil<T = any, U = any> = import('../../../../../../logic/communication/log/LogUtil.js').LogUtil;
+
+import { CryptFileReader } from '../../../../../../../../org/allbinary/logic/control/crypt/file/CryptFileReader.js';
+//not GWT import const CryptFileReader
+
+import { AbPath } from '../../../../../../../../org/allbinary/logic/io/path/AbPath.js';
+//not GWT import const AbPath
+
+//not plain js import { StringMaker } 
+const StringMaker: typeof import('../../../../../../logic/string/StringMaker.js').StringMaker = globalThis.org.allbinary.logic.string.StringMaker;
+type StringMaker<T = any, U = any> = import('../../../../../../logic/string/StringMaker.js').StringMaker;
+
+import { StringValidationUtil } from '../../../../../../../../org/allbinary/logic/string/StringValidationUtil.js';
+//not GWT import const StringValidationUtil
+
+import { TransformInfoObjectConfigData } from '../../../../../../../../org/allbinary/logic/visual/transform/info/objectConfig/TransformInfoObjectConfigData.js';
+//not GWT import const TransformInfoObjectConfigData
+
+//not plain js import { CommonPhoneStrings } 
+const CommonPhoneStrings: typeof import('../../../../../../string/CommonPhoneStrings.js').CommonPhoneStrings = globalThis.org.allbinary.string.CommonPhoneStrings;
+type CommonPhoneStrings<T = any, U = any> = import('../../../../../../string/CommonPhoneStrings.js').CommonPhoneStrings;
+
+//not plain js import { CommonStrings } 
+const CommonStrings: typeof import('../../../../../../string/CommonStrings.js').CommonStrings = globalThis.org.allbinary.string.CommonStrings;
+type CommonStrings<T = any, U = any> = import('../../../../../../string/CommonStrings.js').CommonStrings;
+
+import { Document } from '../../../../../../../../org/w3c/dom/Document.js';
+//not GWT import const Document
+
+import { Node } from '../../../../../../../../org/w3c/dom/Node.js';
+//not GWT import const Node
+
+import { NodeList } from '../../../../../../../../org/w3c/dom/NodeList.js';
+//not GWT import const NodeList
+
+import { LogConfigTypeFactory } from '../../../../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.js';
+//not GWT import const LogConfigTypeFactory
+
+import { LogConfigTypes } from '../../../../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypes.js';
+//not GWT import const LogConfigTypes
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+//Current folder imports from return types, extended types, and scope (deduplicated)
+import { TaxModuleInterface } from './TaxModuleInterface.js';
+//sameFolderImports - not GWT import - same folder const TaxModuleInterface
+
+export class SimpleStateTaxModule
+    extends Object
+    implements TaxModuleInterface {
+
+
+    readonly logUtil: LogUtil = LogUtil.getInstance()!;
+
+    readonly commonStrings: CommonStrings = CommonStrings.getInstance()!;
+
+    private streetAddress: StreetAddress;
+
+    private storeFrontInterface: StoreFrontInterface;
+
+    private readonly ALL: string = CommonPhoneStrings.getInstance()!.STAR;
+
+    private readonly STATETAXPATH: string = "/generic/taxes/";
+
+    private readonly STATETAXFILE: string = "stateTaxation.xml";
+
+    private document: Document;
+
+    public constructor(){
+
+        super();
+    }
+
+
+    //@Throws(Exception.constructor)
+
+    public getTaxRate(streetAddress: StreetAddress, storeFrontInterface: StoreFrontInterface): number{
+        this.streetAddress= streetAddress;
+
+        this.storeFrontInterface= storeFrontInterface;
+
+
+        let fileAbPath: AbPath = new AbPath(URLGLOBALS.getMainPath() + FREEBLISKET_PATH_GLOBALS.getInstance()!.XSLPATH + this.storeFrontInterface!.getName() + this.STATETAXPATH, this.STATETAXFILE);;
+
+
+        let data: string = new CryptFileReader(TransformInfoObjectConfigData.getInstance()!.UNCRYPTED_EXTENSION, TransformInfoObjectConfigData.getInstance()!.ENCRYPTED_EXTENSION).get(fileAbPath)!;;
+
+        this.document= DomDocumentHelper.create(data);
+
+
+        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.TAX)) {
+            this.logUtil!.putF("Tax Doc: " + XmlDocumentHelper.toString(this.document), this, "getTaxRate");
+
+
+        }
+
+
+        let state: string = this.streetAddress!.getState()!;;
+
+
+        let country: string = this.streetAddress!.getCountry()!;;
+
+        state= state.toUpperCase();
+
+
+        let nodeList: NodeList = this.document.getElementsByTagName(TaxData.NAME)!;;
+
+
+
+
+
+        for (
+            let index: number = 0;index < nodeList!.getLength(); index++) {
+
+            let node: Node = nodeList!.item(index)!;;
+
+
+            let taxNodeChildren: NodeList = node.getChildNodes()!;;
+
+
+            let streetAddressNode: Node = DomSearchHelper.getNode(StreetAddressData.NAME, taxNodeChildren)!;;
+
+
+            let taxableStreetAddress: StreetAddress = new StreetAddress(streetAddressNode);;
+
+
+            let stringValidationUtil: StringValidationUtil = StringValidationUtil.getInstance()!;;
+
+
+            if(!stringValidationUtil!.isEmpty(country) && !stringValidationUtil!.isEmpty(taxableStreetAddress!.getCountry()) && country.compareTo(taxableStreetAddress!.getCountry()) == 0) {
+
+                if(state != 
+                    null
+                    && taxableStreetAddress!.getState() != 
+                    null
+                    && state.compareTo(taxableStreetAddress!.getState()) == 0) {
+
+                    let rateNode: Node = DomSearchHelper.getNode(TaxData.RATE, taxNodeChildren)!;;
+
+
+                    let taxRate: string = DomNodeHelper.getTextNodeValue(rateNode)!;;
+
+
+                    let taxRateFloat: number = new number(new number(taxRate) * .01);;
+
+
+
+
+                    //if statement needs to be on the same line and ternary does not work the same way.
+                    return taxRateFloat;
+
+
+                }
+
+
+            }
+
+        }
+
+
+
+
+        //if statement needs to be on the same line and ternary does not work the same way.
+        return new number(0);
+
+    }
+
+
+    public isValid(streetAddress: StreetAddress, storeFrontInterface: StoreFrontInterface): Boolean{
+
+        try {
+            this.streetAddress= streetAddress;
+
+            this.storeFrontInterface= storeFrontInterface;
+
+
+            let fileAbPath: AbPath = new AbPath(URLGLOBALS.getMainPath() + FREEBLISKET_PATH_GLOBALS.getInstance()!.XSLPATH + this.storeFrontInterface!.getName() + this.STATETAXPATH, this.STATETAXFILE);;
+
+
+            let data: string = new CryptFileReader(TransformInfoObjectConfigData.getInstance()!.UNCRYPTED_EXTENSION, TransformInfoObjectConfigData.getInstance()!.ENCRYPTED_EXTENSION).get(fileAbPath)!;;
+
+            this.document= DomDocumentHelper.create(data);
+
+
+            if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.TAX)) {
+                this.logUtil!.putF("Tax Doc: " + XmlDocumentHelper.toString(this.document), this, this.commonStrings!.IS_VALID);
+
+
+            }
+
+
+            let country: string = this.streetAddress!.getCountry()!;;
+
+
+            let rootNode: Node = this.document.getElementsByTagName(TransformInfoObjectConfigData.getInstance()!.NAME)!.item(0)!;;
+
+
+            let nodeList: NodeList = this.document.getElementsByTagName(TaxData.NAME)!;;
+
+
+
+
+
+            for (
+                let index: number = 0;index < nodeList!.getLength(); index++) {
+
+                let node: Node = nodeList!.item(index)!;;
+
+
+                let taxNodeChildren: NodeList = node.getChildNodes()!;;
+
+
+                let streetAddressNode: Node = DomSearchHelper.getNode(StreetAddressData.NAME, taxNodeChildren)!;;
+
+
+                if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.TAX)) {
+
+                    let stringBuffer: StringMaker = new StringMaker();;
+
+                    stringBuffer!.append("StreetAddress Node: ");
+
+                    stringBuffer!.append(streetAddressNode!.getNodeName());
+
+                    stringBuffer!.append(" Value: ");
+
+                    stringBuffer!.append(streetAddressNode!.getNodeValue());
+
+                    stringBuffer!.append(" Number Of Children: ");
+
+                    stringBuffer!.appendint(streetAddressNode!.getChildNodes()!.getLength());
+
+                    this.logUtil!.putF(stringBuffer!.toString(), this, this.commonStrings!.IS_VALID);
+
+
+                }
+
+
+                let taxableStreetAddress: StreetAddress = new StreetAddress(streetAddressNode);;
+
+
+                let stringValidationUtil: StringValidationUtil = StringValidationUtil.getInstance()!;;
+
+
+                if(!stringValidationUtil!.isEmpty(country) && !stringValidationUtil!.isEmpty(taxableStreetAddress!.getCountry()) && taxableStreetAddress!.getCountry()!.compareTo(this.ALL) == 0) {
+
+
+
+                    //if statement needs to be on the same line and ternary does not work the same way.
+                    return true;
+
+
+                }
+
+
+                if(!stringValidationUtil!.isEmpty(country) && !stringValidationUtil!.isEmpty(taxableStreetAddress!.getCountry()) && country.compareTo(taxableStreetAddress!.getCountry()) == 0) {
+
+                    let state: string = this.streetAddress!.getState()!;;
+
+
+                    if(state != 
+                        null
+                    ) {
+
+
+
+                        //if statement needs to be on the same line and ternary does not work the same way.
+                        return true;
+
+
+                    }
+
+
+                }
+
+            }
+
+
+
+
+            //if statement needs to be on the same line and ternary does not work the same way.
+            return false;
+
+        }
+        catch (caught: any) {
+            {
+                const e = caught;
+
+
+                if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.VIEWERROR)) {
+                    this.logUtil!.put("Failed to validate", this, this.commonStrings!.IS_VALID, e);
+
+
+                }
+
+
+
+
+                //if statement needs to be on the same line and ternary does not work the same way.
+                return false;
+
+
+            }
+        }
+
+    }
+
+
+}
+

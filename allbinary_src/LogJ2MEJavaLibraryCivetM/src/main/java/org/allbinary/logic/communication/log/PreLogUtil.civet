@@ -1,0 +1,129 @@
+"civet esCompat"
+
+/*
+                * 
+                *  AllBinary Open License Version 1
+                *  Copyright (c) 2011 AllBinary
+                *  
+                *  By agreeing to this license you and any business entity you represent are
+                *  legally bound to the AllBinary Open License Version 1 legal agreement.
+                *  
+                *  You may obtain the AllBinary Open License Version 1 legal agreement from
+                *  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+                *  
+                *  Created By: Travis Berthelot  
+        */
+
+/* Generated Code Do Not Modify */
+
+
+
+
+import { Object } from '../../../../../java/lang/Object.js';
+
+import { System } from '../../../../../java/lang/System.js';
+
+//not plain js import { NullUtil } 
+const NullUtil: typeof import('../../NullUtil.js').NullUtil = globalThis.org.allbinary.logic.NullUtil;
+type NullUtil<T = any, U = any> = import('../../NullUtil.js').NullUtil;
+
+//not plain js import { StringUtil } 
+const StringUtil: typeof import('../../string/StringUtil.js').StringUtil = globalThis.org.allbinary.logic.string.StringUtil;
+type StringUtil<T = any, U = any> = import('../../string/StringUtil.js').StringUtil;
+
+//not plain js import { CommonStrings } 
+const CommonStrings: typeof import('../../../string/CommonStrings.js').CommonStrings = globalThis.org.allbinary.string.CommonStrings;
+type CommonStrings<T = any, U = any> = import('../../../string/CommonStrings.js').CommonStrings;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+//Current folder imports from return types, extended types, and scope (deduplicated)
+//not plain js - same folder import { LogFormatUtil } 
+const LogFormatUtil: typeof import('./LogFormatUtil.js').LogFormatUtil = globalThis.org.allbinary.logic.communication.log.LogFormatUtil;
+type LogFormatUtil<T = any, U = any> = import('./LogFormatUtil.js').LogFormatUtil;
+//ActualPlatform
+export class PreLogUtil /*actual*/
+    extends Object {
+
+
+    /*actual*/ public static put(specialMessage: string, anyType: any, functionName: string){
+        PreLogUtil.putOE(specialMessage, anyType, functionName, NullUtil.getInstance()!.NULL_OBJECT);
+
+    }
+
+
+    private static readonly LOG_SUCCESS: string = "org.allbinary: ";
+
+    /*actual*/ public static putOE(specialMessage: string, anyType: any, functionName: string, exception: any){
+
+        let className: string = CommonStrings.getInstance()!.EMPTY;;
+
+
+        if(anyType!.constructor.name.toString()! != 
+            null
+        ) {
+            className= anyType!.constructor.name.toString()!;
+
+
+        }
+
+
+        let message: string = LogFormatUtil.getInstance()!.get(className, functionName, specialMessage, exception)!;;
+
+        console.log(PreLogUtil.LOG_SUCCESS);
+
+        console.log(message);
+
+    }
+
+
+    /*actual*/ public static putS(specialMessage: string, className: string, functionName: string){
+        PreLogUtil.putSE(specialMessage, className, functionName, NullUtil.getInstance()!.NULL_OBJECT);
+
+    }
+
+
+    /*actual*/ public static putSE(specialMessage: string, className: string, functionName: string, exception: any){
+
+        let message: string = LogFormatUtil.getInstance()!.get(className, functionName, specialMessage, exception)!;;
+
+        console.log(PreLogUtil.LOG_SUCCESS);
+
+        console.log(message);
+
+    }
+
+
+    public static getClassName(anyType: any): string{
+
+
+
+        //if statement needs to be on the same line and ternary does not work the same way.
+        return anyType!.constructor.name.toString()!;;
+
+    }
+
+
+    public constructor(){
+
+        super();
+    }
+
+
+}
+

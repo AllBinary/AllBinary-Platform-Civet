@@ -1,0 +1,126 @@
+"civet esCompat"
+
+/*
+                * 
+                *  AllBinary Open License Version 1
+                *  Copyright (c) 2011 AllBinary
+                *  
+                *  By agreeing to this license you and any business entity you represent are
+                *  legally bound to the AllBinary Open License Version 1 legal agreement.
+                *  
+                *  You may obtain the AllBinary Open License Version 1 legal agreement from
+                *  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+                *  
+                *  Created By: Travis Berthelot  
+        */
+
+/* Generated Code Do Not Modify */
+
+
+
+
+import { Exception } from '../../../../../../java/lang/Exception.js';
+
+import { HashMap } from '../../../../../../java/util/HashMap.js';
+//not GWT import const HashMap
+
+import { StoreFrontData } from '../../../../../../org/allbinary/business/context/modules/storefront/StoreFrontData.js';
+//not GWT import const StoreFrontData
+
+import { InitSql } from '../../../../../../org/allbinary/business/init/InitSql.js';
+//not GWT import const InitSql
+
+import { UserDbInitInfo } from '../../../../../../org/allbinary/business/init/db/UserDbInitInfo.js';
+//not GWT import const UserDbInitInfo
+
+//not plain js import { StdUtil } 
+const StdUtil: typeof import('../../../../logic/StdUtil.js').StdUtil = globalThis.org.allbinary.logic.StdUtil;
+type StdUtil<T = any, U = any> = import('../../../../logic/StdUtil.js').StdUtil;
+
+//not plain js import { LogUtil } 
+const LogUtil: typeof import('../../../../logic/communication/log/LogUtil.js').LogUtil = globalThis.org.allbinary.logic.communication.log.LogUtil;
+type LogUtil<T = any, U = any> = import('../../../../logic/communication/log/LogUtil.js').LogUtil;
+
+import { LogConfigTypeFactory } from '../../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.js';
+//not GWT import const LogConfigTypeFactory
+
+import { LogConfigTypes } from '../../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypes.js';
+//not GWT import const LogConfigTypes
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+//Current folder imports from return types, extended types, and scope (deduplicated)
+import { BasicStoreFront } from './BasicStoreFront.js';
+//sameFolderImports - not GWT import - same folder const BasicStoreFront
+import { BasicStoreFrontInterface } from './BasicStoreFrontInterface.js';
+//sameFolderImports - not GWT import - same folder const BasicStoreFrontInterface
+
+export class BasicStoreFrontsEntity extends InitSql {
+
+
+    readonly logUtil: LogUtil = LogUtil.getInstance()!;
+
+    readonly tableName: string = "storefronts";
+
+    public constructor(){
+        super(new UserDbInitInfo());
+
+
+        //For kotlin this is before the body of the constructor.
+
+        this.setTable(this.tableName);
+
+    }
+
+
+    //@Throws(Exception.constructor)
+
+    public getStoreFrontInterface(name: string): BasicStoreFrontInterface{
+
+        let keysAndValues: HashMap<any, any> = StdUtil.getInstance()!.createHashMap()!;;
+
+        keysAndValues!.put(StoreFrontData.getInstance()!.NAME, name);
+
+
+        let storeHashMap: HashMap<any, any> = super.getRow(keysAndValues)!;;
+
+
+        if(storeHashMap == 
+            null
+        )
+
+            throw new Exception("No Such Store: " + name);
+
+
+        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.FACTORYERROR)) {
+            this.logUtil!.putF("StoreFront: " + storeHashMap!.toString(), this, "getStore()");
+
+
+        }
+
+
+
+
+        //if statement needs to be on the same line and ternary does not work the same way.
+        return new BasicStoreFront(storeHashMap) as BasicStoreFrontInterface;
+
+    }
+
+
+}
+

@@ -1,0 +1,137 @@
+"civet esCompat"
+
+/*
+                * 
+                *  AllBinary Open License Version 1
+                *  Copyright (c) 2011 AllBinary
+                *  
+                *  By agreeing to this license you and any business entity you represent are
+                *  legally bound to the AllBinary Open License Version 1 legal agreement.
+                *  
+                *  You may obtain the AllBinary Open License Version 1 legal agreement from
+                *  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+                *  
+                *  Created By: Travis Berthelot  
+        */
+
+/* Generated Code Do Not Modify */
+
+
+
+
+import { Object } from '../../../../../../java/lang/Object.js';
+
+import { Exception } from '../../../../../../java/lang/Exception.js';
+
+import { CompleteMotionGestureInputEventHandler } from '../../../../../../org/allbinary/game/input/CompleteMotionGestureInputEventHandler.js';
+//not GWT import const CompleteMotionGestureInputEventHandler
+
+import { GameKeyCompleteMotionGestureInputEvent } from '../../../../../../org/allbinary/game/input/motion/action/GameKeyCompleteMotionGestureInputEvent.js';
+//not GWT import const GameKeyCompleteMotionGestureInputEvent
+
+import { GameKeyFromMotionGestureEventListener } from '../../../../../../org/allbinary/game/input/motion/action/GameKeyFromMotionGestureEventListener.js';
+//not GWT import const GameKeyFromMotionGestureEventListener
+
+import { MotionGestureToMotionGestureActionAssociation } from '../../../../../../org/allbinary/input/motion/gesture/MotionGestureToMotionGestureActionAssociation.js';
+//not GWT import const MotionGestureToMotionGestureActionAssociation
+
+import { MotionGestureConfiguration } from '../../../../../../org/allbinary/input/motion/gesture/configuration/MotionGestureConfiguration.js';
+//not GWT import const MotionGestureConfiguration
+
+import { MotionGestureConfigurationFactory } from '../../../../../../org/allbinary/input/motion/gesture/configuration/MotionGestureConfigurationFactory.js';
+//not GWT import const MotionGestureConfigurationFactory
+
+//not plain js import { LogUtil } 
+const LogUtil: typeof import('../../../../logic/communication/log/LogUtil.js').LogUtil = globalThis.org.allbinary.logic.communication.log.LogUtil;
+type LogUtil<T = any, U = any> = import('../../../../logic/communication/log/LogUtil.js').LogUtil;
+
+//not plain js import { CommonStrings } 
+const CommonStrings: typeof import('../../../../string/CommonStrings.js').CommonStrings = globalThis.org.allbinary.string.CommonStrings;
+type CommonStrings<T = any, U = any> = import('../../../../string/CommonStrings.js').CommonStrings;
+
+//not plain js import { BasicArrayList } 
+const BasicArrayList: typeof import('../../../../util/BasicArrayList.js').BasicArrayList = globalThis.org.allbinary.util.BasicArrayList;
+type BasicArrayList<T = any, U = any> = import('../../../../util/BasicArrayList.js').BasicArrayList;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+//Current folder imports from return types, extended types, and scope (deduplicated)
+import { CompleteMotionGestureListenerInterface } from './CompleteMotionGestureListenerInterface.js';
+//sameFolderImports - not GWT import - same folder const CompleteMotionGestureListenerInterface
+
+export class ResolveCompleteMotionGestureListener
+    extends Object
+    implements CompleteMotionGestureListenerInterface {
+
+
+    readonly logUtil: LogUtil = LogUtil.getInstance()!;
+
+    public constructor(){
+
+        super();
+
+        let commonStrings: CommonStrings = CommonStrings.getInstance()!;;
+
+        this.logUtil!.putF("MotionGesture to CompleteMotionGesture Reciever", this, commonStrings!.CONSTRUCTOR);
+
+        CompleteMotionGestureInputEventHandler.getInstance()!.addListener(new GameKeyFromMotionGestureEventListener());
+
+    }
+
+
+    //@Throws(Exception.constructor)
+
+    public onMotionGestureCompleted(list: BasicArrayList){
+
+        let configuration: MotionGestureConfiguration = MotionGestureConfigurationFactory.getInstance()!;;
+
+
+        let commandActionsList: BasicArrayList = configuration.getAssociateCommandActionsList()!;;
+
+
+        let size: number = commandActionsList!.size()!;;
+
+
+
+
+
+        for (
+            let index: number = size - 1;index >= 0; index--) {
+
+            let association: MotionGestureToMotionGestureActionAssociation = commandActionsList!.objectArray[index]! as MotionGestureToMotionGestureActionAssociation;;
+
+
+            if(association.isMotionGestureArrayEquals(list) == true) {
+
+                let completeMotionGestureInputEvent: GameKeyCompleteMotionGestureInputEvent = association.getCommandAction() as GameKeyCompleteMotionGestureInputEvent;;
+
+                CompleteMotionGestureInputEventHandler.getInstance()!.fireEvent(completeMotionGestureInputEvent);
+
+                break;
+
+
+
+            }
+
+        }
+
+    }
+
+
+}
+

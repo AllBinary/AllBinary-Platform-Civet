@@ -1,0 +1,297 @@
+"civet esCompat"
+
+/*
+                *  
+                *  AllBinary Open License Version 1 
+                *  Copyright (c) 2011 AllBinary 
+                *   
+                *  By agreeing to this license you and any business entity you represent are 
+                *  legally bound to the AllBinary Open License Version 1 legal agreement. 
+                *   
+                *  You may obtain the AllBinary Open License Version 1 legal agreement from 
+                *  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+                *   
+                *  Created By: Travis Berthelot    
+        */
+
+/* Generated Code Do Not Modify */
+
+
+
+
+import { Exception } from '../../../../../../../java/lang/Exception.js';
+
+import { HashMap } from '../../../../../../../java/util/HashMap.js';
+//not GWT import const HashMap
+
+//not plain js import { BasicArrayList } 
+const BasicArrayList: typeof import('../../../../../util/BasicArrayList.js').BasicArrayList = globalThis.org.allbinary.util.BasicArrayList;
+type BasicArrayList<T = any, U = any> = import('../../../../../util/BasicArrayList.js').BasicArrayList;
+
+//not plain js import { BasicArrayListD } 
+const BasicArrayListD: typeof import('../../../../../util/BasicArrayListD.js').BasicArrayListD = globalThis.org.allbinary.util.BasicArrayListD;
+type BasicArrayListD<T = any, U = any> = import('../../../../../util/BasicArrayListD.js').BasicArrayListD;
+
+import { AdvertisementCampaign } from '../../../../../../../org/allbinary/business/advertisement/campaign/AdvertisementCampaign.js';
+//not GWT import const AdvertisementCampaign
+
+import { AdvertisementCampaignData } from '../../../../../../../org/allbinary/business/advertisement/campaign/AdvertisementCampaignData.js';
+//not GWT import const AdvertisementCampaignData
+
+import { AdvertisementCampaignInterface } from '../../../../../../../org/allbinary/business/advertisement/campaign/AdvertisementCampaignInterface.js';
+//not GWT import const AdvertisementCampaignInterface
+
+import { AdvertisementCampaigns } from '../../../../../../../org/allbinary/business/advertisement/campaign/AdvertisementCampaigns.js';
+//not GWT import const AdvertisementCampaigns
+
+import { AdvertisementCampaignsInterface } from '../../../../../../../org/allbinary/business/advertisement/campaign/AdvertisementCampaignsInterface.js';
+//not GWT import const AdvertisementCampaignsInterface
+
+import { StoreFrontData } from '../../../../../../../org/allbinary/business/context/modules/storefront/StoreFrontData.js';
+//not GWT import const StoreFrontData
+
+import { EntryData } from '../../../../../../../org/allbinary/business/entry/EntryData.js';
+//not GWT import const EntryData
+
+import { UserDbInitInfo } from '../../../../../../../org/allbinary/business/init/db/UserDbInitInfo.js';
+//not GWT import const UserDbInitInfo
+
+import { TimeData } from '../../../../../../../org/allbinary/business/time/TimeData.js';
+//not GWT import const TimeData
+
+//not plain js import { StdUtil } 
+const StdUtil: typeof import('../../../../../logic/StdUtil.js').StdUtil = globalThis.org.allbinary.logic.StdUtil;
+type StdUtil<T = any, U = any> = import('../../../../../logic/StdUtil.js').StdUtil;
+
+//not plain js import { LogUtil } 
+const LogUtil: typeof import('../../../../../logic/communication/log/LogUtil.js').LogUtil = globalThis.org.allbinary.logic.communication.log.LogUtil;
+type LogUtil<T = any, U = any> = import('../../../../../logic/communication/log/LogUtil.js').LogUtil;
+
+import { AbSqlBean } from '../../../../../../../org/allbinary/logic/communication/sql/AbSqlBean.js';
+//not GWT import const AbSqlBean
+
+//not plain js import { StringMaker } 
+const StringMaker: typeof import('../../../../../logic/string/StringMaker.js').StringMaker = globalThis.org.allbinary.logic.string.StringMaker;
+type StringMaker<T = any, U = any> = import('../../../../../logic/string/StringMaker.js').StringMaker;
+
+import { LogConfigTypeFactory } from '../../../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.js';
+//not GWT import const LogConfigTypeFactory
+
+import { LogConfigTypes } from '../../../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypes.js';
+//not GWT import const LogConfigTypes
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+//Current folder imports from return types, extended types, and scope (deduplicated)
+import { AdvertisementCampaignInternalEntityInterface } from './AdvertisementCampaignInternalEntityInterface.js';
+//sameFolderImports - not GWT import - same folder const AdvertisementCampaignInternalEntityInterface
+
+export class AdvertisementCampaignInternalEntity extends AbSqlBean implements AdvertisementCampaignInternalEntityInterface {
+
+
+    readonly logUtil: LogUtil = LogUtil.getInstance()!;
+
+    readonly tableName: string = "adCampaignInternal";
+
+    public constructor(){
+        super(new UserDbInitInfo());
+
+
+        //For kotlin this is before the body of the constructor.
+
+        this.setTableName(this.tableName);
+
+    }
+
+
+    public delete(value: string){
+
+        try {
+            super.deleteWhere(StoreFrontData.getInstance()!.NAME, value);
+
+
+            if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLLOGGING)) {
+                this.logUtil!.putF(this.commonStrings!.SUCCESS, this, this.commonStrings!.delete);
+
+
+            }
+
+        }
+        catch (caught: any) {
+            {
+                const e = caught;
+
+
+                if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLLOGGING)) {
+                    this.logUtil!.put(this.commonStrings!.FAILURE, this, this.commonStrings!.delete, e);
+
+
+                }
+
+
+            }
+        }
+
+    }
+
+
+    public getCampaignsInStore(storeName: string): AdvertisementCampaignsInterface{
+
+        let keysAndValues: HashMap<any, any> = StdUtil.getInstance()!.createHashMap()!;;
+
+        keysAndValues!.put(StoreFrontData.getInstance()!.NAME, storeName);
+
+
+        let hashMapVector: BasicArrayList = super.getRows(keysAndValues)!;;
+
+
+        let vector: BasicArrayList = new BasicArrayListD();;
+
+
+        let size: number = hashMapVector!.size()!;;
+
+
+
+
+
+        for (
+            let index: number = 0;index < size; index++) {
+
+            let hashMap: HashMap<any, any> = hashMapVector!.get(index) as HashMap<any, any>;;
+
+
+            if(hashMap != 
+                null
+            ) {
+                vector.add(new AdvertisementCampaign(hashMap) as AdvertisementCampaignInterface);
+
+
+            }
+
+        }
+
+
+
+
+        //if statement needs to be on the same line and ternary does not work the same way.
+        return new AdvertisementCampaigns(vector) as AdvertisementCampaignsInterface;
+
+    }
+
+
+    public get(storeName: string, name: string): AdvertisementCampaignInterface{
+
+        let keysAndValues: HashMap<any, any> = StdUtil.getInstance()!.createHashMap()!;;
+
+        keysAndValues!.put(StoreFrontData.getInstance()!.NAME, storeName);
+
+        keysAndValues!.put(AdvertisementCampaignData.getInstance()!.NAME, name);
+
+
+        let hashMap: HashMap<any, any> = super.getRow(keysAndValues)!;;
+
+
+        if(hashMap != 
+            null
+        ) {
+
+
+
+            //if statement needs to be on the same line and ternary does not work the same way.
+            return new AdvertisementCampaign(hashMap) as AdvertisementCampaignInterface;
+
+
+        }
+
+        else {
+
+
+
+            //if statement needs to be on the same line and ternary does not work the same way.
+            return null;
+
+
+        }
+
+    }
+
+
+    public update(updatedValues: HashMap<any, any>){
+        super.updateWhere(EntryData.getInstance()!.getInstance()!.ID, updatedValues!.get(EntryData.getInstance()!.getInstance()!.ID) as string, updatedValues);
+
+    }
+
+
+    public createTableStatement(): string{
+
+        let entryData: EntryData = EntryData.getInstance()!.getInstance()!;;
+
+
+        let advertisementCampaignData: AdvertisementCampaignData = AdvertisementCampaignData.getInstance()!;;
+
+
+        let stringBuffer: StringMaker = new StringMaker();;
+
+        stringBuffer!.append(this.sqlStrings!.CREATE_TABLE);
+
+        stringBuffer!.append(this.getTableName());
+
+        stringBuffer!.append(this.sqlStrings!.START);
+
+        stringBuffer!.append(entryData!.ID)!.append(this.sqlTypeStrings!.MAX_BIG_INT_UNSIGNED_NOT_NULL)!.append(StoreFrontData.getInstance()!.NAME)!.append(this.sqlTypeStrings!.MAX_CHAR_COLUMN_NOT_NULL)!.append(advertisementCampaignData!.NAME)!.append(this.sqlTypeStrings!.MAX_CHAR_COLUMN_NOT_NULL)!.append(advertisementCampaignData!.DESCRIPTION)!.append(this.sqlTypeStrings!.MAX_CHAR_COLUMN_NOT_NULL)!.append(advertisementCampaignData!.CONFIG)!.append(this.sqlTypeStrings!.BLOB_NOT_NULL)!.append(TimeData.getInstance()!.START)!.append(this.sqlTypeStrings!.MAX_BIG_INT_UNSIGNED_NOT_NULL)!.append(TimeData.getInstance()!.END)!.append(this.sqlTypeStrings!.MAX_BIG_INT_UNSIGNED_NOT_NULL)!.append(entryData!.TIMECREATED)!.append(this.sqlTypeStrings!.MAX_BIG_INT_UNSIGNED_NOT_NULL)!.append(entryData!.LASTMODIFIED)!.append(this.sqlTypeStrings!.MAX_BIG_INT_UNSIGNED_NOT_NULL)!.append(this.sqlStrings!.PRIMARY_KEY)!.append(entryData!.ID)!.append(this.sqlStrings!.END);
+
+
+
+
+        //if statement needs to be on the same line and ternary does not work the same way.
+        return stringBuffer!.toString();;
+
+    }
+
+
+    public createTable(): string{
+
+        let returnStr: string = super.createTable(this.createTableStatement())!;;
+
+
+
+
+        //if statement needs to be on the same line and ternary does not work the same way.
+        return returnStr;
+
+    }
+
+
+    public dropTable(): string{
+
+
+
+        //if statement needs to be on the same line and ternary does not work the same way.
+        return super.dropTable();;
+
+    }
+
+
+    public insert(values: BasicArrayList){
+        super.insert(values);
+
+    }
+
+
+}
+

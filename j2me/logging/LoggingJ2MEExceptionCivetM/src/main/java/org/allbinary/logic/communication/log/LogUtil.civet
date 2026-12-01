@@ -1,0 +1,158 @@
+"civet esCompat"
+
+/*
+                * 
+                *  AllBinary Open License Version 1
+                *  Copyright (c) 2011 AllBinary
+                *  
+                *  By agreeing to this license you and any business entity you represent are
+                *  legally bound to the AllBinary Open License Version 1 legal agreement.
+                *  
+                *  You may obtain the AllBinary Open License Version 1 legal agreement from
+                *  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+                *  
+                *  Created By: Travis Berthelot   
+        */
+
+/* Generated Code Do Not Modify */
+
+
+
+
+import { Object } from '../../../../../java/lang/Object.js';
+
+import { System } from '../../../../../java/lang/System.js';
+
+//not plain js import { CommonStrings } 
+const CommonStrings: typeof import('../../../string/CommonStrings.js').CommonStrings = globalThis.org.allbinary.string.CommonStrings;
+type CommonStrings<T = any, U = any> = import('../../../string/CommonStrings.js').CommonStrings;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+//Current folder imports from return types, extended types, and scope (deduplicated)
+//not plain js - same folder import { LogFormatUtil } 
+const LogFormatUtil: typeof import('./LogFormatUtil.js').LogFormatUtil = globalThis.org.allbinary.logic.communication.log.LogFormatUtil;
+type LogFormatUtil<T = any, U = any> = import('./LogFormatUtil.js').LogFormatUtil;
+//not plain js - same folder import { LogFactory } 
+const LogFactory: typeof import('./LogFactory.js').LogFactory = globalThis.org.allbinary.logic.communication.log.LogFactory;
+type LogFactory<T = any, U = any> = import('./LogFactory.js').LogFactory;
+//not plain js - same folder import { Log } 
+const Log: typeof import('./Log.js').Log = globalThis.org.allbinary.logic.communication.log.Log;
+type Log<T = any, U = any> = import('./Log.js').Log;
+//ActualPlatform
+export class LogUtil /*actual*/
+    extends Object {
+
+
+    private static readonly instance: LogUtil = new LogUtil();
+
+    /*actual*/ public static getInstance(): LogUtil{
+
+
+
+        //if statement needs to be on the same line and ternary does not work the same way.
+        return LogUtil.instance;
+
+    }
+
+
+    private readonly logFormatUtil: LogFormatUtil = LogFormatUtil.getInstance()!;
+
+    private readonly LOG_SUCCESS: string = "org.allbinary: ";
+
+    private constructor(){
+
+        super();
+    }
+
+
+    /*actual*/ public putL(log: Log){
+
+        if(log == LogFactory.LOG) {
+
+
+
+            //if statement needs to be on the same line and ternary does not work the same way.
+            return ;
+
+
+        }
+
+
+        let exception: any = log.getThrowable()!;;
+
+
+        if(exception == 
+            null
+        ) {
+
+
+
+            //if statement needs to be on the same line and ternary does not work the same way.
+            return ;
+
+
+        }
+
+
+        let specialMessage: string = log.getSpecialMessage()!;;
+
+
+        let anyType: any = log.getObject()!;;
+
+
+        let functionName: string = log.getFunctionName()!;;
+
+        this.put(specialMessage, anyType, functionName, exception);
+
+    }
+
+
+    /*actual*/ public putF(specialMessage: string, anyType: any, functionName: string){
+    }
+
+
+    /*actual*/ public putFS(specialMessage: string, className: string, functionName: string){
+    }
+
+
+    /*actual*/ public put(specialMessage: string, anyType: any, functionName: string, exception: any){
+
+        let className: string = CommonStrings.getInstance()!.EMPTY;;
+
+
+        if(anyType!.constructor.name.toString()! != 
+            null
+        ) {
+            className= anyType!.constructor.name.toString()!;
+
+
+        }
+
+
+        let message: string = this.logFormatUtil!.get(className, functionName, specialMessage, exception)!;;
+
+        console.log(this.LOG_SUCCESS);
+
+        console.log(message);
+
+    }
+
+
+}
+

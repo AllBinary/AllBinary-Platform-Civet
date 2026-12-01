@@ -1,0 +1,327 @@
+"civet esCompat"
+
+/*
+                * 
+                *  AllBinary Open License Version 1
+                *  Copyright (c) 2011 AllBinary
+                *  
+                *  By agreeing to this license you and any business entity you represent are
+                *  legally bound to the AllBinary Open License Version 1 legal agreement.
+                *  
+                *  You may obtain the AllBinary Open License Version 1 legal agreement from
+                *  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+                *  
+                *  Created By: Travis Berthelot  
+        */
+
+/* Generated Code Do Not Modify */
+
+
+
+
+//import { Class } from '../../java/lang/Class.js';
+const Class = (globalThis.java?.lang?.Class ?? class {}) as typeof globalThis.java.lang.Class;
+type Class<T = any, U = any> = typeof Class extends abstract new (...args: any[]) => infer Instance ? Instance : typeof Class;
+
+import { Exception } from '../../java/lang/Exception.js';
+
+import { Method } from '../../java/lang/reflect/Method.js';
+//not GWT import const Method
+
+import { JspTagException } from '../../javax/servlet/jsp/JspTagException.js';
+//not GWT import const JspTagException
+
+import { CategoryHelperFactory } from '../../admin/taghelpers/CategoryHelperFactory.js';
+//not GWT import const CategoryHelperFactory
+
+import { CategoryRequestHelperFactory } from '../../admin/taghelpers/CategoryRequestHelperFactory.js';
+//not GWT import const CategoryRequestHelperFactory
+
+import { CategoryData } from '../../org/allbinary/business/category/CategoryData.js';
+//not GWT import const CategoryData
+
+import { AbResponseHandler } from '../../org/allbinary/logic/communication/http/request/AbResponseHandler.js';
+//not GWT import const AbResponseHandler
+
+//not plain js import { LogUtil } 
+const LogUtil: typeof import('../../org/allbinary/logic/communication/log/LogUtil.js').LogUtil = globalThis.org.allbinary.logic.communication.log.LogUtil;
+type LogUtil<T = any, U = any> = import('../../org/allbinary/logic/communication/log/LogUtil.js').LogUtil;
+
+import { LicensingException } from '../../org/allbinary/logic/system/security/licensing/LicensingException.js';
+//not GWT import const LicensingException
+
+import { TransformInfoData } from '../../org/allbinary/logic/visual/transform/info/TransformInfoData.js';
+//not GWT import const TransformInfoData
+
+import { LogConfigTypeFactory } from '../../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.js';
+//not GWT import const LogConfigTypeFactory
+
+import { LogConfigTypes } from '../../org/allbinary/logic/communication/log/config/type/LogConfigTypes.js';
+//not GWT import const LogConfigTypes
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+//Current folder imports from return types, extended types, and scope (deduplicated)
+import { TableTag } from './TableTag.js';
+//sameFolderImports - not GWT import - same folder const TableTag
+
+export class CategoryTag extends TableTag {
+
+
+    readonly logUtil: LogUtil = LogUtil.getInstance()!;
+
+    private xsl: string;
+
+    public constructor(){
+
+        super();
+        this.setTagHelperFactory(new CategoryHelperFactory());
+
+        this.setTagRequestHelperFactory(new CategoryRequestHelperFactory());
+
+    }
+
+
+    public setXsl(value: string){
+        this.xsl= value;
+
+    }
+
+
+    //@Throws(LicensingException.constructor)
+
+    viewCategory(): string{
+
+        try { 
+            let anyType: any = new CategoryRequestHelperFactory().getInstance(this.getPropertiesHashMap(), this.pageContext)!;;
+
+
+            let helperClass: Function = anyType!.constructor!;;
+
+
+            let method: Method = helperClass!.getMethod("viewCategory", 
+                null)!;;
+
+
+            let result: string = method.invoke(anyType, 
+                null) as string;;
+
+
+
+
+            //if statement needs to be on the same line and ternary does not work the same way.
+            return result;
+
+        }
+        catch (caught: any) {
+            if (caught instanceof LicensingException) {
+                const e = caught;
+
+
+
+
+                throw e;
+
+
+            }
+            else {
+                const e = caught;
+
+
+                let error: string = "Failed to view a Category";;
+
+
+                if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLTAGSERROR)) {
+                    this.logUtil!.put(this.commonStrings!.EXCEPTION, this, "viewCategory()", e);
+
+
+                }
+
+
+
+
+                //if statement needs to be on the same line and ternary does not work the same way.
+                return error;
+
+
+            }
+        }
+
+    }
+
+
+    //@Throws(LicensingException.constructor)
+
+    viewCategories(): string{
+
+        try { 
+            let anyType: any = new CategoryRequestHelperFactory().getInstance(this.getPropertiesHashMap(), this.pageContext)!;;
+
+
+            let helperClass: Function = anyType!.constructor!;;
+
+
+            let method: Method = helperClass!.getMethod("viewCategories", 
+                null)!;;
+
+
+            let result: string = method.invoke(anyType, 
+                null) as string;;
+
+
+
+
+            //if statement needs to be on the same line and ternary does not work the same way.
+            return result;
+
+        }
+        catch (caught: any) {
+            if (caught instanceof LicensingException) {
+                const e = caught;
+
+
+
+
+                throw e;
+
+
+            }
+            else {
+                const e = caught;
+
+
+                let error: string = "Failed to view a Categories";;
+
+
+                if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLTAGSERROR)) {
+                    this.logUtil!.put(this.commonStrings!.EXCEPTION, this, "viewCategories()", e);
+
+
+                }
+
+
+
+
+                //if statement needs to be on the same line and ternary does not work the same way.
+                return error;
+
+
+            }
+        }
+
+    }
+
+
+    //@Throws(JspTagException.constructor)
+
+    public doStartTag(): number{
+
+        try { 
+            if(this.isEnabled()) {
+
+                if(this.getCommand() != 
+                    null
+                ) {
+                    this.getPropertiesHashMap()!.put(TransformInfoData.getInstance()!.TEMPLATEFILENAME, this.xsl);
+
+
+                    if(this.getCommand()!.compareTo(CategoryData.getInstance()!.VIEW) == 0) {
+
+                        let output: string = this.viewCategory()!;;
+
+
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.JSPTAGEXTRAOUTPUT)) {
+                            pageContext!.getOut()!.print(output);
+
+
+                        }
+
+
+                    }
+
+                    else  if(this.getCommand()!.compareTo(CategoryData.getInstance()!.VIEW) == 0) {
+
+                        let output: string = this.viewCategories()!;;
+
+
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.JSPTAGEXTRAOUTPUT)) {
+                            pageContext!.getOut()!.print(output);
+
+
+                        }
+
+
+                    }
+
+                    else {
+
+
+
+                        //if statement needs to be on the same line and ternary does not work the same way.
+                        return super.doStartTag();;
+
+
+                    }
+
+
+                }
+
+
+            }
+
+
+
+
+            //if statement needs to be on the same line and ternary does not work the same way.
+            return SKIP_BODY;
+
+        }
+        catch (caught: any) {
+            if (caught instanceof LicensingException) {
+                const e = caught;
+
+                AbResponseHandler.sendJspTagLicensingRedirect(this.pageContext, e);
+
+
+
+
+                //if statement needs to be on the same line and ternary does not work the same way.
+                return SKIP_BODY;
+
+
+            }
+            else {
+                const e = caught;
+
+                AbResponseHandler.sendJspTagRedirect(this.pageContext, e);
+
+
+
+
+                //if statement needs to be on the same line and ternary does not work the same way.
+                return SKIP_BODY;
+
+
+            }
+        }
+
+    }
+
+
+}
+

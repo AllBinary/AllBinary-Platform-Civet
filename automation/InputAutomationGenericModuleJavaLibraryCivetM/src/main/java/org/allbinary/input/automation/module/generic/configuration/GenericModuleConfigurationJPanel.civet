@@ -1,0 +1,847 @@
+"civet esCompat"
+
+/*
+                * 
+                *  AllBinary Open License Version 1
+                *  Copyright (c) 2011 AllBinary
+                *  
+                *  By agreeing to this license you and any business entity you represent are
+                *  legally bound to the AllBinary Open License Version 1 legal agreement.
+                *  
+                *  You may obtain the AllBinary Open License Version 1 legal agreement from
+                *  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+                *  
+                *  Created By: Travis Berthelot  
+        */
+
+/* Generated Code Do Not Modify */
+
+
+
+
+import { Exception } from '../../../../../../../java/lang/Exception.js';
+
+const Short = (globalThis.java?.lang?.Short ?? class {}) as typeof globalThis.java.lang.Short;
+
+//not plain js import { BasicArrayList } 
+const BasicArrayList: typeof import('../../../../../util/BasicArrayList.js').BasicArrayList = globalThis.org.allbinary.util.BasicArrayList;
+type BasicArrayList<T = any, U = any> = import('../../../../../util/BasicArrayList.js').BasicArrayList;
+
+//not plain js import { BasicArrayListD } 
+const BasicArrayListD: typeof import('../../../../../util/BasicArrayListD.js').BasicArrayListD = globalThis.org.allbinary.util.BasicArrayListD;
+type BasicArrayListD<T = any, U = any> = import('../../../../../util/BasicArrayListD.js').BasicArrayListD;
+
+import { GenericProfile } from '../../../../../../../org/allbinary/input/automation/module/generic/configuration/profile/GenericProfile.js';
+//not GWT import const GenericProfile
+
+import { GenericProfileDataWorkerType } from '../../../../../../../org/allbinary/input/automation/module/generic/configuration/profile/GenericProfileDataWorkerType.js';
+//not GWT import const GenericProfileDataWorkerType
+
+import { GenericProfiles } from '../../../../../../../org/allbinary/input/automation/module/generic/configuration/profile/GenericProfiles.js';
+//not GWT import const GenericProfiles
+
+import { GenericProfileActions } from '../../../../../../../org/allbinary/input/automation/module/generic/configuration/profile/actions/GenericProfileActions.js';
+//not GWT import const GenericProfileActions
+
+import { GenericProfileActionsJPanel } from '../../../../../../../org/allbinary/input/automation/module/generic/configuration/profile/actions/GenericProfileActionsJPanel.js';
+//not GWT import const GenericProfileActionsJPanel
+
+//not plain js import { LogUtil } 
+const LogUtil: typeof import('../../../../../logic/communication/log/LogUtil.js').LogUtil = globalThis.org.allbinary.logic.communication.log.LogUtil;
+type LogUtil<T = any, U = any> = import('../../../../../logic/communication/log/LogUtil.js').LogUtil;
+
+//not plain js import { StringUtil } 
+const StringUtil: typeof import('../../../../../logic/string/StringUtil.js').StringUtil = globalThis.org.allbinary.logic.string.StringUtil;
+type StringUtil<T = any, U = any> = import('../../../../../logic/string/StringUtil.js').StringUtil;
+
+//not plain js import { CommonStrings } 
+const CommonStrings: typeof import('../../../../../string/CommonStrings.js').CommonStrings = globalThis.org.allbinary.string.CommonStrings;
+type CommonStrings<T = any, U = any> = import('../../../../../string/CommonStrings.js').CommonStrings;
+
+import { Dimension } from '../../../../../../../java/awt/Dimension.js';
+//not GWT import const Dimension
+
+import { GridLayout } from '../../../../../../../java/awt/GridLayout.js';
+//not GWT import const GridLayout
+
+import { Insets } from '../../../../../../../java/awt/Insets.js';
+//not GWT import const Insets
+
+import { ActionEvent } from '../../../../../../../java/awt/event/ActionEvent.js';
+//not GWT import const ActionEvent
+
+import { ActionListener } from '../../../../../../../java/awt/event/ActionListener.js';
+//not GWT import const ActionListener
+
+import { BorderFactory } from '../../../../../../../javax/swing/BorderFactory.js';
+//not GWT import const BorderFactory
+
+import { ButtonGroup } from '../../../../../../../javax/swing/ButtonGroup.js';
+//not GWT import const ButtonGroup
+
+import { GroupLayout } from '../../../../../../../javax/swing/GroupLayout.js';
+//not GWT import const GroupLayout
+
+import { JButton } from '../../../../../../../javax/swing/JButton.js';
+//not GWT import const JButton
+
+import { JCheckBox } from '../../../../../../../javax/swing/JCheckBox.js';
+//not GWT import const JCheckBox
+
+import { JDialog } from '../../../../../../../javax/swing/JDialog.js';
+//not GWT import const JDialog
+
+import { JLabel } from '../../../../../../../javax/swing/JLabel.js';
+//not GWT import const JLabel
+
+import { JList } from '../../../../../../../javax/swing/JList.js';
+//not GWT import const JList
+
+import { JPanel } from '../../../../../../../javax/swing/JPanel.js';
+//not GWT import const JPanel
+
+import { JRadioButton } from '../../../../../../../javax/swing/JRadioButton.js';
+//not GWT import const JRadioButton
+
+import { JScrollPane } from '../../../../../../../javax/swing/JScrollPane.js';
+//not GWT import const JScrollPane
+
+import { JTabbedPane } from '../../../../../../../javax/swing/JTabbedPane.js';
+//not GWT import const JTabbedPane
+
+import { JTextField } from '../../../../../../../javax/swing/JTextField.js';
+//not GWT import const JTextField
+
+import { LayoutStyle } from '../../../../../../../javax/swing/LayoutStyle.js';
+//not GWT import const LayoutStyle
+
+import { ListSelectionEvent } from '../../../../../../../javax/swing/event/ListSelectionEvent.js';
+//not GWT import const ListSelectionEvent
+
+import { ListSelectionListener } from '../../../../../../../javax/swing/event/ListSelectionListener.js';
+//not GWT import const ListSelectionListener
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+//Current folder imports from return types, extended types, and scope (deduplicated)
+import { GenericModuleConfigurationInterface } from './GenericModuleConfigurationInterface.js';
+//sameFolderImports - not GWT import - same folder const GenericModuleConfigurationInterface
+
+export class GenericModuleConfigurationJPanel extends JPanel implements GenericModuleConfigurationInterface {
+
+
+    readonly logUtil: LogUtil = LogUtil.getInstance()!;
+
+    private readonly stringUtil: StringUtil = StringUtil.getInstance()!;
+
+    private readonly commonStrings: CommonStrings = CommonStrings.getInstance()!;
+
+    private genericProfiles: GenericProfiles;
+
+    private selectedGenericProfile: GenericProfile;
+
+    public constructor(){
+
+        super();
+        this.initComponents();
+
+        this.setGenericProfiles(new GenericProfiles(GenericProfiles.DEFAULT_FILE));
+
+        this.selectFirstElement();
+
+    }
+
+
+    initComponents(){
+        this.newProfileJDialog= new JDialog();
+
+        this.okNewProfileJButton= new JButton();
+
+        this.newProfileNameJLabel= new JLabel();
+
+        this.newProfileNameJTextField= new JTextField();
+
+        this.buttonGroup2= new ButtonGroup();
+
+        this.genericJTabbedPane= new JTabbedPane();
+
+        this.genericProfilesJPanel= new JPanel();
+
+        this.genericProfilesJScrollPane= new JScrollPane();
+
+        this.genericProfilesJList= new JList();
+
+        this.newProfileJButton= new JButton();
+
+        this.deleteProfileJButton= new JButton();
+
+        this.jPanel1= new JPanel();
+
+        this.screenCaptureJRadioButton= new JRadioButton();
+
+        this.jLabel1= new JLabel();
+
+        this.jLabel2= new JLabel();
+
+        this.savedCaptureJRadioButton= new JRadioButton();
+
+        this.captureMotionAnalysisJCheckBox= new JCheckBox();
+
+        this.captureComparisonJCheckBox= new JCheckBox();
+
+        this.jLabel3= new JLabel();
+
+        this.blankGenericProfileActionsJPanel= new JPanel();
+
+        this.newProfileJDialog!.setMinimumSize(new Dimension(250, 150));
+
+        this.newProfileJDialog!.setResizable(false);
+
+        this.okNewProfileJButton!.setText("Ok");
+
+        this.okNewProfileJButton!.addActionListener(new class extends ActionListener {
+
+                public actionPerformed(evt: ActionEvent){
+                    okNewProfileJButtonActionPerformed(evt);
+
+                }
+
+            }());
+
+        this.newProfileNameJLabel!.setText("New Profile Name");
+
+
+        let newProfileJDialogLayout: GroupLayout = new GroupLayout(this.newProfileJDialog!.getContentPane());;
+
+        this.newProfileJDialog!.getContentPane()!.setLayout(newProfileJDialogLayout);
+
+        newProfileJDialogLayout!.setHorizontalGroup(newProfileJDialogLayout!.createParallelGroup(GroupLayout.Alignment.LEADING)!.addGroup(newProfileJDialogLayout!.createSequentialGroup()!.addGroup(newProfileJDialogLayout!.createParallelGroup(GroupLayout.Alignment.LEADING)!.addGroup(newProfileJDialogLayout!.createSequentialGroup()!.addGap(80, 80, 80)!.addComponent(this.newProfileNameJLabel))!.addGroup(newProfileJDialogLayout!.createSequentialGroup()!.addGap(30, 30, 30)!.addComponent(this.newProfileNameJTextField, GroupLayout.PREFERRED_SIZE, 180, GroupLayout.PREFERRED_SIZE))!.addGroup(newProfileJDialogLayout!.createSequentialGroup()!.addGap(100, 100, 100)!.addComponent(this.okNewProfileJButton)))!.addContainerGap(35, Short.MAX_VALUE)));
+
+        newProfileJDialogLayout!.setVerticalGroup(newProfileJDialogLayout!.createParallelGroup(GroupLayout.Alignment.LEADING)!.addGroup(newProfileJDialogLayout!.createSequentialGroup()!.addGap(10, 10, 10)!.addComponent(this.newProfileNameJLabel)!.addGap(16, 16, 16)!.addComponent(this.newProfileNameJTextField, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)!.addGap(20, 20, 20)!.addComponent(this.okNewProfileJButton)));
+
+        setLayout(new GridLayout(1, 0));
+
+        setMinimumSize(new Dimension(400, 300));
+
+        setPreferredSize(new Dimension(700, 700));
+
+        this.genericJTabbedPane!.setToolTipText(this.stringUtil!.EMPTY_STRING);
+
+        this.genericJTabbedPane!.setMinimumSize(new Dimension(800, 600));
+
+        this.genericProfilesJPanel!.setMinimumSize(new Dimension(400, 300));
+
+        this.genericProfilesJPanel!.setPreferredSize(new Dimension(0, 0));
+
+        this.genericProfilesJList!.addListSelectionListener(new class extends ListSelectionListener {
+
+                public valueChanged(evt: ListSelectionEvent){
+                    genericProfilesJListValueChanged(evt);
+
+                }
+
+            }());
+
+        this.genericProfilesJScrollPane!.setViewportView(this.genericProfilesJList);
+
+        this.newProfileJButton!.setText("New");
+
+        this.newProfileJButton!.setToolTipText("Creates a new profile");
+
+        this.newProfileJButton!.addActionListener(new class extends ActionListener {
+
+                public actionPerformed(evt: ActionEvent){
+                    newProfileJButtonActionPerformed(evt);
+
+                }
+
+            }());
+
+        this.deleteProfileJButton!.setText("Delete");
+
+        this.deleteProfileJButton!.setToolTipText("Deletes the selected profile");
+
+        this.deleteProfileJButton!.addActionListener(new class extends ActionListener {
+
+                public actionPerformed(evt: ActionEvent){
+                    deleteProfileJButtonActionPerformed(evt);
+
+                }
+
+            }());
+
+        this.jPanel1!.setPreferredSize(new Dimension(1000, 100));
+
+        this.screenCaptureJRadioButton!.setText("Screen Captures");
+
+        this.screenCaptureJRadioButton!.setToolTipText("Records the screen into memory for logical processing");
+
+        this.screenCaptureJRadioButton!.setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 0));
+
+        this.screenCaptureJRadioButton!.setMargin(new Insets(0, 0, 0, 0));
+
+        this.screenCaptureJRadioButton!.addActionListener(new class extends ActionListener {
+
+                public actionPerformed(evt: ActionEvent){
+                    screenCaptureJRadioButtonActionPerformed(evt);
+
+                }
+
+            }());
+
+        this.jLabel1!.setText("Profile Options");
+
+        this.jLabel2!.setText("Process From:");
+
+        this.savedCaptureJRadioButton!.setText("Saved Images");
+
+        this.savedCaptureJRadioButton!.setToolTipText("Loads images from files for logical processing.  Usually for debugging your profile actions");
+
+        this.savedCaptureJRadioButton!.setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 0));
+
+        this.savedCaptureJRadioButton!.setMargin(new Insets(0, 0, 0, 0));
+
+        this.savedCaptureJRadioButton!.addActionListener(new class extends ActionListener {
+
+                public actionPerformed(evt: ActionEvent){
+                    savedCaptureJRadioButtonActionPerformed(evt);
+
+                }
+
+            }());
+
+        this.captureMotionAnalysisJCheckBox!.setText("Motion Analysis");
+
+        this.captureMotionAnalysisJCheckBox!.setToolTipText("Uses image comparison and contraints to locate moving objects");
+
+        this.captureMotionAnalysisJCheckBox!.setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 0));
+
+        this.captureMotionAnalysisJCheckBox!.setMargin(new Insets(0, 0, 0, 0));
+
+        this.captureMotionAnalysisJCheckBox!.addActionListener(new class extends ActionListener {
+
+                public actionPerformed(evt: ActionEvent){
+                    captureMotionAnalysisJCheckBoxActionPerformed(evt);
+
+                }
+
+            }());
+
+        this.captureComparisonJCheckBox!.setText("Comparison");
+
+        this.captureComparisonJCheckBox!.setToolTipText("Compares the last two input images for multi image logic");
+
+        this.captureComparisonJCheckBox!.setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 0));
+
+        this.captureComparisonJCheckBox!.setMargin(new Insets(0, 0, 0, 0));
+
+        this.captureComparisonJCheckBox!.addActionListener(new class extends ActionListener {
+
+                public actionPerformed(evt: ActionEvent){
+                    captureComparisonJCheckBoxActionPerformed(evt);
+
+                }
+
+            }());
+
+        this.jLabel3!.setText("Image Processing:");
+
+        this.jLabel3!.setToolTipText("Turns on/off various extended image processing");
+
+
+        let jPanel1Layout: GroupLayout = new GroupLayout(this.jPanel1);;
+
+        this.jPanel1!.setLayout(jPanel1Layout);
+
+        jPanel1Layout!.setHorizontalGroup(jPanel1Layout!.createParallelGroup(GroupLayout.Alignment.LEADING)!.addGroup(jPanel1Layout!.createSequentialGroup()!.addGroup(jPanel1Layout!.createParallelGroup(GroupLayout.Alignment.LEADING)!.addComponent(this.screenCaptureJRadioButton)!.addComponent(this.jLabel1)!.addComponent(this.jLabel2)!.addComponent(this.savedCaptureJRadioButton)!.addComponent(this.captureMotionAnalysisJCheckBox)!.addComponent(this.captureComparisonJCheckBox)!.addComponent(this.jLabel3))!.addContainerGap(22, Short.MAX_VALUE)));
+
+        jPanel1Layout!.setVerticalGroup(jPanel1Layout!.createParallelGroup(GroupLayout.Alignment.LEADING)!.addGroup(jPanel1Layout!.createSequentialGroup()!.addComponent(this.jLabel1)!.addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)!.addComponent(this.jLabel2)!.addGap(7, 7, 7)!.addComponent(this.screenCaptureJRadioButton)!.addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)!.addComponent(this.savedCaptureJRadioButton)!.addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)!.addComponent(this.jLabel3)!.addGap(7, 7, 7)!.addComponent(this.captureComparisonJCheckBox)!.addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)!.addComponent(this.captureMotionAnalysisJCheckBox)!.addContainerGap(106, Short.MAX_VALUE)));
+
+
+        let genericProfilesJPanelLayout: GroupLayout = new GroupLayout(this.genericProfilesJPanel);;
+
+        this.genericProfilesJPanel!.setLayout(genericProfilesJPanelLayout);
+
+        genericProfilesJPanelLayout!.setHorizontalGroup(genericProfilesJPanelLayout!.createParallelGroup(GroupLayout.Alignment.LEADING)!.addGroup(genericProfilesJPanelLayout!.createSequentialGroup()!.addGroup(genericProfilesJPanelLayout!.createParallelGroup(GroupLayout.Alignment.LEADING)!.addGroup(genericProfilesJPanelLayout!.createSequentialGroup()!.addComponent(this.newProfileJButton)!.addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)!.addComponent(this.deleteProfileJButton))!.addGroup(genericProfilesJPanelLayout!.createSequentialGroup()!.addComponent(this.genericProfilesJScrollPane, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)!.addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)!.addComponent(this.jPanel1, GroupLayout.DEFAULT_SIZE, 119, Short.MAX_VALUE)))!.addContainerGap()));
+
+        genericProfilesJPanelLayout!.setVerticalGroup(genericProfilesJPanelLayout!.createParallelGroup(GroupLayout.Alignment.LEADING)!.addGroup(genericProfilesJPanelLayout!.createSequentialGroup()!.addGroup(genericProfilesJPanelLayout!.createParallelGroup(GroupLayout.Alignment.BASELINE)!.addComponent(this.newProfileJButton)!.addComponent(this.deleteProfileJButton))!.addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)!.addGroup(genericProfilesJPanelLayout!.createParallelGroup(GroupLayout.Alignment.LEADING)!.addComponent(this.jPanel1, GroupLayout.DEFAULT_SIZE, 246, Short.MAX_VALUE)!.addComponent(this.genericProfilesJScrollPane, GroupLayout.DEFAULT_SIZE, 246, Short.MAX_VALUE))));
+
+        this.genericJTabbedPane!.addTab("Profiles", this.genericProfilesJPanel);
+
+
+        let blankGenericProfileActionsJPanelLayout: GroupLayout = new GroupLayout(this.blankGenericProfileActionsJPanel);;
+
+        this.blankGenericProfileActionsJPanel!.setLayout(blankGenericProfileActionsJPanelLayout);
+
+        blankGenericProfileActionsJPanelLayout!.setHorizontalGroup(blankGenericProfileActionsJPanelLayout!.createParallelGroup(GroupLayout.Alignment.LEADING)!.addGap(0, 395, Short.MAX_VALUE));
+
+        blankGenericProfileActionsJPanelLayout!.setVerticalGroup(blankGenericProfileActionsJPanelLayout!.createParallelGroup(GroupLayout.Alignment.LEADING)!.addGap(0, 275, Short.MAX_VALUE));
+
+        this.genericJTabbedPane!.addTab("Actions", this.blankGenericProfileActionsJPanel);
+
+        add(this.genericJTabbedPane);
+
+    }
+
+
+    savedCaptureJRadioButtonActionPerformed(evt: ActionEvent){
+
+        try { 
+            if(this.savedCaptureJRadioButton!.isSelected()) {
+                this.logUtil!.putF("Selected", this, "savedCaptureJRadioButtonActionPerformed");
+
+                this.getSelectedGenericProfile()!.add(GenericProfileDataWorkerType.SAVED_CAPTURE);
+
+                this.getSelectedGenericProfile()!.remove(GenericProfileDataWorkerType.SCREEN_CAPTURE);
+
+                this.screenCaptureJRadioButton!.setSelected(false);
+
+                this.getGenericProfiles()!.save();
+
+
+            }
+
+        }
+        catch (caught: any) {
+            {
+                const e = caught;
+
+                this.logUtil!.put(this.commonStrings!.EXCEPTION, this, "savedCaptureJRadioButtonActionPerformed", e);
+
+
+            }
+        }
+
+    }
+
+
+    screenCaptureJRadioButtonActionPerformed(evt: ActionEvent){
+
+        try { 
+            if(this.screenCaptureJRadioButton!.isSelected()) {
+                this.logUtil!.putF("Selected", this, "screenCaptureJRadioButtonActionPerformed");
+
+                this.getSelectedGenericProfile()!.add(GenericProfileDataWorkerType.SCREEN_CAPTURE);
+
+                this.getSelectedGenericProfile()!.remove(GenericProfileDataWorkerType.SAVED_CAPTURE);
+
+                this.savedCaptureJRadioButton!.setSelected(false);
+
+                this.getGenericProfiles()!.save();
+
+
+            }
+
+        }
+        catch (caught: any) {
+            {
+                const e = caught;
+
+                this.logUtil!.put(this.commonStrings!.EXCEPTION, this, "screenCaptureJRadioButtonActionPerformed", e);
+
+
+            }
+        }
+
+    }
+
+
+    captureMotionAnalysisJCheckBoxActionPerformed(evt: ActionEvent){
+
+        try { 
+            if(this.captureMotionAnalysisJCheckBox!.isSelected()) {
+                this.getSelectedGenericProfile()!.add(GenericProfileDataWorkerType.MOTION);
+
+
+            }
+
+            else {
+                this.getSelectedGenericProfile()!.remove(GenericProfileDataWorkerType.MOTION);
+
+
+            }
+
+            this.getGenericProfiles()!.save();
+
+        }
+        catch (caught: any) {
+            {
+                const e = caught;
+
+                this.logUtil!.put(this.commonStrings!.EXCEPTION, this, "captureComparisonJCheckBoxActionPerformed", e);
+
+
+            }
+        }
+
+    }
+
+
+    captureComparisonJCheckBoxActionPerformed(evt: ActionEvent){
+
+        try { 
+            if(this.captureComparisonJCheckBox!.isSelected()) {
+                this.getSelectedGenericProfile()!.add(GenericProfileDataWorkerType.COMPARISON);
+
+
+            }
+
+            else {
+                this.getSelectedGenericProfile()!.remove(GenericProfileDataWorkerType.COMPARISON);
+
+
+            }
+
+            this.getGenericProfiles()!.save();
+
+        }
+        catch (caught: any) {
+            {
+                const e = caught;
+
+                this.logUtil!.put(this.commonStrings!.EXCEPTION, this, "captureComparisonJCheckBoxActionPerformed", e);
+
+
+            }
+        }
+
+    }
+
+
+    //@Throws(Exception.constructor)
+
+    updateProfileUI(profileNameString: string){
+        this.getBlankGenericProfileActionsJPanel()!.removeAll();
+
+
+        if(profileNameString != 
+            null
+        ) {
+
+            let genericProfileActionsJPanel: GenericProfileActionsJPanel = new GenericProfileActionsJPanel();;
+
+            this.setSelectedGenericProfile(this.getGenericProfiles()!.get(profileNameString));
+
+            this.getSelectedGenericProfile()!.setGenericProfileActions(new GenericProfileActions(genericProfileActionsJPanel, profileNameString));
+
+            genericProfileActionsJPanel!.setGenericProfileActions(this.getSelectedGenericProfile()!.getGenericProfileActions());
+
+            genericProfileActionsJPanel!.selectFirstElement();
+
+
+            let layout: GroupLayout = this.getBlankGenericProfileActionsJPanel()!.getLayout() as GroupLayout;;
+
+            layout.setHorizontalGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING)!.addGap(0, 395, Short.MAX_VALUE)!.addComponent(genericProfileActionsJPanel, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE));
+
+            layout.setVerticalGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING)!.addGap(0, 256, Short.MAX_VALUE)!.addComponent(genericProfileActionsJPanel, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE));
+
+            this.updateProfileOptions();
+
+            this.logUtil!.putF("Setting Configuration Profile JPanel", this, "updateProfileUI");
+
+
+        }
+
+        else {
+            this.logUtil!.putF("Null Configuration Profile", this, "updateProfileUI");
+
+
+        }
+
+    }
+
+
+    //@Throws(Exception.constructor)
+
+    selectFirstElement(){
+        this.genericProfilesJList!.setModel(this.getGenericProfiles()!.getDefaultListModelHelper()!.getListModel());
+
+
+        if(this.genericProfilesJList!.getModel()!.getSize() > 0) {
+            this.genericProfilesJList!.setSelectedValue(this.genericProfilesJList!.getModel()!.getElementAt(0), true);
+
+            this.updateProfileUI(this.genericProfilesJList!.getModel()!.getElementAt(0) as string);
+
+
+        }
+
+    }
+
+
+    //@Throws(Exception.constructor)
+
+    updateProfileOptions(){
+        this.logUtil!.putF(this.commonStrings!.START, this, "updateProfileOptions");
+
+
+        let genericProfile: GenericProfile = this.getSelectedGenericProfile()!;;
+
+
+        let vector: BasicArrayList = genericProfile!.getGenericProfileDataWorkerTypeVector()!;;
+
+        this.screenCaptureJRadioButton!.setSelected(false);
+
+        this.savedCaptureJRadioButton!.setSelected(false);
+
+        this.captureComparisonJCheckBox!.setSelected(false);
+
+        this.captureMotionAnalysisJCheckBox!.setSelected(false);
+
+
+        let size: number = vector.size()!;;
+
+
+
+
+
+        for (
+            let index: number = 0;index < size; index++) {
+
+            let genericProfileDataWorkerType: GenericProfileDataWorkerType = vector.get(index) as GenericProfileDataWorkerType;;
+
+            this.logUtil!.putF(genericProfile!.getName() + " has GenericProfileDataWorkerType: " + genericProfileDataWorkerType!.toString(), this, "updateProfileOptions");
+
+
+            if(genericProfileDataWorkerType == GenericProfileDataWorkerType.SCREEN_CAPTURE) {
+                this.logUtil!.putF("Screen Capture Selected", this, "updateProfileOptions");
+
+                this.screenCaptureJRadioButton!.setSelected(true);
+
+
+            }
+
+            else  if(genericProfileDataWorkerType == GenericProfileDataWorkerType.SAVED_CAPTURE) {
+                this.logUtil!.putF("Saved Capture Selected", this, "updateProfileOptions");
+
+                this.savedCaptureJRadioButton!.setSelected(true);
+
+
+            }
+
+            else  if(genericProfileDataWorkerType == GenericProfileDataWorkerType.COMPARISON) {
+                this.logUtil!.putF("Checking Comparison Box", this, "updateProfileOptions");
+
+                this.captureComparisonJCheckBox!.setSelected(true);
+
+
+            }
+
+            else  if(genericProfileDataWorkerType == GenericProfileDataWorkerType.MOTION) {
+                this.logUtil!.putF("Checking Motion Box", this, "updateProfileOptions");
+
+                this.captureMotionAnalysisJCheckBox!.setSelected(true);
+
+
+            }
+
+        }
+
+
+        if(!this.screenCaptureJRadioButton!.isSelected() && !this.savedCaptureJRadioButton!.isSelected()) {
+            this.screenCaptureJRadioButton!.setSelected(true);
+
+            this.getSelectedGenericProfile()!.add(GenericProfileDataWorkerType.SCREEN_CAPTURE);
+
+
+        }
+
+        this.logUtil!.putF(this.commonStrings!.END, this, "updateProfileOptions");
+
+    }
+
+
+    public getBlankGenericProfileActionsJPanel(): JPanel{
+
+
+
+        //if statement needs to be on the same line and ternary does not work the same way.
+        return this.blankGenericProfileActionsJPanel;
+
+    }
+
+
+    public setBlankGenericProfileActionsJPanel(blankGenericProfileActionsJPanel: JPanel){
+        this.blankGenericProfileActionsJPanel= blankGenericProfileActionsJPanel;
+
+    }
+
+
+    getGenericProfiles(): GenericProfiles{
+
+
+
+        //if statement needs to be on the same line and ternary does not work the same way.
+        return this.genericProfiles;
+
+    }
+
+
+    setGenericProfiles(genericProfiles: GenericProfiles){
+        this.genericProfiles= genericProfiles;
+
+    }
+
+
+    public getSelectedGenericProfile(): GenericProfile{
+
+
+
+        //if statement needs to be on the same line and ternary does not work the same way.
+        return this.selectedGenericProfile;
+
+    }
+
+
+    public setSelectedGenericProfile(selectedGenericProfile: GenericProfile){
+        this.selectedGenericProfile= selectedGenericProfile;
+
+    }
+
+
+    genericProfilesJListValueChanged(evt: ListSelectionEvent){
+
+        try { 
+            let profileNameString: string = this.genericProfilesJList!.getSelectedValue() as string;;
+
+            this.updateProfileUI(profileNameString);
+
+        }
+        catch (caught: any) {
+            {
+                const e = caught;
+
+                this.logUtil!.put(this.commonStrings!.EXCEPTION, this, "genericProfilesJListValueChanged", e);
+
+
+            }
+        }
+
+    }
+
+
+    deleteProfileJButtonActionPerformed(evt: ActionEvent){
+
+        try { 
+            let anyType: any[] = this.genericProfilesJList!.getSelectedValues()!;;
+
+
+
+
+
+            for (
+                let index: number = 0;index < anyType!.length; index++) {
+
+                let nextSelectedValueString: string = anyType[index]! as string;;
+
+                this.getGenericProfiles()!.remove(nextSelectedValueString);
+
+            }
+
+            this.selectFirstElement();
+
+        }
+        catch (caught: any) {
+            {
+                const e = caught;
+
+                this.logUtil!.put(this.commonStrings!.EXCEPTION, this, "deleteProfileJButtonActionPerformed", e);
+
+
+            }
+        }
+
+    }
+
+
+    okNewProfileJButtonActionPerformed(evt: ActionEvent){
+
+        try { 
+            let newProfileName: string = this.newProfileNameJTextField!.getText()!;;
+
+            this.getGenericProfiles()!.add(newProfileName);
+
+            this.genericProfilesJList!.setModel(this.getGenericProfiles()!.getDefaultListModelHelper()!.getListModel());
+
+            this.genericProfilesJList!.setSelectedValue(newProfileName, true);
+
+            this.newProfileJDialog!.setVisible(false);
+
+            this.updateProfileUI(newProfileName);
+
+        }
+        catch (caught: any) {
+            {
+                const e = caught;
+
+                this.logUtil!.put(this.commonStrings!.EXCEPTION, this, "okNewProfileJButtonActionPerformed", e);
+
+
+            }
+        }
+
+    }
+
+
+    newProfileJButtonActionPerformed(evt: ActionEvent){
+        this.newProfileJDialog!.setVisible(true);
+
+    }
+
+
+    private blankGenericProfileActionsJPanel: JPanel;
+
+    private buttonGroup2: ButtonGroup;
+
+    private captureComparisonJCheckBox: JCheckBox;
+
+    private captureMotionAnalysisJCheckBox: JCheckBox;
+
+    private deleteProfileJButton: JButton;
+
+    private genericJTabbedPane: JTabbedPane;
+
+    private genericProfilesJList: JList;
+
+    private genericProfilesJPanel: JPanel;
+
+    private genericProfilesJScrollPane: JScrollPane;
+
+    private jLabel1: JLabel;
+
+    private jLabel2: JLabel;
+
+    private jLabel3: JLabel;
+
+    private jPanel1: JPanel;
+
+    private newProfileJButton: JButton;
+
+    private newProfileJDialog: JDialog;
+
+    private newProfileNameJLabel: JLabel;
+
+    private newProfileNameJTextField: JTextField;
+
+    private okNewProfileJButton: JButton;
+
+    private savedCaptureJRadioButton: JRadioButton;
+
+    private screenCaptureJRadioButton: JRadioButton;
+
+}
+

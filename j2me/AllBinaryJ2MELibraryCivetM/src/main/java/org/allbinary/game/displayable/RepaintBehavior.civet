@@ -1,0 +1,122 @@
+"civet esCompat"
+
+/*
+                *  
+                *  AllBinary Open License Version 1 
+                *  Copyright (c) 2022 AllBinary 
+                *   
+                *  By agreeing to this license you and any business entity you represent are 
+                *  legally bound to the AllBinary Open License Version 1 legal agreement. 
+                *   
+                *  You may obtain the AllBinary Open License Version 1 legal agreement from 
+                *  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+                *   
+                *  Created By: Travis Berthelot    
+        */
+
+/* Generated Code Do Not Modify */
+
+
+
+
+import { Object } from '../../../../java/lang/Object.js';
+
+import { Thread } from '../../../../java/lang/Thread.js';
+
+import { Canvas } from '../../../../javax/microedition/lcdui/Canvas.js';
+//not GWT import const Canvas
+
+import { Features } from '../../../../org/allbinary/game/configuration/feature/Features.js';
+//not GWT import const Features
+
+import { DisplayInfoSingleton } from '../../../../org/allbinary/graphics/displayable/DisplayInfoSingleton.js';
+//not GWT import const DisplayInfoSingleton
+
+import { OpenGLFeatureFactory } from '../../../../org/allbinary/graphics/opengles/OpenGLFeatureFactory.js';
+//not GWT import const OpenGLFeatureFactory
+
+//not plain js import { LogUtil } 
+const LogUtil: typeof import('../../logic/communication/log/LogUtil.js').LogUtil = globalThis.org.allbinary.logic.communication.log.LogUtil;
+type LogUtil<T = any, U = any> = import('../../logic/communication/log/LogUtil.js').LogUtil;
+
+//not plain js import { CommonStrings } 
+const CommonStrings: typeof import('../../string/CommonStrings.js').CommonStrings = globalThis.org.allbinary.string.CommonStrings;
+type CommonStrings<T = any, U = any> = import('../../string/CommonStrings.js').CommonStrings;
+
+//not plain js import { NullRunnable } 
+const NullRunnable: typeof import('../../thread/NullRunnable.js').NullRunnable = globalThis.org.allbinary.thread.NullRunnable;
+type NullRunnable<T = any, U = any> = import('../../thread/NullRunnable.js').NullRunnable;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+//Current folder imports from return types, extended types, and scope (deduplicated)
+import { RepaintRunnable } from './RepaintRunnable.js';
+//sameFolderImports - not GWT import - same folder const RepaintRunnable
+
+export class RepaintBehavior
+    extends Object {
+
+
+    private static readonly instance: RepaintBehavior = new RepaintBehavior();
+
+    public static getInstance(): RepaintBehavior{
+
+
+
+        //if statement needs to be on the same line and ternary does not work the same way.
+        return RepaintBehavior.instance;
+
+    }
+
+
+    readonly logUtil: LogUtil = LogUtil.getInstance()!;
+
+    public repaint(canvas: Canvas){
+    }
+
+
+    private readonly NAME: string = "RepaintBehavior";
+
+    public onChangeRepaint(canvas: Canvas){
+
+        let features: Features = Features.getInstance()!;;
+
+
+        let openGLFeatureFactory: OpenGLFeatureFactory = OpenGLFeatureFactory.getInstance()!;;
+
+
+        if(features.isFeature(openGLFeatureFactory!.OPENGL)) {
+            DisplayInfoSingleton.getInstance()!.process();
+
+
+        }
+
+        else {
+
+            let thread: Thread = new Thread(new RepaintRunnable(canvas), this.NAME);;
+
+            thread.start();
+
+
+        }
+
+    }
+
+
+}
+

@@ -1,0 +1,244 @@
+"civet esCompat"
+
+/*
+                * 
+                *  AllBinary Open License Version 1
+                *  Copyright (c) 2011 AllBinary
+                *  
+                *  By agreeing to this license you and any business entity you represent are
+                *  legally bound to the AllBinary Open License Version 1 legal agreement.
+                *  
+                *  You may obtain the AllBinary Open License Version 1 legal agreement from
+                *  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+                *  
+                *  Created By: Travis Berthelot  
+        */
+
+/* Generated Code Do Not Modify */
+
+
+
+
+import { Object } from '../../../../../../../../../java/lang/Object.js';
+
+import { Exception } from '../../../../../../../../../java/lang/Exception.js';
+
+import { Long } from '../../../../../../../../../java/lang/Long.js';
+
+import { HashMap } from '../../../../../../../../../java/util/HashMap.js';
+//not GWT import const HashMap
+
+//not plain js import { BasicArrayList } 
+const BasicArrayList: typeof import('../../../../../../../util/BasicArrayList.js').BasicArrayList = globalThis.org.allbinary.util.BasicArrayList;
+type BasicArrayList<T = any, U = any> = import('../../../../../../../util/BasicArrayList.js').BasicArrayList;
+
+//not plain js import { BasicArrayListD } 
+const BasicArrayListD: typeof import('../../../../../../../util/BasicArrayListD.js').BasicArrayListD = globalThis.org.allbinary.util.BasicArrayListD;
+type BasicArrayListD<T = any, U = any> = import('../../../../../../../util/BasicArrayListD.js').BasicArrayListD;
+
+import { StoreFrontInterface } from '../../../../../../../../../org/allbinary/business/context/modules/storefront/StoreFrontInterface.js';
+//not GWT import const StoreFrontInterface
+
+import { OrderHistoryInterface } from '../../../../../../../../../org/allbinary/business/user/commerce/inventory/order/OrderHistoryInterface.js';
+//not GWT import const OrderHistoryInterface
+
+import { Money } from '../../../../../../../../../org/allbinary/business/user/commerce/money/Money.js';
+//not GWT import const Money
+
+import { OrderHistoryEntityFactory } from '../../../../../../../../../org/allbinary/data/tables/user/commerce/inventory/order/OrderHistoryEntityFactory.js';
+//not GWT import const OrderHistoryEntityFactory
+
+import { OrderHistoryEntityInterface } from '../../../../../../../../../org/allbinary/data/tables/user/commerce/inventory/order/OrderHistoryEntityInterface.js';
+//not GWT import const OrderHistoryEntityInterface
+
+//not plain js import { StdUtil } 
+const StdUtil: typeof import('../../../../../../../logic/StdUtil.js').StdUtil = globalThis.org.allbinary.logic.StdUtil;
+type StdUtil<T = any, U = any> = import('../../../../../../../logic/StdUtil.js').StdUtil;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+//Current folder imports from return types, extended types, and scope (deduplicated)
+import { StoreFrontOrdersHistoryStatisticsInterface } from './StoreFrontOrdersHistoryStatisticsInterface.js';
+//sameFolderImports - not GWT import - same folder const StoreFrontOrdersHistoryStatisticsInterface
+import { StoreFrontOrdersHistoryStatisticsData } from './StoreFrontOrdersHistoryStatisticsData.js';
+//sameFolderImports - not GWT import - same folder const StoreFrontOrdersHistoryStatisticsData
+
+export class StoreFrontOrdersHistoryStatistics
+    extends Object
+    implements StoreFrontOrdersHistoryStatisticsInterface {
+
+
+    private numberOfOrdersLong: Long;
+
+    private subTotalMoney: Money;
+
+    private shippingCostMoney: Money;
+
+    private taxesMoney: Money;
+
+    private totalMoney: Money;
+
+    public constructor(storeFrontInterface: StoreFrontInterface){
+
+        super();
+        this.subTotalMoney= new Money();
+
+        this.shippingCostMoney= new Money();
+
+        this.taxesMoney= new Money();
+
+        this.totalMoney= new Money();
+
+
+        let orderHistoryEntityInterface: OrderHistoryEntityInterface = OrderHistoryEntityFactory.getInstance()!;;
+
+
+        let orderHistoryInterfaceVector: BasicArrayList = orderHistoryEntityInterface!.getStoreOrders(storeFrontInterface)!;;
+
+
+        let numberOfOrders: number = 0;;
+
+
+        let orderHistoryInterface: OrderHistoryInterface;;
+
+
+        let size: number = orderHistoryInterfaceVector!.size()!;;
+
+
+
+
+
+        for (
+            let index: number = 0;index < size; index++) {
+            orderHistoryInterface= orderHistoryInterfaceVector!.get(index) as OrderHistoryInterface;
+
+            numberOfOrders= numberOfOrders + 1;
+
+            this.subTotalMoney!.add(orderHistoryInterface!.getSubTotal());
+
+            this.shippingCostMoney!.add(orderHistoryInterface!.getShippingCost());
+
+            this.taxesMoney!.add(orderHistoryInterface!.getTaxes());
+
+            this.totalMoney!.add(orderHistoryInterface!.getTotal());
+
+        }
+
+        this.numberOfOrdersLong= new Long(numberOfOrders);
+
+    }
+
+
+    public getNumberOfOrders(): Long{
+
+
+
+        //if statement needs to be on the same line and ternary does not work the same way.
+        return this.numberOfOrdersLong;
+
+    }
+
+
+    public getSubTotal(): Money{
+
+
+
+        //if statement needs to be on the same line and ternary does not work the same way.
+        return this.subTotalMoney;
+
+    }
+
+
+    public getShippingCost(): Money{
+
+
+
+        //if statement needs to be on the same line and ternary does not work the same way.
+        return this.shippingCostMoney;
+
+    }
+
+
+    public getTaxes(): Money{
+
+
+
+        //if statement needs to be on the same line and ternary does not work the same way.
+        return this.taxesMoney;
+
+    }
+
+
+    public getTotal(): Money{
+
+
+
+        //if statement needs to be on the same line and ternary does not work the same way.
+        return this.totalMoney;
+
+    }
+
+
+    public toHashMap(): HashMap<any, any>{
+
+        let hashMap: HashMap<any, any> = StdUtil.getInstance()!.createHashMap()!;;
+
+
+        let storeFrontOrdersHistoryStatisticsData: StoreFrontOrdersHistoryStatisticsData = StoreFrontOrdersHistoryStatisticsData.getInstance()!;;
+
+        hashMap!.put(storeFrontOrdersHistoryStatisticsData!.NUMBEROFORDERS, this.getNumberOfOrders()!.toString());
+
+        hashMap!.put(storeFrontOrdersHistoryStatisticsData!.SUBTOTAL, this.getSubTotal()!.toString());
+
+        hashMap!.put(storeFrontOrdersHistoryStatisticsData!.SHIPPINGCOST, this.getShippingCost()!.toString());
+
+        hashMap!.put(storeFrontOrdersHistoryStatisticsData!.TAXES, this.getTaxes()!.toString());
+
+        hashMap!.put(storeFrontOrdersHistoryStatisticsData!.TOTAL, this.getTotal()!.toString());
+
+
+
+
+        //if statement needs to be on the same line and ternary does not work the same way.
+        return hashMap;
+
+    }
+
+
+    public toVector(): BasicArrayList{
+
+
+
+        //if statement needs to be on the same line and ternary does not work the same way.
+        return null;
+
+    }
+
+
+    public getKey(): any{
+
+
+
+        //if statement needs to be on the same line and ternary does not work the same way.
+        return null;
+
+    }
+
+
+}
+

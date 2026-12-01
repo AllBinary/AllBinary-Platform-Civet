@@ -1,0 +1,104 @@
+"civet esCompat"
+
+/*
+                * 
+                *  AllBinary Open License Version 1
+                *  Copyright (c) 2011 AllBinary
+                *  
+                *  By agreeing to this license you and any business entity you represent are
+                *  legally bound to the AllBinary Open License Version 1 legal agreement.
+                *  
+                *  You may obtain the AllBinary Open License Version 1 legal agreement from
+                *  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+                *  
+                *  Created By: Travis Berthelot  
+        */
+
+/* Generated Code Do Not Modify */
+
+
+
+
+import { Object } from '../../../../../java/lang/Object.js';
+
+//not plain js import { BasicArrayList } 
+const BasicArrayList: typeof import('../../../util/BasicArrayList.js').BasicArrayList = globalThis.org.allbinary.util.BasicArrayList;
+type BasicArrayList<T = any, U = any> = import('../../../util/BasicArrayList.js').BasicArrayList;
+
+//not plain js import { BasicArrayListD } 
+const BasicArrayListD: typeof import('../../../util/BasicArrayListD.js').BasicArrayListD = globalThis.org.allbinary.util.BasicArrayListD;
+type BasicArrayListD<T = any, U = any> = import('../../../util/BasicArrayListD.js').BasicArrayListD;
+
+//not plain js import { StdUtil } 
+const StdUtil: typeof import('../../StdUtil.js').StdUtil = globalThis.org.allbinary.logic.StdUtil;
+type StdUtil<T = any, U = any> = import('../../StdUtil.js').StdUtil;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+//Current folder imports from return types, extended types, and scope (deduplicated)
+//not plain js - same folder import { LogUtil } 
+const LogUtil: typeof import('./LogUtil.js').LogUtil = globalThis.org.allbinary.logic.communication.log.LogUtil;
+type LogUtil<T = any, U = any> = import('./LogUtil.js').LogUtil;
+//not plain js - same folder import { Log } 
+const Log: typeof import('./Log.js').Log = globalThis.org.allbinary.logic.communication.log.Log;
+type Log<T = any, U = any> = import('./Log.js').Log;
+
+export class LogBuffer
+    extends Object {
+
+
+    readonly logUtil: LogUtil = LogUtil.getInstance()!;
+
+    logEntryVector: BasicArrayList;
+
+    public constructor(){
+
+        super();
+        this.logEntryVector= new BasicArrayListD();
+
+    }
+
+
+    public add(log: Log){
+        this.logEntryVector!.add(log);
+
+    }
+
+
+    public logAll(){
+
+        let size: number = this.logEntryVector!.size()!;;
+
+
+
+
+
+        for (
+            let index: number = 0;index < size; index++) {
+
+            let log: Log = this.logEntryVector!.get(index) as Log;;
+
+            this.logUtil!.putL(log);
+
+        }
+
+    }
+
+
+}
+

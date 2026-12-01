@@ -1,0 +1,276 @@
+"civet esCompat"
+
+/*
+                * 
+                *  AllBinary Open License Version 1
+                *  Copyright (c) 2011 AllBinary
+                *  
+                *  By agreeing to this license you and any business entity you represent are
+                *  legally bound to the AllBinary Open License Version 1 legal agreement.
+                *  
+                *  You may obtain the AllBinary Open License Version 1 legal agreement from
+                *  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+                *  
+                *  Created By: Travis Berthelot  
+        */
+
+/* Generated Code Do Not Modify */
+
+
+
+
+import { Exception } from '../../../../../../../../java/lang/Exception.js';
+
+//not plain js import { BasicArrayList } 
+const BasicArrayList: typeof import('../../../../../../util/BasicArrayList.js').BasicArrayList = globalThis.org.allbinary.util.BasicArrayList;
+type BasicArrayList<T = any, U = any> = import('../../../../../../util/BasicArrayList.js').BasicArrayList;
+
+//not plain js import { BasicArrayListD } 
+const BasicArrayListD: typeof import('../../../../../../util/BasicArrayListD.js').BasicArrayListD = globalThis.org.allbinary.util.BasicArrayListD;
+type BasicArrayListD<T = any, U = any> = import('../../../../../../util/BasicArrayListD.js').BasicArrayListD;
+
+//not plain js import { BasicArrayListUtil } 
+const BasicArrayListUtil: typeof import('../../../../../../util/BasicArrayListUtil.js').BasicArrayListUtil = globalThis.org.allbinary.util.BasicArrayListUtil;
+type BasicArrayListUtil<T = any, U = any> = import('../../../../../../util/BasicArrayListUtil.js').BasicArrayListUtil;
+
+//not plain js import { CommonStrings } 
+const CommonStrings: typeof import('../../../../../../string/CommonStrings.js').CommonStrings = globalThis.org.allbinary.string.CommonStrings;
+type CommonStrings<T = any, U = any> = import('../../../../../../string/CommonStrings.js').CommonStrings;
+
+import { AllBinaryGameLayerManager } from '../../../../../../../../org/allbinary/game/layer/AllBinaryGameLayerManager.js';
+//not GWT import const AllBinaryGameLayerManager
+
+import { AllBinaryLayerManager } from '../../../../../../../../org/allbinary/layer/AllBinaryLayerManager.js';
+//not GWT import const AllBinaryLayerManager
+
+import { BasicGeographicMap } from '../../../../../../../../org/allbinary/media/graphics/geography/map/BasicGeographicMap.js';
+//not GWT import const BasicGeographicMap
+
+import { GeographicMapCellHistory } from '../../../../../../../../org/allbinary/media/graphics/geography/map/GeographicMapCellHistory.js';
+//not GWT import const GeographicMapCellHistory
+
+import { GeographicMapCellPosition } from '../../../../../../../../org/allbinary/media/graphics/geography/map/GeographicMapCellPosition.js';
+//not GWT import const GeographicMapCellPosition
+
+import { GeographicMapCellTypeFactory } from '../../../../../../../../org/allbinary/media/graphics/geography/map/GeographicMapCellTypeFactory.js';
+//not GWT import const GeographicMapCellTypeFactory
+
+import { BaseDropCellPositionGenerator } from '../../../../../../../../org/allbinary/media/graphics/geography/map/drop/BaseDropCellPositionGenerator.js';
+//not GWT import const BaseDropCellPositionGenerator
+
+import { BaseRaceTrackGeographicMap } from '../../../../../../../../org/allbinary/media/graphics/geography/map/racetrack/BaseRaceTrackGeographicMap.js';
+//not GWT import const BaseRaceTrackGeographicMap
+
+import { NullRaceTrackGeographicMap } from '../../../../../../../../org/allbinary/media/graphics/geography/map/racetrack/NullRaceTrackGeographicMap.js';
+//not GWT import const NullRaceTrackGeographicMap
+
+import { RaceTrackGeographicMapCellType } from '../../../../../../../../org/allbinary/media/graphics/geography/map/racetrack/RaceTrackGeographicMapCellType.js';
+//not GWT import const RaceTrackGeographicMapCellType
+
+import { RaceTrackGeographicMapCellTypeFactory } from '../../../../../../../../org/allbinary/media/graphics/geography/map/racetrack/RaceTrackGeographicMapCellTypeFactory.js';
+//not GWT import const RaceTrackGeographicMapCellTypeFactory
+
+import { RaceTrackGeographicMapInterface } from '../../../../../../../../org/allbinary/media/graphics/geography/map/racetrack/RaceTrackGeographicMapInterface.js';
+//not GWT import const RaceTrackGeographicMapInterface
+
+import { RaceTrackRoadsGeographicMapCellHistoryFactory } from '../../../../../../../../org/allbinary/media/graphics/geography/map/racetrack/RaceTrackRoadsGeographicMapCellHistoryFactory.js';
+//not GWT import const RaceTrackRoadsGeographicMapCellHistoryFactory
+
+import { GameTickTimeDelayHelperFactory } from '../../../../../../../../org/allbinary/time/GameTickTimeDelayHelperFactory.js';
+//not GWT import const GameTickTimeDelayHelperFactory
+
+import { TimeDelayHelper } from '../../../../../../../../org/allbinary/time/TimeDelayHelper.js';
+//not GWT import const TimeDelayHelper
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+//Current folder imports from return types, extended types, and scope (deduplicated)
+
+export class RaceTrackDropCellPositionGenerator extends BaseDropCellPositionGenerator {
+
+
+    readonly list: BasicArrayList = new BasicArrayListD();
+
+    private readonly timeDelayHelper: TimeDelayHelper;
+
+    private readonly STRAIGHTAWAY: number = 4;
+
+    raceTrackGeographicMap: RaceTrackGeographicMapInterface = NullRaceTrackGeographicMap.NULL_RACE_TRACK_GEOGRAPHIC_MAP;
+
+    raceTrackGeographicMapCellTypeFactory: GeographicMapCellTypeFactory = GeographicMapCellTypeFactory.getInstance()!;
+
+    protected constructor(){
+
+        super();
+        this.timeDelayHelper= new TimeDelayHelper(10000);
+
+    }
+
+
+    init(){
+        this.list.clear();
+
+    }
+
+
+    //@Throws(Exception.constructor)
+
+    public isDropAllowedAt(geographicMapCellPosition: GeographicMapCellPosition): boolean{
+
+        let raceTrackGeographicMapCellType: RaceTrackGeographicMapCellType = this.raceTrackGeographicMap!.getCellTypeAt(geographicMapCellPosition) as RaceTrackGeographicMapCellType;;
+
+
+        let raceTrackGeographicMapCellTypeFactory: RaceTrackGeographicMapCellTypeFactory = this.raceTrackGeographicMapCellTypeFactory as RaceTrackGeographicMapCellTypeFactory;;
+
+
+        if(raceTrackGeographicMapCellType == raceTrackGeographicMapCellTypeFactory!.HORIZONTAL_STRAIGHT_ROAD_CELL_TYPE || raceTrackGeographicMapCellType == raceTrackGeographicMapCellTypeFactory!.VERTICAL_STRAIGHT_ROAD_CELL_TYPE) {
+
+
+
+            //if statement needs to be on the same line and ternary does not work the same way.
+            return true;
+
+
+        }
+
+
+
+
+        //if statement needs to be on the same line and ternary does not work the same way.
+        return false;
+
+    }
+
+
+    //@Throws(Exception.constructor)
+
+    public update(allBinaryGameLayerManager: AllBinaryGameLayerManager, geographicMapInterface: BasicGeographicMap){
+        this.init();
+
+
+        let baseRaceTrackGeographicMap: BaseRaceTrackGeographicMap = geographicMapInterface as BaseRaceTrackGeographicMap;;
+
+        this.raceTrackGeographicMap= baseRaceTrackGeographicMap;
+
+        this.raceTrackGeographicMapCellTypeFactory= baseRaceTrackGeographicMap!.getGeographicMapCellTypeFactory() as RaceTrackGeographicMapCellTypeFactory;
+
+
+        let roadGeographicMapCellHistory: GeographicMapCellHistory = RaceTrackRoadsGeographicMapCellHistoryFactory.getInstance()!;;
+
+
+        let trackedList: BasicArrayList = roadGeographicMapCellHistory!.getTracked()!;;
+
+
+        let geographicMapCellPosition: GeographicMapCellPosition;;
+
+
+        let lastIndex: number = trackedList!.size() - 1;;
+
+
+        let total: number= 0;;
+
+
+        let ahead: number= 0;;
+
+
+
+
+
+        for (
+            let index: number = lastIndex;index > 0; index--) {
+            geographicMapCellPosition= trackedList!.get(index) as GeographicMapCellPosition;
+
+            total= 0;
+
+            ahead= index;
+
+
+            while(this.isDropAllowedAt(trackedList!.get(ahead) as GeographicMapCellPosition)) {
+                total++;
+
+
+                if(total > this.STRAIGHTAWAY) {
+                    this.list.add(geographicMapCellPosition);
+
+                    break;
+
+
+
+                }
+
+                ahead++;
+
+
+                if(ahead > lastIndex) {
+                    break;
+
+
+
+                }
+
+            }
+
+        }
+
+
+        let size: number = this.list.size()!;;
+
+
+
+
+
+        for (
+            let index: number = size - 1;index >= 0; index--) {
+            this.drop(allBinaryGameLayerManager, index);
+
+        }
+
+    }
+
+
+    private readonly basicArrayListUtil: BasicArrayListUtil = BasicArrayListUtil.getInstance()!;
+
+    //@Throws(Exception.constructor)
+
+    public processTick(allBinaryLayerManager: AllBinaryLayerManager){
+
+        if(this.timeDelayHelper!.isTime(GameTickTimeDelayHelperFactory.getInstance()!.startTime)) {
+
+            let index: number = this.basicArrayListUtil!.getRandomIndex(this.list)!;;
+
+            this.drop(allBinaryLayerManager, index);
+
+
+        }
+
+    }
+
+
+    //@Throws(Exception.constructor)
+
+    drop(allBinaryLayerManager: AllBinaryLayerManager, index: number){
+
+
+
+        throw new Exception(CommonStrings.getInstance()!.NOT_IMPLEMENTED);
+
+    }
+
+
+}
+

@@ -1,0 +1,114 @@
+"civet esCompat"
+
+/*
+                * 
+                *  AllBinary Open License Version 1
+                *  Copyright (c) 2011 AllBinary
+                *  
+                *  By agreeing to this license you and any business entity you represent are
+                *  legally bound to the AllBinary Open License Version 1 legal agreement.
+                *  
+                *  You may obtain the AllBinary Open License Version 1 legal agreement from
+                *  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+                *  
+                *  Created By: Travis Berthelot  
+        */
+
+/* Generated Code Do Not Modify */
+
+
+
+
+import { Object } from '../../../../../../java/lang/Object.js';
+
+import { Exception } from '../../../../../../java/lang/Exception.js';
+
+import { CategoryInterface } from '../../../../../../org/allbinary/business/category/CategoryInterface.js';
+//not GWT import const CategoryInterface
+
+import { DomNodeInterface } from '../../../../../../org/allbinary/data/tree/dom/DomNodeInterface.js';
+//not GWT import const DomNodeInterface
+
+import { Document } from '../../../../../../org/w3c/dom/Document.js';
+//not GWT import const Document
+
+import { Node } from '../../../../../../org/w3c/dom/Node.js';
+//not GWT import const Node
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+//Current folder imports from return types, extended types, and scope (deduplicated)
+import { StoreThemeCategoryInterface } from './StoreThemeCategoryInterface.js';
+//sameFolderImports - not GWT import - same folder const StoreThemeCategoryInterface
+import { StoreThemeCategoryView } from './StoreThemeCategoryView.js';
+//sameFolderImports - not GWT import - same folder const StoreThemeCategoryView
+
+export class StoreThemeCategoriesView
+    extends Object
+    implements DomNodeInterface {
+
+
+    private categoryInterface: StoreThemeCategoryInterface;
+
+    public constructor(categoryInterface: StoreThemeCategoryInterface){
+
+        super();
+        this.categoryInterface= categoryInterface;
+
+    }
+
+
+    //@Throws(Exception.constructor)
+
+    public toXmlNode(document: Document): Node{
+
+        let node: Node = new StoreThemeCategoryView(this.categoryInterface).toXmlNode(document)!;;
+
+
+        let childArray: any[] = this.categoryInterface!.getChildNodes()!.toArray()!;;
+
+
+        let size: number = childArray!.length;;
+
+
+
+
+
+        for (
+            let i: number = 0;i < size; i++) {
+
+            let childCategoryInterface: CategoryInterface = childArray[i]! as CategoryInterface;;
+
+
+            let childCategoryNode: Node = new StoreThemeCategoriesView(childCategoryInterface as StoreThemeCategoryInterface).toXmlNode(document)!;;
+
+            node.appendChild(childCategoryNode);
+
+        }
+
+
+
+
+        //if statement needs to be on the same line and ternary does not work the same way.
+        return node;
+
+    }
+
+
+}
+

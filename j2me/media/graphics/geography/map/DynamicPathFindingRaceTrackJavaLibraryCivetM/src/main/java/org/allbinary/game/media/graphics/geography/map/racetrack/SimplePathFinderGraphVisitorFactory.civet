@@ -1,0 +1,84 @@
+"civet esCompat"
+
+/*
+                * 
+                *  AllBinary Open License Version 1
+                *  Copyright (c) 2011 AllBinary
+                *  
+                *  By agreeing to this license you and any business entity you represent are
+                *  legally bound to the AllBinary Open License Version 1 legal agreement.
+                *  
+                *  You may obtain the AllBinary Open License Version 1 legal agreement from
+                *  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+                *  
+                *  Created By: Travis Berthelot  
+        */
+
+/* Generated Code Do Not Modify */
+
+
+
+
+import { BasicGeographicMap } from '../../../../../../../../org/allbinary/media/graphics/geography/map/BasicGeographicMap.js';
+//not GWT import const BasicGeographicMap
+
+import { PathFinderGraphVisitorFactoryBase } from '../../../../../../../../org/allbinary/media/graphics/geography/pathfinding/PathFinderGraphVisitorFactoryBase.js';
+//not GWT import const PathFinderGraphVisitorFactoryBase
+
+import { PathFinderGraphVisitorBase } from '../../../../../../../../org/allbinary/media/graphics/geography/pathfinding/PathFinderGraphVisitorBase.js';
+//not GWT import const PathFinderGraphVisitorBase
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+//Current folder imports from return types, extended types, and scope (deduplicated)
+import { BasePathFinderGraphVisitor } from './BasePathFinderGraphVisitor.js';
+//sameFolderImports - not GWT import - same folder const BasePathFinderGraphVisitor
+
+export class SimplePathFinderGraphVisitorFactory extends PathFinderGraphVisitorFactoryBase {
+
+
+    private readonly edgeMinimum: number;
+
+    private readonly minPathWeight: number;
+
+    private readonly maxPathWeight: number;
+
+    public constructor(edgeMinimum: number, minPathWeight: number, maxPathWeight: number){
+
+        super();
+        this.edgeMinimum= edgeMinimum;
+
+        this.minPathWeight= minPathWeight;
+
+        this.maxPathWeight= maxPathWeight;
+
+    }
+
+
+    public getInstance(geographicMapInterface: BasicGeographicMap): PathFinderGraphVisitorBase{
+
+
+
+        //if statement needs to be on the same line and ternary does not work the same way.
+        return new BasePathFinderGraphVisitor(geographicMapInterface, this.edgeMinimum, this.minPathWeight, this.maxPathWeight);
+
+    }
+
+
+}
+

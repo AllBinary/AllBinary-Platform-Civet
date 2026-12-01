@@ -1,0 +1,282 @@
+"civet esCompat"
+
+/*
+                * 
+                *  AllBinary Open License Version 1
+                *  Copyright (c) 2011 AllBinary
+                *  
+                *  By agreeing to this license you and any business entity you represent are
+                *  legally bound to the AllBinary Open License Version 1 legal agreement.
+                *  
+                *  You may obtain the AllBinary Open License Version 1 legal agreement from
+                *  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+                *  
+                *  Created By: Travis Berthelot  
+        */
+
+/* Generated Code Do Not Modify */
+
+
+
+
+import hilog from '@ohos.hilog';
+
+import { Exception } from '../../../../../../java/lang/Exception.js';
+
+import { AndroidInfoFactory } from '../../../../../../org/allbinary/android/AndroidInfoFactory.js';
+//not GWT import const AndroidInfoFactory
+
+//not plain js import { StringMaker } 
+const StringMaker: typeof import('../../../string/StringMaker.js').StringMaker = globalThis.org.allbinary.logic.string.StringMaker;
+type StringMaker<T = any, U = any> = import('../../../string/StringMaker.js').StringMaker;
+
+import { GenericOperatingSystem } from '../../../../../../org/allbinary/logic/system/os/GenericOperatingSystem.js';
+//not GWT import const GenericOperatingSystem
+
+//not plain js import { CommonSeps } 
+const CommonSeps: typeof import('../../../../string/CommonSeps.js').CommonSeps = globalThis.org.allbinary.string.CommonSeps;
+type CommonSeps<T = any, U = any> = import('../../../../string/CommonSeps.js').CommonSeps;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+//Current folder imports from return types, extended types, and scope (deduplicated)
+import { AndroidSystemProperties } from './AndroidSystemProperties.js';
+//sameFolderImports - not GWT import - same folder const AndroidSystemProperties
+
+export class AndroidOS extends GenericOperatingSystem {
+
+
+    private stringBuffer: StringMaker = new StringMaker();
+
+    private readonly DEVICE_ID: string = "DeviceId";
+
+    private readonly DEVICE_SOFTWARE_VERSION: string = "DeviceSoftwareVersion";
+
+    private readonly LINE_1_NUMBER: string = "Line1Number";
+
+    public constructor(){
+
+        super();
+
+        let SDK_VERSION: number = AndroidInfoFactory.getInstance()!.getVersion()!;;
+
+
+        if(SDK_VERSION > 10) {
+            this.scalable= true;
+
+
+        }
+
+
+        let properties: AndroidSystemProperties = AndroidSystemProperties.getInstance()!;;
+
+
+        let commonStrings: CommonSeps = CommonSeps.getInstance()!;;
+
+        this.stringBuffer!.append(this.DEVICE_ID);
+
+        this.stringBuffer!.append(commonStrings!.EQUALS);
+
+        this.stringBuffer!.append(properties.getDeviceId());
+
+        this.stringBuffer!.append(commonStrings!.SPACE);
+
+        this.stringBuffer!.append(this.DEVICE_SOFTWARE_VERSION);
+
+        this.stringBuffer!.append(commonStrings!.EQUALS);
+
+        this.stringBuffer!.append(properties.getDeviceSoftwareVersion());
+
+        this.stringBuffer!.append(commonStrings!.SPACE);
+
+        this.stringBuffer!.append(this.LINE_1_NUMBER);
+
+        this.stringBuffer!.append(commonStrings!.EQUALS);
+
+        this.stringBuffer!.append(properties.getLine1Number());
+
+        this.stringBuffer!.append(commonStrings!.SPACE);
+
+        this.stringBuffer!.append("NetworkCountryIso");
+
+        this.stringBuffer!.append(commonStrings!.EQUALS);
+
+        this.stringBuffer!.append(properties.getNetworkCountryIso());
+
+        this.stringBuffer!.append(commonStrings!.SPACE);
+
+        this.stringBuffer!.append("NetworkOperator");
+
+        this.stringBuffer!.append(commonStrings!.EQUALS);
+
+        this.stringBuffer!.append(properties.getNetworkOperator());
+
+        this.stringBuffer!.append(commonStrings!.SPACE);
+
+        this.stringBuffer!.append("NetworkOperatorName");
+
+        this.stringBuffer!.append(commonStrings!.EQUALS);
+
+        this.stringBuffer!.append(properties.getNetworkOperatorName());
+
+        this.stringBuffer!.append(commonStrings!.SPACE);
+
+        this.stringBuffer!.append("NetworkType");
+
+        this.stringBuffer!.append(commonStrings!.EQUALS);
+
+        this.stringBuffer!.appendint(properties.getNetworkType());
+
+        this.stringBuffer!.append(commonStrings!.SPACE);
+
+        this.stringBuffer!.append("PhoneType");
+
+        this.stringBuffer!.append(commonStrings!.EQUALS);
+
+        this.stringBuffer!.appendint(properties.getPhoneType());
+
+        this.stringBuffer!.append(commonStrings!.SPACE);
+
+        this.stringBuffer!.append("SimCountryIso");
+
+        this.stringBuffer!.append(commonStrings!.EQUALS);
+
+        this.stringBuffer!.append(properties.getSimCountryIso());
+
+        this.stringBuffer!.append(commonStrings!.SPACE);
+
+        this.stringBuffer!.append("SimOperator");
+
+        this.stringBuffer!.append(commonStrings!.EQUALS);
+
+        this.stringBuffer!.append(properties.getSimOperator());
+
+        this.stringBuffer!.append(commonStrings!.SPACE);
+
+        this.stringBuffer!.append("SimOperatorName");
+
+        this.stringBuffer!.append(commonStrings!.EQUALS);
+
+        this.stringBuffer!.append(properties.getSimOperatorName());
+
+        this.stringBuffer!.append(commonStrings!.SPACE);
+
+        this.stringBuffer!.append("SimSerialNumber");
+
+        this.stringBuffer!.append(commonStrings!.EQUALS);
+
+        this.stringBuffer!.append(properties.getSimSerialNumber());
+
+        this.stringBuffer!.append(commonStrings!.SPACE);
+
+        this.stringBuffer!.append("SubscriberId");
+
+        this.stringBuffer!.append(commonStrings!.EQUALS);
+
+        this.stringBuffer!.append(properties.getSubscriberId());
+
+        this.stringBuffer!.append(commonStrings!.SPACE);
+
+        this.stringBuffer!.append("VoiceMailAlphaTag");
+
+        this.stringBuffer!.append(commonStrings!.EQUALS);
+
+        this.stringBuffer!.append(properties.getVoiceMailAlphaTag());
+
+        this.stringBuffer!.append(commonStrings!.SPACE);
+
+        this.stringBuffer!.append("VoiceMailNumber");
+
+        this.stringBuffer!.append(commonStrings!.EQUALS);
+
+        this.stringBuffer!.append(properties.getVoiceMailNumber());
+
+        this.stringBuffer!.append(commonStrings!.SPACE);
+
+    }
+
+
+    private readonly OUYA: string = "ouya";
+
+    public isOverScan(): boolean{
+
+        let properties: AndroidSystemProperties = AndroidSystemProperties.getInstance()!;;
+
+
+        if(properties.getDevice()!.toLowerCase()!.indexOf(this.OUYA) >= 0) {
+
+
+
+            //if statement needs to be on the same line and ternary does not work the same way.
+            return true;
+
+
+        }
+
+
+
+
+        //if statement needs to be on the same line and ternary does not work the same way.
+        return false;
+
+    }
+
+
+    public getOverScanXPercent(): number{
+
+
+
+        //if statement needs to be on the same line and ternary does not work the same way.
+        return 90;
+
+    }
+
+
+    public getOverScanYPercent(): number{
+
+
+
+        //if statement needs to be on the same line and ternary does not work the same way.
+        return 90;
+
+    }
+
+
+    public toString(): string{
+
+        let osBuffer: StringMaker = new StringMaker();;
+
+        osBuffer!.append(super.toString());
+
+        osBuffer!.append(CommonSeps.getInstance()!.SPACE);
+
+        osBuffer!.append("Other System Info: \n");
+
+        osBuffer!.append(this.stringBuffer!.toString());
+
+
+
+
+        //if statement needs to be on the same line and ternary does not work the same way.
+        return osBuffer!.toString();;
+
+    }
+
+
+}
+

@@ -1,0 +1,89 @@
+"civet esCompat"
+
+/*
+                * 
+                *  AllBinary Open License Version 1
+                *  Copyright (c) 2011 AllBinary
+                *  
+                *  By agreeing to this license you and any business entity you represent are
+                *  legally bound to the AllBinary Open License Version 1 legal agreement.
+                *  
+                *  You may obtain the AllBinary Open License Version 1 legal agreement from
+                *  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+                *  
+                *  Created By: Travis Berthelot  
+        */
+
+/* Generated Code Do Not Modify */
+
+
+
+
+import { Activity } from '../../../../android/app/Activity.js';
+//not GWT import const Activity
+
+import { Window } from '../../../../android/view/Window.js';
+//not GWT import const Window
+
+import { WindowCompat } from '../../../../androidx/core/view/WindowCompat.js';
+//not GWT import const WindowCompat
+
+import { WindowInsetsCompat } from '../../../../androidx/core/view/WindowInsetsCompat.js';
+//not GWT import const WindowInsetsCompat
+
+import { WindowInsetsControllerCompat } from '../../../../androidx/core/view/WindowInsetsControllerCompat.js';
+//not GWT import const WindowInsetsControllerCompat
+
+import { ActivityFractureUtilAPI5 } from '../../../../org/allbinary/android/api5/ActivityFractureUtilAPI5.js';
+//not GWT import const ActivityFractureUtilAPI5
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+//Current folder imports from return types, extended types, and scope (deduplicated)
+
+export class ActivityFractureUtilAPI30 extends ActivityFractureUtilAPI5 {
+
+
+    private static readonly instance30: ActivityFractureUtilAPI30 = new ActivityFractureUtilAPI30();
+
+    public static getInstance(): ActivityFractureUtilAPI30{
+
+
+
+        //if statement needs to be on the same line and ternary does not work the same way.
+        return ActivityFractureUtilAPI30.instance30;
+
+    }
+
+
+    public setFullScreen(activity: Activity){
+
+        let window: Window = activity.getWindow()!;;
+
+
+        let windowInsetsController: WindowInsetsControllerCompat = WindowCompat.getInsetsController(window, window.getDecorView())!;;
+
+        windowInsetsController!.hide(WindowInsetsCompat.Type.systemBars());
+
+        windowInsetsController!.setSystemBarsBehavior(WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE);
+
+    }
+
+
+}
+

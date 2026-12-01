@@ -1,0 +1,213 @@
+"civet esCompat"
+
+/*
+                * 
+                *  AllBinary Open License Version 1
+                *  Copyright (c) 2011 AllBinary
+                *  
+                *  By agreeing to this license you and any business entity you represent are
+                *  legally bound to the AllBinary Open License Version 1 legal agreement.
+                *  
+                *  You may obtain the AllBinary Open License Version 1 legal agreement from
+                *  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+                *  
+                *  Created By: Travis Berthelot  
+        */
+
+/* Generated Code Do Not Modify */
+
+
+
+
+import { Exception } from '../../../java/lang/Exception.js';
+
+//not plain js import { BasicArrayList } 
+const BasicArrayList: typeof import('../../../org/allbinary/util/BasicArrayList.js').BasicArrayList = globalThis.org.allbinary.util.BasicArrayList;
+type BasicArrayList<T = any, U = any> = import('../../../org/allbinary/util/BasicArrayList.js').BasicArrayList;
+
+//not plain js import { BasicArrayListD } 
+const BasicArrayListD: typeof import('../../../org/allbinary/util/BasicArrayListD.js').BasicArrayListD = globalThis.org.allbinary.util.BasicArrayListD;
+type BasicArrayListD<T = any, U = any> = import('../../../org/allbinary/util/BasicArrayListD.js').BasicArrayListD;
+
+import { UserDomNode } from '../../../org/allbinary/business/user/UserDomNode.js';
+//not GWT import const UserDomNode
+
+import { UsersData } from '../../../org/allbinary/business/user/UsersData.js';
+//not GWT import const UsersData
+
+import { User } from '../../../org/allbinary/business/user/modules/User.js';
+//not GWT import const User
+
+import { DomNodeInterface } from '../../../org/allbinary/data/tree/dom/DomNodeInterface.js';
+//not GWT import const DomNodeInterface
+
+//not plain js import { LogUtil } 
+const LogUtil: typeof import('../../../org/allbinary/logic/communication/log/LogUtil.js').LogUtil = globalThis.org.allbinary.logic.communication.log.LogUtil;
+type LogUtil<T = any, U = any> = import('../../../org/allbinary/logic/communication/log/LogUtil.js').LogUtil;
+
+import { TransformInfoInterface } from '../../../org/allbinary/logic/visual/transform/info/TransformInfoInterface.js';
+//not GWT import const TransformInfoInterface
+
+import { Document } from '../../../org/w3c/dom/Document.js';
+//not GWT import const Document
+
+import { Node } from '../../../org/w3c/dom/Node.js';
+//not GWT import const Node
+
+import { HttpStoreComponentView } from '../../../views/business/context/modules/storefront/HttpStoreComponentView.js';
+//not GWT import const HttpStoreComponentView
+
+import { LogConfigTypeFactory } from '../../../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.js';
+//not GWT import const LogConfigTypeFactory
+
+import { LogConfigTypes } from '../../../org/allbinary/logic/communication/log/config/type/LogConfigTypes.js';
+//not GWT import const LogConfigTypes
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+//Current folder imports from return types, extended types, and scope (deduplicated)
+
+export class UsersView extends HttpStoreComponentView implements DomNodeInterface {
+
+
+    readonly logUtil: LogUtil = LogUtil.getInstance()!;
+
+    userVector: BasicArrayList;
+
+    public constructor(transformInfoInterface: TransformInfoInterface){
+        super(transformInfoInterface);
+
+
+        //For kotlin this is before the body of the constructor.
+
+    }
+
+
+    public toXmlNode(document: Document): Node{
+
+        try { 
+            let usersNode: Node = document.createElement(UsersData.NAME)!;;
+
+
+            let size: number = this.userVector!.size()!;;
+
+
+
+
+
+            for (
+                let index: number = 0;index < size; index++) {
+
+                let userInterface: User = this.userVector!.get(index) as User;;
+
+
+                if(userInterface != 
+                    null
+                ) {
+
+                    let node: Node = new UserDomNode(userInterface).toXmlNode(document)!;;
+
+                    usersNode!.appendChild(node);
+
+
+                }
+
+                else {
+                    this.logUtil!.putF("UserHelper", this, "toXmlNode");
+
+
+                }
+
+            }
+
+
+
+
+            //if statement needs to be on the same line and ternary does not work the same way.
+            return usersNode;
+
+        }
+        catch (caught: any) {
+            {
+                const e = caught;
+
+
+                if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.XSLLOGGINGERROR)) {
+                    this.logUtil!.put(this.commonStrings!.FAILURE, this, "toXmlNode", e);
+
+
+                }
+
+
+
+
+                //if statement needs to be on the same line and ternary does not work the same way.
+                return null;
+
+
+            }
+        }
+
+    }
+
+
+    public addDomNodeInterfaces(){
+        this.addDomNodeInterface(this as DomNodeInterface);
+
+    }
+
+
+    //@Throws(Exception.constructor)
+
+    public view(): string{
+
+        try {
+            this.addDomNodeInterfaces();
+
+
+
+
+            //if statement needs to be on the same line and ternary does not work the same way.
+            return super.view();;
+
+        }
+        catch (caught: any) {
+            {
+                const e = caught;
+
+
+                if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.TAGHELPERERROR)) {
+                    this.logUtil!.put(this.commonStrings!.EXCEPTION, this, "view()", e);
+
+
+                }
+
+
+
+
+                throw e;
+
+
+            }
+        }
+
+    }
+
+
+}
+

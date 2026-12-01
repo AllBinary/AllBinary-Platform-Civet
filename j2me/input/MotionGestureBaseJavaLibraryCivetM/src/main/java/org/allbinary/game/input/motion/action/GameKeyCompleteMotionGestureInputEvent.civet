@@ -1,0 +1,165 @@
+"civet esCompat"
+
+/*
+                * 
+                *  AllBinary Open License Version 1
+                *  Copyright (c) 2011 AllBinary
+                *  
+                *  By agreeing to this license you and any business entity you represent are
+                *  legally bound to the AllBinary Open License Version 1 legal agreement.
+                *  
+                *  You may obtain the AllBinary Open License Version 1 legal agreement from
+                *  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+                *  
+                *  Created By: Travis Berthelot  
+        */
+
+/* Generated Code Do Not Modify */
+
+
+
+
+import { Exception } from '../../../../../../java/lang/Exception.js';
+
+import { CompleteMotionGestureInputEvent } from '../../../../../../org/allbinary/game/input/CompleteMotionGestureInputEvent.js';
+//not GWT import const CompleteMotionGestureInputEvent
+
+import { GameKey } from '../../../../../../org/allbinary/game/input/GameKey.js';
+//not GWT import const GameKey
+
+import { GameKeyEventSourceInterface } from '../../../../../../org/allbinary/game/input/GameKeyEventSourceInterface.js';
+//not GWT import const GameKeyEventSourceInterface
+
+import { GameKeyEvent } from '../../../../../../org/allbinary/game/input/event/GameKeyEvent.js';
+//not GWT import const GameKeyEvent
+
+import { GameKeyEventFactory } from '../../../../../../org/allbinary/game/input/event/GameKeyEventFactory.js';
+//not GWT import const GameKeyEventFactory
+
+import { InputToGameKeyMapping } from '../../../../../../org/allbinary/game/input/mapping/InputToGameKeyMapping.js';
+//not GWT import const InputToGameKeyMapping
+
+import { MotionGestureInput } from '../../../../../../org/allbinary/input/motion/gesture/MotionGestureInput.js';
+//not GWT import const MotionGestureInput
+
+//not plain js import { CommonStrings } 
+const CommonStrings: typeof import('../../../../string/CommonStrings.js').CommonStrings = globalThis.org.allbinary.string.CommonStrings;
+type CommonStrings<T = any, U = any> = import('../../../../string/CommonStrings.js').CommonStrings;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+//Current folder imports from return types, extended types, and scope (deduplicated)
+import { GameKeyCompleteMotionGestureInputEventFactory } from './GameKeyCompleteMotionGestureInputEventFactory.js';
+//sameFolderImports - not GWT import - same folder const GameKeyCompleteMotionGestureInputEventFactory
+
+export class GameKeyCompleteMotionGestureInputEvent extends CompleteMotionGestureInputEvent implements GameKeyEventSourceInterface {
+
+
+    private readonly gameKeyEventFactory: GameKeyEventFactory = GameKeyEventFactory.getInstance()!;
+
+    private readonly SOURCE_ID: number = this.gameKeyEventFactory!.MOTION_GESTURE_SOURCE_ID;
+
+    private gameKey: GameKey = GameKey.NULL_GAME_KEY;
+
+    private gameKeyEvent: GameKeyEvent = GameKeyEvent.NONE;
+
+    private inputToGameKeyMapping: InputToGameKeyMapping;
+
+    public constructor(name: string, motionGestureInput: MotionGestureInput, inputToGameKeyMapping: InputToGameKeyMapping){
+        super(name, motionGestureInput);
+
+
+        //For kotlin this is before the body of the constructor.
+
+        this.inputToGameKeyMapping= inputToGameKeyMapping;
+
+        GameKeyCompleteMotionGestureInputEventFactory.getInstance()!.add(this);
+
+        this.update();
+
+    }
+
+
+    public getSourceId(): number{
+
+
+
+        //if statement needs to be on the same line and ternary does not work the same way.
+        return this.SOURCE_ID;
+
+    }
+
+
+    public update(){
+
+        try {
+            this.setGameKey(this.inputToGameKeyMapping!.getInstance(this.getMotionGestureInput()!.getId()));
+
+            this.setGameKeyEvent(this.gameKeyEventFactory!.getInstanceForInput(this, this.getGameKey()));
+
+        }
+        catch (caught: any) {
+            {
+                const e = caught;
+
+
+                let commonStrings: CommonStrings = CommonStrings.getInstance()!;;
+
+                this.logUtil!.put(commonStrings!.EXCEPTION, this, commonStrings!.UPDATE, e);
+
+
+            }
+        }
+
+    }
+
+
+    setGameKeyEvent(gameKeyEvent: GameKeyEvent){
+        this.gameKeyEvent= gameKeyEvent;
+
+    }
+
+
+    public getGameKeyEvent(): GameKeyEvent{
+
+
+
+        //if statement needs to be on the same line and ternary does not work the same way.
+        return this.gameKeyEvent;
+
+    }
+
+
+    setGameKey(gameKey: GameKey){
+        this.gameKey= gameKey;
+
+    }
+
+
+    public getGameKey(): GameKey{
+
+
+
+        //if statement needs to be on the same line and ternary does not work the same way.
+        return this.gameKey;
+
+    }
+
+
+}
+

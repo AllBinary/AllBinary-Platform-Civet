@@ -1,0 +1,127 @@
+"civet esCompat"
+
+/*
+                * 
+                *  AllBinary Open License Version 1
+                *  Copyright (c) 2011 AllBinary
+                *  
+                *  By agreeing to this license you and any business entity you represent are
+                *  legally bound to the AllBinary Open License Version 1 legal agreement.
+                *  
+                *  You may obtain the AllBinary Open License Version 1 legal agreement from
+                *  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+                *  
+                *  Created By: Travis Berthelot  
+        */
+
+/* Generated Code Do Not Modify */
+
+
+
+
+import { Object } from '../../../../java/lang/Object.js';
+
+import { Exception } from '../../../../java/lang/Exception.js';
+
+//not plain js import { LogUtil } 
+const LogUtil: typeof import('../../logic/communication/log/LogUtil.js').LogUtil = globalThis.org.allbinary.logic.communication.log.LogUtil;
+type LogUtil<T = any, U = any> = import('../../logic/communication/log/LogUtil.js').LogUtil;
+
+import { AutomaticCacheInterface } from '../../../../org/allbinary/logic/util/cache/AutomaticCacheInterface.js';
+//not GWT import const AutomaticCacheInterface
+
+import { AutomaticCacheInterfaceFactory } from '../../../../org/allbinary/logic/util/cache/AutomaticCacheInterfaceFactory.js';
+//not GWT import const AutomaticCacheInterfaceFactory
+
+import { CachePolicyFactory } from '../../../../org/allbinary/logic/util/cache/CachePolicyFactory.js';
+//not GWT import const CachePolicyFactory
+
+import { CacheTypeFactory } from '../../../../org/allbinary/logic/util/cache/CacheTypeFactory.js';
+//not GWT import const CacheTypeFactory
+
+//not plain js import { CommonStrings } 
+const CommonStrings: typeof import('../../string/CommonStrings.js').CommonStrings = globalThis.org.allbinary.string.CommonStrings;
+type CommonStrings<T = any, U = any> = import('../../string/CommonStrings.js').CommonStrings;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+//Current folder imports from return types, extended types, and scope (deduplicated)
+import { ColorCacheableFactory } from './ColorCacheableFactory.js';
+//sameFolderImports - not GWT import - same folder const ColorCacheableFactory
+
+export class ColorCacheFactory
+    extends Object {
+
+
+    private static cacheInterface: AutomaticCacheInterface = 
+        null;
+
+    private static initResult: number = ColorCacheFactory.init();
+    private static init(): number { 
+
+
+        let logUtil: LogUtil = LogUtil.getInstance()!;;
+
+
+        let commonStrings: CommonStrings = CommonStrings.getInstance()!;;
+
+
+        let STATIC_BLOCK: string = "Static Block";;
+
+
+        try {
+            logUtil!.putF(commonStrings!.START, ColorCacheFactory, STATIC_BLOCK);
+
+            ColorCacheFactory.cacheInterface= AutomaticCacheInterfaceFactory.getInstance(new ColorCacheableFactory(), CacheTypeFactory.getInstance()!.CACHE, CachePolicyFactory.getInstance()!.THIRTY_MINUTES_TEN_THOUSAND_MAX);
+
+            logUtil!.putF(commonStrings!.END, ColorCacheFactory, STATIC_BLOCK);
+
+        }
+        catch (caught: any) {
+            {
+                const e = caught;
+
+                logUtil!.put(commonStrings!.EXCEPTION, ColorCacheFactory, STATIC_BLOCK, e);
+
+
+            }
+        }
+
+
+
+        return 0;
+    }
+
+    public static getInstance(): AutomaticCacheInterface{
+
+
+
+        //if statement needs to be on the same line and ternary does not work the same way.
+        return ColorCacheFactory.cacheInterface;
+
+    }
+
+
+    private constructor(){
+
+        super();
+    }
+
+
+}
+

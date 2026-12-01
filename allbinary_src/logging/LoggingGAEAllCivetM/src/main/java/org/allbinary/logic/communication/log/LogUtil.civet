@@ -1,0 +1,205 @@
+"civet esCompat"
+
+/*
+                * 
+                *  AllBinary Open License Version 1
+                *  Copyright (c) 2011 AllBinary
+                *  
+                *  By agreeing to this license you and any business entity you represent are
+                *  legally bound to the AllBinary Open License Version 1 legal agreement.
+                *  
+                *  You may obtain the AllBinary Open License Version 1 legal agreement from
+                *  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+                *  
+                *  Created By: Travis Berthelot   
+        */
+
+/* Generated Code Do Not Modify */
+
+
+
+
+import { Object } from '../../../../../java/lang/Object.js';
+
+//import { Class } from '../../../../../java/lang/Class.js';
+const Class = (globalThis.java?.lang?.Class ?? class {}) as typeof globalThis.java.lang.Class;
+type Class<T = any, U = any> = typeof Class extends abstract new (...args: any[]) => infer Instance ? Instance : typeof Class;
+
+import { Exception } from '../../../../../java/lang/Exception.js';
+
+import { Level } from '../../../../../java/util/logging/Level.js';
+//not GWT import const Level
+
+import { Logger } from '../../../../../java/util/logging/Logger.js';
+//not GWT import const Logger
+
+//not plain js import { NullUtil } 
+const NullUtil: typeof import('../../NullUtil.js').NullUtil = globalThis.org.allbinary.logic.NullUtil;
+type NullUtil<T = any, U = any> = import('../../NullUtil.js').NullUtil;
+
+//not plain js import { CommonStrings } 
+const CommonStrings: typeof import('../../../string/CommonStrings.js').CommonStrings = globalThis.org.allbinary.string.CommonStrings;
+type CommonStrings<T = any, U = any> = import('../../../string/CommonStrings.js').CommonStrings;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+//Current folder imports from return types, extended types, and scope (deduplicated)
+//not plain js - same folder import { LogFormatUtil } 
+const LogFormatUtil: typeof import('./LogFormatUtil.js').LogFormatUtil = globalThis.org.allbinary.logic.communication.log.LogFormatUtil;
+type LogFormatUtil<T = any, U = any> = import('./LogFormatUtil.js').LogFormatUtil;
+//not plain js - same folder import { Log } 
+const Log: typeof import('./Log.js').Log = globalThis.org.allbinary.logic.communication.log.Log;
+type Log<T = any, U = any> = import('./Log.js').Log;
+//ActualPlatform
+export class LogUtil /*actual*/
+    extends Object {
+
+
+    private static readonly instance: LogUtil = new LogUtil();
+
+    /*actual*/ public static getInstance(): LogUtil{
+
+
+
+        //if statement needs to be on the same line and ternary does not work the same way.
+        return LogUtil.instance;
+
+    }
+
+
+    private readonly logger: Logger = Logger.getLogger(LogUtil.toString()!)!;
+
+    private readonly logFormatUtil: LogFormatUtil = LogFormatUtil.getInstance()!;
+
+    private constructor(){
+
+        super();
+    }
+
+
+    /*actual*/ public putL(log: Log){
+
+        let specialMessage: string = log.getSpecialMessage()!;;
+
+
+        let anyType: any = log.getObject()!;;
+
+
+        let functionName: string = log.getFunctionName()!;;
+
+
+        let exception: any = log.getThrowable()!;;
+
+        this.put(specialMessage, anyType, functionName, exception);
+
+    }
+
+
+    /*actual*/ public putF(specialMessage: string, anyType: any, functionName: string){
+        this.put(specialMessage, anyType, functionName, NullUtil.getInstance()!.NULL_OBJECT);
+
+    }
+
+
+    /*actual*/ public putFS(specialMessage: string, className: string, functionName: string){
+        this.putS(specialMessage, className, functionName, NullUtil.getInstance()!.NULL_OBJECT);
+
+    }
+
+
+    /*actual*/ public put(specialMessage: string, anyType: any, functionName: string, exception: any){
+
+        try { 
+            let className: string = CommonStrings.getInstance()!.EMPTY;;
+
+
+            let clazz: Function = anyType!.constructor!;;
+
+
+            if(clazz.toString()! != 
+                null
+            ) {
+                className= clazz.toString()!;
+
+
+            }
+
+
+            let message: string = this.logFormatUtil!.getS(className, functionName, specialMessage)!;;
+
+
+            if(exception != 
+                null
+            ) {
+                this.logger.log(Level.SEVERE, message, exception);
+
+
+            }
+
+            else {
+                this.logger.log(Level.INFO, message);
+
+
+            }
+
+        }
+        catch (caught: any) {
+            {
+                const e = caught;
+
+
+            }
+        }
+
+    }
+
+
+    /*actual*/ public putS(specialMessage: string, className: string, functionName: string, exception: any){
+
+        try { 
+            let message: string = this.logFormatUtil!.getS(className, functionName, specialMessage)!;;
+
+
+            if(exception != 
+                null
+            ) {
+                this.logger.log(Level.SEVERE, message, exception);
+
+
+            }
+
+            else {
+                this.logger.log(Level.INFO, message);
+
+
+            }
+
+        }
+        catch (caught: any) {
+            {
+                const e = caught;
+
+
+            }
+        }
+
+    }
+
+
+}
+

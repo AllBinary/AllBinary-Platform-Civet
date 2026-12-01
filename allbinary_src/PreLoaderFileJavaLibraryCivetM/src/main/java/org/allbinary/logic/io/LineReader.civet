@@ -1,0 +1,217 @@
+"civet esCompat"
+
+/*
+                * 
+                *  AllBinary Open License Version 1
+                *  Copyright (c) 2011 AllBinary
+                *  
+                *  By agreeing to this license you and any business entity you represent are
+                *  legally bound to the AllBinary Open License Version 1 legal agreement.
+                *  
+                *  You may obtain the AllBinary Open License Version 1 legal agreement from
+                *  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+                *  
+                *  Created By: Travis Berthelot   
+        */
+
+/* Generated Code Do Not Modify */
+
+
+
+
+import { Object } from '../../../../java/lang/Object.js';
+
+import { Exception } from '../../../../java/lang/Exception.js';
+
+import { DataInputStream } from '../../../../java/io/DataInputStream.js';
+//not GWT import const DataInputStream
+
+//not plain js import { LogUtil } 
+const LogUtil: typeof import('../communication/log/LogUtil.js').LogUtil = globalThis.org.allbinary.logic.communication.log.LogUtil;
+type LogUtil<T = any, U = any> = import('../communication/log/LogUtil.js').LogUtil;
+
+//not plain js import { CommonSeps } 
+const CommonSeps: typeof import('../../string/CommonSeps.js').CommonSeps = globalThis.org.allbinary.string.CommonSeps;
+type CommonSeps<T = any, U = any> = import('../../string/CommonSeps.js').CommonSeps;
+
+//not plain js import { CommonStrings } 
+const CommonStrings: typeof import('../../string/CommonStrings.js').CommonStrings = globalThis.org.allbinary.string.CommonStrings;
+type CommonStrings<T = any, U = any> = import('../../string/CommonStrings.js').CommonStrings;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+//Current folder imports from return types, extended types, and scope (deduplicated)
+import { AbFileInputStream } from './AbFileInputStream.js';
+//sameFolderImports - not GWT import - same folder const AbFileInputStream
+
+export class LineReader
+    extends Object {
+
+
+    readonly logUtil: LogUtil = LogUtil.getInstance()!;
+
+    private readonly commonStrings: CommonStrings = CommonStrings.getInstance()!;
+
+    private fileName: string;
+
+    private string: string;
+
+    private index: number = 0;
+
+    private idFile: AbFileInputStream;
+
+    private idData: DataInputStream;
+
+    public constructor(fileName: string){
+
+        super();
+
+        try { 
+            let bytes: number[] = new Array(100000).fill(0);;
+
+            this.fileName= fileName;
+
+            this.idFile= new AbFileInputStream(fileName);
+
+            this.idFile!.read(bytes);
+
+            this.string= String.fromCharCode(...bytes);
+
+        }
+        catch (caught: any) {
+            {
+                const e = caught;
+
+                this.logUtil!.put("File: " + fileName, this, "LineReader", e);
+
+
+
+                {
+
+                }
+
+
+            }
+        }
+
+    }
+
+
+    public hasNext(): boolean{
+
+        try { 
+            let nextIndex: number = this.string.indexOf(CommonSeps.getInstance()!.NEW_LINE, this.index)!;;
+
+
+            if(nextIndex ==  -1) {
+
+
+
+                //if statement needs to be on the same line and ternary does not work the same way.
+                return false;
+
+
+            }
+
+
+
+
+            //if statement needs to be on the same line and ternary does not work the same way.
+            return true;
+
+        }
+        catch (caught: any) {
+            {
+                const e = caught;
+
+                this.logUtil!.put(this.commonStrings!.EXCEPTION, this, "hasNext", e);
+
+
+
+                {
+
+                }
+
+
+
+
+                //if statement needs to be on the same line and ternary does not work the same way.
+                return false;
+
+
+            }
+        }
+
+    }
+
+
+    //@Throws(Exception.constructor)
+
+    public next(): string{
+
+        try { 
+            let nextIndex: number = this.string.indexOf(CommonSeps.getInstance()!.NEW_LINE, this.index)!;;
+
+
+            if(nextIndex ==  -1) {
+
+
+
+                throw new Exception("next() should have been called first");
+
+
+            }
+
+
+            let temp: string = this.string.substring(this.index, nextIndex)!;;
+
+            this.index= nextIndex + 1;
+
+
+
+
+            //if statement needs to be on the same line and ternary does not work the same way.
+            return temp;
+
+        }
+        catch (caught: any) {
+            {
+                const e = caught;
+
+                this.logUtil!.put(this.commonStrings!.EXCEPTION, this, "next", e);
+
+
+
+                {
+
+                }
+
+
+
+
+                throw e;
+
+
+            }
+        }
+
+    }
+
+
+}
+

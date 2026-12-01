@@ -1,0 +1,356 @@
+"civet esCompat"
+
+/*
+                * 
+                *  AllBinary Open License Version 1
+                *  Copyright (c) 2011 AllBinary
+                *  
+                *  By agreeing to this license you and any business entity you represent are
+                *  legally bound to the AllBinary Open License Version 1 legal agreement.
+                *  
+                *  You may obtain the AllBinary Open License Version 1 legal agreement from
+                *  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+                *  
+                *  Created By: Travis Berthelot  
+        */
+
+/* Generated Code Do Not Modify */
+
+
+
+
+import { Exception } from '../../java/lang/Exception.js';
+
+import { HashMap } from '../../java/util/HashMap.js';
+//not GWT import const HashMap
+
+//not plain js import { BasicArrayList } 
+const BasicArrayList: typeof import('../../org/allbinary/util/BasicArrayList.js').BasicArrayList = globalThis.org.allbinary.util.BasicArrayList;
+type BasicArrayList<T = any, U = any> = import('../../org/allbinary/util/BasicArrayList.js').BasicArrayList;
+
+//not plain js import { BasicArrayListD } 
+const BasicArrayListD: typeof import('../../org/allbinary/util/BasicArrayListD.js').BasicArrayListD = globalThis.org.allbinary.util.BasicArrayListD;
+type BasicArrayListD<T = any, U = any> = import('../../org/allbinary/util/BasicArrayListD.js').BasicArrayListD;
+
+import { HttpServletRequest } from '../../javax/servlet/http/HttpServletRequest.js';
+//not GWT import const HttpServletRequest
+
+import { PageContext } from '../../javax/servlet/jsp/PageContext.js';
+//not GWT import const PageContext
+
+import { StoreFrontData } from '../../org/allbinary/business/context/modules/storefront/StoreFrontData.js';
+//not GWT import const StoreFrontData
+
+import { StoreFrontFactory } from '../../org/allbinary/business/context/modules/storefront/StoreFrontFactory.js';
+//not GWT import const StoreFrontFactory
+
+import { StoreFrontInterface } from '../../org/allbinary/business/context/modules/storefront/StoreFrontInterface.js';
+//not GWT import const StoreFrontInterface
+
+import { Order } from '../../org/allbinary/business/user/commerce/inventory/order/Order.js';
+//not GWT import const Order
+
+import { OrderInterface } from '../../org/allbinary/business/user/commerce/inventory/order/OrderInterface.js';
+//not GWT import const OrderInterface
+
+import { OrderProcessorUtil } from '../../org/allbinary/business/user/commerce/inventory/order/OrderProcessorUtil.js';
+//not GWT import const OrderProcessorUtil
+
+import { PaymentGatewayData } from '../../org/allbinary/business/user/commerce/money/payment/gateway/PaymentGatewayData.js';
+//not GWT import const PaymentGatewayData
+
+import { PaymentGatewayInterface } from '../../org/allbinary/business/user/commerce/money/payment/gateway/PaymentGatewayInterface.js';
+//not GWT import const PaymentGatewayInterface
+
+import { BasicPaymentType } from '../../org/allbinary/business/user/commerce/money/payment/types/BasicPaymentType.js';
+//not GWT import const BasicPaymentType
+
+import { PaymentGatewayEntity } from '../../org/allbinary/data/tables/user/commerce/money/payment/gateway/PaymentGatewayEntity.js';
+//not GWT import const PaymentGatewayEntity
+
+import { PaymentGatewayEntityFactory } from '../../org/allbinary/data/tables/user/commerce/money/payment/gateway/PaymentGatewayEntityFactory.js';
+//not GWT import const PaymentGatewayEntityFactory
+
+import { WeblisketSession } from '../../org/allbinary/logic/communication/http/request/session/WeblisketSession.js';
+//not GWT import const WeblisketSession
+
+//not plain js import { LogUtil } 
+const LogUtil: typeof import('../../org/allbinary/logic/communication/log/LogUtil.js').LogUtil = globalThis.org.allbinary.logic.communication.log.LogUtil;
+type LogUtil<T = any, U = any> = import('../../org/allbinary/logic/communication/log/LogUtil.js').LogUtil;
+
+//not plain js import { StringMaker } 
+const StringMaker: typeof import('../../org/allbinary/logic/string/StringMaker.js').StringMaker = globalThis.org.allbinary.logic.string.StringMaker;
+type StringMaker<T = any, U = any> = import('../../org/allbinary/logic/string/StringMaker.js').StringMaker;
+
+import { StringValidationUtil } from '../../org/allbinary/logic/string/StringValidationUtil.js';
+//not GWT import const StringValidationUtil
+
+import { LogConfigTypeFactory } from '../../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.js';
+//not GWT import const LogConfigTypeFactory
+
+import { LogConfigTypes } from '../../org/allbinary/logic/communication/log/config/type/LogConfigTypes.js';
+//not GWT import const LogConfigTypes
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+//Current folder imports from return types, extended types, and scope (deduplicated)
+import { TagHelper } from './TagHelper.js';
+//sameFolderImports - not GWT import - same folder const TagHelper
+
+export class OrderHelper extends TagHelper {
+
+
+    readonly logUtil: LogUtil = LogUtil.getInstance()!;
+
+    private weblisketSession: WeblisketSession;
+
+    private storeFrontInterface: StoreFrontInterface;
+
+    private propertiesHashMap: HashMap<any, any>;
+
+    private pageContext: PageContext;
+
+    private request: HttpServletRequest;
+
+    public constructor(propertiesHashMap: HashMap<any, any>, pageContext: PageContext){
+
+        super();
+        this.propertiesHashMap= propertiesHashMap;
+
+        this.pageContext= pageContext;
+
+        this.request= pageContext!.getRequest() as HttpServletRequest;
+
+
+        let storeName: string = propertiesHashMap!.get(StoreFrontData.getInstance()!.NAME) as string;;
+
+
+        if(!StringValidationUtil.getInstance()!.isEmpty(storeName)) {
+            this.storeFrontInterface= StoreFrontFactory.getInstance(storeName);
+
+
+        }
+
+        this.weblisketSession= new WeblisketSession(this.propertiesHashMap, this.pageContext);
+
+    }
+
+
+    public setPaymentGateway(): Boolean{
+
+        try { 
+            let paymentGatewayBoolean: Boolean = Boolean.FALSE;;
+
+
+            let orderInterface: OrderInterface = this.weblisketSession!.getOrder()!;;
+
+
+            let requestPaymentGateway: string = this.request.getParameter(PaymentGatewayData.NAME.toString()) as string;;
+
+
+            if(!StringValidationUtil.getInstance()!.isEmpty(requestPaymentGateway)) {
+                this.weblisketSession!.setPaymentMethod(requestPaymentGateway);
+
+                orderInterface!.setPaymentMethod(requestPaymentGateway);
+
+                paymentGatewayBoolean= true;
+
+
+            }
+
+
+            let paymentGatewayEntityInterface: PaymentGatewayEntity = PaymentGatewayEntityFactory.getInstance() as PaymentGatewayEntity;;
+
+
+            let paymentTypeVector: BasicArrayList = paymentGatewayEntityInterface!.findPaymentTypeVectorByStore(this.weblisketSession!.getStoreName())!;;
+
+
+            if(paymentTypeVector!.size() == 1) {
+
+                let paymentType: BasicPaymentType = paymentTypeVector!.get(0) as BasicPaymentType;;
+
+
+                let paymentGatewayInterface: PaymentGatewayInterface = paymentGatewayEntityInterface!.getPaymentGatewayInterface(this.weblisketSession!.getStoreName(), paymentType) as PaymentGatewayInterface;;
+
+
+                let paymentGateway: string = paymentGatewayInterface!.getName()!;;
+
+                this.weblisketSession!.setPaymentMethod(paymentGateway);
+
+                orderInterface!.setPaymentMethod(paymentGateway);
+
+                paymentGatewayBoolean= true;
+
+
+            }
+
+
+            if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLTAGS)) {
+
+                let stringBuffer: StringMaker = new StringMaker();;
+
+                stringBuffer!.append("Successfully set PaymentGateway Order: ");
+
+                stringBuffer!.append(orderInterface!.getId());
+
+                stringBuffer!.append(" to: ");
+
+                stringBuffer!.append(orderInterface!.getPaymentMethod());
+
+                this.logUtil!.putF(stringBuffer!.toString(), this, "setPaymentGateway()");
+
+
+            }
+
+
+
+
+            //if statement needs to be on the same line and ternary does not work the same way.
+            return paymentGatewayBoolean;
+
+        }
+        catch (caught: any) {
+            {
+                const e = caught;
+
+
+                if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLTAGSERROR)) {
+
+                    let stringBuffer: StringMaker = new StringMaker();;
+
+                    stringBuffer!.append("Failed to set PaymentGateway for Order: ");
+
+
+                    try { 
+                        let orderInterface: OrderInterface = this.weblisketSession!.getOrder()!;;
+
+
+                        if(orderInterface != 
+                            null
+                        ) {
+                            stringBuffer!.append(orderInterface!.getId());
+
+                            stringBuffer!.append(" to: ");
+
+                            stringBuffer!.append(orderInterface!.getPaymentMethod());
+
+
+                        }
+
+                    }
+                    catch (caught: any) {
+                        {
+                            const ex = caught;
+
+                            stringBuffer!.append(" Exception Getting");
+
+
+                        }
+                    }
+
+                    this.logUtil!.put(stringBuffer!.toString(), this, "setPaymentGateway()", e);
+
+
+                }
+
+
+
+
+                //if statement needs to be on the same line and ternary does not work the same way.
+                return false;
+
+
+            }
+        }
+
+    }
+
+
+    public process(): string{
+
+        try { 
+            let order: OrderInterface = this.weblisketSession!.getOrder()!;;
+
+            order.setStoreName(this.storeFrontInterface!.getName());
+
+
+            let result: string = OrderProcessorUtil.getInstance()!.process(this.weblisketSession!.getUserName(), order as Order)!;;
+
+
+            if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLTAGS)) {
+                this.logUtil!.putF("Successfully Processed Order: " + result, this, "processOrder()");
+
+
+            }
+
+
+
+
+            //if statement needs to be on the same line and ternary does not work the same way.
+            return result;
+
+        }
+        catch (caught: any) {
+            {
+                const e = caught;
+
+
+                let stringBuffer: StringMaker = new StringMaker();;
+
+                stringBuffer!.append("Failed to Process Order: ");
+
+
+                try {
+                    stringBuffer!.append(this.weblisketSession!.getOrder()!.getId());
+
+                }
+                catch (caught: any) {
+                    {
+                        const ex = caught;
+
+                        stringBuffer!.append(" Exception Getting Id");
+
+
+                    }
+                }
+
+
+                let error: string = stringBuffer!.toString()!;;
+
+
+                if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLTAGSERROR)) {
+                    this.logUtil!.put(this.commonStrings!.EXCEPTION, this, this.commonStrings!.PROCESS, e);
+
+
+                }
+
+
+
+
+                //if statement needs to be on the same line and ternary does not work the same way.
+                return error;
+
+
+            }
+        }
+
+    }
+
+
+}
+

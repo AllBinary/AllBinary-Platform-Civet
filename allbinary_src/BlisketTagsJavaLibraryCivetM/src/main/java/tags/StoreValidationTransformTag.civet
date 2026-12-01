@@ -1,0 +1,126 @@
+"civet esCompat"
+
+/*
+                * 
+                *  AllBinary Open License Version 1
+                *  Copyright (c) 2011 AllBinary
+                *  
+                *  By agreeing to this license you and any business entity you represent are
+                *  legally bound to the AllBinary Open License Version 1 legal agreement.
+                *  
+                *  You may obtain the AllBinary Open License Version 1 legal agreement from
+                *  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+                *  
+                *  Created By: Travis Berthelot  
+        */
+
+/* Generated Code Do Not Modify */
+
+
+
+
+import { Exception } from '../java/lang/Exception.js';
+
+import { JspTagException } from '../javax/servlet/jsp/JspTagException.js';
+//not GWT import const JspTagException
+
+import { StoreFrontData } from '../org/allbinary/business/context/modules/storefront/StoreFrontData.js';
+//not GWT import const StoreFrontData
+
+import { AbResponseHandler } from '../org/allbinary/logic/communication/http/request/AbResponseHandler.js';
+//not GWT import const AbResponseHandler
+
+//not plain js import { LogUtil } 
+const LogUtil: typeof import('../org/allbinary/logic/communication/log/LogUtil.js').LogUtil = globalThis.org.allbinary.logic.communication.log.LogUtil;
+type LogUtil<T = any, U = any> = import('../org/allbinary/logic/communication/log/LogUtil.js').LogUtil;
+
+import { LogConfigTypeFactory } from '../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.js';
+//not GWT import const LogConfigTypeFactory
+
+import { LogConfigTypes } from '../org/allbinary/logic/communication/log/config/type/LogConfigTypes.js';
+//not GWT import const LogConfigTypes
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+//Current folder imports from return types, extended types, and scope (deduplicated)
+import { ValidationTransformTag } from './ValidationTransformTag.js';
+//sameFolderImports - not GWT import - same folder const ValidationTransformTag
+
+export class StoreValidationTransformTag extends ValidationTransformTag {
+
+
+    readonly logUtil: LogUtil = LogUtil.getInstance()!;
+
+    private storeName: string;
+
+    public constructor(){
+        super();
+
+
+        //For kotlin this is before the body of the constructor.
+
+    }
+
+
+    public setStoreName(value: string){
+        this.storeName= value;
+
+        this.getPropertiesHashMap()!.put(StoreFrontData.getInstance()!.NAME, this.storeName);
+
+    }
+
+
+    //@Throws(JspTagException.constructor)
+
+    public doStartTag(): number{
+
+        try { 
+            if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.JSPTAG)) {
+                this.logUtil!.putF("Tag Start", this, tagStrings!.DO_START_TAG);
+
+
+            }
+
+
+
+
+            //if statement needs to be on the same line and ternary does not work the same way.
+            return super.doStartTag();;
+
+        }
+        catch (caught: any) {
+            {
+                const e = caught;
+
+                AbResponseHandler.sendJspTagRedirect(this.pageContext, e);
+
+
+
+
+                //if statement needs to be on the same line and ternary does not work the same way.
+                return SKIP_BODY;
+
+
+            }
+        }
+
+    }
+
+
+}
+

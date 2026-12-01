@@ -1,0 +1,201 @@
+"civet esCompat"
+
+/*
+                * 
+                *  AllBinary Open License Version 1
+                *  Copyright (c) 2011 AllBinary
+                *  
+                *  By agreeing to this license you and any business entity you represent are
+                *  legally bound to the AllBinary Open License Version 1 legal agreement.
+                *  
+                *  You may obtain the AllBinary Open License Version 1 legal agreement from
+                *  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+                *  
+                *  Created By: Travis Berthelot  
+        */
+
+/* Generated Code Do Not Modify */
+
+
+
+
+import { Object } from '../../../java/lang/Object.js';
+
+
+//not plain js import { StringMaker } 
+const StringMaker: typeof import('../logic/string/StringMaker.js').StringMaker = globalThis.org.allbinary.logic.string.StringMaker;
+type StringMaker<T = any, U = any> = import('../logic/string/StringMaker.js').StringMaker;
+
+//not plain js import { CommonLabels } 
+const CommonLabels: typeof import('../string/CommonLabels.js').CommonLabels = globalThis.org.allbinary.string.CommonLabels;
+type CommonLabels<T = any, U = any> = import('../string/CommonLabels.js').CommonLabels;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+//Current folder imports from return types, extended types, and scope (deduplicated)
+
+export class CircularIndexUtil
+    extends Object {
+
+
+    public static readonly NULL_CIRCULAR_INDEX_UTIL: CircularIndexUtil = new CircularIndexUtil(0, 0);
+
+    public static createInstance(max: number): CircularIndexUtil{
+
+
+
+        //if statement needs to be on the same line and ternary does not work the same way.
+        return new CircularIndexUtil(0, max);
+
+    }
+
+
+    public static createInstanceAt(index: number, max: number): CircularIndexUtil{
+
+
+
+        //if statement needs to be on the same line and ternary does not work the same way.
+        return new CircularIndexUtil(index, max);
+
+    }
+
+
+    private index: number = 0;
+
+    private lastIndex: number = 0;
+
+    private size: number = 0;
+
+    private constructor(index: number, size: number){
+
+        super();
+        this.setSize(size);
+
+        this.setIndex(index);
+
+    }
+
+
+    public next(): number{
+
+        if(this.index >= this.lastIndex) {
+            this.index= 0;
+
+
+        }
+
+        else {
+            this.index++;
+
+
+        }
+
+
+
+
+        //if statement needs to be on the same line and ternary does not work the same way.
+        return this.index;
+
+    }
+
+
+    public previous(): number{
+
+        if(this.index < 1) {
+            this.index= this.lastIndex;
+
+
+        }
+
+        else {
+            this.index--;
+
+
+        }
+
+
+
+
+        //if statement needs to be on the same line and ternary does not work the same way.
+        return this.index;
+
+    }
+
+
+    public setIndex(index: number){
+
+        if(index > this.lastIndex) {
+
+
+
+            //if statement needs to be on the same line and ternary does not work the same way.
+            return ;
+
+
+        }
+
+        this.index= index;
+
+    }
+
+
+    public getIndex(): number{
+
+
+
+        //if statement needs to be on the same line and ternary does not work the same way.
+        return this.index;
+
+    }
+
+
+    public setSize(size: number){
+        this.size= size;
+
+        this.lastIndex= size - 1;
+
+        this.index= 0;
+
+    }
+
+
+    public getSize(): number{
+
+
+
+        //if statement needs to be on the same line and ternary does not work the same way.
+        return this.size;
+
+    }
+
+
+    public toString(): string{
+
+
+
+        //if statement needs to be on the same line and ternary does not work the same way.
+        return new StringMaker().append(CommonLabels.getInstance()!.INDEX_LABEL)!.appendint(this.index)!.append("lastIndex: ")!.appendint(this.lastIndex)!.append("size: ")!.appendint(this.size)!.toString();;
+
+    }
+
+
+}
+

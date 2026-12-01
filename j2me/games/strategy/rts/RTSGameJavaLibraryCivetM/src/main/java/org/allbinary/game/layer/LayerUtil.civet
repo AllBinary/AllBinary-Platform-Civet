@@ -1,0 +1,111 @@
+"civet esCompat"
+
+/*
+                *  
+                *  AllBinary Open License Version 1 
+                *  Copyright (c) 2003 AllBinary 
+                *   
+                *  By agreeing to this license you and any business entity you represent are 
+                *  legally bound to the AllBinary Open License Version 1 legal agreement. 
+                *   
+                *  You may obtain the AllBinary Open License Version 1 legal agreement from 
+                *  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+                *   
+                *  Created By: Travis Berthelot    
+        */
+
+/* Generated Code Do Not Modify */
+
+
+
+
+import { Object } from '../../../../java/lang/Object.js';
+
+//not plain js import { CommonSeps } 
+const CommonSeps: typeof import('../../string/CommonSeps.js').CommonSeps = globalThis.org.allbinary.string.CommonSeps;
+type CommonSeps<T = any, U = any> = import('../../string/CommonSeps.js').CommonSeps;
+
+//not plain js import { StringMaker } 
+const StringMaker: typeof import('../../logic/string/StringMaker.js').StringMaker = globalThis.org.allbinary.logic.string.StringMaker;
+type StringMaker<T = any, U = any> = import('../../logic/string/StringMaker.js').StringMaker;
+
+//not plain js import { StringUtil } 
+const StringUtil: typeof import('../../logic/string/StringUtil.js').StringUtil = globalThis.org.allbinary.logic.string.StringUtil;
+type StringUtil<T = any, U = any> = import('../../logic/string/StringUtil.js').StringUtil;
+
+//not plain js import { PositionStrings } 
+const PositionStrings: typeof import('../../math/PositionStrings.js').PositionStrings = globalThis.org.allbinary.math.PositionStrings;
+type PositionStrings<T = any, U = any> = import('../../math/PositionStrings.js').PositionStrings;
+
+//not plain js import { ABHashtable } 
+const ABHashtable: typeof import('../../util/ABHashtable.js').ABHashtable = globalThis.org.allbinary.util.ABHashtable;
+type ABHashtable<T = any, U = any> = import('../../util/ABHashtable.js').ABHashtable;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+//Current folder imports from return types, extended types, and scope (deduplicated)
+
+export class LayerUtil
+    extends Object {
+
+
+    private static readonly HASHTABLE: string = "Hashtable: ";
+
+    public static toString(hashtable: ABHashtable<any, any>, x: number, y: number, z: number): string{
+
+        let commonSeps: CommonSeps = CommonSeps.getInstance()!;;
+
+
+        let positionStrings: PositionStrings = PositionStrings.getInstance()!;;
+
+
+        let stringBuffer: StringMaker = new StringMaker();;
+
+        stringBuffer!.append(LayerUtil.HASHTABLE);
+
+        stringBuffer!.append(StringUtil.getInstance()!.toString(hashtable));
+
+        stringBuffer!.append(commonSeps!.SPACE);
+
+        stringBuffer!.append(positionStrings!.X_LABEL);
+
+        stringBuffer!.appendint(x);
+
+        stringBuffer!.append(commonSeps!.SPACE);
+
+        stringBuffer!.append(positionStrings!.Y_LABEL);
+
+        stringBuffer!.appendint(y);
+
+        stringBuffer!.append(commonSeps!.SPACE);
+
+        stringBuffer!.append(positionStrings!.Z_LABEL);
+
+        stringBuffer!.appendint(z);
+
+
+
+
+        //if statement needs to be on the same line and ternary does not work the same way.
+        return stringBuffer!.toString();;
+
+    }
+
+
+}
+

@@ -1,0 +1,897 @@
+"civet esCompat"
+
+/*
+                * 
+                *  AllBinary Open License Version 1
+                *  Copyright (c) 2011 AllBinary
+                *  
+                *  By agreeing to this license you and any business entity you represent are
+                *  legally bound to the AllBinary Open License Version 1 legal agreement.
+                *  
+                *  You may obtain the AllBinary Open License Version 1 legal agreement from
+                *  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+                *  
+                *  Created By: Travis Berthelot  
+        */
+
+/* Generated Code Do Not Modify */
+
+
+
+
+import { Exception } from '../../../../java/lang/Exception.js';
+
+import { Integer } from '../../../../java/lang/Integer.js';
+
+//import { Double } from '../../../../java/lang/Double.js';
+const Double = (globalThis.java?.lang?.Double ?? class {}) as typeof globalThis.java.lang.Double;
+
+const Short = (globalThis.java?.lang?.Short ?? class {}) as typeof globalThis.java.lang.Short;
+
+import { BufferedImage } from '../../../../java/awt/image/BufferedImage.js';
+//not GWT import const BufferedImage
+
+import { File } from '../../../../java/io/File.js';
+//not GWT import const File
+
+import { swing } from '../../../../javax/swing.js';
+//not GWT import const swing
+
+//not plain js import { LogUtil } 
+const LogUtil: typeof import('../../logic/communication/log/LogUtil.js').LogUtil = globalThis.org.allbinary.logic.communication.log.LogUtil;
+type LogUtil<T = any, U = any> = import('../../logic/communication/log/LogUtil.js').LogUtil;
+
+import { FileWrapperUtil } from '../../../../org/allbinary/logic/io/file/FileWrapperUtil.js';
+//not GWT import const FileWrapperUtil
+
+//not plain js import { StringMaker } 
+const StringMaker: typeof import('../../logic/string/StringMaker.js').StringMaker = globalThis.org.allbinary.logic.string.StringMaker;
+type StringMaker<T = any, U = any> = import('../../logic/string/StringMaker.js').StringMaker;
+
+//not plain js import { StringUtil } 
+const StringUtil: typeof import('../../logic/string/StringUtil.js').StringUtil = globalThis.org.allbinary.logic.string.StringUtil;
+type StringUtil<T = any, U = any> = import('../../logic/string/StringUtil.js').StringUtil;
+
+import { ImagePersistanceUtil } from '../../../../org/allbinary/media/image/ImagePersistanceUtil.js';
+//not GWT import const ImagePersistanceUtil
+
+import { ImageProcessorInput } from '../../../../org/allbinary/media/image/ImageProcessorInput.js';
+//not GWT import const ImageProcessorInput
+
+import { ImageProcessorInputCompositeInterface } from '../../../../org/allbinary/media/image/ImageProcessorInputCompositeInterface.js';
+//not GWT import const ImageProcessorInputCompositeInterface
+
+import { ImageStrings } from '../../../../org/allbinary/media/image/ImageStrings.js';
+//not GWT import const ImageStrings
+
+import { ImageUnifierCell } from '../../../../org/allbinary/media/image/ImageUnifierCell.js';
+//not GWT import const ImageUnifierCell
+
+import { ImageUnifierProperties } from '../../../../org/allbinary/media/image/ImageUnifierProperties.js';
+//not GWT import const ImageUnifierProperties
+
+import { ImageUnifierUtil } from '../../../../org/allbinary/media/image/ImageUnifierUtil.js';
+//not GWT import const ImageUnifierUtil
+
+import { ImageUtil } from '../../../../org/allbinary/media/image/ImageUtil.js';
+//not GWT import const ImageUtil
+
+import { ImagesRatioUtil } from '../../../../org/allbinary/media/image/ImagesRatioUtil.js';
+//not GWT import const ImagesRatioUtil
+
+//not plain js import { CommonPhoneStrings } 
+const CommonPhoneStrings: typeof import('../../string/CommonPhoneStrings.js').CommonPhoneStrings = globalThis.org.allbinary.string.CommonPhoneStrings;
+type CommonPhoneStrings<T = any, U = any> = import('../../string/CommonPhoneStrings.js').CommonPhoneStrings;
+
+//not plain js import { CommonSeps } 
+const CommonSeps: typeof import('../../string/CommonSeps.js').CommonSeps = globalThis.org.allbinary.string.CommonSeps;
+type CommonSeps<T = any, U = any> = import('../../string/CommonSeps.js').CommonSeps;
+
+//not plain js import { CommonStrings } 
+const CommonStrings: typeof import('../../string/CommonStrings.js').CommonStrings = globalThis.org.allbinary.string.CommonStrings;
+type CommonStrings<T = any, U = any> = import('../../string/CommonStrings.js').CommonStrings;
+
+import { Dimension } from '../../../../java/awt/Dimension.js';
+//not GWT import const Dimension
+
+import { ActionEvent } from '../../../../java/awt/event/ActionEvent.js';
+//not GWT import const ActionEvent
+
+import { ActionListener } from '../../../../java/awt/event/ActionListener.js';
+//not GWT import const ActionListener
+
+import { KeyAdapter } from '../../../../java/awt/event/KeyAdapter.js';
+//not GWT import const KeyAdapter
+
+import { KeyEvent } from '../../../../java/awt/event/KeyEvent.js';
+//not GWT import const KeyEvent
+
+import { PropertyChangeEvent } from '../../../../java/beans/PropertyChangeEvent.js';
+//not GWT import const PropertyChangeEvent
+
+import { PropertyChangeListener } from '../../../../java/beans/PropertyChangeListener.js';
+//not GWT import const PropertyChangeListener
+
+import { GroupLayout } from '../../../../javax/swing/GroupLayout.js';
+//not GWT import const GroupLayout
+
+import { JButton } from '../../../../javax/swing/JButton.js';
+//not GWT import const JButton
+
+import { JLabel } from '../../../../javax/swing/JLabel.js';
+//not GWT import const JLabel
+
+import { JList } from '../../../../javax/swing/JList.js';
+//not GWT import const JList
+
+import { JPanel } from '../../../../javax/swing/JPanel.js';
+//not GWT import const JPanel
+
+import { JScrollPane } from '../../../../javax/swing/JScrollPane.js';
+//not GWT import const JScrollPane
+
+import { JTextField } from '../../../../javax/swing/JTextField.js';
+//not GWT import const JTextField
+
+import { LayoutStyle } from '../../../../javax/swing/LayoutStyle.js';
+//not GWT import const LayoutStyle
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+//Current folder imports from return types, extended types, and scope (deduplicated)
+import { ImageIconUnique } from './ImageIconUnique.js';
+//sameFolderImports - not GWT import - same folder const ImageIconUnique
+import { DefaultListModel } from './DefaultListModel.js';
+//sameFolderImports - not GWT import - same folder const DefaultListModel
+import { ImageIcon } from './ImageIcon.js';
+//sameFolderImports - not GWT import - same folder const ImageIcon
+import { Icon } from './Icon.js';
+//sameFolderImports - not GWT import - same folder const Icon
+
+export class ImageUnifierJPanel extends JPanel implements ImageProcessorInputCompositeInterface {
+
+
+    readonly logUtil: LogUtil = LogUtil.getInstance()!;
+
+    private readonly commonStrings: CommonStrings = CommonStrings.getInstance()!;
+
+    private readonly imageStrings: ImageStrings = ImageStrings.getInstance()!;
+
+    private readonly imagesRatioUtil: ImagesRatioUtil = ImagesRatioUtil.getInstance()!;
+
+    private imageProcessorInput: ImageProcessorInput;
+
+    private icon: ImageIconUnique[];
+
+    private imageUnifierProperties: ImageUnifierProperties;
+
+    private result: BufferedImage;
+
+    private isImageFillIn: boolean = true;
+
+    public constructor(imageProcessorInput: ImageProcessorInput){
+
+        super();
+        this.initComponents();
+
+        this.setImageProcessorInput(imageProcessorInput);
+
+    }
+
+
+    public init(){
+
+        try { 
+            let imageProcessorInput: ImageProcessorInput = this.getImageProcessorInput()!;;
+
+
+            let bufferedImageArray: BufferedImage[] = imageProcessorInput!.getBufferedImageArray()!;;
+
+            this.icon= new Array(bufferedImageArray!.length);
+
+
+            let defaultListModel: DefaultListModel = new DefaultListModel();;
+
+
+
+
+
+            for (
+                let index: number = 0;index < bufferedImageArray!.length; index++) {
+
+                let width: number = bufferedImageArray[index]!.getWidth()!;;
+
+
+                let height: number = bufferedImageArray[index]!.getHeight()!;;
+
+
+                let newWidth: number = 52;;
+
+
+                let oldRatio: number = width / height;;
+
+
+                let newHeight: number = globalThis.Math.trunc((newWidth / oldRatio));;
+
+
+                let iconBufferedImage: BufferedImage = ImageUtil.getInstance()!.createBufferedImage(bufferedImageArray[index]!, newWidth, newHeight, true)!;;
+
+                this.icon[index]= new ImageIconUnique(iconBufferedImage, index);
+
+                defaultListModel!.addElement(this.icon[index]!);
+
+            }
+
+            this.imageJList!.setModel(defaultListModel);
+
+            this.updateOnPropertiesChange();
+
+        }
+        catch (caught: any) {
+            {
+                const e = caught;
+
+                this.logUtil!.put(this.commonStrings!.EXCEPTION, this, this.commonStrings!.INIT, e);
+
+
+            }
+        }
+
+    }
+
+    updateImage(...args: any[]): any {
+
+
+        if (args.length === 0) return this.updateImage$overload1();
+
+        if (args.length === 1) return this.updateImage$overload2(args[0]);
+
+        throw new TypeError('No matching overload: updateImage'); }
+
+    updateImage$overload1(){
+
+        try { 
+            let bufferedImageArray: BufferedImage[] = this.getImageProcessorInput()!.getBufferedImageArray()!;;
+
+
+            let tempBufferedImageArray: BufferedImage[] = new Array(bufferedImageArray!.length);;
+
+
+
+
+
+            for (
+                let index: number = 0;index < bufferedImageArray!.length; index++) {
+
+                let indexedImageIcon: ImageIconUnique = this.imageJList!.getModel()!.getElementAt(index) as ImageIconUnique;;
+
+
+                let bufferedImage: BufferedImage = ImageUtil.getInstance()!.createBufferedImage(bufferedImageArray[indexedImageIcon!.getId()]!, this.imageUnifierProperties!.getImageUnifierCell()!.getWidth(), this.imageUnifierProperties!.getImageUnifierCell()!.getHeight(), false)!;;
+
+                tempBufferedImageArray[index]= bufferedImage;
+
+            }
+
+
+            let totalImages: number = this.imageUnifierProperties!.getRows() * this.imageUnifierProperties!.getColumns();;
+
+
+            let averageRatio: number = this.imagesRatioUtil!.getAverage(tempBufferedImageArray, totalImages)!;;
+
+
+            let averageRatioString: string = new number(averageRatio).toString()!;;
+
+
+            if(averageRatioString!.length > 4) {
+                averageRatioString= averageRatioString!.substring(0, 4);
+
+
+            }
+
+            this.avgRatioJTextField!.setText(averageRatioString);
+
+            this.fudgeItJButton!.setEnabled(false);
+
+
+            if(!this.imagesRatioUtil!.isEqual(tempBufferedImageArray, totalImages)) {
+
+                if(this.isImageFillIn) {
+                    this.fudgeItJButton!.setEnabled(true);
+
+
+                }
+
+
+            }
+
+            this.updateImage(tempBufferedImageArray);
+
+        }
+        catch (caught: any) {
+            {
+                const e = caught;
+
+                this.logUtil!.put(this.commonStrings!.EXCEPTION, this, "updateImage", e);
+
+
+            }
+        }
+
+    }
+
+
+    updateImageWithFudgedImages(){
+
+        try { 
+            let bufferedImageArray: BufferedImage[] = this.getImageProcessorInput()!.getBufferedImageArray()!;;
+
+
+            let tempBufferedImageArray: BufferedImage[] = new Array(bufferedImageArray!.length);;
+
+
+
+
+
+            for (
+                let index: number = 0;index < bufferedImageArray!.length; index++) {
+
+                let indexedImageIcon: ImageIconUnique = this.imageJList!.getModel()!.getElementAt(index) as ImageIconUnique;;
+
+
+                let bufferedImage: BufferedImage = ImageUtil.getInstance()!.createBufferedImage(bufferedImageArray[indexedImageIcon!.getId()]!, this.imageUnifierProperties!.getImageUnifierCell()!.getWidth(), this.imageUnifierProperties!.getImageUnifierCell()!.getHeight(), false)!;;
+
+                tempBufferedImageArray[index]= bufferedImage;
+
+            }
+
+
+            let totalImages: number = this.imageUnifierProperties!.getRows() * this.imageUnifierProperties!.getColumns();;
+
+
+            let averageRatio: number = this.imagesRatioUtil!.getAverage(tempBufferedImageArray, totalImages)!;;
+
+
+            let fudgedBufferedImageArray: BufferedImage[] = this.imagesRatioUtil!.fudge(tempBufferedImageArray, totalImages, averageRatio)!;;
+
+            this.updateImage(fudgedBufferedImageArray);
+
+        }
+        catch (caught: any) {
+            {
+                const e = caught;
+
+                this.logUtil!.put(this.commonStrings!.EXCEPTION, this, "updateImageWithFudgedImages", e);
+
+
+            }
+        }
+
+    }
+
+
+    updateImage$overload2(tempBufferedImageArray: BufferedImage[]){
+        this.result= ImageUnifierUtil.getInstance()!.getImage(tempBufferedImageArray, this.imageUnifierProperties);
+
+
+        let image: Icon = new ImageIcon(this.result);;
+
+
+        let label: JLabel = new JLabel(image);;
+
+        this.jScrollPane2!.getViewport()!.add(label);
+
+        this.updateUI();
+
+    }
+
+
+    updateOnPropertiesChange(){
+
+        if(this.rowsJTextField!.getText()!.length() > 0 && this.columnsJTextField!.getText()!.length() > 0 && this.cellWidthJTextField!.getText()!.length() > 0 && this.cellHeightJTextField!.getText()!.length() > 0) {
+            this.imageUnifierProperties= new ImageUnifierProperties();
+
+            this.imageUnifierProperties!.setRows(new Integer(this.rowsJTextField!.getText()));
+
+            this.imageUnifierProperties!.setColumns(new Integer(this.columnsJTextField!.getText()));
+
+
+            let imageUnifierCell: ImageUnifierCell = new ImageUnifierCell(new Integer(this.cellWidthJTextField!.getText()), new Integer(this.cellHeightJTextField!.getText()));;
+
+            this.imageUnifierProperties!.setImageUnifierCell(imageUnifierCell);
+
+
+            let cellRatio: number = (imageUnifierCell!.getWidth() / imageUnifierCell!.getHeight());;
+
+
+            let cellRatioString: string = new number(cellRatio).toString()!;;
+
+
+            if(cellRatioString!.length > 4) {
+                cellRatioString= cellRatioString!.substring(0, 4);
+
+
+            }
+
+            this.cellRatioJTextField!.setText(cellRatioString);
+
+            this.updateImage();
+
+
+        }
+
+    }
+
+
+    initComponents(){
+
+        let commonPhoneStrings: CommonPhoneStrings = CommonPhoneStrings.getInstance()!;;
+
+        this.jScrollPane1= new JScrollPane();
+
+        this.imageJList= new JList();
+
+        this.jScrollPane2= new JScrollPane();
+
+        this.jPanel1= new JPanel();
+
+        this.jButton1= new JButton();
+
+        this.upJButton= new JButton();
+
+        this.downJButton= new JButton();
+
+        this.fudgeItJButton= new JButton();
+
+        this.jLabel2= new JLabel();
+
+        this.columnsJTextField= new JTextField();
+
+        this.jLabel1= new JLabel();
+
+        this.rowsJTextField= new JTextField();
+
+        this.jLabel3= new JLabel();
+
+        this.cellWidthJTextField= new JTextField();
+
+        this.jLabel4= new JLabel();
+
+        this.cellHeightJTextField= new JTextField();
+
+        this.jLabel5= new JLabel();
+
+        this.cellRatioJTextField= new JTextField();
+
+        this.jLabel6= new JLabel();
+
+        this.avgRatioJTextField= new JTextField();
+
+        this.jButton2= new JButton();
+
+        this.jButtonOrder= new JButton();
+
+        setMinimumSize(new Dimension(500, 375));
+
+        setPreferredSize(new Dimension(0, 0));
+
+        this.imageJList!.setMinimumSize(new Dimension(50, 0));
+
+        this.jScrollPane1!.setViewportView(this.imageJList);
+
+        this.jButton1!.setText("Save");
+
+        this.jButton1!.addActionListener(new class extends ActionListener {
+
+                public actionPerformed(evt: ActionEvent){
+                    jButton1ActionPerformed(evt);
+
+                }
+
+            }());
+
+        this.upJButton!.setText("Up");
+
+        this.upJButton!.addActionListener(new class extends ActionListener {
+
+                public actionPerformed(evt: ActionEvent){
+                    upJButtonActionPerformed(evt);
+
+                }
+
+            }());
+
+        this.downJButton!.setText("Down");
+
+        this.downJButton!.addActionListener(new class extends ActionListener {
+
+                public actionPerformed(evt: ActionEvent){
+                    downJButtonActionPerformed(evt);
+
+                }
+
+            }());
+
+        this.fudgeItJButton!.setText("Fudge It!");
+
+        this.fudgeItJButton!.addActionListener(new class extends ActionListener {
+
+                public actionPerformed(evt: ActionEvent){
+                    fudgeItJButtonActionPerformed(evt);
+
+                }
+
+            }());
+
+        this.jLabel2!.setText("Columns:");
+
+        this.columnsJTextField!.setText(commonPhoneStrings!.TWO);
+
+        this.columnsJTextField!.addActionListener(new class extends ActionListener {
+
+                public actionPerformed(evt: ActionEvent){
+                    columnsJTextFieldActionPerformed(evt);
+
+                }
+
+            }());
+
+        this.columnsJTextField!.addPropertyChangeListener(new class extends PropertyChangeListener {
+
+                public propertyChange(evt: PropertyChangeEvent){
+                    columnsJTextFieldPropertyChange(evt);
+
+                }
+
+            }());
+
+        this.columnsJTextField!.addKeyListener(new class extends KeyAdapter {
+
+                public keyPressed(evt: KeyEvent){
+                    columnsJTextFieldKeyPressed(evt);
+
+                }
+
+                public keyTyped(evt: KeyEvent){
+                    columnsJTextFieldKeyTyped(evt);
+
+                }
+
+            }());
+
+        this.jLabel1!.setText("Rows:");
+
+        this.rowsJTextField!.setText(commonPhoneStrings!.TWO);
+
+        this.rowsJTextField!.addActionListener(new class extends ActionListener {
+
+                public actionPerformed(evt: ActionEvent){
+                    rowsJTextFieldActionPerformed(evt);
+
+                }
+
+            }());
+
+        this.jLabel3!.setText("Cell Width:");
+
+        this.cellWidthJTextField!.setText("200");
+
+        this.cellWidthJTextField!.addActionListener(new class extends ActionListener {
+
+                public actionPerformed(evt: ActionEvent){
+                    cellWidthJTextFieldActionPerformed(evt);
+
+                }
+
+            }());
+
+        this.jLabel4!.setText("Cell Height:");
+
+        this.cellHeightJTextField!.setText("150");
+
+        this.cellHeightJTextField!.addActionListener(new class extends ActionListener {
+
+                public actionPerformed(evt: ActionEvent){
+                    cellHeightJTextFieldActionPerformed(evt);
+
+                }
+
+            }());
+
+        this.jLabel5!.setText("Cell Ratio:");
+
+        this.cellRatioJTextField!.setEditable(false);
+
+        this.jLabel6!.setText("Avg Image Ratio:");
+
+        this.avgRatioJTextField!.setEditable(false);
+
+        this.jButton2!.setText(this.commonStrings!.UPDATE);
+
+        this.jButton2!.addActionListener(new class extends ActionListener {
+
+                public actionPerformed(evt: ActionEvent){
+                    jButton2ActionPerformed(evt);
+
+                }
+
+            }());
+
+        this.jButtonOrder!.setText("Order");
+
+        this.jButtonOrder!.addActionListener(new class extends ActionListener {
+
+                public actionPerformed(evt: ActionEvent){
+                    jButtonOrderActionPerformed(evt);
+
+                }
+
+            }());
+
+
+        let jPanel1Layout: GroupLayout = new GroupLayout(this.jPanel1);;
+
+        this.jPanel1!.setLayout(jPanel1Layout);
+
+        jPanel1Layout!.setHorizontalGroup(jPanel1Layout!.createParallelGroup(GroupLayout.Alignment.LEADING)!.addGroup(GroupLayout.Alignment.TRAILING, jPanel1Layout!.createSequentialGroup()!.addContainerGap()!.addGroup(jPanel1Layout!.createParallelGroup(GroupLayout.Alignment.TRAILING)!.addComponent(this.jButton1, GroupLayout.DEFAULT_SIZE, 151, Short.MAX_VALUE)!.addGroup(jPanel1Layout!.createSequentialGroup()!.addComponent(this.upJButton, GroupLayout.PREFERRED_SIZE, 71, GroupLayout.PREFERRED_SIZE)!.addPreferredGap(LayoutStyle.ComponentPlacement.RELATED, 10, Short.MAX_VALUE)!.addComponent(this.downJButton, GroupLayout.PREFERRED_SIZE, 70, GroupLayout.PREFERRED_SIZE))!.addComponent(this.fudgeItJButton, GroupLayout.Alignment.LEADING, GroupLayout.DEFAULT_SIZE, 151, Short.MAX_VALUE)!.addGroup(GroupLayout.Alignment.LEADING, jPanel1Layout!.createSequentialGroup()!.addComponent(this.jLabel3)!.addPreferredGap(LayoutStyle.ComponentPlacement.RELATED, 99, GroupLayout.PREFERRED_SIZE))!.addGroup(GroupLayout.Alignment.LEADING, jPanel1Layout!.createSequentialGroup()!.addComponent(this.jLabel4)!.addPreferredGap(LayoutStyle.ComponentPlacement.RELATED, 96, GroupLayout.PREFERRED_SIZE))!.addComponent(this.avgRatioJTextField, GroupLayout.Alignment.LEADING, GroupLayout.DEFAULT_SIZE, 151, Short.MAX_VALUE)!.addComponent(this.jLabel6, GroupLayout.Alignment.LEADING, GroupLayout.DEFAULT_SIZE, 151, Short.MAX_VALUE)!.addComponent(this.cellRatioJTextField, GroupLayout.Alignment.LEADING, GroupLayout.DEFAULT_SIZE, 151, Short.MAX_VALUE)!.addComponent(this.jLabel5, GroupLayout.Alignment.LEADING, GroupLayout.DEFAULT_SIZE, 151, Short.MAX_VALUE)!.addComponent(this.cellHeightJTextField, GroupLayout.Alignment.LEADING, GroupLayout.DEFAULT_SIZE, 151, Short.MAX_VALUE)!.addComponent(this.cellWidthJTextField, GroupLayout.Alignment.LEADING, GroupLayout.DEFAULT_SIZE, 151, Short.MAX_VALUE)!.addComponent(this.jButton2, GroupLayout.Alignment.LEADING, GroupLayout.DEFAULT_SIZE, 151, Short.MAX_VALUE)!.addGroup(GroupLayout.Alignment.LEADING, jPanel1Layout!.createSequentialGroup()!.addGroup(jPanel1Layout!.createParallelGroup(GroupLayout.Alignment.LEADING)!.addComponent(this.jLabel2)!.addComponent(this.jLabel1))!.addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)!.addGroup(jPanel1Layout!.createParallelGroup(GroupLayout.Alignment.LEADING)!.addComponent(this.rowsJTextField, GroupLayout.DEFAULT_SIZE, 103, Short.MAX_VALUE)!.addGroup(jPanel1Layout!.createSequentialGroup()!.addComponent(this.columnsJTextField, GroupLayout.DEFAULT_SIZE, 102, Short.MAX_VALUE)!.addGap(1, 1, 1))))!.addComponent(this.jButtonOrder, GroupLayout.DEFAULT_SIZE, 151, Short.MAX_VALUE))!.addContainerGap()));
+
+        jPanel1Layout!.setVerticalGroup(jPanel1Layout!.createParallelGroup(GroupLayout.Alignment.LEADING)!.addGroup(jPanel1Layout!.createSequentialGroup()!.addContainerGap()!.addComponent(this.jButton1)!.addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)!.addGroup(jPanel1Layout!.createParallelGroup(GroupLayout.Alignment.BASELINE)!.addComponent(this.upJButton)!.addComponent(this.downJButton))!.addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)!.addComponent(this.jButtonOrder)!.addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)!.addComponent(this.fudgeItJButton)!.addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)!.addGroup(jPanel1Layout!.createParallelGroup(GroupLayout.Alignment.BASELINE)!.addComponent(this.jLabel2)!.addComponent(this.columnsJTextField, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE))!.addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)!.addGroup(jPanel1Layout!.createParallelGroup(GroupLayout.Alignment.BASELINE)!.addComponent(this.jLabel1)!.addComponent(this.rowsJTextField, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE))!.addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)!.addComponent(this.jLabel3)!.addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)!.addComponent(this.cellWidthJTextField, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)!.addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)!.addComponent(this.jLabel4)!.addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)!.addComponent(this.cellHeightJTextField, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)!.addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)!.addComponent(this.jButton2)!.addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)!.addComponent(this.jLabel5)!.addPreferredGap(LayoutStyle.ComponentPlacement.RELATED, GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)!.addComponent(this.cellRatioJTextField, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)!.addGap(7, 7, 7)!.addComponent(this.jLabel6)!.addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)!.addComponent(this.avgRatioJTextField, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)!.addGap(66, 66, 66)));
+
+
+        let layout: GroupLayout = new GroupLayout(this);;
+
+        this.setLayout(layout);
+
+        layout.setHorizontalGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING)!.addGroup(layout.createSequentialGroup()!.addComponent(this.jScrollPane1, GroupLayout.PREFERRED_SIZE, 84, GroupLayout.PREFERRED_SIZE)!.addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)!.addComponent(this.jPanel1, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)!.addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)!.addComponent(this.jScrollPane2, GroupLayout.DEFAULT_SIZE, 527, Short.MAX_VALUE)));
+
+        layout.setVerticalGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING)!.addGroup(GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()!.addGroup(layout.createParallelGroup(GroupLayout.Alignment.TRAILING)!.addComponent(this.jPanel1, GroupLayout.Alignment.LEADING, 0, 445, Short.MAX_VALUE)!.addComponent(this.jScrollPane2, GroupLayout.Alignment.LEADING, GroupLayout.DEFAULT_SIZE, 445, Short.MAX_VALUE)!.addComponent(this.jScrollPane1, GroupLayout.Alignment.LEADING, GroupLayout.DEFAULT_SIZE, 445, Short.MAX_VALUE))!.addContainerGap()));
+
+    }
+
+
+    jButton2ActionPerformed(evt: ActionEvent){
+        this.updateOnPropertiesChange();
+
+    }
+
+
+    columnsJTextFieldKeyPressed(evt: KeyEvent){
+    }
+
+
+    columnsJTextFieldKeyTyped(evt: KeyEvent){
+    }
+
+
+    columnsJTextFieldPropertyChange(evt: PropertyChangeEvent){
+    }
+
+
+    fudgeItJButtonActionPerformed(evt: ActionEvent){
+        this.updateImageWithFudgedImages();
+
+    }
+
+
+    cellHeightJTextFieldActionPerformed(evt: ActionEvent){
+        this.updateOnPropertiesChange();
+
+    }
+
+
+    cellWidthJTextFieldActionPerformed(evt: ActionEvent){
+        this.updateOnPropertiesChange();
+
+    }
+
+
+    columnsJTextFieldActionPerformed(evt: ActionEvent){
+        this.updateOnPropertiesChange();
+
+    }
+
+
+    rowsJTextFieldActionPerformed(evt: ActionEvent){
+        this.updateOnPropertiesChange();
+
+    }
+
+
+    jButton1ActionPerformed(evt: ActionEvent){
+
+        try { 
+            let fileArray: File[] = this.imageProcessorInput!.getFiles()!;;
+
+
+            let file: File = fileArray[0]!;;
+
+
+            let filePath: string = file.getAbsolutePath()!;;
+
+
+            let extensionIndex: number = filePath!.indexOf(this.imageStrings!.PNG_EXTENSION)!;;
+
+            filePath= new StringMaker().append(filePath!.substring(0, extensionIndex))!.append(CommonSeps.getInstance()!.UNDERSCORE)!.appendint(this.imageUnifierProperties!.getColumns())!.append("_By_")!.appendint(this.imageUnifierProperties!.getRows())!.append("_Unified")!.append(this.imageStrings!.PNG_EXTENSION)!.toString();
+
+            this.logUtil!.putF("New File Path: " + filePath, this, StringUtil.getInstance()!.EMPTY_STRING);
+
+
+            let outputFile: File = new File(filePath);;
+
+            ImagePersistanceUtil.getInstance()!.saveWithBatik(FileWrapperUtil.wrapFile(outputFile), this.result);
+
+        }
+        catch (caught: any) {
+            {
+                const e = caught;
+
+                this.logUtil!.put(this.commonStrings!.EXCEPTION, this, "jButton1ActionPerformed", e);
+
+
+            }
+        }
+
+    }
+
+
+    downJButtonActionPerformed(evt: ActionEvent){
+
+        let index: number = this.imageJList!.getSelectedIndex()!;;
+
+
+        let defaultListModel: DefaultListModel = this.imageJList!.getModel() as DefaultListModel;;
+
+
+        if(index >= 0 && index + 1 < defaultListModel!.size()) {
+
+            let indexedImageIcon: ImageIconUnique = defaultListModel!.remove(index) as ImageIconUnique;;
+
+            defaultListModel!.insertElementAt(indexedImageIcon, index + 1);
+
+            this.imageJList!.setSelectedIndex(index + 1);
+
+            this.updateImage();
+
+
+        }
+
+    }
+
+
+    upJButtonActionPerformed(evt: ActionEvent){
+
+        let index: number = this.imageJList!.getSelectedIndex()!;;
+
+
+        if(index > 0) {
+
+            let defaultListModel: DefaultListModel = this.imageJList!.getModel() as DefaultListModel;;
+
+
+            let indexedImageIcon: ImageIconUnique = defaultListModel!.remove(index) as ImageIconUnique;;
+
+            defaultListModel!.insertElementAt(indexedImageIcon, index - 1);
+
+            this.imageJList!.setSelectedIndex(index - 1);
+
+            this.updateImage();
+
+
+        }
+
+    }
+
+
+    jButtonOrderActionPerformed(evt: ActionEvent){
+
+        let defaultListModel: DefaultListModel = this.imageJList!.getModel() as DefaultListModel;;
+
+
+        let size: number = defaultListModel!.size()!;;
+
+
+        let last: number = size - 1;;
+
+
+
+
+
+        for (
+            let index: number = last;index >= 0; index--) {
+
+            let indexedImageIcon: ImageIconUnique = defaultListModel!.remove(last) as ImageIconUnique;;
+
+            defaultListModel!.insertElementAt(indexedImageIcon, last - index);
+
+        }
+
+
+        if(size > 0) {
+            this.imageJList!.setSelectedIndex(0);
+
+            this.updateImage();
+
+
+        }
+
+    }
+
+
+    private avgRatioJTextField: JTextField;
+
+    private cellHeightJTextField: JTextField;
+
+    private cellRatioJTextField: JTextField;
+
+    private cellWidthJTextField: JTextField;
+
+    private columnsJTextField: JTextField;
+
+    private downJButton: JButton;
+
+    private fudgeItJButton: JButton;
+
+    private imageJList: JList;
+
+    private jButton1: JButton;
+
+    private jButton2: JButton;
+
+    private jButtonOrder: JButton;
+
+    private jLabel1: JLabel;
+
+    private jLabel2: JLabel;
+
+    private jLabel3: JLabel;
+
+    private jLabel4: JLabel;
+
+    private jLabel5: JLabel;
+
+    private jLabel6: JLabel;
+
+    private jPanel1: JPanel;
+
+    private jScrollPane1: JScrollPane;
+
+    private jScrollPane2: JScrollPane;
+
+    private rowsJTextField: JTextField;
+
+    private upJButton: JButton;
+
+    public getImageProcessorInput(): ImageProcessorInput{
+
+
+
+        //if statement needs to be on the same line and ternary does not work the same way.
+        return this.imageProcessorInput;
+
+    }
+
+
+    public setImageProcessorInput(imageProcessorInput: ImageProcessorInput){
+        this.imageProcessorInput= imageProcessorInput;
+
+        this.init();
+
+    }
+
+
+}
+

@@ -1,0 +1,120 @@
+"civet esCompat"
+
+/*
+                * 
+                *  AllBinary Open License Version 1
+                *  Copyright (c) 2011 AllBinary
+                *  
+                *  By agreeing to this license you and any business entity you represent are
+                *  legally bound to the AllBinary Open License Version 1 legal agreement.
+                *  
+                *  You may obtain the AllBinary Open License Version 1 legal agreement from
+                *  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+                *  
+                *  Created By: Travis Berthelot  
+        */
+
+/* Generated Code Do Not Modify */
+
+
+
+
+import { Object } from '../../../../../../../java/lang/Object.js';
+
+import { Exception } from '../../../../../../../java/lang/Exception.js';
+
+//not plain js import { CommonStrings } 
+const CommonStrings: typeof import('../../../../../string/CommonStrings.js').CommonStrings = globalThis.org.allbinary.string.CommonStrings;
+type CommonStrings<T = any, U = any> = import('../../../../../string/CommonStrings.js').CommonStrings;
+
+//not plain js import { PreLogUtil } 
+const PreLogUtil: typeof import('../../../../communication/log/PreLogUtil.js').PreLogUtil = globalThis.org.allbinary.logic.communication.log.PreLogUtil;
+type PreLogUtil<T = any, U = any> = import('../../../../communication/log/PreLogUtil.js').PreLogUtil;
+
+import { AbeClientInformationInterface } from '../../../../../../../org/allbinary/logic/system/security/licensing/AbeClientInformationInterface.js';
+//not GWT import const AbeClientInformationInterface
+
+import { SpecialMessageUtil } from '../../../../../../../org/allbinary/canvas/SpecialMessageUtil.js';
+//not GWT import const SpecialMessageUtil
+
+//not plain js import { CommonLabels } 
+const CommonLabels: typeof import('../../../../../string/CommonLabels.js').CommonLabels = globalThis.org.allbinary.string.CommonLabels;
+type CommonLabels<T = any, U = any> = import('../../../../../string/CommonLabels.js').CommonLabels;
+
+//not plain js import { ABHashtable } 
+const ABHashtable: typeof import('../../../../../util/ABHashtable.js').ABHashtable = globalThis.org.allbinary.util.ABHashtable;
+type ABHashtable<T = any, U = any> = import('../../../../../util/ABHashtable.js').ABHashtable;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+//Current folder imports from return types, extended types, and scope (deduplicated)
+import { RegistrationConfiguration } from './RegistrationConfiguration.js';
+//sameFolderImports - not GWT import - same folder const RegistrationConfiguration
+import { XmlRpcRemoteLicenseRegistrationClient } from './XmlRpcRemoteLicenseRegistrationClient.js';
+//sameFolderImports - not GWT import - same folder const XmlRpcRemoteLicenseRegistrationClient
+
+export class LicenseRegistrationUtil
+    extends Object {
+
+    //@Synchronized //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
+
+    public static process(abeClientInformation: AbeClientInformationInterface, registrationId: string){
+
+        try { 
+            let commonStrings: CommonStrings = CommonStrings.getInstance()!;;
+
+            PreLogUtil.put(CommonLabels.getInstance()!.START_LABEL + "License Registration", "LicenseRegistrationUtil", commonStrings!.PROCESS);
+
+
+            let registrationConfiguration: RegistrationConfiguration = RegistrationConfiguration.getInstance()!;;
+
+            registrationConfiguration!.setRegistrationCode(registrationId);
+
+            registrationConfiguration!.write();
+
+
+            let hashtable: ABHashtable<any, any> = abeClientInformation!.toHashtable()!;;
+
+            hashtable.put(RegistrationConfiguration.getInstance()!.NAME, registrationId);
+
+            hashtable.put("message", SpecialMessageUtil.getInstance()!.get());
+
+            new XmlRpcRemoteLicenseRegistrationClient(abeClientInformation).get(hashtable);
+
+        }
+        catch (caught: any) {
+            {
+                const e = caught;
+
+                PreLogUtil.putOE("License Registration Exception", "LicenseRegistrationUtil", "License Registration", e);
+
+
+            }
+        }
+
+    }
+
+
+    private constructor(){
+
+        super();
+    }
+
+
+}
+

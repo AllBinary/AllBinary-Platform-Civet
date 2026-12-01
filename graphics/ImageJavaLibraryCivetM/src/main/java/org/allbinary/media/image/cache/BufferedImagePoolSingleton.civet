@@ -1,0 +1,130 @@
+"civet esCompat"
+
+/*
+                * 
+                *  AllBinary Open License Version 1
+                *  Copyright (c) 2011 AllBinary
+                *  
+                *  By agreeing to this license you and any business entity you represent are
+                *  legally bound to the AllBinary Open License Version 1 legal agreement.
+                *  
+                *  You may obtain the AllBinary Open License Version 1 legal agreement from
+                *  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+                *  
+                *  Created By: Travis Berthelot  
+        */
+
+/* Generated Code Do Not Modify */
+
+
+
+
+import { Object } from '../../../../../java/lang/Object.js';
+
+import { Exception } from '../../../../../java/lang/Exception.js';
+
+//not plain js import { LogUtil } 
+const LogUtil: typeof import('../../../logic/communication/log/LogUtil.js').LogUtil = globalThis.org.allbinary.logic.communication.log.LogUtil;
+type LogUtil<T = any, U = any> = import('../../../logic/communication/log/LogUtil.js').LogUtil;
+
+import { CachePolicyFactory } from '../../../../../org/allbinary/logic/util/cache/CachePolicyFactory.js';
+//not GWT import const CachePolicyFactory
+
+import { PoolInterface } from '../../../../../org/allbinary/logic/util/cache/PoolInterface.js';
+//not GWT import const PoolInterface
+
+import { PoolInterfaceFactory } from '../../../../../org/allbinary/logic/util/cache/PoolInterfaceFactory.js';
+//not GWT import const PoolInterfaceFactory
+
+import { PoolTypeFactory } from '../../../../../org/allbinary/logic/util/cache/PoolTypeFactory.js';
+//not GWT import const PoolTypeFactory
+
+//not plain js import { CommonStrings } 
+const CommonStrings: typeof import('../../../string/CommonStrings.js').CommonStrings = globalThis.org.allbinary.string.CommonStrings;
+type CommonStrings<T = any, U = any> = import('../../../string/CommonStrings.js').CommonStrings;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+//Current folder imports from return types, extended types, and scope (deduplicated)
+import { BufferedImageCacheableFactory } from './BufferedImageCacheableFactory.js';
+//sameFolderImports - not GWT import - same folder const BufferedImageCacheableFactory
+
+export class BufferedImagePoolSingleton
+    extends Object {
+
+
+    private static poolInterface: PoolInterface = 
+        null;
+
+    private static initResult: number = BufferedImagePoolSingleton.init();
+    private static init(): number { 
+
+
+        let logUtil: LogUtil = LogUtil.getInstance()!;;
+
+
+        let commonStrings: CommonStrings = CommonStrings.getInstance()!;;
+
+
+        let STATIC_BLOCK: string = "Static Block";;
+
+
+        let instance: string = "BufferedImagePoolSingleton";;
+
+
+        try {
+            logUtil!.putF(commonStrings!.START, instance, STATIC_BLOCK);
+
+            BufferedImagePoolSingleton.poolInterface= PoolInterfaceFactory.getInstance(new BufferedImageCacheableFactory(), PoolTypeFactory.getInstance()!.VECTOR_POOL, CachePolicyFactory.getInstance()!.MAX_TIME_THOUSAND_MAX);
+
+            logUtil!.putF(commonStrings!.END, instance, STATIC_BLOCK);
+
+        }
+        catch (caught: any) {
+            {
+                const e = caught;
+
+                logUtil!.put(commonStrings!.EXCEPTION, instance, STATIC_BLOCK, e);
+
+
+            }
+        }
+
+
+
+        return 0;
+    }
+
+    public static getInstance(): PoolInterface{
+
+
+
+        //if statement needs to be on the same line and ternary does not work the same way.
+        return BufferedImagePoolSingleton.poolInterface;
+
+    }
+
+
+    private constructor(){
+
+        super();
+    }
+
+
+}
+

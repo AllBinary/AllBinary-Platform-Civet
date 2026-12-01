@@ -1,0 +1,231 @@
+"civet esCompat"
+
+/*
+                * 
+                *  AllBinary Open License Version 1
+                *  Copyright (c) 2011 AllBinary
+                *  
+                *  By agreeing to this license you and any business entity you represent are
+                *  legally bound to the AllBinary Open License Version 1 legal agreement.
+                *  
+                *  You may obtain the AllBinary Open License Version 1 legal agreement from
+                *  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+                *  
+                *  Created By: Travis Berthelot  
+        */
+
+/* Generated Code Do Not Modify */
+
+
+
+
+import { Object } from '../../../java/lang/Object.js';
+
+import { System } from '../../../java/lang/System.js';
+
+
+//not plain js import { MyRandomFactory } 
+const MyRandomFactory: typeof import('../game/rand/MyRandomFactory.js').MyRandomFactory = globalThis.org.allbinary.game.rand.MyRandomFactory;
+type MyRandomFactory<T = any, U = any> = import('../game/rand/MyRandomFactory.js').MyRandomFactory;
+
+//not plain js import { StringMaker } 
+const StringMaker: typeof import('../logic/string/StringMaker.js').StringMaker = globalThis.org.allbinary.logic.string.StringMaker;
+type StringMaker<T = any, U = any> = import('../logic/string/StringMaker.js').StringMaker;
+
+//not plain js import { CommonLabels } 
+const CommonLabels: typeof import('../string/CommonLabels.js').CommonLabels = globalThis.org.allbinary.string.CommonLabels;
+type CommonLabels<T = any, U = any> = import('../string/CommonLabels.js').CommonLabels;
+
+//not plain js import { CommonPhoneStrings } 
+const CommonPhoneStrings: typeof import('../string/CommonPhoneStrings.js').CommonPhoneStrings = globalThis.org.allbinary.string.CommonPhoneStrings;
+type CommonPhoneStrings<T = any, U = any> = import('../string/CommonPhoneStrings.js').CommonPhoneStrings;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+//Current folder imports from return types, extended types, and scope (deduplicated)
+//not plain js - same folder import { ImmutableBasicArrayList } 
+const ImmutableBasicArrayList: typeof import('./ImmutableBasicArrayList.js').ImmutableBasicArrayList = globalThis.org.allbinary.util.ImmutableBasicArrayList;
+type ImmutableBasicArrayList<T = any, U = any> = import('./ImmutableBasicArrayList.js').ImmutableBasicArrayList;
+//not plain js - same folder import { BasicArrayList } 
+const BasicArrayList: typeof import('./BasicArrayList.js').BasicArrayList = globalThis.org.allbinary.util.BasicArrayList;
+type BasicArrayList<T = any, U = any> = import('./BasicArrayList.js').BasicArrayList;
+//not plain js - same folder import { BasicArrayListD } 
+const BasicArrayListD: typeof import('./BasicArrayListD.js').BasicArrayListD = globalThis.org.allbinary.util.BasicArrayListD;
+type BasicArrayListD<T = any, U = any> = import('./BasicArrayListD.js').BasicArrayListD;
+
+export class BasicArrayListUtil
+    extends Object {
+
+
+    private static readonly instance: BasicArrayListUtil = new BasicArrayListUtil();
+
+    public static getInstance(): BasicArrayListUtil{
+
+
+
+        //if statement needs to be on the same line and ternary does not work the same way.
+        return BasicArrayListUtil.instance;
+
+    }
+
+
+    public static main(args: string[]){
+
+        let commonPhoneStrings: CommonPhoneStrings = CommonPhoneStrings.getInstance()!;;
+
+
+        let list: BasicArrayList = new BasicArrayListD();;
+
+        list.add(commonPhoneStrings!.ONE);
+
+        list.add(commonPhoneStrings!.TWO);
+
+        list.add(commonPhoneStrings!.THREE);
+
+        list.add(commonPhoneStrings!.FOUR);
+
+        list.add(commonPhoneStrings!.FIVE);
+
+        list.add(commonPhoneStrings!.SIX);
+
+        list.add(commonPhoneStrings!.SEVEN);
+
+        list.add(commonPhoneStrings!.EIGHT);
+
+        list.add(commonPhoneStrings!.NINE);
+
+        BasicArrayListUtil.getInstance()!.reverse(list);
+
+        console.log(list.toString());
+
+    }
+
+
+    public readonly NULL_ARRAY_OF_ARRAY: BasicArrayList[][] = new Array(0).fill(null).map(() => new Array(0).fill(null));
+
+    private readonly myRandomFactory: MyRandomFactory = MyRandomFactory.getInstance()!;
+
+    private readonly immutableInstance: BasicArrayList = new ImmutableBasicArrayList("Immutable", 0);
+
+    public getRandom(list: BasicArrayList): any{
+
+        let i_random: number = this.getRandomIndex(list)!;;
+
+
+
+
+        //if statement needs to be on the same line and ternary does not work the same way.
+        return list.objectArray[i_random]!;
+
+    }
+
+
+    public getRandomIndex(list: BasicArrayList): number{
+
+
+
+        //if statement needs to be on the same line and ternary does not work the same way.
+        return this.myRandomFactory!.getAbsoluteNextInt(list.size());;
+
+    }
+
+
+    public reverse(list: BasicArrayList){
+
+        let lastMinusOneIndex: number = list.size() - 2;;
+
+
+        let temp: any;;
+
+
+        let size: number = globalThis.Math.trunc(lastMinusOneIndex / 2);;
+
+
+        let secondSwapIndex: number= 0;;
+
+
+
+
+
+        for (
+            let index: number = 0;index <= size; index++) {
+            secondSwapIndex= lastMinusOneIndex - index;
+
+            temp= list.removeAt(index);
+
+            list.addAt(index, list.removeAt(secondSwapIndex));
+
+            list.addAt(secondSwapIndex + 1, temp);
+
+        }
+
+    }
+
+
+    public log(list: BasicArrayList): string{
+
+        let S_LABEL: string = " s: ";;
+
+
+        let size: number = list.size()!;;
+
+
+        let stringBuffer: StringMaker = new StringMaker();;
+
+        stringBuffer!.append(CommonLabels.getInstance()!.TOTAL_LABEL);
+
+        stringBuffer!.appendint(size);
+
+
+
+
+
+        for (
+            let index: number = size - 1;index >= 0; index--) {
+
+            let usedList: BasicArrayList = list.objectArray[index]! as BasicArrayList;;
+
+            stringBuffer!.append(S_LABEL);
+
+            stringBuffer!.appendint(usedList!.size());
+
+        }
+
+
+
+
+        //if statement needs to be on the same line and ternary does not work the same way.
+        return stringBuffer!.toString();;
+
+    }
+
+
+    public getImmutableInstance(): BasicArrayList{
+
+
+
+        //if statement needs to be on the same line and ternary does not work the same way.
+        return this.immutableInstance;
+
+    }
+
+
+}
+

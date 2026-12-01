@@ -1,0 +1,243 @@
+"civet esCompat"
+
+/*
+                * 
+                *  AllBinary Open License Version 1
+                *  Copyright (c) 2011 AllBinary
+                *  
+                *  By agreeing to this license you and any business entity you represent are
+                *  legally bound to the AllBinary Open License Version 1 legal agreement.
+                *  
+                *  You may obtain the AllBinary Open License Version 1 legal agreement from
+                *  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+                *  
+                *  Created By: Travis Berthelot  
+        */
+
+/* Generated Code Do Not Modify */
+
+
+
+
+//not plain js import { PreLogUtil } 
+const PreLogUtil: typeof import('../../../logic/communication/log/PreLogUtil.js').PreLogUtil = globalThis.org.allbinary.logic.communication.log.PreLogUtil;
+type PreLogUtil<T = any, U = any> = import('../../../logic/communication/log/PreLogUtil.js').PreLogUtil;
+
+import { BasicDecimal } from '../../../../../org/allbinary/logic/math/BasicDecimal.js';
+//not GWT import const BasicDecimal
+
+//not plain js import { StringMaker } 
+const StringMaker: typeof import('../../../logic/string/StringMaker.js').StringMaker = globalThis.org.allbinary.logic.string.StringMaker;
+type StringMaker<T = any, U = any> = import('../../../logic/string/StringMaker.js').StringMaker;
+
+//not plain js import { CommonSeps } 
+const CommonSeps: typeof import('../../../string/CommonSeps.js').CommonSeps = globalThis.org.allbinary.string.CommonSeps;
+type CommonSeps<T = any, U = any> = import('../../../string/CommonSeps.js').CommonSeps;
+
+//not plain js import { CommonStrings } 
+const CommonStrings: typeof import('../../../string/CommonStrings.js').CommonStrings = globalThis.org.allbinary.string.CommonStrings;
+type CommonStrings<T = any, U = any> = import('../../../string/CommonStrings.js').CommonStrings;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+//Current folder imports from return types, extended types, and scope (deduplicated)
+import { SimpleWeaponProperties } from './SimpleWeaponProperties.js';
+//sameFolderImports - not GWT import - same folder const SimpleWeaponProperties
+
+export class WeaponProperties extends SimpleWeaponProperties {
+
+
+    public static readonly NULL_WEAPON_PROPERTIES: WeaponProperties = new WeaponProperties(0, 0, 0, 0, 0);
+
+    private static messageSent: boolean = false;
+
+    private static readonly DAMAGE: string = "Damage: ";
+
+    private static readonly RANGE: string = "Range: ";
+
+    private static readonly RELOAD: string = "Reload: ";
+
+    private reloadTime: number= 0;
+
+    private targetingTime: number= 0;
+
+    private speed: BasicDecimal = BasicDecimal.ZERO_BIGDECIMAL;
+
+    private readonly MAX: number = 10240;
+
+    private readonly ZERO: number = 0;
+
+    public constructor(reloadTime: number, targetingTime: number, speed: number, damage: number, dissipation: number){
+
+        super();
+
+        if(speed < this.MAX && speed != 0 && !WeaponProperties.messageSent) {
+
+            let MESSAGE: string = "Danger Danger Danger: Speed probably to slow if using 1 degree calculations as velocity for a single axis could be below 1024: ";;
+
+
+            let commonStrings: CommonStrings = CommonStrings.getInstance()!;;
+
+            PreLogUtil.put(new StringMaker().append(MESSAGE)!.appendlong(speed)!.toString(), this, commonStrings!.CONSTRUCTOR);
+
+            WeaponProperties.messageSent= true;
+
+
+        }
+
+        this.setReloadTime(reloadTime);
+
+        this.setTargetingTime(targetingTime);
+
+        this.setDamage(damage);
+
+        this.setDissipation(dissipation);
+
+        this.setSpeed(new BasicDecimal(speed));
+
+
+        if(dissipation != this.ZERO) {
+
+            let unscaledDamage: number = this.speed.getUnscaled() * damage;;
+
+
+            let scaledDissipation: number = dissipation * this.speed.getScaledFactorValue();;
+
+
+            let value: number = (globalThis.Math.trunc(unscaledDamage / scaledDissipation));;
+
+            this.setRange(globalThis.Math.trunc(globalThis.Math.trunc((value * 9)) / 10));
+
+
+        }
+
+    }
+
+
+    setReloadTime(reloadTime: number){
+        this.reloadTime= reloadTime;
+
+    }
+
+
+    public getReloadTime(): number{
+
+
+
+        //if statement needs to be on the same line and ternary does not work the same way.
+        return this.reloadTime;
+
+    }
+
+
+    setTargetingTime(targetingTime: number){
+        this.targetingTime= targetingTime;
+
+    }
+
+
+    public getTargetingTime(): number{
+
+
+
+        //if statement needs to be on the same line and ternary does not work the same way.
+        return this.targetingTime;
+
+    }
+
+
+    public getSpeed(): BasicDecimal{
+
+
+
+        //if statement needs to be on the same line and ternary does not work the same way.
+        return this.speed;
+
+    }
+
+
+    public setSpeed(speed: BasicDecimal){
+        this.speed= speed;
+
+    }
+
+
+    public getDamageI(range: number): number{
+
+
+
+        //if statement needs to be on the same line and ternary does not work the same way.
+        return this.getDamage() - ((this.getDissipation() * range) / this.speed.getScaled());
+
+    }
+
+
+    public toStringArray(): string[]{
+
+        let index: number = 0;;
+
+
+        let stringArray: string[] = new Array(3);;
+
+
+        let stringBuffer: StringMaker = new StringMaker();;
+
+        stringArray[index++]= stringBuffer!.append(WeaponProperties.DAMAGE)!.appendint(this.getDamage())!.toString();
+
+        stringBuffer!.delete(0, stringBuffer!.length());
+
+        stringArray[index++]= stringBuffer!.append(WeaponProperties.RANGE)!.appendint(this.getRange())!.toString();
+
+        stringBuffer!.delete(0, stringBuffer!.length());
+
+        stringArray[index++]= stringBuffer!.append(WeaponProperties.RELOAD)!.appendlong(this.getReloadTime())!.toString();
+
+
+
+
+        //if statement needs to be on the same line and ternary does not work the same way.
+        return stringArray;
+
+    }
+
+
+    public toString(): string{
+
+        let stringBuffer: StringMaker = new StringMaker();;
+
+        stringBuffer!.append(WeaponProperties.DAMAGE)!.appendint(this.getDamage());
+
+        stringBuffer!.append(CommonSeps.getInstance()!.SPACE);
+
+        stringBuffer!.append(WeaponProperties.RANGE)!.appendint(this.getRange());
+
+        stringBuffer!.append(CommonSeps.getInstance()!.SPACE);
+
+        stringBuffer!.append(WeaponProperties.RELOAD)!.appendlong(this.getReloadTime());
+
+
+
+
+        //if statement needs to be on the same line and ternary does not work the same way.
+        return stringBuffer!.toString();;
+
+    }
+
+
+}
+

@@ -1,0 +1,197 @@
+"civet esCompat"
+
+/*
+                * 
+                *  AllBinary Open License Version 1
+                *  Copyright (c) 2011 AllBinary
+                *  
+                *  By agreeing to this license you and any business entity you represent are
+                *  legally bound to the AllBinary Open License Version 1 legal agreement.
+                *  
+                *  You may obtain the AllBinary Open License Version 1 legal agreement from
+                *  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+                *  
+                *  Created By: Travis Berthelot  
+        */
+
+/* Generated Code Do Not Modify */
+
+
+
+
+import { ArtificialIntelligence } from '../../../../org/allbinary/ai/ArtificialIntelligence.js';
+//not GWT import const ArtificialIntelligence
+
+import { ArtificialIntelligenceInterface } from '../../../../org/allbinary/ai/ArtificialIntelligenceInterface.js';
+//not GWT import const ArtificialIntelligenceInterface
+
+import { CollidableBaseBehavior } from '../../../../org/allbinary/game/collision/CollidableBaseBehavior.js';
+//not GWT import const CollidableBaseBehavior
+
+import { CollidableBaseBehaviorFactory } from '../../../../org/allbinary/game/collision/CollidableBaseBehaviorFactory.js';
+//not GWT import const CollidableBaseBehaviorFactory
+
+import { CollidableInterfaceCompositeInterface } from '../../../../org/allbinary/game/collision/CollidableInterfaceCompositeInterface.js';
+//not GWT import const CollidableInterfaceCompositeInterface
+
+import { CollidableNeverCollideBehaviorFactory } from '../../../../org/allbinary/game/collision/CollidableNeverCollideBehaviorFactory.js';
+//not GWT import const CollidableNeverCollideBehaviorFactory
+
+import { Rectangle } from '../../../../org/allbinary/graphics/Rectangle.js';
+//not GWT import const Rectangle
+
+import { RectangleFactory } from '../../../../org/allbinary/graphics/RectangleFactory.js';
+//not GWT import const RectangleFactory
+
+//not plain js import { ForcedLogUtil } 
+const ForcedLogUtil: typeof import('../../logic/communication/log/ForcedLogUtil.js').ForcedLogUtil = globalThis.org.allbinary.logic.communication.log.ForcedLogUtil;
+type ForcedLogUtil<T = any, U = any> = import('../../logic/communication/log/ForcedLogUtil.js').ForcedLogUtil;
+
+//not plain js import { StringMaker } 
+const StringMaker: typeof import('../../logic/string/StringMaker.js').StringMaker = globalThis.org.allbinary.logic.string.StringMaker;
+type StringMaker<T = any, U = any> = import('../../logic/string/StringMaker.js').StringMaker;
+
+//not plain js import { StringUtil } 
+const StringUtil: typeof import('../../logic/string/StringUtil.js').StringUtil = globalThis.org.allbinary.logic.string.StringUtil;
+type StringUtil<T = any, U = any> = import('../../logic/string/StringUtil.js').StringUtil;
+
+//not plain js import { CommonSeps } 
+const CommonSeps: typeof import('../../string/CommonSeps.js').CommonSeps = globalThis.org.allbinary.string.CommonSeps;
+type CommonSeps<T = any, U = any> = import('../../string/CommonSeps.js').CommonSeps;
+
+import { ViewPositionBase } from '../../../../org/allbinary/view/ViewPositionBase.js';
+//not GWT import const ViewPositionBase
+
+//not plain js import { NullUtil } 
+const NullUtil: typeof import('../../logic/NullUtil.js').NullUtil = globalThis.org.allbinary.logic.NullUtil;
+type NullUtil<T = any, U = any> = import('../../logic/NullUtil.js').NullUtil;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+//Current folder imports from return types, extended types, and scope (deduplicated)
+import { AllBinaryGameLayer } from './AllBinaryGameLayer.js';
+//sameFolderImports - not GWT import - same folder const AllBinaryGameLayer
+
+export class CollidableCompositeLayer extends AllBinaryGameLayer implements CollidableInterfaceCompositeInterface {
+
+
+    private static NULL_COLLIDABLE_COMPOSITE_LAYER: any = NullUtil.getInstance()!.NULL_OBJECT;
+
+    public static getNullInstance(): CollidableCompositeLayer{
+
+        if(CollidableCompositeLayer.NULL_COLLIDABLE_COMPOSITE_LAYER == NullUtil.getInstance()!.NULL_OBJECT) {
+            CollidableCompositeLayer.NULL_COLLIDABLE_COMPOSITE_LAYER= new CollidableCompositeLayer(StringUtil.getInstance()!.EMPTY_STRING, RectangleFactory.SINGLETON, ViewPositionBase.NULL_VIEW_POSITION, CollidableNeverCollideBehaviorFactory.getInstance());
+
+
+        }
+
+
+
+
+        //if statement needs to be on the same line and ternary does not work the same way.
+        return CollidableCompositeLayer.NULL_COLLIDABLE_COMPOSITE_LAYER as CollidableCompositeLayer;
+
+    }
+
+
+    private collidableInferface: CollidableBaseBehavior = CollidableNeverCollideBehaviorFactory.getInstance()!.createBehavior()!;
+
+    public constructor(name: string, layerInfo: Rectangle, viewPosition: ViewPositionBase, collidableBaseBehaviorFactory: CollidableBaseBehaviorFactory){
+        super(name, layerInfo, viewPosition);
+
+
+        //For kotlin this is before the body of the constructor.
+
+
+        if(collidableBaseBehaviorFactory != CollidableNeverCollideBehaviorFactory.getInstance()) {
+            this.setCollidableInferface(collidableBaseBehaviorFactory!.createBehavior());
+
+
+        }
+
+    }
+
+
+    public getArtificialIntelligenceInterface(): ArtificialIntelligenceInterface{
+        ForcedLogUtil.log(this.commonStrings!.NOT_IMPLEMENTED, this);
+
+
+
+
+        //if statement needs to be on the same line and ternary does not work the same way.
+        return ArtificialIntelligence.getInstance();;
+
+    }
+
+
+    public getCollidableInferface(): CollidableBaseBehavior{
+
+
+
+        //if statement needs to be on the same line and ternary does not work the same way.
+        return this.collidableInferface;
+
+    }
+
+
+    public setCollidableInferface(collidableInferface: CollidableBaseBehavior){
+        this.collidableInferface= collidableInferface;
+
+    }
+
+
+    public implmentsCollidableInterface(): boolean{
+
+
+
+        //if statement needs to be on the same line and ternary does not work the same way.
+        return true;
+
+    }
+
+
+    public toStringAppend(stringBuffer: StringMaker){
+
+        let commonSeps: CommonSeps = CommonSeps.getInstance()!;;
+
+        super.toStringAppend(stringBuffer);
+
+        stringBuffer!.append(commonSeps!.NEW_LINE);
+
+        stringBuffer!.append(this.getCollidableInferface()!.toString());
+
+    }
+
+
+    public toString(): string{
+
+        let stringBuffer: StringMaker = new StringMaker();;
+
+        this.toStringAppend(stringBuffer);
+
+
+
+
+        //if statement needs to be on the same line and ternary does not work the same way.
+        return stringBuffer!.toString();;
+
+    }
+
+
+}
+

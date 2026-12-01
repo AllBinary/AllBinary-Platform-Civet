@@ -1,0 +1,160 @@
+"civet esCompat"
+
+/*
+                * 
+                *  AllBinary Open License Version 1
+                *  Copyright (c) 2011 AllBinary
+                *  
+                *  By agreeing to this license you and any business entity you represent are
+                *  legally bound to the AllBinary Open License Version 1 legal agreement.
+                *  
+                *  You may obtain the AllBinary Open License Version 1 legal agreement from
+                *  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+                *  
+                *  Created By: Travis Berthelot  
+        */
+
+/* Generated Code Do Not Modify */
+
+
+
+
+import { Object } from '../../../../../../java/lang/Object.js';
+
+import { Exception } from '../../../../../../java/lang/Exception.js';
+
+import { System } from '../../../../../../java/lang/System.js';
+
+import { LicenseInitInfo } from '../../../../../../org/allbinary/business/init/LicenseInitInfo.js';
+//not GWT import const LicenseInitInfo
+
+import { LicenseInitInfoUtil } from '../../../../../../org/allbinary/business/init/LicenseInitInfoUtil.js';
+//not GWT import const LicenseInitInfoUtil
+
+import { FileFactory } from '../../../../../../org/allbinary/logic/io/file/FileFactory.js';
+//not GWT import const FileFactory
+
+import { PATH_GLOBALS } from '../../../../../../org/allbinary/globals/PATH_GLOBALS.js';
+//not GWT import const PATH_GLOBALS
+
+//not plain js import { BasicArrayList } 
+const BasicArrayList: typeof import('../../../../util/BasicArrayList.js').BasicArrayList = globalThis.org.allbinary.util.BasicArrayList;
+type BasicArrayList<T = any, U = any> = import('../../../../util/BasicArrayList.js').BasicArrayList;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+//Current folder imports from return types, extended types, and scope (deduplicated)
+
+export class PrintLicenseInitInfo
+    extends Object {
+
+
+    public static readonly PATH: string = "G:\\mnt\\bc\\mydev\\work\\allbinary_src\\licensing\\data\\";
+
+    //@Throws(Exception.constructor)
+
+    public static main(args: string[]){
+
+        let initInfo: PrintLicenseInitInfo = new PrintLicenseInitInfo(args);;
+
+        initInfo!.printInitInfo();
+
+    }
+
+
+    public constructor(options: string[]){
+
+        super();
+        LicenseInitInfoUtil.getInstance()!.setFilePath(PrintLicenseInitInfo.PATH + PATH_GLOBALS.getInstance()!.INIT_PATH);
+
+    }
+
+
+    //@Throws(Exception.constructor)
+
+    public getLicenseInitInfo(): LicenseInitInfo{
+
+        let licenseInitInfoUtil: LicenseInitInfoUtil = LicenseInitInfoUtil.getInstance()!;;
+
+
+        if(FileFactory.getInstance()!.isFile(licenseInitInfoUtil!.getFilePath())) {
+
+
+
+            //if statement needs to be on the same line and ternary does not work the same way.
+            return licenseInitInfoUtil!.read();;
+
+
+        }
+
+        else {
+            console.log("No Licence File at: " + licenseInitInfoUtil!.getFilePath());
+
+
+
+
+            //if statement needs to be on the same line and ternary does not work the same way.
+            return new LicenseInitInfo();
+
+
+        }
+
+    }
+
+
+    public printInitInfo(){
+
+        try { 
+            let licenseInitInfo: LicenseInitInfo = this.getLicenseInitInfo()!;;
+
+            console.log("License ID: " + licenseInitInfo!.getLicenseId());
+
+
+            let list: BasicArrayList = licenseInitInfo!.getServerList()!;;
+
+
+            let size: number = list.size()!;;
+
+
+
+
+
+            for (
+                let index: number = 0;index < size; index++) {
+                console.log("Lic Serv: " + list.get(index));
+
+            }
+
+        }
+        catch (caught: any) {
+            {
+                const e = caught;
+
+                console.log("Error: " + e);
+
+                e.printStackTrace();
+
+
+            }
+        }
+
+    }
+
+
+}
+

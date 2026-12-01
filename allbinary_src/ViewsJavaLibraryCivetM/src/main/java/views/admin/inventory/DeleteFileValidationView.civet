@@ -1,0 +1,245 @@
+"civet esCompat"
+
+/*
+                * 
+                *  AllBinary Open License Version 1
+                *  Copyright (c) 2011 AllBinary
+                *  
+                *  By agreeing to this license you and any business entity you represent are
+                *  legally bound to the AllBinary Open License Version 1 legal agreement.
+                *  
+                *  You may obtain the AllBinary Open License Version 1 legal agreement from
+                *  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+                *  
+                *  Created By: Travis Berthelot  
+        */
+
+/* Generated Code Do Not Modify */
+
+
+
+
+import { Exception } from '../../../java/lang/Exception.js';
+
+import { HashMap } from '../../../java/util/HashMap.js';
+//not GWT import const HashMap
+
+import { BasicItemData } from '../../../org/allbinary/business/user/commerce/inventory/item/BasicItemData.js';
+//not GWT import const BasicItemData
+
+import { InventoryEntityFactory } from '../../../org/allbinary/data/tables/user/commerce/inventory/item/InventoryEntityFactory.js';
+//not GWT import const InventoryEntityFactory
+
+import { RequestParams } from '../../../org/allbinary/logic/communication/http/request/RequestParams.js';
+//not GWT import const RequestParams
+
+import { ValidationComponentInterface } from '../../../org/allbinary/logic/control/validate/ValidationComponentInterface.js';
+//not GWT import const ValidationComponentInterface
+
+//not plain js import { StringMaker } 
+const StringMaker: typeof import('../../../org/allbinary/logic/string/StringMaker.js').StringMaker = globalThis.org.allbinary.logic.string.StringMaker;
+type StringMaker<T = any, U = any> = import('../../../org/allbinary/logic/string/StringMaker.js').StringMaker;
+
+//not plain js import { StringUtil } 
+const StringUtil: typeof import('../../../org/allbinary/logic/string/StringUtil.js').StringUtil = globalThis.org.allbinary.logic.string.StringUtil;
+type StringUtil<T = any, U = any> = import('../../../org/allbinary/logic/string/StringUtil.js').StringUtil;
+
+import { StringValidationUtil } from '../../../org/allbinary/logic/string/StringValidationUtil.js';
+//not GWT import const StringValidationUtil
+
+import { TransformInfoInterface } from '../../../org/allbinary/logic/visual/transform/info/TransformInfoInterface.js';
+//not GWT import const TransformInfoInterface
+
+import { Document } from '../../../org/w3c/dom/Document.js';
+//not GWT import const Document
+
+import { Node } from '../../../org/w3c/dom/Node.js';
+//not GWT import const Node
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+//Current folder imports from return types, extended types, and scope (deduplicated)
+import { InventoryItemView } from './InventoryItemView.js';
+//sameFolderImports - not GWT import - same folder const InventoryItemView
+
+export class DeleteFileValidationView extends InventoryItemView implements ValidationComponentInterface {
+
+
+    private id: string;
+
+    public constructor(transformInfoInterface: TransformInfoInterface){
+        super(transformInfoInterface, StringUtil.getInstance()!.EMPTY_STRING);
+
+
+        //For kotlin this is before the body of the constructor.
+
+        this.getFormData();
+
+    }
+
+
+    //@Throws(Exception.constructor)
+
+    public getFormData(){
+
+        let hashMap: HashMap<any, any> = new RequestParams(request).toHashMap()!;;
+
+
+        if(hashMap == 
+            null
+        )
+
+            throw new Exception("No Request Params Found");
+
+        this.id= hashMap!.get(basicItemData!.ID) as string;
+
+    }
+
+
+    public isValid(): Boolean{
+
+        try { 
+            if(this.id == 
+                null
+                || !StringValidationUtil.getInstance()!.isNumber(this.id)) {
+
+
+
+                //if statement needs to be on the same line and ternary does not work the same way.
+                return false;
+
+
+            }
+
+            this.itemInterface= InventoryEntityFactory.getInstance()!.getInventoryEntityInstance()!.getItem(this.id);
+
+
+            if(this.itemInterface == 
+                null
+            )
+
+
+
+            //if statement needs to be on the same line and ternary does not work the same way.
+                return false;
+
+
+
+
+            //if statement needs to be on the same line and ternary does not work the same way.
+            return true;
+
+        }
+        catch (caught: any) {
+            {
+                const e = caught;
+
+
+
+
+                //if statement needs to be on the same line and ternary does not work the same way.
+                return false;
+
+
+            }
+        }
+
+    }
+
+
+    public toValidationInfoDoc(): Document{
+
+
+
+        //if statement needs to be on the same line and ternary does not work the same way.
+        return null;
+
+    }
+
+
+    public toValidationInfoNode(document: Document): Node{
+
+
+
+        //if statement needs to be on the same line and ternary does not work the same way.
+        return null;
+
+    }
+
+
+    public validationInfo(): string{
+
+        try { 
+            let stringBuffer: StringMaker = new StringMaker();;
+
+
+            if(this.id == 
+                null
+                || !StringValidationUtil.getInstance()!.isNumber(this.id)) {
+                stringBuffer!.append("Id is not valid.<br />");
+
+
+            }
+
+
+            if(InventoryEntityFactory.getInstance()!.getInventoryEntityInstance()!.getItem(this.id) == 
+                null
+            ) {
+                stringBuffer!.append("Item does not exist.<br />");
+
+
+            }
+
+
+
+
+            //if statement needs to be on the same line and ternary does not work the same way.
+            return stringBuffer!.toString();;
+
+        }
+        catch (caught: any) {
+            {
+                const e = caught;
+
+
+
+
+                //if statement needs to be on the same line and ternary does not work the same way.
+                return "Unkown Validation Error.<br />";
+
+
+            }
+        }
+
+    }
+
+
+    //@Throws(Exception.constructor)
+
+    public getTransformInfoInterface(): TransformInfoInterface{
+
+
+
+        //if statement needs to be on the same line and ternary does not work the same way.
+        return super.getTransformInfoInterface();;
+
+    }
+
+
+}
+

@@ -1,0 +1,198 @@
+"civet esCompat"
+
+/*
+                * 
+                *  AllBinary Open License Version 1
+                *  Copyright (c) 2011 AllBinary
+                *  
+                *  By agreeing to this license you and any business entity you represent are
+                *  legally bound to the AllBinary Open License Version 1 legal agreement.
+                *  
+                *  You may obtain the AllBinary Open License Version 1 legal agreement from
+                *  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+                *  
+                *  Created By: Travis Berthelot  
+        */
+
+/* Generated Code Do Not Modify */
+
+
+
+
+import { Object } from '../../../../../java/lang/Object.js';
+
+import { Exception } from '../../../../../java/lang/Exception.js';
+
+import { Collection } from '../../../../../java/util/Collection.js';
+//not GWT import const Collection
+
+import { HashMap } from '../../../../../java/util/HashMap.js';
+//not GWT import const HashMap
+
+import { Iterator } from '../../../../../java/util/Iterator.js';
+//not GWT import const Iterator
+
+import { HelpSet } from '../../../../../javax/help/HelpSet.js';
+//not GWT import const HelpSet
+
+import { HelpSetEvent } from '../../../../../javax/help/event/HelpSetEvent.js';
+//not GWT import const HelpSetEvent
+
+import { HelpSetListener } from '../../../../../javax/help/event/HelpSetListener.js';
+//not GWT import const HelpSetListener
+
+import { ListModel } from '../../../../../javax/swing/ListModel.js';
+//not GWT import const ListModel
+
+import { InputAutomationModuleConfiguration } from '../../../../../org/allbinary/input/automation/module/configuration/InputAutomationModuleConfiguration.js';
+//not GWT import const InputAutomationModuleConfiguration
+
+import { InputAutomationModuleConfigurations } from '../../../../../org/allbinary/input/automation/module/configuration/InputAutomationModuleConfigurations.js';
+//not GWT import const InputAutomationModuleConfigurations
+
+//not plain js import { StdUtil } 
+const StdUtil: typeof import('../../../logic/StdUtil.js').StdUtil = globalThis.org.allbinary.logic.StdUtil;
+type StdUtil<T = any, U = any> = import('../../../logic/StdUtil.js').StdUtil;
+
+//not plain js import { LogUtil } 
+const LogUtil: typeof import('../../../logic/communication/log/LogUtil.js').LogUtil = globalThis.org.allbinary.logic.communication.log.LogUtil;
+type LogUtil<T = any, U = any> = import('../../../logic/communication/log/LogUtil.js').LogUtil;
+
+import { JavaHelpSetNotifier } from '../../../../../org/allbinary/logic/java/help/JavaHelpSetNotifier.js';
+//not GWT import const JavaHelpSetNotifier
+
+//not plain js import { CommonStrings } 
+const CommonStrings: typeof import('../../../string/CommonStrings.js').CommonStrings = globalThis.org.allbinary.string.CommonStrings;
+type CommonStrings<T = any, U = any> = import('../../../string/CommonStrings.js').CommonStrings;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+//Current folder imports from return types, extended types, and scope (deduplicated)
+import { DefaultListModelHelper } from './DefaultListModelHelper.js';
+//sameFolderImports - not GWT import - same folder const DefaultListModelHelper
+import { InputAutomationModuleFactoryInterface } from './InputAutomationModuleFactoryInterface.js';
+//sameFolderImports - not GWT import - same folder const InputAutomationModuleFactoryInterface
+
+export class InputAutomationModuleFactoryFactory
+    extends Object {
+
+
+    readonly logUtil: LogUtil = LogUtil.getInstance()!;
+
+    private hashMap: HashMap<any, any>;
+
+    private defaultListModelHelper: DefaultListModelHelper;
+
+    private helpSetListenerInterface: HelpSetListener;
+
+    public constructor(inputAutomationModuleConfigurations: InputAutomationModuleConfigurations, helpSetListenerInterface: HelpSetListener){
+
+        super();
+        this.helpSetListenerInterface= helpSetListenerInterface;
+
+        this.defaultListModelHelper= new DefaultListModelHelper();
+
+        this.hashMap= StdUtil.getInstance()!.createHashMap();
+
+
+        let collection: Collection = inputAutomationModuleConfigurations!.getHashMap()!.values()!;;
+
+
+        let iterator: Iterator = collection.iterator()!;;
+
+
+        let inputAutomationModuleConfiguration: InputAutomationModuleConfiguration;;
+
+
+        while(iterator.hasNext()) {
+            inputAutomationModuleConfiguration= iterator.next() as InputAutomationModuleConfiguration;
+
+            this.add(inputAutomationModuleConfiguration);
+
+        }
+
+        this.defaultListModelHelper!.initDefaultModelList();
+
+        this.logUtil!.putF("Loaded " + this.hashMap!.size() + "/" + this.defaultListModelHelper!.getListModel()!.getSize() + " Input Automation Modules", this, "Contructor");
+
+    }
+
+
+    add(inputAutomationModuleConfiguration: InputAutomationModuleConfiguration){
+
+        let inputAutomationModuleInterface: InputAutomationModuleFactoryInterface = inputAutomationModuleConfiguration!.getInputAutomationModuleInterface()!;;
+
+        this.hashMap!.put(inputAutomationModuleConfiguration!.getName(), inputAutomationModuleInterface);
+
+        this.defaultListModelHelper!.add(inputAutomationModuleConfiguration!.getName());
+
+
+        let helpSet: HelpSet = inputAutomationModuleInterface!.getHelpSet()!;;
+
+
+        if(!JavaHelpSetNotifier.isNotified(helpSet)) {
+
+            let helpSetEvent: HelpSetEvent = new HelpSetEvent(this, helpSet, HelpSetEvent.HELPSET_ADDED);;
+
+            this.helpSetListenerInterface!.helpSetAdded(helpSetEvent);
+
+
+        }
+
+    }
+
+
+    public getListModel(): ListModel{
+
+
+
+        //if statement needs to be on the same line and ternary does not work the same way.
+        return this.defaultListModelHelper!.getListModel() as ListModel;
+
+    }
+
+
+    public getInstance(moduleName: string): InputAutomationModuleFactoryInterface{
+
+        let commonStrings: CommonStrings = CommonStrings.getInstance()!;;
+
+        this.logUtil!.putF("Getting Module: " + moduleName, this, commonStrings!.GET_INSTANCE);
+
+
+        let inputAutomationModuleFactoryInterface: InputAutomationModuleFactoryInterface = this.hashMap!.get(moduleName) as InputAutomationModuleFactoryInterface;;
+
+
+        if(inputAutomationModuleFactoryInterface == 
+            null
+        ) {
+            this.logUtil!.putF("Module: " + moduleName + " was null", this, commonStrings!.GET_INSTANCE);
+
+
+        }
+
+
+
+
+        //if statement needs to be on the same line and ternary does not work the same way.
+        return inputAutomationModuleFactoryInterface;
+
+    }
+
+
+}
+

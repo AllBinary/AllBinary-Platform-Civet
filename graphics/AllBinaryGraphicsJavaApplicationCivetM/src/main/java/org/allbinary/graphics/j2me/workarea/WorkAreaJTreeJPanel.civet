@@ -1,0 +1,735 @@
+"civet esCompat"
+
+/*
+                * 
+                *  AllBinary Open License Version 1
+                *  Copyright (c) 2011 AllBinary
+                *  
+                *  By agreeing to this license you and any business entity you represent are
+                *  legally bound to the AllBinary Open License Version 1 legal agreement.
+                *  
+                *  You may obtain the AllBinary Open License Version 1 legal agreement from
+                *  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+                *  
+                *  Created By: Travis Berthelot  
+        */
+
+/* Generated Code Do Not Modify */
+
+
+
+
+import { Exception } from '../../../../../java/lang/Exception.js';
+
+import { swing } from '../../../../../javax/swing.js';
+//not GWT import const swing
+
+import { DefaultMutableTreeNode } from '../../../../../javax/swing/tree/DefaultMutableTreeNode.js';
+//not GWT import const DefaultMutableTreeNode
+
+import { MutableTreeNode } from '../../../../../javax/swing/tree/MutableTreeNode.js';
+//not GWT import const MutableTreeNode
+
+import { TreePath } from '../../../../../javax/swing/tree/TreePath.js';
+//not GWT import const TreePath
+
+import { CanvasTreeLabel } from '../../../../../org/allbinary/graphics/j2me/workarea/canvas/CanvasTreeLabel.js';
+//not GWT import const CanvasTreeLabel
+
+import { MyCanvasEvent } from '../../../../../org/allbinary/graphics/j2me/workarea/canvas/event/MyCanvasEvent.js';
+//not GWT import const MyCanvasEvent
+
+import { MyCanvasEventService } from '../../../../../org/allbinary/graphics/j2me/workarea/canvas/event/MyCanvasEventService.js';
+//not GWT import const MyCanvasEventService
+
+import { MyCanvasEventSource } from '../../../../../org/allbinary/graphics/j2me/workarea/canvas/event/MyCanvasEventSource.js';
+//not GWT import const MyCanvasEventSource
+
+import { MyGraphicItemEvent } from '../../../../../org/allbinary/graphics/j2me/workarea/tools/event/MyGraphicItemEvent.js';
+//not GWT import const MyGraphicItemEvent
+
+import { MyGraphicItemEventService } from '../../../../../org/allbinary/graphics/j2me/workarea/tools/event/MyGraphicItemEventService.js';
+//not GWT import const MyGraphicItemEventService
+
+import { MyGraphicItemEventSource } from '../../../../../org/allbinary/graphics/j2me/workarea/tools/event/MyGraphicItemEventSource.js';
+//not GWT import const MyGraphicItemEventSource
+
+//not plain js import { LogUtil } 
+const LogUtil: typeof import('../../../logic/communication/log/LogUtil.js').LogUtil = globalThis.org.allbinary.logic.communication.log.LogUtil;
+type LogUtil<T = any, U = any> = import('../../../logic/communication/log/LogUtil.js').LogUtil;
+
+//not plain js import { CommonStrings } 
+const CommonStrings: typeof import('../../../string/CommonStrings.js').CommonStrings = globalThis.org.allbinary.string.CommonStrings;
+type CommonStrings<T = any, U = any> = import('../../../string/CommonStrings.js').CommonStrings;
+
+//not plain js import { BasicArrayList } 
+const BasicArrayList: typeof import('../../../util/BasicArrayList.js').BasicArrayList = globalThis.org.allbinary.util.BasicArrayList;
+type BasicArrayList<T = any, U = any> = import('../../../util/BasicArrayList.js').BasicArrayList;
+
+//not plain js import { BasicArrayListD } 
+const BasicArrayListD: typeof import('../../../util/BasicArrayListD.js').BasicArrayListD = globalThis.org.allbinary.util.BasicArrayListD;
+type BasicArrayListD<T = any, U = any> = import('../../../util/BasicArrayListD.js').BasicArrayListD;
+
+import { GridLayout } from '../../../../../java/awt/GridLayout.js';
+//not GWT import const GridLayout
+
+import { MouseAdapter } from '../../../../../java/awt/event/MouseAdapter.js';
+//not GWT import const MouseAdapter
+
+import { MouseEvent } from '../../../../../java/awt/event/MouseEvent.js';
+//not GWT import const MouseEvent
+
+import { JMenuItem } from '../../../../../javax/swing/JMenuItem.js';
+//not GWT import const JMenuItem
+
+import { JPanel } from '../../../../../javax/swing/JPanel.js';
+//not GWT import const JPanel
+
+import { JPopupMenu } from '../../../../../javax/swing/JPopupMenu.js';
+//not GWT import const JPopupMenu
+
+import { JScrollPane } from '../../../../../javax/swing/JScrollPane.js';
+//not GWT import const JScrollPane
+
+import { PopupMenuEvent } from '../../../../../javax/swing/event/PopupMenuEvent.js';
+//not GWT import const PopupMenuEvent
+
+import { PopupMenuListener } from '../../../../../javax/swing/event/PopupMenuListener.js';
+//not GWT import const PopupMenuListener
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+//Current folder imports from return types, extended types, and scope (deduplicated)
+import { JTree } from './JTree.js';
+//sameFolderImports - not GWT import - same folder const JTree
+
+export class WorkAreaJTreeJPanel extends JPanel {
+
+
+    readonly logUtil: LogUtil = LogUtil.getInstance()!;
+
+    private readonly commonStrings: CommonStrings = CommonStrings.getInstance()!;
+
+    private rootTreeNode: DefaultMutableTreeNode;
+
+    private workAreaJTree: JTree;
+
+    private highlightedBasicArrayList: BasicArrayList;
+
+    public constructor(workAreaName: string){
+
+        super();
+        this.initComponents();
+
+        this.rootTreeNode= new DefaultMutableTreeNode(workAreaName);
+
+        this.workAreaPropertiesJPanel!.removeAll();
+
+        this.updateTree();
+
+        this.highlightedBasicArrayList= new BasicArrayListD();
+
+    }
+
+
+    public add(treeNode: MutableTreeNode){
+        this.rootTreeNode!.add(treeNode);
+
+    }
+
+
+    public updateTree(){
+        this.workAreaJTree= new JTree(this.rootTreeNode);
+
+        this.workAreaJTree!.addMouseListener(new class extends MouseAdapter {
+
+                public mousePressed(evt: MouseEvent){
+                    workAreaJTreeMousePressed(evt);
+
+                }
+
+            }());
+
+        this.workAreaPropertiesJPanel!.removeAll();
+
+        this.workAreaPropertiesJPanel!.add(this.workAreaJTree);
+
+    }
+
+    getNode(...args: any[]): any {
+
+
+        if (args.length === 1) return this.getNode$overload1(args[0]);
+
+        if (args.length === 1) return this.getNode$overload2(args[0]);
+
+        throw new TypeError('No matching overload: getNode'); }
+
+    public getNode$overload1(treePathArray: TreePath[]): BasicArrayList{
+
+        let basicArrayList: BasicArrayList = new BasicArrayListD();;
+
+
+        if(treePathArray != 
+            null
+        ) {
+
+
+
+
+            for (
+                let index: number = 0;index < treePathArray!.length; index++) {
+                basicArrayList!.add(this.getNode(treePathArray[index]!));
+
+            }
+
+
+        }
+
+
+
+
+        //if statement needs to be on the same line and ternary does not work the same way.
+        return basicArrayList;
+
+    }
+
+
+    public getNode$overload2(treePath: TreePath): DefaultMutableTreeNode{
+
+        if(treePath != 
+            null
+        ) {
+
+            let obj: any[] = treePath!.getPath()!;;
+
+
+            if(obj != 
+                null
+            ) {
+
+                let node: DefaultMutableTreeNode = obj[obj.length - 1]! as DefaultMutableTreeNode;;
+
+
+
+
+                //if statement needs to be on the same line and ternary does not work the same way.
+                return node;
+
+
+            }
+
+
+        }
+
+
+
+
+        //if statement needs to be on the same line and ternary does not work the same way.
+        return null;
+
+    }
+
+
+    //@Throws(Exception.constructor)
+
+    public deselectAll(){
+
+        let size: number = this.highlightedBasicArrayList!.size()!;;
+
+        this.logUtil!.putF("size: " + size, this, "deselectAll");
+
+
+
+
+
+        for (
+            let index: number = 0;index < size; index++) {
+
+            let node: DefaultMutableTreeNode = this.highlightedBasicArrayList!.get(index) as DefaultMutableTreeNode;;
+
+            MyGraphicItemEventService.fire(new MyGraphicItemEvent(new MyGraphicItemEventSource(MyGraphicItemEventService.DESELECT, node)));
+
+        }
+
+        this.highlightedBasicArrayList!.clear();
+
+    }
+
+
+    //@Throws(Exception.constructor)
+
+    public selectGraphicItem(node: DefaultMutableTreeNode){
+        this.highlightedBasicArrayList!.add(node);
+
+        MyGraphicItemEventService.fire(new MyGraphicItemEvent(new MyGraphicItemEventSource(MyGraphicItemEventService.SELECT, node)));
+
+    }
+
+
+    //@Throws(Exception.constructor)
+
+    public removeGraphicItem(node: DefaultMutableTreeNode){
+        MyGraphicItemEventService.fire(new MyGraphicItemEvent(new MyGraphicItemEventSource(MyGraphicItemEventService.DELETE, node)));
+
+    }
+
+
+    //@Throws(Exception.constructor)
+
+    public removeCanvas(node: DefaultMutableTreeNode){
+        MyCanvasEventService.fire(new MyCanvasEvent(new MyCanvasEventSource(MyCanvasEventService.DELETE, node)));
+
+    }
+
+
+    //@Throws(Exception.constructor)
+
+    public remove(treePath: TreePath){
+
+        let node: DefaultMutableTreeNode = this.getNode(treePath)!;;
+
+
+        if(node != 
+            null
+        ) {
+
+            if(node.getUserObject() instanceof CanvasTreeLabel) {
+                this.removeCanvas(node);
+
+
+            }
+
+            else {
+                this.removeGraphicItem(node);
+
+
+            }
+
+
+        }
+
+
+        let parent: DefaultMutableTreeNode = node.getParent() as DefaultMutableTreeNode;;
+
+        parent.remove(node);
+
+    }
+
+    copy(...args: any[]): any {
+
+
+        if (args.length === 0) return this.copy$overload1();
+
+        if (args.length === 1) return this.copy$overload2(args[0]);
+
+        throw new TypeError('No matching overload: copy'); }
+
+    //@Throws(Exception.constructor)
+
+    copy$overload1(){
+
+        let treePath: TreePath = this.workAreaJTree!.getSelectionPath()!;;
+
+        this.copy(treePath);
+
+        this.updateTree();
+
+        this.expand();
+
+        this.repaint();
+
+    }
+
+
+    //@Throws(Exception.constructor)
+
+    copy$overload2(treePath: TreePath){
+
+        let node: DefaultMutableTreeNode = this.getNode(treePath)!;;
+
+
+        if(node != 
+            null
+        ) {
+
+            if(node.getUserObject() instanceof CanvasTreeLabel) {
+                MyCanvasEventService.fire(new MyCanvasEvent(new MyCanvasEventSource(MyCanvasEventService.DUPLICATE, node)));
+
+
+            }
+
+            else {
+                MyGraphicItemEventService.fire(new MyGraphicItemEvent(new MyGraphicItemEventSource(MyGraphicItemEventService.DUPLICATE, node)));
+
+
+            }
+
+
+        }
+
+    }
+
+
+    //@Throws(Exception.constructor)
+
+    public rotate(treePath: TreePath, angle: number){
+
+        let node: DefaultMutableTreeNode = this.getNode(treePath)!;;
+
+
+        if(node != 
+            null
+        ) {
+
+            if(node.getUserObject() instanceof CanvasTreeLabel) {
+                MyCanvasEventService.fire(new MyCanvasEvent(new MyCanvasEventSource(MyCanvasEventService.ROTATE, angle, node)));
+
+
+            }
+
+            else {
+                MyGraphicItemEventService.fire(new MyGraphicItemEvent(new MyGraphicItemEventSource(MyGraphicItemEventService.ROTATE, angle, node)));
+
+
+            }
+
+
+        }
+
+    }
+
+
+    public getRootTreeNode(): MutableTreeNode{
+
+
+
+        //if statement needs to be on the same line and ternary does not work the same way.
+        return this.rootTreeNode;
+
+    }
+
+    expand(...args: any[]): any {
+
+
+        if (args.length === 0) return this.expand$overload1();
+
+        if (args.length === 1) return this.expand$overload2(args[0]);
+
+        throw new TypeError('No matching overload: expand'); }
+
+    public expand$overload1(){
+        this.workAreaJTree!.expandRow(0);
+
+        this.workAreaJTree!.expandRow(1);
+
+    }
+
+
+    public expand$overload2(treePath: TreePath){
+        this.workAreaJTree!.expandPath(treePath);
+
+    }
+
+
+    initComponents(){
+        this.itemJPopupMenu= new JPopupMenu();
+
+        this.deleteJMenuItem= new JMenuItem();
+
+        this.copyJMenuItem= new JMenuItem();
+
+        this.rotateJMenuItem= new JMenuItem();
+
+        this.itemJScrollPane1= new JScrollPane();
+
+        this.workAreaPropertiesJPanel= new JPanel();
+
+        this.itemJPopupMenu!.addPopupMenuListener(new class extends PopupMenuListener {
+
+                public popupMenuCanceled(evt: PopupMenuEvent){
+                }
+
+                public popupMenuWillBecomeInvisible(evt: PopupMenuEvent){
+                    itemJPopupMenuPopupMenuWillBecomeInvisible(evt);
+
+                }
+
+                public popupMenuWillBecomeVisible(evt: PopupMenuEvent){
+                    itemJPopupMenuPopupMenuWillBecomeVisible(evt);
+
+                }
+
+            }());
+
+        this.deleteJMenuItem!.setText("Delete");
+
+        this.deleteJMenuItem!.addMouseListener(new class extends MouseAdapter {
+
+                public mousePressed(evt: MouseEvent){
+                    deleteJMenuItemMousePressed(evt);
+
+                }
+
+            }());
+
+        this.itemJPopupMenu!.add(this.deleteJMenuItem);
+
+        this.copyJMenuItem!.setText("Copy");
+
+        this.copyJMenuItem!.addMouseListener(new class extends MouseAdapter {
+
+                public mousePressed(evt: MouseEvent){
+                    copyJMenuItemMousePressed(evt);
+
+                }
+
+            }());
+
+        this.itemJPopupMenu!.add(this.copyJMenuItem);
+
+        this.rotateJMenuItem!.setText("Rotate 45*");
+
+        this.rotateJMenuItem!.addMouseListener(new class extends MouseAdapter {
+
+                public mousePressed(evt: MouseEvent){
+                    rotateJMenuItemMousePressed(evt);
+
+                }
+
+            }());
+
+        this.itemJPopupMenu!.add(this.rotateJMenuItem);
+
+        setLayout(new GridLayout(1, 1));
+
+        this.workAreaPropertiesJPanel!.addMouseListener(new class extends MouseAdapter {
+
+                public mousePressed(evt: MouseEvent){
+                    workAreaPropertiesJPanelMousePressed(evt);
+
+                }
+
+            }());
+
+        this.workAreaPropertiesJPanel!.setLayout(new GridLayout(1, 0));
+
+        this.itemJScrollPane1!.setViewportView(this.workAreaPropertiesJPanel);
+
+        add(this.itemJScrollPane1);
+
+    }
+
+
+    rotateJMenuItemMousePressed(evt: MouseEvent){
+
+        try { 
+            let treePath: TreePath = this.workAreaJTree!.getSelectionPath()!;;
+
+            this.rotate(treePath, 45);
+
+            this.updateTree();
+
+            this.expand();
+
+            this.repaint();
+
+        }
+        catch (caught: any) {
+            {
+                const e = caught;
+
+                this.logUtil!.put(this.commonStrings!.EXCEPTION, this, "rotateJMenuItemMousePressed", e);
+
+
+            }
+        }
+
+    }
+
+
+    workAreaJTreeMousePressed(evt: MouseEvent){
+
+        try { 
+            let selectedTreePathArray: TreePath[] = this.workAreaJTree!.getSelectionPaths()!;;
+
+
+            let list: BasicArrayList = this.getNode(selectedTreePathArray)!;;
+
+
+            if(list.size() > 0) {
+
+                if((evt.getModifiers()&evt.BUTTON3_MASK) == evt.BUTTON3_MASK) {
+
+
+
+
+                    for (
+                        let index: number = 0;index < selectedTreePathArray!.length; index++) {
+
+                        let defaultMutableTreeNode: DefaultMutableTreeNode = list.get(index) as DefaultMutableTreeNode;;
+
+
+                        if(defaultMutableTreeNode!.getUserObject() instanceof CanvasTreeLabel) {
+                            this.itemJPopupMenu!.show(this, evt.getX(), evt.getY());
+
+
+                        }
+
+                        else {
+                            this.itemJPopupMenu!.show(this, evt.getX(), evt.getY());
+
+
+                        }
+
+                    }
+
+
+                }
+
+
+                if((evt.getModifiers()&evt.BUTTON1_MASK) == evt.BUTTON1_MASK) {
+                    this.deselectAll();
+
+
+
+
+
+                    for (
+                        let index: number = 0;index < selectedTreePathArray!.length; index++) {
+
+                        let defaultMutableTreeNode: DefaultMutableTreeNode = list.get(index) as DefaultMutableTreeNode;;
+
+
+                        if(defaultMutableTreeNode!.getUserObject() instanceof CanvasTreeLabel) {
+                            MyCanvasEventService.fire(new MyCanvasEvent(new MyCanvasEventSource(MyCanvasEventService.SELECT, defaultMutableTreeNode)));
+
+
+                        }
+
+                        else {
+                            this.selectGraphicItem(defaultMutableTreeNode);
+
+
+                        }
+
+                    }
+
+
+                }
+
+
+            }
+
+        }
+        catch (caught: any) {
+            {
+                const e = caught;
+
+                this.logUtil!.put(this.commonStrings!.EXCEPTION, this, "workAreaJTreeMousePressed", e);
+
+
+            }
+        }
+
+    }
+
+
+    itemJPopupMenuPopupMenuWillBecomeInvisible(evt: PopupMenuEvent){
+    }
+
+
+    itemJPopupMenuPopupMenuWillBecomeVisible(evt: PopupMenuEvent){
+    }
+
+
+    copyJMenuItemMousePressed(evt: MouseEvent){
+
+        try {
+            this.copy();
+
+        }
+        catch (caught: any) {
+            {
+                const e = caught;
+
+                this.logUtil!.put(this.commonStrings!.EXCEPTION, this, "copyJMenuItemMousePressed", e);
+
+
+            }
+        }
+
+    }
+
+
+    deleteJMenuItemMousePressed(evt: MouseEvent){
+
+        try { 
+            let selectedTreePathArray: TreePath[] = this.workAreaJTree!.getSelectionPaths()!;;
+
+
+
+
+
+            for (
+                let index: number = 0;index < selectedTreePathArray!.length; index++) {
+
+                let treePath: TreePath = selectedTreePathArray[index]!;;
+
+                this.remove(treePath);
+
+                this.updateTree();
+
+                this.expand();
+
+                this.repaint();
+
+            }
+
+        }
+        catch (caught: any) {
+            {
+                const e = caught;
+
+                this.logUtil!.put(this.commonStrings!.EXCEPTION, this, "deleteJMenuItemMousePressed", e);
+
+
+            }
+        }
+
+    }
+
+
+    workAreaPropertiesJPanelMousePressed(evt: MouseEvent){
+    }
+
+
+    private copyJMenuItem: JMenuItem;
+
+    private deleteJMenuItem: JMenuItem;
+
+    private itemJPopupMenu: JPopupMenu;
+
+    private itemJScrollPane1: JScrollPane;
+
+    private rotateJMenuItem: JMenuItem;
+
+    private workAreaPropertiesJPanel: JPanel;
+
+}
+

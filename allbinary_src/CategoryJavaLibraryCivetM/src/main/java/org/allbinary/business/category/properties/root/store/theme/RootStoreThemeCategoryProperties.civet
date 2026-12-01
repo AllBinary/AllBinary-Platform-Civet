@@ -1,0 +1,190 @@
+"civet esCompat"
+
+/*
+                * 
+                *  AllBinary Open License Version 1
+                *  Copyright (c) 2011 AllBinary
+                *  
+                *  By agreeing to this license you and any business entity you represent are
+                *  legally bound to the AllBinary Open License Version 1 legal agreement.
+                *  
+                *  You may obtain the AllBinary Open License Version 1 legal agreement from
+                *  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+                *  
+                *  Created By: Travis Berthelot  
+        */
+
+/* Generated Code Do Not Modify */
+
+
+
+
+import { Exception } from '../../../../../../../../java/lang/Exception.js';
+
+import { HashMap } from '../../../../../../../../java/util/HashMap.js';
+//not GWT import const HashMap
+
+import { HttpServletRequest } from '../../../../../../../../javax/servlet/http/HttpServletRequest.js';
+//not GWT import const HttpServletRequest
+
+import { RootStoreCategoryProperties } from '../../../../../../../../org/allbinary/business/category/properties/root/store/RootStoreCategoryProperties.js';
+//not GWT import const RootStoreCategoryProperties
+
+import { StoreFrontFactory } from '../../../../../../../../org/allbinary/business/context/modules/storefront/StoreFrontFactory.js';
+//not GWT import const StoreFrontFactory
+
+import { StoreFrontInterface } from '../../../../../../../../org/allbinary/business/context/modules/storefront/StoreFrontInterface.js';
+//not GWT import const StoreFrontInterface
+
+import { FREEBLISKET_PATH_GLOBALS } from '../../../../../../../../org/allbinary/globals/FREEBLISKET_PATH_GLOBALS.js';
+//not GWT import const FREEBLISKET_PATH_GLOBALS
+
+import { URLGLOBALS } from '../../../../../../../../org/allbinary/globals/URLGLOBALS.js';
+//not GWT import const URLGLOBALS
+
+import { AbPath } from '../../../../../../../../org/allbinary/logic/io/path/AbPath.js';
+//not GWT import const AbPath
+
+//not plain js import { AbPathData } 
+const AbPathData: typeof import('../../../../../../logic/io/path/AbPathData.js').AbPathData = globalThis.org.allbinary.logic.io.path.AbPathData;
+type AbPathData<T = any, U = any> = import('../../../../../../logic/io/path/AbPathData.js').AbPathData;
+
+//not plain js import { StringMaker } 
+const StringMaker: typeof import('../../../../../../logic/string/StringMaker.js').StringMaker = globalThis.org.allbinary.logic.string.StringMaker;
+type StringMaker<T = any, U = any> = import('../../../../../../logic/string/StringMaker.js').StringMaker;
+
+//not plain js import { StringUtil } 
+const StringUtil: typeof import('../../../../../../logic/string/StringUtil.js').StringUtil = globalThis.org.allbinary.logic.string.StringUtil;
+type StringUtil<T = any, U = any> = import('../../../../../../logic/string/StringUtil.js').StringUtil;
+
+import { TransformInfoHttpStoreInterface } from '../../../../../../../../org/allbinary/logic/visual/transform/info/TransformInfoHttpStoreInterface.js';
+//not GWT import const TransformInfoHttpStoreInterface
+
+import { TransformInfoInterface } from '../../../../../../../../org/allbinary/logic/visual/transform/info/TransformInfoInterface.js';
+//not GWT import const TransformInfoInterface
+
+import { Node } from '../../../../../../../../org/w3c/dom/Node.js';
+//not GWT import const Node
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+//Current folder imports from return types, extended types, and scope (deduplicated)
+
+export class RootStoreThemeCategoryProperties extends RootStoreCategoryProperties {
+
+
+    public constructor(...args: any[]) {
+        if(args.length === 1) {
+            const transformInfoInterface = args[0];
+            super(transformInfoInterface);
+            this.constructor$0(transformInfoInterface);
+
+        }
+        else if(args.length === 2 && args[0] instanceof TransformInfoInterface && args[1] instanceof AbPath) {
+            const transformInfoInterface = args[0];
+            const abPath = args[1];
+            super(transformInfoInterface, abPath);
+            this.constructor$1(transformInfoInterface, abPath);
+
+        }
+        else if(args.length === 2 && args[0] instanceof TransformInfoInterface && args[1] instanceof Node) {
+            const transformInfoInterface = args[0];
+            const node = args[1];
+            super(transformInfoInterface, node);
+            this.constructor$2(transformInfoInterface, node);
+
+        }
+        else if(args.length === 2) {
+            const transformInfoInterface = args[0];
+            const categoryPropertiesHashMap = args[1];
+            super(transformInfoInterface, categoryPropertiesHashMap);
+            this.constructor$3(transformInfoInterface, categoryPropertiesHashMap);
+
+        }
+
+    }
+
+    private constructor$0(transformInfoInterface: TransformInfoInterface): void {
+
+
+        //For kotlin this is before the body of the constructor.
+
+
+    }
+
+    private constructor$1(transformInfoInterface: TransformInfoInterface, abPath: AbPath): void {
+
+
+        //For kotlin this is before the body of the constructor.
+
+
+    }
+
+    private constructor$2(transformInfoInterface: TransformInfoInterface, node: Node): void {
+
+
+        //For kotlin this is before the body of the constructor.
+
+
+    }
+
+    private constructor$3(transformInfoInterface: TransformInfoInterface, categoryPropertiesHashMap: HashMap<any, any>): void {
+
+
+        //For kotlin this is before the body of the constructor.
+
+
+    }
+
+    //@Throws(Exception.constructor)
+
+    public initPath(){
+
+        let transformInfoHttpStoreInterface: TransformInfoHttpStoreInterface = this.transformInfoInterface as TransformInfoHttpStoreInterface;;
+
+
+        let storeFrontInterface: StoreFrontInterface = StoreFrontFactory.getInstance(transformInfoHttpStoreInterface!.getStoreName())!;;
+
+
+        let stringBuffer: StringMaker = new StringMaker();;
+
+        stringBuffer!.append(AbPathData.getInstance()!.SEPARATOR);
+
+        stringBuffer!.append(FREEBLISKET_PATH_GLOBALS.getInstance()!.XSLPATH);
+
+        stringBuffer!.append(storeFrontInterface!.getName());
+
+        stringBuffer!.append(AbPathData.getInstance()!.SEPARATOR);
+
+        stringBuffer!.append(FREEBLISKET_PATH_GLOBALS.getInstance()!.THEMEPATH);
+
+
+        let abPath: AbPath = new AbPath(stringBuffer!.toString(), StringUtil.getInstance()!.EMPTY_STRING);;
+
+
+        let httpServletRequest: HttpServletRequest = transformInfoHttpStoreInterface!.getPageContext()!.getRequest() as HttpServletRequest;;
+
+        this.webAppAbPath= new AbPath(httpServletRequest!.getContextPath() + abPath!.toString(), StringUtil.getInstance()!.EMPTY_STRING);
+
+        this.setRootFilePath(new AbPath(URLGLOBALS.getMainPath() + abPath!.toString(), StringUtil.getInstance()!.EMPTY_STRING));
+
+    }
+
+
+}
+

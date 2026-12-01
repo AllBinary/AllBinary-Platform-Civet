@@ -1,0 +1,137 @@
+"civet esCompat"
+
+/*
+                * 
+                *  AllBinary Open License Version 1
+                *  Copyright (c) 2011 AllBinary
+                *  
+                *  By agreeing to this license you and any business entity you represent are
+                *  legally bound to the AllBinary Open License Version 1 legal agreement.
+                *  
+                *  You may obtain the AllBinary Open License Version 1 legal agreement from
+                *  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+                *  
+                *  Created By: Travis Berthelot  
+        */
+
+/* Generated Code Do Not Modify */
+
+
+
+
+import { AllBinaryGameCanvas } from '../../../../../../org/allbinary/game/displayable/canvas/AllBinaryGameCanvas.js';
+//not GWT import const AllBinaryGameCanvas
+
+import { NullGameCanvas } from '../../../../../../org/allbinary/game/displayable/canvas/NullGameCanvas.js';
+//not GWT import const NullGameCanvas
+
+import { AllBinaryLayer } from '../../../../../../org/allbinary/layer/AllBinaryLayer.js';
+//not GWT import const AllBinaryLayer
+
+//not plain js import { StringMaker } 
+const StringMaker: typeof import('../../../../logic/string/StringMaker.js').StringMaker = globalThis.org.allbinary.logic.string.StringMaker;
+type StringMaker<T = any, U = any> = import('../../../../logic/string/StringMaker.js').StringMaker;
+
+//not plain js import { StringUtil } 
+const StringUtil: typeof import('../../../../logic/string/StringUtil.js').StringUtil = globalThis.org.allbinary.logic.string.StringUtil;
+type StringUtil<T = any, U = any> = import('../../../../logic/string/StringUtil.js').StringUtil;
+
+import { AllBinaryEventObject } from '../../../../../../org/allbinary/logic/util/event/AllBinaryEventObject.js';
+//not GWT import const AllBinaryEventObject
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+//Current folder imports from return types, extended types, and scope (deduplicated)
+import { DestroyedEventHandler } from './DestroyedEventHandler.js';
+//sameFolderImports - not GWT import - same folder const DestroyedEventHandler
+
+export class DestroyedEvent extends AllBinaryEventObject {
+
+
+    private allBinaryGameCanvas: AllBinaryGameCanvas = NullGameCanvas.getInstance()!;
+
+    private allBinaryLayerInterface: AllBinaryLayer = AllBinaryLayer.NULL_ALLBINARY_LAYER;
+
+    public constructor(combatGameCanvas: AllBinaryGameCanvas){
+        super(DestroyedEventHandler.getInstance());
+
+
+        //For kotlin this is before the body of the constructor.
+
+        this.setAllBinaryGameCanvas(combatGameCanvas);
+
+    }
+
+
+    public getAllBinaryGameCanvas(): AllBinaryGameCanvas{
+
+
+
+        //if statement needs to be on the same line and ternary does not work the same way.
+        return this.allBinaryGameCanvas;
+
+    }
+
+
+    public getLayerInterface(): AllBinaryLayer{
+
+
+
+        //if statement needs to be on the same line and ternary does not work the same way.
+        return this.allBinaryLayerInterface;
+
+    }
+
+
+    setAllBinaryGameCanvas(allBinaryGameCanvas: AllBinaryGameCanvas){
+        this.allBinaryGameCanvas= allBinaryGameCanvas;
+
+    }
+
+
+    public setLayerInterfaceForCircularStaticPool(allBinaryLayerInterface: AllBinaryLayer){
+        this.allBinaryLayerInterface= allBinaryLayerInterface;
+
+    }
+
+
+    public toString(): string{
+
+        let stringBuffer: StringMaker = new StringMaker();;
+
+        stringBuffer!.append("DestroyedEvent: \n");
+
+        stringBuffer!.append("AllBinaryLayerInterface: ");
+
+        stringBuffer!.append(this.allBinaryLayerInterface!.toString());
+
+        stringBuffer!.append("\nAllBinaryGameCanvas: ");
+
+        stringBuffer!.append(StringUtil.getInstance()!.toString(this.getAllBinaryGameCanvas()));
+
+
+
+
+        //if statement needs to be on the same line and ternary does not work the same way.
+        return stringBuffer!.toString();;
+
+    }
+
+
+}
+

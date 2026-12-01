@@ -1,0 +1,719 @@
+"civet esCompat"
+
+/*
+                *  
+                *  AllBinary Open License Version 1 
+                *  Copyright (c) 2006 AllBinary 
+                *   
+                *  By agreeing to this license you and any business entity you represent are 
+                *  legally bound to the AllBinary Open License Version 1 legal agreement. 
+                *   
+                *  You may obtain the AllBinary Open License Version 1 legal agreement from 
+                *  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+                *   
+                *  Created By: Travis Berthelot    
+        */
+
+/* Generated Code Do Not Modify */
+
+
+
+
+import { Exception } from '../../../../java/lang/Exception.js';
+
+import { Canvas } from '../../../../javax/microedition/lcdui/Canvas.js';
+//not GWT import const Canvas
+
+import { AnimationInterfaceFactoryInterface } from '../../../../org/allbinary/animation/AnimationInterfaceFactoryInterface.js';
+//not GWT import const AnimationInterfaceFactoryInterface
+
+import { NullAnimationFactory } from '../../../../org/allbinary/animation/NullAnimationFactory.js';
+//not GWT import const NullAnimationFactory
+
+import { NullIndexedAnimationFactory } from '../../../../org/allbinary/animation/NullIndexedAnimationFactory.js';
+//not GWT import const NullIndexedAnimationFactory
+
+import { ProceduralAnimationInterfaceFactoryInterface } from '../../../../org/allbinary/animation/ProceduralAnimationInterfaceFactoryInterface.js';
+//not GWT import const ProceduralAnimationInterfaceFactoryInterface
+
+import { ShakeAnimationListener } from '../../../../org/allbinary/animation/transition/shake/ShakeAnimationListener.js';
+//not GWT import const ShakeAnimationListener
+
+import { Direction } from '../../../../org/allbinary/direction/Direction.js';
+//not GWT import const Direction
+
+import { DirectionFactory } from '../../../../org/allbinary/direction/DirectionFactory.js';
+//not GWT import const DirectionFactory
+
+import { GameTypeFactory } from '../../../../org/allbinary/game/GameTypeFactory.js';
+//not GWT import const GameTypeFactory
+
+import { DestroyedEvent } from '../../../../org/allbinary/game/combat/destroy/event/DestroyedEvent.js';
+//not GWT import const DestroyedEvent
+
+import { DestroyedEventHandler } from '../../../../org/allbinary/game/combat/destroy/event/DestroyedEventHandler.js';
+//not GWT import const DestroyedEventHandler
+
+import { DestroyedEventListenerInterface } from '../../../../org/allbinary/game/combat/destroy/event/DestroyedEventListenerInterface.js';
+//not GWT import const DestroyedEventListenerInterface
+
+import { Health } from '../../../../org/allbinary/game/health/Health.js';
+//not GWT import const Health
+
+import { Group } from '../../../../org/allbinary/game/identification/Group.js';
+//not GWT import const Group
+
+import { GroupFactory } from '../../../../org/allbinary/game/identification/GroupFactory.js';
+//not GWT import const GroupFactory
+
+import { GameKeyEventFactory } from '../../../../org/allbinary/game/input/event/GameKeyEventFactory.js';
+//not GWT import const GameKeyEventFactory
+
+import { NullRTSFormInputFactory } from '../../../../org/allbinary/game/input/form/NullRTSFormInputFactory.js';
+//not GWT import const NullRTSFormInputFactory
+
+import { RTSFormInput } from '../../../../org/allbinary/game/input/form/RTSFormInput.js';
+//not GWT import const RTSFormInput
+
+import { BuildingEventHandler } from '../../../../org/allbinary/game/layer/building/event/BuildingEventHandler.js';
+//not GWT import const BuildingEventHandler
+
+import { Waypoint2LogHelper } from '../../../../org/allbinary/game/layer/waypoint/Waypoint2LogHelper.js';
+//not GWT import const Waypoint2LogHelper
+
+import { Waypoint2SelectedLogHelper } from '../../../../org/allbinary/game/layer/waypoint/Waypoint2SelectedLogHelper.js';
+//not GWT import const Waypoint2SelectedLogHelper
+
+import { WaypointBase } from '../../../../org/allbinary/game/layer/waypoint/WaypointBase.js';
+//not GWT import const WaypointBase
+
+import { WaypointLogHelper } from '../../../../org/allbinary/game/layer/waypoint/WaypointLogHelper.js';
+//not GWT import const WaypointLogHelper
+
+import { WaypointRunnableLogHelper } from '../../../../org/allbinary/game/layer/waypoint/WaypointRunnableLogHelper.js';
+//not GWT import const WaypointRunnableLogHelper
+
+import { WaypointRunnableSelectedLogHelper } from '../../../../org/allbinary/game/layer/waypoint/WaypointRunnableSelectedLogHelper.js';
+//not GWT import const WaypointRunnableSelectedLogHelper
+
+import { WaypointSelectedLogHelper } from '../../../../org/allbinary/game/layer/waypoint/WaypointSelectedLogHelper.js';
+//not GWT import const WaypointSelectedLogHelper
+
+import { RemoteInfo } from '../../../../org/allbinary/game/multiplayer/layer/RemoteInfo.js';
+//not GWT import const RemoteInfo
+
+import { NullTickable } from '../../../../org/allbinary/game/tick/NullTickable.js';
+//not GWT import const NullTickable
+
+import { TickableInterface } from '../../../../org/allbinary/game/tick/TickableInterface.js';
+//not GWT import const TickableInterface
+
+import { TileLayerPositionIntoViewPosition } from '../../../../org/allbinary/game/view/TileLayerPositionIntoViewPosition.js';
+//not GWT import const TileLayerPositionIntoViewPosition
+
+import { Rectangle } from '../../../../org/allbinary/graphics/Rectangle.js';
+//not GWT import const Rectangle
+
+import { RectangleFactory } from '../../../../org/allbinary/graphics/RectangleFactory.js';
+//not GWT import const RectangleFactory
+
+import { AllBinaryLayer } from '../../../../org/allbinary/layer/AllBinaryLayer.js';
+//not GWT import const AllBinaryLayer
+
+//not plain js import { StringUtil } 
+const StringUtil: typeof import('../../logic/string/StringUtil.js').StringUtil = globalThis.org.allbinary.logic.string.StringUtil;
+type StringUtil<T = any, U = any> = import('../../logic/string/StringUtil.js').StringUtil;
+
+import { AngleInfo } from '../../../../org/allbinary/math/AngleInfo.js';
+//not GWT import const AngleInfo
+
+import { FrameUtil } from '../../../../org/allbinary/math/FrameUtil.js';
+//not GWT import const FrameUtil
+
+import { AllBinaryVibrationME } from '../../../../org/allbinary/media/AllBinaryVibrationME.js';
+//not GWT import const AllBinaryVibrationME
+
+import { BasicGeographicMap } from '../../../../org/allbinary/media/graphics/geography/map/BasicGeographicMap.js';
+//not GWT import const BasicGeographicMap
+
+import { GeographicMapCellPosition } from '../../../../org/allbinary/media/graphics/geography/map/GeographicMapCellPosition.js';
+//not GWT import const GeographicMapCellPosition
+
+import { GeographicMapCompositeInterface } from '../../../../org/allbinary/media/graphics/geography/map/GeographicMapCompositeInterface.js';
+//not GWT import const GeographicMapCompositeInterface
+
+import { GeographicMapDirectionUtil } from '../../../../org/allbinary/media/graphics/geography/map/GeographicMapDirectionUtil.js';
+//not GWT import const GeographicMapDirectionUtil
+
+//not plain js import { BasicArrayList } 
+const BasicArrayList: typeof import('../../util/BasicArrayList.js').BasicArrayList = globalThis.org.allbinary.util.BasicArrayList;
+type BasicArrayList<T = any, U = any> = import('../../util/BasicArrayList.js').BasicArrayList;
+
+import { ViewPositionBase } from '../../../../org/allbinary/view/ViewPositionBase.js';
+//not GWT import const ViewPositionBase
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+//Current folder imports from return types, extended types, and scope (deduplicated)
+import { RTSLayer } from './RTSLayer.js';
+//sameFolderImports - not GWT import - same folder const RTSLayer
+import { NullPathFindingLayer } from './NullPathFindingLayer.js';
+//sameFolderImports - not GWT import - same folder const NullPathFindingLayer
+import { AdvancedRTSProperties } from './AdvancedRTSProperties.js';
+//sameFolderImports - not GWT import - same folder const AdvancedRTSProperties
+import { PathFindingLayerInterface } from './PathFindingLayerInterface.js';
+//sameFolderImports - not GWT import - same folder const PathFindingLayerInterface
+import { WaypointBehaviorBase } from './WaypointBehaviorBase.js';
+//sameFolderImports - not GWT import - same folder const WaypointBehaviorBase
+import { AdvancedRTSPlayerLayerInterface } from './AdvancedRTSPlayerLayerInterface.js';
+//sameFolderImports - not GWT import - same folder const AdvancedRTSPlayerLayerInterface
+import { RTSPlayerLayerInterface } from './RTSPlayerLayerInterface.js';
+//sameFolderImports - not GWT import - same folder const RTSPlayerLayerInterface
+import { RTSLayerUtil } from './RTSLayerUtil.js';
+//sameFolderImports - not GWT import - same folder const RTSLayerUtil
+
+export class AdvancedRTSGameLayer extends RTSLayer implements DestroyedEventListenerInterface {
+
+
+    //@Throws(Exception.constructor)
+
+    public static createSimulated(): AdvancedRTSGameLayer{
+
+        let nullAnimationInterfaceFactoryInterface: AnimationInterfaceFactoryInterface = NullAnimationFactory.getFactoryInstance()!;;
+
+
+        let nullIndexedAnimationInterfaceFactoryInterface: AnimationInterfaceFactoryInterface = NullIndexedAnimationFactory.getFactoryInstance()!;;
+
+
+
+
+        //if statement needs to be on the same line and ternary does not work the same way.
+        return new AdvancedRTSGameLayer(RemoteInfo.REMOTE_INFO, NullPathFindingLayer.NULL_PATH_FINDING_LAYER, AdvancedRTSProperties.createPropertiesSimulated(), GroupFactory.getInstance()!.NULL_GROUP_ARRAY, StringUtil.getInstance()!.EMPTY_STRING, StringUtil.getInstance()!.EMPTY_STRING, Health.NULL_HEALTH, NullRTSFormInputFactory.getInstance(), nullAnimationInterfaceFactoryInterface, nullIndexedAnimationInterfaceFactoryInterface, nullAnimationInterfaceFactoryInterface, nullAnimationInterfaceFactoryInterface, nullIndexedAnimationInterfaceFactoryInterface, NullIndexedAnimationFactory.getFactoryInstance(), RectangleFactory.SINGLETON, 0, 0, new TileLayerPositionIntoViewPosition());
+
+    }
+
+
+    readonly shakeListener: ShakeAnimationListener;
+
+    readonly vibration: AllBinaryVibrationME;
+
+    readonly duration: number;
+
+    private parentLayer: PathFindingLayerInterface = NullPathFindingLayer.NULL_PATH_FINDING_LAYER;
+
+    waypointBehaviorBase: TickableInterface = NullTickable.getInstance()!;
+
+    public constructor(remoteInfo: RemoteInfo, parentLayer: PathFindingLayerInterface, advancedRTSProperties: AdvancedRTSProperties, groupInterface: Group[], rootName: string, name: string, healthInterface: Health, rtsFormInput: RTSFormInput, animationInterfaceFactoryInterface: AnimationInterfaceFactoryInterface, emptyAnimationInterfaceFactoryInterface: AnimationInterfaceFactoryInterface, baseAnimationInterfaceFactoryInterface: AnimationInterfaceFactoryInterface, buildAnimationInterfaceFactoryInterface: AnimationInterfaceFactoryInterface, verticleBuildAnimationInterfaceFactoryInterface: AnimationInterfaceFactoryInterface, proceduralAnimationInterfaceFactoryInterface: ProceduralAnimationInterfaceFactoryInterface, rectangle: Rectangle, x: number, y: number, viewPosition: ViewPositionBase){
+        super(remoteInfo, groupInterface, rootName, name, healthInterface, rtsFormInput, animationInterfaceFactoryInterface, emptyAnimationInterfaceFactoryInterface, baseAnimationInterfaceFactoryInterface, buildAnimationInterfaceFactoryInterface, verticleBuildAnimationInterfaceFactoryInterface, proceduralAnimationInterfaceFactoryInterface, rectangle, x, y, viewPosition);
+
+
+        //For kotlin this is before the body of the constructor.
+
+        this.setVisible(false);
+
+        this.setWaypointBehavior(new WaypointBehaviorBase());
+
+        this.shakeListener= advancedRTSProperties!.shakeListener;
+
+        this.vibration= advancedRTSProperties!.vibration;
+
+        this.duration= advancedRTSProperties!.duration;
+
+        this.setParentLayer(parentLayer);
+
+    }
+
+
+    //@Throws(Exception.constructor)
+
+    public updateWaypointBehavior(geographicMapInterface: BasicGeographicMap){
+        super.updateWaypointBehavior(geographicMapInterface);
+
+        this.getWaypointBehavior()!.getWaypoint()!.setAllBinaryGameLayerManager(this.allBinaryGameLayerManagerP);
+
+    }
+
+
+    initVisibility(rtsPlayerLayerInterface: RTSPlayerLayerInterface){
+
+        let advancedRTSPlayerLayerInterface: AdvancedRTSPlayerLayerInterface = rtsPlayerLayerInterface as AdvancedRTSPlayerLayerInterface;;
+
+
+        if(advancedRTSPlayerLayerInterface!.isLocalPlayer() || advancedRTSPlayerLayerInterface!.getGameType() == GameTypeFactory.getInstance()!.BOT) {
+            this.setVisible(true);
+
+
+        }
+
+        else {
+            this.setVisible(false);
+
+
+        }
+
+    }
+
+
+    //@Throws(Exception.constructor)
+
+    public construct(rtsPlayerLayerInterface: RTSPlayerLayerInterface){
+        super.construct(rtsPlayerLayerInterface);
+
+        this.initVisibility(rtsPlayerLayerInterface);
+
+        BuildingEventHandler.getInstance()!.addListenerInterface(this.getWaypointBehavior()!.getWaypoint());
+
+    }
+
+
+    //@Throws(Exception.constructor)
+
+    public setDestroyed(destroyed: boolean){
+        super.setDestroyed(destroyed);
+
+
+        if(this.isDestroyed()) {
+            BuildingEventHandler.getInstance()!.removeListener(this.getWaypointBehavior()!.getWaypoint());
+
+            BuildingEventHandler.getInstance()!.removeListener(this);
+
+            DestroyedEventHandler.getInstance()!.addListener(this);
+
+            RTSLayerUtil.getInstance()!.destroyAndClear(this.getWaypointBehavior()!.getOwnedWaypointList());
+
+
+        }
+
+    }
+
+
+    public getParentLayer(): PathFindingLayerInterface{
+
+
+
+        //if statement needs to be on the same line and ternary does not work the same way.
+        return this.parentLayer;
+
+    }
+
+
+    public setParentLayer(parentLayer: PathFindingLayerInterface){
+        this.parentLayer= parentLayer;
+
+    }
+
+
+    public getWaypointBehavior(): WaypointBehaviorBase{
+
+
+
+        //if statement needs to be on the same line and ternary does not work the same way.
+        return this.waypointBehaviorBase as WaypointBehaviorBase;
+
+    }
+
+
+    setWaypointBehavior(unitWaypointHelper: WaypointBehaviorBase){
+        this.waypointBehaviorBase= unitWaypointHelper;
+
+    }
+
+
+    public getWaypointLogHelper(): WaypointLogHelper{
+
+
+
+        //if statement needs to be on the same line and ternary does not work the same way.
+        return this.waypointLogHelperP;
+
+    }
+
+
+    public getWaypoint2LogHelper(): Waypoint2LogHelper{
+
+
+
+        //if statement needs to be on the same line and ternary does not work the same way.
+        return this.waypoint2LogHelperP;
+
+    }
+
+
+    public getWaypointRunnableLogHelper(): WaypointRunnableLogHelper{
+
+
+
+        //if statement needs to be on the same line and ternary does not work the same way.
+        return this.waypointRunnableLogHelperP;
+
+    }
+
+
+    public shouldAddWaypointFromBuilding(): boolean{
+
+        if(this.parentLayer != NullPathFindingLayer.NULL_PATH_FINDING_LAYER) {
+
+            let parentAdvancedRTSGameLayer: AdvancedRTSGameLayer = this.parentLayer as AdvancedRTSGameLayer;;
+
+
+            if(parentAdvancedRTSGameLayer!.getType() != 1) {
+
+
+
+                //if statement needs to be on the same line and ternary does not work the same way.
+                return true;
+
+
+            }
+
+
+        }
+
+
+
+
+        //if statement needs to be on the same line and ternary does not work the same way.
+        return false;
+
+    }
+
+
+    public isWaypointListEmptyOrOnlyTargets(): boolean{
+
+        if(this.getType() != 1) {
+
+
+
+            //if statement needs to be on the same line and ternary does not work the same way.
+            return true;
+
+
+        }
+
+
+
+
+        //if statement needs to be on the same line and ternary does not work the same way.
+        return false;
+
+    }
+
+
+    //@Throws(Exception.constructor)
+
+    public buildingChase(allbinaryLayer: AllBinaryLayer, cellPosition: GeographicMapCellPosition): boolean{
+
+        let geographicMapCellPosition: GeographicMapCellPosition = this.getCurrentGeographicMapCellPosition()!;;
+
+
+        let buildingDirection: Direction = GeographicMapDirectionUtil.getInstance()!.getDirectionFromCellPositionToAdjacentCellPosition(geographicMapCellPosition, cellPosition)!;;
+
+
+        let angleInfo: AngleInfo = this.getRotationAnimationInterface()!.getAngleInfoP()!;;
+
+
+        let angle: number = FrameUtil.getInstance()!.adjustAngleToFrameAngle(angleInfo!.getAngle() + 90)!;;
+
+
+        let gameKeyEventFactory: GameKeyEventFactory = GameKeyEventFactory.getInstance()!;;
+
+
+        if(buildingDirection == DirectionFactory.getInstance()!.UP) {
+            this.rtsLayer2LogHelper!.buildingAbove(this);
+
+
+            if(angle > 180 && angle < 360) {
+                this.rtsLayer2LogHelper!.buildingChaseLeft(this, angle);
+
+                this.getGameKeyEventList()!.add(gameKeyEventFactory!.getInstanceForKey(this, Canvas.LEFT));
+
+
+                if(angle <= 190) {
+
+
+
+                    //if statement needs to be on the same line and ternary does not work the same way.
+                    return true;
+
+
+                }
+
+
+            }
+
+            else {
+                this.rtsLayer2LogHelper!.buildingChaseRight(this, angle);
+
+                this.getGameKeyEventList()!.add(gameKeyEventFactory!.getInstanceForKey(this, Canvas.RIGHT));
+
+
+                if(angle >= 170) {
+
+
+
+                    //if statement needs to be on the same line and ternary does not work the same way.
+                    return true;
+
+
+                }
+
+
+            }
+
+
+        }
+
+        else  if(buildingDirection == DirectionFactory.getInstance()!.DOWN) {
+            this.rtsLayer2LogHelper!.buildingDown(this);
+
+
+            if(angle > 180 && angle < 360) {
+                this.rtsLayer2LogHelper!.buildingChaseLeft(this, angle);
+
+                this.getGameKeyEventList()!.add(gameKeyEventFactory!.getInstanceForKey(this, Canvas.RIGHT));
+
+
+                if(angle > 315) {
+
+
+
+                    //if statement needs to be on the same line and ternary does not work the same way.
+                    return true;
+
+
+                }
+
+
+            }
+
+            else {
+                this.rtsLayer2LogHelper!.buildingChaseRight(this, angle);
+
+                this.getGameKeyEventList()!.add(gameKeyEventFactory!.getInstanceForKey(this, Canvas.LEFT));
+
+
+                if(angle < 45) {
+
+
+
+                    //if statement needs to be on the same line and ternary does not work the same way.
+                    return true;
+
+
+                }
+
+
+            }
+
+
+        }
+
+        else  if(buildingDirection == DirectionFactory.getInstance()!.LEFT) {
+            this.rtsLayer2LogHelper!.buildingLeft();
+
+
+            if(angle > 90 && angle < 270) {
+                this.rtsLayer2LogHelper!.buildingChaseDown(this, angle);
+
+                this.getGameKeyEventList()!.add(gameKeyEventFactory!.getInstanceForKey(this, Canvas.LEFT));
+
+
+                if(angle < 135) {
+
+
+
+                    //if statement needs to be on the same line and ternary does not work the same way.
+                    return true;
+
+
+                }
+
+
+            }
+
+            else {
+                this.rtsLayer2LogHelper!.buildingChaseUp(this, angle);
+
+                this.getGameKeyEventList()!.add(gameKeyEventFactory!.getInstanceForKey(this, Canvas.RIGHT));
+
+
+                if(angle > 45) {
+
+
+
+                    //if statement needs to be on the same line and ternary does not work the same way.
+                    return true;
+
+
+                }
+
+
+            }
+
+
+        }
+
+        else  if(buildingDirection == DirectionFactory.getInstance()!.RIGHT) {
+            this.rtsLayer2LogHelper!.buildingRight();
+
+
+            if(angle > 90 && angle < 270) {
+                this.rtsLayer2LogHelper!.buildingChaseDown(this, angle);
+
+                this.getGameKeyEventList()!.add(gameKeyEventFactory!.getInstanceForKey(this, Canvas.RIGHT));
+
+
+                if(angle > 225) {
+
+
+
+                    //if statement needs to be on the same line and ternary does not work the same way.
+                    return true;
+
+
+                }
+
+
+            }
+
+            else {
+                this.rtsLayer2LogHelper!.buildingChaseUp(this, angle);
+
+                this.getGameKeyEventList()!.add(gameKeyEventFactory!.getInstanceForKey(this, Canvas.LEFT));
+
+
+                if(angle < 315 && angle > 180) {
+
+
+
+                    //if statement needs to be on the same line and ternary does not work the same way.
+                    return true;
+
+
+                }
+
+
+            }
+
+
+        }
+
+        else {
+
+
+
+            //if statement needs to be on the same line and ternary does not work the same way.
+            return true;
+
+
+        }
+
+
+
+
+        //if statement needs to be on the same line and ternary does not work the same way.
+        return false;
+
+    }
+
+
+    //@Throws(Exception.constructor)
+
+    public getSurroundingGeographicMapCellPositionList(): BasicArrayList{
+
+        let geographicMapCompositeInterface: GeographicMapCompositeInterface = this.allBinaryGameLayerManagerP as GeographicMapCompositeInterface;;
+
+
+        let geographicMapInterface: BasicGeographicMap = geographicMapCompositeInterface!.getGeographicMapInterface()[0]!;;
+
+        this.geographicMapCellPositionAreaBase!.update(geographicMapInterface);
+
+
+
+
+        //if statement needs to be on the same line and ternary does not work the same way.
+        return this.geographicMapCellPositionAreaBase!.getSurroundingGeographicMapCellPositionList();;
+
+    }
+
+
+    setSelected(selected: boolean){
+        super.setSelected(selected);
+
+
+        if(this.debug) {
+
+            if(selected) {
+                this.waypointLogHelperP= WaypointSelectedLogHelper.getInstance();
+
+                this.waypoint2LogHelperP= Waypoint2SelectedLogHelper.getInstance();
+
+                this.waypointRunnableLogHelperP= WaypointRunnableSelectedLogHelper.getInstance();
+
+
+            }
+
+            else {
+                this.waypointLogHelperP= WaypointLogHelper.getInstance();
+
+                this.waypoint2LogHelperP= Waypoint2LogHelper.getInstance();
+
+                this.waypointRunnableLogHelperP= WaypointRunnableLogHelper.getInstance();
+
+
+            }
+
+
+        }
+
+    }
+
+
+    public onDestroyed(destroyedEvent: DestroyedEvent){
+
+        try { 
+            let layerInterface: AllBinaryLayer = destroyedEvent!.getLayerInterface()!;;
+
+
+            if(layerInterface == this) {
+                DestroyedEventHandler.getInstance()!.removeListener(this);
+
+
+                let waypoint: WaypointBase = this.getWaypointBehavior()!.getWaypoint() as WaypointBase;;
+
+                waypoint.reset();
+
+
+            }
+
+        }
+        catch (caught: any) {
+            {
+                const e = caught;
+
+                this.logUtil!.put(this.commonStrings!.EXCEPTION, this, "onDestroyed", e);
+
+
+            }
+        }
+
+    }
+
+
+}
+

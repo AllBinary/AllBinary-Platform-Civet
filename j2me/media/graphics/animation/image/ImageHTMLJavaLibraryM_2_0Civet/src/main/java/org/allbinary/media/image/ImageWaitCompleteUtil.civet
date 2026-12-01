@@ -1,0 +1,181 @@
+"civet esCompat"
+
+/*
+                *  
+                *  AllBinary Open License Version 1 
+                *  Copyright (c) 2022 AllBinary 
+                *   
+                *  By agreeing to this license you and any business entity you represent are 
+                *  legally bound to the AllBinary Open License Version 1 legal agreement. 
+                *   
+                *  You may obtain the AllBinary Open License Version 1 legal agreement from 
+                *  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+                *   
+                *  Created By: Travis Berthelot    
+        */
+
+/* Generated Code Do Not Modify */
+
+
+
+
+import { Exception } from '../../../../java/lang/Exception.js';
+
+import { Image } from '../../../../javax/microedition/lcdui/Image.js';
+//not GWT import const Image
+
+import { GameFeatureImageCacheFactory } from '../../../../org/allbinary/image/GameFeatureImageCacheFactory.js';
+//not GWT import const GameFeatureImageCacheFactory
+
+//not plain js import { LogUtil } 
+const LogUtil: typeof import('../../logic/communication/log/LogUtil.js').LogUtil = globalThis.org.allbinary.logic.communication.log.LogUtil;
+type LogUtil<T = any, U = any> = import('../../logic/communication/log/LogUtil.js').LogUtil;
+
+//not plain js import { PreLogUtil } 
+const PreLogUtil: typeof import('../../logic/communication/log/PreLogUtil.js').PreLogUtil = globalThis.org.allbinary.logic.communication.log.PreLogUtil;
+type PreLogUtil<T = any, U = any> = import('../../logic/communication/log/PreLogUtil.js').PreLogUtil;
+
+import { TimeDelayHelper } from '../../../../org/allbinary/time/TimeDelayHelper.js';
+//not GWT import const TimeDelayHelper
+
+//not plain js import { ABHashtable } 
+const ABHashtable: typeof import('../../util/ABHashtable.js').ABHashtable = globalThis.org.allbinary.util.ABHashtable;
+type ABHashtable<T = any, U = any> = import('../../util/ABHashtable.js').ABHashtable;
+
+//not plain js import { HashtableUtil } 
+const HashtableUtil: typeof import('../../util/HashtableUtil.js').HashtableUtil = globalThis.org.allbinary.util.HashtableUtil;
+type HashtableUtil<T = any, U = any> = import('../../util/HashtableUtil.js').HashtableUtil;
+
+import { PlaynImage } from '../../../../org/microemu/device/playn/PlaynImage.js';
+//not GWT import const PlaynImage
+
+//not plain js import { CoreImage } 
+const CoreImage: typeof import('../../../../playn/core/CoreImage.js').CoreImage = globalThis.playn.core.CoreImage;
+type CoreImage<T = any, U = any> = import('../../../../playn/core/CoreImage.js').CoreImage;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+//Current folder imports from return types, extended types, and scope (deduplicated)
+import { ImageCompleteUtil } from './ImageCompleteUtil.js';
+//sameFolderImports - not GWT import - same folder const ImageCompleteUtil
+
+export class ImageWaitCompleteUtil extends ImageCompleteUtil {
+
+
+    readonly logUtil: LogUtil = LogUtil.getInstance()!;
+
+    private readonly timeDelayHelper: TimeDelayHelper = new TimeDelayHelper(18000);
+
+    private readonly allTimeDelayHelper: TimeDelayHelper = new TimeDelayHelper(120000);
+
+    public constructor(){
+
+        super();
+    }
+
+
+    //@Throws(Exception.constructor)
+
+    public waitForImage(image: Image, name: string){
+        this.timeDelayHelper!.setStartTimeTNT();
+
+        this.waitForATime(image, name, this.timeDelayHelper);
+
+    }
+
+
+    //@Throws(Exception.constructor)
+
+    public handleTimeout(name: string){
+
+        if(this.timeDelayHelper!.isTimeTNT()) {
+
+
+
+            throw new Exception("isReady: Timeout Waiting or GameHtmlHasLoadedResourcesProcessor does not have this Image: " + name);
+
+
+        }
+
+    }
+
+
+    //@Throws(Exception.constructor)
+
+    waitForATime(image: Image, name: string, timeDelayHelper: TimeDelayHelper){
+
+        let playnImage: PlaynImage = image as PlaynImage;;
+
+
+        let playnCoreImage: CoreImage = playnImage!.getImage() as CoreImage;;
+
+
+        while(!playnCoreImage!.isReady() || playnCoreImage!.width() + playnCoreImage!.height() <= 0) {
+
+            if(timeDelayHelper!.isTimeTNT()) {
+
+
+
+                throw new Exception("waitFor: Timeout Waiting or GameHtmlHasLoadedResourcesProcessor does not have this Image: " + name);
+
+
+            }
+
+        }
+
+
+        if(!image.isReady()) {
+            image.init(image.getImage());
+
+
+        }
+
+    }
+
+
+    //@Throws(Exception.constructor)
+
+    public waitForAll(){
+        this.allTimeDelayHelper!.setStartTimeTNT();
+
+
+        let hashtable: ABHashtable<any, any> = GameFeatureImageCacheFactory.getInstance()!.getHashtableP()!;;
+
+
+        let objectArray: any[] = HashtableUtil.getInstance()!.getKeysAsArray(hashtable)!;;
+
+
+        let size: number = objectArray!.length;;
+
+        PreLogUtil.put("Image Total: " + size, this, "waitForAll");
+
+
+
+
+
+        for (
+            let index: number = 0;index < size; index++) {
+            this.waitForATime(hashtable.get(objectArray[index]!) as Image, objectArray[index]! as string, this.allTimeDelayHelper);
+
+        }
+
+    }
+
+
+}
+

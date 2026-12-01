@@ -1,0 +1,264 @@
+"civet esCompat"
+
+/*
+                * 
+                *  AllBinary Open License Version 1
+                *  Copyright (c) 2011 AllBinary
+                *  
+                *  By agreeing to this license you and any business entity you represent are
+                *  legally bound to the AllBinary Open License Version 1 legal agreement.
+                *  
+                *  You may obtain the AllBinary Open License Version 1 legal agreement from
+                *  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+                *  
+                *  Created By: Travis Berthelot  
+        */
+
+/* Generated Code Do Not Modify */
+
+
+
+
+const Short = (globalThis.java?.lang?.Short ?? class {}) as typeof globalThis.java.lang.Short;
+
+//not plain js import { LogUtil } 
+const LogUtil: typeof import('../../../../../logic/communication/log/LogUtil.js').LogUtil = globalThis.org.allbinary.logic.communication.log.LogUtil;
+type LogUtil<T = any, U = any> = import('../../../../../logic/communication/log/LogUtil.js').LogUtil;
+
+//not plain js import { CommonStrings } 
+const CommonStrings: typeof import('../../../../../string/CommonStrings.js').CommonStrings = globalThis.org.allbinary.string.CommonStrings;
+type CommonStrings<T = any, U = any> = import('../../../../../string/CommonStrings.js').CommonStrings;
+
+import { Dimension } from '../../../../../../../java/awt/Dimension.js';
+//not GWT import const Dimension
+
+import { ActionEvent } from '../../../../../../../java/awt/event/ActionEvent.js';
+//not GWT import const ActionEvent
+
+import { ActionListener } from '../../../../../../../java/awt/event/ActionListener.js';
+//not GWT import const ActionListener
+
+import { DefaultComboBoxModel } from '../../../../../../../javax/swing/DefaultComboBoxModel.js';
+//not GWT import const DefaultComboBoxModel
+
+import { GroupLayout } from '../../../../../../../javax/swing/GroupLayout.js';
+//not GWT import const GroupLayout
+
+import { JButton } from '../../../../../../../javax/swing/JButton.js';
+//not GWT import const JButton
+
+import { JComboBox } from '../../../../../../../javax/swing/JComboBox.js';
+//not GWT import const JComboBox
+
+import { JDialog } from '../../../../../../../javax/swing/JDialog.js';
+//not GWT import const JDialog
+
+import { JLabel } from '../../../../../../../javax/swing/JLabel.js';
+//not GWT import const JLabel
+
+import { JPanel } from '../../../../../../../javax/swing/JPanel.js';
+//not GWT import const JPanel
+
+import { LayoutStyle } from '../../../../../../../javax/swing/LayoutStyle.js';
+//not GWT import const LayoutStyle
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+//Current folder imports from return types, extended types, and scope (deduplicated)
+import { AlwaysActionScriptConditionInterface } from './AlwaysActionScriptConditionInterface.js';
+//sameFolderImports - not GWT import - same folder const AlwaysActionScriptConditionInterface
+
+export class AlwaysActionScriptConditionJPanel extends JPanel {
+
+
+    readonly logUtil: LogUtil = LogUtil.getInstance()!;
+
+    readonly commonStrings: CommonStrings = CommonStrings.getInstance()!;
+
+    private alwaysActionScriptConditionInterface: AlwaysActionScriptConditionInterface;
+
+    public constructor(alwaysActionScriptConditionInterface: AlwaysActionScriptConditionInterface){
+
+        super();
+        this.logUtil!.putF(this.commonStrings!.START, this, this.commonStrings!.CONSTRUCTOR);
+
+        this.initComponents();
+
+        this.alwaysActionScriptConditionInterface= alwaysActionScriptConditionInterface;
+
+        this.set();
+
+    }
+
+
+    set(){
+
+        if(this.alwaysActionScriptConditionInterface!.isIsOn()) {
+            this.alwaysJComboBox!.setSelectedIndex(0);
+
+
+        }
+
+        else {
+            this.alwaysJComboBox!.setSelectedIndex(1);
+
+
+        }
+
+        this.alwaysActionScriptConditionInterface!.log();
+
+    }
+
+
+    update(){
+
+        if(this.alwaysJComboBox!.getSelectedIndex() == 0) {
+            this.alwaysActionScriptConditionInterface!.setIsOn(true);
+
+
+        }
+
+        else {
+            this.alwaysActionScriptConditionInterface!.setIsOn(false);
+
+
+        }
+
+        this.alwaysActionScriptConditionInterface!.log();
+
+    }
+
+
+    public getAlwaysActionJDialog(): JDialog{
+
+
+
+        //if statement needs to be on the same line and ternary does not work the same way.
+        return this.alwaysActionJDialog;
+
+    }
+
+
+    public setAlwaysActionJDialog(alwaysActionJDialog: JDialog){
+        this.alwaysActionJDialog= alwaysActionJDialog;
+
+    }
+
+
+    initComponents(){
+        this.alwaysActionJDialog= new JDialog();
+
+        this.titleJLabel= new JLabel();
+
+        this.okJButton= new JButton();
+
+        this.jLabel2= new JLabel();
+
+        this.alwaysJComboBox= new JComboBox();
+
+        this.alwaysActionJButton= new JButton();
+
+        this.jLabel1= new JLabel();
+
+        this.alwaysActionJDialog!.setMinimumSize(new Dimension(250, 150));
+
+        this.titleJLabel!.setText("Always Condition Options");
+
+        this.okJButton!.setText("OK");
+
+        this.okJButton!.addActionListener(new class extends ActionListener {
+
+                public actionPerformed(evt: ActionEvent){
+                    okJButtonActionPerformed(evt);
+
+                }
+
+            }());
+
+        this.jLabel2!.setText("On:");
+
+        this.alwaysJComboBox!.setModel(new DefaultComboBoxModel([
+                    "true","false"
+        ]));
+
+
+        let alwaysActionJDialogLayout: GroupLayout = new GroupLayout(this.alwaysActionJDialog!.getContentPane());;
+
+        this.alwaysActionJDialog!.getContentPane()!.setLayout(alwaysActionJDialogLayout);
+
+        alwaysActionJDialogLayout!.setHorizontalGroup(alwaysActionJDialogLayout!.createParallelGroup(GroupLayout.Alignment.LEADING)!.addGroup(alwaysActionJDialogLayout!.createSequentialGroup()!.addGroup(alwaysActionJDialogLayout!.createParallelGroup(GroupLayout.Alignment.LEADING)!.addGroup(alwaysActionJDialogLayout!.createSequentialGroup()!.addGap(47, 47, 47)!.addGroup(alwaysActionJDialogLayout!.createParallelGroup(GroupLayout.Alignment.LEADING, false)!.addGroup(GroupLayout.Alignment.TRAILING, alwaysActionJDialogLayout!.createSequentialGroup()!.addComponent(this.jLabel2)!.addPreferredGap(LayoutStyle.ComponentPlacement.RELATED, GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)!.addComponent(this.alwaysJComboBox, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE))!.addComponent(this.titleJLabel)))!.addGroup(alwaysActionJDialogLayout!.createSequentialGroup()!.addGap(79, 79, 79)!.addComponent(this.okJButton)))!.addContainerGap(45, Short.MAX_VALUE)));
+
+        alwaysActionJDialogLayout!.setVerticalGroup(alwaysActionJDialogLayout!.createParallelGroup(GroupLayout.Alignment.LEADING)!.addGroup(alwaysActionJDialogLayout!.createSequentialGroup()!.addContainerGap()!.addComponent(this.titleJLabel)!.addGap(20, 20, 20)!.addGroup(alwaysActionJDialogLayout!.createParallelGroup(GroupLayout.Alignment.BASELINE)!.addComponent(this.alwaysJComboBox, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)!.addComponent(this.jLabel2))!.addGap(15, 15, 15)!.addComponent(this.okJButton)!.addContainerGap()));
+
+        setMinimumSize(new Dimension(100, 0));
+
+        this.alwaysActionJButton!.setText("Edit");
+
+        this.alwaysActionJButton!.addActionListener(new class extends ActionListener {
+
+                public actionPerformed(evt: ActionEvent){
+                    alwaysActionJButtonActionPerformed(evt);
+
+                }
+
+            }());
+
+        this.jLabel1!.setText("Always:");
+
+
+        let layout: GroupLayout = new GroupLayout(this);;
+
+        this.setLayout(layout);
+
+        layout.setHorizontalGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING)!.addGroup(layout.createSequentialGroup()!.addComponent(this.jLabel1)!.addPreferredGap(LayoutStyle.ComponentPlacement.RELATED, 33, Short.MAX_VALUE)!.addComponent(this.alwaysActionJButton)));
+
+        layout.setVerticalGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING)!.addGroup(layout.createParallelGroup(GroupLayout.Alignment.BASELINE)!.addComponent(this.jLabel1)!.addComponent(this.alwaysActionJButton)));
+
+    }
+
+
+    okJButtonActionPerformed(evt: ActionEvent){
+        this.update();
+
+        this.getAlwaysActionJDialog()!.setVisible(false);
+
+    }
+
+
+    alwaysActionJButtonActionPerformed(evt: ActionEvent){
+        this.getAlwaysActionJDialog()!.setVisible(true);
+
+    }
+
+
+    private alwaysActionJButton: JButton;
+
+    private alwaysActionJDialog: JDialog;
+
+    private alwaysJComboBox: JComboBox;
+
+    private jLabel1: JLabel;
+
+    private jLabel2: JLabel;
+
+    private okJButton: JButton;
+
+    private titleJLabel: JLabel;
+
+}
+

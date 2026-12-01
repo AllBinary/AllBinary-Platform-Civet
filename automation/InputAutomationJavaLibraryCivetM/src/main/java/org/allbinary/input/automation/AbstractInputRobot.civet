@@ -1,0 +1,152 @@
+"civet esCompat"
+
+/*
+                * 
+                *  AllBinary Open License Version 1
+                *  Copyright (c) 2011 AllBinary
+                *  
+                *  By agreeing to this license you and any business entity you represent are
+                *  legally bound to the AllBinary Open License Version 1 legal agreement.
+                *  
+                *  You may obtain the AllBinary Open License Version 1 legal agreement from
+                *  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+                *  
+                *  Created By: Travis Berthelot  
+        */
+
+/* Generated Code Do Not Modify */
+
+
+
+
+import { Object } from '../../../../java/lang/Object.js';
+
+import { Exception } from '../../../../java/lang/Exception.js';
+
+import { RuntimeException } from '../../../../java/lang/RuntimeException.js';
+
+import { Integer } from '../../../../java/lang/Integer.js';
+
+import { awt } from '../../../../java/awt.js';
+//not GWT import const awt
+
+import { HelpSet } from '../../../../javax/help/HelpSet.js';
+//not GWT import const HelpSet
+
+//not plain js import { LogUtil } 
+const LogUtil: typeof import('../../logic/communication/log/LogUtil.js').LogUtil = globalThis.org.allbinary.logic.communication.log.LogUtil;
+type LogUtil<T = any, U = any> = import('../../logic/communication/log/LogUtil.js').LogUtil;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+//Current folder imports from return types, extended types, and scope (deduplicated)
+import { Point } from './Point.js';
+//sameFolderImports - not GWT import - same folder const Point
+import { PointHelper } from './PointHelper.js';
+//sameFolderImports - not GWT import - same folder const PointHelper
+import { Rectangle } from './Rectangle.js';
+//sameFolderImports - not GWT import - same folder const Rectangle
+
+export class AbstractInputRobot
+    extends Object {
+
+
+    readonly logUtil: LogUtil = LogUtil.getInstance()!;
+
+    private helpSet: HelpSet;
+
+    public constructor(helpSet: HelpSet){
+
+        super();
+        this.setHelpSet(helpSet);
+
+    }
+
+
+    public getHelpSet(): HelpSet{
+
+
+
+        //if statement needs to be on the same line and ternary does not work the same way.
+        return this.helpSet;
+
+    }
+
+    mouseMove(...args: any[]): any {
+
+
+        if (args.length === 1) return this.mouseMove$overload1(args[0]);
+
+        if (args.length === 2) return this.mouseMove$overload2(args[0], args[1]);
+
+        throw new TypeError('No matching overload: mouseMove'); }
+
+    public mouseMove$overload1(point: Point){
+        this.mouseMove(point.x, point.y);
+
+        this.logUtil!.putF("Moved Mouse To: x: " + point.x + " y: " + point.y, this, "moveMouse");
+
+    }
+
+    mouseMoveToTarget(...args: any[]): any {
+
+
+        if (args.length === 3) return this.mouseMoveToTarget$overload1(args[0], args[1], args[2]);
+
+        if (args.length === 1) return this.mouseMoveToTarget$overload2(args[0]);
+
+        throw new TypeError('No matching overload: mouseMoveToTarget'); }
+
+    //@Throws(Exception.constructor)
+
+    public mouseMoveToTarget$overload1(rectangle: Rectangle, x: Integer, y: Integer){
+
+        let point: Point = PointHelper.getCenterPoint(rectangle)!;;
+
+        this.mouseMove(point.x + x, point.y + y);
+
+        this.logUtil!.putF("Moved Mouse To: x: " + point.x + " y: " + point.y + " in the middle of: " + rectangle, this, "moveMouseToTarget");
+
+    }
+
+
+    //@Throws(Exception.constructor)
+
+    public mouseMoveToTarget$overload2(rectangle: Rectangle){
+        this.mouseMoveToTarget(rectangle, 0, 0);
+
+    }
+
+
+    public mouseMove$overload2(x: Integer, y: Integer){
+
+
+
+        throw new RuntimeException();
+
+    }
+
+
+    setHelpSet(helpSet: HelpSet){
+        this.helpSet= helpSet;
+
+    }
+
+
+}
+

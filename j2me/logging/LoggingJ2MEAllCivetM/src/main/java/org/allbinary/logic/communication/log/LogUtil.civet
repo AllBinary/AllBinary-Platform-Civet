@@ -1,0 +1,176 @@
+"civet esCompat"
+
+/*
+                * 
+                *  AllBinary Open License Version 1
+                *  Copyright (c) 2011 AllBinary
+                *  
+                *  By agreeing to this license you and any business entity you represent are
+                *  legally bound to the AllBinary Open License Version 1 legal agreement.
+                *  
+                *  You may obtain the AllBinary Open License Version 1 legal agreement from
+                *  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+                *  
+                *  Created By: Travis Berthelot   
+        */
+
+/* Generated Code Do Not Modify */
+
+
+
+
+import { Object } from '../../../../../java/lang/Object.js';
+
+import { System } from '../../../../../java/lang/System.js';
+
+import { Integer } from '../../../../../java/lang/Integer.js';
+
+import { TsUtil } from '../../../../../org/allbinary/TsUtil.js';
+//not GWT import const TsUtil
+
+//not plain js import { StringMaker } 
+const StringMaker: typeof import('../../string/StringMaker.js').StringMaker = globalThis.org.allbinary.logic.string.StringMaker;
+type StringMaker<T = any, U = any> = import('../../string/StringMaker.js').StringMaker;
+
+//not plain js import { CommonSeps } 
+const CommonSeps: typeof import('../../../string/CommonSeps.js').CommonSeps = globalThis.org.allbinary.string.CommonSeps;
+type CommonSeps<T = any, U = any> = import('../../../string/CommonSeps.js').CommonSeps;
+
+//not plain js import { CommonStrings } 
+const CommonStrings: typeof import('../../../string/CommonStrings.js').CommonStrings = globalThis.org.allbinary.string.CommonStrings;
+type CommonStrings<T = any, U = any> = import('../../../string/CommonStrings.js').CommonStrings;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+//Current folder imports from return types, extended types, and scope (deduplicated)
+//not plain js - same folder import { LogFormatUtil } 
+const LogFormatUtil: typeof import('./LogFormatUtil.js').LogFormatUtil = globalThis.org.allbinary.logic.communication.log.LogFormatUtil;
+type LogFormatUtil<T = any, U = any> = import('./LogFormatUtil.js').LogFormatUtil;
+//not plain js - same folder import { Log } 
+const Log: typeof import('./Log.js').Log = globalThis.org.allbinary.logic.communication.log.Log;
+type Log<T = any, U = any> = import('./Log.js').Log;
+//ActualPlatform
+export class LogUtil /*actual*/
+    extends Object {
+
+
+    private static readonly instance: LogUtil = new LogUtil();
+
+    /*actual*/ public static getInstance(): LogUtil{
+
+
+
+        //if statement needs to be on the same line and ternary does not work the same way.
+        return LogUtil.instance;
+
+    }
+
+
+    private constructor(){
+
+        super();
+    }
+
+
+    private readonly logFormatUtil: LogFormatUtil = LogFormatUtil.getInstance()!;
+
+    /*actual*/ public putL(log: Log){
+
+        let specialMessage: string = log.getSpecialMessage()!;;
+
+
+        let anyType: any = log.getObject()!;;
+
+
+        let functionName: string = log.getFunctionName()!;;
+
+
+        let exception: any = log.getThrowable()!;;
+
+        this.put(specialMessage, anyType, functionName, exception);
+
+    }
+
+
+    /*actual*/ public putF(specialMessage: string, anyType: any, functionName: string){
+
+        let className: string = CommonStrings.getInstance()!.EMPTY;;
+
+
+        if(anyType!.constructor.name.toString()! != 
+            null
+        ) {
+            className= new StringMaker().append(anyType!.constructor.name.toString()!)!.append(CommonSeps.getInstance()!.COLON)!.append(Integer.toHexString(TsUtil.getInstance()!.hashCode(anyType)))!.toString();
+
+
+        }
+
+
+        let message: string = this.logFormatUtil!.getS(className, functionName, specialMessage)!;;
+
+        console.log(this.LOG_SUCCESS);
+
+        console.log(message);
+
+    }
+
+
+    /*actual*/ public putFS(specialMessage: string, className: string, functionName: string){
+
+        let message: string = this.logFormatUtil!.getS(className, functionName, specialMessage)!;;
+
+        console.log(this.LOG_SUCCESS);
+
+        console.log(message);
+
+    }
+
+
+    private readonly LOG_SUCCESS: string = "org.allbinary: ";
+
+    /*actual*/ public put(specialMessage: string, anyType: any, functionName: string, exception: any){
+
+        let className: string = CommonStrings.getInstance()!.EMPTY;;
+
+
+        if(anyType!.constructor.name.toString()! != 
+            null
+        ) {
+
+            let hashCodeValue: number = TsUtil.getInstance()!.hashCode(anyType)!;;
+
+
+            let hexString: string = Integer.toHexString(hashCodeValue)!;;
+
+            className= new StringMaker().append(anyType!.constructor.name.toString()!)!.append(CommonSeps.getInstance()!.COLON)!.append(hexString)!.toString();
+
+
+        }
+
+
+        let message: string = this.logFormatUtil!.get(className, functionName, specialMessage, exception)!;;
+
+        console.log(this.LOG_SUCCESS);
+
+        console.log(message);
+
+    }
+
+
+}
+

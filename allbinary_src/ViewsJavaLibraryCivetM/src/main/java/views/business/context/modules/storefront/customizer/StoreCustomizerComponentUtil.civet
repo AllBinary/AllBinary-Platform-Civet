@@ -1,0 +1,200 @@
+"civet esCompat"
+
+/*
+                * 
+                *  AllBinary Open License Version 1
+                *  Copyright (c) 2011 AllBinary
+                *  
+                *  By agreeing to this license you and any business entity you represent are
+                *  legally bound to the AllBinary Open License Version 1 legal agreement.
+                *  
+                *  You may obtain the AllBinary Open License Version 1 legal agreement from
+                *  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+                *  
+                *  Created By: Travis Berthelot  
+        */
+
+/* Generated Code Do Not Modify */
+
+
+
+
+import { Object } from '../../../../../../java/lang/Object.js';
+
+import { Exception } from '../../../../../../java/lang/Exception.js';
+
+//not plain js import { BasicArrayList } 
+const BasicArrayList: typeof import('../../../../../../org/allbinary/util/BasicArrayList.js').BasicArrayList = globalThis.org.allbinary.util.BasicArrayList;
+type BasicArrayList<T = any, U = any> = import('../../../../../../org/allbinary/util/BasicArrayList.js').BasicArrayList;
+
+//not plain js import { BasicArrayListD } 
+const BasicArrayListD: typeof import('../../../../../../org/allbinary/util/BasicArrayListD.js').BasicArrayListD = globalThis.org.allbinary.util.BasicArrayListD;
+type BasicArrayListD<T = any, U = any> = import('../../../../../../org/allbinary/util/BasicArrayListD.js').BasicArrayListD;
+
+//not plain js import { LogUtil } 
+const LogUtil: typeof import('../../../../../../org/allbinary/logic/communication/log/LogUtil.js').LogUtil = globalThis.org.allbinary.logic.communication.log.LogUtil;
+type LogUtil<T = any, U = any> = import('../../../../../../org/allbinary/logic/communication/log/LogUtil.js').LogUtil;
+
+//not plain js import { StringUtil } 
+const StringUtil: typeof import('../../../../../../org/allbinary/logic/string/StringUtil.js').StringUtil = globalThis.org.allbinary.logic.string.StringUtil;
+type StringUtil<T = any, U = any> = import('../../../../../../org/allbinary/logic/string/StringUtil.js').StringUtil;
+
+import { AbeClientInformationInterface } from '../../../../../../org/allbinary/logic/system/security/licensing/AbeClientInformationInterface.js';
+//not GWT import const AbeClientInformationInterface
+
+import { TransformGeneratorUtil } from '../../../../../../org/allbinary/logic/visual/transform/generator/TransformGeneratorUtil.js';
+//not GWT import const TransformGeneratorUtil
+
+import { TransformInfo } from '../../../../../../org/allbinary/logic/visual/transform/info/TransformInfo.js';
+//not GWT import const TransformInfo
+
+import { TransformInfoInterface } from '../../../../../../org/allbinary/logic/visual/transform/info/TransformInfoInterface.js';
+//not GWT import const TransformInfoInterface
+
+import { LogConfigTypeFactory } from '../../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.js';
+//not GWT import const LogConfigTypeFactory
+
+import { LogConfigTypes } from '../../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypes.js';
+//not GWT import const LogConfigTypes
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+//Current folder imports from return types, extended types, and scope (deduplicated)
+import { CustomizerUtil } from './CustomizerUtil.js';
+//sameFolderImports - not GWT import - same folder const CustomizerUtil
+
+export class StoreCustomizerComponentUtil
+    extends Object {
+
+
+    private static readonly instance: StoreCustomizerComponentUtil = new StoreCustomizerComponentUtil();
+
+    public static getInstance(): StoreCustomizerComponentUtil{
+
+
+
+        //if statement needs to be on the same line and ternary does not work the same way.
+        return StoreCustomizerComponentUtil.instance;
+
+    }
+
+
+    readonly logUtil: LogUtil = LogUtil.getInstance()!;
+
+    private constructor(){
+
+        super();
+    }
+
+    generate(...args: any[]): any {
+
+
+        if (args.length === 2) return this.generate$overload1(args[0], args[1]);
+
+        if (args.length === 3) return this.generate$overload2(args[0], args[1], args[2]);
+
+        throw new TypeError('No matching overload: generate'); }
+
+    //@Throws(Exception.constructor)
+
+    public generate$overload1(abeClientInformation: AbeClientInformationInterface, transformInfoInterface: TransformInfoInterface): string{
+
+        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.VIEW)) {
+            this.logUtil!.putF("Generating Modified Views For: " + transformInfoInterface!.getName(), this, "generateModifiedViews()");
+
+
+        }
+
+
+        let customizerUtil: CustomizerUtil = CustomizerUtil.getInstance()!;;
+
+
+        let allCustomizedViews: BasicArrayList = customizerUtil!.getTransformInfoObjectConfigGroupComponentNodes(transformInfoInterface)!;;
+
+
+        let size: number = allCustomizedViews!.size()!;;
+
+
+
+
+
+        for (
+            let index: number = 0;index < size; index++) {
+
+            let nextTransformInfoInterface: TransformInfo = allCustomizedViews!.get(index) as TransformInfo;;
+
+
+            let allViewsToBeModified: BasicArrayList = customizerUtil!.getTransformInfoObjectConfigComponentNodesToCustomize(transformInfoInterface, nextTransformInfoInterface)!;;
+
+
+            if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.VIEW)) {
+                this.logUtil!.putF("View or component that was modified by a Customizer: " + nextTransformInfoInterface!.getName(), this, "generateModifiedViews()");
+
+
+            }
+
+            this.generate(abeClientInformation, transformInfoInterface, allViewsToBeModified);
+
+        }
+
+
+
+
+        //if statement needs to be on the same line and ternary does not work the same way.
+        return StringUtil.getInstance()!.EMPTY_STRING;
+
+    }
+
+
+    //@Throws(Exception.constructor)
+
+    generate$overload2(abeClientInformation: AbeClientInformationInterface, transformInfoInterface: TransformInfoInterface, allViewsToBeModifiedVector: BasicArrayList){
+
+        let customizerUtil: CustomizerUtil = CustomizerUtil.getInstance()!;;
+
+
+        let size: number = allViewsToBeModifiedVector!.size()!;;
+
+
+
+
+
+        for (
+            let index: number = 0;index < size; index++) {
+
+            let nextTransformInfoInterface: TransformInfo = allViewsToBeModifiedVector!.get(index) as TransformInfo;;
+
+
+            let specifiedTransformInfoInterface: TransformInfoInterface = customizerUtil!.getTransformInfoInterfaceToCustomize(transformInfoInterface, nextTransformInfoInterface)!;;
+
+
+            if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.VIEW)) {
+                this.logUtil!.putF("Retrieved: " + specifiedTransformInfoInterface!.getName(), this, "generateModifiedViews()");
+
+
+            }
+
+            TransformGeneratorUtil.getInstance()!.generate(abeClientInformation, nextTransformInfoInterface, specifiedTransformInfoInterface);
+
+        }
+
+    }
+
+
+}
+

@@ -1,0 +1,172 @@
+"civet esCompat"
+
+/*
+                * 
+                *  AllBinary Open License Version 1
+                *  Copyright (c) 2011 AllBinary
+                *  
+                *  By agreeing to this license you and any business entity you represent are
+                *  legally bound to the AllBinary Open License Version 1 legal agreement.
+                *  
+                *  You may obtain the AllBinary Open License Version 1 legal agreement from
+                *  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+                *  
+                *  Created By: Travis Berthelot  
+        */
+
+/* Generated Code Do Not Modify */
+
+
+
+
+import { Object } from '../../../../../java/lang/Object.js';
+
+import { Exception } from '../../../../../java/lang/Exception.js';
+
+import { System } from '../../../../../java/lang/System.js';
+
+import { BufferedImage } from '../../../../../java/awt/image/BufferedImage.js';
+//not GWT import const BufferedImage
+
+//not plain js import { BasicArrayList } 
+const BasicArrayList: typeof import('../../../util/BasicArrayList.js').BasicArrayList = globalThis.org.allbinary.util.BasicArrayList;
+type BasicArrayList<T = any, U = any> = import('../../../util/BasicArrayList.js').BasicArrayList;
+
+//not plain js import { BasicArrayListD } 
+const BasicArrayListD: typeof import('../../../util/BasicArrayListD.js').BasicArrayListD = globalThis.org.allbinary.util.BasicArrayListD;
+type BasicArrayListD<T = any, U = any> = import('../../../util/BasicArrayListD.js').BasicArrayListD;
+
+import { PoolInterface } from '../../../../../org/allbinary/logic/util/cache/PoolInterface.js';
+//not GWT import const PoolInterface
+
+import { BufferedImageCacheable } from '../../../../../org/allbinary/media/image/cache/BufferedImageCacheable.js';
+//not GWT import const BufferedImageCacheable
+
+import { BufferedImageInfo } from '../../../../../org/allbinary/media/image/cache/BufferedImageInfo.js';
+//not GWT import const BufferedImageInfo
+
+import { BufferedImageInfoFactory } from '../../../../../org/allbinary/media/image/cache/BufferedImageInfoFactory.js';
+//not GWT import const BufferedImageInfoFactory
+
+import { BufferedImagePoolSingleton } from '../../../../../org/allbinary/media/image/cache/BufferedImagePoolSingleton.js';
+//not GWT import const BufferedImagePoolSingleton
+
+import { PixelDelta } from '../../../../../org/allbinary/media/image/comparison/pixel/PixelDelta.js';
+//not GWT import const PixelDelta
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+//Current folder imports from return types, extended types, and scope (deduplicated)
+import { ImageComparisonResult } from './ImageComparisonResult.js';
+//sameFolderImports - not GWT import - same folder const ImageComparisonResult
+
+export class ChangedPixelsUtil
+    extends Object {
+
+
+    private static readonly START_X: number = 0;
+
+    private static readonly START_Y: number = 0;
+
+    private static readonly OFFSET: number = 0;
+
+    private static readonly SCAN_SIZE: number = 0;
+
+    private static readonly CLEAR_INT_ARRAY: number[] = new Array(1800 * 1600).fill(0);
+
+    //@Throws(Exception.constructor)
+
+    public static generateBufferedImageChacheables(imageComparisonInfo: ImageComparisonResult): BufferedImageCacheable[]{
+
+        let bufferedImageCacheables: BufferedImageCacheable[];;
+
+
+        let originalBufferedImage: BufferedImage = imageComparisonInfo!.getBufferedImages()[0]!;;
+
+        bufferedImageCacheables= new Array(2);
+
+
+        let bufferedImageInfo: BufferedImageInfo = BufferedImageInfoFactory.getInstance(imageComparisonInfo!.imageWidth, imageComparisonInfo!.imageHeight, originalBufferedImage!.getType())!;;
+
+
+        let poolInterface: PoolInterface = BufferedImagePoolSingleton.getInstance()!;;
+
+
+
+
+
+        for (
+            let index: number = 0;index < bufferedImageCacheables!.length; index++) {
+
+            let bufferedImageCacheable: BufferedImageCacheable = poolInterface!.remove(bufferedImageInfo) as BufferedImageCacheable;;
+
+            bufferedImageCacheables[index]= bufferedImageCacheable;
+
+            bufferedImageCacheables[index]!.getBufferedImage()!.setRGB(ChangedPixelsUtil.START_X, ChangedPixelsUtil.START_Y, bufferedImageInfo!.getWidth(), bufferedImageInfo!.getHeight(), ChangedPixelsUtil.CLEAR_INT_ARRAY, ChangedPixelsUtil.OFFSET, ChangedPixelsUtil.SCAN_SIZE);
+
+        }
+
+
+        let vector: BasicArrayList = imageComparisonInfo!.getNonMatchingPixelVector()!;;
+
+
+        let size: number = vector.size()!;;
+
+
+
+
+
+        for (
+            let index: number = 0;index < size; index++) {
+
+            let pixelDelta: PixelDelta = vector.get(index) as PixelDelta;;
+
+
+            if(pixelDelta!.getColorDelta() == 
+                null
+            ) {
+                console.log("ColorDelta");
+
+                System.exit(0);
+
+
+            }
+
+            bufferedImageCacheables[0]!.getBufferedImage()!.setRGB(pixelDelta!.getPoint()!.getX(), pixelDelta!.getPoint()!.getY(), pixelDelta!.getColorDelta()!.getRgb1());
+
+            bufferedImageCacheables[1]!.getBufferedImage()!.setRGB(pixelDelta!.getPoint()!.getX(), pixelDelta!.getPoint()!.getY(), pixelDelta!.getColorDelta()!.getRgb2());
+
+        }
+
+
+
+
+        //if statement needs to be on the same line and ternary does not work the same way.
+        return bufferedImageCacheables;
+
+    }
+
+
+    private constructor(){
+
+        super();
+    }
+
+
+}
+

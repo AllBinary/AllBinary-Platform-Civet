@@ -1,0 +1,1305 @@
+"civet esCompat"
+
+/*
+                * 
+                *  AllBinary Open License Version 1
+                *  Copyright (c) 2011 AllBinary
+                *  
+                *  By agreeing to this license you and any business entity you represent are
+                *  legally bound to the AllBinary Open License Version 1 legal agreement.
+                *  
+                *  You may obtain the AllBinary Open License Version 1 legal agreement from
+                *  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+                *  
+                *  Created By: Travis Berthelot  
+        */
+
+/* Generated Code Do Not Modify */
+
+
+
+
+import { Exception } from '../../../../java/lang/Exception.js';
+
+import { System } from '../../../../java/lang/System.js';
+
+import { Integer } from '../../../../java/lang/Integer.js';
+
+import { Thread } from '../../../../java/lang/Thread.js';
+
+import { Runnable } from '../../../../java/lang/Runnable.js';
+
+import { awt } from '../../../../java/awt.js';
+//not GWT import const awt
+
+import { File } from '../../../../java/io/File.js';
+//not GWT import const File
+
+import { HashMap } from '../../../../java/util/HashMap.js';
+//not GWT import const HashMap
+
+import { swing } from '../../../../javax/swing.js';
+//not GWT import const swing
+
+import { XslHelper } from '../../../../org/allbinary/data/tree/dom/XslHelper.js';
+//not GWT import const XslHelper
+
+import { DomHelper } from '../../../../org/allbinary/dom/DomHelper.js';
+//not GWT import const DomHelper
+
+import { NewWorkAreaJDialog } from '../../../../org/allbinary/graphics/j2me/dialog/NewWorkAreaJDialog.js';
+//not GWT import const NewWorkAreaJDialog
+
+import { RotateJDialog } from '../../../../org/allbinary/graphics/j2me/dialog/RotateJDialog.js';
+//not GWT import const RotateJDialog
+
+import { WorkAreaDom } from '../../../../org/allbinary/graphics/j2me/workarea/WorkAreaDom.js';
+//not GWT import const WorkAreaDom
+
+import { WorkAreaJPanel } from '../../../../org/allbinary/graphics/j2me/workarea/WorkAreaJPanel.js';
+//not GWT import const WorkAreaJPanel
+
+import { WorkAreaJPanelInterface } from '../../../../org/allbinary/graphics/j2me/workarea/WorkAreaJPanelInterface.js';
+//not GWT import const WorkAreaJPanelInterface
+
+import { MyCanvasEvent } from '../../../../org/allbinary/graphics/j2me/workarea/canvas/event/MyCanvasEvent.js';
+//not GWT import const MyCanvasEvent
+
+import { MyCanvasEventService } from '../../../../org/allbinary/graphics/j2me/workarea/canvas/event/MyCanvasEventService.js';
+//not GWT import const MyCanvasEventService
+
+import { MyCanvasEventSource } from '../../../../org/allbinary/graphics/j2me/workarea/canvas/event/MyCanvasEventSource.js';
+//not GWT import const MyCanvasEventSource
+
+import { FileJDialog } from '../../../../org/allbinary/gui/dialog/FileJDialog.js';
+//not GWT import const FileJDialog
+
+import { FileJDialogListenerInterface } from '../../../../org/allbinary/gui/dialog/FileJDialogListenerInterface.js';
+//not GWT import const FileJDialogListenerInterface
+
+import { HashMapJDialogListenerInterface } from '../../../../org/allbinary/gui/dialog/HashMapJDialogListenerInterface.js';
+//not GWT import const HashMapJDialogListenerInterface
+
+import { LOGGING } from '../../../../org/allbinary/log/LOGGING.js';
+//not GWT import const LOGGING
+
+import { GuiLog } from '../../../../org/allbinary/logic/communication/log/GuiLog.js';
+//not GWT import const GuiLog
+
+//not plain js import { LogUtil } 
+const LogUtil: typeof import('../../logic/communication/log/LogUtil.js').LogUtil = globalThis.org.allbinary.logic.communication.log.LogUtil;
+type LogUtil<T = any, U = any> = import('../../logic/communication/log/LogUtil.js').LogUtil;
+
+import { SmallIntegerSingletonFactory } from '../../../../org/allbinary/logic/math/SmallIntegerSingletonFactory.js';
+//not GWT import const SmallIntegerSingletonFactory
+
+import { AngleFactory } from '../../../../org/allbinary/math/AngleFactory.js';
+//not GWT import const AngleFactory
+
+//not plain js import { CommonLabels } 
+const CommonLabels: typeof import('../../string/CommonLabels.js').CommonLabels = globalThis.org.allbinary.string.CommonLabels;
+type CommonLabels<T = any, U = any> = import('../../string/CommonLabels.js').CommonLabels;
+
+//not plain js import { CommonStrings } 
+const CommonStrings: typeof import('../../string/CommonStrings.js').CommonStrings = globalThis.org.allbinary.string.CommonStrings;
+type CommonStrings<T = any, U = any> = import('../../string/CommonStrings.js').CommonStrings;
+
+import { Document } from '../../../../org/w3c/dom/Document.js';
+//not GWT import const Document
+
+import { BorderLayout } from '../../../../java/awt/BorderLayout.js';
+//not GWT import const BorderLayout
+
+import { Dimension } from '../../../../java/awt/Dimension.js';
+//not GWT import const Dimension
+
+import { GridLayout } from '../../../../java/awt/GridLayout.js';
+//not GWT import const GridLayout
+
+import { ActionEvent } from '../../../../java/awt/event/ActionEvent.js';
+//not GWT import const ActionEvent
+
+import { ActionListener } from '../../../../java/awt/event/ActionListener.js';
+//not GWT import const ActionListener
+
+import { KeyEvent } from '../../../../java/awt/event/KeyEvent.js';
+//not GWT import const KeyEvent
+
+import { KeyListener } from '../../../../java/awt/event/KeyListener.js';
+//not GWT import const KeyListener
+
+import { MouseAdapter } from '../../../../java/awt/event/MouseAdapter.js';
+//not GWT import const MouseAdapter
+
+import { MouseEvent } from '../../../../java/awt/event/MouseEvent.js';
+//not GWT import const MouseEvent
+
+import { WindowAdapter } from '../../../../java/awt/event/WindowAdapter.js';
+//not GWT import const WindowAdapter
+
+import { WindowEvent } from '../../../../java/awt/event/WindowEvent.js';
+//not GWT import const WindowEvent
+
+import { JButton } from '../../../../javax/swing/JButton.js';
+//not GWT import const JButton
+
+import { JFrame } from '../../../../javax/swing/JFrame.js';
+//not GWT import const JFrame
+
+import { JLabel } from '../../../../javax/swing/JLabel.js';
+//not GWT import const JLabel
+
+import { JMenu } from '../../../../javax/swing/JMenu.js';
+//not GWT import const JMenu
+
+import { JMenuBar } from '../../../../javax/swing/JMenuBar.js';
+//not GWT import const JMenuBar
+
+import { JMenuItem } from '../../../../javax/swing/JMenuItem.js';
+//not GWT import const JMenuItem
+
+import { JPanel } from '../../../../javax/swing/JPanel.js';
+//not GWT import const JPanel
+
+import { JTabbedPane } from '../../../../javax/swing/JTabbedPane.js';
+//not GWT import const JTabbedPane
+
+import { JToolBar } from '../../../../javax/swing/JToolBar.js';
+//not GWT import const JToolBar
+
+import { ChangeEvent } from '../../../../javax/swing/event/ChangeEvent.js';
+//not GWT import const ChangeEvent
+
+import { ChangeListener } from '../../../../javax/swing/event/ChangeListener.js';
+//not GWT import const ChangeListener
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+//Current folder imports from return types, extended types, and scope (deduplicated)
+
+export class MyFrame extends JFrame implements FileJDialogListenerInterface, HashMapJDialogListenerInterface, KeyListener {
+
+
+    private static readonly MAXWORKAREAS: number = 10;
+
+    private static numberOfWorkAreas: number = 0;
+
+    private static readonly PATH: string = "G:/mnt/bc/mydev/work/graphics/AllBinaryGraphicsJavaApplication";
+
+    private static readonly SAVE_PATH: string = MyFrame.PATH + "/save";
+
+    private static readonly TEMPLATE_EXPORT_PATH: string = MyFrame.PATH + "/templates/export";
+
+    public static main(args: string[]){
+
+        try {
+            AngleFactory.getInstance();
+
+            SmallIntegerSingletonFactory.getInstance()!.init();
+
+            new MyFrame().show();
+
+        }
+        catch (caught: any) {
+            {
+                const e = caught;
+
+
+                let logUtil: LogUtil = LogUtil.getInstance()!;;
+
+                logUtil!.put(CommonStrings.getInstance()!.EXCEPTION, 
+                    null, "main", e);
+
+
+            }
+        }
+
+    }
+
+
+    static statusJLabel: JLabel;
+
+    readonly logUtil: LogUtil = LogUtil.getInstance()!;
+
+    private readonly commonStrings: CommonStrings = CommonStrings.getInstance()!;
+
+    private readonly guiLog: GuiLog = GuiLog.getInstance()!;
+
+    private readonly xslHelper: XslHelper = XslHelper.getInstance()!;
+
+    private readonly JAVA_TEMPLATE: string = "svgExport.xsl";
+
+    private readonly SAVEEXTENSION: string = ".gxml";
+
+    private readonly JAVAEXTENSION: string = ".javax";
+
+    private fileJDialog: FileJDialog;
+
+    private rotateJDialog: RotateJDialog;
+
+    public constructor(){
+
+        super();
+        this.initComponents();
+
+        this.setSize(new Dimension(550, 400));
+
+        this.mainJPanel!.setSize(new Dimension(550, 400));
+
+        this.jTabbedPane!.setSize(new Dimension(550, 400));
+
+        this.fileJDialog= new FileJDialog();
+
+        this.fileJDialog!.addFinishedListener(this);
+
+        this.rotateJDialog= new RotateJDialog(this, false);
+
+    }
+
+
+    initComponents(){
+        this.jToolBar1= new JToolBar();
+
+        this.jButton2= new JButton();
+
+        this.saveJButton= new JButton();
+
+        this.jButton1= new JButton();
+
+        this.openJButton= new JButton();
+
+        this.jButton3= new JButton();
+
+        this.jButton4= new JButton();
+
+        this.jButton41= new JButton();
+
+        this.jButton5= new JButton();
+
+        this.animateJButton= new JButton();
+
+        this.playJButton= new JButton();
+
+        this.stopJjButton= new JButton();
+
+        this.jPanel1= new JPanel();
+
+        this.mainJPanel= new JPanel();
+
+        this.jTabbedPane= new JTabbedPane();
+
+        this.statusJPanel= new JPanel();
+
+        MyFrame.statusJLabel= new JLabel();
+
+        this.menuJMenuBar= new JMenuBar();
+
+        this.fileJMenu= new JMenu();
+
+        this.newJMenuItem= new JMenuItem();
+
+        this.openJMenuItem= new JMenuItem();
+
+        this.saveJMenuItem= new JMenuItem();
+
+        this.saveAsJMenuItem= new JMenuItem();
+
+        this.exportJMenuItem1= new JMenuItem();
+
+        this.exitJMenuItem= new JMenuItem();
+
+        this.viewJMenu= new JMenu();
+
+        this.zoomInJMenuItem= new JMenuItem();
+
+        this.zoomOutJMenuItem= new JMenuItem();
+
+        this.objectJMenu= new JMenu();
+
+        this.explodeAllJMenuItem= new JMenuItem();
+
+        this.frameJMenu= new JMenu();
+
+        this.previousFrameJMenuItem= new JMenuItem();
+
+        this.nextFrameJMenuItem= new JMenuItem();
+
+        this.removeJMenuItem= new JMenuItem();
+
+        this.copyJMenuItem1= new JMenuItem();
+
+        this.insertAfterJMenuItem= new JMenuItem();
+
+        this.insertBeforeJMenuItem= new JMenuItem();
+
+        this.generateJMenu= new JMenu();
+
+        this.centerJMenuItem= new JMenuItem();
+
+        this.autoDamageJMenuItem= new JMenuItem();
+
+        this.autoExplodeJMenuItem= new JMenuItem();
+
+        this.autoGrowJMenuItem= new JMenuItem();
+
+        this.jMenuItem1= new JMenuItem();
+
+        this.autoRotateGenerationJMenuItem= new JMenuItem();
+
+        this.autoSheildMenuItem= new JMenuItem();
+
+        this.autoShrinkJMenuItem= new JMenuItem();
+
+        this.jMenu1= new JMenu();
+
+        addWindowListener(new class extends WindowAdapter {
+
+                public windowClosing(evt: WindowEvent){
+                    exitForm(evt);
+
+                }
+
+            }());
+
+        this.jButton2!.setText("New");
+
+        this.jButton2!.addActionListener(new class extends ActionListener {
+
+                public actionPerformed(evt: ActionEvent){
+                    jButton2ActionPerformed(evt);
+
+                }
+
+            }());
+
+        this.jToolBar1!.add(this.jButton2);
+
+        this.saveJButton!.setText("Save");
+
+        this.saveJButton!.addActionListener(new class extends ActionListener {
+
+                public actionPerformed(evt: ActionEvent){
+                    saveJButtonActionPerformed(evt);
+
+                }
+
+            }());
+
+        this.jToolBar1!.add(this.saveJButton);
+
+        this.jButton1!.setText("Export");
+
+        this.jButton1!.addActionListener(new class extends ActionListener {
+
+                public actionPerformed(evt: ActionEvent){
+                    jButton1ActionPerformed(evt);
+
+                }
+
+            }());
+
+        this.jToolBar1!.add(this.jButton1);
+
+        this.openJButton!.setText("Open");
+
+        this.openJButton!.addActionListener(new class extends ActionListener {
+
+                public actionPerformed(evt: ActionEvent){
+                    openJButtonActionPerformed(evt);
+
+                }
+
+            }());
+
+        this.jToolBar1!.add(this.openJButton);
+
+        this.jButton3!.setText("Copy");
+
+        this.jToolBar1!.add(this.jButton3);
+
+        this.jButton4!.setText("Insert Before");
+
+        this.jToolBar1!.add(this.jButton4);
+
+        this.jButton41!.setText("Insert After");
+
+        this.jToolBar1!.add(this.jButton41);
+
+        this.jButton5!.setText("Delete");
+
+        this.jToolBar1!.add(this.jButton5);
+
+        this.animateJButton!.setText("AnimateEdit");
+
+        this.jToolBar1!.add(this.animateJButton);
+
+        this.playJButton!.setText("Play");
+
+        this.playJButton!.addMouseListener(new class extends MouseAdapter {
+
+                public mousePressed(evt: MouseEvent){
+                    playJButtonMousePressed(evt);
+
+                }
+
+            }());
+
+        this.jToolBar1!.add(this.playJButton);
+
+        this.stopJjButton!.setText("Stop");
+
+        this.stopJjButton!.addMouseListener(new class extends MouseAdapter {
+
+                public mousePressed(evt: MouseEvent){
+                    stopJjButtonMousePressed(evt);
+
+                }
+
+            }());
+
+        this.jToolBar1!.add(this.stopJjButton);
+
+        getContentPane()!.add(this.jToolBar1, BorderLayout.NORTH);
+
+        this.jPanel1!.setLayout(new GridLayout(1, 0));
+
+        this.mainJPanel!.setLayout(new GridLayout(1, 0));
+
+        this.jTabbedPane!.setMinimumSize(new Dimension(550, 400));
+
+        this.jTabbedPane!.addChangeListener(new class extends ChangeListener {
+
+                public stateChanged(evt: ChangeEvent){
+                    jTabbedPaneStateChanged(evt);
+
+                }
+
+            }());
+
+        this.mainJPanel!.add(this.jTabbedPane);
+
+        this.jPanel1!.add(this.mainJPanel);
+
+        getContentPane()!.add(this.jPanel1, BorderLayout.CENTER);
+
+        this.statusJPanel!.setLayout(new GridLayout(1, 0));
+
+        MyFrame.statusJLabel!.setText("Status Bar");
+
+        this.statusJPanel!.add(MyFrame.statusJLabel);
+
+        getContentPane()!.add(this.statusJPanel, BorderLayout.SOUTH);
+
+        this.fileJMenu!.setText("File");
+
+        this.fileJMenu!.addActionListener(new class extends ActionListener {
+
+                public actionPerformed(evt: ActionEvent){
+                    fileJMenuActionPerformed(evt);
+
+                }
+
+            }());
+
+        this.newJMenuItem!.setText("New");
+
+        this.newJMenuItem!.addActionListener(new class extends ActionListener {
+
+                public actionPerformed(evt: ActionEvent){
+                    newJMenuItemActionPerformed(evt);
+
+                }
+
+            }());
+
+        this.fileJMenu!.add(this.newJMenuItem);
+
+        this.openJMenuItem!.setText("Open");
+
+        this.openJMenuItem!.addActionListener(new class extends ActionListener {
+
+                public actionPerformed(evt: ActionEvent){
+                    openJMenuItemActionPerformed(evt);
+
+                }
+
+            }());
+
+        this.fileJMenu!.add(this.openJMenuItem);
+
+        this.saveJMenuItem!.setText("Save");
+
+        this.saveJMenuItem!.addMouseListener(new class extends MouseAdapter {
+
+                public mousePressed(evt: MouseEvent){
+                    saveJMenuItemMousePressed(evt);
+
+                }
+
+            }());
+
+        this.fileJMenu!.add(this.saveJMenuItem);
+
+        this.saveAsJMenuItem!.setText("SaveAs");
+
+        this.fileJMenu!.add(this.saveAsJMenuItem);
+
+        this.exportJMenuItem1!.setText("Export");
+
+        this.exportJMenuItem1!.addActionListener(new class extends ActionListener {
+
+                public actionPerformed(evt: ActionEvent){
+                    exportJMenuItem1ActionPerformed(evt);
+
+                }
+
+            }());
+
+        this.fileJMenu!.add(this.exportJMenuItem1);
+
+        this.exitJMenuItem!.setText("Exit");
+
+        this.exitJMenuItem!.addActionListener(new class extends ActionListener {
+
+                public actionPerformed(evt: ActionEvent){
+                    exitJMenuItemActionPerformed(evt);
+
+                }
+
+            }());
+
+        this.fileJMenu!.add(this.exitJMenuItem);
+
+        this.menuJMenuBar!.add(this.fileJMenu);
+
+        this.viewJMenu!.setText("View");
+
+        this.zoomInJMenuItem!.setText("Zoom In");
+
+        this.zoomInJMenuItem!.addMouseListener(new class extends MouseAdapter {
+
+                public mousePressed(evt: MouseEvent){
+                    zoomInJMenuItemMousePressed(evt);
+
+                }
+
+            }());
+
+        this.viewJMenu!.add(this.zoomInJMenuItem);
+
+        this.zoomOutJMenuItem!.setText("Zoom Out");
+
+        this.zoomOutJMenuItem!.addMouseListener(new class extends MouseAdapter {
+
+                public mousePressed(evt: MouseEvent){
+                    zoomOutJMenuItemMousePressed(evt);
+
+                }
+
+            }());
+
+        this.viewJMenu!.add(this.zoomOutJMenuItem);
+
+        this.menuJMenuBar!.add(this.viewJMenu);
+
+        this.objectJMenu!.setText("Objects");
+
+        this.explodeAllJMenuItem!.setText("Explode All");
+
+        this.explodeAllJMenuItem!.addMouseListener(new class extends MouseAdapter {
+
+                public mousePressed(evt: MouseEvent){
+                    explodeAllJMenuItemMousePressed(evt);
+
+                }
+
+            }());
+
+        this.objectJMenu!.add(this.explodeAllJMenuItem);
+
+        this.menuJMenuBar!.add(this.objectJMenu);
+
+        this.frameJMenu!.setText("Frame");
+
+        this.frameJMenu!.addActionListener(new class extends ActionListener {
+
+                public actionPerformed(evt: ActionEvent){
+                    frameJMenuActionPerformed(evt);
+
+                }
+
+            }());
+
+        this.previousFrameJMenuItem!.setText("Previous");
+
+        this.frameJMenu!.add(this.previousFrameJMenuItem);
+
+        this.nextFrameJMenuItem!.setText(CommonLabels.getInstance()!.NEXT);
+
+        this.frameJMenu!.add(this.nextFrameJMenuItem);
+
+        this.removeJMenuItem!.setText("Remove");
+
+        this.frameJMenu!.add(this.removeJMenuItem);
+
+        this.copyJMenuItem1!.setText("Copy");
+
+        this.frameJMenu!.add(this.copyJMenuItem1);
+
+        this.insertAfterJMenuItem!.setText("Ins After");
+
+        this.frameJMenu!.add(this.insertAfterJMenuItem);
+
+        this.insertBeforeJMenuItem!.setText("Ins Before");
+
+        this.frameJMenu!.add(this.insertBeforeJMenuItem);
+
+        this.menuJMenuBar!.add(this.frameJMenu);
+
+        this.generateJMenu!.setText("Generate");
+
+        this.centerJMenuItem!.setText("Center");
+
+        this.centerJMenuItem!.addActionListener(new class extends ActionListener {
+
+                public actionPerformed(evt: ActionEvent){
+                    centerJMenuItemActionPerformed(evt);
+
+                }
+
+            }());
+
+        this.generateJMenu!.add(this.centerJMenuItem);
+
+        this.autoDamageJMenuItem!.setText("Damage");
+
+        this.generateJMenu!.add(this.autoDamageJMenuItem);
+
+        this.autoExplodeJMenuItem!.setText("Explode");
+
+        this.autoExplodeJMenuItem!.addMouseListener(new class extends MouseAdapter {
+
+                public mousePressed(evt: MouseEvent){
+                    autoExplodeJMenuItemMousePressed(evt);
+
+                }
+
+            }());
+
+        this.generateJMenu!.add(this.autoExplodeJMenuItem);
+
+        this.autoGrowJMenuItem!.setText("Grow");
+
+        this.generateJMenu!.add(this.autoGrowJMenuItem);
+
+        this.jMenuItem1!.setText("Mirror");
+
+        this.jMenuItem1!.addActionListener(new class extends ActionListener {
+
+                public actionPerformed(evt: ActionEvent){
+                    jMenuItem1ActionPerformed(evt);
+
+                }
+
+            }());
+
+        this.generateJMenu!.add(this.jMenuItem1);
+
+        this.autoRotateGenerationJMenuItem!.setText("Rotate");
+
+        this.autoRotateGenerationJMenuItem!.addMouseListener(new class extends MouseAdapter {
+
+                public mousePressed(evt: MouseEvent){
+                    autoRotateGenerationJMenuItemMousePressed(evt);
+
+                }
+
+            }());
+
+        this.generateJMenu!.add(this.autoRotateGenerationJMenuItem);
+
+        this.autoSheildMenuItem!.setText("Shield");
+
+        this.generateJMenu!.add(this.autoSheildMenuItem);
+
+        this.autoShrinkJMenuItem!.setText("Shrink");
+
+        this.generateJMenu!.add(this.autoShrinkJMenuItem);
+
+        this.menuJMenuBar!.add(this.generateJMenu);
+
+        this.jMenu1!.setText("Help");
+
+        this.menuJMenuBar!.add(this.jMenu1);
+
+        setJMenuBar(this.menuJMenuBar);
+
+        pack();
+
+    }
+
+
+    explodeAllJMenuItemMousePressed(evt: MouseEvent){
+
+        try {
+            MyCanvasEventService.fire(new MyCanvasEvent(new MyCanvasEventSource(MyCanvasEventService.EXPLODE, 
+                        null)));
+
+        }
+        catch (caught: any) {
+            {
+                const e = caught;
+
+                this.logUtil!.put(this.commonStrings!.EXCEPTION, this, "explodeAllJMenuItemMousePressed", e);
+
+
+            }
+        }
+
+    }
+
+
+    autoExplodeJMenuItemMousePressed(evt: MouseEvent){
+
+        try {
+            MyCanvasEventService.fire(new MyCanvasEvent(new MyCanvasEventSource(MyCanvasEventService.AUTOEXPLODE, 
+                        null)));
+
+        }
+        catch (caught: any) {
+            {
+                const e = caught;
+
+                this.logUtil!.put(this.commonStrings!.EXCEPTION, this, "autoExplodeJMenuItemMousePressed", e);
+
+
+            }
+        }
+
+    }
+
+
+    stopJjButtonMousePressed(evt: MouseEvent){
+        this.getSelectedWorkArea()!.stop();
+
+    }
+
+
+    playJButtonMousePressed(evt: MouseEvent){
+        this.getSelectedWorkArea()!.play();
+
+    }
+
+
+    autoRotateGenerationJMenuItemMousePressed(evt: MouseEvent){
+        this.rotateJDialog!.setVisible(true);
+
+    }
+
+
+    zoomOutJMenuItemMousePressed(evt: MouseEvent){
+        this.getSelectedWorkArea()!.changeZoom( -1);
+
+    }
+
+
+    zoomInJMenuItemMousePressed(evt: MouseEvent){
+        this.getSelectedWorkArea()!.changeZoom(1);
+
+    }
+
+
+    openJMenuItemActionPerformed(evt: ActionEvent){
+        this.openGraphics();
+
+    }
+
+
+    exportJMenuItem1ActionPerformed(evt: ActionEvent){
+        this.export();
+
+    }
+
+
+    saveJMenuItemMousePressed(evt: MouseEvent){
+        this.save();
+
+    }
+
+
+    jTabbedPaneStateChanged(evt: ChangeEvent){
+        this.updateSelectedWorkArea();
+
+    }
+
+
+    frameJMenuActionPerformed(evt: ActionEvent){
+    }
+
+
+    exitJMenuItemActionPerformed(evt: ActionEvent){
+        System.exit(0);
+
+    }
+
+
+    newJMenuItemActionPerformed(evt: ActionEvent){
+        this.newGraphics();
+
+    }
+
+
+    fileJMenuActionPerformed(evt: ActionEvent){
+    }
+
+
+    exitForm(evt: WindowEvent){
+        System.exit(0);
+
+    }
+
+
+    openJButtonActionPerformed(evt: ActionEvent){
+        this.openGraphics();
+
+    }
+
+
+    jButton2ActionPerformed(evt: ActionEvent){
+        this.newGraphics();
+
+    }
+
+
+    centerJMenuItemActionPerformed(evt: ActionEvent){
+
+        try {
+            MyCanvasEventService.fire(new MyCanvasEvent(new MyCanvasEventSource(MyCanvasEventService.CENTER, 
+                        null)));
+
+        }
+        catch (caught: any) {
+            {
+                const e = caught;
+
+                this.logUtil!.put(this.commonStrings!.EXCEPTION, this, "centerJMenuItemActionPerformed", e);
+
+
+            }
+        }
+
+    }
+
+
+    saveJButtonActionPerformed(evt: ActionEvent){
+        this.save();
+
+    }
+
+
+    jButton1ActionPerformed(evt: ActionEvent){
+        this.export();
+
+    }
+
+
+    jMenuItem1ActionPerformed(evt: ActionEvent){
+
+        try {
+            this.getSelectedWorkArea()!.autoMirror();
+
+        }
+        catch (caught: any) {
+            {
+                const e = caught;
+
+                this.logUtil!.put(this.commonStrings!.EXCEPTION, this, "centerJMenuItemActionPerformed", e);
+
+
+            }
+        }
+
+    }
+
+
+    public onFiles(files: File[]){
+
+        try {
+            this.logUtil!.putF("Reading: " + files, this, "onFiles");
+
+
+
+
+
+            for (
+                let index: number = 0;index < files.length; index++) {
+
+                let document: Document = DomHelper.getInstance()!.createDocument(files[index]!)!;;
+
+
+                let workAreaJPanel: WorkAreaJPanel = new WorkAreaJPanel(new WorkAreaDom(document), this.getSize());;
+
+                workAreaJPanel!.setLayout(new GridLayout(1, 1));
+
+                this.add(workAreaJPanel as WorkAreaJPanelInterface);
+
+            }
+
+            this.fileJDialog!.setVisible(false);
+
+        }
+        catch (caught: any) {
+            {
+                const e = caught;
+
+                this.logUtil!.put(this.commonStrings!.EXCEPTION, this, "onFiles", e);
+
+
+            }
+        }
+
+    }
+
+
+    newGraphics(){
+
+        try { 
+            let newName: string = "graphic" + MyFrame.numberOfWorkAreas;;
+
+
+            let dim: Dimension = this.getSize()!;;
+
+
+            let newDialog: NewWorkAreaJDialog = new NewWorkAreaJDialog(this, false, dim, newName);;
+
+        }
+        catch (caught: any) {
+            {
+                const e = caught;
+
+
+                if(LOGGING.contains(LOGGING.MENUEVENT)) {
+                    this.guiLog!.put(this.commonStrings!.EXCEPTION, this, "newJMenuItemActionPerformed", e);
+
+
+                }
+
+
+            }
+        }
+
+    }
+
+
+    openGraphics(){
+
+        try {
+            this.logUtil!.putF("Starting", this, "openImageJMenuItemActionPerformed");
+
+            this.fileJDialog!.setVisible(true);
+
+        }
+        catch (caught: any) {
+            {
+                const e = caught;
+
+
+                if(LOGGING.contains(LOGGING.MENUEVENT)) {
+                    this.guiLog!.put(this.commonStrings!.EXCEPTION, this, "open", e);
+
+
+                }
+
+
+            }
+        }
+
+    }
+
+
+    export(){
+
+        try { 
+            let workAreaJPanel: WorkAreaJPanelInterface = this.jTabbedPane!.getSelectedComponent() as WorkAreaJPanelInterface;;
+
+
+            let file: File = new File(this.SAVE_PATH + "/" + workAreaJPanel!.getName() + this.JAVAEXTENSION);;
+
+
+            let document: Document = workAreaJPanel!.toDocument()!;;
+
+            this.logUtil!.putF("Export: " + DomHelper.getInstance()!.toString(document), this, "exportJMenuItem1ActionPerformed");
+
+            this.xslHelper!.export(file, MyFrame.TEMPLATE_EXPORT_PATH + "/" + this.JAVA_TEMPLATE, document);
+
+        }
+        catch (caught: any) {
+            {
+                const e = caught;
+
+
+                if(LOGGING.contains(LOGGING.MENUEVENT)) {
+                    this.guiLog!.put(this.commonStrings!.EXCEPTION, this, "export", e);
+
+
+                }
+
+
+            }
+        }
+
+    }
+
+
+    save(){
+
+        try { 
+            let workAreaJPanel: WorkAreaJPanelInterface = this.jTabbedPane!.getSelectedComponent() as WorkAreaJPanelInterface;;
+
+            DomHelper.getInstance()!.save(new File(this.SAVE_PATH + "/" + workAreaJPanel!.getName() + this.SAVEEXTENSION), workAreaJPanel!.toDocument());
+
+        }
+        catch (caught: any) {
+            {
+                const e = caught;
+
+
+                if(LOGGING.contains(LOGGING.MENUEVENT)) {
+                    this.guiLog!.put(this.commonStrings!.EXCEPTION, this, this.commonStrings!.SAVE, e);
+
+
+                }
+
+
+            }
+        }
+
+    }
+
+
+    //@Throws(Exception.constructor)
+
+    public onHashMap(hashMap: HashMap<any, any>){
+
+        let angleIncrementInteger: Integer = hashMap!.get(Integer.valueOf(0)) as Integer;;
+
+
+        let totalRotationInteger: Integer = hashMap!.get(Integer.valueOf(1)) as Integer;;
+
+        this.getSelectedWorkArea()!.autoRotate(angleIncrementInteger!.intValue(), totalRotationInteger!.intValue());
+
+    }
+
+
+    getSelectedWorkArea(): WorkAreaJPanelInterface{
+
+
+
+        //if statement needs to be on the same line and ternary does not work the same way.
+        return this.jTabbedPane!.getSelectedComponent() as WorkAreaJPanelInterface;
+
+    }
+
+
+    public updateSelectedWorkArea(){
+
+        let numberOfTabs: number = this.jTabbedPane!.getTabCount()!;;
+
+
+
+
+
+        for (
+            let index: number = 0;index < numberOfTabs; index++) {
+
+            let workAreaJPanel: WorkAreaJPanelInterface = this.jTabbedPane!.getComponentAt(index) as WorkAreaJPanelInterface;;
+
+            workAreaJPanel!.deselect();
+
+        }
+
+
+        let workAreaJPanel: WorkAreaJPanelInterface = this.jTabbedPane!.getSelectedComponent() as WorkAreaJPanelInterface;;
+
+
+        if(workAreaJPanel != 
+            null
+        ) {
+            workAreaJPanel!.select();
+
+
+        }
+
+    }
+
+
+    //@Throws(Exception.constructor)
+
+    public add(newCanvasInterface: WorkAreaJPanelInterface){
+
+        try {
+            this.numberOfWorkAreas++;
+
+
+            if(this.numberOfWorkAreas == MyFrame.MAXWORKAREAS) {
+
+
+
+                throw new Exception();
+
+
+            }
+
+            this.jTabbedPane!.addTab(newCanvasInterface!.getName(), newCanvasInterface as JPanel);
+
+            this.jTabbedPane!.setSelectedComponent(newCanvasInterface as JPanel);
+
+
+            let animationThread: Thread = new Thread(newCanvasInterface as Runnable);;
+
+            animationThread!.start();
+
+            this.updateSelectedWorkArea();
+
+        }
+        catch (caught: any) {
+            {
+                const e = caught;
+
+
+                if(LOGGING.contains(LOGGING.GRAPHICSCREATION)) {
+                    this.guiLog!.put(this.commonStrings!.EXCEPTION, this, "addNewCanvas", e);
+
+
+                }
+
+
+            }
+        }
+
+    }
+
+
+    public keyPressed(keyEvent: KeyEvent){
+        this.getSelectedWorkArea()!.keyPressed(keyEvent);
+
+    }
+
+
+    public keyReleased(keyEvent: KeyEvent){
+    }
+
+
+    public keyTyped(keyEvent: KeyEvent){
+    }
+
+
+    private animateJButton: JButton;
+
+    private autoDamageJMenuItem: JMenuItem;
+
+    private autoExplodeJMenuItem: JMenuItem;
+
+    private autoGrowJMenuItem: JMenuItem;
+
+    private autoRotateGenerationJMenuItem: JMenuItem;
+
+    private autoSheildMenuItem: JMenuItem;
+
+    private autoShrinkJMenuItem: JMenuItem;
+
+    private centerJMenuItem: JMenuItem;
+
+    private copyJMenuItem1: JMenuItem;
+
+    private exitJMenuItem: JMenuItem;
+
+    private explodeAllJMenuItem: JMenuItem;
+
+    private exportJMenuItem1: JMenuItem;
+
+    private fileJMenu: JMenu;
+
+    private frameJMenu: JMenu;
+
+    private generateJMenu: JMenu;
+
+    private insertAfterJMenuItem: JMenuItem;
+
+    private insertBeforeJMenuItem: JMenuItem;
+
+    private jButton1: JButton;
+
+    private jButton2: JButton;
+
+    private jButton3: JButton;
+
+    private jButton4: JButton;
+
+    private jButton41: JButton;
+
+    private jButton5: JButton;
+
+    private jMenu1: JMenu;
+
+    private jMenuItem1: JMenuItem;
+
+    private jPanel1: JPanel;
+
+    private jTabbedPane: JTabbedPane;
+
+    private jToolBar1: JToolBar;
+
+    private mainJPanel: JPanel;
+
+    private menuJMenuBar: JMenuBar;
+
+    private newJMenuItem: JMenuItem;
+
+    private nextFrameJMenuItem: JMenuItem;
+
+    private objectJMenu: JMenu;
+
+    private openJButton: JButton;
+
+    private openJMenuItem: JMenuItem;
+
+    private playJButton: JButton;
+
+    private previousFrameJMenuItem: JMenuItem;
+
+    private removeJMenuItem: JMenuItem;
+
+    private saveAsJMenuItem: JMenuItem;
+
+    private saveJButton: JButton;
+
+    private saveJMenuItem: JMenuItem;
+
+    private statusJPanel: JPanel;
+
+    private stopJjButton: JButton;
+
+    private viewJMenu: JMenu;
+
+    private zoomInJMenuItem: JMenuItem;
+
+    private zoomOutJMenuItem: JMenuItem;
+
+}
+

@@ -1,0 +1,321 @@
+"civet esCompat"
+
+/*
+                *  
+                *  AllBinary Open License Version 1 
+                *  Copyright (c) 2006 AllBinary 
+                *   
+                *  By agreeing to this license you and any business entity you represent are 
+                *  legally bound to the AllBinary Open License Version 1 legal agreement. 
+                *   
+                *  You may obtain the AllBinary Open License Version 1 legal agreement from 
+                *  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+                *   
+                *  Created By: Travis Berthelot    
+        */
+
+/* Generated Code Do Not Modify */
+
+
+
+
+import { Exception } from '../../../../../java/lang/Exception.js';
+
+import { Font } from '../../../../../javax/microedition/lcdui/Font.js';
+//not GWT import const Font
+
+import { Graphics } from '../../../../../javax/microedition/lcdui/Graphics.js';
+//not GWT import const Graphics
+
+import { NumberStringHud } from '../../../../../org/allbinary/game/ag/layer/hud/basic/NumberStringHud.js';
+//not GWT import const NumberStringHud
+
+import { NumberStringHudFactory } from '../../../../../org/allbinary/game/ag/layer/hud/basic/NumberStringHudFactory.js';
+//not GWT import const NumberStringHudFactory
+
+import { SelectionHudPaintable } from '../../../../../org/allbinary/game/layer/SelectionHudPaintable.js';
+//not GWT import const SelectionHudPaintable
+
+//not plain js import { CommonStrings } 
+const CommonStrings: typeof import('../../../string/CommonStrings.js').CommonStrings = globalThis.org.allbinary.string.CommonStrings;
+type CommonStrings<T = any, U = any> = import('../../../string/CommonStrings.js').CommonStrings;
+
+//not plain js import { LogUtil } 
+const LogUtil: typeof import('../../../logic/communication/log/LogUtil.js').LogUtil = globalThis.org.allbinary.logic.communication.log.LogUtil;
+type LogUtil<T = any, U = any> = import('../../../logic/communication/log/LogUtil.js').LogUtil;
+
+import { BasicHudFactory } from '../../../../../org/allbinary/game/graphics/hud/BasicHudFactory.js';
+//not GWT import const BasicHudFactory
+
+import { NullPathFindingLayer } from '../../../../../org/allbinary/game/layer/NullPathFindingLayer.js';
+//not GWT import const NullPathFindingLayer
+
+import { PathFindingLayerInterface } from '../../../../../org/allbinary/game/layer/PathFindingLayerInterface.js';
+//not GWT import const PathFindingLayerInterface
+
+import { BasicColor } from '../../../../../org/allbinary/graphics/color/BasicColor.js';
+//not GWT import const BasicColor
+
+import { MyFontProcessor } from '../../../../../org/allbinary/graphics/font/MyFontProcessor.js';
+//not GWT import const MyFontProcessor
+
+//not plain js import { MathUtil } 
+const MathUtil: typeof import('../../../logic/math/MathUtil.js').MathUtil = globalThis.org.allbinary.logic.math.MathUtil;
+type MathUtil<T = any, U = any> = import('../../../logic/math/MathUtil.js').MathUtil;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+//Current folder imports from return types, extended types, and scope (deduplicated)
+//import { BuildingNumberHud } from './BuildingNumberHud.js';
+//sameFolderImports - not GWT import - same folder const BuildingNumberHud
+import { BuildingLayer } from './BuildingLayer.js';
+//sameFolderImports - not GWT import - same folder const BuildingLayer
+
+export class BuildingInfoHudPaintable extends SelectionHudPaintable {
+
+
+    //inner= member=true isStatic=static
+    static BuildingNumberHud = class BuildingNumberHud extends NumberStringHud {
+
+        /*Static stuff is not allowed for TypeScript inner classes*//**/
+
+
+        private readonly baseTextX: number;
+
+        private readonly baseY: number;
+
+        private readonly row: number;
+
+        private readonly prefixLength: number;
+
+        private readonly positionBeforeMeasurement: boolean;
+
+        constructor(label: string, maximum: number, basicHudFactory: BasicHudFactory, basicColor: BasicColor, baseTextX: number, baseY: number, row: number, prefixLength: number, positionBeforeMeasurement: boolean){
+            super(label, maximum, basicHudFactory!.ABSOLUTE, basicHudFactory!.HORIZONTAL, 0, basicColor);
+
+
+            //For kotlin this is before the body of the constructor.
+
+            this.baseTextX= baseTextX;
+
+            this.baseY= baseY;
+
+            this.row= row;
+
+            this.prefixLength= prefixLength;
+
+            this.positionBeforeMeasurement= positionBeforeMeasurement;
+
+        }
+
+
+        public updateMeasurement(graphics: Graphics){
+
+            if(!this.positionBeforeMeasurement) {
+                super.updateMeasurement(graphics);
+
+
+            }
+
+
+            let font: Font = graphics.getFont()!;;
+
+            this.updateMaxWidth= this.baseTextX + this.prefixLength * font.getHeight();
+
+            this.updateMaxHeight= this.baseY + this.row * font.getHeight();
+
+
+            if(this.positionBeforeMeasurement) {
+                super.updateMeasurement(graphics);
+
+
+            }
+
+        }
+
+
+    }
+    private static readonly instance: BuildingInfoHudPaintable = new BuildingInfoHudPaintable();
+
+    public static getInstance(): BuildingInfoHudPaintable{
+
+
+
+        //if statement needs to be on the same line and ternary does not work the same way.
+        return BuildingInfoHudPaintable.instance;
+
+    }
+
+
+    readonly logUtil: LogUtil = LogUtil.getInstance()!;
+
+    private readonly HEALTH: string = "Health:";
+
+    private readonly productivityHud: NumberStringHud;
+
+    private readonly efficiencyHud: NumberStringHud;
+
+    private readonly healthHud: NumberStringHud;
+
+    private readonly maxHealthHud: NumberStringHud;
+
+    private rtsLayer: PathFindingLayerInterface = NullPathFindingLayer.NULL_PATH_FINDING_LAYER;
+
+    private currentHealth: number = 0;
+
+    private constructor(){
+
+        super();
+
+        let numberStringHudFactory: NumberStringHudFactory = NumberStringHudFactory.getInstance()!;;
+
+
+        let productivityHud: NumberStringHud = numberStringHudFactory!.NULL_NUMBER_STRING_HUD;;
+
+
+        let efficiencyHud: NumberStringHud = numberStringHudFactory!.NULL_NUMBER_STRING_HUD;;
+
+
+        let healthHud: NumberStringHud = numberStringHudFactory!.NULL_NUMBER_STRING_HUD;;
+
+
+        let maxHealthHud: NumberStringHud = numberStringHudFactory!.NULL_NUMBER_STRING_HUD;;
+
+
+        try { 
+            let basicHudFactory: BasicHudFactory = BasicHudFactory.getInstance()!;;
+
+
+            let basicColor: BasicColor = this.getBasicColorP()!;;
+
+
+            let textX: number = this.textX;;
+
+
+            let y: number = this.y;;
+
+            productivityHud= new this.BuildingNumberHud("Productivity:", 999, basicHudFactory, basicColor, textX, y, 1, 0, true);
+
+            efficiencyHud= new this.BuildingNumberHud("Efficiency:", 999, basicHudFactory, basicColor, textX, y, 2, 0, false);
+
+            healthHud= new this.BuildingNumberHud(this.HEALTH, 99999, basicHudFactory, basicColor, textX, y, 3, 0, true);
+
+            maxHealthHud= new this.BuildingNumberHud("/ ", 99999, basicHudFactory, basicColor, textX, y, 3, this.HEALTH.length + 1, false);
+
+        }
+        catch (caught: any) {
+            {
+                const e = caught;
+
+
+                let commonStrings: CommonStrings = CommonStrings.getInstance()!;;
+
+                this.logUtil!.put(commonStrings!.EXCEPTION, this, commonStrings!.CONSTRUCTOR, e);
+
+
+            }
+        }
+
+        this.productivityHud= productivityHud;
+
+        this.efficiencyHud= efficiencyHud;
+
+        this.healthHud= healthHud;
+
+        this.maxHealthHud= maxHealthHud;
+
+    }
+
+
+    public updateMeasurement(graphics: Graphics){
+
+        let font: Font = graphics.getFont()!;;
+
+
+        let totalLength: number = this.HEALTH.length + MathUtil.getInstance()!.getTotalDigits(this.currentHealth);;
+
+        this.maxHealthHud!.setX(this.textX + MyFontProcessor.defaultStringWidth(font, totalLength));
+
+        this.myFontProcessor= MyFontProcessor.getInstance();
+
+    }
+
+
+    public setBasicColorP(basicColor: BasicColor){
+        super.setBasicColorP(basicColor);
+
+        this.productivityHud!.setBasicColorP(basicColor);
+
+        this.efficiencyHud!.setBasicColorP(basicColor);
+
+        this.healthHud!.setBasicColorP(basicColor);
+
+        this.maxHealthHud!.setBasicColorP(basicColor);
+
+    }
+
+
+    public paint(graphics: Graphics){
+        super.paint(graphics);
+
+        this.myFontProcessor!.process(graphics);
+
+        this.productivityHud!.paint(graphics);
+
+        this.efficiencyHud!.paint(graphics);
+
+        this.healthHud!.paint(graphics);
+
+        this.maxHealthHud!.paint(graphics);
+
+        this.getAnimationInterface()!.paintXY(graphics, this.imageX, this.y);
+
+    }
+
+
+    public updateSelectionInfo(){
+
+        let buildingLayer: BuildingLayer = this.rtsLayer as BuildingLayer;;
+
+        this.setName(buildingLayer!.getName());
+
+        this.setAnimationInterface(buildingLayer!.getVerticleBuildAnimationInterface());
+
+        this.productivityHud!.set(buildingLayer!.getProductivity());
+
+        this.efficiencyHud!.set(buildingLayer!.getEfficiency() / 100);
+
+        this.currentHealth= buildingLayer!.getHealthInterface()!.getHealth();
+
+        this.healthHud!.set(this.currentHealth);
+
+        this.myFontProcessor= this.updateMyFontProcessor;
+
+        this.maxHealthHud!.set(buildingLayer!.getHealthInterface()!.getMaxHealth());
+
+    }
+
+
+    public setRtsLayer(rtsLayer: PathFindingLayerInterface){
+        this.rtsLayer= rtsLayer;
+
+    }
+
+
+}
+

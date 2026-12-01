@@ -1,0 +1,143 @@
+"civet esCompat"
+
+/*
+                * 
+                *  AllBinary Open License Version 1
+                *  Copyright (c) 2011 AllBinary
+                *  
+                *  By agreeing to this license you and any business entity you represent are
+                *  legally bound to the AllBinary Open License Version 1 legal agreement.
+                *  
+                *  You may obtain the AllBinary Open License Version 1 legal agreement from
+                *  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+                *  
+                *  Created By: Travis Berthelot  
+        */
+
+/* Generated Code Do Not Modify */
+
+
+
+
+import { Object } from '../../../java/lang/Object.js';
+
+import { Exception } from '../../../java/lang/Exception.js';
+
+import { Integer } from '../../../java/lang/Integer.js';
+
+//not plain js import { LogUtil } 
+const LogUtil: typeof import('../logic/communication/log/LogUtil.js').LogUtil = globalThis.org.allbinary.logic.communication.log.LogUtil;
+type LogUtil<T = any, U = any> = import('../logic/communication/log/LogUtil.js').LogUtil;
+
+//not plain js import { StringMaker } 
+const StringMaker: typeof import('../logic/string/StringMaker.js').StringMaker = globalThis.org.allbinary.logic.string.StringMaker;
+type StringMaker<T = any, U = any> = import('../logic/string/StringMaker.js').StringMaker;
+
+//not plain js import { StringUtil } 
+const StringUtil: typeof import('../logic/string/StringUtil.js').StringUtil = globalThis.org.allbinary.logic.string.StringUtil;
+type StringUtil<T = any, U = any> = import('../logic/string/StringUtil.js').StringUtil;
+
+//not plain js import { CommonStrings } 
+const CommonStrings: typeof import('../string/CommonStrings.js').CommonStrings = globalThis.org.allbinary.string.CommonStrings;
+type CommonStrings<T = any, U = any> = import('../string/CommonStrings.js').CommonStrings;
+
+//not plain js import { ABHashtable } 
+const ABHashtable: typeof import('../util/ABHashtable.js').ABHashtable = globalThis.org.allbinary.util.ABHashtable;
+type ABHashtable<T = any, U = any> = import('../util/ABHashtable.js').ABHashtable;
+
+//not plain js import { BasicArrayList } 
+const BasicArrayList: typeof import('../util/BasicArrayList.js').BasicArrayList = globalThis.org.allbinary.util.BasicArrayList;
+type BasicArrayList<T = any, U = any> = import('../util/BasicArrayList.js').BasicArrayList;
+
+//not plain js import { BasicArrayListD } 
+const BasicArrayListD: typeof import('../util/BasicArrayListD.js').BasicArrayListD = globalThis.org.allbinary.util.BasicArrayListD;
+type BasicArrayListD<T = any, U = any> = import('../util/BasicArrayListD.js').BasicArrayListD;
+
+//not plain js import { BasicArrayListUtil } 
+const BasicArrayListUtil: typeof import('../util/BasicArrayListUtil.js').BasicArrayListUtil = globalThis.org.allbinary.util.BasicArrayListUtil;
+type BasicArrayListUtil<T = any, U = any> = import('../util/BasicArrayListUtil.js').BasicArrayListUtil;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+//Current folder imports from return types, extended types, and scope (deduplicated)
+import { Layer } from './Layer.js';
+//sameFolderImports - not GWT import - same folder const Layer
+import { LayerInterfaceFactoryInterface } from './LayerInterfaceFactoryInterface.js';
+//sameFolderImports - not GWT import - same folder const LayerInterfaceFactoryInterface
+import { AllBinaryLayer } from './AllBinaryLayer.js';
+//sameFolderImports - not GWT import - same folder const AllBinaryLayer
+
+export class LayerInterfaceFactory
+    extends Object {
+
+
+    private static readonly SINGLETON: LayerInterfaceFactory = new LayerInterfaceFactory();
+
+    public static getInstance(): LayerInterfaceFactory{
+
+
+
+        //if statement needs to be on the same line and ternary does not work the same way.
+        return LayerInterfaceFactory.SINGLETON;
+
+    }
+
+
+    readonly logUtil: LogUtil = LogUtil.getInstance()!;
+
+    private list: BasicArrayList = BasicArrayListUtil.getInstance()!.getImmutableInstance()!;
+
+    public init(){
+        this.list= new BasicArrayListD();
+
+    }
+
+
+    private readonly HASHTABLE_LABEL: string = "Hashtable: ";
+
+    //@Throws(Exception.constructor)
+
+    public getNexInstance(hashtable: ABHashtable<any, any>, x: number, y: number, z: number): AllBinaryLayer{
+
+        let commonStrings: CommonStrings = CommonStrings.getInstance()!;;
+
+        this.logUtil!.putF(new StringMaker().append(this.HASHTABLE_LABEL)!.append(StringUtil.getInstance()!.toString(hashtable))!.toString(), this, commonStrings!.GET_INSTANCE);
+
+
+        let typeInteger: Integer = hashtable.get(Layer.ID) as Integer;;
+
+
+        let layerInterfaceFactoryInterface: LayerInterfaceFactoryInterface = this.list.objectArray[typeInteger!.intValue() - 1]! as LayerInterfaceFactoryInterface;;
+
+
+
+
+        //if statement needs to be on the same line and ternary does not work the same way.
+        return layerInterfaceFactoryInterface!.getNextInstance(hashtable, x, y, z);;
+
+    }
+
+
+    public add(layerInterfaceFactoryInterface: LayerInterfaceFactoryInterface){
+        this.list.add(layerInterfaceFactoryInterface);
+
+    }
+
+
+}
+

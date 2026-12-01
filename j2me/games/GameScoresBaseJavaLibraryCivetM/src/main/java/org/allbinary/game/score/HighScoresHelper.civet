@@ -1,0 +1,137 @@
+"civet esCompat"
+
+/*
+                * 
+                *  AllBinary Open License Version 1
+                *  Copyright (c) 2011 AllBinary
+                *  
+                *  By agreeing to this license you and any business entity you represent are
+                *  legally bound to the AllBinary Open License Version 1 legal agreement.
+                *  
+                *  You may obtain the AllBinary Open License Version 1 legal agreement from
+                *  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+                *  
+                *  Created By: Travis Berthelot  
+        */
+
+/* Generated Code Do Not Modify */
+
+
+
+
+//not plain js import { CircularIndexUtil } 
+const CircularIndexUtil: typeof import('../../util/CircularIndexUtil.js').CircularIndexUtil = globalThis.org.allbinary.util.CircularIndexUtil;
+type CircularIndexUtil<T = any, U = any> = import('../../util/CircularIndexUtil.js').CircularIndexUtil;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+//Current folder imports from return types, extended types, and scope (deduplicated)
+import { HighScoresHelperBase } from './HighScoresHelperBase.js';
+//sameFolderImports - not GWT import - same folder const HighScoresHelperBase
+import { HighScores } from './HighScores.js';
+//sameFolderImports - not GWT import - same folder const HighScores
+
+export class HighScoresHelper extends HighScoresHelperBase {
+
+
+    private readonly circularIndexUtil: CircularIndexUtil = CircularIndexUtil.createInstanceAt(0, 0)!;
+
+    public setHighScoresArray(highScoresArrayP: HighScores[]){
+        super.setHighScoresArray(highScoresArrayP);
+
+        this.circularIndexUtil!.setSize(this.highScoresArrayP!.length);
+
+    }
+
+
+    lastIndex: number =  -1;
+
+    public getNextHighScores(): HighScores{
+
+        let highScores: HighScores = this.highScoresArrayP[this.circularIndexUtil!.getIndex()]!;;
+
+
+        let index: number = 0;;
+
+
+        while((highScores!.getTotal() < 1 || this.lastIndex == this.circularIndexUtil!.getIndex()) && index < this.highScoresArrayP!.length) {
+            this.circularIndexUtil!.next();
+
+            highScores= this.highScoresArrayP[this.circularIndexUtil!.getIndex()]!;
+
+            index++;
+
+        }
+
+        this.lastIndex= this.circularIndexUtil!.getIndex();
+
+
+
+
+        //if statement needs to be on the same line and ternary does not work the same way.
+        return highScores;
+
+    }
+
+
+    public isAnyHighScores(): boolean{
+
+        if(this.highScoresArrayP!.length < 1) {
+
+
+
+            //if statement needs to be on the same line and ternary does not work the same way.
+            return false;
+
+
+        }
+
+
+        let anyScores: boolean = false;;
+
+
+        let highScores: HighScores;;
+
+
+
+
+
+        for (
+            let index: number = this.highScoresArrayP!.length - 1;index >= 0; index--) {
+            highScores= this.highScoresArrayP[index]!;
+
+
+            if(highScores!.getTotal() > 0) {
+                anyScores= true;
+
+
+            }
+
+        }
+
+
+
+
+        //if statement needs to be on the same line and ternary does not work the same way.
+        return anyScores;
+
+    }
+
+
+}
+
