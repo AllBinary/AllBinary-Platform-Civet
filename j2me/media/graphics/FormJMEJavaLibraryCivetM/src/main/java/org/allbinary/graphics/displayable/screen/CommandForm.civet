@@ -96,7 +96,7 @@ import { ScreenRepaintProcessorFactory } from './ScreenRepaintProcessorFactory.j
 export class CommandForm extends Form implements MyCommandInterface, MenuListener {
 
 
-    private static NULL_COMMAND_FORM: any = NullUtil.getInstance()!.NULL_OBJECT;
+    static NULL_COMMAND_FORM: any = NullUtil.getInstance()!.NULL_OBJECT;
 
     public static getNullCommandForm(): CommandForm{
 
@@ -110,7 +110,7 @@ export class CommandForm extends Form implements MyCommandInterface, MenuListene
 
 
         //if statement needs to be on the same line and ternary does not work the same way.
-        return CommandForm.NULL_COMMAND_FORM as CommandForm;
+        return CommandForm.NULL_COMMAND_FORM as unknown as CommandForm;
 
     }
 
@@ -119,9 +119,9 @@ export class CommandForm extends Form implements MyCommandInterface, MenuListene
 
     readonly commonStrings: CommonStrings = CommonStrings.getInstance()!;
 
-    private readonly repaintProcessor: Processor = ScreenRepaintProcessorFactory.getInstance()!.create(this)!;
+    readonly repaintProcessor: Processor = ScreenRepaintProcessorFactory.getInstance()!.create(this)!;
 
-    private commandStack: ABStack<any>;
+    commandStack: ABStack<any>;
 
     public constructor(commandListener: CommandListener, formTitle: string, backgrounBasicColor: BasicColor, foregroundBasicColor: BasicColor){
         super(formTitle);
@@ -201,7 +201,7 @@ export class CommandForm extends Form implements MyCommandInterface, MenuListene
 
         for (
             let index: number = 0;index < size; index++) {
-            super.removeCommand(this.commandStack!.pop() as Command);
+            super.removeCommand(this.commandStack!.pop() as unknown as Command);
 
         }
 

@@ -79,7 +79,7 @@ import { RaceTrackDropCellPositionGenerator } from './RaceTrackDropCellPositionG
 export class RaceTrackRandomDropCellPositionGenerator extends RaceTrackDropCellPositionGenerator {
 
 
-    private static SINGLETON: RaceTrackRandomDropCellPositionGenerator = new RaceTrackRandomDropCellPositionGenerator();
+    static SINGLETON: RaceTrackRandomDropCellPositionGenerator = new RaceTrackRandomDropCellPositionGenerator();
 
     public static getInstance(): RaceTrackRandomDropCellPositionGenerator{
 
@@ -91,19 +91,19 @@ export class RaceTrackRandomDropCellPositionGenerator extends RaceTrackDropCellP
     }
 
 
-    private readonly myRandomFactory: MyRandomFactory = MyRandomFactory.getInstance()!;
+    readonly myRandomFactory: MyRandomFactory = MyRandomFactory.getInstance()!;
 
-    private readonly cellsPerRowOrColumn: number = 3;
+    readonly cellsPerRowOrColumn: number = 3;
 
-    private readonly totalCells: number = this.cellsPerRowOrColumn * this.cellsPerRowOrColumn;
+    readonly totalCells: number = this.cellsPerRowOrColumn * this.cellsPerRowOrColumn;
 
-    private readonly rowArray: number[] = [0,1,2,0,1,2,0,1,2];
+    readonly rowArray: number[] = [0,1,2,0,1,2,0,1,2];
 
-    private readonly columnArray: number[] = [0,0,0,1,1,1,2,2,2];
+    readonly columnArray: number[] = [0,0,0,1,1,1,2,2,2];
 
-    private cellWidth: number= 0;
+    cellWidth: number= 0;
 
-    private cellHeight: number= 0;
+    cellHeight: number= 0;
 
     private constructor(){
 
@@ -130,7 +130,7 @@ export class RaceTrackRandomDropCellPositionGenerator extends RaceTrackDropCellP
 
     drop(allBinaryLayerManager: AllBinaryLayerManager, index: number){
 
-        let geographicMapCellPosition: GeographicMapCellPosition = this.list.get(index) as GeographicMapCellPosition;;
+        let geographicMapCellPosition: GeographicMapCellPosition = this.list.get(index) as unknown as GeographicMapCellPosition;;
 
 
         let point: GPoint = geographicMapCellPosition!.getPoint()!;;
@@ -157,7 +157,7 @@ export class RaceTrackRandomDropCellPositionGenerator extends RaceTrackDropCellP
         let tiledLayer: AllBinaryTiledLayer = this.raceTrackGeographicMap!.getAllBinaryTiledLayer()!;;
 
 
-        let pickupLayer: RaceTrackPickupLayer = PickupLayerCircularStaticPool.getInstance()!.getInstanceXYZ(pickedUpLayerInterfaceFactory, x, y, tiledLayer!.getZP() + 3) as RaceTrackPickupLayer;;
+        let pickupLayer: RaceTrackPickupLayer = PickupLayerCircularStaticPool.getInstance()!.getInstanceXYZ(pickedUpLayerInterfaceFactory, x, y, tiledLayer!.getZP() + 3) as unknown as RaceTrackPickupLayer;;
 
         pickupLayer!.setTiledLayer(tiledLayer);
 

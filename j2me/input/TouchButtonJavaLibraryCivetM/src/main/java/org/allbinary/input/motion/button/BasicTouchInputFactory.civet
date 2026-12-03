@@ -76,7 +76,7 @@ export class BasicTouchInputFactory
     extends Object {
 
 
-    private static instance: any = NullUtil.getInstance()!.NULL_OBJECT;
+    static instance: any = NullUtil.getInstance()!.NULL_OBJECT;
 
     public static getInstance(): BasicTouchInputFactory{
 
@@ -90,7 +90,7 @@ export class BasicTouchInputFactory
 
 
         //if statement needs to be on the same line and ternary does not work the same way.
-        return BasicTouchInputFactory.instance as BasicTouchInputFactory;
+        return BasicTouchInputFactory.instance as unknown as BasicTouchInputFactory;
 
     }
 
@@ -123,9 +123,9 @@ export class BasicTouchInputFactory
 
     public readonly NONE: TouchButtonInput;
 
-    private initialized: boolean = false;
+    initialized: boolean = false;
 
-    private readonly list: BasicArrayList = new BasicArrayListD();
+    readonly list: BasicArrayList = new BasicArrayListD();
 
     private constructor(){
 
@@ -220,7 +220,7 @@ export class BasicTouchInputFactory
 
         for (
             let index: number = list.size() - 1;index >= 0; index--) {
-            touchButtonInput= list.objectArray[index]! as TouchButtonInput;
+            touchButtonInput= list.objectArray[index]! as unknown as TouchButtonInput;
 
             touchButtonInput!.update(inputToGameKeyMapping);
 

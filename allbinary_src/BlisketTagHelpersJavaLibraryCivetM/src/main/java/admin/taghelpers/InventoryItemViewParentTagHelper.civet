@@ -68,7 +68,7 @@ export class InventoryItemViewParentTagHelper
     extends Object {
 
 
-    private static readonly instance: InventoryItemViewParentTagHelper = new InventoryItemViewParentTagHelper();
+    static readonly instance: InventoryItemViewParentTagHelper = new InventoryItemViewParentTagHelper();
 
     public static getInstance(): InventoryItemViewParentTagHelper{
 
@@ -90,7 +90,7 @@ export class InventoryItemViewParentTagHelper
             this.checkForValidationViewHelper(inventoryTag!.getHelper());
 
 
-            let validationViewHelper: ValidationViewHelper = inventoryTag!.getHelper() as ValidationViewHelper;;
+            let validationViewHelper: ValidationViewHelper = inventoryTag!.getHelper() as unknown as ValidationViewHelper;;
 
 
             let viewObject: TransformInterface = validationViewHelper!.getViewObject()!;;
@@ -118,7 +118,7 @@ export class InventoryItemViewParentTagHelper
 
 
             //if statement needs to be on the same line and ternary does not work the same way.
-            return viewObject as InventoryItemView;
+            return viewObject as unknown as InventoryItemView;
 
 
         }
@@ -145,7 +145,7 @@ export class InventoryItemViewParentTagHelper
             this.checkForValidationViewHelper(inventoryTag!.getHelper());
 
 
-            let validationViewHelper: ValidationViewHelper = inventoryTag!.getHelper() as ValidationViewHelper;;
+            let validationViewHelper: ValidationViewHelper = inventoryTag!.getHelper() as unknown as ValidationViewHelper;;
 
 
             let viewObject: TransformInterface = validationViewHelper!.getViewObject()!;;
@@ -173,7 +173,7 @@ export class InventoryItemViewParentTagHelper
 
 
             //if statement needs to be on the same line and ternary does not work the same way.
-            return viewObject as DownloadableInventoryItemView;
+            return viewObject as unknown as DownloadableInventoryItemView;
 
 
         }
@@ -200,7 +200,7 @@ export class InventoryItemViewParentTagHelper
             this.checkForValidationViewHelper(inventoryTag!.getHelper());
 
 
-            let validationViewHelper: ValidationViewHelper = inventoryTag!.getHelper() as ValidationViewHelper;;
+            let validationViewHelper: ValidationViewHelper = inventoryTag!.getHelper() as unknown as ValidationViewHelper;;
 
 
             let viewObject: TransformInterface = validationViewHelper!.getViewObject()!;;
@@ -228,7 +228,7 @@ export class InventoryItemViewParentTagHelper
 
 
             //if statement needs to be on the same line and ternary does not work the same way.
-            return viewObject as RequestMapInterface;
+            return viewObject as unknown as RequestMapInterface;
 
 
         }

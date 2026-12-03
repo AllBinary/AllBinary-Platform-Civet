@@ -114,7 +114,7 @@ export class BasketView extends HttpStoreComponentView implements DomNodeInterfa
 
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
 
-    private readonly request: HttpServletRequest;
+    readonly request: HttpServletRequest;
 
     public constructor(transformInfoInterface: TransformInfoInterface){
         super(transformInfoInterface);
@@ -122,7 +122,7 @@ export class BasketView extends HttpStoreComponentView implements DomNodeInterfa
 
         //For kotlin this is before the body of the constructor.
 
-        this.request= this.getPageContext()!.getRequest() as HttpServletRequest;
+        this.request= this.getPageContext()!.getRequest() as unknown as HttpServletRequest;
 
     }
 
@@ -268,7 +268,7 @@ export class BasketView extends HttpStoreComponentView implements DomNodeInterfa
 
 
     public addDomNodeInterfaces(){
-        this.addDomNodeInterface(this as DomNodeInterface);
+        this.addDomNodeInterface(this as unknown as DomNodeInterface);
 
     }
 

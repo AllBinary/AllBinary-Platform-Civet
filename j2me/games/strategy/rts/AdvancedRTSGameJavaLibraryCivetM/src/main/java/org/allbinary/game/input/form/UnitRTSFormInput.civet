@@ -168,7 +168,7 @@ export class UnitRTSFormInput extends RTSFormInput {
         super.setAllBinaryGameLayerManager(allBinaryGameLayerManager);
 
 
-        let geographicMapCompositeInterface: GeographicMapCompositeInterface = allBinaryGameLayerManager as GeographicMapCompositeInterface;;
+        let geographicMapCompositeInterface: GeographicMapCompositeInterface = allBinaryGameLayerManager as unknown as GeographicMapCompositeInterface;;
 
 
         let geographicMapInterface: BasicGeographicMap = geographicMapCompositeInterface!.getGeographicMapInterface()[0]!;;
@@ -186,7 +186,7 @@ export class UnitRTSFormInput extends RTSFormInput {
         super.process(layerManager);
 
 
-        let associatedRtsLayer2: RTSLayer = associatedRtsLayer as RTSLayer;;
+        let associatedRtsLayer2: RTSLayer = associatedRtsLayer as unknown as RTSLayer;;
 
 
         let geographicMapCellPositionArea: GeographicMapCellPositionAreaBase = associatedRtsLayer2!.geographicMapCellPositionAreaBase;;
@@ -196,7 +196,7 @@ export class UnitRTSFormInput extends RTSFormInput {
 
         this.getHashtable()!.put(Layer.ID, associatedRtsLayer);
 
-        this.getHashtable()!.put(UnitRTSFormInput.DECAL_ID, (rtsPlayerLayerInterface as AdvancedRTSPlayerLayerInterface).getDecalBasicColor());
+        this.getHashtable()!.put(UnitRTSFormInput.DECAL_ID, (rtsPlayerLayerInterface as unknown as AdvancedRTSPlayerLayerInterface).getDecalBasicColor());
 
 
         if(this.newUnconstructedRTSLayerInterfaceArray[itemIndex] == CollidableDestroyableDamageableLayer.getNullInstance()) {
@@ -210,12 +210,12 @@ export class UnitRTSFormInput extends RTSFormInput {
             let selectedCellPoint: GPoint = geographicMapCellPosition!.getPoint()!;;
 
 
-            let positionedLayer: RTSLayer = this.newUnconstructedRTSLayerInterfaceArray[itemIndex]! as RTSLayer;;
+            let positionedLayer: RTSLayer = this.newUnconstructedRTSLayerInterfaceArray[itemIndex]! as unknown as RTSLayer;;
 
             positionedLayer!.setPosition(selectedCellPoint!.getX(), selectedCellPoint!.getY(), positionedLayer!.getZP());
 
 
-            let geographicMapCompositeInterface: GeographicMapCompositeInterface = positionedLayer!.allBinaryGameLayerManagerP as GeographicMapCompositeInterface;;
+            let geographicMapCompositeInterface: GeographicMapCompositeInterface = positionedLayer!.allBinaryGameLayerManagerP as unknown as GeographicMapCompositeInterface;;
 
 
             let geographicMapInterface: BasicGeographicMap = geographicMapCompositeInterface!.getGeographicMapInterface()[0]!;;
@@ -229,11 +229,11 @@ export class UnitRTSFormInput extends RTSFormInput {
         let cellPoint: GPoint = geographicMapCellPosition!.getMidPoint()!;;
 
 
-        let rtsLayer: RTSLayer = this.newUnconstructedRTSLayerInterfaceArray[itemIndex]! as RTSLayer;;
+        let rtsLayer: RTSLayer = this.newUnconstructedRTSLayerInterfaceArray[itemIndex]! as unknown as RTSLayer;;
 
         rtsLayer!.setPosition(cellPoint!.getX() - rtsLayer!.getHalfWidth(), cellPoint!.getY() - rtsLayer!.getHalfHeight(), rtsLayer!.getZP());
 
-        this.attemptBuild(associatedRtsLayer2, rtsPlayerLayerInterface, layerManager, rtsLayer as RTSLayer, itemIndex);
+        this.attemptBuild(associatedRtsLayer2, rtsPlayerLayerInterface, layerManager, rtsLayer as unknown as RTSLayer, itemIndex);
 
     }
 
@@ -274,12 +274,12 @@ export class UnitRTSFormInput extends RTSFormInput {
 
             capital.removeMoney(cost);
 
-            AssignWaypointsUtil.getInstance()!.set(layerInterface as UnitLayer, associatedRtsLayer as AdvancedRTSGameLayer);
+            AssignWaypointsUtil.getInstance()!.set(layerInterface as unknown as UnitLayer, associatedRtsLayer as unknown as AdvancedRTSGameLayer);
 
             layerManager!.appendAt(layerInterface, PlayersSingletonFactory.total);
 
 
-            let advancedRTSPlayerLayerInterface: AdvancedRTSPlayerLayerInterface = rtsPlayerLayerInterface as AdvancedRTSPlayerLayerInterface;;
+            let advancedRTSPlayerLayerInterface: AdvancedRTSPlayerLayerInterface = rtsPlayerLayerInterface as unknown as AdvancedRTSPlayerLayerInterface;;
 
 
             let advancedPlayerOwnedRTSLayers: AdvancedPlayerOwnedRTSLayers = advancedRTSPlayerLayerInterface!.getAdvancedPlayerOwnedRTSLayers()!;;

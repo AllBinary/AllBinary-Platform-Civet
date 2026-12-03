@@ -83,7 +83,7 @@ import { BasePatrolAI } from './BasePatrolAI.js';
 export class FlockingAI extends BasicAI {
 
 
-    private readonly allowedDistance: number;
+    readonly allowedDistance: number;
 
     public constructor(hashtable: ABHashtable<any, any>, ownerLayerInterface: AllBinaryLayer, gameInput: GameInput){
         super(ownerLayerInterface, gameInput);
@@ -92,7 +92,7 @@ export class FlockingAI extends BasicAI {
         //For kotlin this is before the body of the constructor.
 
 
-        let allowedDistance: Integer = hashtable.get(BasePatrolAI.MAX_DISTANCE) as Integer;;
+        let allowedDistance: Integer = hashtable.get(BasePatrolAI.MAX_DISTANCE) as unknown as Integer;;
 
         this.allowedDistance= allowedDistance!.intValue();
 
@@ -129,7 +129,7 @@ export class FlockingAI extends BasicAI {
 
         for (
             let index: number = 0;index < size; index++) {
-            allBinaryLayer= list.get(index) as AllBinaryLayer;
+            allBinaryLayer= list.get(index) as unknown as AllBinaryLayer;
 
 
             if(allBinaryLayer!.getType() != WeaponLayer.getStaticType()) {

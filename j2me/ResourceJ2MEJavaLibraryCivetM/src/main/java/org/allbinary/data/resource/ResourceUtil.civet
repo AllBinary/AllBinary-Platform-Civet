@@ -67,7 +67,7 @@ export class ResourceUtil
     extends Object {
 
 
-    private static instance: ResourceUtil = new ResourceUtil();
+    static instance: ResourceUtil = new ResourceUtil();
 
     public static getInstance(): ResourceUtil{
 
@@ -97,7 +97,7 @@ export class ResourceUtil
 
     public getResourceAsStream(resource: string): InputStream{
 
-        let inputStream: InputStream = resource..javaClass.getResourceAsStream(resource)!;;
+        let inputStream: InputStream = (resource as any).getClass().getResourceAsStream(resource)!;;
 
 
         if(inputStream == 
@@ -124,7 +124,7 @@ export class ResourceUtil
 
                     let resourcePath: string = resource.substring(index + 1)!;;
 
-                    inputStream= resource..javaClass.getResourceAsStream(resourcePath);
+                    inputStream= (resource as any).getClass().getResourceAsStream(resourcePath);
 
 
                     if(inputStream == 
@@ -132,7 +132,7 @@ export class ResourceUtil
                     ) {
                         resourcePath= resource.substring(index);
 
-                        inputStream= resource..javaClass.getResourceAsStream(resourcePath);
+                        inputStream= (resource as any).getClass().getResourceAsStream(resourcePath);
 
 
                         if(inputStream == 
@@ -143,7 +143,7 @@ export class ResourceUtil
 
                             resourcePath= stringMaker!.append(RES)!.append(resource.substring(index))!.toString();
 
-                            inputStream= resource..javaClass.getResourceAsStream(resourcePath);
+                            inputStream= (resource as any).getClass().getResourceAsStream(resourcePath);
 
 
                             if(inputStream == 
@@ -153,7 +153,7 @@ export class ResourceUtil
 
                                 resourcePath= stringMaker!.append("/")!.append(RES)!.append(resource.substring(index))!.toString();
 
-                                inputStream= resource..javaClass.getResourceAsStream(resourcePath);
+                                inputStream= (resource as any).getClass().getResourceAsStream(resourcePath);
 
 
                                 let COLON: string = CommonSeps.getInstance()!.COLON;;
@@ -166,7 +166,7 @@ export class ResourceUtil
 
                                     resourcePath= stringMaker!.append(RES)!.append(COLON)!.append(resource.substring(index))!.toString();
 
-                                    inputStream= resource..javaClass.getResourceAsStream(resourcePath);
+                                    inputStream= (resource as any).getClass().getResourceAsStream(resourcePath);
 
 
                                     if(inputStream == 
@@ -176,7 +176,7 @@ export class ResourceUtil
 
                                         resourcePath= stringMaker!.append(RES)!.append(COLON)!.append(resource.substring(index + 1))!.toString();
 
-                                        inputStream= resource..javaClass.getResourceAsStream(resourcePath);
+                                        inputStream= (resource as any).getClass().getResourceAsStream(resourcePath);
 
 
                                         if(inputStream == 
@@ -189,7 +189,7 @@ export class ResourceUtil
 
                                             resourcePath= stringMaker!.append(RESOURCE_STRING)!.append(COLON)!.append(resource.substring(index))!.toString();
 
-                                            inputStream= resource..javaClass.getResourceAsStream(resourcePath);
+                                            inputStream= (resource as any).getClass().getResourceAsStream(resourcePath);
 
 
                                             if(inputStream == 
@@ -199,7 +199,7 @@ export class ResourceUtil
 
                                                 resourcePath= stringMaker!.append(RESOURCE_STRING)!.append(COLON)!.append(resource.substring(index + 1))!.toString();
 
-                                                inputStream= resource..javaClass.getResourceAsStream(resourcePath);
+                                                inputStream= (resource as any).getClass().getResourceAsStream(resourcePath);
 
 
                                                 if(inputStream == 
@@ -267,7 +267,7 @@ export class ResourceUtil
         let resourcePath: string = resource.substring(index + startIndex)!;;
 
 
-        let inputStream: InputStream = resource..javaClass.getResourceAsStream(resourcePath)!;;
+        let inputStream: InputStream = (resource as any).getClass().getResourceAsStream(resourcePath)!;;
 
 
         if(inputStream != 

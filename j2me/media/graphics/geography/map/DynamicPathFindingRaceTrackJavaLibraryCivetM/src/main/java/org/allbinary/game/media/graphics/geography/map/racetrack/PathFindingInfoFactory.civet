@@ -107,7 +107,7 @@ import { SimplePathFinderGraphVisitorFactory } from './SimplePathFinderGraphVisi
 export class PathFindingInfoFactory extends BasePathFindingInfoFactory {
 
 
-    private static instance: PathFindingInfoFactory;
+    static instance: PathFindingInfoFactory;
 
     public static getInstance(): PathFindingInfoFactory{
 
@@ -125,15 +125,15 @@ export class PathFindingInfoFactory extends BasePathFindingInfoFactory {
     }
 
 
-    private readonly MAX_DIRECTIONS: number = 4;
+    readonly MAX_DIRECTIONS: number = 4;
 
-    private readonly pathFindingInfo: PathFindingInfo;
+    readonly pathFindingInfo: PathFindingInfo;
 
-    private readonly basicGeographicMapGraph: BasicGeographicMapGraph;
+    readonly basicGeographicMapGraph: BasicGeographicMapGraph;
 
-    private readonly basicGeographicMapPathFinder: BasicGeographicMapPathFinder;
+    readonly basicGeographicMapPathFinder: BasicGeographicMapPathFinder;
 
-    private readonly pathFinderGraphVisitorFactoryInterface: PathFinderGraphVisitorFactoryBase;
+    readonly pathFinderGraphVisitorFactoryInterface: PathFinderGraphVisitorFactoryBase;
 
     private constructor(pathFinderGraphVisitorFactoryInterface: PathFinderGraphVisitorFactoryBase, max: number){
 
@@ -147,7 +147,7 @@ export class PathFindingInfoFactory extends BasePathFindingInfoFactory {
 
         this.pathFindingInfo= new PathFindingInfo(new PathFindingNodeCostInfoFactory(max), new BasicArrayListS(1), new BasicArrayListS(1));
 
-        this.basicGeographicMapGraph= new BasicGeographicMapGraph(this.pathFindingInfo!.getPathFindingNodeCostInfoFactoryInterface() as PathFindingNodeCostInfoFactory);
+        this.basicGeographicMapGraph= new BasicGeographicMapGraph(this.pathFindingInfo!.getPathFindingNodeCostInfoFactoryInterface() as unknown as PathFindingNodeCostInfoFactory);
 
         this.pathFinderGraphVisitorFactoryInterface= pathFinderGraphVisitorFactoryInterface;
 
@@ -200,7 +200,7 @@ export class PathFindingInfoFactory extends BasePathFindingInfoFactory {
         let geographicMapCellType: GeographicMapCellType = GeographicMapCellTypeFactory.getInstance()!.get(geographicMapInterface!.getCellTypeFromMapCellTypeInt(cellTypeId))!;;
 
 
-        let raceTrackGeographicMapCellType: RaceTrackGeographicMapCellType = geographicMapCellType as RaceTrackGeographicMapCellType;;
+        let raceTrackGeographicMapCellType: RaceTrackGeographicMapCellType = geographicMapCellType as unknown as RaceTrackGeographicMapCellType;;
 
 
         let allBinaryTiledLayer: AllBinaryTiledLayer = geographicMapInterface!.getAllBinaryTiledLayer()!;;

@@ -80,7 +80,7 @@ import { InventoryItemView } from './InventoryItemView.js';
 export class DeleteFileValidationView extends InventoryItemView implements ValidationComponentInterface {
 
 
-    private id: string;
+    id: string;
 
     public constructor(transformInfoInterface: TransformInfoInterface){
         super(transformInfoInterface, StringUtil.getInstance()!.EMPTY_STRING);
@@ -97,7 +97,7 @@ export class DeleteFileValidationView extends InventoryItemView implements Valid
 
     public getFormData(){
 
-        let hashMap: HashMap<any, any> = new RequestParams(request).toHashMap()!;;
+        let hashMap: HashMap<any, any> = new RequestParams(this.request).toHashMap()!;;
 
 
         if(hashMap == 
@@ -106,7 +106,7 @@ export class DeleteFileValidationView extends InventoryItemView implements Valid
 
             throw new Exception("No Request Params Found");
 
-        this.id= hashMap!.get(basicItemData!.ID) as string;
+        this.id= hashMap!.get(this.basicItemData!.ID) as string;
 
     }
 

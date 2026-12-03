@@ -61,19 +61,19 @@ import { MotionRecognizer } from './MotionRecognizer.js';
 export class AllMotionRecognizer extends MotionRecognizer {
 
 
-    private static index: number = 0;
+    static index: number = 0;
 
-    private static readonly pointCircularPool: GPointCircularPool = new GPointCircularPool(40);
+    static readonly pointCircularPool: GPointCircularPool = new GPointCircularPool(40);
 
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
 
-    private readonly motionGestureRecognizer: MotionGestureRecognizer;
+    readonly motionGestureRecognizer: MotionGestureRecognizer;
 
-    private touchButtonProcessing: boolean = false;
+    touchButtonProcessing: boolean = false;
 
-    private readonly touchButtonRecognizer: TouchButtonRecognizer;
+    readonly touchButtonRecognizer: TouchButtonRecognizer;
 
-    private readonly id: number;
+    readonly id: number;
 
     public constructor(){
 
@@ -100,7 +100,7 @@ export class AllMotionRecognizer extends MotionRecognizer {
 
         if(!this.touchButtonProcessing) {
 
-            let point: CustomGPoint = AllMotionRecognizer.pointCircularPool!.getNextInstance() as CustomGPoint;;
+            let point: CustomGPoint = AllMotionRecognizer.pointCircularPool!.getNextInstance() as unknown as CustomGPoint;;
 
             point.setX(x);
 
@@ -125,7 +125,7 @@ export class AllMotionRecognizer extends MotionRecognizer {
 
         if(!this.touchButtonProcessing) {
 
-            let point: CustomGPoint = AllMotionRecognizer.pointCircularPool!.getNextInstance() as CustomGPoint;;
+            let point: CustomGPoint = AllMotionRecognizer.pointCircularPool!.getNextInstance() as unknown as CustomGPoint;;
 
             point.setX(x);
 
@@ -159,7 +159,7 @@ export class AllMotionRecognizer extends MotionRecognizer {
 
         if(!this.touchButtonProcessing) {
 
-            let point: CustomGPoint = AllMotionRecognizer.pointCircularPool!.getNextInstance() as CustomGPoint;;
+            let point: CustomGPoint = AllMotionRecognizer.pointCircularPool!.getNextInstance() as unknown as CustomGPoint;;
 
             point.setX(x);
 
@@ -173,9 +173,9 @@ export class AllMotionRecognizer extends MotionRecognizer {
     }
 
 
-    private lastX: number= 0;
+    lastX: number= 0;
 
-    private lastY: number= 0;
+    lastY: number= 0;
 
     //@Throws(Exception.constructor)
 
@@ -187,7 +187,7 @@ export class AllMotionRecognizer extends MotionRecognizer {
             this.lastY= y;
 
 
-            let point: CustomGPoint = AllMotionRecognizer.pointCircularPool!.getNextInstance() as CustomGPoint;;
+            let point: CustomGPoint = AllMotionRecognizer.pointCircularPool!.getNextInstance() as unknown as CustomGPoint;;
 
             point.setX(x);
 
@@ -205,7 +205,7 @@ export class AllMotionRecognizer extends MotionRecognizer {
 
     public processScrolledMotionEvent(x: number, y: number, deviceId: number, modifiers: number){
 
-        let point: CustomGPoint = AllMotionRecognizer.pointCircularPool!.getNextInstance() as CustomGPoint;;
+        let point: CustomGPoint = AllMotionRecognizer.pointCircularPool!.getNextInstance() as unknown as CustomGPoint;;
 
         point.setX(x);
 

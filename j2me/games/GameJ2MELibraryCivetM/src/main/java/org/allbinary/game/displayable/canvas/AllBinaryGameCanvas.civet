@@ -503,7 +503,7 @@ import { SaveHighScoreRunnable } from './SaveHighScoreRunnable.js';
 export class AllBinaryGameCanvas extends RunnableCanvas implements AllBinaryGameCanvasInterface, GameCanvasRunnableInterface, MenuListener, IntermissionCompositeInterface, IntermissionEnableListenerInterface, PopupMenuInterface, DisplayChangeEventListener, UpdateMyFontInterface {
 
 
-    private static readonly id: number = 0;
+    static readonly id: number = 0;
 
     public static readonly TYPE: number = 2;
 
@@ -525,9 +525,9 @@ export class AllBinaryGameCanvas extends RunnableCanvas implements AllBinaryGame
 
     readonly gameStateFactory: GameStateFactory = GameStateFactory.getInstance()!;
 
-    private readonly gameTickTimeDelayHelper: GameTickTimeDelayHelper = GameTickTimeDelayHelperFactory.getInstance()!;
+    readonly gameTickTimeDelayHelper: GameTickTimeDelayHelper = GameTickTimeDelayHelperFactory.getInstance()!;
 
-    private readonly gameTickDisplayInfoSingleton: GameTickDisplayInfoSingleton = GameTickDisplayInfoSingleton.getInstance()!;
+    readonly gameTickDisplayInfoSingleton: GameTickDisplayInfoSingleton = GameTickDisplayInfoSingleton.getInstance()!;
 
     public readonly gameRunnable: GameCanvasRunnable = new GameCanvasRunnable(this);
 
@@ -537,105 +537,105 @@ export class AllBinaryGameCanvas extends RunnableCanvas implements AllBinaryGame
 
     readonly myFormUtil: MyFormUtil = MyFormUtil.getInstance()!;
 
-    private readonly updateMyFontProcessor: MyFontProcessor = new UpdateMyFontProcessor(this);
+    readonly updateMyFontProcessor: MyFontProcessor = new UpdateMyFontProcessor(this);
 
-    private myFontProcessor: MyFontProcessor = this.updateMyFontProcessor;
+    myFontProcessor: MyFontProcessor = this.updateMyFontProcessor;
 
     gameSpecificPaintable: Paintable = NullPaintable.getInstance()!;
 
-    private readonly sensorGameUpdateProcessor: SensorGameUpdateProcessor = new SingleSensorGameUpdateProcessor();
+    readonly sensorGameUpdateProcessor: SensorGameUpdateProcessor = new SingleSensorGameUpdateProcessor();
 
     endGameInfo: EndGameInfo = new EndGameInfo();
 
-    private readonly startIntermissionInterface: IntermissionInterface = new Intermission();
+    readonly startIntermissionInterface: IntermissionInterface = new Intermission();
 
-    private readonly endLevelIntermissionInterface: IntermissionInterface = new Intermission();
+    readonly endLevelIntermissionInterface: IntermissionInterface = new Intermission();
 
     gameLayerManager: AllBinaryGameLayerManager = AllBinaryGameLayerManager.getNullInstance()!;
 
-    private gameState: GameState = this.gameStateFactory!.NO_GAME_STATE;
+    gameState: GameState = this.gameStateFactory!.NO_GAME_STATE;
 
-    private gameOver: boolean= false;
+    gameOver: boolean= false;
 
-    private initialized: boolean= false;
+    initialized: boolean= false;
 
-    private readonly gameStateTimeHelper: TimeDelayHelper = new TimeDelayHelper(0);
+    readonly gameStateTimeHelper: TimeDelayHelper = new TimeDelayHelper(0);
 
     readonly highScoresHelper: HighScoresHelperBaseInterface;
 
-    private highScoreSubmitted: boolean= false;
+    highScoreSubmitted: boolean= false;
 
-    private readonly realHighScoresPaintable: HighScoresPaintable = new HighScoresPaintable();
+    readonly realHighScoresPaintable: HighScoresPaintable = new HighScoresPaintable();
 
-    private highScoresPaintable: Paintable = NullPaintable.getInstance()!;
+    highScoresPaintable: Paintable = NullPaintable.getInstance()!;
 
-    private localPlayerGameInputList: BasicArrayList = new BasicArrayListD();
+    localPlayerGameInputList: BasicArrayList = new BasicArrayListD();
 
-    private isCheating: boolean= false;
+    isCheating: boolean= false;
 
-    private hashtable: ABHashtable<any, any> = this.stdUtil!.NULL_TABLE;
+    hashtable: ABHashtable<any, any> = this.stdUtil!.NULL_TABLE;
 
-    private isSingleKeyRepeatableProcessing: boolean= false;
+    isSingleKeyRepeatableProcessing: boolean= false;
 
-    private gameInitializationInterfaceFactoryInterface: BasicBuildGameInitializerFactory = BasicBuildGameInitializerFactory.NULL_BASE_BUILD_GMAE_INITIALIZER_FACTORY;
+    gameInitializationInterfaceFactoryInterface: BasicBuildGameInitializerFactory = BasicBuildGameInitializerFactory.NULL_BASE_BUILD_GMAE_INITIALIZER_FACTORY;
 
-    private touchButtonsPaintable: Paintable = NullPaintable.getInstance()!;
+    touchButtonsPaintable: Paintable = NullPaintable.getInstance()!;
 
     touchPaintable: Paintable = NullPaintable.getInstance()!;
 
-    private cheatProcessor: PlayerGameInput = NoPlayerGameInput.getInstance()!;
+    cheatProcessor: PlayerGameInput = NoPlayerGameInput.getInstance()!;
 
-    private gameInputProcessor: Processor = Processor.getInstance()!;
+    gameInputProcessor: Processor = Processor.getInstance()!;
 
-    private endGameProcessor: Processor = Processor.getInstance()!;
+    endGameProcessor: Processor = Processor.getInstance()!;
 
-    private realEndGameProcessor: Processor = Processor.getInstance()!;
+    realEndGameProcessor: Processor = Processor.getInstance()!;
 
-    private startIntermissionProcessor: Processor = Processor.getInstance()!;
+    startIntermissionProcessor: Processor = Processor.getInstance()!;
 
-    private realStartIntermissionProcessor: Processor = Processor.getInstance()!;
+    realStartIntermissionProcessor: Processor = Processor.getInstance()!;
 
-    private endGamePaintable: Paintable = NullPaintable.getInstance()!;
+    endGamePaintable: Paintable = NullPaintable.getInstance()!;
 
-    private endGameStatePaintable: Paintable = NullPaintable.getInstance()!;
+    endGameStatePaintable: Paintable = NullPaintable.getInstance()!;
 
     nonBotPaintable: Paintable = NullPaintable.getInstance()!;
 
-    private intermissionPaintable: Paintable = NullPaintable.getInstance()!;
+    intermissionPaintable: Paintable = NullPaintable.getInstance()!;
 
-    private startIntermissionPaintable: InitUpdatePaintable = NullInitUpdatePaintable.getInstance()!;
+    startIntermissionPaintable: InitUpdatePaintable = NullInitUpdatePaintable.getInstance()!;
 
-    private mainStateProcessor: Processor = Processor.getInstance()!;
+    mainStateProcessor: Processor = Processor.getInstance()!;
 
-    private processGameProcessor: Processor = Processor.getInstance()!;
+    processGameProcessor: Processor = Processor.getInstance()!;
 
-    private readonly highScoresFactoryInterface: HighScoresFactoryInterface;
+    readonly highScoresFactoryInterface: HighScoresFactoryInterface;
 
-    private startLevel: number= 0;
+    startLevel: number= 0;
 
-    private mainMenuInputProcessor: BasicMenuInputProcessor = NoMenuInputProcessor.getInstance()!;
+    mainMenuInputProcessor: BasicMenuInputProcessor = NoMenuInputProcessor.getInstance()!;
 
-    private popupMenuInputProcessor: BasicMenuInputProcessor = NoMenuInputProcessor.getInstance()!;
+    popupMenuInputProcessor: BasicMenuInputProcessor = NoMenuInputProcessor.getInstance()!;
 
-    private menuInputProcessor: BasicMenuInputProcessor = NoMenuInputProcessor.getInstance()!;
+    menuInputProcessor: BasicMenuInputProcessor = NoMenuInputProcessor.getInstance()!;
 
-    private menuForm: ScrollSelectionForm = ScrollSelectionForm.getNullScrollSelectionForm()!;
+    menuForm: ScrollSelectionForm = ScrollSelectionForm.getNullScrollSelectionForm()!;
 
-    private formPaintable: Paintable = NullPaintable.getInstance()!;
+    formPaintable: Paintable = NullPaintable.getInstance()!;
 
-    private openMenuPaintable: Paintable = NullPaintable.getInstance()!;
+    openMenuPaintable: Paintable = NullPaintable.getInstance()!;
 
-    private menuPaintable: Paintable = NullPaintable.getInstance()!;
+    menuPaintable: Paintable = NullPaintable.getInstance()!;
 
-    private currentTouchInputFactory: BaseTouchInput = NoButtonsTouchInputFactory.getInstance()!;
+    currentTouchInputFactory: BaseTouchInput = NoButtonsTouchInputFactory.getInstance()!;
 
     colorFillPaintable: ColorFillBasePaintable = ColorFillPaintableFactory.getInstance()!.getInstance(this.basicColorFactory!.BLACK, true)!;
 
-    private readonly baseGameStatistics: BaseGameStatistics = GameStatisticsFactory.getInstance()!;
+    readonly baseGameStatistics: BaseGameStatistics = GameStatisticsFactory.getInstance()!;
 
-    private readonly primaryPlayerQueue: PlayerQueue = PrimaryPlayerQueueFactory.getInstance()!;
+    readonly primaryPlayerQueue: PlayerQueue = PrimaryPlayerQueueFactory.getInstance()!;
 
-    private readonly secondaryPlayerQueue: PlayerQueue = SecondaryPlayerQueueFactory.getInstance()!;
+    readonly secondaryPlayerQueue: PlayerQueue = SecondaryPlayerQueueFactory.getInstance()!;
 
     readonly BUILD_GAME: string = "buildGame";
 
@@ -643,15 +643,15 @@ export class AllBinaryGameCanvas extends RunnableCanvas implements AllBinaryGame
 
     readonly screenCapture: ScreenCapture = ScreenCaptureFactory.getInstance()!;
 
-    private readonly basicMotionGesturesHandler: BasicMotionGesturesHandler = BasicMotionGesturesHandler.getInstance()!;
+    readonly basicMotionGesturesHandler: BasicMotionGesturesHandler = BasicMotionGesturesHandler.getInstance()!;
 
-    private readonly gameKeyEventHandler: GameKeyEventHandler = GameKeyEventHandler.getInstance()!;
+    readonly gameKeyEventHandler: GameKeyEventHandler = GameKeyEventHandler.getInstance()!;
 
-    private readonly gameBehavior: DemoGameBehavior;
+    readonly gameBehavior: DemoGameBehavior;
 
-    private readonly menuBehavior: BaseMenuBehavior;
+    readonly menuBehavior: BaseMenuBehavior;
 
-    private progressPaintable: PaintableInterface = ProgressCanvasFactory.getLazyInstance()!;
+    progressPaintable: PaintableInterface = ProgressCanvasFactory.getLazyInstance()!;
 
     fontHeightP: number= 0;
 
@@ -712,14 +712,14 @@ export class AllBinaryGameCanvas extends RunnableCanvas implements AllBinaryGame
             let popupMenuRectangle: Rectangle = this.myFormUtil!.getPopupMenuRectangle()!;;
 
 
-            let basicPopupMenuPaintable: BasicPopupMenuPaintable = (this.getOpenMenuPaintable() as BasicPopupMenuPaintable);;
+            let basicPopupMenuPaintable: BasicPopupMenuPaintable = (this.getOpenMenuPaintable() as unknown as BasicPopupMenuPaintable);;
 
             basicPopupMenuPaintable!.init(popupMenuRectangle);
 
 
             if(this.getPopupMenuInputProcessor() != NoMenuInputProcessor.getInstance()) {
 
-                let popupMenuInputProcessor: PopupMenuInputProcessor = (this.getPopupMenuInputProcessor() as PopupMenuInputProcessor);;
+                let popupMenuInputProcessor: PopupMenuInputProcessor = (this.getPopupMenuInputProcessor() as unknown as PopupMenuInputProcessor);;
 
                 popupMenuInputProcessor!.init(popupMenuRectangle);
 
@@ -927,7 +927,7 @@ export class AllBinaryGameCanvas extends RunnableCanvas implements AllBinaryGame
 
 
         if(features.isFeature(this.touchFeatureFactory!.TOUCH_ENABLED)) {
-            this.mainMenuInputProcessor= new PopupCommandFormInputProcessor(new BasicArrayListD(),  -1, this, scrollSelectionForm, this.getPopupMenuInputProcessor() as PopupMenuInputProcessor);
+            this.mainMenuInputProcessor= new PopupCommandFormInputProcessor(new BasicArrayListD(),  -1, this, scrollSelectionForm, this.getPopupMenuInputProcessor() as unknown as PopupMenuInputProcessor);
 
 
         }
@@ -1512,13 +1512,13 @@ export class AllBinaryGameCanvas extends RunnableCanvas implements AllBinaryGame
 
 
                 if(gameFeatureUtil!.isExclusive(itemLabel)) {
-                    gameFeatureUtil!.updateExclusiveForChoiceGroup(item as ChoiceGroup);
+                    gameFeatureUtil!.updateExclusiveForChoiceGroup(item as unknown as ChoiceGroup);
 
 
                 }
 
                 else {
-                    gameFeatureUtil!.updateMultiple(item as ChoiceGroup);
+                    gameFeatureUtil!.updateMultiple(item as unknown as ChoiceGroup);
 
 
                 }
@@ -1748,7 +1748,7 @@ export class AllBinaryGameCanvas extends RunnableCanvas implements AllBinaryGame
         for (
             let index: number = this.localPlayerGameInputList!.size() - 1;index >= 0; index--) {
 
-            let playerGameInput: PlayerGameInput = this.localPlayerGameInputList!.get(index) as PlayerGameInput;;
+            let playerGameInput: PlayerGameInput = this.localPlayerGameInputList!.get(index) as unknown as PlayerGameInput;;
 
             this.removeKeyInputListener(playerGameInput);
 
@@ -1962,7 +1962,7 @@ export class AllBinaryGameCanvas extends RunnableCanvas implements AllBinaryGame
 
         for (
             let index: number = this.localPlayerGameInputList!.size() - 1;index >= 0; index--) {
-            playerGameInput= this.localPlayerGameInputList!.get(index) as PlayerGameInput;
+            playerGameInput= this.localPlayerGameInputList!.get(index) as unknown as PlayerGameInput;
 
             PreLogUtil.put(new StringMaker().append(this.gameInputStrings!.ENABLE_PLAYER_GAME_INPUT)!.append(playerGameInput!.toString())!.toString(), this, this.BUILD_GAME);
 
@@ -1981,7 +1981,7 @@ export class AllBinaryGameCanvas extends RunnableCanvas implements AllBinaryGame
     }
 
 
-    private gameCanvasStartListener: DemoPaintableInterface = NullDemoPaintable.NULL_DEMO_PAINTABLE;
+    gameCanvasStartListener: DemoPaintableInterface = NullDemoPaintable.NULL_DEMO_PAINTABLE;
 
     public setGameCanvasStartListener(gameCanvasStartListener: DemoPaintableInterface){
         this.gameCanvasStartListener= gameCanvasStartListener;
@@ -2122,11 +2122,11 @@ export class AllBinaryGameCanvas extends RunnableCanvas implements AllBinaryGame
     }
 
 
-    private readonly rawGameInputProcessor: InputProcessor = new GameCanvasInputProcessor(this);
+    readonly rawGameInputProcessor: InputProcessor = new GameCanvasInputProcessor(this);
 
-    private readonly rawInputProcessor: InputProcessor = new FormInputProcessor(this);
+    readonly rawInputProcessor: InputProcessor = new FormInputProcessor(this);
 
-    private inputProcessor: InputProcessor = this.getRawGameInputProcessor()!;
+    inputProcessor: InputProcessor = this.getRawGameInputProcessor()!;
 
     public keyPressed(keyCode: number){
         this.keyPressedByDevice(keyCode, 0);
@@ -2270,7 +2270,7 @@ export class AllBinaryGameCanvas extends RunnableCanvas implements AllBinaryGame
     }
 
 
-    private readonly YIELD_SLEEP: number = 100;
+    readonly YIELD_SLEEP: number = 100;
 
     //@Throws(Exception.constructor)
 
@@ -2733,7 +2733,7 @@ export class AllBinaryGameCanvas extends RunnableCanvas implements AllBinaryGame
 
         for (
             let index: number = this.localPlayerGameInputList!.size() - 1;index >= 0; index--) {
-            playerGameInput= this.localPlayerGameInputList!.get(index) as PlayerGameInput;
+            playerGameInput= this.localPlayerGameInputList!.get(index) as unknown as PlayerGameInput;
 
             this.gameKeyEventHandler!.removeListener(playerGameInput);
 

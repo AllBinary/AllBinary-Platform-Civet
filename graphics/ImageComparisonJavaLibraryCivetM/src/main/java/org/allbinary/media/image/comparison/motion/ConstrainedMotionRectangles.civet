@@ -71,14 +71,14 @@ import { MotionRectangle } from './MotionRectangle.js';
 export class ConstrainedMotionRectangles extends MotionRectangles {
 
 
-    private static readonly NAME: string = "constrainedMotionRectangles_";
+    static readonly NAME: string = "constrainedMotionRectangles_";
 
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
 
-    private motionRectangleConstraintsInterface: MotionRectangleConstraintsInterface;
+    motionRectangleConstraintsInterface: MotionRectangleConstraintsInterface;
 
     public constructor(motionRectangleConstraintsInterface: MotionRectangleConstraintsInterface, motionRectangles: MotionRectangles){
-        super(NAME, motionRectangles!.getImageComparisonResult());
+        super(ConstrainedMotionRectangles.NAME, motionRectangles!.getImageComparisonResult());
 
 
         //For kotlin this is before the body of the constructor.
@@ -115,7 +115,7 @@ export class ConstrainedMotionRectangles extends MotionRectangles {
         for (
             let index: number = 0;index < size; index++) {
 
-            let motionRectangle: MotionRectangle = vector2.get(index) as MotionRectangle;;
+            let motionRectangle: MotionRectangle = vector2.get(index) as unknown as MotionRectangle;;
 
 
             let rectangle: Rectangle = motionRectangle!.getRectangle()!;;

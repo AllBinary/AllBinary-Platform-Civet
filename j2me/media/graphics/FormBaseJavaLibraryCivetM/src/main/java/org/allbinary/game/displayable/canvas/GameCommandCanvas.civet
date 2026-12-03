@@ -211,9 +211,9 @@ import { ImmediateCommandFormInputProcessor } from './ImmediateCommandFormInputP
 export class GameCommandCanvas extends MyCanvas implements MenuListener, DisplayChangeEventListener, UpdateMyFontInterface {
 
 
-    private static readonly id: number = 0;
+    static readonly id: number = 0;
 
-    private readonly repaintProcessor: Processor = ScreenRepaintProcessorFactory.getInstance()!.create(this)!;
+    readonly repaintProcessor: Processor = ScreenRepaintProcessorFactory.getInstance()!.create(this)!;
 
     readonly gameInputStrings: GameInputStrings = GameInputStrings.getInstance()!;
 
@@ -225,11 +225,11 @@ export class GameCommandCanvas extends MyCanvas implements MenuListener, Display
 
     readonly gameKeyFactory: GameKeyFactory = GameKeyFactory.getInstance()!;
 
-    private readonly gameKeyEventFactory: GameKeyEventFactory = GameKeyEventFactory.getInstance()!;
+    readonly gameKeyEventFactory: GameKeyEventFactory = GameKeyEventFactory.getInstance()!;
 
-    private readonly downGameKeyEventHandler: DownGameKeyEventHandler = DownGameKeyEventHandler.getInstance()!;
+    readonly downGameKeyEventHandler: DownGameKeyEventHandler = DownGameKeyEventHandler.getInstance()!;
 
-    private readonly upGameKeyEventHandler: UpGameKeyEventHandler = UpGameKeyEventHandler.getInstance()!;
+    readonly upGameKeyEventHandler: UpGameKeyEventHandler = UpGameKeyEventHandler.getInstance()!;
 
     public readonly repaintBehavior: RepaintBehavior;
 
@@ -241,13 +241,13 @@ export class GameCommandCanvas extends MyCanvas implements MenuListener, Display
 
     backgroundColor: number;
 
-    private menuInputProcessor: BasicMenuInputProcessor = NoMenuInputProcessor.getInstance()!;
+    menuInputProcessor: BasicMenuInputProcessor = NoMenuInputProcessor.getInstance()!;
 
-    private menuPaintable: Paintable = NullPaintable.getInstance()!;
+    menuPaintable: Paintable = NullPaintable.getInstance()!;
 
-    private menuForm: PaintableForm = PaintableForm.getNullPaintableForm()!;
+    menuForm: PaintableForm = PaintableForm.getNullPaintableForm()!;
 
-    private isSingleKeyRepeatableProcessing: boolean = Features.getInstance()!.isFeature(InputFeatureFactory.getInstance()!.SINGLE_KEY_REPEAT_PRESS)!;
+    isSingleKeyRepeatableProcessing: boolean = Features.getInstance()!.isFeature(InputFeatureFactory.getInstance()!.SINGLE_KEY_REPEAT_PRESS)!;
 
     fontHeight: number = 0;
 

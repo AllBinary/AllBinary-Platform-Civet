@@ -84,7 +84,7 @@ export class DefaultGameInitializationListener
 
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
 
-    private readonly swtJOGLProcessor: SWTJOGLProcessor = SWTJOGLProcessor.getInstance()!;
+    readonly swtJOGLProcessor: SWTJOGLProcessor = SWTJOGLProcessor.getInstance()!;
 
     public constructor(){
 
@@ -94,7 +94,7 @@ export class DefaultGameInitializationListener
 
         gameInitializedEventHandler!.removeAllListeners();
 
-        gameInitializedEventHandler!.addListenerInterface(this as GameInitializedListenerInterface);
+        gameInitializedEventHandler!.addListenerInterface(this as unknown as GameInitializedListenerInterface);
 
     }
 

@@ -87,11 +87,11 @@ import { PickedUpLayerInterfaceFactoryInterface } from './PickedUpLayerInterface
 export class PickupLayer extends MultiPlayerGameLayer implements PickedUpLayerInterface, PickupableInterface {
 
 
-    private pickedUpLayerInterfaceFactoryInterface: PickedUpLayerInterfaceFactoryInterface = CountedPickedUpLayerInterfaceFactory.NULL_COUNTED_PICKUP_LAYER_FACTORY;
+    pickedUpLayerInterfaceFactoryInterface: PickedUpLayerInterfaceFactoryInterface = CountedPickedUpLayerInterfaceFactory.NULL_COUNTED_PICKUP_LAYER_FACTORY;
 
-    private destroyed: boolean= false;
+    destroyed: boolean= false;
 
-    private animationInterface: Animation = NullAnimationFactory.getFactoryInstance()!.getInstance(0)!;
+    animationInterface: Animation = NullAnimationFactory.getFactoryInstance()!.getInstance(0)!;
 
     public constructor(name: string, remoteInfo: RemoteInfo, total: number, pickedUpLayerInterfaceFactoryInterface: PickedUpLayerInterfaceFactoryInterface, animationInterface: Animation, rectangle: Rectangle, viewPosition: ViewPositionBase){
         super(remoteInfo, BasicGroupFactory.getInstance()!.NONE_ARRAY, name, rectangle, viewPosition);
@@ -213,7 +213,7 @@ export class PickupLayer extends MultiPlayerGameLayer implements PickedUpLayerIn
 
     public set(gl: GL){
 
-        let openGLSurfaceChangedInterface: OpenGLSurfaceChangedInterface = this.animationInterface as OpenGLSurfaceChangedInterface;;
+        let openGLSurfaceChangedInterface: OpenGLSurfaceChangedInterface = this.animationInterface as unknown as OpenGLSurfaceChangedInterface;;
 
         openGLSurfaceChangedInterface!.set(gl);
 

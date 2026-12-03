@@ -91,7 +91,7 @@ export class DomHelper
     extends Object {
 
 
-    private static readonly instance: DomHelper = new DomHelper();
+    static readonly instance: DomHelper = new DomHelper();
 
     public static getInstance(): DomHelper{
 
@@ -445,7 +445,7 @@ export class DomHelper
         for (
             let index: number = 0;index < numberOfNodes; index++) {
 
-            let node: Node = nodeList!.get(index) as Node;;
+            let node: Node = nodeList!.get(index) as unknown as Node;;
 
             this.logUtil!.putF("NodeName: " + node.getNodeName(), this, "searchNodeList");
 

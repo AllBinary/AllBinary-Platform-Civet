@@ -56,7 +56,7 @@ import { DisplayChangeEvent } from './DisplayChangeEvent.js';
 export class DisplayChangeEventHandler extends BasicEventHandler {
 
 
-    private static readonly SINGLETON: DisplayChangeEventHandler = new DisplayChangeEventHandler();
+    static readonly SINGLETON: DisplayChangeEventHandler = new DisplayChangeEventHandler();
 
     public static getInstance(): DisplayChangeEventHandler{
 
@@ -78,9 +78,9 @@ export class DisplayChangeEventHandler extends BasicEventHandler {
 
     process(eventObject: AllBinaryEventObject, eventListenerInterface: EventListenerInterface){
 
-        let displayChangeEventListener: DisplayChangeEventListener = (eventListenerInterface as DisplayChangeEventListener);;
+        let displayChangeEventListener: DisplayChangeEventListener = (eventListenerInterface as unknown as DisplayChangeEventListener);;
 
-        displayChangeEventListener!.onDisplayChangeEvent(eventObject as DisplayChangeEvent);
+        displayChangeEventListener!.onDisplayChangeEvent(eventObject as unknown as DisplayChangeEvent);
 
     }
 

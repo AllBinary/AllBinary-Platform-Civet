@@ -48,7 +48,7 @@ type NullUtil<T = any, U = any> = import('../../../../../logic/NullUtil.js').Nul
 export class MineWeaponResources extends BasicGameResources {
 
 
-    private static instance: any = NullUtil.getInstance()!.NULL_OBJECT;
+    static instance: any = NullUtil.getInstance()!.NULL_OBJECT;
 
     public static getInstance(): MineWeaponResources{
 
@@ -62,7 +62,7 @@ export class MineWeaponResources extends BasicGameResources {
 
 
         //if statement needs to be on the same line and ternary does not work the same way.
-        return MineWeaponResources.instance as MineWeaponResources;
+        return MineWeaponResources.instance as unknown as MineWeaponResources;
 
     }
 
@@ -73,7 +73,7 @@ export class MineWeaponResources extends BasicGameResources {
 
     public readonly DROP_ICON_RESOURCE: string = "/mine_drop_icon_20_by_20.png";
 
-    protected constructor(){
+    public constructor(){
 
         super();
 

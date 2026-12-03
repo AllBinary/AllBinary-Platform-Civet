@@ -94,13 +94,13 @@ export class ImageComparisonSearchWorker extends BasicEventHandler implements Im
 
     readonly commonStrings: CommonStrings = CommonStrings.getInstance()!;
 
-    private readonly imageComparisonInfoVector: BasicArrayList;
+    readonly imageComparisonInfoVector: BasicArrayList;
 
-    private index: number= 0;
+    index: number= 0;
 
-    private running: boolean= false;
+    running: boolean= false;
 
-    private imageSearchConstraintsInterface: ImageComparisonSearchConstraintsInterface;
+    imageSearchConstraintsInterface: ImageComparisonSearchConstraintsInterface;
 
     public constructor(imageSearchConstraintsInterface: ImageComparisonSearchConstraintsInterface){
 
@@ -121,7 +121,7 @@ export class ImageComparisonSearchWorker extends BasicEventHandler implements Im
 
 
     public onEvent(allBinaryEventObject: AllBinaryEventObject){
-        this.onImageComparisonResultsEvent(allBinaryEventObject as ImageComparisonResultsEvent);
+        this.onImageComparisonResultsEvent(allBinaryEventObject as unknown as ImageComparisonResultsEvent);
 
     }
 
@@ -157,7 +157,7 @@ export class ImageComparisonSearchWorker extends BasicEventHandler implements Im
             timeHelper!.setStartTimeTNT();
 
 
-            let imageComparisonInfo: ImageComparisonResult = this.imageComparisonInfoVector!.get(0) as ImageComparisonResult;;
+            let imageComparisonInfo: ImageComparisonResult = this.imageComparisonInfoVector!.get(0) as unknown as ImageComparisonResult;;
 
             this.logUtil!.putF(imageComparisonInfo!.toString(), this, this.commonStrings!.RUN);
 

@@ -96,42 +96,42 @@ import { LogConfigTypes } from '../../../../../../../../../../../../org/allbinar
 export class CssStyleValidation extends Validation implements DomNodeInterface {
 
 
-    readonly logUtil: LogUtil = LogUtil.getInstance()!;
+    logUtil: LogUtil = LogUtil.getInstance()!;
 
     cssStyleElementVector: BasicArrayList;
 
     public constructor(...args: any[]) {
         super();if(args.length === 0) {
 
-            this.constructor$0();
+            this.constructor$CssStyleValidation$0();
 
         }
         else if(args.length === 1 && args[0] instanceof Document) {
 
-            this.constructor$1(args[0]);
+            this.constructor$CssStyleValidation$1(args[0]);
 
         }
         else if(args.length === 1) {
 
-            this.constructor$2(args[0]);
+            this.constructor$CssStyleValidation$2(args[0]);
 
         }
 
     }
 
-    private constructor$0(): void {
+    private constructor$CssStyleValidation$0(): void {
         this.cssStyleElementVector= new BasicArrayListD();
 
 
     }
 
-    private constructor$1(document: Document): void {
+    private constructor$CssStyleValidation$1(document: Document): void {
         this.cssStyleElementVector= StylesValidationFactory.getInstance()!.getInstance(document);
 
 
     }
 
-    private constructor$2(hashMap: HashMap<any, any>): void {
+    private constructor$CssStyleValidation$2(hashMap: HashMap<any, any>): void {
         this.cssStyleElementVector= StylesValidationFactory.getInstance(hashMap);
 
 
@@ -159,7 +159,7 @@ export class CssStyleValidation extends Validation implements DomNodeInterface {
             for (
                 let i: number = 0;i < size; i++) {
 
-                let styleValidationInterface: ValidationInterface = this.cssStyleElementVector!.get(i) as ValidationInterface;;
+                let styleValidationInterface: ValidationInterface = this.cssStyleElementVector!.get(i) as unknown as ValidationInterface;;
 
 
                 if(!styleValidationInterface!.isValid().valueOf()) {
@@ -285,7 +285,7 @@ export class CssStyleValidation extends Validation implements DomNodeInterface {
         for (
             let i: number = 0;i < size; i++) {
 
-            let styleDomNodeInterface: DomNodeInterface = this.cssStyleElementVector!.get(i) as DomNodeInterface;;
+            let styleDomNodeInterface: DomNodeInterface = this.cssStyleElementVector!.get(i) as unknown as DomNodeInterface;;
 
             styleNode!.appendChild(styleDomNodeInterface!.toXmlNode(document));
 

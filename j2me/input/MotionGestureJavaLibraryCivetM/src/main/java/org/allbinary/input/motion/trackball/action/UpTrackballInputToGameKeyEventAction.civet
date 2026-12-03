@@ -54,7 +54,7 @@ type NullUtil<T = any, U = any> = import('../../../../logic/NullUtil.js').NullUt
 export class UpTrackballInputToGameKeyEventAction extends GameKeyCompleteMotionGestureInputEvent {
 
 
-    private static instance: any = NullUtil.getInstance()!.NULL_OBJECT;
+    static instance: any = NullUtil.getInstance()!.NULL_OBJECT;
 
     public static getInstance(): GameKeyCompleteMotionGestureInputEvent{
 
@@ -68,7 +68,7 @@ export class UpTrackballInputToGameKeyEventAction extends GameKeyCompleteMotionG
 
 
         //if statement needs to be on the same line and ternary does not work the same way.
-        return UpTrackballInputToGameKeyEventAction.instance as GameKeyCompleteMotionGestureInputEvent;
+        return UpTrackballInputToGameKeyEventAction.instance as unknown as GameKeyCompleteMotionGestureInputEvent;
 
     }
 

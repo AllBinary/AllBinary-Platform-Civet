@@ -115,37 +115,37 @@ import { TagHelper } from './TagHelper.js';
 export class AuthenticationRequestHelper extends TagHelper {
 
 
-    readonly logUtil: LogUtil = LogUtil.getInstance()!;
+    logUtil: LogUtil = LogUtil.getInstance()!;
 
-    private abeClientInformation: AbeClientInformationInterface = ServiceClientInformationInterfaceFactory.getInstance()!;
+    abeClientInformation: AbeClientInformationInterface = ServiceClientInformationInterfaceFactory.getInstance()!;
 
-    private weblisketSession: WeblisketSession;
+    weblisketSession: WeblisketSession;
 
-    private request: HttpServletRequest;
+    request: HttpServletRequest;
 
     public constructor(...args: any[]) {
         super();if(args.length === 2 && args[0] instanceof HashMap && args[1] instanceof PageContext) {
 
-            this.constructor$0(args[0], args[1]);
+            this.constructor$AuthenticationRequestHelper$0(args[0], args[1]);
 
         }
         else if(args.length === 2) {
 
-            this.constructor$1(args[0], args[1]);
+            this.constructor$AuthenticationRequestHelper$1(args[0], args[1]);
 
         }
 
     }
 
-    private constructor$0(hashMap: HashMap<any, any>, pageContext: PageContext): void {
+    private constructor$AuthenticationRequestHelper$0(hashMap: HashMap<any, any>, pageContext: PageContext): void {
         this.weblisketSession= new WeblisketSession(hashMap, pageContext);
 
-        this.request= pageContext!.getRequest() as HttpServletRequest;
+        this.request= pageContext!.getRequest() as unknown as HttpServletRequest;
 
 
     }
 
-    private constructor$1(hashMap: HashMap<any, any>, httpServletRequest: HttpServletRequest): void {
+    private constructor$AuthenticationRequestHelper$1(hashMap: HashMap<any, any>, httpServletRequest: HttpServletRequest): void {
         this.weblisketSession= new WeblisketSession(hashMap, httpServletRequest);
 
         this.request= httpServletRequest;
@@ -473,11 +473,11 @@ export class AuthenticationRequestHelper extends TagHelper {
             for (
                 let index: number = 0;index < size; index++) {
 
-                let nextRole: BasicUserRole = basicUserRoleArray[index]! as BasicUserRole;;
+                let nextRole: BasicUserRole = basicUserRoleArray[index]! as unknown as BasicUserRole;;
 
 
                 if((userInterface!.getRole()!.getBasicUserRole() === nextRole)) {
-                    userInterface!.validateSession(this.weblisketSession as WeblisketSessionInterface);
+                    userInterface!.validateSession(this.weblisketSession as unknown as WeblisketSessionInterface);
 
                     this.request.removeAttribute(WeblisketSessionData.REMOVABLEUSERNAME);
 

@@ -92,7 +92,7 @@ export class BasicTextJDialog extends JDialog {
     }
 
 
-    private closeListenerInterface: CloseJDialogListenerInterface;
+    closeListenerInterface: CloseJDialogListenerInterface;
 
     public constructor(...args: any[]) {
         if(args.length === 3) {
@@ -100,19 +100,19 @@ export class BasicTextJDialog extends JDialog {
             const modal = args[1];
             const text = args[2];
             super(parent, modal);
-            this.constructor$0(parent, modal, text);
+            this.constructor$BasicTextJDialog$0(parent, modal, text);
 
         }
         else if(args.length === 1) {
             const text = args[0];
             super();
-            this.constructor$1(text);
+            this.constructor$BasicTextJDialog$1(text);
 
         }
 
     }
 
-    private constructor$0(parent: Frame, modal: boolean, text: string): void {
+    private constructor$BasicTextJDialog$0(parent: Frame, modal: boolean, text: string): void {
 
 
         //For kotlin this is before the body of the constructor.
@@ -136,7 +136,7 @@ export class BasicTextJDialog extends JDialog {
     }
 
 
-    private constructor$1(text: string): void {
+    private constructor$BasicTextJDialog$1(text: string): void {
         this.initComponents();
 
         this.textJLabel!.setText(text);
@@ -153,14 +153,14 @@ export class BasicTextJDialog extends JDialog {
 
         this.jButton1!.setText("OK");
 
-        this.jButton1!.addActionListener(new class extends ActionListener {
+        this.jButton1!.addActionListener(((outer$BasicTextJDialog: BasicTextJDialog) => new class extends ActionListener {
 
-                public actionPerformed(evt: ActionEvent){
-                    jButton1ActionPerformed(evt);
+                    public actionPerformed(evt: ActionEvent){
+                        outer$BasicTextJDialog.jButton1ActionPerformed(evt);
 
-                }
+                    }
 
-            }());
+                }())(this));
 
         this.textJLabel!.setText("No Text Set");
 
@@ -193,9 +193,9 @@ export class BasicTextJDialog extends JDialog {
     }
 
 
-    private jButton1: JButton;
+    jButton1: JButton;
 
-    private textJLabel: JLabel;
+    textJLabel: JLabel;
 
 }
 

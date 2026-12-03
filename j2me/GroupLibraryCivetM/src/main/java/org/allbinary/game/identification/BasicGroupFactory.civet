@@ -50,7 +50,7 @@ export class BasicGroupFactory
     extends Object {
 
 
-    private static instance: any = NullUtil.getInstance()!.NULL_OBJECT;
+    static instance: any = NullUtil.getInstance()!.NULL_OBJECT;
 
     public static getInstance(): BasicGroupFactory{
 
@@ -64,7 +64,7 @@ export class BasicGroupFactory
 
 
         //if statement needs to be on the same line and ternary does not work the same way.
-        return BasicGroupFactory.instance as BasicGroupFactory;
+        return BasicGroupFactory.instance as unknown as BasicGroupFactory;
 
     }
 

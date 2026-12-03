@@ -104,28 +104,28 @@ export class UserEmailEventsConfigurationView
     implements DomNodeInterface {
 
 
-    readonly logUtil: LogUtil = LogUtil.getInstance()!;
+    logUtil: LogUtil = LogUtil.getInstance()!;
 
-    readonly commonStrings: CommonStrings = CommonStrings.getInstance()!;
+    commonStrings: CommonStrings = CommonStrings.getInstance()!;
 
-    private userEmailEventsConfigurationInterface: UserEmailEventsConfigurationInterface;
+    userEmailEventsConfigurationInterface: UserEmailEventsConfigurationInterface;
 
     public constructor(...args: any[]) {
         super();if(args.length === 1 && args[0] instanceof Node) {
 
-            this.constructor$0(args[0]);
+            this.constructor$UserEmailEventsConfigurationView$0(args[0]);
 
         }
         else if(args.length === 1) {
 
-            this.constructor$1(args[0]);
+            this.constructor$UserEmailEventsConfigurationView$1(args[0]);
 
         }
 
     }
 
-    private constructor$0(node: Node): void {
-        this.userEmailEventsConfigurationInterface= new UserEmailEventsConfiguration() as UserEmailEventsConfigurationInterface;
+    private constructor$UserEmailEventsConfigurationView$0(node: Node): void {
+        this.userEmailEventsConfigurationInterface= new UserEmailEventsConfiguration() as unknown as UserEmailEventsConfigurationInterface;
 
 
         let childNodeList: NodeList = node.getChildNodes()!;;
@@ -143,7 +143,7 @@ export class UserEmailEventsConfigurationView
         for (
             let index: number = 0;index < size; index++) {
 
-            let userEmailConfigurationNode: Node = emailEventConfigurationNodeVector!.get(index) as Node;;
+            let userEmailConfigurationNode: Node = emailEventConfigurationNodeVector!.get(index) as unknown as Node;;
 
 
             let userEmailEventConfigurationView: UserEmailEventConfigurationView = new UserEmailEventConfigurationView(userEmailConfigurationNode);;
@@ -155,7 +155,7 @@ export class UserEmailEventsConfigurationView
 
     }
 
-    private constructor$1(userEmailEventsConfigurationInterface: UserEmailEventsConfigurationInterface): void {
+    private constructor$UserEmailEventsConfigurationView$1(userEmailEventsConfigurationInterface: UserEmailEventsConfigurationInterface): void {
         this.userEmailEventsConfigurationInterface= userEmailEventsConfigurationInterface;
 
 
@@ -209,7 +209,7 @@ export class UserEmailEventsConfigurationView
             let eventName: string = eventNameArray[index]! as string;;
 
 
-            let userEmailEventsConfigurationInterface: UserEmailEventConfigurationInterface = emailEventHashMap!.get(eventName) as UserEmailEventConfigurationInterface;;
+            let userEmailEventsConfigurationInterface: UserEmailEventConfigurationInterface = emailEventHashMap!.get(eventName) as unknown as UserEmailEventConfigurationInterface;;
 
 
             let userEmailEventConfigurationView: UserEmailEventConfigurationView = new UserEmailEventConfigurationView(userEmailEventsConfigurationInterface);;

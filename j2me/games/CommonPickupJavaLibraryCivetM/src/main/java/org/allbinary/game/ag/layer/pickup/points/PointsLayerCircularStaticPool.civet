@@ -69,10 +69,10 @@ export class PointsLayerCircularStaticPool extends AllBinaryLayerCircularPool {
 
     public visit(sourceLayerInterface: AllBinaryLayer){
 
-        let pointsLayer: PointsLayer = this.getNextInstance() as PointsLayer;;
+        let pointsLayer: PointsLayer = this.getNextInstance() as unknown as PointsLayer;;
 
 
-        let scoreableInterface: ScoreableInterface = sourceLayerInterface as ScoreableInterface;;
+        let scoreableInterface: ScoreableInterface = sourceLayerInterface as unknown as ScoreableInterface;;
 
         pointsLayer!.visit(scoreableInterface);
 

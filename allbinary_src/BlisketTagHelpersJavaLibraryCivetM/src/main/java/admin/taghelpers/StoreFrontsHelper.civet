@@ -96,13 +96,13 @@ import { BasicTable } from './BasicTable.js';
 export class StoreFrontsHelper extends BasicTable {
 
 
-    private static readonly CLASS: string = "class";
+    static readonly CLASS: string = "class";
 
-    private static readonly TEXT: string = "text";
+    static readonly TEXT: string = "text";
 
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
 
-    private readonly portion: Portion;
+    readonly portion: Portion;
 
     public constructor(hashMap: HashMap<any, any>, pageContext: PageContext){
 
@@ -186,7 +186,7 @@ export class StoreFrontsHelper extends BasicTable {
 
 
                 if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLTAGSERROR)) {
-                    this.logUtil!.put(commonStrings!.EXCEPTION, this, "create()", e);
+                    this.logUtil!.put(this.commonStrings!.EXCEPTION, this, "create()", e);
 
 
                 }
@@ -235,7 +235,7 @@ export class StoreFrontsHelper extends BasicTable {
 
 
                 if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLTAGSERROR)) {
-                    this.logUtil!.put(commonStrings!.EXCEPTION, this, "restore()", e);
+                    this.logUtil!.put(this.commonStrings!.EXCEPTION, this, "restore()", e);
 
 
                 }
@@ -284,7 +284,7 @@ export class StoreFrontsHelper extends BasicTable {
 
 
                 if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLTAGSERROR)) {
-                    this.logUtil!.put(commonStrings!.EXCEPTION, this, "backup()", e);
+                    this.logUtil!.put(this.commonStrings!.EXCEPTION, this, "backup()", e);
 
 
                 }
@@ -302,7 +302,7 @@ export class StoreFrontsHelper extends BasicTable {
     }
 
 
-    private readonly commonPhoneStrings: CommonPhoneStrings = CommonPhoneStrings.getInstance()!;
+    readonly commonPhoneStrings: CommonPhoneStrings = CommonPhoneStrings.getInstance()!;
 
     public generateSelect(): string{
 
@@ -358,7 +358,7 @@ export class StoreFrontsHelper extends BasicTable {
 
 
                 if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLTAGSERROR)) {
-                    this.logUtil!.put(commonStrings!.EXCEPTION, this, "generateSelect()", e);
+                    this.logUtil!.put(this.commonStrings!.EXCEPTION, this, "generateSelect()", e);
 
 
                 }

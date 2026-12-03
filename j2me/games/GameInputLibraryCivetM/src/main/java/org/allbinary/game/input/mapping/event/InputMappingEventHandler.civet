@@ -56,7 +56,7 @@ import { InputMappingEvent } from './InputMappingEvent.js';
 export class InputMappingEventHandler extends BasicEventHandler {
 
 
-    private static readonly gameKeyEventHandler: InputMappingEventHandler = new InputMappingEventHandler();
+    static readonly gameKeyEventHandler: InputMappingEventHandler = new InputMappingEventHandler();
 
     public static getInstance(): InputMappingEventHandler{
 
@@ -78,9 +78,9 @@ export class InputMappingEventHandler extends BasicEventHandler {
 
     process(eventObject: AllBinaryEventObject, eventListenerInterface: EventListenerInterface){
 
-        let inputMappingEventListenerInterface: InputMappingEventListenerInterface = eventListenerInterface as InputMappingEventListenerInterface;;
+        let inputMappingEventListenerInterface: InputMappingEventListenerInterface = eventListenerInterface as unknown as InputMappingEventListenerInterface;;
 
-        inputMappingEventListenerInterface!.onInputMappingEvent(eventObject as InputMappingEvent);
+        inputMappingEventListenerInterface!.onInputMappingEvent(eventObject as unknown as InputMappingEvent);
 
     }
 

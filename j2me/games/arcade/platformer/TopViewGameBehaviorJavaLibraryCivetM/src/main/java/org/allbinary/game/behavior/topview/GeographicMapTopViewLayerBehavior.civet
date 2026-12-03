@@ -117,7 +117,7 @@ export class GeographicMapTopViewLayerBehavior extends TopViewGameLayerBehavior 
 
     //@Throws(Exception.constructor)
 
-    public gravity(velocityProperties: VelocityProperties, geographicMapInterfaceArray: BasicGeographicMap[], geographicMapCellTypeArray: GeographicMapCellType[], geographicMapCellPosition: GeographicMapCellPosition){
+    public gravity(velocityProperties?: any, geographicMapInterfaceArray?: any, geographicMapCellTypeArray?: any, geographicMapCellPosition?: any){
     }
 
 
@@ -164,7 +164,7 @@ export class GeographicMapTopViewLayerBehavior extends TopViewGameLayerBehavior 
 
         for (
             let index: number = 0;index < size; index++) {
-            basicTopViewGeographicMapCellTypeFactory= geographicMapInterfaceArray[index]!.getGeographicMapCellTypeFactory() as BasicTopViewGeographicMapCellTypeFactory;
+            basicTopViewGeographicMapCellTypeFactory= geographicMapInterfaceArray[index]!.getGeographicMapCellTypeFactory() as unknown as BasicTopViewGeographicMapCellTypeFactory;
 
 
             if(basicTopViewGeographicMapCellTypeFactory!.BLOCK_CELL_TYPE.isType(geographicMapCellTypeArray[index]!)) {
@@ -201,7 +201,7 @@ export class GeographicMapTopViewLayerBehavior extends TopViewGameLayerBehavior 
 
         for (
             let index: number = 0;index < size; index++) {
-            basicTopViewGeographicMapCellTypeFactory= geographicMapInterfaceArray[index]!.getGeographicMapCellTypeFactory() as BasicTopViewGeographicMapCellTypeFactory;
+            basicTopViewGeographicMapCellTypeFactory= geographicMapInterfaceArray[index]!.getGeographicMapCellTypeFactory() as unknown as BasicTopViewGeographicMapCellTypeFactory;
 
 
             if(basicTopViewGeographicMapCellTypeFactory!.OFF_MAP_CELL_TYPE.isType(geographicMapCellTypeArray[index]!)) {

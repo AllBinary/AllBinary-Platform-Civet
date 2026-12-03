@@ -69,7 +69,7 @@ export class CapturedBufferedImagesCacheSingleton
     extends Object {
 
 
-    private static cacheInterface: AutomaticCacheInterface = 
+    static cacheInterface: AutomaticCacheInterface = 
         null;
 
     public static getInstance(): CacheInterface{
@@ -82,7 +82,7 @@ export class CapturedBufferedImagesCacheSingleton
     }
 
 
-    private static initResult: number = CapturedBufferedImagesCacheSingleton.init();
+    static initResult: number = CapturedBufferedImagesCacheSingleton.init();
     private static init(): number { 
 
 
@@ -101,7 +101,7 @@ export class CapturedBufferedImagesCacheSingleton
         try {
             logUtil!.putF(commonStrings!.START, instance, STATIC_BLOCK);
 
-            CapturedBufferedImagesCacheSingleton.cacheInterface= CacheInterfaceFactory.getInstance((), ()) as AutomaticCacheInterface;
+            CapturedBufferedImagesCacheSingleton.cacheInterface= CacheInterfaceFactory.getInstance((), ()) as unknown as AutomaticCacheInterface;
 
             logUtil!.putF(commonStrings!.END, instance, STATIC_BLOCK);
 

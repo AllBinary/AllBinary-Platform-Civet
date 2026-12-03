@@ -127,38 +127,38 @@ export class Replace
     }
 
 
-    private logUtil: LogUtil = LogUtil.getInstance()!;
+    logUtil: LogUtil = LogUtil.getInstance()!;
 
-    private j2seUtil: J2SEUtil = J2SEUtil.getInstance()!;
+    j2seUtil: J2SEUtil = J2SEUtil.getInstance()!;
 
-    private REPLACERS_: string = "Replacers: ";
+    REPLACERS_: string = "Replacers: ";
 
-    private ALL: string = "all";
+    ALL: string = "all";
 
-    private FOUND_KEY: string = "found key total: ";
+    FOUND_KEY: string = "found key total: ";
 
-    private hashMap: HashMap<any, any>;
+    hashMap: HashMap<any, any>;
 
     public constructor(...args: any[]) {
         super();if(args.length === 2 && typeof args[0] === 'string' && typeof args[1] === 'string') {
 
-            this.constructor$0(args[0], args[1]);
+            this.constructor$Replace$0(args[0], args[1]);
 
         }
         else if(args.length === 2) {
 
-            this.constructor$1(args[0], args[1]);
+            this.constructor$Replace$1(args[0], args[1]);
 
         }
         else if(args.length === 1) {
 
-            this.constructor$2(args[0]);
+            this.constructor$Replace$2(args[0]);
 
         }
 
     }
 
-    private constructor$0(key: string, value: string): void {
+    private constructor$Replace$0(key: string, value: string): void {
         this.hashMap= StdUtil.getInstance()!.createHashMap();
 
         this.hashMap!.put([
@@ -170,7 +170,7 @@ export class Replace
 
     }
 
-    private constructor$1(keys: string[], values: string[]): void {
+    private constructor$Replace$1(keys: string[], values: string[]): void {
         this.hashMap= StdUtil.getInstance()!.createHashMap();
 
         this.hashMap!.put(keys, values);
@@ -178,7 +178,7 @@ export class Replace
 
     }
 
-    private constructor$2(hashMap: HashMap<any, any>): void {
+    private constructor$Replace$2(hashMap: HashMap<any, any>): void {
         this.hashMap= hashMap;
 
 

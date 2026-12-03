@@ -80,15 +80,15 @@ import { HighScoresCanvasInputProcessor } from './HighScoresCanvasInputProcessor
 export class HighScoresCanvasLevelChangeInputProcessor extends HighScoresCanvasInputProcessor implements UpdateMyFontInterface {
 
 
-    private readonly displayInfoSingleton: DisplayInfoSingleton = DisplayInfoSingleton.getInstance()!;
+    readonly displayInfoSingleton: DisplayInfoSingleton = DisplayInfoSingleton.getInstance()!;
 
-    private readonly INSTRUCTIONS: string = "(Right = Next Track, Left = Previous Track)";
+    readonly INSTRUCTIONS: string = "(Right = Next Track, Left = Previous Track)";
 
-    private myFontProcessor: MyFontProcessor = new UpdateMyFontProcessor(this);
+    myFontProcessor: MyFontProcessor = new UpdateMyFontProcessor(this);
 
-    private anchor: number = Anchor.TOP_LEFT;
+    anchor: number = Anchor.TOP_LEFT;
 
-    private fontHeight: number = 0;
+    fontHeight: number = 0;
 
     public constructor(highScoresCanvas: HighScoresCanvas){
         super(highScoresCanvas);

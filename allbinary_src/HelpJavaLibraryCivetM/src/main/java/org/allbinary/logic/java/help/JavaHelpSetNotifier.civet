@@ -59,7 +59,7 @@ export class JavaHelpSetNotifier
     extends Object {
 
 
-    private static vector: BasicArrayList = new BasicArrayListD();
+    static vector: BasicArrayList = new BasicArrayListD();
 
     static get(): BasicArrayList{
 
@@ -91,7 +91,7 @@ export class JavaHelpSetNotifier
         for (
             let i: number = 0;i < size; i++) {
 
-            let nextURL: URL = urlArray[i]! as URL;;
+            let nextURL: URL = urlArray[i]! as unknown as URL;;
 
 
             if(url.toString()!.compareTo(nextURL!.toString()) == 0) {

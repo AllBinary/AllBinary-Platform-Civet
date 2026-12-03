@@ -90,7 +90,7 @@ export class NewWorkFlowFactory
     extends Object {
 
 
-    private static readonly instance: NewWorkFlowFactory = new NewWorkFlowFactory();
+    static readonly instance: NewWorkFlowFactory = new NewWorkFlowFactory();
     static getInstance(...args: any[]): any {
 
 
@@ -152,7 +152,7 @@ export class NewWorkFlowFactory
 
 
             //if statement needs to be on the same line and ternary does not work the same way.
-            return new WorkFlowWrapper(anyType) as WorkFlowInterface;
+            return new WorkFlowWrapper(anyType) as unknown as WorkFlowInterface;
 
         }
         catch (caught: any) {
@@ -221,7 +221,7 @@ export class NewWorkFlowFactory
 
 
                 //if statement needs to be on the same line and ternary does not work the same way.
-                return new WorkFlowWrapper(anyType) as WorkFlowInterface;
+                return new WorkFlowWrapper(anyType) as unknown as WorkFlowInterface;
 
 
             }

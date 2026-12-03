@@ -95,7 +95,7 @@ export class GameFeatureItemStateListener
     implements ItemStateListener {
 
 
-    private static toggleList: BasicArrayList = new BasicArrayListD();
+    static toggleList: BasicArrayList = new BasicArrayListD();
 
     public static add(gameFeature: GameFeature){
 
@@ -110,7 +110,7 @@ export class GameFeatureItemStateListener
 
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
 
-    private gameOptionsForm: GameOptionsForm;
+    gameOptionsForm: GameOptionsForm;
 
     public constructor(gameOptionsForm: GameOptionsForm){
 
@@ -148,7 +148,7 @@ export class GameFeatureItemStateListener
 
 
             if(item instanceof GameConfigurationGauge) {
-                GameConfigurationUtil.getInstance()!.change(this.gameOptionsForm, item as GameConfigurationGauge);
+                GameConfigurationUtil.getInstance()!.change(this.gameOptionsForm, item as unknown as GameConfigurationGauge);
 
 
             }
@@ -159,13 +159,13 @@ export class GameFeatureItemStateListener
 
 
                 if(gameFeatureUtil!.isExclusive(itemLabel)) {
-                    gameFeatureUtil!.updateExclusiveForChoiceGroup(item as ChoiceGroup);
+                    gameFeatureUtil!.updateExclusiveForChoiceGroup(item as unknown as ChoiceGroup);
 
 
                 }
 
                 else {
-                    gameFeatureUtil!.updateMultiple(item as ChoiceGroup);
+                    gameFeatureUtil!.updateMultiple(item as unknown as ChoiceGroup);
 
 
                 }

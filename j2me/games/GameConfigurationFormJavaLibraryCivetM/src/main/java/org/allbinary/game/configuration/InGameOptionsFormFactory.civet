@@ -72,7 +72,7 @@ export class InGameOptionsFormFactory
     extends Object {
 
 
-    private static instance: any = NullUtil.getInstance()!.NULL_OBJECT;
+    static instance: any = NullUtil.getInstance()!.NULL_OBJECT;
 
     public static getInstance(): InGameOptionsFormFactory{
 
@@ -86,14 +86,14 @@ export class InGameOptionsFormFactory
 
 
         //if statement needs to be on the same line and ternary does not work the same way.
-        return InGameOptionsFormFactory.instance as InGameOptionsFormFactory;
+        return InGameOptionsFormFactory.instance as unknown as InGameOptionsFormFactory;
 
     }
 
 
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
 
-    private SINGLETON: CommandForm = CommandForm.getNullCommandForm()!;
+    SINGLETON: CommandForm = CommandForm.getNullCommandForm()!;
 
     public init(commandListener: CommandListener, initInterface: Init, title: string, backgrounBasicColor: BasicColor, foregroundBasicColor: BasicColor){
 

@@ -60,7 +60,7 @@ export class BasicDecimal
     }
 
 
-    private units: number;
+    units: number;
 
     public constructor(units: number){
 
@@ -202,7 +202,7 @@ export class BasicDecimal
     }
 
 
-    private scaled: number= 0;
+    scaled: number= 0;
 
     updateScaled(){
         this.scaled= globalThis.Math.trunc((globalThis.Math.trunc(this.units / this.factorValue)));
@@ -230,9 +230,9 @@ export class BasicDecimal
     }
 
 
-    private readonly factor: number = ScaleFactorFactory.getInstance()!.DEFAULT_SCALE_FACTOR;
+    readonly factor: number = ScaleFactorFactory.getInstance()!.DEFAULT_SCALE_FACTOR;
 
-    private readonly factorValue: number = ScaleFactorFactory.getInstance()!.DEFAULT_SCALE_VALUE;
+    readonly factorValue: number = ScaleFactorFactory.getInstance()!.DEFAULT_SCALE_VALUE;
 
     public getScaledFactor(): number{
 

@@ -64,7 +64,7 @@ export class PathCacheFactory
     extends Object {
 
 
-    private static pathFactory: PathCacheFactory = new PathCacheFactory();
+    static pathFactory: PathCacheFactory = new PathCacheFactory();
 
     public static getInstance(): PathCacheFactory{
 
@@ -76,9 +76,9 @@ export class PathCacheFactory
     }
 
 
-    private readonly basicArrayListUtil: BasicArrayListUtil = BasicArrayListUtil.getInstance()!;
+    readonly basicArrayListUtil: BasicArrayListUtil = BasicArrayListUtil.getInstance()!;
 
-    private readonly hashtable: ABHashtable<any, any> = StdUtil.getInstance()!.createHashtable()!;
+    readonly hashtable: ABHashtable<any, any> = StdUtil.getInstance()!.createHashtable()!;
 
     private constructor(){
 
@@ -145,7 +145,7 @@ export class PathCacheFactory
 
 
         //if statement needs to be on the same line and ternary does not work the same way.
-        return listCanBeNull as BasicArrayList;
+        return listCanBeNull as unknown as BasicArrayList;
 
     }
 

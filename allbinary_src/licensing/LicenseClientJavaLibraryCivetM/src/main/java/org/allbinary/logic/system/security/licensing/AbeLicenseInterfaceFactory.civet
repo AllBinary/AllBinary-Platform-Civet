@@ -73,7 +73,7 @@ export class AbeLicenseInterfaceFactory
     extends Object {
 
 
-    private static readonly SINGLETON: AbeLicenseInterfaceFactory = new AbeLicenseInterfaceFactory();
+    static readonly SINGLETON: AbeLicenseInterfaceFactory = new AbeLicenseInterfaceFactory();
 
     public static getInstance(): AbeLicenseInterfaceFactory{
 
@@ -87,15 +87,15 @@ export class AbeLicenseInterfaceFactory
 
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
 
-    private readonly commonStrings: CommonStrings = CommonStrings.getInstance()!;
+    readonly commonStrings: CommonStrings = CommonStrings.getInstance()!;
 
-    private time: number = 0;
+    time: number = 0;
 
-    private check: boolean = false;
+    check: boolean = false;
 
-    private checkPeriod: number = 36000000;
+    checkPeriod: number = 36000000;
 
-    private abeLicenseInterface: AbeLicenseInterface = 
+    abeLicenseInterface: AbeLicenseInterface = 
         null;
 
     private constructor(){
@@ -108,7 +108,7 @@ export class AbeLicenseInterfaceFactory
 
     public getLicenseInstance(abeClientInformation: AbeClientInformationInterface): AbeLicenseInterface{
 
-        if(isTimeToGetKey()) {
+        if(this.isTimeToGetKey()) {
 
 
 
@@ -201,7 +201,7 @@ export class AbeLicenseInterfaceFactory
 
         if(this.abeLicenseInterface == 
             null
-            || this.abeLicenseInterface == AbeNoLicense.getInstance() || !this.abeLicenseInterface!.hasKey() || isCheck() || currentTime - this.checkPeriod > this.time) {
+            || this.abeLicenseInterface == AbeNoLicense.getInstance() || !this.abeLicenseInterface!.hasKey() || this.isCheck() || currentTime - this.checkPeriod > this.time) {
             this.abeLicenseInterface= 
                 null;
 

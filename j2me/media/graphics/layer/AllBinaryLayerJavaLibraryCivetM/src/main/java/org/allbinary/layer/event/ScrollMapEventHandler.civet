@@ -56,7 +56,7 @@ import { ScrollMapEvent } from './ScrollMapEvent.js';
 export class ScrollMapEventHandler extends BasicEventHandler {
 
 
-    private static SINGLETON: ScrollMapEventHandler = new ScrollMapEventHandler();
+    static SINGLETON: ScrollMapEventHandler = new ScrollMapEventHandler();
 
     public static getInstance(): ScrollMapEventHandler{
 
@@ -78,9 +78,9 @@ export class ScrollMapEventHandler extends BasicEventHandler {
 
     process(eventObject: AllBinaryEventObject, eventListenerInterface: EventListenerInterface){
 
-        let scrollMapEventListenerInterface: ScrollMapEventListenerInterface = (eventListenerInterface as ScrollMapEventListenerInterface);;
+        let scrollMapEventListenerInterface: ScrollMapEventListenerInterface = (eventListenerInterface as unknown as ScrollMapEventListenerInterface);;
 
-        scrollMapEventListenerInterface!.onMoveEvent(eventObject as ScrollMapEvent);
+        scrollMapEventListenerInterface!.onMoveEvent(eventObject as unknown as ScrollMapEvent);
 
     }
 

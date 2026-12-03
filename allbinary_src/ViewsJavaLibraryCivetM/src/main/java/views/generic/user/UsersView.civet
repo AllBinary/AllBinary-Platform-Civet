@@ -113,7 +113,7 @@ export class UsersView extends HttpStoreComponentView implements DomNodeInterfac
             for (
                 let index: number = 0;index < size; index++) {
 
-                let userInterface: User = this.userVector!.get(index) as User;;
+                let userInterface: User = this.userVector!.get(index) as unknown as User;;
 
 
                 if(userInterface != 
@@ -167,7 +167,7 @@ export class UsersView extends HttpStoreComponentView implements DomNodeInterfac
 
 
     public addDomNodeInterfaces(){
-        this.addDomNodeInterface(this as DomNodeInterface);
+        this.addDomNodeInterface(this as unknown as DomNodeInterface);
 
     }
 

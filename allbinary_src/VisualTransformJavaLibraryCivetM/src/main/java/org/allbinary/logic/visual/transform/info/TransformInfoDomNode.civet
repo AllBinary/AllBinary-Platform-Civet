@@ -84,37 +84,37 @@ export class TransformInfoDomNode
     extends Object {
 
 
-    readonly logUtil: LogUtil = LogUtil.getInstance()!;
+    logUtil: LogUtil = LogUtil.getInstance()!;
 
-    private transformInfoInterface: TransformInfoInterface;
+    transformInfoInterface: TransformInfoInterface;
 
-    private mappedName: string;
+    mappedName: string;
 
     public constructor(...args: any[]) {
         super();if(args.length === 1 && args[0] instanceof Node) {
 
-            this.constructor$0(args[0]);
+            this.constructor$TransformInfoDomNode$0(args[0]);
 
         }
         else if(args.length === 1) {
 
-            this.constructor$1(args[0]);
+            this.constructor$TransformInfoDomNode$1(args[0]);
 
         }
-        else if(args.length === 2 && args[0] instanceof TransformInfoInterface && typeof args[1] === 'string') {
+        else if(args.length === 2 && (args[0] != null && typeof args[0].log === 'function') && typeof args[1] === 'string') {
 
-            this.constructor$2(args[0], args[1]);
+            this.constructor$TransformInfoDomNode$2(args[0], args[1]);
 
         }
         else if(args.length === 2) {
 
-            this.constructor$3(args[0], args[1]);
+            this.constructor$TransformInfoDomNode$3(args[0], args[1]);
 
         }
 
     }
 
-    private constructor$0(node: Node): void {
+    private constructor$TransformInfoDomNode$0(node: Node): void {
 
         if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.VIEW)) {
             this.logUtil!.putF("Constructing TransformInfo From TransformInfoDomNode: " + node.getNodeName(), this, "TransformInfoDomNode(Node node)");
@@ -129,7 +129,7 @@ export class TransformInfoDomNode
         let attributes: NamedNodeMap = node.getAttributes()!;;
 
 
-        let attrNode: Attr = attributes.getNamedItem(transformInfoData!.NAME) as Attr;;
+        let attrNode: Attr = attributes.getNamedItem(transformInfoData!.NAME) as unknown as Attr;;
 
 
         let name: string = attrNode!.getValue()!;;
@@ -183,7 +183,7 @@ export class TransformInfoDomNode
 
             let dataFileName: string = DomNodeHelper.getTextNodeValue(dataFileNameNode)!;;
 
-            this.transformInfoInterface= new TransformInfo(name, objectFileName, objectConfigFileName, templateFileName, dataFileName) as TransformInfoInterface;
+            this.transformInfoInterface= new TransformInfo(name, objectFileName, objectConfigFileName, templateFileName, dataFileName) as unknown as TransformInfoInterface;
 
 
         }
@@ -209,13 +209,13 @@ export class TransformInfoDomNode
 
             }
 
-            this.transformInfoInterface= new TransformInfo(name) as TransformInfoInterface;
+            this.transformInfoInterface= new TransformInfo(name) as unknown as TransformInfoInterface;
 
 
         }
 
 
-        let templateAttrNode: Attr = attributes.getNamedItem(transformInfoData!.MAPPED) as Attr;;
+        let templateAttrNode: Attr = attributes.getNamedItem(transformInfoData!.MAPPED) as unknown as Attr;;
 
 
         if(templateAttrNode != 
@@ -235,7 +235,7 @@ export class TransformInfoDomNode
 
     }
 
-    private constructor$1(transformInfoInterface: TransformInfoInterface): void {
+    private constructor$TransformInfoDomNode$1(transformInfoInterface: TransformInfoInterface): void {
         this.transformInfoInterface= transformInfoInterface;
 
         this.mappedName= transformInfoInterface!.getName();
@@ -243,7 +243,7 @@ export class TransformInfoDomNode
 
     }
 
-    private constructor$2(transformInfoInterface: TransformInfoInterface, mappedName: string): void {
+    private constructor$TransformInfoDomNode$2(transformInfoInterface: TransformInfoInterface, mappedName: string): void {
         this.transformInfoInterface= transformInfoInterface;
 
         this.mappedName= mappedName;
@@ -251,7 +251,7 @@ export class TransformInfoDomNode
 
     }
 
-    private constructor$3(name: string, mappedName: string): void {
+    private constructor$TransformInfoDomNode$3(name: string, mappedName: string): void {
         this.transformInfoInterface= new TransformInfo(name);
 
         this.mappedName= mappedName;

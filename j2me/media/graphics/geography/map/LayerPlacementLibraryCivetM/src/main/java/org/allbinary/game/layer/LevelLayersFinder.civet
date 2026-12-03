@@ -71,7 +71,7 @@ export class LevelLayersFinder
     extends Object {
 
 
-    private static readonly instance: LevelLayersFinder = new LevelLayersFinder();
+    static readonly instance: LevelLayersFinder = new LevelLayersFinder();
 
     public static getInstance(): LevelLayersFinder{
 
@@ -83,7 +83,7 @@ export class LevelLayersFinder
     }
 
 
-    private readonly enumerationUtil: EnumerationUtil = EnumerationUtil.getInstance()!;
+    readonly enumerationUtil: EnumerationUtil = EnumerationUtil.getInstance()!;
 
     public get(hashtable: ABHashtable<any, any>): BasicArrayList{
 
@@ -106,9 +106,9 @@ export class LevelLayersFinder
 
 
         while(this.enumerationUtil!.hasMoreElements(enumeration)) {
-            layerHashtableCanBeNull= hashtable.get(this.enumerationUtil!.nextElement(enumeration)!) as ABHashtable<any, any>;
+            layerHashtableCanBeNull= hashtable.get(this.enumerationUtil!.nextElement(enumeration)!) as unknown as ABHashtable<any, any>;
 
-            integerCanBeNull= layerHashtableCanBeNull!.get(Layer.ID) as Integer;
+            integerCanBeNull= layerHashtableCanBeNull!.get(Layer.ID) as unknown as Integer;
 
             cachedIntegerCanBeNull= smallIntegerSingletonFactory!.getAt(integerCanBeNull!.intValue());
 

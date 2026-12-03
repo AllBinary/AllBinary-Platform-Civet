@@ -98,7 +98,7 @@ export class BasePatrolAI extends BasicAI {
 
         //For kotlin this is before the body of the constructor.
 
-        this.maxDistance= hashtable.get(BasePatrolAI.MAX_DISTANCE) as Integer;
+        this.maxDistance= hashtable.get(BasePatrolAI.MAX_DISTANCE) as unknown as Integer;
 
         this.currentDistance= this.maxDistance!.intValue();
 
@@ -115,7 +115,7 @@ export class BasePatrolAI extends BasicAI {
 
     updateTotalDistance(){
 
-        let velocityInterfaceCompositeInterface: VelocityInterfaceCompositeInterface = this.getOwnerLayerInterface() as VelocityInterfaceCompositeInterface;;
+        let velocityInterfaceCompositeInterface: VelocityInterfaceCompositeInterface = this.getOwnerLayerInterface() as unknown as VelocityInterfaceCompositeInterface;;
 
 
         let velocityProperties: BasicVelocityProperties = velocityInterfaceCompositeInterface!.getVelocityProperties()!;;

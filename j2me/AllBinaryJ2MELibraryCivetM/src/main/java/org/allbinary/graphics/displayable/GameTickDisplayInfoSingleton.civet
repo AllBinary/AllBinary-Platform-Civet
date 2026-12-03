@@ -46,7 +46,7 @@ export class GameTickDisplayInfoSingleton
     extends Object {
 
 
-    private static readonly instance: GameTickDisplayInfoSingleton = new GameTickDisplayInfoSingleton();
+    static readonly instance: GameTickDisplayInfoSingleton = new GameTickDisplayInfoSingleton();
 
     public static getInstance(): GameTickDisplayInfoSingleton{
 
@@ -58,15 +58,15 @@ export class GameTickDisplayInfoSingleton
     }
 
 
-    private readonly displayInfoSingleton: DisplayInfoSingleton = DisplayInfoSingleton.getInstance()!;
+    readonly displayInfoSingleton: DisplayInfoSingleton = DisplayInfoSingleton.getInstance()!;
 
-    private lastWidth: number = this.displayInfoSingleton!.getLastWidth()!;
+    lastWidth: number = this.displayInfoSingleton!.getLastWidth()!;
 
-    private lastHeight: number = this.displayInfoSingleton!.getLastHeight()!;
+    lastHeight: number = this.displayInfoSingleton!.getLastHeight()!;
 
-    private lastHalfWidth: number = this.displayInfoSingleton!.getLastHalfWidth()!;
+    lastHalfWidth: number = this.displayInfoSingleton!.getLastHalfWidth()!;
 
-    private lastHalfHeight: number = this.displayInfoSingleton!.getLastHalfHeight()!;
+    lastHalfHeight: number = this.displayInfoSingleton!.getLastHalfHeight()!;
 
     public update(){
         this.lastWidth= this.displayInfoSingleton!.getLastWidth();

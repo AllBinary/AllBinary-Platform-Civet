@@ -89,7 +89,7 @@ export class LogUtil /*actual*/
     extends Object {
 
 
-    private static readonly instance: LogUtil = new LogUtil();
+    static readonly instance: LogUtil = new LogUtil();
 
     /*actual*/ public static getInstance(): LogUtil{
 
@@ -101,11 +101,11 @@ export class LogUtil /*actual*/
     }
 
 
-    private readonly MESSAGE: string = "message";
+    readonly MESSAGE: string = "message";
 
-    private isFirstException: boolean = true;
+    isFirstException: boolean = true;
 
-    private timeDelayHelper: TimeDelayHelper = new TimeDelayHelper(200000);
+    timeDelayHelper: TimeDelayHelper = new TimeDelayHelper(200000);
 
     public abeClientInformation: AbeClientInformationInterface;
 
@@ -115,7 +115,7 @@ export class LogUtil /*actual*/
     }
 
 
-    private readonly stringBuffer: StringMaker = new StringMaker();
+    readonly stringBuffer: StringMaker = new StringMaker();
 
     /*actual*/ public putL(log: Log){
 

@@ -123,13 +123,13 @@ export class WorkAreaJTreeJPanel extends JPanel {
 
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
 
-    private readonly commonStrings: CommonStrings = CommonStrings.getInstance()!;
+    readonly commonStrings: CommonStrings = CommonStrings.getInstance()!;
 
-    private rootTreeNode: DefaultMutableTreeNode;
+    rootTreeNode: DefaultMutableTreeNode;
 
-    private workAreaJTree: JTree;
+    workAreaJTree: JTree;
 
-    private highlightedBasicArrayList: BasicArrayList;
+    highlightedBasicArrayList: BasicArrayList;
 
     public constructor(workAreaName: string){
 
@@ -156,14 +156,14 @@ export class WorkAreaJTreeJPanel extends JPanel {
     public updateTree(){
         this.workAreaJTree= new JTree(this.rootTreeNode);
 
-        this.workAreaJTree!.addMouseListener(new class extends MouseAdapter {
+        this.workAreaJTree!.addMouseListener(((outer$WorkAreaJTreeJPanel: WorkAreaJTreeJPanel) => new class extends MouseAdapter {
 
-                public mousePressed(evt: MouseEvent){
-                    workAreaJTreeMousePressed(evt);
+                    public mousePressed(evt: MouseEvent){
+                        outer$WorkAreaJTreeJPanel.workAreaJTreeMousePressed(evt);
 
-                }
+                    }
 
-            }());
+                }())(this));
 
         this.workAreaPropertiesJPanel!.removeAll();
 
@@ -223,7 +223,7 @@ export class WorkAreaJTreeJPanel extends JPanel {
                 null
             ) {
 
-                let node: DefaultMutableTreeNode = obj[obj.length - 1]! as DefaultMutableTreeNode;;
+                let node: DefaultMutableTreeNode = obj[obj.length - 1]! as unknown as DefaultMutableTreeNode;;
 
 
 
@@ -261,7 +261,7 @@ export class WorkAreaJTreeJPanel extends JPanel {
         for (
             let index: number = 0;index < size; index++) {
 
-            let node: DefaultMutableTreeNode = this.highlightedBasicArrayList!.get(index) as DefaultMutableTreeNode;;
+            let node: DefaultMutableTreeNode = this.highlightedBasicArrayList!.get(index) as unknown as DefaultMutableTreeNode;;
 
             MyGraphicItemEventService.fire(new MyGraphicItemEvent(new MyGraphicItemEventSource(MyGraphicItemEventService.DESELECT, node)));
 
@@ -325,7 +325,7 @@ export class WorkAreaJTreeJPanel extends JPanel {
         }
 
 
-        let parent: DefaultMutableTreeNode = node.getParent() as DefaultMutableTreeNode;;
+        let parent: DefaultMutableTreeNode = node.getParent() as unknown as DefaultMutableTreeNode;;
 
         parent.remove(node);
 
@@ -460,78 +460,78 @@ export class WorkAreaJTreeJPanel extends JPanel {
 
         this.workAreaPropertiesJPanel= new JPanel();
 
-        this.itemJPopupMenu!.addPopupMenuListener(new class extends PopupMenuListener {
+        this.itemJPopupMenu!.addPopupMenuListener(((outer$WorkAreaJTreeJPanel: WorkAreaJTreeJPanel) => new class extends PopupMenuListener {
 
-                public popupMenuCanceled(evt: PopupMenuEvent){
-                }
+                    public popupMenuCanceled(evt: PopupMenuEvent){
+                    }
 
-                public popupMenuWillBecomeInvisible(evt: PopupMenuEvent){
-                    itemJPopupMenuPopupMenuWillBecomeInvisible(evt);
+                    public popupMenuWillBecomeInvisible(evt: PopupMenuEvent){
+                        outer$WorkAreaJTreeJPanel.itemJPopupMenuPopupMenuWillBecomeInvisible(evt);
 
-                }
+                    }
 
-                public popupMenuWillBecomeVisible(evt: PopupMenuEvent){
-                    itemJPopupMenuPopupMenuWillBecomeVisible(evt);
+                    public popupMenuWillBecomeVisible(evt: PopupMenuEvent){
+                        outer$WorkAreaJTreeJPanel.itemJPopupMenuPopupMenuWillBecomeVisible(evt);
 
-                }
+                    }
 
-            }());
+                }())(this));
 
         this.deleteJMenuItem!.setText("Delete");
 
-        this.deleteJMenuItem!.addMouseListener(new class extends MouseAdapter {
+        this.deleteJMenuItem!.addMouseListener(((outer$WorkAreaJTreeJPanel: WorkAreaJTreeJPanel) => new class extends MouseAdapter {
 
-                public mousePressed(evt: MouseEvent){
-                    deleteJMenuItemMousePressed(evt);
+                    public mousePressed(evt: MouseEvent){
+                        outer$WorkAreaJTreeJPanel.deleteJMenuItemMousePressed(evt);
 
-                }
+                    }
 
-            }());
+                }())(this));
 
         this.itemJPopupMenu!.add(this.deleteJMenuItem);
 
         this.copyJMenuItem!.setText("Copy");
 
-        this.copyJMenuItem!.addMouseListener(new class extends MouseAdapter {
+        this.copyJMenuItem!.addMouseListener(((outer$WorkAreaJTreeJPanel: WorkAreaJTreeJPanel) => new class extends MouseAdapter {
 
-                public mousePressed(evt: MouseEvent){
-                    copyJMenuItemMousePressed(evt);
+                    public mousePressed(evt: MouseEvent){
+                        outer$WorkAreaJTreeJPanel.copyJMenuItemMousePressed(evt);
 
-                }
+                    }
 
-            }());
+                }())(this));
 
         this.itemJPopupMenu!.add(this.copyJMenuItem);
 
         this.rotateJMenuItem!.setText("Rotate 45*");
 
-        this.rotateJMenuItem!.addMouseListener(new class extends MouseAdapter {
+        this.rotateJMenuItem!.addMouseListener(((outer$WorkAreaJTreeJPanel: WorkAreaJTreeJPanel) => new class extends MouseAdapter {
 
-                public mousePressed(evt: MouseEvent){
-                    rotateJMenuItemMousePressed(evt);
+                    public mousePressed(evt: MouseEvent){
+                        outer$WorkAreaJTreeJPanel.rotateJMenuItemMousePressed(evt);
 
-                }
+                    }
 
-            }());
+                }())(this));
 
         this.itemJPopupMenu!.add(this.rotateJMenuItem);
 
         setLayout(new GridLayout(1, 1));
 
-        this.workAreaPropertiesJPanel!.addMouseListener(new class extends MouseAdapter {
+        this.workAreaPropertiesJPanel!.addMouseListener(((outer$WorkAreaJTreeJPanel: WorkAreaJTreeJPanel) => new class extends MouseAdapter {
 
-                public mousePressed(evt: MouseEvent){
-                    workAreaPropertiesJPanelMousePressed(evt);
+                    public mousePressed(evt: MouseEvent){
+                        outer$WorkAreaJTreeJPanel.workAreaPropertiesJPanelMousePressed(evt);
 
-                }
+                    }
 
-            }());
+                }())(this));
 
         this.workAreaPropertiesJPanel!.setLayout(new GridLayout(1, 0));
 
         this.itemJScrollPane1!.setViewportView(this.workAreaPropertiesJPanel);
 
-        add(this.itemJScrollPane1);
+        this.add(this.itemJScrollPane1);
 
     }
 
@@ -582,7 +582,7 @@ export class WorkAreaJTreeJPanel extends JPanel {
                     for (
                         let index: number = 0;index < selectedTreePathArray!.length; index++) {
 
-                        let defaultMutableTreeNode: DefaultMutableTreeNode = list.get(index) as DefaultMutableTreeNode;;
+                        let defaultMutableTreeNode: DefaultMutableTreeNode = list.get(index) as unknown as DefaultMutableTreeNode;;
 
 
                         if(defaultMutableTreeNode!.getUserObject() instanceof CanvasTreeLabel) {
@@ -613,7 +613,7 @@ export class WorkAreaJTreeJPanel extends JPanel {
                     for (
                         let index: number = 0;index < selectedTreePathArray!.length; index++) {
 
-                        let defaultMutableTreeNode: DefaultMutableTreeNode = list.get(index) as DefaultMutableTreeNode;;
+                        let defaultMutableTreeNode: DefaultMutableTreeNode = list.get(index) as unknown as DefaultMutableTreeNode;;
 
 
                         if(defaultMutableTreeNode!.getUserObject() instanceof CanvasTreeLabel) {
@@ -719,17 +719,17 @@ export class WorkAreaJTreeJPanel extends JPanel {
     }
 
 
-    private copyJMenuItem: JMenuItem;
+    copyJMenuItem: JMenuItem;
 
-    private deleteJMenuItem: JMenuItem;
+    deleteJMenuItem: JMenuItem;
 
-    private itemJPopupMenu: JPopupMenu;
+    itemJPopupMenu: JPopupMenu;
 
-    private itemJScrollPane1: JScrollPane;
+    itemJScrollPane1: JScrollPane;
 
-    private rotateJMenuItem: JMenuItem;
+    rotateJMenuItem: JMenuItem;
 
-    private workAreaPropertiesJPanel: JPanel;
+    workAreaPropertiesJPanel: JPanel;
 
 }
 

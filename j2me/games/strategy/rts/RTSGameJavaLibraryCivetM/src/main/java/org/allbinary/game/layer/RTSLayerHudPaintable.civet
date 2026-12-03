@@ -67,7 +67,7 @@ import { RTSLayer } from './RTSLayer.js';
 export class RTSLayerHudPaintable extends SelectionHudPaintable implements UpdateMyFontInterface {
 
 
-    private static readonly instance: RTSLayerHudPaintable = new RTSLayerHudPaintable();
+    static readonly instance: RTSLayerHudPaintable = new RTSLayerHudPaintable();
 
     public static getInstance(): RTSLayerHudPaintable{
 
@@ -79,15 +79,15 @@ export class RTSLayerHudPaintable extends SelectionHudPaintable implements Updat
     }
 
 
-    private weaponProperties: string[] = StringUtil.getInstance()!.getArrayInstance()!;
+    weaponProperties: string[] = StringUtil.getInstance()!.getArrayInstance()!;
 
-    private rtsLayer: CollidableDestroyableDamageableLayer = CollidableDestroyableDamageableLayer.getNullInstance()!;
+    rtsLayer: CollidableDestroyableDamageableLayer = CollidableDestroyableDamageableLayer.getNullInstance()!;
 
     costY: number= 0;
 
     costY1: number= 0;
 
-    private fontHeight: number= 0;
+    fontHeight: number= 0;
 
     private constructor(){
 
@@ -125,7 +125,7 @@ export class RTSLayerHudPaintable extends SelectionHudPaintable implements Updat
         this.setName(this.getRtsLayer()!.getName());
 
 
-        let partInterface: BasicWeaponPart = this.getRtsLayer()!.getPartInterfaceArray()[0]! as BasicWeaponPart;;
+        let partInterface: BasicWeaponPart = this.getRtsLayer()!.getPartInterfaceArray()[0]! as unknown as BasicWeaponPart;;
 
         this.weaponProperties= partInterface!.getWeaponProperties()!.toStringArray();
 

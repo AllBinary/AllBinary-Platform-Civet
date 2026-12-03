@@ -75,9 +75,9 @@ export class ResourceUtil
     extends Object {
 
 
-    private static classLoader: any = NullUtil.getInstance()!.NULL_OBJECT;
+    static classLoader: any = NullUtil.getInstance()!.NULL_OBJECT;
 
-    private static readonly instance: ResourceUtil = new ResourceUtil();
+    static readonly instance: ResourceUtil = new ResourceUtil();
 
     public static getInstance(): ResourceUtil{
 
@@ -160,7 +160,7 @@ export class ResourceUtil
         let resourcePath: string = resource.substring(index + startIndex)!;;
 
 
-        let inputStream: InputStream = resource..javaClass.getResourceAsStream(resourcePath)!;;
+        let inputStream: InputStream = (resource as any).getClass().getResourceAsStream(resourcePath)!;;
 
 
         if(inputStream != 
@@ -176,7 +176,7 @@ export class ResourceUtil
         }
 
 
-        let classLoader: ClassLoader = ResourceUtil.classLoader as ClassLoader;;
+        let classLoader: ClassLoader = ResourceUtil.classLoader as unknown as ClassLoader;;
 
         inputStream= classLoader!.getResourceAsStream(resourcePath);
 

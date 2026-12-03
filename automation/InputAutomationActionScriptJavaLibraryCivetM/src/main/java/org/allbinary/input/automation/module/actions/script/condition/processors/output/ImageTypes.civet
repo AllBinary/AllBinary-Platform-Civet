@@ -108,27 +108,27 @@ export class ImageTypes
     }
 
 
-    private vector: BasicArrayList = new BasicArrayListD();
+    vector: BasicArrayList = new BasicArrayListD();
 
     public constructor(...args: any[]) {
         super();if(args.length === 0) {
 
-            this.constructor$0();
+            this.constructor$ImageTypes$0();
 
         }
         else if(args.length === 1) {
 
-            this.constructor$1(args[0]);
+            this.constructor$ImageTypes$1(args[0]);
 
         }
 
     }
 
-    private constructor$0(): void {
+    private constructor$ImageTypes$0(): void {
 
     }
 
-    private constructor$1(node: Node): void {
+    private constructor$ImageTypes$1(node: Node): void {
 
         let nodeList: NodeList = node.getChildNodes()!;;
 
@@ -191,7 +191,7 @@ export class ImageTypes
         for (
             let index: number = 0;index < size; index++) {
 
-            let imageType: InputImageType = this.vector.get(index) as InputImageType;;
+            let imageType: InputImageType = this.vector.get(index) as unknown as InputImageType;;
 
             newNode!.appendChild(ModDomHelper.createTextNode(document, ImageActionScriptOutputData.TYPE, imageType!.getName()));
 
@@ -222,7 +222,7 @@ export class ImageTypes
         for (
             let index: number = 0;index < size; index++) {
 
-            let imageType: InputImageType = this.vector.get(index) as InputImageType;;
+            let imageType: InputImageType = this.vector.get(index) as unknown as InputImageType;;
 
             stringBuffer!.append(imageType!.getName());
 

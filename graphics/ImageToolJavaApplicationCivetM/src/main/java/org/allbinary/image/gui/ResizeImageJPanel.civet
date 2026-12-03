@@ -120,9 +120,9 @@ export class ResizeImageJPanel extends JPanel implements ImageProcessorInputComp
 
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
 
-    private readonly commonStrings: CommonStrings = CommonStrings.getInstance()!;
+    readonly commonStrings: CommonStrings = CommonStrings.getInstance()!;
 
-    private imageProcessorInput: ImageProcessorInput;
+    imageProcessorInput: ImageProcessorInput;
 
     public constructor(imageProcessorInput: ImageProcessorInput){
         super();
@@ -130,7 +130,7 @@ export class ResizeImageJPanel extends JPanel implements ImageProcessorInputComp
 
         //For kotlin this is before the body of the constructor.
 
-        initComponents();
+        this.initComponents();
 
         this.imageProcessorInput= imageProcessorInput;
 
@@ -173,266 +173,266 @@ export class ResizeImageJPanel extends JPanel implements ImageProcessorInputComp
 
 
     public process(){
-        new class extends Thread {
+        ((outer$ResizeImageJPanel: ResizeImageJPanel) => new class extends Thread {
 
-            public run(){
+                public run(){
 
-                let logUtil: LogUtil = LogUtil.getInstance()!;;
-
-
-                try { 
-                    let imageUtil: ImageUtil = ImageUtil.getInstance()!;;
+                    let logUtil: LogUtil = LogUtil.getInstance()!;;
 
 
-                    let percent: Integer = Integer.valueOf(outer$ResizeImageJPanel.jComboBox1!.getSelectedItem() as string)!;;
+                    try { 
+                        let imageUtil: ImageUtil = ImageUtil.getInstance()!;;
 
 
-                    let percentAsFloat: number = Float.parseFloat(outer$ResizeImageJPanel.floatPercentJTextField!.getText())!;;
+                        let percent: Integer = Integer.valueOf(outer$ResizeImageJPanel.jComboBox1!.getSelectedItem() as string)!;;
 
 
-                    let imageProcessorInput: ImageProcessorInput = outer$ResizeImageJPanel.getImageProcessorInput()!;;
+                        let percentAsFloat: number = Float.parseFloat(outer$ResizeImageJPanel.floatPercentJTextField!.getText())!;;
 
 
-                    let files: File[] = imageProcessorInput!.getFiles()!;;
+                        let imageProcessorInput: ImageProcessorInput = outer$ResizeImageJPanel.getImageProcessorInput()!;;
 
 
-                    let generatedBufferedImageArray: BufferedImage[] = 
-                        null;;
+                        let files: File[] = imageProcessorInput!.getFiles()!;;
 
 
-                    if(percentAsFloat!.intValue() !=  -1) {
-                        generatedBufferedImageArray= imageUtil!.createBufferedImage2(imageProcessorInput!.getBufferedImageArray(), percentAsFloat, true);
+                        let generatedBufferedImageArray: BufferedImage[] = 
+                            null;;
 
+
+                        if(percentAsFloat!.intValue() !=  -1) {
+                            generatedBufferedImageArray= imageUtil!.createBufferedImage2(imageProcessorInput!.getBufferedImageArray(), percentAsFloat, true);
+
+
+                        }
+
+                        else  if(percent.intValue() !=  -1) {
+                            generatedBufferedImageArray= imageUtil!.createBufferedImageForResize(imageProcessorInput!.getBufferedImageArray(), percent, true);
+
+
+                        }
+
+                        else {
+
+                            let width: Integer = Integer.valueOf(outer$ResizeImageJPanel.jTextField1!.getText() as string)!;;
+
+
+                            let height: Integer = Integer.valueOf(outer$ResizeImageJPanel.jTextField2!.getText() as string)!;;
+
+                            generatedBufferedImageArray= imageUtil!.createBufferedImage3(imageProcessorInput!.getBufferedImageArray(), width, height, true);
+
+
+                        }
+
+
+                        let araster: Raster = generatedBufferedImageArray[0]!.getAlphaRaster()!;;
+
+
+                        if(araster == 
+                            null
+                        ) {
+                            console.log("No Alpha Channel In Result");
+
+
+                        }
+
+                        else {
+                            console.log("Found Alpha Channel In Result");
+
+
+                        }
+
+
+                        let imagePersistanceUtil: ImagePersistanceUtil = ImagePersistanceUtil.getInstance()!;;
+
+
+
+
+
+                        for (
+                            let index: number = 0;index < generatedBufferedImageArray!.length; index++) {
+                            imagePersistanceUtil!.saveWithBatik(FileWrapperUtil.wrapFile(files[index]!), generatedBufferedImageArray[index]!);
+
+                        }
+
+                        outer$ResizeImageJPanel.getParent()!.repaint();
 
                     }
+                    catch (caught: any) {
+                        {
+                            const e = caught;
 
-                    else  if(percent.intValue() !=  -1) {
-                        generatedBufferedImageArray= imageUtil!.createBufferedImageForResize(imageProcessorInput!.getBufferedImageArray(), percent, true);
+                            logUtil!.put(outer$ResizeImageJPanel.commonStrings!.EXCEPTION, this, outer$ResizeImageJPanel.commonStrings!.RUN, e);
 
 
+                        }
                     }
-
-                    else {
-
-                        let width: Integer = Integer.valueOf(outer$ResizeImageJPanel.jTextField1!.getText() as string)!;;
-
-
-                        let height: Integer = Integer.valueOf(outer$ResizeImageJPanel.jTextField2!.getText() as string)!;;
-
-                        generatedBufferedImageArray= imageUtil!.createBufferedImage3(imageProcessorInput!.getBufferedImageArray(), width, height, true);
-
-
-                    }
-
-
-                    let araster: Raster = generatedBufferedImageArray[0]!.getAlphaRaster()!;;
-
-
-                    if(araster == 
-                        null
-                    ) {
-                        console.log("No Alpha Channel In Result");
-
-
-                    }
-
-                    else {
-                        console.log("Found Alpha Channel In Result");
-
-
-                    }
-
-
-                    let imagePersistanceUtil: ImagePersistanceUtil = ImagePersistanceUtil.getInstance()!;;
-
-
-
-
-
-                    for (
-                        let index: number = 0;index < generatedBufferedImageArray!.length; index++) {
-                        imagePersistanceUtil!.saveWithBatik(FileWrapperUtil.wrapFile(files[index]!), generatedBufferedImageArray[index]!);
-
-                    }
-
-                    outer$ResizeImageJPanel.getParent()!.repaint();
 
                 }
-                catch (caught: any) {
-                    {
-                        const e = caught;
 
-                        logUtil!.put(commonStrings!.EXCEPTION, this, commonStrings!.RUN, e);
-
-
-                    }
-                }
-
-            }
-
-        }().start();
+            }())(this).start();
 
     }
 
 
     public update(){
-        new class extends Thread {
+        ((outer$ResizeImageJPanel: ResizeImageJPanel) => new class extends Thread {
 
-            public run(){
+                public run(){
 
-                let logUtil: LogUtil = LogUtil.getInstance()!;;
-
-
-                try { 
-                    let imageProcessorInput: ImageProcessorInput = outer$ResizeImageJPanel.getImageProcessorInput()!;;
+                    let logUtil: LogUtil = LogUtil.getInstance()!;;
 
 
-                    let size: number = imageProcessorInput!.getBufferedImageArray()!.length;;
+                    try { 
+                        let imageProcessorInput: ImageProcessorInput = outer$ResizeImageJPanel.getImageProcessorInput()!;;
 
 
-                    let bufferedImageArray: BufferedImage[] = imageProcessorInput!.getBufferedImageArray()!;;
+                        let size: number = imageProcessorInput!.getBufferedImageArray()!.length;;
 
 
-                    let bufferedImage: BufferedImage;;
+                        let bufferedImageArray: BufferedImage[] = imageProcessorInput!.getBufferedImageArray()!;;
 
 
+                        let bufferedImage: BufferedImage;;
 
 
 
-                    for (
-                        let index: number = 0;index < size; index++) {
-                        bufferedImage= bufferedImageArray[0]!;
 
-                        outer$ResizeImageJPanel.jTextField1!.setText(bufferedImage!.getWidth().toString());
 
-                        outer$ResizeImageJPanel.jTextField2!.setText(bufferedImage!.getHeight().toString());
+                        for (
+                            let index: number = 0;index < size; index++) {
+                            bufferedImage= bufferedImageArray[0]!;
 
-                    }
+                            outer$ResizeImageJPanel.jTextField1!.setText(bufferedImage!.getWidth().toString());
 
-                    outer$ResizeImageJPanel.getParent()!.repaint();
+                            outer$ResizeImageJPanel.jTextField2!.setText(bufferedImage!.getHeight().toString());
 
-                }
-                catch (caught: any) {
-                    {
-                        const e = caught;
+                        }
 
-                        logUtil!.put(commonStrings!.EXCEPTION, this, commonStrings!.RUN, e);
-
+                        outer$ResizeImageJPanel.getParent()!.repaint();
 
                     }
+                    catch (caught: any) {
+                        {
+                            const e = caught;
+
+                            logUtil!.put(outer$ResizeImageJPanel.commonStrings!.EXCEPTION, this, outer$ResizeImageJPanel.commonStrings!.RUN, e);
+
+
+                        }
+                    }
+
                 }
 
-            }
-
-        }().start();
+            }())(this).start();
 
     }
 
 
     public updateFor16Above(){
-        new class extends Thread {
+        ((outer$ResizeImageJPanel: ResizeImageJPanel) => new class extends Thread {
 
-            public run(){
+                public run(){
 
-                let logUtil: LogUtil = LogUtil.getInstance()!;;
-
-
-                try { 
-                    let imageProcessorInput: ImageProcessorInput = outer$ResizeImageJPanel.getImageProcessorInput()!;;
+                    let logUtil: LogUtil = LogUtil.getInstance()!;;
 
 
-                    let size: number = imageProcessorInput!.getBufferedImageArray()!.length;;
+                    try { 
+                        let imageProcessorInput: ImageProcessorInput = outer$ResizeImageJPanel.getImageProcessorInput()!;;
 
 
-                    let bufferedImageArray: BufferedImage[] = imageProcessorInput!.getBufferedImageArray()!;;
+                        let size: number = imageProcessorInput!.getBufferedImageArray()!.length;;
 
 
-                    let bufferedImage: BufferedImage;;
+                        let bufferedImageArray: BufferedImage[] = imageProcessorInput!.getBufferedImageArray()!;;
 
 
+                        let bufferedImage: BufferedImage;;
 
 
 
-                    for (
-                        let index: number = 0;index < size; index++) {
-                        bufferedImage= bufferedImageArray[0]!;
 
-                        outer$ResizeImageJPanel.jTextField1!.setText(bufferedImage!.getWidth() / 16 * 16.toString());
 
-                        outer$ResizeImageJPanel.jTextField2!.setText(bufferedImage!.getHeight() / 16 * 16.toString());
+                        for (
+                            let index: number = 0;index < size; index++) {
+                            bufferedImage= bufferedImageArray[0]!;
 
-                    }
+                            outer$ResizeImageJPanel.jTextField1!.setText(bufferedImage!.getWidth() / 16 * 16.toString());
 
-                    outer$ResizeImageJPanel.getParent()!.repaint();
+                            outer$ResizeImageJPanel.jTextField2!.setText(bufferedImage!.getHeight() / 16 * 16.toString());
 
-                }
-                catch (caught: any) {
-                    {
-                        const e = caught;
+                        }
 
-                        logUtil!.put(commonStrings!.EXCEPTION, this, commonStrings!.RUN, e);
-
+                        outer$ResizeImageJPanel.getParent()!.repaint();
 
                     }
+                    catch (caught: any) {
+                        {
+                            const e = caught;
+
+                            logUtil!.put(outer$ResizeImageJPanel.commonStrings!.EXCEPTION, this, outer$ResizeImageJPanel.commonStrings!.RUN, e);
+
+
+                        }
+                    }
+
                 }
 
-            }
-
-        }().start();
+            }())(this).start();
 
     }
 
 
     public updateFor16Below(){
-        new class extends Thread {
+        ((outer$ResizeImageJPanel: ResizeImageJPanel) => new class extends Thread {
 
-            public run(){
+                public run(){
 
-                let logUtil: LogUtil = LogUtil.getInstance()!;;
-
-
-                try { 
-                    let imageProcessorInput: ImageProcessorInput = outer$ResizeImageJPanel.getImageProcessorInput()!;;
+                    let logUtil: LogUtil = LogUtil.getInstance()!;;
 
 
-                    let size: number = imageProcessorInput!.getBufferedImageArray()!.length;;
+                    try { 
+                        let imageProcessorInput: ImageProcessorInput = outer$ResizeImageJPanel.getImageProcessorInput()!;;
 
 
-                    let bufferedImageArray: BufferedImage[] = imageProcessorInput!.getBufferedImageArray()!;;
+                        let size: number = imageProcessorInput!.getBufferedImageArray()!.length;;
 
 
-                    let bufferedImage: BufferedImage;;
+                        let bufferedImageArray: BufferedImage[] = imageProcessorInput!.getBufferedImageArray()!;;
 
 
+                        let bufferedImage: BufferedImage;;
 
 
 
-                    for (
-                        let index: number = 0;index < size; index++) {
-                        bufferedImage= bufferedImageArray[0]!;
 
-                        outer$ResizeImageJPanel.jTextField1!.setText(((bufferedImage!.getWidth() / 16) + 1) * 16.toString());
 
-                        outer$ResizeImageJPanel.jTextField2!.setText(((bufferedImage!.getHeight() / 16) + 1) * 16.toString());
+                        for (
+                            let index: number = 0;index < size; index++) {
+                            bufferedImage= bufferedImageArray[0]!;
 
-                    }
+                            outer$ResizeImageJPanel.jTextField1!.setText(((bufferedImage!.getWidth() / 16) + 1) * 16.toString());
 
-                    outer$ResizeImageJPanel.getParent()!.repaint();
+                            outer$ResizeImageJPanel.jTextField2!.setText(((bufferedImage!.getHeight() / 16) + 1) * 16.toString());
 
-                }
-                catch (caught: any) {
-                    {
-                        const e = caught;
+                        }
 
-                        logUtil!.put(commonStrings!.EXCEPTION, this, commonStrings!.RUN, e);
-
+                        outer$ResizeImageJPanel.getParent()!.repaint();
 
                     }
+                    catch (caught: any) {
+                        {
+                            const e = caught;
+
+                            logUtil!.put(outer$ResizeImageJPanel.commonStrings!.EXCEPTION, this, outer$ResizeImageJPanel.commonStrings!.RUN, e);
+
+
+                        }
+                    }
+
                 }
 
-            }
-
-        }().start();
+            }())(this).start();
 
     }
 
@@ -484,14 +484,14 @@ export class ResizeImageJPanel extends JPanel implements ImageProcessorInputComp
 
         this.aboveJButton!.setText("Process");
 
-        this.aboveJButton!.addActionListener(new class extends ActionListener {
+        this.aboveJButton!.addActionListener(((outer$ResizeImageJPanel: ResizeImageJPanel) => new class extends ActionListener {
 
-                public actionPerformed(evt: ActionEvent){
-                    aboveJButtonActionPerformed(evt);
+                    public actionPerformed(evt: ActionEvent){
+                        outer$ResizeImageJPanel.aboveJButtonActionPerformed(evt);
 
-                }
+                    }
 
-            }());
+                }())(this));
 
         this.jLabel2!.setText("Width:");
 
@@ -499,14 +499,14 @@ export class ResizeImageJPanel extends JPanel implements ImageProcessorInputComp
 
         this.updateJButton!.setText("Update");
 
-        this.updateJButton!.addActionListener(new class extends ActionListener {
+        this.updateJButton!.addActionListener(((outer$ResizeImageJPanel: ResizeImageJPanel) => new class extends ActionListener {
 
-                public actionPerformed(evt: ActionEvent){
-                    updateJButtonActionPerformed(evt);
+                    public actionPerformed(evt: ActionEvent){
+                        outer$ResizeImageJPanel.updateJButtonActionPerformed(evt);
 
-                }
+                    }
 
-            }());
+                }())(this));
 
         this.floatPercentJTextField!.setText("-1.000000");
 
@@ -514,25 +514,25 @@ export class ResizeImageJPanel extends JPanel implements ImageProcessorInputComp
 
         this.adjustFor16AboveJButton!.setText("Adjust for 16 Above");
 
-        this.adjustFor16AboveJButton!.addActionListener(new class extends ActionListener {
+        this.adjustFor16AboveJButton!.addActionListener(((outer$ResizeImageJPanel: ResizeImageJPanel) => new class extends ActionListener {
 
-                public actionPerformed(evt: ActionEvent){
-                    adjustFor16AboveJButtonActionPerformed(evt);
+                    public actionPerformed(evt: ActionEvent){
+                        outer$ResizeImageJPanel.adjustFor16AboveJButtonActionPerformed(evt);
 
-                }
+                    }
 
-            }());
+                }())(this));
 
         this.adjustFor16BelowJButton!.setText("Adjust for 16 Below");
 
-        this.adjustFor16BelowJButton!.addActionListener(new class extends ActionListener {
+        this.adjustFor16BelowJButton!.addActionListener(((outer$ResizeImageJPanel: ResizeImageJPanel) => new class extends ActionListener {
 
-                public actionPerformed(evt: ActionEvent){
-                    adjustFor16BelowJButtonActionPerformed(evt);
+                    public actionPerformed(evt: ActionEvent){
+                        outer$ResizeImageJPanel.adjustFor16BelowJButtonActionPerformed(evt);
 
-                }
+                    }
 
-            }());
+                }())(this));
 
 
         let layout: GroupLayout = new GroupLayout(this);;
@@ -570,27 +570,27 @@ export class ResizeImageJPanel extends JPanel implements ImageProcessorInputComp
     }
 
 
-    private aboveJButton: JButton;
+    aboveJButton: JButton;
 
-    private adjustFor16AboveJButton: JButton;
+    adjustFor16AboveJButton: JButton;
 
-    private adjustFor16BelowJButton: JButton;
+    adjustFor16BelowJButton: JButton;
 
-    private floatPercentJTextField: JTextField;
+    floatPercentJTextField: JTextField;
 
-    private jComboBox1: JComboBox<string>;
+    jComboBox1: JComboBox<string>;
 
-    private jLabel1: JLabel;
+    jLabel1: JLabel;
 
-    private jLabel2: JLabel;
+    jLabel2: JLabel;
 
-    private jLabel3: JLabel;
+    jLabel3: JLabel;
 
-    private jTextField1: JTextField;
+    jTextField1: JTextField;
 
-    private jTextField2: JTextField;
+    jTextField2: JTextField;
 
-    private updateJButton: JButton;
+    updateJButton: JButton;
 
 }
 

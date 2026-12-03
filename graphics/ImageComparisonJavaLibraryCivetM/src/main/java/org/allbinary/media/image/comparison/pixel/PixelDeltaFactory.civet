@@ -80,10 +80,10 @@ export class PixelDeltaFactory
     extends Object {
 
 
-    private static cacheInterface: AutomaticCacheInterface = 
+    static cacheInterface: AutomaticCacheInterface = 
         null;
 
-    private static initResult: number = PixelDeltaFactory.init();
+    static initResult: number = PixelDeltaFactory.init();
     private static init(): number { 
 
 
@@ -102,7 +102,7 @@ export class PixelDeltaFactory
         try {
             logUtil!.putF(commonStrings!.START, instance, STATIC_BLOCK);
 
-            PixelDeltaFactory.cacheInterface= CacheInterfaceFactory.getInstance(CacheTypeFactory.getInstance()!.CACHE, CachePolicyFactory.getInstance()!.THIRTY_MINUTES_TEN_THOUSAND_MAX) as AutomaticCacheInterface;
+            PixelDeltaFactory.cacheInterface= CacheInterfaceFactory.getInstance(CacheTypeFactory.getInstance()!.CACHE, CachePolicyFactory.getInstance()!.THIRTY_MINUTES_TEN_THOUSAND_MAX) as unknown as AutomaticCacheInterface;
 
             logUtil!.putF(commonStrings!.END, instance, STATIC_BLOCK);
 
@@ -132,7 +132,7 @@ export class PixelDeltaFactory
         let colorDelta: ColorDelta = ColorDeltaFactory.getInstance(rgb1, rgb2)!;;
 
 
-        let pixelDelta: PixelDelta = PixelDeltaFactory.cacheInterface!.get(PixelDelta.getKey(point, colorDelta)) as PixelDelta;;
+        let pixelDelta: PixelDelta = PixelDeltaFactory.cacheInterface!.get(PixelDelta.getKey(point, colorDelta)) as unknown as PixelDelta;;
 
 
         if(pixelDelta == 

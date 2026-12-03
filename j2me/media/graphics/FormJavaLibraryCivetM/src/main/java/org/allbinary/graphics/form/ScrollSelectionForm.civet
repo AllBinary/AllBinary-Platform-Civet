@@ -178,7 +178,7 @@ export class ScrollSelectionForm extends PaintableForm {
     }
 
 
-    private static NULL_SCROLL_SELECTION_FORM: any = NullUtil.getInstance()!.NULL_OBJECT;
+    static NULL_SCROLL_SELECTION_FORM: any = NullUtil.getInstance()!.NULL_OBJECT;
 
     public static getNullScrollSelectionForm(): ScrollSelectionForm{
 
@@ -192,12 +192,12 @@ export class ScrollSelectionForm extends PaintableForm {
 
 
         //if statement needs to be on the same line and ternary does not work the same way.
-        return ScrollSelectionForm.NULL_SCROLL_SELECTION_FORM as ScrollSelectionForm;
+        return ScrollSelectionForm.NULL_SCROLL_SELECTION_FORM as unknown as ScrollSelectionForm;
 
     }
 
 
-    private static NULL_SCROLL_SELECTION_HORIZONTAL_FORM: any = NullUtil.getInstance()!.NULL_OBJECT;
+    static NULL_SCROLL_SELECTION_HORIZONTAL_FORM: any = NullUtil.getInstance()!.NULL_OBJECT;
 
     public static getNullScrollSelectionFormHorizontal(): ScrollSelectionForm{
 
@@ -211,32 +211,32 @@ export class ScrollSelectionForm extends PaintableForm {
 
 
         //if statement needs to be on the same line and ternary does not work the same way.
-        return ScrollSelectionForm.NULL_SCROLL_SELECTION_HORIZONTAL_FORM as ScrollSelectionForm;
+        return ScrollSelectionForm.NULL_SCROLL_SELECTION_HORIZONTAL_FORM as unknown as ScrollSelectionForm;
 
     }
 
 
-    private static readonly INSIDE_FORM: string = " inside form";
+    static readonly INSIDE_FORM: string = " inside form";
 
-    private static readonly IS_IN_FORM: string = "isInForm";
+    static readonly IS_IN_FORM: string = "isInForm";
 
-    private static readonly GET_SELECTED_INDEX: string = "getSelectedIndexForPoint";
+    static readonly GET_SELECTED_INDEX: string = "getSelectedIndexForPoint";
 
-    private readonly rectangleCollisionUtil: RectangleCollisionUtil = RectangleCollisionUtil.getInstance()!;
+    readonly rectangleCollisionUtil: RectangleCollisionUtil = RectangleCollisionUtil.getInstance()!;
 
     readonly border: number;
 
     readonly halfBorder: number;
 
-    private buttonBasicColor: BasicColor;
+    buttonBasicColor: BasicColor;
 
     scrollSelectionFormFormTypeItemIndexPaintable: ItemIndexPaintable = ItemIndexPaintable.getInstance()!;
 
-    private formTypeItemIndexDx: ItemIndexDx = ItemIndexDx.getInstance()!;
+    formTypeItemIndexDx: ItemIndexDx = ItemIndexDx.getInstance()!;
 
     paintable: ItemPaintable = ItemPaintableFactory.getInstance()!;
 
-    private readonly adjustedExtraBorder: number;
+    readonly adjustedExtraBorder: number;
 
     public constructor(title: string, items: ABCustomItem[], formPaintableFactory: ItemPaintableFactory, border: number, adjustedExtraBorder: number, backgroundBasicColor: BasicColor, foregroundBasicColor: BasicColor){
         super(title, items, backgroundBasicColor, foregroundBasicColor);
@@ -427,7 +427,7 @@ export class ScrollSelectionForm extends PaintableForm {
 
         for (
             let index: number = 0;index < size; index++) {
-            nextItem= this.get(index) as ABCustomItem;
+            nextItem= this.get(index) as unknown as ABCustomItem;
 
 
             if(nextItem == item) {

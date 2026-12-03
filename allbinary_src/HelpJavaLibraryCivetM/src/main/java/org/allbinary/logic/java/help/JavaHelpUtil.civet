@@ -90,7 +90,7 @@ export class JavaHelpUtil
     extends Object {
 
 
-    private static readonly instance: JavaHelpUtil = new JavaHelpUtil();
+    static readonly instance: JavaHelpUtil = new JavaHelpUtil();
 
     public static getInstance(): JavaHelpUtil{
 
@@ -123,11 +123,11 @@ export class JavaHelpUtil
 
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
 
-    private readonly point: Point = new Point(0, 0);
+    readonly point: Point = new Point(0, 0);
 
-    private readonly dimension: Dimension = new Dimension(640, 480);
+    readonly dimension: Dimension = new Dimension(640, 480);
 
-    private contextSensitiveHelpActionEvent: ActionEvent = new ActionEvent(new JLabel(), ActionEvent.ACTION_FIRST, 
+    contextSensitiveHelpActionEvent: ActionEvent = new ActionEvent(new JLabel(), ActionEvent.ACTION_FIRST, 
         null);
 
     readonly commonStrings: CommonStrings = CommonStrings.getInstance()!;
@@ -165,7 +165,7 @@ export class JavaHelpUtil
             {
                 const e = caught;
 
-                this.logUtil!.put(this.commonStrings!.EXCEPTION, getInstance(), "set", e);
+                this.logUtil!.put(this.commonStrings!.EXCEPTION, JavaHelpUtil.getInstance(), "set", e);
 
 
 
@@ -194,7 +194,7 @@ export class JavaHelpUtil
             {
                 const e = caught;
 
-                this.logUtil!.put(this.commonStrings!.EXCEPTION, getInstance(), "set", e);
+                this.logUtil!.put(this.commonStrings!.EXCEPTION, JavaHelpUtil.getInstance(), "set", e);
 
 
 
@@ -220,14 +220,14 @@ export class JavaHelpUtil
 
             new CSH.DisplayHelpFromSource(helpBroker).actionPerformed(this.contextSensitiveHelpActionEvent);
 
-            this.logUtil!.putF("CSH Action", getInstance(), "show");
+            this.logUtil!.putF("CSH Action", JavaHelpUtil.getInstance(), "show");
 
         }
         catch (caught: any) {
             {
                 const e = caught;
 
-                this.logUtil!.put(this.commonStrings!.EXCEPTION, getInstance(), "show", e);
+                this.logUtil!.put(this.commonStrings!.EXCEPTION, JavaHelpUtil.getInstance(), "show", e);
 
 
             }

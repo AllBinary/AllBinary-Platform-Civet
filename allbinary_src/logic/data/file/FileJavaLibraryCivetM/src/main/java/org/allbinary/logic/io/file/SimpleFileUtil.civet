@@ -98,7 +98,7 @@ export class SimpleFileUtil
     extends Object {
 
 
-    private static readonly instance: SimpleFileUtil = new SimpleFileUtil();
+    static readonly instance: SimpleFileUtil = new SimpleFileUtil();
 
     public static getInstance(): SimpleFileUtil{
 
@@ -146,11 +146,11 @@ export class SimpleFileUtil
 
     public readonly NULL_READER: Reader = SimpleFileUtil.nullReader()!;
 
-    private readonly commonStrings: CommonStrings = CommonStrings.getInstance()!;
+    readonly commonStrings: CommonStrings = CommonStrings.getInstance()!;
 
-    private readonly nullUtil: NullUtil = NullUtil.getInstance()!;
+    readonly nullUtil: NullUtil = NullUtil.getInstance()!;
 
-    private readonly streamUtil: StreamUtil = StreamUtil.getInstance()!;
+    readonly streamUtil: StreamUtil = StreamUtil.getInstance()!;
 
     public loadFileAsList(inputStream: InputStream, max: number, byteArray1: number[]): BasicArrayList{
 

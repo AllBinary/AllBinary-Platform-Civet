@@ -104,7 +104,7 @@ export class OpenGLUtil
     extends Object {
 
 
-    private static readonly instance: OpenGLUtil = new OpenGLUtil();
+    static readonly instance: OpenGLUtil = new OpenGLUtil();
 
     public static getInstance(): OpenGLUtil{
 
@@ -118,25 +118,25 @@ export class OpenGLUtil
 
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
 
-    private readonly commonStrings: CommonStrings = CommonStrings.getInstance()!;
+    readonly commonStrings: CommonStrings = CommonStrings.getInstance()!;
 
-    private readonly renderStrings: RendererStrings = RendererStrings.getInstance()!;
+    readonly renderStrings: RendererStrings = RendererStrings.getInstance()!;
 
     readonly canvasStrings: CanvasStrings = CanvasStrings.getInstance()!;
 
     readonly displayInfoSingleton: DisplayInfoSingleton = DisplayInfoSingleton.getInstance()!;
 
-    private readonly preResourceImageUtil: PreResourceImageUtil = PreResourceImageUtil.getInstance()!;
+    readonly preResourceImageUtil: PreResourceImageUtil = PreResourceImageUtil.getInstance()!;
 
-    private readonly lockObject: SynchObject = new SynchObject();
+    readonly lockObject: SynchObject = new SynchObject();
 
-    private readonly anyType: SynchObject = new SynchObject();
+    readonly anyType: SynchObject = new SynchObject();
 
-    private readonly list: BasicArrayList = new BasicArrayListD();
+    readonly list: BasicArrayList = new BasicArrayListD();
 
     public readonly runnableList: BasicArrayList = new BasicArrayListD();
 
-    private created: boolean = false;
+    created: boolean = false;
     onSurfaceCreated(...args: any[]): any {
 
 
@@ -192,7 +192,7 @@ export class OpenGLUtil
     }
 
 
-    private surfaceCreatedAndInitialized: boolean = false;
+    surfaceCreatedAndInitialized: boolean = false;
 
     //@Throws(Exception.constructor)
 
@@ -213,7 +213,7 @@ export class OpenGLUtil
 
         progressCanvas!.update(graphics);
 
-        (OpenGLImageCacheFactory.getInstance() as OpenGLImageCache).update(gl);
+        (OpenGLImageCacheFactory.getInstance() as unknown as OpenGLImageCache).update(gl);
 
         this.processRunnables();
 
@@ -314,7 +314,7 @@ export class OpenGLUtil
 
         for (
             let index: number = 0;index < size; index++) {
-            runnable= this.runnableList!.get(index) as Runnable;
+            runnable= this.runnableList!.get(index) as unknown as Runnable;
 
             runnable.run();
 
@@ -342,7 +342,7 @@ export class OpenGLUtil
 
         for (
             let index2: number = 0;index2 < size; index2++) {
-            image= this.list.get(index2) as OpenGLESImage;
+            image= this.list.get(index2) as unknown as OpenGLESImage;
 
             image.set(gl);
 

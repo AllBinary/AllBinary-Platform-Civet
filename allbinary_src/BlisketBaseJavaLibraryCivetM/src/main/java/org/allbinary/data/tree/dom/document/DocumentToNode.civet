@@ -53,17 +53,17 @@ export class DocumentToNode
     extends Object {
 
 
-    private static readonly XMLROOT: string = "<?xml version=\"1.0\" encoding=\"UTF-8\"?>";
+    static readonly XMLROOT: string = "<?xml version=\"1.0\" encoding=\"UTF-8\"?>";
 
-    private static readonly XMLROOTSTART: string = "<?xml";
+    static readonly XMLROOTSTART: string = "<?xml";
 
-    private static readonly XMLROOTEND: string = "?>";
+    static readonly XMLROOTEND: string = "?>";
 
-    private static readonly XMLJSPROOTSTART: string = "<jsp:root";
+    static readonly XMLJSPROOTSTART: string = "<jsp:root";
 
-    private static readonly XMLEND: string = ">";
+    static readonly XMLEND: string = ">";
 
-    private static readonly XMLJSPROOTENDSTART: string = "</jsp:root";
+    static readonly XMLJSPROOTENDSTART: string = "</jsp:root";
 
     //@Throws(Exception.constructor)
 
@@ -73,7 +73,7 @@ export class DocumentToNode
         documentString= DocumentToNode.remove(documentString, DocumentToNode.XMLJSPROOTENDSTART, DocumentToNode.XMLEND);
 
 
-        let replaceXmlRoot: Replace = new Replace(XMLROOT, StringUtil.getInstance()!.EMPTY_STRING);;
+        let replaceXmlRoot: Replace = new Replace(DocumentToNode.XMLROOT, StringUtil.getInstance()!.EMPTY_STRING);;
 
 
 
@@ -89,7 +89,7 @@ export class DocumentToNode
 
 
         //if statement needs to be on the same line and ternary does not work the same way.
-        return DocumentToNode.remove(documentString, XMLROOTSTART, XMLROOTEND);;
+        return DocumentToNode.remove(documentString, DocumentToNode.XMLROOTSTART, DocumentToNode.XMLROOTEND);;
 
     }
 

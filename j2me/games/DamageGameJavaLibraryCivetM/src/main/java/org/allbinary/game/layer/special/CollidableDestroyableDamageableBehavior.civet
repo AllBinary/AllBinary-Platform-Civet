@@ -97,10 +97,10 @@ export class CollidableDestroyableDamageableBehavior extends CollidableBaseBehav
 
     public collide(ownerLayer: CollidableCompositeLayer, collidableInterfaceCompositeInterface: CollidableCompositeLayer){
 
-        let ownerCollidableDestroyableDamageableLayer: CollidableDestroyableDamageableLayer = ownerLayer as CollidableDestroyableDamageableLayer;;
+        let ownerCollidableDestroyableDamageableLayer: CollidableDestroyableDamageableLayer = ownerLayer as unknown as CollidableDestroyableDamageableLayer;;
 
 
-        let collidableDestroyableDamageableLayer: CollidableDestroyableDamageableLayer = collidableInterfaceCompositeInterface as CollidableDestroyableDamageableLayer;;
+        let collidableDestroyableDamageableLayer: CollidableDestroyableDamageableLayer = collidableInterfaceCompositeInterface as unknown as CollidableDestroyableDamageableLayer;;
 
         ownerCollidableDestroyableDamageableLayer!.damage(collidableDestroyableDamageableLayer!.getDamage(0), 0);
 

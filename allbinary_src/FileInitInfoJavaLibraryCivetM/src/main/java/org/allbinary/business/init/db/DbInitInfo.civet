@@ -103,19 +103,19 @@ import { DbConnectionInfo } from './DbConnectionInfo.js';
 export class DbInitInfo extends DbConnectionInfo {
 
 
-    private readonly commonStrings: CommonStrings = CommonStrings.getInstance()!;
+    readonly commonStrings: CommonStrings = CommonStrings.getInstance()!;
 
-    private readonly directory: Directory = Directory.getInstance()!;
+    readonly directory: Directory = Directory.getInstance()!;
 
-    private readonly httpData: HttpData = HttpData.getInstance()!;
+    readonly httpData: HttpData = HttpData.getInstance()!;
 
-    private readonly GET_URL: string = "getUrl";
+    readonly GET_URL: string = "getUrl";
 
-    private readonly PACKAGE: string = FREEBLISKET_PATH_GLOBALS.getInstance()!.DBINITPATH;
+    readonly PACKAGE: string = FREEBLISKET_PATH_GLOBALS.getInstance()!.DBINITPATH;
 
-    private initFileName: string;
+    initFileName: string;
 
-    private hasRead: boolean = false;
+    hasRead: boolean = false;
 
     public constructor(initFileName: string, read: boolean){
         super();

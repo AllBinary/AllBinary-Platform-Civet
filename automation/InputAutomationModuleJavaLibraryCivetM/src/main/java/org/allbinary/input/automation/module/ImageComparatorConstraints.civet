@@ -81,11 +81,11 @@ export class ImageComparatorConstraints
 
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
 
-    private avoidVector: BasicArrayList;
+    avoidVector: BasicArrayList;
 
-    private maxNonMatchingPixelDeltas: number= 0;
+    maxNonMatchingPixelDeltas: number= 0;
 
-    private doImageComparisonEveryNthFrame: number;
+    doImageComparisonEveryNthFrame: number;
 
     public constructor(doImageComparisonEveryNthFrame: number){
 
@@ -145,7 +145,7 @@ export class ImageComparatorConstraints
         for (
             let index: number = 0;index < size; index++) {
 
-            let avoidRectangle: Rectangle = avoidVector!.get(index) as Rectangle;;
+            let avoidRectangle: Rectangle = avoidVector!.get(index) as unknown as Rectangle;;
 
 
             if(RectangleCollisionUtil.isCollision(avoidRectangle, rectangle)) {
@@ -182,7 +182,7 @@ export class ImageComparatorConstraints
         for (
             let index: number = 0;index < size; index++) {
 
-            let avoidRectangle: Rectangle = avoidVector!.get(index) as Rectangle;;
+            let avoidRectangle: Rectangle = avoidVector!.get(index) as unknown as Rectangle;;
 
 
             if(RectangleCollisionUtil.isCollision(avoidRectangle, point)) {
@@ -282,7 +282,7 @@ export class ImageComparatorConstraints
         for (
             let index: number = 0;index < size; index++) {
 
-            let avoidRectangle: Rectangle = avoidVector!.get(index) as Rectangle;;
+            let avoidRectangle: Rectangle = avoidVector!.get(index) as unknown as Rectangle;;
 
             this.logUtil!.putF("Avoid Rectangle: " + avoidRectangle, this, "log");
 

@@ -56,7 +56,7 @@ import { BuildingEventListenerInterface } from './BuildingEventListenerInterface
 export class LocalPlayerBuildingEventHandler extends BasicEventHandler {
 
 
-    private static eventHandler: LocalPlayerBuildingEventHandler = new LocalPlayerBuildingEventHandler();
+    static eventHandler: LocalPlayerBuildingEventHandler = new LocalPlayerBuildingEventHandler();
 
     public static getInstance(): LocalPlayerBuildingEventHandler{
 
@@ -78,9 +78,9 @@ export class LocalPlayerBuildingEventHandler extends BasicEventHandler {
 
     process(eventObject: AllBinaryEventObject, eventListenerInterface: EventListenerInterface){
 
-        let buildingEventListenerInterface: BuildingEventListenerInterface = (eventListenerInterface as BuildingEventListenerInterface);;
+        let buildingEventListenerInterface: BuildingEventListenerInterface = (eventListenerInterface as unknown as BuildingEventListenerInterface);;
 
-        buildingEventListenerInterface!.onBuildingEvent(eventObject as RTSLayerEvent);
+        buildingEventListenerInterface!.onBuildingEvent(eventObject as unknown as RTSLayerEvent);
 
     }
 

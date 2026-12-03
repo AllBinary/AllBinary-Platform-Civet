@@ -106,29 +106,48 @@ import { StreetAddressesEntityInterface } from './StreetAddressesEntityInterface
 export class StreetAddressesEntity extends AbSqlBean implements StreetAddressesEntityInterface {
 
 
-    readonly logUtil: LogUtil = LogUtil.getInstance()!;
+    logUtil: LogUtil = LogUtil.getInstance()!;
 
-    private userName: string;
+    userName: string;
 
-    public constructor(){
-        super(new UserDbInitInfo());
+    public constructor(...args: any[]) {
+        super(...((function superArguments$(args: any[]): any[] {
+                        if(args.length === 0) {
+                            return Array.of<any>(new UserDbInitInfo());
+                        }
+                        else if(args.length === 1) {
+                            const userName = args[0];
+                            return Array.of<any>(new UserDbInitInfo());
+                        }
+
+                        return [];
+                })(args) as [any]));
+        if(args.length === 0) {
+            this.constructor$StreetAddressesEntity$0();
+        }
+        else if(args.length === 1) {
+            this.constructor$StreetAddressesEntity$1(args[0]);
+        }
+
+    }
+
+    private constructor$StreetAddressesEntity$0(): void {
 
 
         //For kotlin this is before the body of the constructor.
 
+
     }
 
-
-    public constructor(userName: string){
-        super(new UserDbInitInfo());
+    private constructor$StreetAddressesEntity$1(userName: string): void {
 
 
         //For kotlin this is before the body of the constructor.
 
         this.userName= userName;
 
-    }
 
+    }
 
     public remove(index: Integer){
 
@@ -214,7 +233,7 @@ export class StreetAddressesEntity extends AbSqlBean implements StreetAddressesE
 
             super.insert(values);
 
-            this.setDefault(getLastId());
+            this.setDefault(this.getLastId());
 
 
             if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLLOGGING)) {
@@ -325,7 +344,7 @@ export class StreetAddressesEntity extends AbSqlBean implements StreetAddressesE
             for (
                 let index: number = 0;index < size; index++) {
 
-                let addressHashMap: HashMap<any, any> = addressList!.get(index) as HashMap<any, any>;;
+                let addressHashMap: HashMap<any, any> = addressList!.get(index) as unknown as HashMap<any, any>;;
 
 
                 let streetAddress: StreetAddress = new StreetAddress(addressHashMap);;

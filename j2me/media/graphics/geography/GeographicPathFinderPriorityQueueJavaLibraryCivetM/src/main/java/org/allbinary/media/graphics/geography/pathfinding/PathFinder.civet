@@ -111,17 +111,17 @@ export class PathFinder extends GeographicPathFinderBase {
 
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
 
-    private readonly basicArrayListUtil: BasicArrayListUtil = BasicArrayListUtil.getInstance()!;
+    readonly basicArrayListUtil: BasicArrayListUtil = BasicArrayListUtil.getInstance()!;
 
-    private readonly mathUtil: MathUtil = MathUtil.getInstance()!;
+    readonly mathUtil: MathUtil = MathUtil.getInstance()!;
 
-    private readonly openPriorityQueue: ABPriorityQueue<PathFindingNodeCost> = new ABPriorityQueue<PathFindingNodeCost>();
+    readonly openPriorityQueue: ABPriorityQueue<PathFindingNodeCost> = new ABPriorityQueue<PathFindingNodeCost>();
 
-    private readonly closedSet: ABHashSet<PathFindingNodeCost> = new ABHashSet<PathFindingNodeCost>();
+    readonly closedSet: ABHashSet<PathFindingNodeCost> = new ABHashSet<PathFindingNodeCost>();
 
-    private geographicMapInterface: any = NullUtil.getInstance()!.NULL_OBJECT;
+    geographicMapInterface: any = NullUtil.getInstance()!.NULL_OBJECT;
 
-    private costArray: PathFindingNodeCost[][] = PathFindingNodeCost.NULL_PATH_FINDING_NODE_COST_ARRAY_ARRAY;
+    costArray: PathFindingNodeCost[][] = PathFindingNodeCost.NULL_PATH_FINDING_NODE_COST_ARRAY_ARRAY;
 
     //@Throws(Exception.constructor)
 
@@ -161,7 +161,7 @@ export class PathFinder extends GeographicPathFinderBase {
                 let geographicMapCellType: GeographicMapCellType = geographicMapInterface!.getCellTypeAt(basicGeographicMapCellPositionFactory!.getAt(column, row))!;;
 
 
-                let raceTrackGeographicMapCellType: RaceTrackGeographicMapCellType = geographicMapCellType as RaceTrackGeographicMapCellType;;
+                let raceTrackGeographicMapCellType: RaceTrackGeographicMapCellType = geographicMapCellType as unknown as RaceTrackGeographicMapCellType;;
 
                 node= new PathFindingNodeCost(NullUtil.getInstance()!.NULL_OBJECT, basicGeographicMapCellPositionFactory!.getAt(column, row), new PathFindingNodeCostInfo(raceTrackGeographicMapCellType!.getTravelCost(),  -1));
 
@@ -180,7 +180,7 @@ export class PathFinder extends GeographicPathFinderBase {
 
 
             //if statement needs to be on the same line and ternary does not work the same way.
-            return this.search(startPathFindingNodeList!.get(0) as PathFindingNode, endPathFindingNodeList!.get(0) as PathFindingNode);;
+            return this.search(startPathFindingNodeList!.get(0) as unknown as PathFindingNode, endPathFindingNodeList!.get(0) as unknown as PathFindingNode);;
 
         }
         catch (caught: any) {
@@ -216,7 +216,7 @@ export class PathFinder extends GeographicPathFinderBase {
         }
 
         else  if(multipassState!.step == 1) {
-            this.searchStart(startPathFindingNodeList!.get(0) as PathFindingNode, endPathFindingNodeList!.get(0) as PathFindingNode, multipassState);
+            this.searchStart(startPathFindingNodeList!.get(0) as unknown as PathFindingNode, endPathFindingNodeList!.get(0) as unknown as PathFindingNode, multipassState);
 
 
         }
@@ -226,7 +226,7 @@ export class PathFinder extends GeographicPathFinderBase {
 
 
             //if statement needs to be on the same line and ternary does not work the same way.
-            return this.searchN(startPathFindingNodeList!.get(0) as PathFindingNode, endPathFindingNodeList!.get(0) as PathFindingNode, multipassState);;
+            return this.searchN(startPathFindingNodeList!.get(0) as unknown as PathFindingNode, endPathFindingNodeList!.get(0) as unknown as PathFindingNode, multipassState);;
 
 
         }
@@ -360,7 +360,7 @@ export class PathFinder extends GeographicPathFinderBase {
         this.openPriorityQueue!.add(startNode);
 
 
-        let geographicMapInterface: BasicGeographicMap = this.geographicMapInterface as BasicGeographicMap;;
+        let geographicMapInterface: BasicGeographicMap = this.geographicMapInterface as unknown as BasicGeographicMap;;
 
 
         let basicGeographicMapCellPositionFactory: BasicGeographicMapCellPositionFactory = geographicMapInterface!.getGeographicMapCellPositionFactory()!;;
@@ -529,7 +529,7 @@ export class PathFinder extends GeographicPathFinderBase {
 
     public findPathEnd(start: GeographicMapCellPosition, target: GeographicMapCellPosition, multipassState: MultipassState): BasicArrayList{
 
-        let geographicMapInterface: BasicGeographicMap = this.geographicMapInterface as BasicGeographicMap;;
+        let geographicMapInterface: BasicGeographicMap = this.geographicMapInterface as unknown as BasicGeographicMap;;
 
 
         let basicGeographicMapCellPositionFactory: BasicGeographicMapCellPositionFactory = geographicMapInterface!.getGeographicMapCellPositionFactory()!;;
@@ -659,7 +659,7 @@ export class PathFinder extends GeographicPathFinderBase {
         while(current.parent != NullUtil.getInstance()!.NULL_OBJECT) {
             path.add(current.geographicMapCellPosition);
 
-            current= current.parent as PathFindingNodeCost;
+            current= current.parent as unknown as PathFindingNodeCost;
 
         }
 

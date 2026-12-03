@@ -60,9 +60,9 @@ export class BasicPaymentTypeUtil
     extends Object {
 
 
-    private static readonly instance: BasicPaymentTypeUtil = new BasicPaymentTypeUtil();
+    static readonly instance: BasicPaymentTypeUtil = new BasicPaymentTypeUtil();
 
-    private static initResult: number = BasicPaymentTypeUtil.init();
+    static initResult: number = BasicPaymentTypeUtil.init();
     private static init(): number { 
 
 
@@ -86,7 +86,7 @@ export class BasicPaymentTypeUtil
     }
 
 
-    private paymentTypeVector: BasicArrayList = new BasicArrayListD();
+    paymentTypeVector: BasicArrayList = new BasicArrayListD();
 
     public add(paymentType: BasicPaymentType){
         this.paymentTypeVector!.add(paymentType);
@@ -107,7 +107,7 @@ export class BasicPaymentTypeUtil
         for (
             let i: number = 0;i < size; i++) {
 
-            let paymentType: BasicPaymentType = this.paymentTypeVector!.get(i) as BasicPaymentType;;
+            let paymentType: BasicPaymentType = this.paymentTypeVector!.get(i) as unknown as BasicPaymentType;;
 
 
             if(paymentType!.getName()!.compareTo(paymentTypeString) == 0) {
@@ -154,7 +154,7 @@ export class BasicPaymentTypeUtil
         for (
             let i: number = 0;i < size; i++) {
 
-            let paymentType: BasicPaymentType = this.paymentTypeVector!.get(i) as BasicPaymentType;;
+            let paymentType: BasicPaymentType = this.paymentTypeVector!.get(i) as unknown as BasicPaymentType;;
 
 
             if(!a_PaymentTypeVector!.contains(paymentType))

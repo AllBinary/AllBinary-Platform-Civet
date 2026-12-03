@@ -89,7 +89,7 @@ export class GameFeatureUtil
     extends Object {
 
 
-    private static readonly instance: GameFeatureUtil = new GameFeatureUtil();
+    static readonly instance: GameFeatureUtil = new GameFeatureUtil();
 
     public static getInstance(): GameFeatureUtil{
 
@@ -103,9 +103,9 @@ export class GameFeatureUtil
 
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
 
-    private readonly tsUtil: TsUtil = TsUtil.getInstance()!;
+    readonly tsUtil: TsUtil = TsUtil.getInstance()!;
 
-    private readonly enumerationUtil: EnumerationUtil = EnumerationUtil.getInstance()!;
+    readonly enumerationUtil: EnumerationUtil = EnumerationUtil.getInstance()!;
 
     public readonly ON_GAME_FEATURE_CHANGE: string = "onGameFeatureChange";
 
@@ -392,7 +392,7 @@ export class GameFeatureUtil
             let index: number = 0;index < size; index++) {
             anyType= objectArray[index]!;
 
-            basicArrayList= hashtable.get(anyType) as BasicArrayList;
+            basicArrayList= hashtable.get(anyType) as unknown as BasicArrayList;
 
             this.updateExclusiveList(gameFeature, basicArrayList);
 
@@ -423,13 +423,13 @@ export class GameFeatureUtil
                 let index: number = 0;index < size; index++) {
 
                 if(addIndex != index) {
-                    features.remove(list.objectArray[index]! as Feature);
+                    features.remove(list.objectArray[index]! as unknown as Feature);
 
 
                 }
 
                 else {
-                    features.add(list.objectArray[index]! as Feature);
+                    features.add(list.objectArray[index]! as unknown as Feature);
 
 
                 }

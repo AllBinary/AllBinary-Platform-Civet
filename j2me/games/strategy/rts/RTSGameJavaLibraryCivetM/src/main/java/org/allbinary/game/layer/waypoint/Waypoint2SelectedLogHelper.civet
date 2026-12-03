@@ -79,7 +79,7 @@ import { Waypoint2LogHelper } from './Waypoint2LogHelper.js';
 export class Waypoint2SelectedLogHelper extends Waypoint2LogHelper {
 
 
-    private static readonly instanceC: Waypoint2SelectedLogHelper = new Waypoint2SelectedLogHelper();
+    static readonly instanceC: Waypoint2SelectedLogHelper = new Waypoint2SelectedLogHelper();
 
     public static getInstance(): Waypoint2LogHelper{
 
@@ -93,27 +93,27 @@ export class Waypoint2SelectedLogHelper extends Waypoint2LogHelper {
 
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
 
-    private readonly commonSeps: CommonSeps = CommonSeps.getInstance()!;
+    readonly commonSeps: CommonSeps = CommonSeps.getInstance()!;
 
-    private readonly positionStrings: PositionStrings = PositionStrings.getInstance()!;
+    readonly positionStrings: PositionStrings = PositionStrings.getInstance()!;
 
-    private readonly stringUtil: StringUtil = StringUtil.getInstance()!;
+    readonly stringUtil: StringUtil = StringUtil.getInstance()!;
 
-    private readonly ENEMY_POSSIBLE_TARGET: string = " Enemy Possible Target: ";
+    readonly ENEMY_POSSIBLE_TARGET: string = " Enemy Possible Target: ";
 
-    private readonly CLOSE_RANGE: string = "closeRange: ";
+    readonly CLOSE_RANGE: string = "closeRange: ";
 
-    private readonly SENSOR_RANGE: string = " sensorRange: ";
+    readonly SENSOR_RANGE: string = " sensorRange: ";
 
-    private readonly ONLY_TARGETS: string = " Only Targets: ";
+    readonly ONLY_TARGETS: string = " Only Targets: ";
 
-    private readonly SHORTER_THAN_CURRENT_TARGET_DISTANCE: string = " isShorterThanCurrentTargetDistance: ";
+    readonly SHORTER_THAN_CURRENT_TARGET_DISTANCE: string = " isShorterThanCurrentTargetDistance: ";
 
-    private readonly CURRENT_TARGET_DESTROYED: string = " isCurrentTargetDestroyed: ";
+    readonly CURRENT_TARGET_DESTROYED: string = " isCurrentTargetDestroyed: ";
 
-    private readonly CURRENT_TARGET_NOT_AVAILABLE: string = " isCurrentTargetNotAvailable: ";
+    readonly CURRENT_TARGET_NOT_AVAILABLE: string = " isCurrentTargetNotAvailable: ";
 
-    private readonly PROCESS_POSSIBLE_TARGET: string = "selected: processPossibleTarget1";
+    readonly PROCESS_POSSIBLE_TARGET: string = "selected: processPossibleTarget1";
 
     public initRange(associatedAdvancedRTSGameLayer: PathFindingLayerInterface, closeRange: number, sensorRange: number){
 
@@ -136,7 +136,7 @@ export class Waypoint2SelectedLogHelper extends Waypoint2LogHelper {
 
     public processPossibleTarget(associatedAdvancedRTSGameLayer: PathFindingLayerInterface, waypointBehaviorBase: WaypointBehaviorBase, layerInterface: PathFindingLayerInterface, anotherTargetDistance: number, isShorterThanCurrentTargetDistance: boolean, isCurrentTargetDestroyed: boolean){
 
-        if(waypointBehaviorBase!.isWaypointListEmptyOrOnlyTargets() && waypointBehaviorBase!.isInSensorRange(layerInterface as CollidableDestroyableDamageableLayer, anotherTargetDistance)) {
+        if(waypointBehaviorBase!.isWaypointListEmptyOrOnlyTargets() && waypointBehaviorBase!.isInSensorRange(layerInterface as unknown as CollidableDestroyableDamageableLayer, anotherTargetDistance)) {
 
             let stringBuffer: StringMaker = new StringMaker();;
 

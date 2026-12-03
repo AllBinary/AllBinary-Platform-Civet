@@ -102,9 +102,9 @@ import { BasePatrolAI } from './BasePatrolAI.js';
 export class PacePatrolAI extends BasePatrolAI implements TrackingEventListenerInterface {
 
 
-    private trackingList: BasicArrayList;
+    trackingList: BasicArrayList;
 
-    private firingDistance: number= 0;
+    firingDistance: number= 0;
 
     isFollowLimitedByTerrain: boolean = false;
 
@@ -135,17 +135,17 @@ export class PacePatrolAI extends BasePatrolAI implements TrackingEventListenerI
 
         if(direction == directionFactory!.LEFT) {
 
-            if(this.lastKeyDirection != keyDirection || !this.isFollowLimitedByTerrain) {
+            if(this.lastKeyDirection != this.keyDirection || !this.isFollowLimitedByTerrain) {
                 super.processKeyAI(Canvas.LEFT);
 
 
             }
 
-            keyDirection= Canvas.LEFT;
+            this.keyDirection= Canvas.LEFT;
 
-            this.lastKeyDirection= keyDirection;
+            this.lastKeyDirection= this.keyDirection;
 
-            xTotalDistance= 0;
+            this.xTotalDistance= 0;
 
             super.processKeyAI(Canvas.KEY_NUM1);
 
@@ -154,17 +154,17 @@ export class PacePatrolAI extends BasePatrolAI implements TrackingEventListenerI
 
         else  if(direction == directionFactory!.RIGHT) {
 
-            if(this.lastKeyDirection != keyDirection || !this.isFollowLimitedByTerrain) {
+            if(this.lastKeyDirection != this.keyDirection || !this.isFollowLimitedByTerrain) {
                 super.processKeyAI(Canvas.RIGHT);
 
 
             }
 
-            keyDirection= Canvas.RIGHT;
+            this.keyDirection= Canvas.RIGHT;
 
-            this.lastKeyDirection= keyDirection;
+            this.lastKeyDirection= this.keyDirection;
 
-            xTotalDistance= 0;
+            this.xTotalDistance= 0;
 
             super.processKeyAI(Canvas.KEY_NUM1);
 
@@ -208,7 +208,7 @@ export class PacePatrolAI extends BasePatrolAI implements TrackingEventListenerI
 
         for (
             let index: number = 0;index < size; index++) {
-            lastTrackingEvent= this.trackingList!.get(0) as TrackingEvent;
+            lastTrackingEvent= this.trackingList!.get(0) as unknown as TrackingEvent;
 
             lastTrackingLayerInterface= lastTrackingEvent!.getLayerInterface();
 
@@ -233,8 +233,8 @@ export class PacePatrolAI extends BasePatrolAI implements TrackingEventListenerI
 
             if(absYDistance <= 100) {
 
-                if(absXDistance < getFiringDistance() / 2) {
-                    directionCompositeInterface= this.getOwnerLayerInterface() as DirectionCompositeInterface;
+                if(absXDistance < this.getFiringDistance() / 2) {
+                    directionCompositeInterface= this.getOwnerLayerInterface() as unknown as DirectionCompositeInterface;
 
 
                     if(xDistance < 0 && directionCompositeInterface!.getDirection() == directionFactory!.RIGHT) {

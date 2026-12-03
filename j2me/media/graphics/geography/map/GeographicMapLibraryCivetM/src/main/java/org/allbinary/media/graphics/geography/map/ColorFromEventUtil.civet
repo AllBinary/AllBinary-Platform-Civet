@@ -57,7 +57,7 @@ export class ColorFromEventUtil
     extends Object {
 
 
-    private static readonly instance: ColorFromEventUtil = new ColorFromEventUtil();
+    static readonly instance: ColorFromEventUtil = new ColorFromEventUtil();
 
     public static getInstance(): ColorFromEventUtil{
 
@@ -69,7 +69,7 @@ export class ColorFromEventUtil
     }
 
 
-    private readonly YELLOW: BasicColor = BasicColorFactory.getInstance()!.YELLOW;
+    readonly YELLOW: BasicColor = BasicColorFactory.getInstance()!.YELLOW;
 
     public readonly COLOR_INT: number = this.YELLOW.intValue()!;
 
@@ -78,7 +78,7 @@ export class ColorFromEventUtil
         let color: BasicColor = this.YELLOW;;
 
 
-        let geographicMapCompositeInterface: GeographicMapCompositeInterface = gameCanvasInterface!.getLayerManager() as GeographicMapCompositeInterface;;
+        let geographicMapCompositeInterface: GeographicMapCompositeInterface = gameCanvasInterface!.getLayerManager() as unknown as GeographicMapCompositeInterface;;
 
 
         let geographicMapInterface: BasicGeographicMap = geographicMapCompositeInterface!.getGeographicMapInterface()[0]!;;

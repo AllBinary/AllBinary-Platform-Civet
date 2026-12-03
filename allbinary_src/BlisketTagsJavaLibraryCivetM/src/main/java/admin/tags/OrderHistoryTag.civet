@@ -85,7 +85,7 @@ export class OrderHistoryTag extends TableTag {
 
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
 
-    private status: string;
+    status: string;
 
     public constructor(){
 
@@ -108,7 +108,7 @@ export class OrderHistoryTag extends TableTag {
     setOrderStatus(): string{
 
         try { 
-            let request: HttpServletRequest = this.pageContext!.getRequest() as HttpServletRequest;;
+            let request: HttpServletRequest = this.pageContext!.getRequest() as unknown as HttpServletRequest;;
 
 
             let anyType: any = new OrderHistoryRequestHelperFactory().getInstance(this.getPropertiesHashMap(), pageContext)!;;

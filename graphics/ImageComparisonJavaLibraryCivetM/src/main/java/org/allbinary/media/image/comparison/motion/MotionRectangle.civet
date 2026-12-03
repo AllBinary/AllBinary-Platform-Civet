@@ -61,9 +61,9 @@ export class MotionRectangle
     implements Cloneable {
 
 
-    private rectangle: Rectangle;
+    rectangle: Rectangle;
 
-    private pixelDeltaVector: BasicArrayList;
+    pixelDeltaVector: BasicArrayList;
 
     public constructor(rectangle: Rectangle){
 
@@ -109,9 +109,9 @@ export class MotionRectangle
 
     public clone(): any{
 
-        let motionRectangle: MotionRectangle = new MotionRectangle(this.getRectangle()!.clone() as Rectangle);;
+        let motionRectangle: MotionRectangle = new MotionRectangle(this.getRectangle()!.clone() as unknown as Rectangle);;
 
-        motionRectangle!.setPixelDeltaVector(this.getPixelDeltaVector()!.clone() as BasicArrayList);
+        motionRectangle!.setPixelDeltaVector(this.getPixelDeltaVector()!.clone() as unknown as BasicArrayList);
 
 
 

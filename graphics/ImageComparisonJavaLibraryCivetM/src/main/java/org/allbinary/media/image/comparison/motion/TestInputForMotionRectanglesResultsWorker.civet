@@ -107,11 +107,11 @@ export class TestInputForMotionRectanglesResultsWorker
 
     readonly commonStrings: CommonStrings = CommonStrings.getInstance()!;
 
-    private index: number= 0;
+    index: number= 0;
 
-    private running: boolean= false;
+    running: boolean= false;
 
-    private motionRectanglesVector: BasicArrayList;
+    motionRectanglesVector: BasicArrayList;
 
     public constructor(){
 
@@ -140,7 +140,7 @@ export class TestInputForMotionRectanglesResultsWorker
 
 
     public onEvent(allBinaryEventObject: AllBinaryEventObject){
-        this.onMotionRectanglesImageComparisonResultsEvent(allBinaryEventObject as MotionRectanglesResultsEvent);
+        this.onMotionRectanglesImageComparisonResultsEvent(allBinaryEventObject as unknown as MotionRectanglesResultsEvent);
 
     }
 
@@ -176,7 +176,7 @@ export class TestInputForMotionRectanglesResultsWorker
             timeHelper!.setStartTimeTNT();
 
 
-            let motionRectangles: MotionRectangles = this.getMotionRectanglesVector()!.get(0) as MotionRectangles;;
+            let motionRectangles: MotionRectangles = this.getMotionRectanglesVector()!.get(0) as unknown as MotionRectangles;;
 
 
             let motionRectangleVector: BasicArrayList = motionRectangles!.getVector()!;;
@@ -184,7 +184,7 @@ export class TestInputForMotionRectanglesResultsWorker
 
             if(motionRectangleVector!.size() > 0) {
 
-                let rectangle: Rectangle = motionRectangleVector!.get(0) as Rectangle;;
+                let rectangle: Rectangle = motionRectangleVector!.get(0) as unknown as Rectangle;;
 
 
                 let robotHashtable: ABHashtable<any, any> = InputRobotFactory.getInstance()!.get()!;;
@@ -205,7 +205,7 @@ export class TestInputForMotionRectanglesResultsWorker
                     let inputTypeNameString: string = inputTypeNameArray[index]! as string;;
 
 
-                    let inputRobotInterface: InputRobotInterface = robotHashtable!.get(inputTypeNameString) as InputRobotInterface;;
+                    let inputRobotInterface: InputRobotInterface = robotHashtable!.get(inputTypeNameString) as unknown as InputRobotInterface;;
 
                     inputRobotInterface!.mouseMoveToTarget(rectangle);
 

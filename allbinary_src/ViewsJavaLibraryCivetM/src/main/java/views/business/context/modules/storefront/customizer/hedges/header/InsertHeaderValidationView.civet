@@ -100,7 +100,7 @@ export class InsertHeaderValidationView extends TopBarView implements Validation
 
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
 
-    private readonly LOGOPATH: string = "logo/";
+    readonly LOGOPATH: string = "logo/";
 
     public constructor(transformInfoInterface: TransformInfoInterface){
         super(transformInfoInterface);
@@ -150,7 +150,7 @@ export class InsertHeaderValidationView extends TopBarView implements Validation
 
 
             if(isValid == true) {
-                CustomizerUtil.getInstance()!.insert(this.getTransformInfoInterface(), this as DomNodeInterface);
+                CustomizerUtil.getInstance()!.insert(this.getTransformInfoInterface(), this as unknown as DomNodeInterface);
 
 
             }

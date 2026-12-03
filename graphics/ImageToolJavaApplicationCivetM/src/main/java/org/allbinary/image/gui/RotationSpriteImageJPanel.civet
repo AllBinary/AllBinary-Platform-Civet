@@ -126,13 +126,13 @@ export class RotationSpriteImageJPanel extends JPanel implements ImageProcessorI
 
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
 
-    private readonly commonStrings: CommonStrings = CommonStrings.getInstance()!;
+    readonly commonStrings: CommonStrings = CommonStrings.getInstance()!;
 
-    private readonly imageStrings: ImageStrings = ImageStrings.getInstance()!;
+    readonly imageStrings: ImageStrings = ImageStrings.getInstance()!;
 
-    private imageProcessorInput: ImageProcessorInput;
+    imageProcessorInput: ImageProcessorInput;
 
-    private result: BufferedImage;
+    result: BufferedImage;
 
     public constructor(imageProcessorInput: ImageProcessorInput){
         super();
@@ -148,104 +148,104 @@ export class RotationSpriteImageJPanel extends JPanel implements ImageProcessorI
 
 
     public process(){
-        new class extends Thread {
+        ((outer$RotationSpriteImageJPanel: RotationSpriteImageJPanel) => new class extends Thread {
 
-            public run(){
+                public run(){
 
-                let logUtil: LogUtil = LogUtil.getInstance()!;;
-
-
-                try { 
-                    let generatedBufferedImageArray: BufferedImage[];;
+                    let logUtil: LogUtil = LogUtil.getInstance()!;;
 
 
-                    let imageProcessorInput: ImageProcessorInput = outer$RotationSpriteImageJPanel.getImageProcessorInput()!;;
+                    try { 
+                        let generatedBufferedImageArray: BufferedImage[];;
 
 
-                    let bufferedImageArray: BufferedImage[] = imageProcessorInput!.getBufferedImageArray()!;;
+                        let imageProcessorInput: ImageProcessorInput = outer$RotationSpriteImageJPanel.getImageProcessorInput()!;;
 
 
+                        let bufferedImageArray: BufferedImage[] = imageProcessorInput!.getBufferedImageArray()!;;
 
 
 
-                    for (
-                        let index: number = 0;index < bufferedImageArray!.length; index++) {
-
-                        let totalFrames: Integer = Integer.valueOf(outer$RotationSpriteImageJPanel.totalFramesJComboBox!.getSelectedItem() as string)!;;
 
 
-                        let totalAngle: Integer = Integer.valueOf(outer$RotationSpriteImageJPanel.totalAngleJComboBox!.getSelectedItem() as string)!;;
+                        for (
+                            let index: number = 0;index < bufferedImageArray!.length; index++) {
 
-                        generatedBufferedImageArray= ImageJ2SERotationUtil.getInstance()!.getRotatedImages(bufferedImageArray[index]!, totalFrames, totalAngle);
-
-                        outer$RotationSpriteImageJPanel.result= ImageJ2SERotationUtil.getInstance()!.createSpriteImage(generatedBufferedImageArray);
-
-                        outer$RotationSpriteImageJPanel.getParent()!.repaint();
+                            let totalFrames: Integer = Integer.valueOf(outer$RotationSpriteImageJPanel.totalFramesJComboBox!.getSelectedItem() as string)!;;
 
 
-                        let file: File = imageProcessorInput!.getFiles()[index]!;;
+                            let totalAngle: Integer = Integer.valueOf(outer$RotationSpriteImageJPanel.totalAngleJComboBox!.getSelectedItem() as string)!;;
+
+                            generatedBufferedImageArray= ImageJ2SERotationUtil.getInstance()!.getRotatedImages(bufferedImageArray[index]!, totalFrames, totalAngle);
+
+                            outer$RotationSpriteImageJPanel.result= ImageJ2SERotationUtil.getInstance()!.createSpriteImage(generatedBufferedImageArray);
+
+                            outer$RotationSpriteImageJPanel.getParent()!.repaint();
 
 
-                        if(!outer$RotationSpriteImageJPanel.writeOverOriginalJCheckBox!.isSelected()) {
-
-                            let filePath: string = file.getAbsolutePath()!;;
+                            let file: File = imageProcessorInput!.getFiles()[index]!;;
 
 
-                            let extensionIndex: number = filePath!.indexOf(imageStrings!.PNG_EXTENSION)!;;
+                            if(!outer$RotationSpriteImageJPanel.writeOverOriginalJCheckBox!.isSelected()) {
 
-                            filePath= new StringMaker().append(filePath!.substring(0, extensionIndex))!.append(CommonSeps.getInstance()!.UNDERSCORE)!.append("sprite")!.append(imageStrings!.PNG_EXTENSION)!.toString();
+                                let filePath: string = file.getAbsolutePath()!;;
 
-                            logUtil!.putF("New File Path: " + filePath, this, commonStrings!.RUN);
 
-                            file= new File(filePath);
+                                let extensionIndex: number = filePath!.indexOf(outer$RotationSpriteImageJPanel.imageStrings!.PNG_EXTENSION)!;;
 
+                                filePath= new StringMaker().append(filePath!.substring(0, extensionIndex))!.append(CommonSeps.getInstance()!.UNDERSCORE)!.append("sprite")!.append(outer$RotationSpriteImageJPanel.imageStrings!.PNG_EXTENSION)!.toString();
+
+                                logUtil!.putF("New File Path: " + filePath, this, outer$RotationSpriteImageJPanel.commonStrings!.RUN);
+
+                                file= new File(filePath);
+
+
+                            }
+
+
+                            let isWritten: boolean = ImageIO.write(outer$RotationSpriteImageJPanel.result as unknown as RenderedImage, outer$RotationSpriteImageJPanel.imageStrings!.PNG, file)!;;
+
+                            logUtil!.putF("File: " + file + " Wrote: " + isWritten, this, outer$RotationSpriteImageJPanel.commonStrings!.RUN);
 
                         }
 
+                    }
+                    catch (caught: any) {
+                        {
+                            const e = caught;
 
-                        let isWritten: boolean = ImageIO.write(outer$RotationSpriteImageJPanel.result as RenderedImage, imageStrings!.PNG, file)!;;
+                            logUtil!.put(outer$RotationSpriteImageJPanel.commonStrings!.EXCEPTION, this, outer$RotationSpriteImageJPanel.commonStrings!.RUN, e);
 
-                        logUtil!.putF("File: " + file + " Wrote: " + isWritten, this, commonStrings!.RUN);
 
+                        }
                     }
 
                 }
-                catch (caught: any) {
-                    {
-                        const e = caught;
 
-                        logUtil!.put(commonStrings!.EXCEPTION, this, commonStrings!.RUN, e);
-
-
-                    }
-                }
-
-            }
-
-        }().start();
+            }())(this).start();
 
     }
 
 
     initComponents(){
-        this.jPanel1= new class extends JPanel {
+        this.jPanel1= ((outer$RotationSpriteImageJPanel: RotationSpriteImageJPanel) => new class extends JPanel {
 
-            public paint(graphics: Graphics){
+                public paint(graphics: Graphics){
 
-                if(outer$RotationSpriteImageJPanel.result != 
-                    null
-                ) {
-                    graphics.drawImage(outer$RotationSpriteImageJPanel.result, 0, 0, outer$RotationSpriteImageJPanel.result.getWidth(
-                            null), outer$RotationSpriteImageJPanel.result.getHeight(
-                            null), 
-                        null);
+                    if(outer$RotationSpriteImageJPanel.result != 
+                        null
+                    ) {
+                        graphics.drawImage(outer$RotationSpriteImageJPanel.result, 0, 0, outer$RotationSpriteImageJPanel.result.getWidth(
+                                null), outer$RotationSpriteImageJPanel.result.getHeight(
+                                null), 
+                            null);
 
+
+                    }
 
                 }
 
-            }
-
-        }();
+            }())(this);
 
         this.jPanel2= new JPanel();
 
@@ -282,27 +282,27 @@ export class RotationSpriteImageJPanel extends JPanel implements ImageProcessorI
 
         this.generateJButton!.setText("Generate");
 
-        this.generateJButton!.addActionListener(new class extends ActionListener {
+        this.generateJButton!.addActionListener(((outer$RotationSpriteImageJPanel: RotationSpriteImageJPanel) => new class extends ActionListener {
 
-                public actionPerformed(evt: ActionEvent){
-                    generateJButtonActionPerformed(evt);
+                    public actionPerformed(evt: ActionEvent){
+                        outer$RotationSpriteImageJPanel.generateJButtonActionPerformed(evt);
 
-                }
+                    }
 
-            }());
+                }())(this));
 
         this.totalAngleJComboBox!.setModel(new DefaultComboBoxModel([
                     "360","90"
         ]));
 
-        this.totalAngleJComboBox!.addActionListener(new class extends ActionListener {
+        this.totalAngleJComboBox!.addActionListener(((outer$RotationSpriteImageJPanel: RotationSpriteImageJPanel) => new class extends ActionListener {
 
-                public actionPerformed(evt: ActionEvent){
-                    totalAngleJComboBoxActionPerformed(evt);
+                    public actionPerformed(evt: ActionEvent){
+                        outer$RotationSpriteImageJPanel.totalAngleJComboBoxActionPerformed(evt);
 
-                }
+                    }
 
-            }());
+                }())(this));
 
         this.jLabel3!.setText("Total Angle:");
 
@@ -350,25 +350,25 @@ export class RotationSpriteImageJPanel extends JPanel implements ImageProcessorI
     }
 
 
-    private generateJButton: JButton;
+    generateJButton: JButton;
 
-    private jLabel1: JLabel;
+    jLabel1: JLabel;
 
-    private jLabel2: JLabel;
+    jLabel2: JLabel;
 
-    private jLabel3: JLabel;
+    jLabel3: JLabel;
 
-    private jPanel1: JPanel;
+    jPanel1: JPanel;
 
-    private jPanel2: JPanel;
+    jPanel2: JPanel;
 
-    private jPanel3: JPanel;
+    jPanel3: JPanel;
 
-    private totalAngleJComboBox: JComboBox;
+    totalAngleJComboBox: JComboBox;
 
-    private totalFramesJComboBox: JComboBox;
+    totalFramesJComboBox: JComboBox;
 
-    private writeOverOriginalJCheckBox: JCheckBox;
+    writeOverOriginalJCheckBox: JCheckBox;
 
     public getImageProcessorInput(): ImageProcessorInput{
 

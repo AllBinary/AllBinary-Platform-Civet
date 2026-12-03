@@ -56,7 +56,7 @@ import { GameFeatureEvent } from './GameFeatureEvent.js';
 export class GameFeatureEventHandler extends BasicEventHandler {
 
 
-    private static readonly gameKeyEventHandler: GameFeatureEventHandler = new GameFeatureEventHandler();
+    static readonly gameKeyEventHandler: GameFeatureEventHandler = new GameFeatureEventHandler();
 
     public static getInstance(): GameFeatureEventHandler{
 
@@ -78,9 +78,9 @@ export class GameFeatureEventHandler extends BasicEventHandler {
 
     process(eventObject: AllBinaryEventObject, eventListenerInterface: EventListenerInterface){
 
-        let gameFeatureListenerInterface: GameFeatureListenerInterface = (eventListenerInterface as GameFeatureListenerInterface);;
+        let gameFeatureListenerInterface: GameFeatureListenerInterface = (eventListenerInterface as unknown as GameFeatureListenerInterface);;
 
-        gameFeatureListenerInterface!.onGameFeatureChange(eventObject as GameFeatureEvent);
+        gameFeatureListenerInterface!.onGameFeatureChange(eventObject as unknown as GameFeatureEvent);
 
     }
 

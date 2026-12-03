@@ -104,7 +104,7 @@ import { RemoteHighScoresData } from './RemoteHighScoresData.js';
 export class RemoteHighScores extends HighScores {
 
 
-    private static readonly hashTable: ABHashtable<any, any> = StdUtil.getInstance()!.createHashtable()!;
+    static readonly hashTable: ABHashtable<any, any> = StdUtil.getInstance()!.createHashtable()!;
     //@Synchronized //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
 
     public static getInstance(abeClientInformation: AbeClientInformationInterface, softwareInformation: SoftwareInformation, gameInfo: GameInfo, heading: string, columnTwoHeading: string, isAscending: Boolean): HighScores{
@@ -124,7 +124,7 @@ export class RemoteHighScores extends HighScores {
 
 
         try { 
-            let highScores: HighScores = RemoteHighScores.hashTable!.get(gameInfo) as HighScores;;
+            let highScores: HighScores = RemoteHighScores.hashTable!.get(gameInfo) as unknown as HighScores;;
 
 
             if(highScores == 
@@ -168,13 +168,13 @@ export class RemoteHighScores extends HighScores {
 
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
 
-    private readonly enumerationUtil: EnumerationUtil = EnumerationUtil.getInstance()!;
+    readonly enumerationUtil: EnumerationUtil = EnumerationUtil.getInstance()!;
 
-    private readonly abeClientInformation: AbeClientInformationInterface;
+    readonly abeClientInformation: AbeClientInformationInterface;
 
-    private readonly softwareInformation: SoftwareInformation;
+    readonly softwareInformation: SoftwareInformation;
 
-    private ascending: Boolean;
+    ascending: Boolean;
 
     public readonly ASCENDING: string = "ASCENDING";
 
@@ -210,7 +210,7 @@ export class RemoteHighScores extends HighScores {
         this.getList()!.clear();
 
 
-        let vector: BasicArrayList = hashtable.get(RemoteHighScoresData.getInstance()!.HIGH_SCORES) as BasicArrayList;;
+        let vector: BasicArrayList = hashtable.get(RemoteHighScoresData.getInstance()!.HIGH_SCORES) as unknown as BasicArrayList;;
 
 
         if(vector != 
@@ -226,7 +226,7 @@ export class RemoteHighScores extends HighScores {
             for (
                 let index: number = 0;index < size; index++) {
 
-                let highScoreVector: BasicArrayList = vector.get(index) as BasicArrayList;;
+                let highScoreVector: BasicArrayList = vector.get(index) as unknown as BasicArrayList;;
 
 
                 let displayName: string = highScoreVector!.get(0) as string;;

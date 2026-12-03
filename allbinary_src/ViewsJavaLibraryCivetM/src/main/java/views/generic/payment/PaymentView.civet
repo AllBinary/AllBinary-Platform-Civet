@@ -118,7 +118,7 @@ export class PaymentView extends HttpStoreComponentView implements DomNodeInterf
             for (
                 let index: number = 0;index < size; index++) {
 
-                let payment: Payment = paymentVector!.get(index) as Payment;;
+                let payment: Payment = paymentVector!.get(index) as unknown as Payment;;
 
                 paymentNode!.appendChild(payment.toXmlNode(document));
 
@@ -155,7 +155,7 @@ export class PaymentView extends HttpStoreComponentView implements DomNodeInterf
 
 
     public addDomNodeInterfaces(){
-        this.addDomNodeInterface(this as DomNodeInterface);
+        this.addDomNodeInterface(this as unknown as DomNodeInterface);
 
     }
 

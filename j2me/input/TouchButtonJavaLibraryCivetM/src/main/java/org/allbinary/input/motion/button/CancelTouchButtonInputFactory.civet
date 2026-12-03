@@ -55,7 +55,7 @@ export class CancelTouchButtonInputFactory
     extends Object {
 
 
-    private static instance: any = NullUtil.getInstance()!.NULL_OBJECT;
+    static instance: any = NullUtil.getInstance()!.NULL_OBJECT;
 
     public static getInstance(): CancelTouchButtonInputFactory{
 
@@ -69,12 +69,12 @@ export class CancelTouchButtonInputFactory
 
 
         //if statement needs to be on the same line and ternary does not work the same way.
-        return CancelTouchButtonInputFactory.instance as CancelTouchButtonInputFactory;
+        return CancelTouchButtonInputFactory.instance as unknown as CancelTouchButtonInputFactory;
 
     }
 
 
-    private readonly cancelInputArray: TouchButtonInput[] = new Array(InputFactory.getInstance()!.MAX);
+    readonly cancelInputArray: TouchButtonInput[] = new Array(InputFactory.getInstance()!.MAX);
 
     private constructor(){
 

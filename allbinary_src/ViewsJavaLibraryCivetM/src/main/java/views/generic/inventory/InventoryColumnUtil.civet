@@ -68,7 +68,7 @@ export class InventoryColumnUtil
     extends Object {
 
 
-    private static readonly instance: InventoryColumnUtil = new InventoryColumnUtil();
+    static readonly instance: InventoryColumnUtil = new InventoryColumnUtil();
 
     public static getInstance(): InventoryColumnUtil{
 
@@ -103,7 +103,7 @@ export class InventoryColumnUtil
         for (
             let index: number = 0;index < size; index++) {
 
-            let hashMap: HashMap<any, any> = vectorOfHashMaps!.get(index) as HashMap<any, any>;;
+            let hashMap: HashMap<any, any> = vectorOfHashMaps!.get(index) as unknown as HashMap<any, any>;;
 
 
             let categoryName: string = hashMap!.get(this.basicItemData!.CATEGORY) as string;;

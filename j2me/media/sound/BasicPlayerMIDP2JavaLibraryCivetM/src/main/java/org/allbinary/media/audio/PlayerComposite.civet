@@ -39,6 +39,7 @@ import { Player, PlayerI } from '../../../../javax/microedition/media/Player.js'
 
 import { PlayerListenerI } from '../../../../javax/microedition/media/PlayerListener.js';
 const PlayerListener = PlayerListenerI;
+type PlayerListener = import('../../../../javax/microedition/media/PlayerListener.js').PlayerListener;
 //not GWT import const PlayerListener
 
 import { TimeBase } from '../../../../javax/microedition/media/TimeBase.js';
@@ -91,11 +92,11 @@ export class PlayerComposite
 
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
 
-    private readonly commonStrings: CommonStrings = CommonStrings.getInstance()!;
+    readonly commonStrings: CommonStrings = CommonStrings.getInstance()!;
 
-    private readonly player: Player;
+    readonly player: Player;
 
-    private readonly timeElapsedHelper: TimeDelayHelper = new TimeDelayHelper(0);
+    readonly timeElapsedHelper: TimeDelayHelper = new TimeDelayHelper(0);
 
     public constructor(player: Player, repeatTime: number){
 
@@ -167,7 +168,7 @@ export class PlayerComposite
 
 
         //if statement needs to be on the same line and ternary does not work the same way.
-        return (this.player as TimeBaseInterface).getTimeBase();;
+        return (this.player as unknown as TimeBaseInterface).getTimeBase();;
 
     }
 
@@ -176,7 +177,7 @@ export class PlayerComposite
     //@Synchronized //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
 
     public setTimeBase(timeBase: TimeBase){
-        (this.player as TimeBaseInterface).setTimeBase(timeBase);
+        (this.player as unknown as TimeBaseInterface).setTimeBase(timeBase);
 
     }
 
@@ -263,7 +264,7 @@ export class PlayerComposite
     }
 
 
-    private readonly gameTickTimeDelayHelper: GameTickTimeDelayHelper = GameTickTimeDelayHelperFactory.getInstance()!;
+    readonly gameTickTimeDelayHelper: GameTickTimeDelayHelper = GameTickTimeDelayHelperFactory.getInstance()!;
 
     public start(){
 
@@ -328,7 +329,7 @@ export class PlayerComposite
 
     public setVolume(leftVolume: number, rightVolume: number){
 
-        let controllable2: Controllable2 = (this.player as unknown as Controllable2);;
+        let controllable2: Controllable2 = (this.player as unknown as unknown as Controllable2);;
 
         controllable2.setVolume(leftVolume, rightVolume);
 

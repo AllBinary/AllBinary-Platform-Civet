@@ -56,9 +56,9 @@ export class ViewPosition extends ViewPositionBase {
     }
 
 
-    private allbinaryLayer: AllBinaryLayer = AllBinaryLayer.NULL_ALLBINARY_LAYER;
+    allbinaryLayer: AllBinaryLayer = AllBinaryLayer.NULL_ALLBINARY_LAYER;
 
-    protected constructor(x: number, y: number, z: number){
+    public constructor(x: number, y: number, z: number){
         super(x, y, z);
 
 
@@ -128,7 +128,7 @@ export class ViewPosition extends ViewPositionBase {
 
 
     public setAllbinaryLayer(allbinaryLayer: any){
-        this.allbinaryLayer= allbinaryLayer as unknown as AllBinaryLayer;
+        this.allbinaryLayer= allbinaryLayer as unknown as unknown as AllBinaryLayer;
 
     }
 

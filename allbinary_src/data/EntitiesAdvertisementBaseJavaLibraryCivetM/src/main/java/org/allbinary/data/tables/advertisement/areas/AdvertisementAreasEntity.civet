@@ -176,13 +176,13 @@ export class AdvertisementAreasEntity extends AbSqlBean implements Advertisement
         for (
             let index: number = 0;index < size; index++) {
 
-            let hashMap: HashMap<any, any> = hashMapVector!.get(index) as HashMap<any, any>;;
+            let hashMap: HashMap<any, any> = hashMapVector!.get(index) as unknown as HashMap<any, any>;;
 
 
             if(hashMap != 
                 null
             ) {
-                vector.add(new AdvertisementArea(hashMap) as AdvertisementAreaInterface);
+                vector.add(new AdvertisementArea(hashMap) as unknown as AdvertisementAreaInterface);
 
 
             }
@@ -219,7 +219,7 @@ export class AdvertisementAreasEntity extends AbSqlBean implements Advertisement
 
 
             //if statement needs to be on the same line and ternary does not work the same way.
-            return new AdvertisementArea(hashMap) as AdvertisementAreaInterface;
+            return new AdvertisementArea(hashMap) as unknown as AdvertisementAreaInterface;
 
 
         }

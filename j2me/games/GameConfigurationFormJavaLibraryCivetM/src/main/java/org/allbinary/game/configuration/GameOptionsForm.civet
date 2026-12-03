@@ -134,7 +134,7 @@ import { GameConfigurationCentral } from './GameConfigurationCentral.js';
 export class GameOptionsForm extends CommandForm {
 
 
-    private readonly meUtil: MIDPUtil = MIDPUtil.getInstance()!;
+    readonly meUtil: MIDPUtil = MIDPUtil.getInstance()!;
 
     public constructor(commandListener: CommandListener, title: string, backgrounBasicColor: BasicColor, foregroundBasicColor: BasicColor){
         super(commandListener, title, backgrounBasicColor, foregroundBasicColor);
@@ -191,7 +191,7 @@ export class GameOptionsForm extends CommandForm {
                 null
             ) {
 
-                let list: BasicArrayList = listCanBeNull as BasicArrayList;;
+                let list: BasicArrayList = listCanBeNull as unknown as BasicArrayList;;
 
 
                 if(list.contains(SensorFeatureFactory.getInstance()!.SIMULATED_ORIENTATION_SENSORS)) {
@@ -231,7 +231,7 @@ export class GameOptionsForm extends CommandForm {
 
         for (
             let index: number = 0;index < size; index++) {
-            gameConfigurationTextInput= hashtable.get(objectArray[index]!) as GameConfigurationTextInput;
+            gameConfigurationTextInput= hashtable.get(objectArray[index]!) as unknown as GameConfigurationTextInput;
 
             textField= new TextField(gameConfigurationTextInput!.getLabel(), gameConfigurationTextInput!.getText(), 30, TextField.ANY);
 
@@ -273,7 +273,7 @@ export class GameOptionsForm extends CommandForm {
 
         for (
             let index: number = 0;index < size; index++) {
-            gameConfiguration= list.objectArray[index]! as GameConfiguration;
+            gameConfiguration= list.objectArray[index]! as unknown as GameConfiguration;
 
             stringMaker!.delete(0, stringMaker!.length());
 
@@ -326,13 +326,13 @@ export class GameOptionsForm extends CommandForm {
 
 
             if(item instanceof GameConfigurationGauge) {
-                GameConfigurationUtil.getInstance()!.update(item as GameConfigurationGauge);
+                GameConfigurationUtil.getInstance()!.update(item as unknown as GameConfigurationGauge);
 
 
             }
 
             else  if(item instanceof TextField) {
-                GameConfigurationTextInput.update(item as TextField);
+                GameConfigurationTextInput.update(item as unknown as TextField);
 
 
             }
@@ -373,7 +373,7 @@ export class GameOptionsForm extends CommandForm {
 
         for (
             let index: number = 0;index < size2; index++) {
-            integer= list.objectArray[index]! as Integer;
+            integer= list.objectArray[index]! as unknown as Integer;
 
             keyValuePersistance!.delete(abeClientInformation, integer.intValue());
 

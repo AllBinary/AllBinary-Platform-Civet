@@ -100,7 +100,7 @@ export class InventorySearchProductUtil
     extends Object {
 
 
-    private static readonly instance: InventorySearchProductUtil = new InventorySearchProductUtil();
+    static readonly instance: InventorySearchProductUtil = new InventorySearchProductUtil();
 
     public static getInstance(): InventorySearchProductUtil{
 
@@ -114,9 +114,9 @@ export class InventorySearchProductUtil
 
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
 
-    private readonly commonStrings: CommonStrings = CommonStrings.getInstance()!;
+    readonly commonStrings: CommonStrings = CommonStrings.getInstance()!;
 
-    private readonly ITEM_NOT_FOUND: string = "Item Not Found.";
+    readonly ITEM_NOT_FOUND: string = "Item Not Found.";
 
     //@Throws(Exception.constructor)
 
@@ -141,7 +141,7 @@ export class InventorySearchProductUtil
                 let success: string = XmlDocumentHelper.toString(viewDocumentInterface!.getDoc())!;;
 
 
-                let outputStr: string = new StoreTransformer(abeClientInformation, new TransformInfoHttpSearch(searchRequest) as TransformInfoInterface).translate(success)!;;
+                let outputStr: string = new StoreTransformer(abeClientInformation, new TransformInfoHttpSearch(searchRequest) as unknown as TransformInfoInterface).translate(success)!;;
 
 
 

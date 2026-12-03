@@ -49,7 +49,7 @@ export class ExceptionUtil /*actual*/
     extends Object {
 
 
-    private static readonly instance: ExceptionUtil = new ExceptionUtil();
+    static readonly instance: ExceptionUtil = new ExceptionUtil();
 
     /*actual*/ public static getInstance(): ExceptionUtil{
 
@@ -69,7 +69,7 @@ export class ExceptionUtil /*actual*/
     }
 
 
-    private readonly NONE: string = "No Stack Trace";
+    readonly NONE: string = "No Stack Trace";
 
     /*actual*/ public getStackTrace(e: Throwable): string{
         e.printStackTrace();

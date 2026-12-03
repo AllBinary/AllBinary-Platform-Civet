@@ -66,7 +66,7 @@ export class ArtificialIntelligenceInterfaceFactoryInterfaceFactory
     extends Object {
 
 
-    private static SINGLETON: ArtificialIntelligenceInterfaceFactoryInterfaceFactory = new ArtificialIntelligenceInterfaceFactoryInterfaceFactory();
+    static SINGLETON: ArtificialIntelligenceInterfaceFactoryInterfaceFactory = new ArtificialIntelligenceInterfaceFactoryInterfaceFactory();
 
     public static getInstance(): ArtificialIntelligenceInterfaceFactoryInterfaceFactory{
 
@@ -78,7 +78,7 @@ export class ArtificialIntelligenceInterfaceFactoryInterfaceFactory
     }
 
 
-    private list: BasicArrayList = BasicArrayListUtil.getInstance()!.getImmutableInstance()!;
+    list: BasicArrayList = BasicArrayListUtil.getInstance()!.getImmutableInstance()!;
 
     public clear(){
         this.list= new BasicArrayListD();
@@ -88,13 +88,13 @@ export class ArtificialIntelligenceInterfaceFactoryInterfaceFactory
 
     public getInstanceFromCollection(hashtable: ABHashtable<any, any>): ArtificialIntelligenceInterfaceFactoryInterface{
 
-        let typeInteger: Integer = hashtable.get(BasicAI.ID) as Integer;;
+        let typeInteger: Integer = hashtable.get(BasicAI.ID) as unknown as Integer;;
 
 
         let type: number = typeInteger!.intValue()!;;
 
 
-        let artificialIntelligenceInterfaceFactoryInterface: ArtificialIntelligenceInterfaceFactoryInterface = this.list.objectArray[type -1]! as ArtificialIntelligenceInterfaceFactoryInterface;;
+        let artificialIntelligenceInterfaceFactoryInterface: ArtificialIntelligenceInterfaceFactoryInterface = this.list.objectArray[type - 1]! as unknown as ArtificialIntelligenceInterfaceFactoryInterface;;
 
 
 

@@ -115,23 +115,56 @@ import { TransformInfoObjectConfigData } from './TransformInfoObjectConfigData.j
 export class GenericStoreTransformInfoObjectConfig extends TransformInfoObjectConfig {
 
 
-    readonly logUtil: LogUtil = LogUtil.getInstance()!;
+    logUtil: LogUtil = LogUtil.getInstance()!;
 
-    readonly abeClientInformation: AbeClientInformationInterface;
+    abeClientInformation: AbeClientInformationInterface;
 
-    public constructor(abeClientInformation: Object, transformInfoInterface: Object){
-        super(transformInfoInterface);
+    public constructor(...args: any[]) {
+        super(...((function superArguments$(args: any[]): any[] {
+                        if(args.length === 2) {
+                            const abeClientInformation = args[0];
+                            const transformInfoInterface = args[1];
+                            return Array.of<any>(transformInfoInterface);
+                        }
+                        else if(args.length === 3) {
+                            const abeClientInformation = args[0];
+                            const transformInfoInterface = args[1];
+                            const document = args[2];
+                            return Array.of<any>(transformInfoInterface, document);
+                        }
+                        else if(args.length === 4) {
+                            const abeClientInformation = args[0];
+                            const transformInfoInterface = args[1];
+                            const name = args[2];
+                            const type = args[3];
+                            return Array.of<any>(transformInfoInterface, name, type);
+                        }
+
+                        return [];
+                })(args) as any[]));
+        if(args.length === 2) {
+            this.constructor$GenericStoreTransformInfoObjectConfig$0(args[0], args[1]);
+        }
+        else if(args.length === 3) {
+            this.constructor$GenericStoreTransformInfoObjectConfig$1(args[0], args[1], args[2]);
+        }
+        else if(args.length === 4) {
+            this.constructor$GenericStoreTransformInfoObjectConfig$2(args[0], args[1], args[2], args[3]);
+        }
+
+    }
+
+    private constructor$GenericStoreTransformInfoObjectConfig$0(abeClientInformation: Object, transformInfoInterface: Object): void {
 
 
         //For kotlin this is before the body of the constructor.
 
         this.abeClientInformation= abeClientInformation;
 
+
     }
 
-
-    public constructor(abeClientInformation: Object, transformInfoInterface: Object, document: Object){
-        super(transformInfoInterface, document);
+    private constructor$GenericStoreTransformInfoObjectConfig$1(abeClientInformation: Object, transformInfoInterface: Object, document: Object): void {
 
 
         //For kotlin this is before the body of the constructor.
@@ -140,11 +173,10 @@ export class GenericStoreTransformInfoObjectConfig extends TransformInfoObjectCo
 
         this.setDocument(this.generate(this.toXmlDoc()));
 
+
     }
 
-
-    public constructor(abeClientInformation: Object, transformInfoInterface: Object, name: string, type: string){
-        super(transformInfoInterface, name, type);
+    private constructor$GenericStoreTransformInfoObjectConfig$2(abeClientInformation: Object, transformInfoInterface: Object, name: string, type: string): void {
 
 
         //For kotlin this is before the body of the constructor.
@@ -153,8 +185,8 @@ export class GenericStoreTransformInfoObjectConfig extends TransformInfoObjectCo
 
         this.setDocument(this.generate(this.toXmlDoc()));
 
-    }
 
+    }
     generate(...args: any[]): any {
 
 
@@ -195,7 +227,7 @@ export class GenericStoreTransformInfoObjectConfig extends TransformInfoObjectCo
         }
 
 
-        let transformInfoHttpStoreInterface: TransformInfoHttp = this.getTransformInfoInterface() as TransformInfoHttp;;
+        let transformInfoHttpStoreInterface: TransformInfoHttp = this.getTransformInfoInterface() as unknown as TransformInfoHttp;;
 
 
         let objectConfigDocumentString: string = XmlDocumentHelper.toString(objectConfigDocument)!;;

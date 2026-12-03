@@ -108,31 +108,31 @@ export class LogConfig
     extends Object {
 
 
-    private isEnabled: boolean;
+    isEnabled: boolean;
 
-    private name: string;
+    name: string;
 
-    private description: string;
+    description: string;
 
-    private path: string;
+    path: string;
 
-    private fileName: string;
+    fileName: string;
 
     public constructor(...args: any[]) {
         super();if(args.length === 4) {
 
-            this.constructor$0(args[0], args[1], args[2], args[3]);
+            this.constructor$LogConfig$0(args[0], args[1], args[2], args[3]);
 
         }
         else if(args.length === 1) {
 
-            this.constructor$1(args[0]);
+            this.constructor$LogConfig$1(args[0]);
 
         }
 
     }
 
-    private constructor$0(aName: string, aDescription: string, aPath: string, aFileName: string): void {
+    private constructor$LogConfig$0(aName: string, aDescription: string, aPath: string, aFileName: string): void {
         this.isEnabled= false;
 
         this.name= aName;
@@ -146,7 +146,7 @@ export class LogConfig
 
     }
 
-    private constructor$1(node: Node): void {
+    private constructor$LogConfig$1(node: Node): void {
 
         let enabledValueNode: Node = DomSearchHelper.getNode(EntryData.getInstance()!.ENABLE, node.getChildNodes())!;;
 
@@ -307,7 +307,7 @@ export class LogConfig
         for (
             let i: number = 0;i < size; i++) {
 
-            let node: Node = logConfigTypeNodeVector!.get(i) as Node;;
+            let node: Node = logConfigTypeNodeVector!.get(i) as unknown as Node;;
 
 
             let logType: LogConfigType = LogConfigTypes.getInstance(node)!;;

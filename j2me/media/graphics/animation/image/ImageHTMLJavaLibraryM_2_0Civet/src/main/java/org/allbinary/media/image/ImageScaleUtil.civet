@@ -76,7 +76,7 @@ export class ImageScaleUtil
     extends Object {
 
 
-    private static readonly instance: ImageScaleUtil = new ImageScaleUtil();
+    static readonly instance: ImageScaleUtil = new ImageScaleUtil();
 
     public static getInstance(): ImageScaleUtil{
 
@@ -88,7 +88,7 @@ export class ImageScaleUtil
     }
 
 
-    private readonly playnUtil: HTMLPlaynUtil = HTMLPlaynUtil.getInstance()!;
+    readonly playnUtil: HTMLPlaynUtil = HTMLPlaynUtil.getInstance()!;
 
     private constructor(){
 
@@ -153,27 +153,27 @@ export class ImageScaleUtil
 
             if(originalImage!.isMutable()) {
 
-                let originalHTMLImage: PlaynMutableImage = originalImage as PlaynMutableImage;;
+                let originalHTMLImage: PlaynMutableImage = originalImage as unknown as PlaynMutableImage;;
 
-                originalPlayNImage= originalHTMLImage!.getImage() as CoreImage;
+                originalPlayNImage= originalHTMLImage!.getImage() as unknown as CoreImage;
 
 
             }
 
             else {
 
-                let originalHTMLImage: PlaynImmutableImage = originalImage as PlaynImmutableImage;;
+                let originalHTMLImage: PlaynImmutableImage = originalImage as unknown as PlaynImmutableImage;;
 
-                originalPlayNImage= originalHTMLImage!.getImage() as CoreImage;
+                originalPlayNImage= originalHTMLImage!.getImage() as unknown as CoreImage;
 
 
             }
 
 
-            let htmlImage: PlaynMutableImage = image as PlaynMutableImage;;
+            let htmlImage: PlaynMutableImage = image as unknown as PlaynMutableImage;;
 
 
-            let canvasImage: ImageImpl = htmlImage!.getImage() as ImageImpl;;
+            let canvasImage: ImageImpl = htmlImage!.getImage() as unknown as ImageImpl;;
 
 
             let canvas: Canvas = this.playnUtil!.getCanvas(canvasImage)!;;

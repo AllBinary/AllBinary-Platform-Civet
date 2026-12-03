@@ -70,7 +70,7 @@ import { AllBinaryLayer } from '../../../../../org/allbinary/layer/AllBinaryLaye
 export class CollidableDamageWeaponBehavior extends CollidableDestroyableDamageableBehavior {
 
 
-    private collided: boolean= false;
+    collided: boolean= false;
 
     collisionHelper: CollisionHelper;
 
@@ -135,9 +135,9 @@ export class CollidableDamageWeaponBehavior extends CollidableDestroyableDamagea
 
     public isCollisionInterface(ownerLayer: CollidableCompositeLayer, collidableInterfaceCompositeInterface: CollidableInterfaceCompositeInterface): boolean{
 
-        if(this.collisionHelper!.isCollidable(collidableInterfaceCompositeInterface as CollidableCompositeLayer)) {
+        if(this.collisionHelper!.isCollidable(collidableInterfaceCompositeInterface as unknown as CollidableCompositeLayer)) {
 
-            let layerInterface: AllBinaryLayer = collidableInterfaceCompositeInterface as AllBinaryLayer;;
+            let layerInterface: AllBinaryLayer = collidableInterfaceCompositeInterface as unknown as AllBinaryLayer;;
 
 
             if(ownerLayer!.getGroupInterface()[0] != layerInterface!.getGroupInterface()[0]) {
@@ -170,7 +170,7 @@ export class CollidableDamageWeaponBehavior extends CollidableDestroyableDamagea
     //@Throws(Exception.constructor)
 
     public collideInterface(ownerLayer: CollidableCompositeLayer, collidableInterfaceCompositeInterface: CollidableInterfaceCompositeInterface){
-        this.damageUtil!.process(ownerLayer as DamageableInterface, collidableInterfaceCompositeInterface as DamageableInterface);
+        this.damageUtil!.process(ownerLayer as unknown as DamageableInterface, collidableInterfaceCompositeInterface as unknown as DamageableInterface);
 
         this.collided= true;
 

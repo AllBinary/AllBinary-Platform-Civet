@@ -72,10 +72,10 @@ export class HealLayerCircularStaticPool extends AllBinaryLayerCircularPool {
 
     public visit(sourceLayerInterface: AllBinaryLayer){
 
-        let healLayer: HealLayer = this.getNextInstance() as HealLayer;;
+        let healLayer: HealLayer = this.getNextInstance() as unknown as HealLayer;;
 
 
-        let healthInterfaceCompositeInterface: HealthInterfaceCompositeInterface = sourceLayerInterface as unknown as HealthInterfaceCompositeInterface;;
+        let healthInterfaceCompositeInterface: HealthInterfaceCompositeInterface = sourceLayerInterface as unknown as unknown as HealthInterfaceCompositeInterface;;
 
 
         let healthInterface: HealthInterface = healthInterfaceCompositeInterface!.getHealthInterface()!;;

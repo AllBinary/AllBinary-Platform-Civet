@@ -115,21 +115,21 @@ import { CommandRunnable } from './CommandRunnable.js';
 export class CommandFormInputProcessor extends BasicMenuInputProcessor {
 
 
-    private readonly MOTION_GESTURE_SOURCE_ID: number = GameKeyEventFactory.getInstance()!.MOTION_GESTURE_SOURCE_ID;
+    readonly MOTION_GESTURE_SOURCE_ID: number = GameKeyEventFactory.getInstance()!.MOTION_GESTURE_SOURCE_ID;
 
-    private readonly CLICK_DELAY: number = 150;
+    readonly CLICK_DELAY: number = 150;
 
-    private readonly clickTimeHelper: TimeDelayHelper = new TimeDelayHelper(this.CLICK_DELAY);
+    readonly clickTimeHelper: TimeDelayHelper = new TimeDelayHelper(this.CLICK_DELAY);
 
-    private readonly DOUBLE_CLICK_DELAY: number = 1200;
+    readonly DOUBLE_CLICK_DELAY: number = 1200;
 
-    private readonly doubleClickTimeHelper: TimeDelayHelper = new TimeDelayHelper(this.DOUBLE_CLICK_DELAY);
+    readonly doubleClickTimeHelper: TimeDelayHelper = new TimeDelayHelper(this.DOUBLE_CLICK_DELAY);
 
     readonly isSingleKeyProcessing: boolean = InputFeatureFactory.getInstance()!.isSingleKeyProcessing()!;
 
-    private form: ScrollSelectionForm;
+    form: ScrollSelectionForm;
 
-    private hasPressed: boolean = false;
+    hasPressed: boolean = false;
 
     public constructor(gameKeyEventList: BasicArrayList, playerInputId: number, gameCanvas: MyCanvas, form: ScrollSelectionForm){
         super(gameKeyEventList, playerInputId, gameCanvas);
@@ -181,11 +181,11 @@ export class CommandFormInputProcessor extends BasicMenuInputProcessor {
     }
 
 
-    private readonly PROCESS_COMMAND: string = "processCommand";
+    readonly PROCESS_COMMAND: string = "processCommand";
 
     processCommand(): number{
 
-        let commandCurrentSelectionForm: CommandCurrentSelectionForm = this.form as CommandCurrentSelectionForm;;
+        let commandCurrentSelectionForm: CommandCurrentSelectionForm = this.form as unknown as CommandCurrentSelectionForm;;
 
 
         let command: Command = commandCurrentSelectionForm!.getSelectedCommand()!;;
@@ -260,7 +260,7 @@ export class CommandFormInputProcessor extends BasicMenuInputProcessor {
 
             for (
                 let index: number = 0;index < size; index++) {
-                gameKeyEvent= list.objectArray[index]! as GameKeyEvent;
+                gameKeyEvent= list.objectArray[index]! as unknown as GameKeyEvent;
 
                 key= gameKeyEvent!.getKey();
 
@@ -331,7 +331,7 @@ export class CommandFormInputProcessor extends BasicMenuInputProcessor {
 
         if(lastIndex >= 0) {
 
-            let motionGestureEvent: MotionGestureEvent = this.motionGestureEventList!.objectArray[lastIndex]! as MotionGestureEvent;;
+            let motionGestureEvent: MotionGestureEvent = this.motionGestureEventList!.objectArray[lastIndex]! as unknown as MotionGestureEvent;;
 
             this.processMotionInput(motionGestureEvent);
 
@@ -434,7 +434,7 @@ export class CommandFormInputProcessor extends BasicMenuInputProcessor {
     }
 
 
-    private readonly NAME_LABEL: string = " ScrollSelectionForm: ";
+    readonly NAME_LABEL: string = " ScrollSelectionForm: ";
 
     public toString(): string{
 

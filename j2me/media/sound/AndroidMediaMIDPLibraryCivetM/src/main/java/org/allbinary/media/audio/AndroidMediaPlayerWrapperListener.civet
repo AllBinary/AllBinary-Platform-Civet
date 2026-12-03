@@ -11,6 +11,7 @@ import { Exception } from '../../../../java/lang/Exception.js';
 
 import { PlayerListenerI } from '../../../../javax/microedition/media/PlayerListener.js';
 const PlayerListener = PlayerListenerI;
+type PlayerListener = import('../../../../javax/microedition/media/PlayerListener.js').PlayerListener;
 //not GWT import const PlayerListener
 
 import { MediaPlayer } from '../../../../android/media/MediaPlayer.js';
@@ -148,9 +149,9 @@ export class AndroidMediaPlayerWrapperListener
             const outer$AndroidMediaPlayerWrapperListener = this; return class extends this.MediaPlayerOnBufferingUpdateListener {
 
 
-                private readonly ON_BUFFERING_UPDATE: string = "onBufferingUpdate()";
+                readonly ON_BUFFERING_UPDATE: string = "onBufferingUpdate()";
 
-                private readonly androidMediaPlayerWrapperListener: AndroidMediaPlayerWrapperListener;
+                readonly androidMediaPlayerWrapperListener: AndroidMediaPlayerWrapperListener;
 
                 public constructor(androidMediaPlayerWrapperListener: AndroidMediaPlayerWrapperListener){
 
@@ -177,9 +178,9 @@ export class AndroidMediaPlayerWrapperListener
             const outer$AndroidMediaPlayerWrapperListener = this; return class extends this.MediaPlayerOnPreparedListener {
 
 
-                private readonly ON_PREPARE: string = "onPrepare()";
+                readonly ON_PREPARE: string = "onPrepare()";
 
-                private readonly androidMediaPlayerWrapperListener: AndroidMediaPlayerWrapperListener;
+                readonly androidMediaPlayerWrapperListener: AndroidMediaPlayerWrapperListener;
 
                 public constructor(androidMediaPlayerWrapperListener: AndroidMediaPlayerWrapperListener){
 
@@ -209,9 +210,9 @@ export class AndroidMediaPlayerWrapperListener
             const outer$AndroidMediaPlayerWrapperListener = this; return class extends this.MediaPlayerOnErrorListener {
 
 
-                private readonly ON_ERROR: string = "onError()";
+                readonly ON_ERROR: string = "onError()";
 
-                private readonly androidMediaPlayerWrapperListener: AndroidMediaPlayerWrapperListener;
+                readonly androidMediaPlayerWrapperListener: AndroidMediaPlayerWrapperListener;
 
                 public constructor(androidMediaPlayerWrapperListener: AndroidMediaPlayerWrapperListener){
 
@@ -244,9 +245,9 @@ export class AndroidMediaPlayerWrapperListener
             const outer$AndroidMediaPlayerWrapperListener = this; return class extends this.MediaPlayerOnCompletionListener {
 
 
-                private readonly ON_COMPLETE: string = "onComplete()";
+                readonly ON_COMPLETE: string = "onComplete()";
 
-                private readonly androidMediaPlayerWrapperListener: AndroidMediaPlayerWrapperListener;
+                readonly androidMediaPlayerWrapperListener: AndroidMediaPlayerWrapperListener;
 
                 public constructor(androidMediaPlayerWrapperListener: AndroidMediaPlayerWrapperListener){
 
@@ -273,9 +274,9 @@ export class AndroidMediaPlayerWrapperListener
             }; })();
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
 
-    private readonly commonStrings: CommonStrings = CommonStrings.getInstance()!;
+    readonly commonStrings: CommonStrings = CommonStrings.getInstance()!;
 
-    private androidMediaPlayerWrapper: AndroidMediaPlayerWrapper = AndroidMediaPlayerWrapper.NULL_ANDROID_MEDIA_PLAYER_WRAPPER;
+    androidMediaPlayerWrapper: AndroidMediaPlayerWrapper = AndroidMediaPlayerWrapper.NULL_ANDROID_MEDIA_PLAYER_WRAPPER;
 
     public constructor(androidMediaPlayerWrapper: AndroidMediaPlayerWrapper){
 
@@ -311,13 +312,13 @@ export class AndroidMediaPlayerWrapperListener
     }
 
 
-    private mOnBufferingUpdateListener: MediaPlayer.OnBufferingUpdateListener = new this.AndroidMediaPlayerOnBufferingUpdateListener(this);
+    mOnBufferingUpdateListener: MediaPlayer.OnBufferingUpdateListener = new this.AndroidMediaPlayerOnBufferingUpdateListener(this);
 
-    private mOnPreparedListener: MediaPlayer.OnPreparedListener = new this.AndroidMediaPlayerOnPreparedListener(this);
+    mOnPreparedListener: MediaPlayer.OnPreparedListener = new this.AndroidMediaPlayerOnPreparedListener(this);
 
-    private mOnErrorListener: MediaPlayer.OnErrorListener = new this.AndroidMediaPlayerOnErrorListener(this);
+    mOnErrorListener: MediaPlayer.OnErrorListener = new this.AndroidMediaPlayerOnErrorListener(this);
 
-    private mOnCompletionListener: MediaPlayer.OnCompletionListener = new this.AndroidMediaPlayerOnCompletionListener(this);
+    mOnCompletionListener: MediaPlayer.OnCompletionListener = new this.AndroidMediaPlayerOnCompletionListener(this);
 
 }
 

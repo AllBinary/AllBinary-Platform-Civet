@@ -95,12 +95,33 @@ export class FileJDialog extends JDialog {
     }
 
 
-    readonly logUtil: LogUtil = LogUtil.getInstance()!;
+    logUtil: LogUtil = LogUtil.getInstance()!;
 
-    private finishedListenerInterface: FileJDialogListenerInterface;
+    finishedListenerInterface: FileJDialogListenerInterface;
 
-    public constructor(){
-        super();
+    public constructor(...args: any[]) {
+        super(...((function superArguments$(args: any[]): any[] {
+                        if(args.length === 0) {
+                            return Array.of<any>();
+                        }
+                        else if(args.length === 2) {
+                            const parent = args[0];
+                            const modal = args[1];
+                            return Array.of<any>(parent, modal);
+                        }
+
+                        return [];
+                })(args) as any[]));
+        if(args.length === 0) {
+            this.constructor$FileJDialog$0();
+        }
+        else if(args.length === 2) {
+            this.constructor$FileJDialog$1(args[0], args[1]);
+        }
+
+    }
+
+    private constructor$FileJDialog$0(): void {
 
 
         //For kotlin this is before the body of the constructor.
@@ -109,11 +130,10 @@ export class FileJDialog extends JDialog {
 
         this.getJFileChooser1()!.setMultiSelectionEnabled(true);
 
+
     }
 
-
-    public constructor(parent: Frame, modal: boolean){
-        super(parent, modal);
+    private constructor$FileJDialog$1(parent: Frame, modal: boolean): void {
 
 
         //For kotlin this is before the body of the constructor.
@@ -122,8 +142,8 @@ export class FileJDialog extends JDialog {
 
         this.getJFileChooser1()!.setMultiSelectionEnabled(true);
 
-    }
 
+    }
 
     public addFinishedListener(finishedListenerInterface: FileJDialogListenerInterface){
         this.finishedListenerInterface= finishedListenerInterface;
@@ -136,14 +156,14 @@ export class FileJDialog extends JDialog {
 
         setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
 
-        this.jFileChooser1!.addActionListener(new class extends ActionListener {
+        this.jFileChooser1!.addActionListener(((outer$FileJDialog: FileJDialog) => new class extends ActionListener {
 
-                public actionPerformed(evt: ActionEvent){
-                    jFileChooser1ActionPerformed(evt);
+                    public actionPerformed(evt: ActionEvent){
+                        outer$FileJDialog.jFileChooser1ActionPerformed(evt);
 
-                }
+                    }
 
-            }());
+                }())(this));
 
 
         let layout: org.jdesktop.layout.GroupLayout = new org.jdesktop.layout.GroupLayout(getContentPane());;
@@ -205,7 +225,7 @@ export class FileJDialog extends JDialog {
     }
 
 
-    private jFileChooser1: JFileChooser;
+    jFileChooser1: JFileChooser;
 
 }
 

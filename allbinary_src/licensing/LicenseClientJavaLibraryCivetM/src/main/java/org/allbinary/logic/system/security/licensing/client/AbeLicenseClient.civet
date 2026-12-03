@@ -80,9 +80,9 @@ export class AbeLicenseClient
 
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
 
-    private readonly commonStrings: CommonStrings = CommonStrings.getInstance()!;
+    readonly commonStrings: CommonStrings = CommonStrings.getInstance()!;
 
-    private readonly MINSERVERS: number = 3;
+    readonly MINSERVERS: number = 3;
 
     public constructor(){
 
@@ -103,7 +103,7 @@ export class AbeLicenseClient
 
 
             let abeLicenseInterface: AbeLicenseInterface = xmlRpcAbeLicenseClient!.get(
-                null) as AbeLicenseInterface;;
+                null) as unknown as AbeLicenseInterface;;
 
 
             let licenseId: string = abeLicenseInterface!.getLicenseId()!;;

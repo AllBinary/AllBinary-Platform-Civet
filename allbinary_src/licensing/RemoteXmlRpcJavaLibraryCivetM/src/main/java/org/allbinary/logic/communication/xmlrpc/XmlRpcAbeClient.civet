@@ -96,21 +96,21 @@ export class XmlRpcAbeClient
 
     readonly commonStrings: CommonStrings = CommonStrings.getInstance()!;
 
-    private readonly remoteMethod: string;
+    readonly remoteMethod: string;
 
-    private readonly clientInfo: AbeClientInformationInterface;
+    readonly clientInfo: AbeClientInformationInterface;
 
-    private client: XmlRpcHandler = NullXmlRpcHandler.NULL_XML_RPC_HANDLER;
+    client: XmlRpcHandler = NullXmlRpcHandler.NULL_XML_RPC_HANDLER;
 
-    private server: number;
+    server: number;
 
-    private start: number= 0;
+    start: number= 0;
 
-    private maxServers: number= 0;
+    maxServers: number= 0;
 
-    private isDone: boolean;
+    isDone: boolean;
 
-    private readonly START_SERVER: string = "Start With Server #";
+    readonly START_SERVER: string = "Start With Server #";
 
     readonly TRYING: string = "Trying Server #";
 
@@ -134,7 +134,7 @@ export class XmlRpcAbeClient
 
     readonly HOST_NOT_RESOLVED: string = "Host is unresolved";
 
-    private readonly myRandomFactory: MyRandomFactory = MyRandomFactory.getInstance()!;
+    readonly myRandomFactory: MyRandomFactory = MyRandomFactory.getInstance()!;
 
     public constructor(clientInfo: AbeClientInformationInterface, remoteMethod: string){
 
@@ -198,8 +198,8 @@ export class XmlRpcAbeClient
 
     tryAnother(anyType: any): any{
 
-        if(getServer() < getMaxServers()) {
-            this.setServer(getServer() + 1);
+        if(this.getServer() < this.getMaxServers()) {
+            this.setServer(this.getServer() + 1);
 
 
         }
@@ -211,7 +211,7 @@ export class XmlRpcAbeClient
         }
 
 
-        if(getServer() != getStart() && !isIsDone()) {
+        if(this.getServer() != this.getStart() && !this.isIsDone()) {
 
 
 

@@ -411,7 +411,7 @@ export class CategoryLoader extends CategoryModifierTree implements CategoryLoad
                         null
                         && categoryNode!.getNodeName()!.compareTo(CategoryData.getInstance()!.NAME) == 0) {
 
-                        let categoryInterface: CategoryInterface = this.categoryFactoryInterface!.getInstance(parentCategoryInterface!.getHierarchy()!.getRoot(), parentCategoryInterface, categoryNode) as CategoryInterface;;
+                        let categoryInterface: CategoryInterface = this.categoryFactoryInterface!.getInstance(parentCategoryInterface!.getHierarchy()!.getRoot(), parentCategoryInterface, categoryNode) as unknown as CategoryInterface;;
 
                         parentCategoryInterface!.addChild(categoryInterface);
 
@@ -475,7 +475,7 @@ export class CategoryLoader extends CategoryModifierTree implements CategoryLoad
                         null
                         && categoryNode!.getNodeName()!.compareTo(CategoryData.getInstance()!.NAME) == 0) {
 
-                        let categoryPropertiesInterface: CategoryPropertiesInterface = new CategoryProperties(categoryNode) as CategoryPropertiesInterface;;
+                        let categoryPropertiesInterface: CategoryPropertiesInterface = new CategoryProperties(categoryNode) as unknown as CategoryPropertiesInterface;;
 
                         loadedCategoryInterface!.addChildProperty(categoryPropertiesInterface);
 

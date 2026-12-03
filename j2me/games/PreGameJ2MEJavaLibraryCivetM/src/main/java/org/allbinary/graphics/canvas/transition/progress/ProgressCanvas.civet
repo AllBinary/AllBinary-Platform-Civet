@@ -124,35 +124,35 @@ export class ProgressCanvas extends RunnableCanvas implements PaintableInterface
 
     hasPainted: boolean= false;
 
-    private readonly backgroundBasicColor: BasicColor;
+    readonly backgroundBasicColor: BasicColor;
 
     public readonly GAUGE_PAINTABLE: Paintable = new ProgressPaintable(this);
 
-    private readonly maxValue: number = 100.0;
+    readonly maxValue: number = 100.0;
 
     readonly gauge: ABCustomGaugeItem;
 
-    private readonly TEXT: string = this.commonStrings!.LOADING;
+    readonly TEXT: string = this.commonStrings!.LOADING;
 
-    private readonly updateMyFontProcessor: MyFontProcessor = new UpdateMyFontProcessor(this);
+    readonly updateMyFontProcessor: MyFontProcessor = new UpdateMyFontProcessor(this);
 
-    private myFontProcessor: MyFontProcessor = this.updateMyFontProcessor;
+    myFontProcessor: MyFontProcessor = this.updateMyFontProcessor;
 
     allbinaryMidlet: AllBinaryMidlet = AllBinaryMidlet.getNullInstance()!;
 
-    private value: number= 0.0;
+    value: number= 0.0;
 
-    private text: string = this.TEXT;
+    text: string = this.TEXT;
 
-    private background: boolean = true;
+    background: boolean = true;
 
     paintable: PaintableInterface = this.GAUGE_PAINTABLE;
 
     public inProgress: boolean = false;
 
-    private readonly IN_GAME_PROCESSOR: Processor = new class extends Processor {
+    readonly IN_GAME_PROCESSOR: Processor = new class extends Processor {
 
-        private readonly pathFindingThreadPool: ThreadPool = PathFindingThreadPool.getInstance()!;
+        readonly pathFindingThreadPool: ThreadPool = PathFindingThreadPool.getInstance()!;
         //@Throws(Exception.constructor)
 
         public process(){
@@ -238,9 +238,9 @@ export class ProgressCanvas extends RunnableCanvas implements PaintableInterface
     }
 
 
-    private readonly backgroundLabel: string = "Background AI Game Loading...";
+    readonly backgroundLabel: string = "Background AI Game Loading...";
 
-    private readonly START_BACKGROUND: string = "startBackground";
+    readonly START_BACKGROUND: string = "startBackground";
 
     public startBackground(background: boolean){
         this.logUtil!.putF(this.commonStrings!.START, this, this.START_BACKGROUND);

@@ -64,7 +64,7 @@ export class AdvertisementCampaignInternalEntityFactory
     extends Object {
 
 
-    private static readonly CLASSNAME: string = "org.allbinary.data.tables.AdvertisementCampaignEntity";
+    static readonly CLASSNAME: string = "org.allbinary.data.tables.AdvertisementCampaignEntity";
 
     public static getInstance(): AdvertisementCampaignInternalEntityInterface{
 
@@ -75,7 +75,7 @@ export class AdvertisementCampaignInternalEntityFactory
 
 
             //if statement needs to be on the same line and ternary does not work the same way.
-            return new AdvertisementCampaignInternalEntity() as AdvertisementCampaignInternalEntityInterface;
+            return new AdvertisementCampaignInternalEntity() as unknown as AdvertisementCampaignInternalEntityInterface;
 
         }
         catch (caught: any) {

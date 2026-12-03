@@ -68,25 +68,44 @@ import { CssElementView } from './CssElementView.js';
 export class CssElementValidation extends CssElementView implements ValidationInterface {
 
 
-    readonly logUtil: LogUtil = LogUtil.getInstance()!;
+    logUtil: LogUtil = LogUtil.getInstance()!;
 
-    public constructor(){
-        super();
+    public constructor(...args: any[]) {
+        super(...((function superArguments$(args: any[]): any[] {
+                        if(args.length === 0) {
+                            return Array.of<any>();
+                        }
+                        else if(args.length === 1) {
+                            const node = args[0];
+                            return Array.of<any>(node);
+                        }
+
+                        return [];
+                })(args) as any[]));
+        if(args.length === 0) {
+            this.constructor$CssElementValidation$0();
+        }
+        else if(args.length === 1) {
+            this.constructor$CssElementValidation$1(args[0]);
+        }
+
+    }
+
+    private constructor$CssElementValidation$0(): void {
 
 
         //For kotlin this is before the body of the constructor.
 
+
     }
 
-
-    public constructor(node: Node){
-        super(node);
+    private constructor$CssElementValidation$1(node: Node): void {
 
 
         //For kotlin this is before the body of the constructor.
 
-    }
 
+    }
 
     public isValid(): Boolean{
 

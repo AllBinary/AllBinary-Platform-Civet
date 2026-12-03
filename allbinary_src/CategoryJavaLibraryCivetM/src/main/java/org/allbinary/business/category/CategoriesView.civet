@@ -60,7 +60,7 @@ export class CategoriesView
     implements DomNodeInterface {
 
 
-    private categoryInterface: CategoryInterface;
+    categoryInterface: CategoryInterface;
 
     public constructor(categoryInterface: CategoryInterface){
 
@@ -89,7 +89,7 @@ export class CategoriesView
         for (
             let i: number = 0;i < size; i++) {
 
-            let childCategoryInterface: CategoryInterface = childArray[i]! as CategoryInterface;;
+            let childCategoryInterface: CategoryInterface = childArray[i]! as unknown as CategoryInterface;;
 
 
             let childCategoryNode: Node = new CategoriesView(childCategoryInterface).toXmlNode(document)!;;

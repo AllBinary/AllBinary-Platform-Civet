@@ -113,12 +113,12 @@ export class ResolveCompleteMotionGestureListener
         for (
             let index: number = size - 1;index >= 0; index--) {
 
-            let association: MotionGestureToMotionGestureActionAssociation = commandActionsList!.objectArray[index]! as MotionGestureToMotionGestureActionAssociation;;
+            let association: MotionGestureToMotionGestureActionAssociation = commandActionsList!.objectArray[index]! as unknown as MotionGestureToMotionGestureActionAssociation;;
 
 
             if(association.isMotionGestureArrayEquals(list) == true) {
 
-                let completeMotionGestureInputEvent: GameKeyCompleteMotionGestureInputEvent = association.getCommandAction() as GameKeyCompleteMotionGestureInputEvent;;
+                let completeMotionGestureInputEvent: GameKeyCompleteMotionGestureInputEvent = association.getCommandAction() as unknown as GameKeyCompleteMotionGestureInputEvent;;
 
                 CompleteMotionGestureInputEventHandler.getInstance()!.fireEvent(completeMotionGestureInputEvent);
 

@@ -105,13 +105,13 @@ import { HighScoreUtil } from './HighScoreUtil.js';
 export class HighScoreTextBox extends CustomTextBox {
 
 
-    private readonly virtualKeyboardEventHandler: VirtualKeyboardEventHandler = VirtualKeyboardEventHandler.getInstance()!;
+    readonly virtualKeyboardEventHandler: VirtualKeyboardEventHandler = VirtualKeyboardEventHandler.getInstance()!;
 
-    private readonly highScoreUtil: HighScoreUtil;
+    readonly highScoreUtil: HighScoreUtil;
 
-    private readonly pleaseWait: Paintable = new SimpleTextPaintable(this.commonStrings!.PLEASE_WAIT, BasicColorFactory.getInstance()!.WHITE);
+    readonly pleaseWait: Paintable = new SimpleTextPaintable(this.commonStrings!.PLEASE_WAIT, BasicColorFactory.getInstance()!.WHITE);
 
-    private paintable: Paintable = NullPaintable.getInstance()!;
+    paintable: Paintable = NullPaintable.getInstance()!;
 
     public submitted: boolean = false;
 

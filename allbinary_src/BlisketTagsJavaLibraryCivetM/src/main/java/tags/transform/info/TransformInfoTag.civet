@@ -77,47 +77,66 @@ import { LogConfigTypes } from '../../../org/allbinary/logic/communication/log/c
 export class TransformInfoTag extends ModifyTag {
 
 
-    readonly logUtil: LogUtil = LogUtil.getInstance()!;
+    logUtil: LogUtil = LogUtil.getInstance()!;
 
-    private name: string;
+    name: string;
 
-    private storeName: string;
+    storeName: string;
 
-    private objectFile: string;
+    objectFile: string;
 
-    private anyType: string;
+    anyType: string;
 
-    private objectConfigFile: string;
+    objectConfigFile: string;
 
-    private objectConfig: string;
+    objectConfig: string;
 
-    private templateFile: string;
+    templateFile: string;
 
-    private template: string;
+    template: string;
 
-    private dataFile: string;
+    dataFile: string;
 
-    private data: string;
+    data: string;
 
-    private type: string;
+    type: string;
 
-    public constructor(){
-        super(new TransformInfoRequestHelperFactory());
+    public constructor(...args: any[]) {
+        super(...((function superArguments$(args: any[]): any[] {
+                        if(args.length === 0) {
+                            return Array.of<any>(new TransformInfoRequestHelperFactory());
+                        }
+                        else if(args.length === 1) {
+                            const tagHelperFactoryInterface = args[0];
+                            return Array.of<any>(tagHelperFactoryInterface);
+                        }
+
+                        return [];
+                })(args) as [any]));
+        if(args.length === 0) {
+            this.constructor$TransformInfoTag$0();
+        }
+        else if(args.length === 1) {
+            this.constructor$TransformInfoTag$1(args[0]);
+        }
+
+    }
+
+    private constructor$TransformInfoTag$0(): void {
 
 
         //For kotlin this is before the body of the constructor.
 
+
     }
 
-
-    public constructor(tagHelperFactoryInterface: TagHelperFactoryInterface){
-        super(tagHelperFactoryInterface);
+    private constructor$TransformInfoTag$1(tagHelperFactoryInterface: TagHelperFactoryInterface): void {
 
 
         //For kotlin this is before the body of the constructor.
 
-    }
 
+    }
 
     public setName(value: string){
         this.name= value;

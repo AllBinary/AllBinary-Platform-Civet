@@ -241,10 +241,10 @@ export class AbResponseHandler
 
     public static sendRedirect(pageContext: PageContext, page: string){
 
-        let request: HttpServletRequest = pageContext!.getRequest() as HttpServletRequest;;
+        let request: HttpServletRequest = pageContext!.getRequest() as unknown as HttpServletRequest;;
 
 
-        let response: HttpServletResponse = pageContext!.getResponse() as HttpServletResponse;;
+        let response: HttpServletResponse = pageContext!.getResponse() as unknown as HttpServletResponse;;
 
 
         let requestDispatcher: RequestDispatcher = request.getRequestDispatcher(page)!;;

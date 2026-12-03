@@ -130,41 +130,41 @@ export class UnitWaypointBehavior extends WaypointBehaviorBase implements Waypoi
 
     readonly commonSeps: CommonSeps = CommonSeps.getInstance()!;
 
-    private readonly unitWaypointStrings: UnitWaypointStrings = UnitWaypointStrings.getInstance()!;
+    readonly unitWaypointStrings: UnitWaypointStrings = UnitWaypointStrings.getInstance()!;
 
-    private longWeaponRange: number = 0;
+    longWeaponRange: number = 0;
 
-    private sensorAction: SensorAction = SensorActionFactory.getInstance()!.ATTACK;
+    sensorAction: SensorAction = SensorActionFactory.getInstance()!.ATTACK;
 
-    private readonly completeTimeDelayHelper: TimeDelayHelper;
+    readonly completeTimeDelayHelper: TimeDelayHelper;
 
     readonly currentGeographicMapCellHistoryP: GeographicMapCellHistory;
 
-    private lastPathGeographicMapCellPosition: GeographicMapCellPosition = SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION;
+    lastPathGeographicMapCellPosition: GeographicMapCellPosition = SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION;
 
-    private currentPathGeographicMapCellPosition: GeographicMapCellPosition = SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION;
+    currentPathGeographicMapCellPosition: GeographicMapCellPosition = SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION;
 
-    private readonly FAKE_WAYPOINT_LAYER: CollidableDestroyableDamageableLayer;
+    readonly FAKE_WAYPOINT_LAYER: CollidableDestroyableDamageableLayer;
 
     readonly targetList: BasicArrayList;
 
-    private readonly possibleTargetList: BasicArrayList;
+    readonly possibleTargetList: BasicArrayList;
 
     readonly associatedAdvancedRTSGameLayer: UnitLayer;
 
-    private moving: boolean = false;
+    moving: boolean = false;
 
-    private movingFromStopped: boolean = false;
+    movingFromStopped: boolean = false;
 
     waypointPathsListP: BasicArrayList = BasicArrayListUtil.getInstance()!.getImmutableInstance()!;
 
-    private currentTargetDistance: number = Integer.MAX_VALUE;
+    currentTargetDistance: number = Integer.MAX_VALUE;
 
     currentTargetLayerInterfaceP: CollidableDestroyableDamageableLayer = CollidableDestroyableDamageableLayer.getNullInstance()!;
 
-    private trackingWaypoint: boolean= false;
+    trackingWaypoint: boolean= false;
 
-    protected constructor(associatedAdvancedRTSGameLayer: UnitLayer, fakeWaypoint: CollidableDestroyableDamageableLayer){
+    public constructor(associatedAdvancedRTSGameLayer: UnitLayer, fakeWaypoint: CollidableDestroyableDamageableLayer){
 
         super();
         this.associatedAdvancedRTSGameLayer= associatedAdvancedRTSGameLayer;
@@ -200,7 +200,7 @@ export class UnitWaypointBehavior extends WaypointBehaviorBase implements Waypoi
 
     public onWaypointEvent(event: RTSLayerEvent){
 
-        let advancedRTSGameLayer: AdvancedRTSGameLayer = event.getRtsLayer() as AdvancedRTSGameLayer;;
+        let advancedRTSGameLayer: AdvancedRTSGameLayer = event.getRtsLayer() as unknown as AdvancedRTSGameLayer;;
 
         this.associatedAdvancedRTSGameLayer!.waypointLogHelperP!.onWaypointEvent(this.associatedAdvancedRTSGameLayer, advancedRTSGameLayer);
 
@@ -337,7 +337,7 @@ export class UnitWaypointBehavior extends WaypointBehaviorBase implements Waypoi
 
         if(size > 0) {
 
-            let geographicMapCellPositionBasicArrayList: BasicArrayList = BasicArrayListUtil.getInstance()!.getRandom(pathsList) as BasicArrayList;;
+            let geographicMapCellPositionBasicArrayList: BasicArrayList = BasicArrayListUtil.getInstance()!.getRandom(pathsList) as unknown as BasicArrayList;;
 
             this.setGeographicMapCellHistoryPath(geographicMapCellPositionBasicArrayList);
 
@@ -420,7 +420,7 @@ export class UnitWaypointBehavior extends WaypointBehaviorBase implements Waypoi
             if(this.insertWaypoint(0, this.FAKE_WAYPOINT_LAYER)) {
                 this.associatedAdvancedRTSGameLayer!.waypointLogHelperP!.moveAwayFromBuilding(this.associatedAdvancedRTSGameLayer);
 
-                this.setCurrentTargetLayerInterface(this.FAKE_WAYPOINT_LAYER as CollidableDestroyableDamageableLayer);
+                this.setCurrentTargetLayerInterface(this.FAKE_WAYPOINT_LAYER as unknown as CollidableDestroyableDamageableLayer);
 
 
                 let pathsList: BasicArrayList = buildingLayer!.getMoveOutOfBuildAreaPath(geographicMapCellPosition)!;;
@@ -436,7 +436,7 @@ export class UnitWaypointBehavior extends WaypointBehaviorBase implements Waypoi
     }
 
 
-    private readonly repeatedToLong: TimeDelayHelper = new TimeDelayHelper(22000);
+    readonly repeatedToLong: TimeDelayHelper = new TimeDelayHelper(22000);
 
     public needToMove(): boolean{
         this.associatedAdvancedRTSGameLayer!.waypointLogHelperP!.needToMove(this.associatedAdvancedRTSGameLayer, this);

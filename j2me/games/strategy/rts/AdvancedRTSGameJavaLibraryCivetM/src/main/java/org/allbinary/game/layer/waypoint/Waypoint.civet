@@ -129,9 +129,9 @@ export class Waypoint extends WaypointBase implements BuildingEventListenerInter
 
     readonly ownerLayer: PathFindingLayerInterface;
 
-    private endList: BasicArrayList = this.basicArrayListUtil!.getImmutableInstance()!;
+    endList: BasicArrayList = this.basicArrayListUtil!.getImmutableInstance()!;
 
-    private paths: BasicArrayList[][] = this.basicArrayListUtil!.NULL_ARRAY_OF_ARRAY;
+    paths: BasicArrayList[][] = this.basicArrayListUtil!.NULL_ARRAY_OF_ARRAY;
 
     public constructor(ownerLayer: PathFindingLayerInterface, sound: Sound){
         super(sound);
@@ -150,7 +150,7 @@ export class Waypoint extends WaypointBase implements BuildingEventListenerInter
         super.setAllBinaryGameLayerManager(allBinaryGameLayerManager);
 
 
-        let geographicMapCompositeInterface: GeographicMapCompositeInterface = allBinaryGameLayerManager as GeographicMapCompositeInterface;;
+        let geographicMapCompositeInterface: GeographicMapCompositeInterface = allBinaryGameLayerManager as unknown as GeographicMapCompositeInterface;;
 
 
         let geographicMapInterface: BasicGeographicMap = geographicMapCompositeInterface!.getGeographicMapInterface()[0]!;;
@@ -247,7 +247,7 @@ export class Waypoint extends WaypointBase implements BuildingEventListenerInter
 
     getEndGeographicMapCellPosition(startGeographicMapCellPosition: GeographicMapCellPosition): GeographicMapCellPosition{
 
-        let endGeographicMapCellPosition: GeographicMapCellPosition = this.basicArrayListUtil!.getRandom(this.endList) as GeographicMapCellPosition;;
+        let endGeographicMapCellPosition: GeographicMapCellPosition = this.basicArrayListUtil!.getRandom(this.endList) as unknown as GeographicMapCellPosition;;
 
 
         if(startGeographicMapCellPosition == endGeographicMapCellPosition) {
@@ -257,7 +257,7 @@ export class Waypoint extends WaypointBase implements BuildingEventListenerInter
 
             for (
                 let index: number = this.endList!.size() - 1;index >= 0; index--) {
-                endGeographicMapCellPosition= this.endList!.get(index) as GeographicMapCellPosition;
+                endGeographicMapCellPosition= this.endList!.get(index) as unknown as GeographicMapCellPosition;
 
 
                 if(startGeographicMapCellPosition != endGeographicMapCellPosition) {
@@ -337,19 +337,19 @@ export class Waypoint extends WaypointBase implements BuildingEventListenerInter
         }
 
 
-        let geographicMapCompositeInterface: GeographicMapCompositeInterface = this.allBinaryGameLayerManagerP as GeographicMapCompositeInterface;;
+        let geographicMapCompositeInterface: GeographicMapCompositeInterface = this.allBinaryGameLayerManagerP as unknown as GeographicMapCompositeInterface;;
 
 
         let geographicMapInterface: BasicGeographicMap = geographicMapCompositeInterface!.getGeographicMapInterface()[0]!;;
 
 
-        let raceTrackGeographicMap: RaceTrackGeographicMap = geographicMapInterface as RaceTrackGeographicMap;;
+        let raceTrackGeographicMap: RaceTrackGeographicMap = geographicMapInterface as unknown as RaceTrackGeographicMap;;
 
 
         let raceTrackGeographicMapCellTypeFactory: GeographicMapCellTypeFactory = raceTrackGeographicMap!.getGeographicMapCellTypeFactory()!;;
 
 
-        let customMapGenerator: CustomMapGenerator = raceTrackGeographicMap!.getCustomMapGenerator() as CustomMapGenerator;;
+        let customMapGenerator: CustomMapGenerator = raceTrackGeographicMap!.getCustomMapGenerator() as unknown as CustomMapGenerator;;
 
         customMapGenerator!.copyMapIntoCustomMap();
 
@@ -451,12 +451,12 @@ export class Waypoint extends WaypointBase implements BuildingEventListenerInter
 
         if(size > 0) {
 
-            let unitWaypointBehavior: UnitWaypointBehavior = unitLayer!.getWaypointBehavior() as UnitWaypointBehavior;;
+            let unitWaypointBehavior: UnitWaypointBehavior = unitLayer!.getWaypointBehavior() as unknown as UnitWaypointBehavior;;
 
 
             while(this.getConnectedWaypointList()!.size() > 0) {
 
-                let rtsLayer: CollidableDestroyableDamageableLayer = this.getConnectedWaypointList()!.get(0) as CollidableDestroyableDamageableLayer;;
+                let rtsLayer: CollidableDestroyableDamageableLayer = this.getConnectedWaypointList()!.get(0) as unknown as CollidableDestroyableDamageableLayer;;
 
 
                 if(rtsLayer!.isDestroyed()) {

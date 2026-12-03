@@ -58,7 +58,7 @@ import { PrimitiveIntUtil } from '../../../../org/allbinary/logic/math/Primitive
 export class SimultaneousCompoundIndexedAnimation extends IndexedAnimation {
 
 
-    private animationInterfaceArray: Animation[];
+    animationInterfaceArray: Animation[];
 
     public constructor(animationInterfaceArray: Animation[], animationBehavior: AnimationBehavior){
         super(animationBehavior);
@@ -82,7 +82,7 @@ export class SimultaneousCompoundIndexedAnimation extends IndexedAnimation {
         for (
             let index: number = this.animationInterfaceArray!.length
             ;--index >= 0; ) {
-            indexedAnimation= this.animationInterfaceArray[index]! as IndexedAnimation;
+            indexedAnimation= this.animationInterfaceArray[index]! as unknown as IndexedAnimation;
 
             indexedAnimation!.setFrame(frameIndex);
 
@@ -93,7 +93,7 @@ export class SimultaneousCompoundIndexedAnimation extends IndexedAnimation {
 
     public getFrame(): number{
 
-        let indexedAnimation: IndexedAnimation = this.animationInterfaceArray[0]! as IndexedAnimation;;
+        let indexedAnimation: IndexedAnimation = this.animationInterfaceArray[0]! as unknown as IndexedAnimation;;
 
 
 
@@ -106,7 +106,7 @@ export class SimultaneousCompoundIndexedAnimation extends IndexedAnimation {
 
     public getSize(): number{
 
-        let indexedAnimation: IndexedAnimation = this.animationInterfaceArray[0]! as IndexedAnimation;;
+        let indexedAnimation: IndexedAnimation = this.animationInterfaceArray[0]! as unknown as IndexedAnimation;;
 
 
 
@@ -128,7 +128,7 @@ export class SimultaneousCompoundIndexedAnimation extends IndexedAnimation {
         for (
             let index: number = this.animationInterfaceArray!.length
             ;--index >= 0; ) {
-            indexedAnimation= this.animationInterfaceArray[index]! as IndexedAnimation;
+            indexedAnimation= this.animationInterfaceArray[index]! as unknown as IndexedAnimation;
 
             indexedAnimation!.previousFrame();
 

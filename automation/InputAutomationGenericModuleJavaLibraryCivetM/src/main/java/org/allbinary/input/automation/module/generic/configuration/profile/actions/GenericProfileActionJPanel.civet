@@ -96,9 +96,9 @@ export class GenericProfileActionJPanel extends JPanel {
 
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
 
-    private genericProfileAction: GenericProfileAction;
+    genericProfileAction: GenericProfileAction;
 
-    private genericProfileActionScriptJPanel: GenericProfileActionScriptJPanel;
+    genericProfileActionScriptJPanel: GenericProfileActionScriptJPanel;
 
     public constructor(){
 
@@ -123,7 +123,7 @@ export class GenericProfileActionJPanel extends JPanel {
         this.getGenericProfileActionScriptJPanel()!.updateJTree();
 
 
-        let layout: GroupLayout = this.blankProfileActionScriptJPanel!.getLayout() as GroupLayout;;
+        let layout: GroupLayout = this.blankProfileActionScriptJPanel!.getLayout() as unknown as GroupLayout;;
 
         layout.setHorizontalGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING)!.addGap(0, 395, Short.MAX_VALUE)!.addComponent(this.getGenericProfileActionScriptJPanel(), GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE));
 
@@ -202,36 +202,36 @@ export class GenericProfileActionJPanel extends JPanel {
 
         this.newColorAtJButton!.setText("Color Range At");
 
-        this.newColorAtJButton!.addActionListener(new class extends ActionListener {
+        this.newColorAtJButton!.addActionListener(((outer$GenericProfileActionJPanel: GenericProfileActionJPanel) => new class extends ActionListener {
 
-                public actionPerformed(evt: ActionEvent){
-                    newColorAtJButtonActionPerformed(evt);
+                    public actionPerformed(evt: ActionEvent){
+                        outer$GenericProfileActionJPanel.newColorAtJButtonActionPerformed(evt);
 
-                }
+                    }
 
-            }());
+                }())(this));
 
         this.newTimeIntervalJButton!.setText("Time Interval");
 
-        this.newTimeIntervalJButton!.addActionListener(new class extends ActionListener {
+        this.newTimeIntervalJButton!.addActionListener(((outer$GenericProfileActionJPanel: GenericProfileActionJPanel) => new class extends ActionListener {
 
-                public actionPerformed(evt: ActionEvent){
-                    newTimeIntervalJButtonActionPerformed(evt);
+                    public actionPerformed(evt: ActionEvent){
+                        outer$GenericProfileActionJPanel.newTimeIntervalJButtonActionPerformed(evt);
 
-                }
+                    }
 
-            }());
+                }())(this));
 
         this.newAlwaysJButton!.setText("Always On/Off");
 
-        this.newAlwaysJButton!.addActionListener(new class extends ActionListener {
+        this.newAlwaysJButton!.addActionListener(((outer$GenericProfileActionJPanel: GenericProfileActionJPanel) => new class extends ActionListener {
 
-                public actionPerformed(evt: ActionEvent){
-                    newAlwaysJButtonActionPerformed(evt);
+                    public actionPerformed(evt: ActionEvent){
+                        outer$GenericProfileActionJPanel.newAlwaysJButtonActionPerformed(evt);
 
-                }
+                    }
 
-            }());
+                }())(this));
 
 
         let layout: GroupLayout = new GroupLayout(this);;
@@ -248,7 +248,7 @@ export class GenericProfileActionJPanel extends JPanel {
     newTimeIntervalJButtonActionPerformed(evt: ActionEvent){
         this.logUtil!.putF("New Time Interval Action Condition", this, "newTimeIntervalJButtonActionPerformed");
 
-        this.getGenericProfileAction()!.getGenericProfileActionScript()!.addCondition(new TimeIntervalActionScriptCondition() as ProfileActionScriptConditionInterface);
+        this.getGenericProfileAction()!.getGenericProfileActionScript()!.addCondition(new TimeIntervalActionScriptCondition() as unknown as ProfileActionScriptConditionInterface);
 
         this.updateProfileActionUI();
 
@@ -258,7 +258,7 @@ export class GenericProfileActionJPanel extends JPanel {
     newAlwaysJButtonActionPerformed(evt: ActionEvent){
         this.logUtil!.putF("New EveryTime Action Condition", this, "newEveryTimeJButtonActionPerformed");
 
-        this.getGenericProfileAction()!.getGenericProfileActionScript()!.addCondition(new AlwaysActionScriptCondition() as ProfileActionScriptConditionInterface);
+        this.getGenericProfileAction()!.getGenericProfileActionScript()!.addCondition(new AlwaysActionScriptCondition() as unknown as ProfileActionScriptConditionInterface);
 
         this.updateProfileActionUI();
 
@@ -268,24 +268,24 @@ export class GenericProfileActionJPanel extends JPanel {
     newColorAtJButtonActionPerformed(evt: ActionEvent){
         this.logUtil!.putF("New Color At Action Condition", this, "newColorAtJButtonActionPerformed");
 
-        this.getGenericProfileAction()!.getGenericProfileActionScript()!.addCondition(new ColorAtActionScriptCondition() as ProfileActionScriptConditionInterface);
+        this.getGenericProfileAction()!.getGenericProfileActionScript()!.addCondition(new ColorAtActionScriptCondition() as unknown as ProfileActionScriptConditionInterface);
 
         this.updateProfileActionUI();
 
     }
 
 
-    private blankProfileActionScriptJPanel: JPanel;
+    blankProfileActionScriptJPanel: JPanel;
 
-    private genericProfileActionScriptJScrollPane: JScrollPane;
+    genericProfileActionScriptJScrollPane: JScrollPane;
 
-    private ifJLabel: JLabel;
+    ifJLabel: JLabel;
 
-    private newAlwaysJButton: JButton;
+    newAlwaysJButton: JButton;
 
-    private newColorAtJButton: JButton;
+    newColorAtJButton: JButton;
 
-    private newTimeIntervalJButton: JButton;
+    newTimeIntervalJButton: JButton;
 
 }
 

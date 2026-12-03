@@ -53,7 +53,7 @@ export class TrackballMotionGestureFactory
     extends Object {
 
 
-    private static instance: any = NullUtil.getInstance()!.NULL_OBJECT;
+    static instance: any = NullUtil.getInstance()!.NULL_OBJECT;
 
     public static getInstance(): TrackballMotionGestureFactory{
 
@@ -67,7 +67,7 @@ export class TrackballMotionGestureFactory
 
 
         //if statement needs to be on the same line and ternary does not work the same way.
-        return TrackballMotionGestureFactory.instance as TrackballMotionGestureFactory;
+        return TrackballMotionGestureFactory.instance as unknown as TrackballMotionGestureFactory;
 
     }
 

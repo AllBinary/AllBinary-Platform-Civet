@@ -79,7 +79,7 @@ export class BasicHighScoresFactory extends HighScoresBase {
 
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
 
-    private readonly abeClientInformation: AbeClientInformationInterface;
+    readonly abeClientInformation: AbeClientInformationInterface;
 
     public constructor(abeClientInformation: AbeClientInformationInterface, softwareInformation: SoftwareInformation){
 
@@ -89,15 +89,15 @@ export class BasicHighScoresFactory extends HighScoresBase {
     }
 
 
-    private readonly highScoresArray: HighScores[] = new Array(1);
+    readonly highScoresArray: HighScores[] = new Array(1);
 
-    private readonly TOP: string = "Top";
+    readonly TOP: string = "Top";
 
-    private readonly SCORES: string = "Scores";
+    readonly SCORES: string = "Scores";
 
-    private readonly PERSONAL_HIGH_SCORES: string = "Personal Top Scores";
+    readonly PERSONAL_HIGH_SCORES: string = "Personal Top Scores";
 
-    private readonly FETCH: string = "fetchHighScores";
+    readonly FETCH: string = "fetchHighScores";
 
     public fetchHighScores(gameInfo: GameInfo, highScoresResultsListener: HighScoresResultsListener){
         this.logUtil!.putF("Getting Local HighScores", this, this.FETCH);

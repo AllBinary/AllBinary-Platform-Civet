@@ -72,7 +72,7 @@ export class AdminConfigurationRequestHelper extends ModifyTable {
 
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
 
-    private request: HttpServletRequest;
+    request: HttpServletRequest;
 
     public constructor(hashMap: HashMap<any, any>, pageContext: PageContext){
 
@@ -84,7 +84,7 @@ export class AdminConfigurationRequestHelper extends ModifyTable {
 
         }
 
-        this.request= pageContext!.getRequest() as HttpServletRequest;
+        this.request= pageContext!.getRequest() as unknown as HttpServletRequest;
 
     }
 
@@ -102,7 +102,7 @@ export class AdminConfigurationRequestHelper extends ModifyTable {
             let success: string = "Successfully inserted AdminConfiguration";;
 
 
-            let adminConfigurationInterface: AdminConfigurationInterface = new AdminConfiguration(this.request) as AdminConfigurationInterface;;
+            let adminConfigurationInterface: AdminConfigurationInterface = new AdminConfiguration(this.request) as unknown as AdminConfigurationInterface;;
 
             adminConfigurationInterface!.write();
 
@@ -199,7 +199,7 @@ export class AdminConfigurationRequestHelper extends ModifyTable {
             let success: string = "Updated AdminConfiguration Successful";;
 
 
-            let adminConfigurationInterface: AdminConfigurationInterface = new AdminConfiguration(this.request) as AdminConfigurationInterface;;
+            let adminConfigurationInterface: AdminConfigurationInterface = new AdminConfiguration(this.request) as unknown as AdminConfigurationInterface;;
 
 
             if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLTAGS)) {

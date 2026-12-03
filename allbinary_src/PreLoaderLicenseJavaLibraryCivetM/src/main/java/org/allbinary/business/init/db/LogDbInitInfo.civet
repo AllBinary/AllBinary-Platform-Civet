@@ -43,24 +43,24 @@ import { DbInitInfo } from './DbInitInfo.js';
 export class LogDbInitInfo extends DbInitInfo {
 
 
-    private static readonly INITFILE: string = "logdbinitdata.dat";
+    static readonly INITFILE: string = "logdbinitdata.dat";
 
     public constructor(...args: any[]) {
         if(args.length === 0) {
-            super(INITFILE, true);
-            this.constructor$0();
+            super(LogDbInitInfo.INITFILE, true);
+            this.constructor$LogDbInitInfo$0();
 
         }
         else if(args.length === 1) {
             const read = args[0];
-            super(INITFILE, read);
-            this.constructor$1(read);
+            super(LogDbInitInfo.INITFILE, read);
+            this.constructor$LogDbInitInfo$1(read);
 
         }
 
     }
 
-    private constructor$0(): void {
+    private constructor$LogDbInitInfo$0(): void {
 
 
         //For kotlin this is before the body of the constructor.
@@ -68,7 +68,7 @@ export class LogDbInitInfo extends DbInitInfo {
 
     }
 
-    private constructor$1(read: boolean): void {
+    private constructor$LogDbInitInfo$1(read: boolean): void {
 
 
         //For kotlin this is before the body of the constructor.

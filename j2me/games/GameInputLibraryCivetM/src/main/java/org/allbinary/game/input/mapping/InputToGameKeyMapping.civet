@@ -94,7 +94,7 @@ import { InputMapping } from './InputMapping.js';
 export class InputToGameKeyMapping extends InputMapping {
 
 
-    private static instance: any = NullUtil.getInstance()!.NULL_OBJECT;
+    static instance: any = NullUtil.getInstance()!.NULL_OBJECT;
 
     public static getNullInstance(): InputToGameKeyMapping{
 
@@ -108,19 +108,19 @@ export class InputToGameKeyMapping extends InputMapping {
 
 
         //if statement needs to be on the same line and ternary does not work the same way.
-        return InputToGameKeyMapping.instance as InputToGameKeyMapping;
+        return InputToGameKeyMapping.instance as unknown as InputToGameKeyMapping;
 
     }
 
 
-    private readonly gameKeyFactory: GameKeyFactory = GameKeyFactory.getInstance()!;
+    readonly gameKeyFactory: GameKeyFactory = GameKeyFactory.getInstance()!;
 
-    private readonly mappedGameKeys: GameKey[] = 
+    readonly mappedGameKeys: GameKey[] = 
         [
         this.gameKeyFactory!.UP,this.gameKeyFactory!.DOWN,this.gameKeyFactory!.LEFT,this.gameKeyFactory!.RIGHT
     ];
 
-    private readonly platformToGameKeyMapping: GameKey[] = new Array(InputFactory.getInstance()!.MAX);
+    readonly platformToGameKeyMapping: GameKey[] = new Array(InputFactory.getInstance()!.MAX);
 
     negativePlatformToGameKeyMapping: GameKey[] = [];
 
@@ -186,7 +186,7 @@ export class InputToGameKeyMapping extends InputMapping {
         for (
             let index: number = list.size() - 1;index >= 0; index--) {
 
-            let mappedToInput: Input = list.objectArray[index]! as Input;;
+            let mappedToInput: Input = list.objectArray[index]! as unknown as Input;;
 
             this.add(input, mappedToInput);
 
@@ -219,7 +219,7 @@ export class InputToGameKeyMapping extends InputMapping {
 
 
         if(id >= 0 && id < this.platformToGameKeyMapping!.length) {
-            this.platformToGameKeyMapping[id]= input as GameKey;
+            this.platformToGameKeyMapping[id]= input as unknown as GameKey;
 
 
         }

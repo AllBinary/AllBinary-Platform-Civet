@@ -65,9 +65,9 @@ export class EndGameProcessor extends Processor {
 
     readonly gameStateFactory: GameStateFactory = GameStateFactory.getInstance()!;
 
-    private gameCanvas: AllBinaryGameCanvas;
+    gameCanvas: AllBinaryGameCanvas;
 
-    private readonly WAIT: number = 5000;
+    readonly WAIT: number = 5000;
 
     public constructor(gameCanvas: AllBinaryGameCanvas){
 
@@ -87,7 +87,7 @@ export class EndGameProcessor extends Processor {
 
                 if(this.gameCanvas!.getGameState() == this.gameStateFactory!.SHOW_END_RESULT_GAME_STATE) {
 
-                    let highScoresBase: HighScoresHelperBase = this.gameCanvas!.highScoresHelper as HighScoresHelperBase;;
+                    let highScoresBase: HighScoresHelperBase = this.gameCanvas!.highScoresHelper as unknown as HighScoresHelperBase;;
 
 
                     let highScores: HighScores = highScoresBase!.getSelectedHighScores()!;;

@@ -63,7 +63,7 @@ export class PCKeyFactory
     extends Object {
 
 
-    private static readonly SINGLETON: PCKeyFactory = new PCKeyFactory();
+    static readonly SINGLETON: PCKeyFactory = new PCKeyFactory();
 
     public static getInstance(): PCKeyFactory{
 
@@ -75,7 +75,7 @@ export class PCKeyFactory
     }
 
 
-    private readonly keyEventWrapper: ABKeyEventWrapper = ABKeyEventWrapper.getInstance()!;
+    readonly keyEventWrapper: ABKeyEventWrapper = ABKeyEventWrapper.getInstance()!;
 
     public readonly UNKNOWN: PCGameKey = new PCGameKey(this.keyEventWrapper!.VK_UNDEFINED, "UNKNOWN");
 

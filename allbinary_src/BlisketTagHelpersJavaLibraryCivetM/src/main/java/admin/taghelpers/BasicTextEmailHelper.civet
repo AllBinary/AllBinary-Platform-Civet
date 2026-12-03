@@ -75,11 +75,11 @@ import { TagHelper } from './TagHelper.js';
 export class BasicTextEmailHelper extends TagHelper {
 
 
-    private readonly abeClientInformation: AbeClientInformationInterface = ServiceClientInformationInterfaceFactory.getInstance()!;
+    readonly abeClientInformation: AbeClientInformationInterface = ServiceClientInformationInterfaceFactory.getInstance()!;
 
-    private hashMap: HashMap<any, any>;
+    hashMap: HashMap<any, any>;
 
-    private pageContext: PageContext;
+    pageContext: PageContext;
 
     public constructor(hashMap: HashMap<any, any>, pageContext: PageContext){
 
@@ -101,7 +101,7 @@ export class BasicTextEmailHelper extends TagHelper {
         let adminEmailTextBody: string = this.hashMap!.get("Body") as string;;
 
 
-        let adminBasicEmailInfo: BasicEmailInfo = new AdminEmailInfo(adminEmailSubject, adminEmailTextBody) as BasicEmailInfo;;
+        let adminBasicEmailInfo: BasicEmailInfo = new AdminEmailInfo(adminEmailSubject, adminEmailTextBody) as unknown as BasicEmailInfo;;
 
 
         let adminEmailInfo: EmailInfo = new EmailInfo(adminBasicEmailInfo);;

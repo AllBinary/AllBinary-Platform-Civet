@@ -72,7 +72,7 @@ export class ValidationViewHelper extends ViewHelper implements ValidationCompon
 
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
 
-    private viewInterface: ValidationComponentInterface;
+    viewInterface: ValidationComponentInterface;
 
     public constructor(hashMap: HashMap<any, any>, pageContext: PageContext){
         super(hashMap, pageContext);
@@ -80,7 +80,7 @@ export class ValidationViewHelper extends ViewHelper implements ValidationCompon
 
         //For kotlin this is before the body of the constructor.
 
-        this.viewInterface= this.getViewObject() as ValidationComponentInterface;
+        this.viewInterface= this.getViewObject() as unknown as ValidationComponentInterface;
 
 
         if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.TAGHELPER)) {

@@ -83,7 +83,7 @@ export class ImageComparisonResult
 
     readonly commonStrings: CommonStrings = CommonStrings.getInstance()!;
 
-    private readonly bufferedImages: BufferedImage[] = new Array(2);
+    readonly bufferedImages: BufferedImage[] = new Array(2);
 
     public readonly name: string;
 
@@ -95,19 +95,19 @@ export class ImageComparisonResult
 
     public readonly imageWidth: number;
 
-    private readonly nonMatchingPixelVector: BasicArrayList;
+    readonly nonMatchingPixelVector: BasicArrayList;
 
-    private readonly frameOne: Long;
+    readonly frameOne: Long;
 
-    private readonly frameTwo: Long;
+    readonly frameTwo: Long;
 
     public pixelsThatMatch: number= 0;
 
     public pixelsIgnored: number= 0;
 
-    private tolerance: number= 0;
+    tolerance: number= 0;
 
-    private matchingPercent: number =  -1;
+    matchingPercent: number =  -1;
 
     public constructor(name: string, bufferedImage: BufferedImage, bufferedImage2: BufferedImage, frameOne: Long, frameTwo: Long, tolerance: number){
 

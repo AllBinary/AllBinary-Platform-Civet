@@ -76,7 +76,7 @@ export class AngleFactory
     extends Object {
 
 
-    private static readonly instance: AngleFactory = new AngleFactory();
+    static readonly instance: AngleFactory = new AngleFactory();
 
     public static getInstance(): AngleFactory{
 
@@ -116,9 +116,9 @@ export class AngleFactory
 
     public readonly QUARTER_TOTAL_ANGLE: number = 90;
 
-    private readonly angleArray: Angle[] = new Array(globalThis.Math.trunc(this.TOTAL_ANGLE));
+    readonly angleArray: Angle[] = new Array(globalThis.Math.trunc(this.TOTAL_ANGLE));
 
-    private readonly NEGATIVE_ONE: number =  -1;
+    readonly NEGATIVE_ONE: number =  -1;
 
     public readonly NOT_ANGLE: NamedAngle = new NamedAngle(this.NEGATIVE_ONE, CommonStrings.getInstance()!.EMPTY);
 
@@ -198,7 +198,7 @@ export class AngleFactory
     }
 
 
-    private readonly frameUtil: FrameUtil = FrameUtil.getInstance()!;
+    readonly frameUtil: FrameUtil = FrameUtil.getInstance()!;
 
     public getAt(index: number): Angle{
 

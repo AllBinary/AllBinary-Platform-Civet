@@ -82,7 +82,7 @@ export class TransformInfoPropertiesFactory
     extends Object {
 
 
-    private static readonly instance: TransformInfoPropertiesFactory = new TransformInfoPropertiesFactory();
+    static readonly instance: TransformInfoPropertiesFactory = new TransformInfoPropertiesFactory();
     static getInstance(...args: any[]): any {
 
 
@@ -127,7 +127,7 @@ export class TransformInfoPropertiesFactory
         let attributes: NamedNodeMap = node.getAttributes()!;;
 
 
-        let attrNode: Attr = attributes.getNamedItem(transformInfoData!.NAME) as Attr;;
+        let attrNode: Attr = attributes.getNamedItem(transformInfoData!.NAME) as unknown as Attr;;
 
 
         let name: string = attrNode!.getValue()!;;

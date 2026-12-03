@@ -79,7 +79,7 @@ export class UniqueTokens
     extends Object {
 
 
-    private readonly specialCharacters: BasicArrayList = new BasicArrayListD();
+    readonly specialCharacters: BasicArrayList = new BasicArrayListD();
 
     public constructor(){
 
@@ -193,7 +193,7 @@ export class UniqueTokens
                             let subCleanString: string = subKeywordVector!.get(spaceIndex) as string;;
 
 
-                            if(!isSpecialCharacter(subCleanString) && !numberOnly(subCleanString)) {
+                            if(!this.isSpecialCharacter(subCleanString) && !this.numberOnly(subCleanString)) {
                                 hashSet!.add(subCleanString);
 
 

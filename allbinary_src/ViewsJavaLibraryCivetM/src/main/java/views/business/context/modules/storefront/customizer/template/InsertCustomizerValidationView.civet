@@ -125,7 +125,7 @@ export class InsertCustomizerValidationView extends HttpStoreComponentView imple
 
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
 
-    private viewName: string;
+    viewName: string;
 
     public constructor(transformInfoInterface: TransformInfoInterface){
         super(transformInfoInterface);
@@ -200,7 +200,7 @@ export class InsertCustomizerValidationView extends HttpStoreComponentView imple
                 for (
                     let index: number = 0;index < size; index++) {
 
-                    let transformInfo: TransformInfo = componentVector!.get(index) as TransformInfo;;
+                    let transformInfo: TransformInfo = componentVector!.get(index) as unknown as TransformInfo;;
 
 
                     let transformInfoName: string = transformInfo!.getName()!;;

@@ -133,7 +133,7 @@ import { ScoreComparator } from './ScoreComparator.js';
 export class RecordStoreHighScores extends HighScores {
 
 
-    private static readonly hashTable: ABHashtable<any, any> = StdUtil.getInstance()!.createHashtable()!;
+    static readonly hashTable: ABHashtable<any, any> = StdUtil.getInstance()!.createHashtable()!;
     //@Synchronized //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
 
     public static getInstance(abeClientInformation: AbeClientInformationInterface, gameInfo: GameInfo, highScoreName: string, heading: string, columnTwoHeading: string, recordComparatorInterface: RecordComparator): HighScores{
@@ -162,28 +162,28 @@ export class RecordStoreHighScores extends HighScores {
 
 
         //if statement needs to be on the same line and ternary does not work the same way.
-        return highScoresCanBeNull as HighScores;
+        return highScoresCanBeNull as unknown as HighScores;
 
     }
 
 
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
 
-    private readonly commonStrings: CommonStrings = CommonStrings.getInstance()!;
+    readonly commonStrings: CommonStrings = CommonStrings.getInstance()!;
 
-    private readonly platformRecordIdUtil: PlatformRecordIdUtil = PlatformRecordIdUtil.getInstance()!;
+    readonly platformRecordIdUtil: PlatformRecordIdUtil = PlatformRecordIdUtil.getInstance()!;
 
-    private readonly tsUtil: TsUtil = TsUtil.getInstance()!;
+    readonly tsUtil: TsUtil = TsUtil.getInstance()!;
 
-    private readonly RECORD_ID: string = "_HS";
+    readonly RECORD_ID: string = "_HS";
 
-    private readonly MAXHIGHSCORES: number = 100;
+    readonly MAXHIGHSCORES: number = 100;
 
-    private readonly gameInfo: GameInfo;
+    readonly gameInfo: GameInfo;
 
-    private readonly abeClientInformation: AbeClientInformationInterface;
+    readonly abeClientInformation: AbeClientInformationInterface;
 
-    private readonly recordComparatorInterface: RecordComparator;
+    readonly recordComparatorInterface: RecordComparator;
 
     private constructor(abeClientInformation: AbeClientInformationInterface, gameInfo: GameInfo, name: string, heading: string, columnTwoHeading: string, recordComparatorInterface: RecordComparator){
         super(name, heading, columnTwoHeading);
@@ -303,7 +303,7 @@ export class RecordStoreHighScores extends HighScores {
             let recordEnum: RecordEnumeration = recordStore!.enumerateRecords(NullRecordFilter.NULL_RECORD_FILTER, NullRecordComparator.NULL_RECORD_COMPARATOR, true)!;;
 
 
-            let scoreComparator: ScoreComparator = (this.recordComparatorInterface as ScoreComparator);;
+            let scoreComparator: ScoreComparator = (this.recordComparatorInterface as unknown as ScoreComparator);;
 
 
             let bestHighScore: HighScore = new HighScore( -1, "none", GameInfo.NONE, scoreComparator!.getBestScore());;
@@ -469,7 +469,7 @@ export class RecordStoreHighScores extends HighScores {
                         for (
                             let index: number = 0;index < size; index++) {
 
-                            let highScore: HighScore = list.objectArray[index]! as HighScore;;
+                            let highScore: HighScore = list.objectArray[index]! as unknown as HighScore;;
 
 
                             if(this.recordComparatorInterface!.compare(newHighScore!.getAsBytes(), highScore!.getAsBytes()) == RecordComparatorI.PRECEDES) {
@@ -625,7 +625,7 @@ export class RecordStoreHighScores extends HighScores {
                 for (
                     let index: number = 0;index < size; index++) {
 
-                    let highScore: HighScore = list.objectArray[index]! as HighScore;;
+                    let highScore: HighScore = list.objectArray[index]! as unknown as HighScore;;
 
 
                     if(this.recordComparatorInterface!.compare(newHighScore!.getAsBytes(), highScore!.getAsBytes()) == RecordComparatorI.FOLLOWS) {
@@ -691,7 +691,7 @@ export class RecordStoreHighScores extends HighScores {
         for (
             let index: number = 0;index < size; index++) {
 
-            let highScore: HighScore = list.objectArray[index]! as HighScore;;
+            let highScore: HighScore = list.objectArray[index]! as unknown as HighScore;;
 
             stringBuffer!.append(highScore!.getScoreString());
 

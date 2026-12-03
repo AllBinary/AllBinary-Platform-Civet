@@ -55,7 +55,7 @@ export class LogUtil /*actual*/
     static readonly PUBLIC: string = '%{public}s';
 
 
-    private static readonly instance: LogUtil = new LogUtil();
+    static readonly instance: LogUtil = new LogUtil();
 
     /*actual*/ public static getInstance(): LogUtil{
 
@@ -67,11 +67,11 @@ export class LogUtil /*actual*/
     }
 
 
-    private readonly logFormatUtil: LogFormatUtil = LogFormatUtil.getInstance()!;
+    readonly logFormatUtil: LogFormatUtil = LogFormatUtil.getInstance()!;
 
-    private readonly LABEL: string = "org.allbinary";
+    readonly LABEL: string = "org.allbinary";
 
-    private readonly LOG_SUCCESS: string = "org.allbinary: ";
+    readonly LOG_SUCCESS: string = "org.allbinary: ";
 
     private constructor(){
 

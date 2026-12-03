@@ -78,21 +78,21 @@ import { TimeDelayHelper } from '../../../../org/allbinary/time/TimeDelayHelper.
 export class PressStartMenuPaintable extends Paintable implements UpdateMyFontInterface {
 
 
-    private readonly displayInfo: DisplayInfoSingleton = DisplayInfoSingleton.getInstance()!;
+    readonly displayInfo: DisplayInfoSingleton = DisplayInfoSingleton.getInstance()!;
 
-    private readonly PRESS_START: string = "Press Screen To Start";
+    readonly PRESS_START: string = "Press Screen To Start";
 
-    private readonly KEY_START: string = "Press or Click F2 To Begin";
+    readonly KEY_START: string = "Press or Click F2 To Begin";
 
-    private readonly MENU_START: string = "Press Start From The Menu To Begin";
+    readonly MENU_START: string = "Press Start From The Menu To Begin";
 
-    private myFontProcessor: MyFontProcessor = new UpdateMyFontProcessor(this);
+    myFontProcessor: MyFontProcessor = new UpdateMyFontProcessor(this);
 
-    private startString: string = StringUtil.getInstance()!.EMPTY_STRING;
+    startString: string = StringUtil.getInstance()!.EMPTY_STRING;
 
-    private timeDelayHelper: TimeDelayHelper = new TimeDelayHelper(1100);
+    timeDelayHelper: TimeDelayHelper = new TimeDelayHelper(1100);
 
-    private flash: boolean= false;
+    flash: boolean= false;
 
     public constructor(){
 
@@ -119,11 +119,11 @@ export class PressStartMenuPaintable extends Paintable implements UpdateMyFontIn
     }
 
 
-    private anchor: number = Anchor.TOP_LEFT;
+    anchor: number = Anchor.TOP_LEFT;
 
-    private beginWidth: number= 0;
+    beginWidth: number= 0;
 
-    private line: number= 0;
+    line: number= 0;
 
     public updateMeasurement(graphics: Graphics){
 

@@ -55,7 +55,7 @@ export class LocalPlayerInputIdFactory
     extends Object {
 
 
-    private static readonly instance: LocalPlayerInputIdFactory = new LocalPlayerInputIdFactory();
+    static readonly instance: LocalPlayerInputIdFactory = new LocalPlayerInputIdFactory();
 
     public static getInstance(): LocalPlayerInputIdFactory{
 
@@ -71,15 +71,15 @@ export class LocalPlayerInputIdFactory
 
     public readonly MAX_NUMBER_OF_PLAYERS: number = 6;
 
-    private readonly MAX_FAST_DEVICEID: number = 65;
+    readonly MAX_FAST_DEVICEID: number = 65;
 
-    private readonly deviceIdToplayerId: number[] = new Array(this.MAX_FAST_DEVICEID).fill(0);
+    readonly deviceIdToplayerId: number[] = new Array(this.MAX_FAST_DEVICEID).fill(0);
 
-    private readonly playerIdToDeviceId: number[] = new Array(this.MAX_NUMBER_OF_PLAYERS).fill(0);
+    readonly playerIdToDeviceId: number[] = new Array(this.MAX_NUMBER_OF_PLAYERS).fill(0);
 
-    private readonly playersInPlay: boolean[] = new Array(this.MAX_NUMBER_OF_PLAYERS).fill(false);
+    readonly playersInPlay: boolean[] = new Array(this.MAX_NUMBER_OF_PLAYERS).fill(false);
 
-    private totalDevicesMapped: number = 0;
+    totalDevicesMapped: number = 0;
 
     private constructor(){
 

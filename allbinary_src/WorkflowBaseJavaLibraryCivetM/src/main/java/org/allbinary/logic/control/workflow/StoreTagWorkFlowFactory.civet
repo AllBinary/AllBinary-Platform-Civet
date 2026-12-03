@@ -88,7 +88,7 @@ export class StoreTagWorkFlowFactory
     extends Object {
 
 
-    private static readonly instance: StoreTagWorkFlowFactory = new StoreTagWorkFlowFactory();
+    static readonly instance: StoreTagWorkFlowFactory = new StoreTagWorkFlowFactory();
     static getInstance(...args: any[]): any {
 
 
@@ -166,7 +166,7 @@ export class StoreTagWorkFlowFactory
 
 
             //if statement needs to be on the same line and ternary does not work the same way.
-            return AbeFactory.getInstance()!.getInstance(abeClientInformation, workFlowClassName, classes, params) as StoreWorkFlowInterface;
+            return AbeFactory.getInstance()!.getInstance(abeClientInformation, workFlowClassName, classes, params) as unknown as StoreWorkFlowInterface;
 
         }
         catch (caught: any) {

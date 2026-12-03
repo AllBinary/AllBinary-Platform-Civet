@@ -143,13 +143,13 @@ export class QuoteHelper extends BasicTable {
 
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
 
-    private readonly abeClientInformation: AbeClientInformationInterface = ServiceClientInformationInterfaceFactory.getInstance()!;
+    readonly abeClientInformation: AbeClientInformationInterface = ServiceClientInformationInterfaceFactory.getInstance()!;
 
-    private readonly weblisketSession: WeblisketSession;
+    readonly weblisketSession: WeblisketSession;
 
-    private readonly storeFrontInterface: StoreFrontInterface;
+    readonly storeFrontInterface: StoreFrontInterface;
 
-    private readonly portion: Portion;
+    readonly portion: Portion;
 
     public constructor(hashMap: HashMap<any, any>, pageContext: PageContext){
 
@@ -201,7 +201,7 @@ export class QuoteHelper extends BasicTable {
         let userEmailTextBody: string = stringBuffer!.toString()!;;
 
 
-        let basicEmailInfo: BasicEmailInfo = new StoreEmailInfo(this.storeFrontInterface, userEmailSubject, userEmailTextBody) as BasicEmailInfo;;
+        let basicEmailInfo: BasicEmailInfo = new StoreEmailInfo(this.storeFrontInterface, userEmailSubject, userEmailTextBody) as unknown as BasicEmailInfo;;
 
 
         let emailInfo: EmailInfo = new EmailInfo(basicEmailInfo);;
@@ -251,7 +251,7 @@ export class QuoteHelper extends BasicTable {
         let adminEmailTextBody: string = stringBuffer!.toString()!;;
 
 
-        let basicEmailInfo: BasicEmailInfo = new StoreEmailInfo(this.storeFrontInterface, adminEmailSubject, adminEmailTextBody) as BasicEmailInfo;;
+        let basicEmailInfo: BasicEmailInfo = new StoreEmailInfo(this.storeFrontInterface, adminEmailSubject, adminEmailTextBody) as unknown as BasicEmailInfo;;
 
 
         let emailInfo: EmailInfo = new EmailInfo(basicEmailInfo);;
@@ -295,7 +295,7 @@ export class QuoteHelper extends BasicTable {
             for (
                 let index: number = 0;index < size; index++) {
 
-                let nextId: number = (vector.get(index) as Integer).intValue()!;;
+                let nextId: number = (vector.get(index) as unknown as Integer).intValue()!;;
 
 
                 if(id < nextId) {

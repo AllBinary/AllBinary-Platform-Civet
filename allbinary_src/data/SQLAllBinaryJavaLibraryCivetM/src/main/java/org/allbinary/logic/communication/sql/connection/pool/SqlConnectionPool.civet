@@ -82,7 +82,7 @@ export class SqlConnectionPool
     extends Object {
 
 
-    private static readonly instance: SqlConnectionPool = new SqlConnectionPool();
+    static readonly instance: SqlConnectionPool = new SqlConnectionPool();
 
     public static getInstance(): SqlConnectionPool{
 
@@ -98,28 +98,28 @@ export class SqlConnectionPool
 
     readonly stdUtil: StdUtil = StdUtil.getInstance()!;
 
-    private connectionHashMap: HashMap<any, any> = 
+    connectionHashMap: HashMap<any, any> = 
         null;
 
-    private readonly FIRST_NEW_CONNECTION_CREATED: string = "First New Connection Created: ";
+    readonly FIRST_NEW_CONNECTION_CREATED: string = "First New Connection Created: ";
 
-    private readonly FIRST: string = "First ";
+    readonly FIRST: string = "First ";
 
-    private readonly NEW_CONNECTION_FOR: string = "New Connection For ";
+    readonly NEW_CONNECTION_FOR: string = "New Connection For ";
 
-    private readonly CREATED: string = " Created";
+    readonly CREATED: string = " Created";
 
-    private readonly NUMBER_OF_SQL_CONNECTIONS_FOR: string = "Number Of Sql Connections for: ";
+    readonly NUMBER_OF_SQL_CONNECTIONS_FOR: string = "Number Of Sql Connections for: ";
 
-    private readonly NUMBER_OF_SQL_CONNECTION_VECTORS: string = "Number Of Sql Connection Vectors: ";
+    readonly NUMBER_OF_SQL_CONNECTION_VECTORS: string = "Number Of Sql Connection Vectors: ";
 
-    private readonly IS: string = " is ";
+    readonly IS: string = " is ";
 
-    private readonly CONNECTION_ALLREADY_CLOSED: string = "Connection AllReady Closed";
+    readonly CONNECTION_ALLREADY_CLOSED: string = "Connection AllReady Closed";
 
-    private readonly METHOD_GET: string = "get()";
+    readonly METHOD_GET: string = "get()";
 
-    private readonly METHOD_ADD: string = "add()";
+    readonly METHOD_ADD: string = "add()";
 
     private constructor(){
 
@@ -155,7 +155,7 @@ export class SqlConnectionPool
 
         else {
 
-            let connectionVector: BasicArrayList = this.connectionHashMap!.get(url) as BasicArrayList;;
+            let connectionVector: BasicArrayList = this.connectionHashMap!.get(url) as unknown as BasicArrayList;;
 
 
             if(connectionVector == 
@@ -221,7 +221,7 @@ export class SqlConnectionPool
                 for (
                     let i: number = 0;i < size; i++) {
 
-                    let sqlConnection: Connection = connectionVector!.get(i) as Connection;;
+                    let sqlConnection: Connection = connectionVector!.get(i) as unknown as Connection;;
 
 
                     if(!sqlConnection!.isClosed()) {
@@ -252,7 +252,7 @@ export class SqlConnectionPool
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return sqlConnection as Connection;
+                        return sqlConnection as unknown as Connection;
 
 
                     }
@@ -313,7 +313,7 @@ export class SqlConnectionPool
             }
 
             else {
-                connectionVector= this.connectionHashMap!.get(url) as BasicArrayList;
+                connectionVector= this.connectionHashMap!.get(url) as unknown as BasicArrayList;
 
 
                 if(connectionVector == 

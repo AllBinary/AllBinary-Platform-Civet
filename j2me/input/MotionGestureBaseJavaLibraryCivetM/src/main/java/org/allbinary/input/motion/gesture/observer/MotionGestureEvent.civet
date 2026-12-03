@@ -71,17 +71,17 @@ type CommonLabels<T = any, U = any> = import('../../../../string/CommonLabels.js
 export class MotionGestureEvent extends AllBinaryEventObject {
 
 
-    private static readonly PREVIOUS: string = " Previous: ";
+    static readonly PREVIOUS: string = " Previous: ";
 
-    private static readonly HASHCODE: string = " hashcode: ";
+    static readonly HASHCODE: string = " hashcode: ";
 
-    private motionGesture: MotionGestureInput = TouchMotionGestureFactory.getInstance()!.NO_MOTION;
+    motionGesture: MotionGestureInput = TouchMotionGestureFactory.getInstance()!.NO_MOTION;
 
-    private readonly id: number;
+    readonly id: number;
 
-    private previousPoint: GPoint = PointFactory.getInstance()!.ZERO_ZERO;
+    previousPoint: GPoint = PointFactory.getInstance()!.ZERO_ZERO;
 
-    private currentPoint: GPoint = PointFactory.getInstance()!.ZERO_ZERO;
+    currentPoint: GPoint = PointFactory.getInstance()!.ZERO_ZERO;
 
     public constructor(source: any, id: number, motionGesture: MotionGestureInput){
         super(source);
@@ -144,7 +144,7 @@ export class MotionGestureEvent extends AllBinaryEventObject {
     }
 
 
-    private readonly commonLabels: CommonLabels = CommonLabels.getInstance()!;
+    readonly commonLabels: CommonLabels = CommonLabels.getInstance()!;
 
     public toString(): string{
 

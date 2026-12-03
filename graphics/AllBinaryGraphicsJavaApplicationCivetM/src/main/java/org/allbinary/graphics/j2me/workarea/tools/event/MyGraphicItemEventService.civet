@@ -60,7 +60,7 @@ export class MyGraphicItemEventService
     extends Object {
 
 
-    private static listenerList: EventListenerList = new EventListenerList();
+    static listenerList: EventListenerList = new EventListenerList();
 
     public static DELETE: string = "delete";
 
@@ -74,14 +74,14 @@ export class MyGraphicItemEventService
     //@Synchronized //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
 
     public static addListener(listener: MyGraphicItemEventListener){
-        MyGraphicItemEventService.listenerList!.add(listener.constructor as Class<any><any> as Class<EventListener><any>, listener as EventListener);
+        MyGraphicItemEventService.listenerList!.add(listener.constructor as unknown as Class<any><any> as unknown as Class<EventListener><any>, listener as unknown as EventListener);
 
     }
 
     //@Synchronized //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
 
     public static removeListener(listener: MyGraphicItemEventListener){
-        MyGraphicItemEventService.listenerList!.remove(listener.constructor as Class<any><any> as Class<EventListener><any>, listener as EventListener);
+        MyGraphicItemEventService.listenerList!.remove(listener.constructor as unknown as Class<any><any> as unknown as Class<EventListener><any>, listener as unknown as EventListener);
 
     }
 
@@ -91,7 +91,7 @@ export class MyGraphicItemEventService
 
     public static fire(evt: MyGraphicItemEvent){
 
-        let listeners: any[] = listenerList!.getListenerList()!;;
+        let listeners: any[] = MyGraphicItemEventService.listenerList!.getListenerList()!;;
 
 
 
@@ -103,31 +103,31 @@ export class MyGraphicItemEventService
             if(listeners[i] == listeners[i + 1]!.constructor) {
 
                 if(evt.getCommand()!.compareTo(MyGraphicItemEventService.SELECT) == 0) {
-                    (listeners[i + 1]! as MyGraphicItemEventListener).highlight(evt);
+                    (listeners[i + 1]! as unknown as MyGraphicItemEventListener).highlight(evt);
 
 
                 }
 
                 else  if(evt.getCommand()!.compareTo(MyGraphicItemEventService.DESELECT) == 0) {
-                    (listeners[i + 1]! as MyGraphicItemEventListener).deselect(evt);
+                    (listeners[i + 1]! as unknown as MyGraphicItemEventListener).deselect(evt);
 
 
                 }
 
                 else  if(evt.getCommand()!.compareTo(MyGraphicItemEventService.DELETE) == 0) {
-                    (listeners[i + 1]! as MyGraphicItemEventListener).delete(evt);
+                    (listeners[i + 1]! as unknown as MyGraphicItemEventListener).delete(evt);
 
 
                 }
 
                 else  if(evt.getCommand()!.compareTo(MyGraphicItemEventService.DUPLICATE) == 0) {
-                    (listeners[i + 1]! as MyGraphicItemEventListener).duplicate(evt);
+                    (listeners[i + 1]! as unknown as MyGraphicItemEventListener).duplicate(evt);
 
 
                 }
 
                 else  if(evt.getCommand()!.compareTo(MyGraphicItemEventService.ROTATE) == 0) {
-                    (listeners[i + 1]! as MyGraphicItemEventListener).rotate(evt);
+                    (listeners[i + 1]! as unknown as MyGraphicItemEventListener).rotate(evt);
 
 
                 }

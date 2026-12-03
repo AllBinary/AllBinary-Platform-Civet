@@ -80,7 +80,7 @@ export class DrawVerticalStringUtil
     extends Object {
 
 
-    private static readonly instance: DrawVerticalStringUtil = new DrawVerticalStringUtil();
+    static readonly instance: DrawVerticalStringUtil = new DrawVerticalStringUtil();
 
     public static getInstance(): DrawVerticalStringUtil{
 
@@ -92,15 +92,15 @@ export class DrawVerticalStringUtil
     }
 
 
-    private readonly EMPTY_STRING: string = StringUtil.getInstance()!.EMPTY_STRING;
+    readonly EMPTY_STRING: string = StringUtil.getInstance()!.EMPTY_STRING;
 
-    private anchor: number = Anchor.TOP_LEFT;
+    anchor: number = Anchor.TOP_LEFT;
 
-    private charHeight: number= 0;
+    charHeight: number= 0;
 
-    private offsetY: number= 0;
+    offsetY: number= 0;
 
-    private offsetXArray: number[] = NullUtil.getInstance()!.NULL_INT_ARRAY;
+    offsetXArray: number[] = NullUtil.getInstance()!.NULL_INT_ARRAY;
 
     public updateMeasurement(graphics: Graphics, string: string){
 

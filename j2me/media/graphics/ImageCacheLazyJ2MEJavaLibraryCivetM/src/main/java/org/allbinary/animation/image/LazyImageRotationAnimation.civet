@@ -100,7 +100,7 @@ import { BaseImageAnimationFactory } from './BaseImageAnimationFactory.js';
 export class LazyImageRotationAnimation extends RotationAnimation {
 
 
-    private static readonly SET_REAL_ANIMATION: string = "setRealAnimation";
+    static readonly SET_REAL_ANIMATION: string = "setRealAnimation";
 
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
 
@@ -110,9 +110,9 @@ export class LazyImageRotationAnimation extends RotationAnimation {
 
     public readonly animationInterfaceFactoryInterface: BaseImageAnimationFactory;
 
-    private readonly NULL_INDEX_ANIMATION: IndexedAnimation;
+    readonly NULL_INDEX_ANIMATION: IndexedAnimation;
 
-    private animation: IndexedAnimation;
+    animation: IndexedAnimation;
 
     public scaleProperties: ScaleProperties = ScaleProperties.instance;
 
@@ -135,16 +135,16 @@ export class LazyImageRotationAnimation extends RotationAnimation {
 
         this.scaleProperties= scaleProperties;
 
-        this.NULL_INDEX_ANIMATION= NullRotationAnimationFactory.getFactoryInstance()!.getInstance(0) as IndexedAnimation;
+        this.NULL_INDEX_ANIMATION= NullRotationAnimationFactory.getFactoryInstance()!.getInstance(0) as unknown as IndexedAnimation;
 
 
         //inner=true member= isStatic=
         class ActualRotationAnimation extends RotationAnimation {
 
 
-            private readonly lazyImageRotationAnimation: LazyImageRotationAnimation;
+            readonly lazyImageRotationAnimation: LazyImageRotationAnimation;
 
-            private index: number= 0;
+            index: number= 0;
 
             public constructor(lazyImageRotationAnimation: LazyImageRotationAnimation){
                 super(AngleInfo.getInstance(AngleFactory.getInstance()!.QUARTER_TOTAL_ANGLE), CircularIndexUtil.createInstance(4), animationBehavior);
@@ -237,7 +237,7 @@ export class LazyImageRotationAnimation extends RotationAnimation {
 
             this.animationInterfaceFactoryInterface!.setInitialScale(this.scaleProperties);
 
-            this.animation= this.animationInterfaceFactoryInterface!.getInstance(this.instanceId) as IndexedAnimation;
+            this.animation= this.animationInterfaceFactoryInterface!.getInstance(this.instanceId) as unknown as IndexedAnimation;
 
             this.animation.setState(animation);
 
@@ -305,7 +305,7 @@ export class LazyImageRotationAnimation extends RotationAnimation {
 
     public nextRotation(){
 
-        let rotationAnimation: RotationAnimation = (this.animation as RotationAnimation);;
+        let rotationAnimation: RotationAnimation = (this.animation as unknown as RotationAnimation);;
 
         rotationAnimation!.nextRotation();
 
@@ -314,7 +314,7 @@ export class LazyImageRotationAnimation extends RotationAnimation {
 
     public previousRotation(){
 
-        let rotationAnimation: RotationAnimation = (this.animation as RotationAnimation);;
+        let rotationAnimation: RotationAnimation = (this.animation as unknown as RotationAnimation);;
 
         rotationAnimation!.previousRotation();
 
@@ -323,7 +323,7 @@ export class LazyImageRotationAnimation extends RotationAnimation {
 
     public nextRotationX(){
 
-        let rotationAnimation: RotationAnimation = (this.animation as RotationAnimation);;
+        let rotationAnimation: RotationAnimation = (this.animation as unknown as RotationAnimation);;
 
         rotationAnimation!.nextRotationX();
 
@@ -332,7 +332,7 @@ export class LazyImageRotationAnimation extends RotationAnimation {
 
     public previousRotationX(){
 
-        let rotationAnimation: RotationAnimation = (this.animation as RotationAnimation);;
+        let rotationAnimation: RotationAnimation = (this.animation as unknown as RotationAnimation);;
 
         rotationAnimation!.previousRotationX();
 
@@ -341,7 +341,7 @@ export class LazyImageRotationAnimation extends RotationAnimation {
 
     public nextRotationZ(){
 
-        let rotationAnimation: RotationAnimation = (this.animation as RotationAnimation);;
+        let rotationAnimation: RotationAnimation = (this.animation as unknown as RotationAnimation);;
 
         rotationAnimation!.nextRotationZ();
 
@@ -350,7 +350,7 @@ export class LazyImageRotationAnimation extends RotationAnimation {
 
     public previousRotationZ(){
 
-        let rotationAnimation: RotationAnimation = (this.animation as RotationAnimation);;
+        let rotationAnimation: RotationAnimation = (this.animation as unknown as RotationAnimation);;
 
         rotationAnimation!.previousRotationZ();
 

@@ -56,7 +56,7 @@ import { TransformInfoInterface } from '../../../../org/allbinary/logic/visual/t
 export class PaymentGatewayViewAbstract extends TransformInfoHttpComposite {
 
 
-    private paymentGatewayPrimaryKey: PaymentGatewayPrimaryKey;
+    paymentGatewayPrimaryKey: PaymentGatewayPrimaryKey;
 
     public constructor(transformInfoInterface: TransformInfoInterface){
         super(transformInfoInterface);
@@ -64,7 +64,7 @@ export class PaymentGatewayViewAbstract extends TransformInfoHttpComposite {
 
         //For kotlin this is before the body of the constructor.
 
-        this.getFormData(this.getPageContext()!.getRequest() as HttpServletRequest);
+        this.getFormData(this.getPageContext()!.getRequest() as unknown as HttpServletRequest);
 
     }
 

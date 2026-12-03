@@ -109,13 +109,13 @@ export class MotionRectanglesWorker extends BasicEventHandler implements ImageCo
 
     readonly commonStrings: CommonStrings = CommonStrings.getInstance()!;
 
-    private readonly imageComparisonInfoVector: BasicArrayList = new BasicArrayListD();
+    readonly imageComparisonInfoVector: BasicArrayList = new BasicArrayListD();
 
-    private readonly motionRectangleConstraintsInterface: MotionRectangleConstraintsInterface;
+    readonly motionRectangleConstraintsInterface: MotionRectangleConstraintsInterface;
 
-    private index: number= 0;
+    index: number= 0;
 
-    private running: boolean= false;
+    running: boolean= false;
 
     public constructor(motionRectangleConstraintsInterface: MotionRectangleConstraintsInterface){
 
@@ -134,7 +134,7 @@ export class MotionRectanglesWorker extends BasicEventHandler implements ImageCo
 
 
     public onEvent(allBinaryEventObject: AllBinaryEventObject){
-        this.onImageComparisonResultsEvent(allBinaryEventObject as ImageComparisonResultsEvent);
+        this.onImageComparisonResultsEvent(allBinaryEventObject as unknown as ImageComparisonResultsEvent);
 
     }
 
@@ -170,10 +170,10 @@ export class MotionRectanglesWorker extends BasicEventHandler implements ImageCo
             timeHelper!.setStartTimeTNT();
 
 
-            let imageComparisonResultsEvent: ImageComparisonResultsEvent = this.imageComparisonInfoVector!.get(0) as ImageComparisonResultsEvent;;
+            let imageComparisonResultsEvent: ImageComparisonResultsEvent = this.imageComparisonInfoVector!.get(0) as unknown as ImageComparisonResultsEvent;;
 
 
-            let imageComparisonInfo: ImageComparisonResult = imageComparisonResultsEvent!.getImageComparisonResult() as ImageComparisonResult;;
+            let imageComparisonInfo: ImageComparisonResult = imageComparisonResultsEvent!.getImageComparisonResult() as unknown as ImageComparisonResult;;
 
             this.logUtil!.putF(imageComparisonInfo!.toString(), this, this.commonStrings!.RUN);
 
@@ -194,7 +194,7 @@ export class MotionRectanglesWorker extends BasicEventHandler implements ImageCo
 
             ConstrainedMotionRectanglesResultsCacheSingleton.getInstance()!.add(new MotionRectanglesResultsFrameCacheable(constrainedMotionRectangles, imageComparisonInfo!.getFrameTwo()));
 
-            this.fireEvent(new MotionRectanglesResultsEvent(this, imageComparisonInfo!.getFrameTwo(), constrainedMotionRectangles as MotionRectangles));
+            this.fireEvent(new MotionRectanglesResultsEvent(this, imageComparisonInfo!.getFrameTwo(), constrainedMotionRectangles as unknown as MotionRectangles));
 
             this.imageComparisonInfoVector!.remove(imageComparisonResultsEvent);
 

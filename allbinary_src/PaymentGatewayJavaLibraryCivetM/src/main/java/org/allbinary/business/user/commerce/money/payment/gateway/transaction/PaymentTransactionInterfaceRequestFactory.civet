@@ -137,7 +137,7 @@ export class PaymentTransactionInterfaceRequestFactory
     extends Object {
 
 
-    private static readonly instance: PaymentTransactionInterfaceRequestFactory = new PaymentTransactionInterfaceRequestFactory();
+    static readonly instance: PaymentTransactionInterfaceRequestFactory = new PaymentTransactionInterfaceRequestFactory();
     static getInstance(...args: any[]): any {
 
 
@@ -176,13 +176,13 @@ export class PaymentTransactionInterfaceRequestFactory
     public getInstance$overload2(transformInfoInterface: TransformInfoInterface): PaymentTransactionInterface{
 
         try { 
-            let httpTransformInfoInterface: TransformInfoHttpInterface = transformInfoInterface as TransformInfoHttpInterface;;
+            let httpTransformInfoInterface: TransformInfoHttpInterface = transformInfoInterface as unknown as TransformInfoHttpInterface;;
 
 
             let pageContext: PageContext = httpTransformInfoInterface!.getPageContext()!;;
 
 
-            let httpServletRequest: HttpServletRequest = pageContext!.getRequest() as HttpServletRequest;;
+            let httpServletRequest: HttpServletRequest = pageContext!.getRequest() as unknown as HttpServletRequest;;
 
 
             let command: string = httpServletRequest!.getParameter(GLOBALS2.ADMINCOMMAND)!;;
@@ -279,7 +279,7 @@ export class PaymentTransactionInterfaceRequestFactory
     generateFromTestData(transformInfoInterface: TransformInfoInterface): PaymentTransactionInterface{
 
         try { 
-            let httpTransformInfoInterface: TransformInfoHttpInterface = transformInfoInterface as TransformInfoHttpInterface;;
+            let httpTransformInfoInterface: TransformInfoHttpInterface = transformInfoInterface as unknown as TransformInfoHttpInterface;;
 
 
             let propertiesHashMap: HashMap<any, any> = httpTransformInfoInterface!.getPropertiesHashMap()!;;
@@ -294,7 +294,7 @@ export class PaymentTransactionInterfaceRequestFactory
             let storeFrontInterface: StoreFrontInterface = StoreFrontFactory.getInstance(weblisketSession!.getStoreName())!;;
 
 
-            let httpServletRequest: HttpServletRequest = pageContext!.getRequest() as HttpServletRequest;;
+            let httpServletRequest: HttpServletRequest = pageContext!.getRequest() as unknown as HttpServletRequest;;
 
 
             let gatewayName: string = weblisketSession!.getPaymentMethod() as string;;

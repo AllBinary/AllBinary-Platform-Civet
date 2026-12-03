@@ -72,7 +72,7 @@ import { SelectedRTSLayersPlayerGameInput } from './SelectedRTSLayersPlayerGameI
 export class SelectAdvancedRTSLayerVisitor extends Visitor {
 
 
-    private readonly selectedRTSLayersPlayerGameInput: SelectedRTSLayersPlayerGameInput;
+    readonly selectedRTSLayersPlayerGameInput: SelectedRTSLayersPlayerGameInput;
 
     public constructor(selectedRTSLayersPlayerGameInput: SelectedRTSLayersPlayerGameInput){
 
@@ -84,12 +84,12 @@ export class SelectAdvancedRTSLayerVisitor extends Visitor {
 
     public visit(anyType: any): any{
 
-        let selectedLayer: CollidableDestroyableDamageableLayer = anyType as CollidableDestroyableDamageableLayer;;
+        let selectedLayer: CollidableDestroyableDamageableLayer = anyType as unknown as CollidableDestroyableDamageableLayer;;
 
 
         if(selectedLayer != CollidableDestroyableDamageableLayer.getNullInstance() && selectedLayer!.getType() == BuildingLayer.getStaticType()) {
 
-            let rtsGameLayer: AdvancedRTSGameLayer = selectedLayer as AdvancedRTSGameLayer;;
+            let rtsGameLayer: AdvancedRTSGameLayer = selectedLayer as unknown as AdvancedRTSGameLayer;;
 
 
             let assignWaypointsUtil: AssignWaypointsUtil = AssignWaypointsUtil.getInstance()!;;
@@ -109,11 +109,11 @@ export class SelectAdvancedRTSLayerVisitor extends Visitor {
 
             for (
                 let index: number = list.size() - 1;index >= 0; index--) {
-                currentRTSLayer= list.get(index) as RTSLayer;
+                currentRTSLayer= list.get(index) as unknown as RTSLayer;
 
 
                 if(currentRTSLayer!.getType() == UnitLayer.getStaticType()) {
-                    unitLayer= currentRTSLayer as UnitLayer;
+                    unitLayer= currentRTSLayer as unknown as UnitLayer;
 
                     unitLayer!.setParentLayer(rtsGameLayer);
 

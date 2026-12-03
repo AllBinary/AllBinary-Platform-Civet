@@ -113,21 +113,21 @@ export class RTSFormInput
 
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
 
-    private readonly groupCommonFactory: GroupCommonFactory = GroupCommonFactory.getInstance()!;
+    readonly groupCommonFactory: GroupCommonFactory = GroupCommonFactory.getInstance()!;
 
-    private readonly hashtable: ABHashtable<any, any> = StdUtil.getInstance()!.createHashtable()!;
+    readonly hashtable: ABHashtable<any, any> = StdUtil.getInstance()!.createHashtable()!;
 
     readonly newUnconstructedRTSLayerInterfaceArray: CollidableDestroyableDamageableLayer[] = new Array(7);
 
     readonly groupInterfaceArray: Group[];
 
-    private selectedGeographicCellPosition: GeographicMapCellPosition = SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION;
+    selectedGeographicCellPosition: GeographicMapCellPosition = SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION;
 
-    private stickyItemSelected: boolean= false;
+    stickyItemSelected: boolean= false;
 
-    private selectedStickyItemIndex: number= 0;
+    selectedStickyItemIndex: number= 0;
 
-    private selectedStickyItem: ABCustomItem = ABCustomItem.getNullInstance()!;
+    selectedStickyItem: ABCustomItem = ABCustomItem.getNullInstance()!;
 
     public constructor(groupInterfaceArray: Group[]){
 
@@ -211,7 +211,7 @@ export class RTSFormInput
     //@Throws(Exception.constructor)
 
     public process(layerManager: AllBinaryLayerManager){
-        this.setAllBinaryGameLayerManager(layerManager as AllBinaryGameLayerManager);
+        this.setAllBinaryGameLayerManager(layerManager as unknown as AllBinaryGameLayerManager);
 
     }
 
@@ -313,7 +313,7 @@ export class RTSFormInput
 
     getInstance(layerManager: AllBinaryLayerManager, aItem: ABCustomItem, geographicMapCellPosition: GeographicMapCellPosition): CollidableDestroyableDamageableLayer{
 
-        let item: LayerInterfaceFactoryImageItem = aItem as LayerInterfaceFactoryImageItem;;
+        let item: LayerInterfaceFactoryImageItem = aItem as unknown as LayerInterfaceFactoryImageItem;;
 
 
         let layerInterfaceFactoryInterface: LayerInterfaceFactoryInterface = item.getLayerInterfaceFactoryInterface()!;;
@@ -331,7 +331,7 @@ export class RTSFormInput
 
 
             //if statement needs to be on the same line and ternary does not work the same way.
-            return layerInterfaceFactoryInterface!.getNextInstance(this.getHashtable(), cellPoint!.getX(), cellPoint!.getY(), cellPoint!.getZ()) as RTSLayer;
+            return layerInterfaceFactoryInterface!.getNextInstance(this.getHashtable(), cellPoint!.getX(), cellPoint!.getY(), cellPoint!.getZ()) as unknown as RTSLayer;
 
 
         }

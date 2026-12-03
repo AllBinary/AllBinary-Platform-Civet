@@ -73,11 +73,11 @@ import { DownKeyEventListenerInterface } from './DownKeyEventListenerInterface.j
 export class DownKeyEventHandlerBase extends BasicEventHandler {
 
 
-    private static readonly TOTAL_LISTENERS: string = " Total PlayerGameInput Listeners: ";
+    static readonly TOTAL_LISTENERS: string = " Total PlayerGameInput Listeners: ";
 
-    private static readonly LISTENER_LABEL: string = " PlayerGameInput Listener: ";
+    static readonly LISTENER_LABEL: string = " PlayerGameInput Listener: ";
 
-    private readonly list: BasicArrayList = new BasicArrayListD();
+    readonly list: BasicArrayList = new BasicArrayListD();
 
     constructor(){
 
@@ -132,7 +132,7 @@ export class DownKeyEventHandlerBase extends BasicEventHandler {
             let index: number = this.list.size()!;--index >= 0; ) {
 
             try { 
-                let playerGameInput: PlayerGameInput = this.list.objectArray[index]! as PlayerGameInput;;
+                let playerGameInput: PlayerGameInput = this.list.objectArray[index]! as unknown as PlayerGameInput;;
 
                 playerGameInput!.onDownKey(eventObject);
 
@@ -159,7 +159,7 @@ export class DownKeyEventHandlerBase extends BasicEventHandler {
         while(index < this.eventListenerInterfaceList!.size()) {
 
             try {
-                eventListenerInterface= this.eventListenerInterfaceList!.get(index) as EventListenerInterface;
+                eventListenerInterface= this.eventListenerInterfaceList!.get(index) as unknown as EventListenerInterface;
 
                 this.processI(eventObject, eventListenerInterface);
 
@@ -195,7 +195,7 @@ export class DownKeyEventHandlerBase extends BasicEventHandler {
             let index: number = size;--index >= 0; ) {
 
             try { 
-                let playerGameInput: PlayerGameInput = this.list.objectArray[index]! as PlayerGameInput;;
+                let playerGameInput: PlayerGameInput = this.list.objectArray[index]! as unknown as PlayerGameInput;;
 
                 playerGameInput!.onDownKeyEvent(eventObject);
 
@@ -222,7 +222,7 @@ export class DownKeyEventHandlerBase extends BasicEventHandler {
         while(index < this.eventListenerInterfaceList!.size()) {
 
             try {
-                eventListenerInterface= this.eventListenerInterfaceList!.get(index) as EventListenerInterface;
+                eventListenerInterface= this.eventListenerInterfaceList!.get(index) as unknown as EventListenerInterface;
 
                 this.processEvent(eventObject, eventListenerInterface);
 
@@ -248,7 +248,7 @@ export class DownKeyEventHandlerBase extends BasicEventHandler {
 
     processI(eventObject: Integer, eventListenerInterface: EventListenerInterface){
 
-        let downKeyEventListenerInterface: DownKeyEventListenerInterface = eventListenerInterface as DownKeyEventListenerInterface;;
+        let downKeyEventListenerInterface: DownKeyEventListenerInterface = eventListenerInterface as unknown as DownKeyEventListenerInterface;;
 
         downKeyEventListenerInterface!.onDownKey(eventObject);
 
@@ -259,7 +259,7 @@ export class DownKeyEventHandlerBase extends BasicEventHandler {
 
     processEvent(eventObject: GameKeyEvent, eventListenerInterface: EventListenerInterface){
 
-        let downKeyEventListenerInterface: DownKeyEventListenerInterface = eventListenerInterface as DownKeyEventListenerInterface;;
+        let downKeyEventListenerInterface: DownKeyEventListenerInterface = eventListenerInterface as unknown as DownKeyEventListenerInterface;;
 
         downKeyEventListenerInterface!.onDownKeyEvent(eventObject);
 
@@ -287,7 +287,7 @@ export class DownKeyEventHandlerBase extends BasicEventHandler {
             let index: number = 0;index < this.list.size(); index++) {
 
             try {
-                eventListenerInterface= this.list.get(index) as EventListenerInterface;
+                eventListenerInterface= this.list.get(index) as unknown as EventListenerInterface;
 
                 stringBuffer!.append(DownKeyEventHandlerBase.LISTENER_LABEL);
 

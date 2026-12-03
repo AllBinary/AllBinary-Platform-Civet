@@ -99,7 +99,7 @@ export class AdvertisementsEntity extends AbSqlBean implements AdvertisementsEnt
 
     readonly tableName: string = "advertisements";
 
-    private readonly _INDEX: string = "_index";
+    readonly _INDEX: string = "_index";
 
     public constructor(){
         super(new UserDbInitInfo());
@@ -173,7 +173,7 @@ export class AdvertisementsEntity extends AbSqlBean implements AdvertisementsEnt
         for (
             let index: number = 0;index < size; index++) {
 
-            let hashMap: HashMap<any, any> = hashMapVector!.get(index) as HashMap<any, any>;;
+            let hashMap: HashMap<any, any> = hashMapVector!.get(index) as unknown as HashMap<any, any>;;
 
         }
 

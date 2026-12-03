@@ -63,7 +63,7 @@ type BasicArrayListD<T = any, U = any> = import('../../../../util/BasicArrayList
 export class GeographicMapEventHandler extends BasicEventHandler {
 
 
-    private static instance: GeographicMapEventHandler = new GeographicMapEventHandler();
+    static instance: GeographicMapEventHandler = new GeographicMapEventHandler();
 
     public static getInstance(): GeographicMapEventHandler{
 
@@ -75,7 +75,7 @@ export class GeographicMapEventHandler extends BasicEventHandler {
     }
 
 
-    private readonly list: BasicArrayList = new BasicArrayListD();
+    readonly list: BasicArrayList = new BasicArrayListD();
 
     private constructor(){
 
@@ -119,7 +119,7 @@ export class GeographicMapEventHandler extends BasicEventHandler {
             let index: number = this.list.size()!;--index >= 0; ) {
 
             try { 
-                let gameLayer: AllBinaryGameLayer = this.list.get(index) as AllBinaryGameLayer;;
+                let gameLayer: AllBinaryGameLayer = this.list.get(index) as unknown as AllBinaryGameLayer;;
 
                 gameLayer!.move();
 

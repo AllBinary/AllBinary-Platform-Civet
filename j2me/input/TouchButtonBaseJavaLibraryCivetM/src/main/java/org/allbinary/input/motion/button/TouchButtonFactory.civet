@@ -54,7 +54,7 @@ export class TouchButtonFactory
     extends Object {
 
 
-    private static readonly SINGLETON: TouchButtonFactory = new TouchButtonFactory();
+    static readonly SINGLETON: TouchButtonFactory = new TouchButtonFactory();
 
     public static getInstance(): TouchButtonFactory{
 
@@ -66,11 +66,11 @@ export class TouchButtonFactory
     }
 
 
-    private LIST: BasicArrayList = BasicArrayListUtil.getInstance()!.getImmutableInstance()!;
+    LIST: BasicArrayList = BasicArrayListUtil.getInstance()!.getImmutableInstance()!;
 
-    private list: BasicArrayList = this.LIST;
+    list: BasicArrayList = this.LIST;
 
-    private savedList: BasicArrayList = this.LIST;
+    savedList: BasicArrayList = this.LIST;
 
     private constructor(){
 
@@ -86,7 +86,7 @@ export class TouchButtonFactory
     }
 
 
-    private saved: boolean = false;
+    saved: boolean = false;
     //@Synchronized //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
 
     public toggle(save: boolean, list: BasicArrayList){

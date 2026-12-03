@@ -102,23 +102,23 @@ export class InputAutomationConfiguration
     extends Object {
 
 
-    private static readonly FILENAME: string = "InputAutomationConfig.xml";
+    static readonly FILENAME: string = "InputAutomationConfig.xml";
 
     public static getFile(): File{
 
 
 
         //if statement needs to be on the same line and ternary does not work the same way.
-        return new File(FILENAME);
+        return new File(InputAutomationConfiguration.FILENAME);
 
     }
 
 
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
 
-    private installed: boolean= false;
+    installed: boolean= false;
 
-    private inputAutomationModuleConfigurationList: List<InputAutomationModuleConfiguration>;
+    inputAutomationModuleConfigurationList: List<InputAutomationModuleConfiguration>;
 
     public constructor(){
 
@@ -164,7 +164,7 @@ export class InputAutomationConfiguration
         //Otherwise - statement - EmptyStmt
 
 
-        let file: File = new File(FILENAME);;
+        let file: File = new File(InputAutomationConfiguration.FILENAME);;
 
         FileUtil.getInstance()!.copy(new AbPath(file.getAbsolutePath(), StringUtil.getInstance()!.EMPTY_STRING), new AbPath(file.getAbsolutePath() + ".bak.xml", StringUtil.getInstance()!.EMPTY_STRING));
 

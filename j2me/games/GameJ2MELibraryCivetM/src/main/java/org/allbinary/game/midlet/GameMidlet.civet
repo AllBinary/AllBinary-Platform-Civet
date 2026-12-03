@@ -327,7 +327,7 @@ import { DemoGameMidletStateFactory } from './DemoGameMidletStateFactory.js';
 export class GameMidlet extends ProgressMidlet implements CommandListener {
 
 
-    private readonly enumerationUtil: EnumerationUtil = EnumerationUtil.getInstance()!;
+    readonly enumerationUtil: EnumerationUtil = EnumerationUtil.getInstance()!;
 
     readonly basicColorFactory: BasicColorFactory = BasicColorFactory.getInstance()!;
 
@@ -345,41 +345,41 @@ export class GameMidlet extends ProgressMidlet implements CommandListener {
 
     readonly tsUtil: TsUtil = TsUtil.getInstance()!;
 
-    private readonly DISPLAYABLE: string = " Displayable: ";
+    readonly DISPLAYABLE: string = " Displayable: ";
 
-    private readonly COMMAND_NAME: string = "command Name/Label: ";
+    readonly COMMAND_NAME: string = "command Name/Label: ";
 
-    private readonly NO_COMMAND: string = "No Command";
+    readonly NO_COMMAND: string = "No Command";
 
-    private readonly NO_DISPLAYABLE: string = "No Displayable";
+    readonly NO_DISPLAYABLE: string = "No Displayable";
 
-    private readonly COMMAND_ACTION: string = new StringMaker().append("GameMidlet::")!.append(this.midletStrings!.COMMAND_ACTION)!.toString()!;
+    readonly COMMAND_ACTION: string = new StringMaker().append("GameMidlet::")!.append(this.midletStrings!.COMMAND_ACTION)!.toString()!;
 
-    private readonly PAUSE_APP_BACKGROUND: string = "pauseAppBackground";
+    readonly PAUSE_APP_BACKGROUND: string = "pauseAppBackground";
 
-    private readonly UN_PAUSE_APP_BACKGROUND: string = "unPauseAppBackground";
+    readonly UN_PAUSE_APP_BACKGROUND: string = "unPauseAppBackground";
 
-    private readonly aboutCommandProcessor: AboutCommandProcessor = AboutCommandProcessor.getInstance()!;
+    readonly aboutCommandProcessor: AboutCommandProcessor = AboutCommandProcessor.getInstance()!;
 
-    private readonly webCommandProcessor: WebCommandProcessor = WebCommandProcessor.getInstance()!;
+    readonly webCommandProcessor: WebCommandProcessor = WebCommandProcessor.getInstance()!;
 
-    private readonly gameMidletStateFactory: GameMidletStateFactory = GameMidletStateFactory.getInstance()!;
+    readonly gameMidletStateFactory: GameMidletStateFactory = GameMidletStateFactory.getInstance()!;
 
     readonly gameStartTimeHelper: TimeDelayHelper = new TimeDelayHelper(240);
 
-    private readonly fullScreenUtil: FullScreenUtil = FullScreenUtil.getInstance()!;
+    readonly fullScreenUtil: FullScreenUtil = FullScreenUtil.getInstance()!;
 
-    private readonly debugInterface: DebugInterface;
+    readonly debugInterface: DebugInterface;
 
-    private allbinaryGameCanvasRunnableInterface: GameCanvasRunnableInterface = NullGameCanvasRunnable.NULL_GAME_CANVAS_RUNNABLE;
+    allbinaryGameCanvasRunnableInterface: GameCanvasRunnableInterface = NullGameCanvasRunnable.NULL_GAME_CANVAS_RUNNABLE;
 
-    private thread: Thread = NullThread.NULL_THREAD;
+    thread: Thread = NullThread.NULL_THREAD;
 
-    private loadGameForm: CommandForm;
+    loadGameForm: CommandForm;
 
-    private isFullScreen: boolean= false;
+    isFullScreen: boolean= false;
 
-    private resized: boolean= false;
+    resized: boolean= false;
 
     public constructor(clientInformationFactory: ClientInformationFactory){
         super(clientInformationFactory);
@@ -695,7 +695,7 @@ export class GameMidlet extends ProgressMidlet implements CommandListener {
             if(command == gameCommandsFactory!.SHOW_GAME_CANVAS) {
 
                 if(this.getDisplay()!.getCurrent() != gameCanvasRunnableInterface && allbinaryGameCanvasRunnableInterface!.getType() != NullGameCanvasRunnable.NULL_GAME_CANVAS_RUNNABLE.getType()) {
-                    this.setDisplay(gameCanvasRunnableInterface as Displayable);
+                    this.setDisplay(gameCanvasRunnableInterface as unknown as Displayable);
 
 
                 }
@@ -707,11 +707,11 @@ export class GameMidlet extends ProgressMidlet implements CommandListener {
 
             else  if(command == gameCommandsFactory!.CLOSE_AND_SHOW_GAME_CANVAS) {
 
-                let menuListener: MenuListener = displayable as unknown as MenuListener;;
+                let menuListener: MenuListener = displayable as unknown as unknown as MenuListener;;
 
                 menuListener!.close();
 
-                this.setDisplay(gameCanvasRunnableInterface as Displayable);
+                this.setDisplay(gameCanvasRunnableInterface as unknown as Displayable);
 
                 this.unPauseAppBackground(false);
 
@@ -788,7 +788,7 @@ export class GameMidlet extends ProgressMidlet implements CommandListener {
                 let list: BasicArrayList = LockableFeatureFactory.getInstance()!.getList()!;;
 
 
-                let lockableFeature: LockableFeature = list.get(0) as LockableFeature;;
+                let lockableFeature: LockableFeature = list.get(0) as unknown as LockableFeature;;
 
 
                 if(list.size() > 0 && !inApplicationPurchaseFactory!.isPurchased(lockableFeature)) {
@@ -812,7 +812,7 @@ export class GameMidlet extends ProgressMidlet implements CommandListener {
 
                     if(displayable instanceof HighScoreTextBox) {
 
-                        let menuListener: MenuListener = displayable as unknown as MenuListener;;
+                        let menuListener: MenuListener = displayable as unknown as unknown as MenuListener;;
 
                         menuListener!.close();
 
@@ -855,7 +855,7 @@ export class GameMidlet extends ProgressMidlet implements CommandListener {
                 this.pauseAppBackground(false);
 
 
-                let menuListener: MenuListener = displayable as unknown as MenuListener;;
+                let menuListener: MenuListener = displayable as unknown as unknown as MenuListener;;
 
                 menuListener!.open();
 
@@ -868,7 +868,7 @@ export class GameMidlet extends ProgressMidlet implements CommandListener {
                 this.debugInterface!.start();
 
 
-                let gameCanvas: AllBinaryGameCanvas = allbinaryGameCanvasRunnableInterface as AllBinaryGameCanvas;;
+                let gameCanvas: AllBinaryGameCanvas = allbinaryGameCanvasRunnableInterface as unknown as AllBinaryGameCanvas;;
 
                 gameCanvas!.addCommand(gameCommandsFactory!.STOP_TRACE);
 
@@ -885,7 +885,7 @@ export class GameMidlet extends ProgressMidlet implements CommandListener {
                 this.unPauseAppBackground(false);
 
 
-                let gameCanvas: AllBinaryGameCanvas = allbinaryGameCanvasRunnableInterface as AllBinaryGameCanvas;;
+                let gameCanvas: AllBinaryGameCanvas = allbinaryGameCanvasRunnableInterface as unknown as AllBinaryGameCanvas;;
 
                 gameCanvas!.addCommand(gameCommandsFactory!.START_TRACE);
 
@@ -900,7 +900,7 @@ export class GameMidlet extends ProgressMidlet implements CommandListener {
 
 
                 if(tempDisplayable instanceof GameOptionsForm) {
-                    GameFeatureFormUtil.getInstance()!.setDefault(tempDisplayable as CommandForm);
+                    GameFeatureFormUtil.getInstance()!.setDefault(tempDisplayable as unknown as CommandForm);
 
 
                 }
@@ -915,7 +915,7 @@ export class GameMidlet extends ProgressMidlet implements CommandListener {
 
                 if(tempDisplayable instanceof GameInputMappingCanvas) {
 
-                    let gameInputMappingCanvas: GameInputMappingCanvas = tempDisplayable as GameInputMappingCanvas;;
+                    let gameInputMappingCanvas: GameInputMappingCanvas = tempDisplayable as unknown as GameInputMappingCanvas;;
 
                     gameInputMappingCanvas!.update();
 
@@ -934,7 +934,7 @@ export class GameMidlet extends ProgressMidlet implements CommandListener {
 
                 if(tempDisplayable instanceof HighScoresCanvas) {
 
-                    let highScoresCanvas: HighScoresCanvas = tempDisplayable as HighScoresCanvas;;
+                    let highScoresCanvas: HighScoresCanvas = tempDisplayable as unknown as HighScoresCanvas;;
 
                     highScoresCanvas!.updateCommand(command);
 
@@ -952,7 +952,7 @@ export class GameMidlet extends ProgressMidlet implements CommandListener {
 
             else  if(command == GameInputMappingInstructionsCanvas.CLOSE) {
 
-                let menuListener: MenuListener = displayable as unknown as MenuListener;;
+                let menuListener: MenuListener = displayable as unknown as unknown as MenuListener;;
 
                 menuListener!.close();
 
@@ -981,7 +981,7 @@ export class GameMidlet extends ProgressMidlet implements CommandListener {
 
                 if(tempDisplayable instanceof GameInputMappingCanvas) {
 
-                    let gameInputMappingCanvas: GameInputMappingCanvas = tempDisplayable as GameInputMappingCanvas;;
+                    let gameInputMappingCanvas: GameInputMappingCanvas = tempDisplayable as unknown as GameInputMappingCanvas;;
 
                     gameInputMappingCanvas!.setDefault();
 
@@ -1019,7 +1019,7 @@ export class GameMidlet extends ProgressMidlet implements CommandListener {
 
             else  if(command == InGameOptionsForm.DEFAULT) {
 
-                let inGameOptionsForm: InGameOptionsForm = InGameOptionsFormFactory.getInstance()!.get() as InGameOptionsForm;;
+                let inGameOptionsForm: InGameOptionsForm = InGameOptionsFormFactory.getInstance()!.get() as unknown as InGameOptionsForm;;
 
                 GameFeatureFormUtil.getInstance()!.setDefault(inGameOptionsForm);
 
@@ -1110,7 +1110,7 @@ export class GameMidlet extends ProgressMidlet implements CommandListener {
 
             else  if(command == gameCommandsFactory!.LOAD_FILE) {
 
-                let loadGameForm: LoadGameForm = this.getLoadGameForm() as LoadGameForm;;
+                let loadGameForm: LoadGameForm = this.getLoadGameForm() as unknown as LoadGameForm;;
 
 
                 let index: number = loadGameForm!.getSelectedId()!;;
@@ -1141,7 +1141,7 @@ export class GameMidlet extends ProgressMidlet implements CommandListener {
 
             else  if(command == gameCommandsFactory!.DELETE_FILE) {
 
-                let loadGameForm: LoadGameForm = this.getLoadGameForm() as LoadGameForm;;
+                let loadGameForm: LoadGameForm = this.getLoadGameForm() as unknown as LoadGameForm;;
 
 
                 let index: number = loadGameForm!.getSelectedText()!;;
@@ -1184,7 +1184,7 @@ export class GameMidlet extends ProgressMidlet implements CommandListener {
 
                 if(displayable instanceof HighScoreTextBox) {
 
-                    let highScoreTextBox: HighScoreTextBox = displayable as unknown as HighScoreTextBox;;
+                    let highScoreTextBox: HighScoreTextBox = displayable as unknown as unknown as HighScoreTextBox;;
 
                     highScoreTextBox!.submitted= true;
 
@@ -1278,7 +1278,7 @@ export class GameMidlet extends ProgressMidlet implements CommandListener {
 
         if(displayable instanceof Canvas) {
 
-            let canvas: Canvas = displayable as unknown as Canvas;;
+            let canvas: Canvas = displayable as unknown as unknown as Canvas;;
 
             canvas.setFullScreenMode(isFullScreen);
 
@@ -1547,7 +1547,7 @@ export class GameMidlet extends ProgressMidlet implements CommandListener {
     }
 
 
-    private startedBefore: boolean = false;
+    startedBefore: boolean = false;
 
     public isDemoLoading(): boolean{
 
@@ -1567,7 +1567,7 @@ export class GameMidlet extends ProgressMidlet implements CommandListener {
 
         if(displayable instanceof DemoCanvas) {
 
-            let demoCanvas: DemoCanvas = displayable as unknown as DemoCanvas;;
+            let demoCanvas: DemoCanvas = displayable as unknown as unknown as DemoCanvas;;
 
 
             if(demoCanvas!.isDemoLoading()) {

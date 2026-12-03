@@ -168,7 +168,7 @@ export class PageValidationView extends PageView implements ValidationComponentI
             for (
                 let index: number = 0;index < size; index++) {
 
-                let transformInfoInterface: TransformInfo = allViewsToBeModifiedVector!.get(index) as TransformInfo;;
+                let transformInfoInterface: TransformInfo = allViewsToBeModifiedVector!.get(index) as unknown as TransformInfo;;
 
 
                 let viewNameOfViewToBeModified: string = transformInfoInterface!.getName()!;;
@@ -190,7 +190,7 @@ export class PageValidationView extends PageView implements ValidationComponentI
                 }
 
 
-                let httpTransformInfoInterface: TransformInfoHttpInterface = this.getTransformInfoInterface() as TransformInfoHttpInterface;;
+                let httpTransformInfoInterface: TransformInfoHttpInterface = this.getTransformInfoInterface() as unknown as TransformInfoHttpInterface;;
 
 
                 let specifiedTransformInfoInterface: TransformInfoInterface = transformInfoEntityInterface!.get(viewNameOfViewToBeModified, httpTransformInfoInterface!.getPropertiesHashMap(), httpTransformInfoInterface!.getPageContext())!;;
@@ -320,7 +320,7 @@ export class PageValidationView extends PageView implements ValidationComponentI
             let objectConfig: TransformInfoObjectConfigInterface = this.getTransformInfoInterface()!.getObjectConfigInterface()!;;
 
 
-            let httpTransformInfoInterface: TransformInfoHttpInterface = this.getTransformInfoInterface() as TransformInfoHttpInterface;;
+            let httpTransformInfoInterface: TransformInfoHttpInterface = this.getTransformInfoInterface() as unknown as TransformInfoHttpInterface;;
 
 
             let allViewsToBeModifiedVector: BasicArrayList = objectConfig!.getGroupTransforms()!;;
@@ -335,7 +335,7 @@ export class PageValidationView extends PageView implements ValidationComponentI
             for (
                 let index: number = 0;index < size; index++) {
 
-                let transformInfoInterface: TransformInfo = allViewsToBeModifiedVector!.get(index) as TransformInfo;;
+                let transformInfoInterface: TransformInfo = allViewsToBeModifiedVector!.get(index) as unknown as TransformInfo;;
 
 
                 let viewNameOfViewToBeModified: string = transformInfoInterface!.getName()!;;

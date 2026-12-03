@@ -97,7 +97,7 @@ export class GameFeatureFormUtil
     extends Object {
 
 
-    private static readonly instance: GameFeatureFormUtil = new GameFeatureFormUtil();
+    static readonly instance: GameFeatureFormUtil = new GameFeatureFormUtil();
 
     public static getInstance(): GameFeatureFormUtil{
 
@@ -111,7 +111,7 @@ export class GameFeatureFormUtil
 
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
 
-    private readonly meUtil: MIDPUtil = MIDPUtil.getInstance()!;
+    readonly meUtil: MIDPUtil = MIDPUtil.getInstance()!;
 
     public getChoiceGroup(hashtable: ABHashtable<any, any>, name: string, option: number): ChoiceGroup{
 
@@ -121,7 +121,7 @@ export class GameFeatureFormUtil
         let choiceGroup: ChoiceGroup = new ChoiceGroup(name, option, StringUtil.getInstance()!.getArrayInstance(), NullImage.NULL_IMAGE_ARRAY);;
 
 
-        let list: BasicArrayList = hashtable.get(name) as BasicArrayList;;
+        let list: BasicArrayList = hashtable.get(name) as unknown as BasicArrayList;;
 
 
         let features: Features = Features.getInstance()!;;
@@ -142,7 +142,7 @@ export class GameFeatureFormUtil
         for (
             let index: number = 0;index < size; index++) {
 
-            let gameFeature: Feature = list.objectArray[index]! as Feature;;
+            let gameFeature: Feature = list.objectArray[index]! as unknown as Feature;;
 
             stringMaker!.delete(0, stringMaker!.length());
 
@@ -223,13 +223,13 @@ export class GameFeatureFormUtil
 
 
             if(item instanceof GameConfigurationGauge) {
-                GameConfigurationUtil.getInstance()!.setDefault(item as GameConfigurationGauge);
+                GameConfigurationUtil.getInstance()!.setDefault(item as unknown as GameConfigurationGauge);
 
 
             }
 
             else  if(item instanceof ChoiceGroup) {
-                GameFeatureUtil.getInstance()!.setDefault(item as ChoiceGroup);
+                GameFeatureUtil.getInstance()!.setDefault(item as unknown as ChoiceGroup);
 
 
             }

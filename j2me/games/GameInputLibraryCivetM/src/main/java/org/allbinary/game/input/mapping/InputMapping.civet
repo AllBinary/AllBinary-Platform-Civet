@@ -91,11 +91,11 @@ export class InputMapping
 
     readonly commonStrings: CommonStrings = CommonStrings.getInstance()!;
 
-    private readonly hashtable: ABHashtable<any, any> = StdUtil.getInstance()!.createHashtable()!;
+    readonly hashtable: ABHashtable<any, any> = StdUtil.getInstance()!.createHashtable()!;
 
-    private readonly mappedList: BasicArrayList = new BasicArrayListD();
+    readonly mappedList: BasicArrayList = new BasicArrayListD();
 
-    protected constructor(){
+    public constructor(){
 
         super();
     }
@@ -262,7 +262,7 @@ export class InputMapping
 
 
         //if statement needs to be on the same line and ternary does not work the same way.
-        return mappingInputCanBeNullList as BasicArrayList;
+        return mappingInputCanBeNullList as unknown as BasicArrayList;
 
     }
 

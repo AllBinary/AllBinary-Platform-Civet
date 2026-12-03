@@ -63,9 +63,9 @@ import { ImageSegmentAnimation } from './ImageSegmentAnimation.js';
 export class BottomToTopImageAnimation extends ImageSegmentAnimation {
 
 
-    private startHeight: number= 0;
+    startHeight: number= 0;
 
-    private currentHeight: number= 0;
+    currentHeight: number= 0;
 
     public constructor(image: Image, animationBehavior: AnimationBehavior){
         super(image, PrimitiveIntUtil.getArrayInstance(), animationBehavior);
@@ -110,7 +110,7 @@ export class BottomToTopImageAnimation extends ImageSegmentAnimation {
     }
 
 
-    private anchor: number = Anchor.TOP_LEFT;
+    anchor: number = Anchor.TOP_LEFT;
 
     public paintXY(graphics: Graphics, x: number, y: number){
         graphics.drawRegion(this.getImage(), this.getStartX(), this.startHeight, this.getDrawWidth(), this.currentHeight, Sprite.TRANS_NONE, x, y + this.startHeight, this.anchor);

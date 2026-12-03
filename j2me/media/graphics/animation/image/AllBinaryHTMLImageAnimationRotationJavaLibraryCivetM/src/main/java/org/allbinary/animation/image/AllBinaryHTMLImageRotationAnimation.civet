@@ -84,23 +84,23 @@ import { AlphaProcessor } from './AlphaProcessor.js';
 export class AllBinaryHTMLImageRotationAnimation extends ImageBaseRotationAnimation {
 
 
-    private readonly imageRotationUtil: ImageRotationUtil = ImageRotationUtil.getInstance()!;
+    readonly imageRotationUtil: ImageRotationUtil = ImageRotationUtil.getInstance()!;
 
-    private readonly imageModifierUtil: ImageModifierUtil = ImageModifierUtil.getInstanceOrCreate()!;
+    readonly imageModifierUtil: ImageModifierUtil = ImageModifierUtil.getInstanceOrCreate()!;
 
-    private readonly originalImage: Image;
+    readonly originalImage: Image;
 
-    private readonly twoImages: Image[] = new Array(2);
+    readonly twoImages: Image[] = new Array(2);
 
-    private readonly canvasSurfaceArray: CanvasSurface[] = new Array(2);
+    readonly canvasSurfaceArray: CanvasSurface[] = new Array(2);
 
-    private imageToShow: Image;
+    imageToShow: Image;
 
-    private bufferedImageIndex: number= 0;
+    bufferedImageIndex: number= 0;
 
-    private alphaProcessor: AlphaBaseProcessor = AlphaBaseProcessor.getInstance()!;
+    alphaProcessor: AlphaBaseProcessor = AlphaBaseProcessor.getInstance()!;
 
-    protected constructor(originalImage: Image, image: Image, angleInfo: AngleInfo, totalAngle: number, animationBehavior: AnimationBehavior){
+    public constructor(originalImage: Image, image: Image, angleInfo: AngleInfo, totalAngle: number, animationBehavior: AnimationBehavior){
         super(image, angleInfo, totalAngle, animationBehavior);
 
 
@@ -123,10 +123,10 @@ export class AllBinaryHTMLImageRotationAnimation extends ImageBaseRotationAnimat
 
     public getCanvasSurface(image: Image): CanvasSurface{
 
-        let htmlImage: PlaynMutableImage = image as PlaynMutableImage;;
+        let htmlImage: PlaynMutableImage = image as unknown as PlaynMutableImage;;
 
 
-        let canvasImage: CanvasImage = htmlImage!.getImage() as CanvasImage;;
+        let canvasImage: CanvasImage = htmlImage!.getImage() as unknown as CanvasImage;;
 
 
         let canvasSurface: CanvasSurface = htmlImage!.getCanvasSurface(canvasImage)!;;

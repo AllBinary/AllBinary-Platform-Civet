@@ -83,7 +83,7 @@ export class InputAutomationConfigurationFactory
     extends Object {
 
 
-    private static readonly instance: InputAutomationConfigurationFactory = new InputAutomationConfigurationFactory();
+    static readonly instance: InputAutomationConfigurationFactory = new InputAutomationConfigurationFactory();
 
     public static getInstance(): InputAutomationConfigurationFactory{
 
@@ -134,7 +134,7 @@ export class InputAutomationConfigurationFactory
 
             let root: JAXBElement<InputAutomationConfiguration> = unmarshaller.unmarshal(new StreamSource(new FileInputStream(file)), InputAutomationConfiguration)!;;
 
-            this.inputAutomationConfiguration= root.getValue() as InputAutomationConfiguration;
+            this.inputAutomationConfiguration= root.getValue() as unknown as InputAutomationConfiguration;
 
 
             let inputAutomationModuleConfigurationList: List<InputAutomationModuleConfiguration> = this.inputAutomationConfiguration!.getInputAutomationModuleConfigurationList()!;;

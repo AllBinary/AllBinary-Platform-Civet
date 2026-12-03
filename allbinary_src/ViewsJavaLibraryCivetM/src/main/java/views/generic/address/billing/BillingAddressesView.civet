@@ -98,7 +98,7 @@ export class BillingAddressesView extends HttpStoreComponentView implements DomN
 
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
 
-    private request: HttpServletRequest;
+    request: HttpServletRequest;
 
     streetAddresses: BasicArrayList;
 
@@ -109,9 +109,9 @@ export class BillingAddressesView extends HttpStoreComponentView implements DomN
         //For kotlin this is before the body of the constructor.
 
 
-        let httpTransformInfoInterface: TransformInfoHttpInterface = this.getTransformInfoInterface() as TransformInfoHttpInterface;;
+        let httpTransformInfoInterface: TransformInfoHttpInterface = this.getTransformInfoInterface() as unknown as TransformInfoHttpInterface;;
 
-        this.request= httpTransformInfoInterface!.getPageContext()!.getRequest() as HttpServletRequest;
+        this.request= httpTransformInfoInterface!.getPageContext()!.getRequest() as unknown as HttpServletRequest;
 
     }
 
@@ -141,7 +141,7 @@ export class BillingAddressesView extends HttpStoreComponentView implements DomN
             for (
                 let index: number = 0;index < size; index++) {
 
-                let streetAddress: StreetAddress = this.streetAddresses!.get(index) as StreetAddress;;
+                let streetAddress: StreetAddress = this.streetAddresses!.get(index) as unknown as StreetAddress;;
 
                 billingAddressesNode!.appendChild(streetAddress!.toXmlNode(document));
 
@@ -181,7 +181,7 @@ export class BillingAddressesView extends HttpStoreComponentView implements DomN
 
 
     public addDomNodeInterfaces(){
-        this.addDomNodeInterface(this as DomNodeInterface);
+        this.addDomNodeInterface(this as unknown as DomNodeInterface);
 
     }
 

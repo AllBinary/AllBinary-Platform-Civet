@@ -71,31 +71,31 @@ export class GameSkill
     extends Object {
 
 
-    private static hashMap: HashMap<any, any> = StdUtil.getInstance()!.createHashMap()!;
+    static hashMap: HashMap<any, any> = StdUtil.getInstance()!.createHashMap()!;
 
     public static getInstance(gameSkillType: GameSkillType, extra: string): GameSkill{
 
 
 
         //if statement needs to be on the same line and ternary does not work the same way.
-        return GameSkill.hashMap!.get(new StringMaker().append(gameSkillType!.getName())!.append(CommonSeps.getInstance()!.SPACE)!.append(extra)!.toString()) as GameSkill;
+        return GameSkill.hashMap!.get(new StringMaker().append(gameSkillType!.getName())!.append(CommonSeps.getInstance()!.SPACE)!.append(extra)!.toString()) as unknown as GameSkill;
 
     }
 
 
-    private gameSkillType: GameSkillType;
+    gameSkillType: GameSkillType;
 
-    private extra: string;
+    extra: string;
 
-    private time: number= 0;
+    time: number= 0;
 
-    private vector: BasicArrayList;
+    vector: BasicArrayList;
 
-    private readonly GAME_SKILL_LABEL: string = "GameSkill: ";
+    readonly GAME_SKILL_LABEL: string = "GameSkill: ";
 
-    private readonly EXTRA_LABEL: string = "Extra: ";
+    readonly EXTRA_LABEL: string = "Extra: ";
 
-    private readonly TIME_LABEL: string = "Time: ";
+    readonly TIME_LABEL: string = "Time: ";
 
     public constructor(gameSkillType: GameSkillType, extra: string, time: number){
 

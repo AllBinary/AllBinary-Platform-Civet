@@ -86,7 +86,7 @@ export class AndroidTitleProgressBar extends ProgressCanvas {
                 implements Runnable {
 
 
-                private readonly androidTitleProgressBar: AndroidTitleProgressBar;
+                readonly androidTitleProgressBar: AndroidTitleProgressBar;
 
                 constructor(androidTitleProgressBar: AndroidTitleProgressBar){
 
@@ -131,7 +131,7 @@ export class AndroidTitleProgressBar extends ProgressCanvas {
                 implements Runnable {
 
 
-                private readonly androidTitleProgressBar: AndroidTitleProgressBar;
+                readonly androidTitleProgressBar: AndroidTitleProgressBar;
 
                 constructor(androidTitleProgressBar: AndroidTitleProgressBar){
 
@@ -176,7 +176,7 @@ export class AndroidTitleProgressBar extends ProgressCanvas {
                 implements Runnable {
 
 
-                private readonly androidTitleProgressBar: AndroidTitleProgressBar;
+                readonly androidTitleProgressBar: AndroidTitleProgressBar;
 
                 constructor(androidTitleProgressBar: AndroidTitleProgressBar){
 
@@ -221,7 +221,7 @@ export class AndroidTitleProgressBar extends ProgressCanvas {
                 implements Runnable {
 
 
-                private readonly androidTitleProgressBar: AndroidTitleProgressBar;
+                readonly androidTitleProgressBar: AndroidTitleProgressBar;
 
                 constructor(androidTitleProgressBar: AndroidTitleProgressBar){
 
@@ -257,19 +257,19 @@ export class AndroidTitleProgressBar extends ProgressCanvas {
 
 
             }; })();
-    private showTitleProgressBarRunnable = new this.ShowTitleProgressBarRunnable(this);
+    showTitleProgressBarRunnable = new this.ShowTitleProgressBarRunnable(this);
 
-    private dismissTitleProgressBarRunnable = new this.DismissTitleProgressBarRunnable(this);
+    dismissTitleProgressBarRunnable = new this.DismissTitleProgressBarRunnable(this);
 
-    private progressDialogPortionSetProgressRunnable = new this.TitleProgressBarPortionSetProgressRunnable(this);
+    progressDialogPortionSetProgressRunnable = new this.TitleProgressBarPortionSetProgressRunnable(this);
 
-    private progressDialogSetProgressRunnable = new this.TitleProgressBarSetProgressRunnable(this);
+    progressDialogSetProgressRunnable = new this.TitleProgressBarSetProgressRunnable(this);
 
-    private progressActivity: ProgressActivityInterface = NullProgressActivity.NULL_PROGRESS_ACTIVITY;
+    progressActivity: ProgressActivityInterface = NullProgressActivity.NULL_PROGRESS_ACTIVITY;
 
-    private portion: number = 0;
+    portion: number = 0;
 
-    protected constructor(title: string, backgroundBasicColor: BasicColor, foregroundBasicColor: BasicColor){
+    public constructor(title: string, backgroundBasicColor: BasicColor, foregroundBasicColor: BasicColor){
         super(title, backgroundBasicColor, foregroundBasicColor);
 
 
@@ -278,7 +278,7 @@ export class AndroidTitleProgressBar extends ProgressCanvas {
     }
 
 
-    public init(activity: ProgressActivityInterface){
+    public init(activity: any){
         this.progressActivity= activity;
 
     }

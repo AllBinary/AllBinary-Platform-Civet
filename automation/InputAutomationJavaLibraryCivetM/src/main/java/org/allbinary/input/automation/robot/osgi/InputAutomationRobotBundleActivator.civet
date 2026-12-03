@@ -89,9 +89,9 @@ export class InputAutomationRobotBundleActivator
 
     readonly commonStrings: CommonStrings = CommonStrings.getInstance()!;
 
-    private inputRobotInterface: InputRobotInterface[];
+    inputRobotInterface: InputRobotInterface[];
 
-    private serviceFactory: ServiceFactory;
+    serviceFactory: ServiceFactory;
 
     public constructor(){
 
@@ -115,7 +115,7 @@ export class InputAutomationRobotBundleActivator
     //@Throws(Exception.constructor)
 
     public registerAsService(bundleContext: BundleContext){
-        OSGIActivatorUtil.registerAsService(bundleContext, getServiceFactory(), InputAutomationRobotServiceInterface.toString()!);
+        OSGIActivatorUtil.registerAsService(bundleContext, this.getServiceFactory(), ('InputAutomationRobotServiceInterface' as unknown as Function).toString()!);
 
     }
 
@@ -124,14 +124,14 @@ export class InputAutomationRobotBundleActivator
 
     getInputAutomationRobotChangeListener(context: BundleContext): InputAutomationRobotChangeListener{
 
-        let serviceReference: ServiceReference = context.getServiceReference(InputAutomationRobotChangeListener.toString()!)!;;
+        let serviceReference: ServiceReference = context.getServiceReference(('InputAutomationRobotChangeListener' as unknown as Function).toString()!)!;;
 
 
         if(serviceReference != 
             null
         ) {
 
-            let inputAutomationRobotChangeListener: InputAutomationRobotChangeListener = context.getService(serviceReference) as InputAutomationRobotChangeListener;;
+            let inputAutomationRobotChangeListener: InputAutomationRobotChangeListener = context.getService(serviceReference) as unknown as InputAutomationRobotChangeListener;;
 
 
             if(inputAutomationRobotChangeListener == 
@@ -150,7 +150,7 @@ export class InputAutomationRobotBundleActivator
         }
 
         else {
-            this.logUtil!.putF("No ServiceReference: " + InputAutomationRobotChangeListener.toString()!, this, "getInputAutomationRobotChangeListener");
+            this.logUtil!.putF("No ServiceReference: " + ('InputAutomationRobotChangeListener' as unknown as Function).toString()!, this, "getInputAutomationRobotChangeListener");
 
 
 

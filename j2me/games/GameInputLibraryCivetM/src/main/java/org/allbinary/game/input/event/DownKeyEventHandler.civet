@@ -49,9 +49,9 @@ import { DownKeyEventHandlerBase } from './DownKeyEventHandlerBase.js';
 export class DownKeyEventHandler extends DownKeyEventHandlerBase {
 
 
-    private static readonly instance: DownKeyEventHandler = new DownKeyEventHandler();
+    static readonly instance: DownKeyEventHandler = new DownKeyEventHandler();
 
-    private static readonly instanceArray: DownKeyEventHandlerBase[] = 
+    static readonly instanceArray: DownKeyEventHandlerBase[] = 
         [
         new DownKeyEventHandlerBase(),new DownKeyEventHandlerBase(),new DownKeyEventHandlerBase(),new DownKeyEventHandlerBase(),new DownKeyEventHandlerBase(),new DownKeyEventHandlerBase()
     ];
@@ -66,7 +66,7 @@ export class DownKeyEventHandler extends DownKeyEventHandlerBase {
     }
 
 
-    private readonly playerInputIdFactory: LocalPlayerInputIdFactory = LocalPlayerInputIdFactory.getInstance()!;
+    readonly playerInputIdFactory: LocalPlayerInputIdFactory = LocalPlayerInputIdFactory.getInstance()!;
 
     public getInstanceForDevice(deviceId: number): DownKeyEventHandlerBase{
 

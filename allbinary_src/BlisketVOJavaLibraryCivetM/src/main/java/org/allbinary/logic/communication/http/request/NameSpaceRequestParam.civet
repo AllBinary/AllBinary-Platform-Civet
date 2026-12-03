@@ -87,11 +87,11 @@ export class NameSpaceRequestParam
 
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
 
-    private nameSpaceVector: BasicArrayList;
+    nameSpaceVector: BasicArrayList;
 
-    private nameSpacePropertiesHashMap: HashMap<any, any>;
+    nameSpacePropertiesHashMap: HashMap<any, any>;
 
-    private value: string;
+    value: string;
 
     public constructor(nameSpace: string, value: string){
 
@@ -231,7 +231,7 @@ export class NameSpaceRequestParam
 
     public getPackageProperties(packageIndex: number): HashMap<any, any>{
 
-        let packagePropertiesHashMap: HashMap<any, any> = this.nameSpacePropertiesHashMap!.get(packageIndex.toString()) as HashMap<any, any>;;
+        let packagePropertiesHashMap: HashMap<any, any> = this.nameSpacePropertiesHashMap!.get(packageIndex.toString()) as unknown as HashMap<any, any>;;
 
 
         if(packagePropertiesHashMap == 

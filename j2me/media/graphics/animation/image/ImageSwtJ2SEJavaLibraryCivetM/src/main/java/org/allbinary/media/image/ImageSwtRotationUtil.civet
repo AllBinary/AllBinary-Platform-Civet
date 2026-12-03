@@ -72,7 +72,7 @@ export class ImageSwtRotationUtil
     extends Object {
 
 
-    private static readonly instance: ImageSwtRotationUtil = new ImageSwtRotationUtil();
+    static readonly instance: ImageSwtRotationUtil = new ImageSwtRotationUtil();
 
     public static getInstance(): ImageSwtRotationUtil{
 
@@ -86,15 +86,15 @@ export class ImageSwtRotationUtil
 
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
 
-    private readonly commonStrings: CommonStrings = CommonStrings.getInstance()!;
+    readonly commonStrings: CommonStrings = CommonStrings.getInstance()!;
 
-    private readonly imageUtil: ImageUtil = ImageUtil.getInstance()!;
+    readonly imageUtil: ImageUtil = ImageUtil.getInstance()!;
 
-    private readonly gameFeatureFactory: GameFeatureFactory = GameFeatureFactory.getInstance()!;
+    readonly gameFeatureFactory: GameFeatureFactory = GameFeatureFactory.getInstance()!;
 
-    private readonly features: Features = Features.getInstance()!;
+    readonly features: Features = Features.getInstance()!;
 
-    private readonly NO_COPY: string = "SWT should not copy images after initial loading as the alpha is not honored";
+    readonly NO_COPY: string = "SWT should not copy images after initial loading as the alpha is not honored";
 
     private constructor(){
 

@@ -50,7 +50,7 @@ export class WebappClassLoaderInfo
     extends Object {
 
 
-    private static classLoader: any = NullUtil.getInstance()!.NULL_OBJECT;
+    static classLoader: any = NullUtil.getInstance()!.NULL_OBJECT;
     //@Synchronized //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
 
     public static setLoader(classLoader: ClassLoader){
@@ -65,7 +65,7 @@ export class WebappClassLoaderInfo
 
 
         //if statement needs to be on the same line and ternary does not work the same way.
-        return WebappClassLoaderInfo.classLoader as ClassLoader;
+        return WebappClassLoaderInfo.classLoader as unknown as ClassLoader;
 
     }
 

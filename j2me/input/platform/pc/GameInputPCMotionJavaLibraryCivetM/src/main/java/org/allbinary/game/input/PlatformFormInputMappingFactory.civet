@@ -68,7 +68,7 @@ export class PlatformFormInputMappingFactory
     extends Object {
 
 
-    private static instance: any = NullUtil.getInstance()!.NULL_OBJECT;
+    static instance: any = NullUtil.getInstance()!.NULL_OBJECT;
 
     public static getInstance(): PlatformFormInputMappingFactory{
 
@@ -82,14 +82,14 @@ export class PlatformFormInputMappingFactory
 
 
         //if statement needs to be on the same line and ternary does not work the same way.
-        return PlatformFormInputMappingFactory.instance as PlatformFormInputMappingFactory;
+        return PlatformFormInputMappingFactory.instance as unknown as PlatformFormInputMappingFactory;
 
     }
 
 
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
 
-    private inputToGameKeyMapping: InputToGameKeyMapping = InputToGameKeyMapping.getNullInstance()!;
+    inputToGameKeyMapping: InputToGameKeyMapping = InputToGameKeyMapping.getNullInstance()!;
 
     public getOrCreate(): InputToGameKeyMapping{
 

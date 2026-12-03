@@ -52,7 +52,7 @@ export class SmallBasicColorCacheFactory
     extends Object {
 
 
-    private static readonly instance: SmallBasicColorCacheFactory = new SmallBasicColorCacheFactory();
+    static readonly instance: SmallBasicColorCacheFactory = new SmallBasicColorCacheFactory();
 
     public static getInstance(): SmallBasicColorCacheFactory{
 
@@ -64,13 +64,13 @@ export class SmallBasicColorCacheFactory
     }
 
 
-    private readonly SIZE: number = 255;
+    readonly SIZE: number = 255;
 
-    private readonly INDEX_TO_COLOR: number[] = new Array(this.SIZE).fill(0);
+    readonly INDEX_TO_COLOR: number[] = new Array(this.SIZE).fill(0);
 
-    private readonly BASIC_COLOR_ARRAY: BasicColor[] = new Array(this.SIZE);
+    readonly BASIC_COLOR_ARRAY: BasicColor[] = new Array(this.SIZE);
 
-    private colorIndex: number = 0;
+    colorIndex: number = 0;
 
     private constructor(){
 

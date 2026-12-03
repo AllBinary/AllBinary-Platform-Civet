@@ -129,7 +129,7 @@ export class BuildingAdvancedRTSFormInput extends BuildingRTSFormInput {
         super.setAllBinaryGameLayerManager(allBinaryGameLayerManager);
 
 
-        let geographicMapCompositeInterface: GeographicMapCompositeInterface = allBinaryGameLayerManager as GeographicMapCompositeInterface;;
+        let geographicMapCompositeInterface: GeographicMapCompositeInterface = allBinaryGameLayerManager as unknown as GeographicMapCompositeInterface;;
 
 
         let geographicMapInterface: BasicGeographicMap = geographicMapCompositeInterface!.getGeographicMapInterface()[0]!;;
@@ -168,7 +168,7 @@ export class BuildingAdvancedRTSFormInput extends BuildingRTSFormInput {
 
     isBuildAttemptValid(rtsPlayerLayerInterface: RTSPlayerLayerInterface, layerInterface: RTSLayer): boolean{
 
-        let advancedRTSPlayerLayerInterface: AdvancedRTSPlayerLayerInterface = rtsPlayerLayerInterface as AdvancedRTSPlayerLayerInterface;;
+        let advancedRTSPlayerLayerInterface: AdvancedRTSPlayerLayerInterface = rtsPlayerLayerInterface as unknown as AdvancedRTSPlayerLayerInterface;;
 
 
         let advancedPlayerOwnedRTSLayers: AdvancedPlayerOwnedRTSLayers = advancedRTSPlayerLayerInterface!.getAdvancedPlayerOwnedRTSLayers()!;;
@@ -205,7 +205,7 @@ export class BuildingAdvancedRTSFormInput extends BuildingRTSFormInput {
     }
 
 
-    private readonly BUILD_BUILDING_RTS_LAYER_EVENT: RTSLayerEvent = new RTSLayerEvent(NullPathFindingLayer.NULL_PATH_FINDING_LAYER);
+    readonly BUILD_BUILDING_RTS_LAYER_EVENT: RTSLayerEvent = new RTSLayerEvent(NullPathFindingLayer.NULL_PATH_FINDING_LAYER);
 
     //@Throws(Exception.constructor)
 
@@ -215,7 +215,7 @@ export class BuildingAdvancedRTSFormInput extends BuildingRTSFormInput {
         BuildingEventHandler.getInstance()!.fireEvent(this.BUILD_BUILDING_RTS_LAYER_EVENT);
 
 
-        if((rtsPlayerLayerInterface as AdvancedRTSPlayerLayerInterface).isLocalPlayer()) {
+        if((rtsPlayerLayerInterface as unknown as AdvancedRTSPlayerLayerInterface).isLocalPlayer()) {
             LocalPlayerBuildingEventHandler.getInstance()!.fireEvent(this.BUILD_BUILDING_RTS_LAYER_EVENT);
 
 

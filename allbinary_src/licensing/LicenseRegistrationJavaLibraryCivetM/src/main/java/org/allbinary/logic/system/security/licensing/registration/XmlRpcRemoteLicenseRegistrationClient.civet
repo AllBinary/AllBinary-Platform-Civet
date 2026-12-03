@@ -95,7 +95,7 @@ export class XmlRpcRemoteLicenseRegistrationClient extends XmlRpcAbeClient {
 
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
 
-    private readonly PAGE: string = "licenseregistrationserverssl.php";
+    readonly PAGE: string = "licenseregistrationserverssl.php";
 
     public constructor(clientInfo: AbeClientInformationInterface){
         super(clientInfo, "LicenseRegistrationServer.process");
@@ -110,19 +110,19 @@ export class XmlRpcRemoteLicenseRegistrationClient extends XmlRpcAbeClient {
 
     //@Throws(Exception.constructor)
 
-    public get(anyType: any, cryptInterface: CryptInterface): any{
+    public get(anyType: any, cryptInterface?: any): any{
 
         try { 
-            let server: string = getClientInfo()!.getLicenseServer(this.getServer())!;;
+            let server: string = this.getClientInfo()!.getLicenseServer(this.getServer())!;;
 
 
             let stringBuffer: StringMaker = new StringMaker();;
 
-            stringBuffer!.append(TRYING);
+            stringBuffer!.append(this.TRYING);
 
             stringBuffer!.appendint(this.getServer());
 
-            stringBuffer!.append(SEP);
+            stringBuffer!.append(this.SEP);
 
             stringBuffer!.append(server);
 
@@ -132,7 +132,7 @@ export class XmlRpcRemoteLicenseRegistrationClient extends XmlRpcAbeClient {
             let param: BasicArrayList = new BasicArrayListD();;
 
 
-            let serverUrl: string = getClientInfo()!.getLicenseServer(this.getServer())!;;
+            let serverUrl: string = this.getClientInfo()!.getLicenseServer(this.getServer())!;;
 
 
             let index: number = serverUrl!.lastIndexOf("/")!;;
@@ -147,18 +147,18 @@ export class XmlRpcRemoteLicenseRegistrationClient extends XmlRpcAbeClient {
             xmlRpcClient!.setBasicAuthentication(StringUtil.getInstance()!.EMPTY_STRING, StringUtil.getInstance()!.EMPTY_STRING);
 
 
-            let hashtable: ABHashtable<any, any> = anyType as ABHashtable<any, any>;;
+            let hashtable: ABHashtable<any, any> = anyType as unknown as ABHashtable<any, any>;;
 
-            this.logUtil!.putF(CLIENT_INFO + hashtable.toString(), this, this.commonStrings!.GET);
+            this.logUtil!.putF(this.CLIENT_INFO + hashtable.toString(), this, this.commonStrings!.GET);
 
             param.add(hashtable);
 
 
             let result: any = xmlRpcClient!.executeWithCrypt(this.getRemoteMethod(), param, cryptInterface)!;;
 
-            this.logUtil!.putF(RESULT + result.toString(), this, this.commonStrings!.GET);
+            this.logUtil!.putF(this.RESULT + result.toString(), this, this.commonStrings!.GET);
 
-            isOnline= true;
+            XmlRpcRemoteLicenseRegistrationClient.isOnline= true;
 
 
 
@@ -171,10 +171,10 @@ export class XmlRpcRemoteLicenseRegistrationClient extends XmlRpcAbeClient {
             if (caught instanceof IOException) {
                 const e = caught;
 
-                this.logUtil!.putF(TRYING_OTHER_SERVERS + ExceptionUtil.getInstance()!.getStackTrace(e), this, this.commonStrings!.GET);
+                this.logUtil!.putF(this.TRYING_OTHER_SERVERS + ExceptionUtil.getInstance()!.getStackTrace(e), this, this.commonStrings!.GET);
 
 
-                if(!e.getMessage()!.startsWith(HOST_NOT_RESOLVED)) {
+                if(!e.getMessage()!.startsWith(this.HOST_NOT_RESOLVED)) {
 
 
 
@@ -188,7 +188,7 @@ export class XmlRpcRemoteLicenseRegistrationClient extends XmlRpcAbeClient {
 
 
 
-                    throw new Exception(HOST_NOT_RESOLVED_MSG);
+                    throw new Exception(this.HOST_NOT_RESOLVED_MSG);
 
 
                 }
@@ -198,7 +198,7 @@ export class XmlRpcRemoteLicenseRegistrationClient extends XmlRpcAbeClient {
             else if (caught instanceof XmlRpcException) {
                 const e = caught;
 
-                this.logUtil!.put(SERVER_REPORTED_ERROR, this, this.commonStrings!.GET, e);
+                this.logUtil!.put(this.SERVER_REPORTED_ERROR, this, this.commonStrings!.GET, e);
 
 
 
@@ -211,7 +211,7 @@ export class XmlRpcRemoteLicenseRegistrationClient extends XmlRpcAbeClient {
             else {
                 const e = caught;
 
-                this.logUtil!.put(UNKNOWN_ERROR, this, this.commonStrings!.GET, e);
+                this.logUtil!.put(this.UNKNOWN_ERROR, this, this.commonStrings!.GET, e);
 
 
 

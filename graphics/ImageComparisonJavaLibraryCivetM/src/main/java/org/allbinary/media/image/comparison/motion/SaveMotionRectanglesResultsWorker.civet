@@ -89,9 +89,9 @@ export class SaveMotionRectanglesResultsWorker
 
     readonly commonStrings: CommonStrings = CommonStrings.getInstance()!;
 
-    private running: boolean= false;
+    running: boolean= false;
 
-    private motionRectanglesVector: BasicArrayList;
+    motionRectanglesVector: BasicArrayList;
 
     public constructor(){
 
@@ -120,7 +120,7 @@ export class SaveMotionRectanglesResultsWorker
 
 
     public onEvent(allBinaryEventObject: AllBinaryEventObject){
-        this.onMotionRectanglesImageComparisonResultsEvent(allBinaryEventObject as MotionRectanglesResultsEvent);
+        this.onMotionRectanglesImageComparisonResultsEvent(allBinaryEventObject as unknown as MotionRectanglesResultsEvent);
 
     }
 
@@ -156,7 +156,7 @@ export class SaveMotionRectanglesResultsWorker
             timeHelper!.setStartTimeTNT();
 
 
-            let motionRectanglesResultsEvent: MotionRectanglesResultsEvent = this.getMotionRectanglesVector()!.get(0) as MotionRectanglesResultsEvent;;
+            let motionRectanglesResultsEvent: MotionRectanglesResultsEvent = this.getMotionRectanglesVector()!.get(0) as unknown as MotionRectanglesResultsEvent;;
 
 
             let motionRectangles: MotionRectangles = motionRectanglesResultsEvent!.getMotionRectangles()!;;

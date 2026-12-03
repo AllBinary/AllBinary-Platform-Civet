@@ -56,7 +56,7 @@ export class BasicUserRoles
     extends Object {
 
 
-    private static readonly instance: BasicUserRoles = new BasicUserRoles();
+    static readonly instance: BasicUserRoles = new BasicUserRoles();
 
     public static getInstance(): BasicUserRoles{
 
@@ -86,7 +86,7 @@ export class BasicUserRoles
         for (
             let index: number = 0;index < size; index++) {
 
-            let userRole: BasicUserRole = roleVector!.get(index) as BasicUserRole;;
+            let userRole: BasicUserRole = roleVector!.get(index) as unknown as BasicUserRole;;
 
 
             if(role.compareTo(userRole!.toString()) == 0) {

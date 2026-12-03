@@ -58,63 +58,83 @@ import { AbSqlBean } from './AbSqlBean.js';
 export class AbDatabaseManagement extends AbSqlBean {
 
 
-    readonly logUtil: LogUtil = LogUtil.getInstance()!;
+    logUtil: LogUtil = LogUtil.getInstance()!;
 
     commonStrings: CommonStrings = CommonStrings.getInstance()!;
 
-    readonly sqlCommandLog: StringMaker = new StringMaker();
+    sqlCommandLog: StringMaker = new StringMaker();
 
-    private readonly GRANT_ALL: string = "GRANT SELECT, INSERT, UPDATE, DELETE, CREATE, DROP, INDEX, ALTER ON ";
+    GRANT_ALL: string = "GRANT SELECT, INSERT, UPDATE, DELETE, CREATE, DROP, INDEX, ALTER ON ";
 
-    private readonly DOT_STAR: string = ".*";
+    DOT_STAR: string = ".*";
 
-    private readonly TO: string = " TO ";
+    TO: string = " TO ";
 
-    private readonly AT_LOCALHOST: string = "@localhost";
+    AT_LOCALHOST: string = "@localhost";
 
-    private readonly IDENTIFIED_BY: string = " IDENTIFIED BY '";
+    IDENTIFIED_BY: string = " IDENTIFIED BY '";
 
-    private readonly WITH_GRANT_OPTION: string = "' WITH GRANT OPTION";
+    WITH_GRANT_OPTION: string = "' WITH GRANT OPTION";
 
-    private readonly FAILED: string = "Failed";
+    FAILED: string = "Failed";
 
-    private readonly GET_HOST_NAME: string = "getHostName()";
+    GET_HOST_NAME: string = "getHostName()";
 
-    private readonly METHOD_ADD_USER: string = "addUser()";
+    METHOD_ADD_USER: string = "addUser()";
 
-    readonly METHOD_ADD_USERS: string = "addUsers()";
+    METHOD_ADD_USERS: string = "addUsers()";
 
-    private readonly METHOD_ADD_DB: string = "addDb()";
+    METHOD_ADD_DB: string = "addDb()";
 
-    readonly METHOD_ADD_DATABASES: string = "addDatabases()";
+    METHOD_ADD_DATABASES: string = "addDatabases()";
 
-    readonly METHOD_ADD_TABLES: string = "addTables()";
+    METHOD_ADD_TABLES: string = "addTables()";
 
-    readonly UNABLE_TO_CREATE_USER: string = "Unable to Create User: ";
+    UNABLE_TO_CREATE_USER: string = "Unable to Create User: ";
 
-    readonly UNABLE_TO_CREATE_DATABASE: string = "Unable to Create Database: ";
+    UNABLE_TO_CREATE_DATABASE: string = "Unable to Create Database: ";
 
-    readonly UNABLE_TO_CREATE_TABLES: string = "Unable to Create Tables";
+    UNABLE_TO_CREATE_TABLES: string = "Unable to Create Tables";
 
-    readonly ADD_TABLES_RESULTS_LABEL: string = "Add Table Results: ";
+    ADD_TABLES_RESULTS_LABEL: string = "Add Table Results: ";
 
-    public constructor(databaseConnectionInfoInterface: DatabaseConnectionInfoInterface){
-        super(databaseConnectionInfoInterface as DbConnectionInfo);
+    public constructor(...args: any[]) {
+        super(...((function superArguments$(args: any[]): any[] {
+                        if(args.length === 1 && (args[0] != null && typeof args[0].getUrl === 'function')) {
+                            const databaseConnectionInfoInterface = args[0];
+                            return Array.of<any>(databaseConnectionInfoInterface as unknown as DbConnectionInfo);
+                        }
+                        else if(args.length === 1) {
+                            const connectionInfo = args[0];
+                            return Array.of<any>(connectionInfo);
+                        }
+
+                        return [];
+                })(args) as [any]));
+        if(args.length === 1 && (args[0] != null && typeof args[0].getUrl === 'function')) {
+            this.constructor$AbDatabaseManagement$0(args[0]);
+        }
+        else if(args.length === 1) {
+            this.constructor$AbDatabaseManagement$1(args[0]);
+        }
+
+    }
+
+    private constructor$AbDatabaseManagement$0(databaseConnectionInfoInterface: DatabaseConnectionInfoInterface): void {
 
 
         //For kotlin this is before the body of the constructor.
 
+
     }
 
-
-    public constructor(connectionInfo: DbConnectionInfo){
-        super(connectionInfo);
+    private constructor$AbDatabaseManagement$1(connectionInfo: DbConnectionInfo): void {
 
 
         //For kotlin this is before the body of the constructor.
 
-    }
 
+    }
 
     getHostName(): string{
 

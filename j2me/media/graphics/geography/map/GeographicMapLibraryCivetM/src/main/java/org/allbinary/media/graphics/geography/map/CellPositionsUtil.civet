@@ -63,7 +63,7 @@ export class CellPositionsUtil
     extends Object {
 
 
-    private static readonly instance: CellPositionsUtil = new CellPositionsUtil();
+    static readonly instance: CellPositionsUtil = new CellPositionsUtil();
 
     public static getInstance(): CellPositionsUtil{
 
@@ -130,7 +130,7 @@ export class CellPositionsUtil
     }
 
 
-    private readonly reusableSingleThreadedSurroundingList: BasicArrayList = new BasicArrayListS(8);
+    readonly reusableSingleThreadedSurroundingList: BasicArrayList = new BasicArrayListS(8);
 
     //@Throws(Exception.constructor)
 
@@ -144,7 +144,7 @@ export class CellPositionsUtil
         for (
             let index: number = occupyList!.size() - 1;index >= 0; index--) {
 
-            let layerGeographicMapCellPosition: GeographicMapCellPosition = occupyList!.get(index) as GeographicMapCellPosition;;
+            let layerGeographicMapCellPosition: GeographicMapCellPosition = occupyList!.get(index) as unknown as GeographicMapCellPosition;;
 
 
             let surroundingGeographicMapCellPositionList: BasicArrayList = this.getAllSurroundingAt(geographicMapInterface, layerGeographicMapCellPosition, this.reusableSingleThreadedSurroundingList)!;;
@@ -156,7 +156,7 @@ export class CellPositionsUtil
             for (
                 let index2: number = surroundingGeographicMapCellPositionList!.size() - 1;index2 >= 0; index2--) {
 
-                let geographicMapCellPosition: GeographicMapCellPosition = surroundingGeographicMapCellPositionList!.get(index2) as GeographicMapCellPosition;;
+                let geographicMapCellPosition: GeographicMapCellPosition = surroundingGeographicMapCellPositionList!.get(index2) as unknown as GeographicMapCellPosition;;
 
 
                 if(!reusableList!.contains(geographicMapCellPosition) && !occupyList!.contains(geographicMapCellPosition)) {
@@ -178,7 +178,7 @@ export class CellPositionsUtil
     }
 
 
-    private readonly surroundArray: number[][] = 
+    readonly surroundArray: number[][] = 
         [
         [ -1, -1]
         ,[0, -1]

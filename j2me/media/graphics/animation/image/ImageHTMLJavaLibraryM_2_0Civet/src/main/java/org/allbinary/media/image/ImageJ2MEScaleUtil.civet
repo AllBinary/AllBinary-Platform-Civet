@@ -83,7 +83,7 @@ export class ImageJ2MEScaleUtil
     extends Object {
 
 
-    private static readonly instance: ImageJ2MEScaleUtil = new ImageJ2MEScaleUtil();
+    static readonly instance: ImageJ2MEScaleUtil = new ImageJ2MEScaleUtil();
 
     public static getInstance(): ImageJ2MEScaleUtil{
 
@@ -139,18 +139,18 @@ export class ImageJ2MEScaleUtil
 
         if(image.isMutable()) {
 
-            let originalHTMLImage: PlaynMutableImage = image as PlaynMutableImage;;
+            let originalHTMLImage: PlaynMutableImage = image as unknown as PlaynMutableImage;;
 
-            originalPlayNImage= originalHTMLImage!.getImage() as CoreImage;
+            originalPlayNImage= originalHTMLImage!.getImage() as unknown as CoreImage;
 
 
         }
 
         else {
 
-            let originalHTMLImage: PlaynImmutableImage = image as PlaynImmutableImage;;
+            let originalHTMLImage: PlaynImmutableImage = image as unknown as PlaynImmutableImage;;
 
-            originalPlayNImage= originalHTMLImage!.getImage() as CoreImage;
+            originalPlayNImage= originalHTMLImage!.getImage() as unknown as CoreImage;
 
 
         }
@@ -159,13 +159,13 @@ export class ImageJ2MEScaleUtil
         let scaledImage: Image = Image.createImageWH(width, height)!;;
 
 
-        let htmlImage: PlaynMutableImage = scaledImage as PlaynMutableImage;;
+        let htmlImage: PlaynMutableImage = scaledImage as unknown as PlaynMutableImage;;
 
 
-        let scaledPlayNImage: ImageImpl = htmlImage!.getImage() as ImageImpl;;
+        let scaledPlayNImage: ImageImpl = htmlImage!.getImage() as unknown as ImageImpl;;
 
 
-        let canvas: Canvas = (PlayN.getInstance()!.graphics() as HtmlGraphics).get(scaledPlayNImage as HtmlImage)!;;
+        let canvas: Canvas = (PlayN.getInstance()!.graphics() as unknown as HtmlGraphics).get(scaledPlayNImage as unknown as HtmlImage)!;;
 
         canvas.drawScale(originalPlayNImage, 0, 0, scaledImage!.getWidth(), scaledImage!.getHeight(), 0, 0, image.getWidth(), image.getHeight());
 

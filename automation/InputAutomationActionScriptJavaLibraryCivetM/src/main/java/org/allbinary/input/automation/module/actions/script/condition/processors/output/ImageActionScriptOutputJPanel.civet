@@ -122,7 +122,7 @@ export class ImageActionScriptOutputJPanel extends JPanel {
 
     readonly commonStrings: CommonStrings = CommonStrings.getInstance()!;
 
-    private capturedImageActionScriptOutputInterface: ImageActionScriptOutputInterface;
+    capturedImageActionScriptOutputInterface: ImageActionScriptOutputInterface;
 
     public constructor(capturedImageActionScriptOutputInterface: ImageActionScriptOutputInterface){
 
@@ -160,7 +160,7 @@ export class ImageActionScriptOutputJPanel extends JPanel {
         for (
             let index: number = 0;index < size; index++) {
 
-            let imageType: InputImageType = vector.get(index) as InputImageType;;
+            let imageType: InputImageType = vector.get(index) as unknown as InputImageType;;
 
             selectedArray[index++]= imageType!.getIndex();
 
@@ -244,7 +244,7 @@ export class ImageActionScriptOutputJPanel extends JPanel {
         for (
             let index: number = 0;index < size; index++) {
 
-            let imageType: InputImageType = vector.get(index) as InputImageType;;
+            let imageType: InputImageType = vector.get(index) as unknown as InputImageType;;
 
             defaultListModel!.addElement(imageType!.getName());
 
@@ -296,14 +296,14 @@ export class ImageActionScriptOutputJPanel extends JPanel {
 
         this.okJButton!.setText("OK");
 
-        this.okJButton!.addActionListener(new class extends ActionListener {
+        this.okJButton!.addActionListener(((outer$ImageActionScriptOutputJPanel: ImageActionScriptOutputJPanel) => new class extends ActionListener {
 
-                public actionPerformed(evt: ActionEvent){
-                    okJButtonActionPerformed(evt);
+                    public actionPerformed(evt: ActionEvent){
+                        outer$ImageActionScriptOutputJPanel.okJButtonActionPerformed(evt);
 
-                }
+                    }
 
-            }());
+                }())(this));
 
         this.saveJCheckBox!.setText("Save To File");
 
@@ -317,14 +317,14 @@ export class ImageActionScriptOutputJPanel extends JPanel {
 
         this.displayJCheckBox!.setMargin(new Insets(0, 0, 0, 0));
 
-        this.displayJCheckBox!.addActionListener(new class extends ActionListener {
+        this.displayJCheckBox!.addActionListener(((outer$ImageActionScriptOutputJPanel: ImageActionScriptOutputJPanel) => new class extends ActionListener {
 
-                public actionPerformed(evt: ActionEvent){
-                    displayJCheckBoxActionPerformed(evt);
+                    public actionPerformed(evt: ActionEvent){
+                        outer$ImageActionScriptOutputJPanel.displayJCheckBoxActionPerformed(evt);
 
-                }
+                    }
 
-            }());
+                }())(this));
 
         this.itemTypesJList!.setModel(new class extends AbstractListModel {
 
@@ -337,7 +337,7 @@ export class ImageActionScriptOutputJPanel extends JPanel {
 
 
                     //if statement needs to be on the same line and ternary does not work the same way.
-                    return this.strings.length;
+                    return strings.length;
 
                 }
 
@@ -346,7 +346,7 @@ export class ImageActionScriptOutputJPanel extends JPanel {
 
 
                     //if statement needs to be on the same line and ternary does not work the same way.
-                    return this.strings[i]!;
+                    return strings[i]!;
 
                 }
 
@@ -367,14 +367,14 @@ export class ImageActionScriptOutputJPanel extends JPanel {
 
         this.capturedImageActionJButton!.setText("Edit");
 
-        this.capturedImageActionJButton!.addActionListener(new class extends ActionListener {
+        this.capturedImageActionJButton!.addActionListener(((outer$ImageActionScriptOutputJPanel: ImageActionScriptOutputJPanel) => new class extends ActionListener {
 
-                public actionPerformed(evt: ActionEvent){
-                    capturedImageActionJButtonActionPerformed(evt);
+                    public actionPerformed(evt: ActionEvent){
+                        outer$ImageActionScriptOutputJPanel.capturedImageActionJButtonActionPerformed(evt);
 
-                }
+                    }
 
-            }());
+                }())(this));
 
         this.jLabel1!.setText("Capture Image:");
 
@@ -408,23 +408,23 @@ export class ImageActionScriptOutputJPanel extends JPanel {
     }
 
 
-    private capturedImageActionJButton: JButton;
+    capturedImageActionJButton: JButton;
 
-    private capturedImageActionJDialog: JDialog;
+    capturedImageActionJDialog: JDialog;
 
-    private displayJCheckBox: JCheckBox;
+    displayJCheckBox: JCheckBox;
 
-    private itemTypesJList: JList;
+    itemTypesJList: JList;
 
-    private jLabel1: JLabel;
+    jLabel1: JLabel;
 
-    private jScrollPane1: JScrollPane;
+    jScrollPane1: JScrollPane;
 
-    private okJButton: JButton;
+    okJButton: JButton;
 
-    private saveJCheckBox: JCheckBox;
+    saveJCheckBox: JCheckBox;
 
-    private titleJLabel: JLabel;
+    titleJLabel: JLabel;
 
 }
 

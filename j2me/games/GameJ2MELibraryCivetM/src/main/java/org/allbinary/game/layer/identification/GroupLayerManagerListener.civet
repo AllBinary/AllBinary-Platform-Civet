@@ -95,7 +95,7 @@ type BasicArrayListD<T = any, U = any> = import('../../../util/BasicArrayListD.j
 export class GroupLayerManagerListener extends LayerManagerEventListener {
 
 
-    private static SINGLETON: GroupLayerManagerListener = new GroupLayerManagerListener();
+    static SINGLETON: GroupLayerManagerListener = new GroupLayerManagerListener();
 
     public static getInstance(): GroupLayerManagerListener{
 
@@ -109,7 +109,7 @@ export class GroupLayerManagerListener extends LayerManagerEventListener {
 
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
 
-    private readonly list: BasicArrayList = new BasicArrayListD();
+    readonly list: BasicArrayList = new BasicArrayListD();
 
     private constructor(){
 
@@ -132,7 +132,7 @@ export class GroupLayerManagerListener extends LayerManagerEventListener {
 
         for (
             let index: number = size - 1;index >= 0; index--) {
-            groupList= this.list.objectArray[index]! as BasicArrayList;
+            groupList= this.list.objectArray[index]! as unknown as BasicArrayList;
 
             groupList!.clear();
 
@@ -182,7 +182,7 @@ export class GroupLayerManagerListener extends LayerManagerEventListener {
 
     getListById(groupId: number): BasicArrayList{
 
-        let groupList: BasicArrayList = this.list.objectArray[groupId]! as BasicArrayList;;
+        let groupList: BasicArrayList = this.list.objectArray[groupId]! as unknown as BasicArrayList;;
 
 
 
@@ -195,7 +195,7 @@ export class GroupLayerManagerListener extends LayerManagerEventListener {
 
     getGroupSizeById(groupId: number): number{
 
-        let groupList: BasicArrayList = this.list.objectArray[groupId]! as BasicArrayList;;
+        let groupList: BasicArrayList = this.list.objectArray[groupId]! as unknown as BasicArrayList;;
 
 
         let size: number = groupList!.size()!;;
@@ -394,7 +394,7 @@ export class GroupLayerManagerListener extends LayerManagerEventListener {
             let index: number = 0;index < size; index++) {
             id= globalThis.Math.trunc(groupInterfaceArray[index]!.getGroupId());
 
-            groupList= this.list.objectArray[id]! as BasicArrayList;
+            groupList= this.list.objectArray[id]! as unknown as BasicArrayList;
 
 
             if(groupList == 
@@ -447,7 +447,7 @@ export class GroupLayerManagerListener extends LayerManagerEventListener {
             let index: number = 0;index < size; index++) {
             id= globalThis.Math.trunc(groupInterfaceArray[index]!.getGroupId());
 
-            groupList= this.list.objectArray[id]! as BasicArrayList;
+            groupList= this.list.objectArray[id]! as unknown as BasicArrayList;
 
             groupList!.remove(layerInterface);
 
@@ -479,7 +479,7 @@ export class GroupLayerManagerListener extends LayerManagerEventListener {
         for (
             let index: number = size - 1;index >= 0; index--) {
 
-            let groupList: BasicArrayList = this.list.objectArray[index]! as BasicArrayList;;
+            let groupList: BasicArrayList = this.list.objectArray[index]! as unknown as BasicArrayList;;
 
             stringBuffer!.append(GROUP);
 

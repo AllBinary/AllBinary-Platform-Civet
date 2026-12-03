@@ -62,7 +62,7 @@ export class GameCommandsFactory
     extends Object {
 
 
-    private static instance: any = NullUtil.getInstance()!.NULL_OBJECT;
+    static instance: any = NullUtil.getInstance()!.NULL_OBJECT;
 
     public static getInstance(): GameCommandsFactory{
 
@@ -76,7 +76,7 @@ export class GameCommandsFactory
 
 
         //if statement needs to be on the same line and ternary does not work the same way.
-        return GameCommandsFactory.instance as GameCommandsFactory;
+        return GameCommandsFactory.instance as unknown as GameCommandsFactory;
 
     }
 
@@ -135,7 +135,7 @@ export class GameCommandsFactory
 
     public readonly BUY_COMMAND: Command = new Command("BUY", StringUtil.getInstance()!.EMPTY_STRING, Command.SCREEN, 1);
 
-    protected constructor(){
+    public constructor(){
 
         super();
     }

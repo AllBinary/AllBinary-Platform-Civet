@@ -70,7 +70,7 @@ export class LogUtil /*actual*/
     extends Object {
 
 
-    private static readonly instance: LogUtil = new LogUtil();
+    static readonly instance: LogUtil = new LogUtil();
 
     /*actual*/ public static getInstance(): LogUtil{
 
@@ -82,9 +82,9 @@ export class LogUtil /*actual*/
     }
 
 
-    private readonly logger: Logger = Logger.getLogger(LogUtil.toString()!)!;
+    readonly logger: Logger = Logger.getLogger(LogUtil.toString()!)!;
 
-    private readonly logFormatUtil: LogFormatUtil = LogFormatUtil.getInstance()!;
+    readonly logFormatUtil: LogFormatUtil = LogFormatUtil.getInstance()!;
 
     private constructor(){
 

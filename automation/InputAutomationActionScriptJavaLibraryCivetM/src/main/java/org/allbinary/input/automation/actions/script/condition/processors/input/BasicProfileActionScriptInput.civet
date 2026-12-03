@@ -102,14 +102,36 @@ import { GenericProfileActionScriptInputData } from './GenericProfileActionScrip
 export class BasicProfileActionScriptInput extends BasicProfileActionScriptProcessor implements ProfileActionScriptInputInterface {
 
 
-    readonly logUtil: LogUtil = LogUtil.getInstance()!;
+    logUtil: LogUtil = LogUtil.getInstance()!;
 
-    private inputRobotInterface: InputRobotInterface;
+    inputRobotInterface: InputRobotInterface;
 
-    private time: number= 0;
+    time: number= 0;
 
-    public constructor(label: string, node: Node){
-        super(label, node);
+    public constructor(...args: any[]) {
+        super(...((function superArguments$(args: any[]): any[] {
+                        if(args.length === 2) {
+                            const label = args[0];
+                            const node = args[1];
+                            return Array.of<any>(label, node);
+                        }
+                        else if(args.length === 1) {
+                            const label = args[0];
+                            return Array.of<any>(label);
+                        }
+
+                        return [];
+                })(args) as any[]));
+        if(args.length === 2) {
+            this.constructor$BasicProfileActionScriptInput$0(args[0], args[1]);
+        }
+        else if(args.length === 1) {
+            this.constructor$BasicProfileActionScriptInput$1(args[0]);
+        }
+
+    }
+
+    private constructor$BasicProfileActionScriptInput$0(label: string, node: Node): void {
 
 
         //For kotlin this is before the body of the constructor.
@@ -145,11 +167,10 @@ export class BasicProfileActionScriptInput extends BasicProfileActionScriptProce
 
         this.setInputRobotInterface(InputRobotFactory.getInstance()!.get(inputTypeString));
 
+
     }
 
-
-    public constructor(label: string){
-        super(label);
+    private constructor$BasicProfileActionScriptInput$1(label: string): void {
 
 
         //For kotlin this is before the body of the constructor.
@@ -160,7 +181,7 @@ export class BasicProfileActionScriptInput extends BasicProfileActionScriptProce
         let inputRobotFactory: InputRobotFactory = InputRobotFactory.getInstance()!;;
 
 
-        let hashtable: ABHashtable<any, any> = inputRobotFactory!.get() as ABHashtable<any, any>;;
+        let hashtable: ABHashtable<any, any> = inputRobotFactory!.get() as unknown as ABHashtable<any, any>;;
 
 
         let set: Set = hashtable.keys()!;;
@@ -172,8 +193,8 @@ export class BasicProfileActionScriptInput extends BasicProfileActionScriptProce
 
         this.setTime(0);
 
-    }
 
+    }
 
     public getTime(): number{
 

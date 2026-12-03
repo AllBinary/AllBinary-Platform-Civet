@@ -78,7 +78,7 @@ export class StoreFrontComponent extends HttpStoreComponentView {
 
         //For kotlin this is before the body of the constructor.
 
-        this.newStoreFrontInterface= new StoreFront(this.getPageContext()!.getRequest() as HttpServletRequest) as StoreFrontInterface;
+        this.newStoreFrontInterface= new StoreFront(this.getPageContext()!.getRequest() as unknown as HttpServletRequest) as unknown as StoreFrontInterface;
 
 
         if(this.newStoreFrontInterface!.getName() == 

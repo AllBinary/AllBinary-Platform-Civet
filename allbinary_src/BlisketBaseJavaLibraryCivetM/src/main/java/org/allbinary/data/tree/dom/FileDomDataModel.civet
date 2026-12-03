@@ -68,7 +68,7 @@ export class FileDomDataModel
     implements DomNodeInterface {
 
 
-    private file: AbFile;
+    file: AbFile;
 
     public constructor(file: AbFile){
 
@@ -82,7 +82,7 @@ export class FileDomDataModel
 
     public toXmlNode(document: Document): Node{
 
-        let tableMappingInterface: TableMappingInterface = new FileTableMapping(this.file) as TableMappingInterface;;
+        let tableMappingInterface: TableMappingInterface = new FileTableMapping(this.file) as unknown as TableMappingInterface;;
 
 
         let hashMap: HashMap<any, any> = tableMappingInterface!.toHashMap()!;;

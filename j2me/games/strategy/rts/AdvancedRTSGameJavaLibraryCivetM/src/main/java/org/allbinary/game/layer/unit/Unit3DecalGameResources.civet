@@ -59,7 +59,7 @@ type NullUtil<T = any, U = any> = import('../../../logic/NullUtil.js').NullUtil;
 export class Unit3DecalGameResources extends BasicGameResources {
 
 
-    private static instance: any = NullUtil.getInstance()!.NULL_OBJECT;
+    static instance: any = NullUtil.getInstance()!.NULL_OBJECT;
 
     public static getInstance(): BasicGameResources{
 
@@ -73,7 +73,7 @@ export class Unit3DecalGameResources extends BasicGameResources {
 
 
         //if statement needs to be on the same line and ternary does not work the same way.
-        return Unit3DecalGameResources.instance as Unit3DecalGameResources;
+        return Unit3DecalGameResources.instance as unknown as Unit3DecalGameResources;
 
     }
 

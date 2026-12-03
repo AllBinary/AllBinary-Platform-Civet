@@ -100,9 +100,9 @@ export class LicenseRegistrationTextBox extends CustomTextBox {
 
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
 
-    private readonly pleaseWaitPaintable: Paintable = new SimpleTextPaintable(commonStrings!.PLEASE_WAIT, BasicColorFactory.getInstance()!.WHITE);
+    readonly pleaseWaitPaintable: Paintable = new SimpleTextPaintable(this.commonStrings!.PLEASE_WAIT, BasicColorFactory.getInstance()!.WHITE);
 
-    private paintable: Paintable = NullPaintable.getInstance()!;
+    paintable: Paintable = NullPaintable.getInstance()!;
 
     public constructor(cmdListener: CommandListener, backgrounBasicColor: BasicColor, foregroundBasicColor: BasicColor){
         super(cmdListener, "Enter Registration Code:", StringUtil.getInstance()!.EMPTY_STRING, 60, TextField.ANY, Font.getDefaultFont(), backgrounBasicColor, foregroundBasicColor);
@@ -120,7 +120,7 @@ export class LicenseRegistrationTextBox extends CustomTextBox {
 
         this.addCommand(GameCommandsFactory.getInstance()!.TOGGLE_KEYBOARD);
 
-        this.addCommand(SUBMIT_COMMAND);
+        this.addCommand(LicenseRegistrationTextBox.SUBMIT_COMMAND);
 
         this.setCommandListener(cmdListener);
 
@@ -139,7 +139,7 @@ export class LicenseRegistrationTextBox extends CustomTextBox {
             {
                 const e = caught;
 
-                this.logUtil!.put(commonStrings!.EXCEPTION, this, "open", e);
+                this.logUtil!.put(this.commonStrings!.EXCEPTION, this, "open", e);
 
 
             }
@@ -166,7 +166,7 @@ export class LicenseRegistrationTextBox extends CustomTextBox {
             {
                 const e = caught;
 
-                this.logUtil!.put(commonStrings!.EXCEPTION, this, "open", e);
+                this.logUtil!.put(this.commonStrings!.EXCEPTION, this, "open", e);
 
 
             }
@@ -193,7 +193,7 @@ export class LicenseRegistrationTextBox extends CustomTextBox {
 
         let commandListener: CommandListener = this.getCustomCommandListener()!;;
 
-        commandListener!.commandAction(SUBMIT_COMMAND, this);
+        commandListener!.commandAction(LicenseRegistrationTextBox.SUBMIT_COMMAND, this);
 
     }
 

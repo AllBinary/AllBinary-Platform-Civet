@@ -89,31 +89,50 @@ import { CategoryEntityInterface } from './CategoryEntityInterface.js';
 export class CategoryEntity extends AbSqlBean implements CategoryEntityInterface {
 
 
-    readonly logUtil: LogUtil = LogUtil.getInstance()!;
+    logUtil: LogUtil = LogUtil.getInstance()!;
 
-    readonly tableName: string = "categories";
+    tableName: string = "categories";
 
-    public constructor(categoryFactoryInterface: CategoryFactoryInterface){
-        super(new InventoryDbInitInfo());
+    public constructor(...args: any[]) {
+        super(...((function superArguments$(args: any[]): any[] {
+                        if(args.length === 1) {
+                            const categoryFactoryInterface = args[0];
+                            return Array.of<any>(new InventoryDbInitInfo());
+                        }
+                        else if(args.length === 0) {
+                            return Array.of<any>(new InventoryDbInitInfo());
+                        }
+
+                        return [];
+                })(args) as [any]));
+        if(args.length === 1) {
+            this.constructor$CategoryEntity$0(args[0]);
+        }
+        else if(args.length === 0) {
+            this.constructor$CategoryEntity$1();
+        }
+
+    }
+
+    private constructor$CategoryEntity$0(categoryFactoryInterface: CategoryFactoryInterface): void {
 
 
         //For kotlin this is before the body of the constructor.
 
         this.setTableName(this.tableName);
 
+
     }
 
-
-    public constructor(){
-        super(new InventoryDbInitInfo());
+    private constructor$CategoryEntity$1(): void {
 
 
         //For kotlin this is before the body of the constructor.
 
         this.setTableName(this.tableName);
 
-    }
 
+    }
     insert(...args: any[]): any {
 
 
@@ -131,7 +150,7 @@ export class CategoryEntity extends AbSqlBean implements CategoryEntityInterface
 
         throw new TypeError('No matching overload: insert'); }
 
-    public insert$overload1(category: Category){
+    public insert$overload1(category: any){
 
         try { 
             let categoryVector: BasicArrayList = category.toVector()!;;
@@ -147,7 +166,7 @@ export class CategoryEntity extends AbSqlBean implements CategoryEntityInterface
 
 
             if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLLOGGING)) {
-                this.logUtil!.putF(this.commonStrings!.SUCCESS, this, INSERT);
+                this.logUtil!.putF(this.commonStrings!.SUCCESS, this, this.INSERT);
 
 
             }
@@ -159,7 +178,7 @@ export class CategoryEntity extends AbSqlBean implements CategoryEntityInterface
 
 
                 if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLLOGGING)) {
-                    this.logUtil!.put(this.commonStrings!.FAILURE, this, INSERT, e);
+                    this.logUtil!.put(this.commonStrings!.FAILURE, this, this.INSERT, e);
 
 
                 }

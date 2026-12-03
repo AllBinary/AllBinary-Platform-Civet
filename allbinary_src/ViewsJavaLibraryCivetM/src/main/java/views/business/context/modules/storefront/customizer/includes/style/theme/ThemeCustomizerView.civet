@@ -81,7 +81,7 @@ export class ThemeCustomizerView extends HttpStoreComponentView {
     //@Throws(Exception.constructor)
 
     public addDomNodeInterfaces(){
-        this.addDomNodeInterface(this.validationInterface as DomNodeInterface);
+        this.addDomNodeInterface(this.validationInterface as unknown as DomNodeInterface);
 
     }
 
@@ -106,7 +106,7 @@ export class ThemeCustomizerView extends HttpStoreComponentView {
 
 
                 if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.TAGHELPERERROR)) {
-                    this.logUtil!.put(commonStrings!.EXCEPTION, this, "view()", e);
+                    this.logUtil!.put(this.commonStrings!.EXCEPTION, this, "view()", e);
 
 
                 }

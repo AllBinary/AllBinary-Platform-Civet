@@ -87,7 +87,7 @@ export class MetaView extends HttpStoreComponentView implements DomNodeInterface
 
 
     public addDomNodeInterfaces(){
-        this.addDomNodeInterface(this.metasValidation as DomNodeInterface);
+        this.addDomNodeInterface(this.metasValidation as unknown as DomNodeInterface);
 
     }
 
@@ -146,7 +146,7 @@ export class MetaView extends HttpStoreComponentView implements DomNodeInterface
 
 
                 if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.VIEWERROR)) {
-                    this.logUtil!.put(commonStrings!.EXCEPTION, this, "view()", e);
+                    this.logUtil!.put(this.commonStrings!.EXCEPTION, this, "view()", e);
 
 
                 }

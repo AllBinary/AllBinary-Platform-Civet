@@ -92,7 +92,7 @@ import { LogConfigTypes } from '../../../../../../../../../org/allbinary/logic/c
 export class TitleBodyCustomizerView extends HttpStoreComponentView implements DomNodeInterface {
 
 
-    private static readonly NAME: string = "None";
+    static readonly NAME: string = "None";
 
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
 
@@ -110,9 +110,9 @@ export class TitleBodyCustomizerView extends HttpStoreComponentView implements D
     //@Throws(Exception.constructor)
 
     public addDomNodeInterfaces(){
-        this.addDomNodeInterface(this.titleBody as DomNodeInterface);
+        this.addDomNodeInterface(this.titleBody as unknown as DomNodeInterface);
 
-        this.addDomNodeInterface(this as DomNodeInterface);
+        this.addDomNodeInterface(this as unknown as DomNodeInterface);
 
     }
 

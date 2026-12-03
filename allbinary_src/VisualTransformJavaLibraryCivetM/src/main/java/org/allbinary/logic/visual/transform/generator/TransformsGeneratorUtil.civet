@@ -82,7 +82,7 @@ export class TransformsGeneratorUtil
     extends Object {
 
 
-    private static readonly instance: TransformsGeneratorUtil = new TransformsGeneratorUtil();
+    static readonly instance: TransformsGeneratorUtil = new TransformsGeneratorUtil();
 
     public static getInstance(): TransformsGeneratorUtil{
 
@@ -193,7 +193,7 @@ export class TransformsGeneratorUtil
         for (
             let index: number = 0;index < size; index++) {
 
-            let transformInfoObjectConfigComponent: TransformInfoDomNode = transformInfoObjectConfigComponentVector!.get(index) as TransformInfoDomNode;;
+            let transformInfoObjectConfigComponent: TransformInfoDomNode = transformInfoObjectConfigComponentVector!.get(index) as unknown as TransformInfoDomNode;;
 
             TransformGeneratorUtil.getInstance()!.generate(abeClientInformation, transformInfoObjectConfigComponent, transformInfoInterface);
 

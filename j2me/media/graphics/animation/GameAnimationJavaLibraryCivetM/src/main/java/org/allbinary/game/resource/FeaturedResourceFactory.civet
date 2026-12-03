@@ -91,7 +91,7 @@ export class FeaturedResourceFactory
 
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
 
-    private readonly list: BasicArrayList = new BasicArrayListD();
+    readonly list: BasicArrayList = new BasicArrayListD();
 
     public constructor(){
 
@@ -99,25 +99,25 @@ export class FeaturedResourceFactory
     }
 
 
-    private readonly commonStrings: CommonStrings = CommonStrings.getInstance()!;
+    readonly commonStrings: CommonStrings = CommonStrings.getInstance()!;
 
-    private readonly ANIMATION_FEATURES: string = "Animation Features: Vector: ";
+    readonly ANIMATION_FEATURES: string = "Animation Features: Vector: ";
 
-    private readonly IMAGE_LABEL: string = " Image: ";
+    readonly IMAGE_LABEL: string = " Image: ";
 
-    private readonly IMAGE_GRAPHICS_ARRAY: string = "Image Array: ";
+    readonly IMAGE_GRAPHICS_ARRAY: string = "Image Array: ";
 
-    private readonly IMAGE_GRAPHICS_ROTATION: string = "Image Rotate: ";
+    readonly IMAGE_GRAPHICS_ROTATION: string = "Image Rotate: ";
 
-    private readonly SPRITE_QUARTER: string = " Sprite Quarter: ";
+    readonly SPRITE_QUARTER: string = " Sprite Quarter: ";
 
-    private readonly SPRITE_FULL: string = " Sprite Full: ";
+    readonly SPRITE_FULL: string = " Sprite Full: ";
 
-    private readonly IS_LOADING_LEVEL_LABEL: string = " isLoadingLevel ";
+    readonly IS_LOADING_LEVEL_LABEL: string = " isLoadingLevel ";
 
-    private readonly IS_FEATURE: string = " isFeature: ";
+    readonly IS_FEATURE: string = " isFeature: ";
 
-    private readonly GAME_FEATURE_CONTROLLED: string = "GameFeatureControlledInterface: ";
+    readonly GAME_FEATURE_CONTROLLED: string = "GameFeatureControlledInterface: ";
 
     //@Throws(Exception.constructor)
 
@@ -132,7 +132,7 @@ export class FeaturedResourceFactory
         for (
             let index: number = 0;index < size; index++) {
 
-            let featureInterface: GameFeatureControlledInterface = this.list.objectArray[index]! as GameFeatureControlledInterface;;
+            let featureInterface: GameFeatureControlledInterface = this.list.objectArray[index]! as unknown as GameFeatureControlledInterface;;
 
 
             let isLoadingLevel: boolean = featureInterface!.isLoadingLevel(level)!;;

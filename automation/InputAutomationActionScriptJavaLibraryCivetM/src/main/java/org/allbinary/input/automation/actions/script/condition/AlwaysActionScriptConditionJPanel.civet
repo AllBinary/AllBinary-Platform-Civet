@@ -90,7 +90,7 @@ export class AlwaysActionScriptConditionJPanel extends JPanel {
 
     readonly commonStrings: CommonStrings = CommonStrings.getInstance()!;
 
-    private alwaysActionScriptConditionInterface: AlwaysActionScriptConditionInterface;
+    alwaysActionScriptConditionInterface: AlwaysActionScriptConditionInterface;
 
     public constructor(alwaysActionScriptConditionInterface: AlwaysActionScriptConditionInterface){
 
@@ -181,14 +181,14 @@ export class AlwaysActionScriptConditionJPanel extends JPanel {
 
         this.okJButton!.setText("OK");
 
-        this.okJButton!.addActionListener(new class extends ActionListener {
+        this.okJButton!.addActionListener(((outer$AlwaysActionScriptConditionJPanel: AlwaysActionScriptConditionJPanel) => new class extends ActionListener {
 
-                public actionPerformed(evt: ActionEvent){
-                    okJButtonActionPerformed(evt);
+                    public actionPerformed(evt: ActionEvent){
+                        outer$AlwaysActionScriptConditionJPanel.okJButtonActionPerformed(evt);
 
-                }
+                    }
 
-            }());
+                }())(this));
 
         this.jLabel2!.setText("On:");
 
@@ -209,14 +209,14 @@ export class AlwaysActionScriptConditionJPanel extends JPanel {
 
         this.alwaysActionJButton!.setText("Edit");
 
-        this.alwaysActionJButton!.addActionListener(new class extends ActionListener {
+        this.alwaysActionJButton!.addActionListener(((outer$AlwaysActionScriptConditionJPanel: AlwaysActionScriptConditionJPanel) => new class extends ActionListener {
 
-                public actionPerformed(evt: ActionEvent){
-                    alwaysActionJButtonActionPerformed(evt);
+                    public actionPerformed(evt: ActionEvent){
+                        outer$AlwaysActionScriptConditionJPanel.alwaysActionJButtonActionPerformed(evt);
 
-                }
+                    }
 
-            }());
+                }())(this));
 
         this.jLabel1!.setText("Always:");
 
@@ -246,19 +246,19 @@ export class AlwaysActionScriptConditionJPanel extends JPanel {
     }
 
 
-    private alwaysActionJButton: JButton;
+    alwaysActionJButton: JButton;
 
-    private alwaysActionJDialog: JDialog;
+    alwaysActionJDialog: JDialog;
 
-    private alwaysJComboBox: JComboBox;
+    alwaysJComboBox: JComboBox;
 
-    private jLabel1: JLabel;
+    jLabel1: JLabel;
 
-    private jLabel2: JLabel;
+    jLabel2: JLabel;
 
-    private okJButton: JButton;
+    okJButton: JButton;
 
-    private titleJLabel: JLabel;
+    titleJLabel: JLabel;
 
 }
 

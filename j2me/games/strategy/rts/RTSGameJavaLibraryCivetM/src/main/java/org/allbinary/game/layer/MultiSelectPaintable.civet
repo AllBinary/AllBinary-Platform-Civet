@@ -78,19 +78,19 @@ import { RTSLayer } from './RTSLayer.js';
 export class MultiSelectPaintable extends SelectionHudPaintable {
 
 
-    private readonly rootNameList: BasicArrayList = new BasicArrayListD();
+    readonly rootNameList: BasicArrayList = new BasicArrayListD();
 
-    private totalCharArray: string[] = NullUtil.getInstance()!.NULL_CHAR_ARRAY;
+    totalCharArray: string[] = NullUtil.getInstance()!.NULL_CHAR_ARRAY;
 
-    private rootNamesString: string = StringUtil.getInstance()!.EMPTY_STRING;
+    rootNamesString: string = StringUtil.getInstance()!.EMPTY_STRING;
 
-    private readonly TOTAL: string = "Total Selected: ";
+    readonly TOTAL: string = "Total Selected: ";
 
-    private readonly backgroundColor: number = BasicColorFactory.getInstance()!.GREY.intValue()!;
+    readonly backgroundColor: number = BasicColorFactory.getInstance()!.GREY.intValue()!;
 
-    private totalWidth: number= 0;
+    totalWidth: number= 0;
 
-    private textLine2Y: number= 0;
+    textLine2Y: number= 0;
 
     public constructor(){
 
@@ -111,7 +111,7 @@ export class MultiSelectPaintable extends SelectionHudPaintable {
     }
 
 
-    public update(list: BasicArrayList){
+    public update(list?: any){
         this.clear();
 
 
@@ -126,7 +126,7 @@ export class MultiSelectPaintable extends SelectionHudPaintable {
         for (
             let index: number = list.size() - 1;index >= 0; index--) {
 
-            let rtsLayer: RTSLayer = list.get(index) as RTSLayer;;
+            let rtsLayer: RTSLayer = list.get(index) as unknown as RTSLayer;;
 
 
             if(!this.rootNameList!.contains(rtsLayer!.getRootName())) {

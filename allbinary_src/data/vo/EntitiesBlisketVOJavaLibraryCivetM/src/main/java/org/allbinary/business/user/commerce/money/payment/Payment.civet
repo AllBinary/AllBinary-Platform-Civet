@@ -88,60 +88,60 @@ export class Payment
     implements PaymentInterface, DomNodeInterface {
 
 
-    private name: string;
+    name: string;
 
-    private expiration: string;
+    expiration: string;
 
-    private encryption: string;
+    encryption: string;
 
-    private number: string;
+    number: string;
 
-    private id: string;
+    id: string;
 
-    private type: string;
+    type: string;
 
-    private tenderType: string;
+    tenderType: string;
 
-    private transactionType: string;
+    transactionType: string;
 
-    private aba: string;
+    aba: string;
 
-    private account: string;
+    account: string;
 
-    private accountType: string;
+    accountType: string;
 
-    private authorizationCode: string;
+    authorizationCode: string;
 
-    private checkNumber: string;
+    checkNumber: string;
 
-    private checkType: string;
+    checkType: string;
 
-    private driversLicense: string;
+    driversLicense: string;
 
-    private magneticInkCheckReader: string;
+    magneticInkCheckReader: string;
 
-    private isDefault: boolean = false;
+    isDefault: boolean = false;
 
     public constructor(...args: any[]) {
         super();if(args.length === 1 && args[0] instanceof HashMap) {
 
-            this.constructor$0(args[0]);
+            this.constructor$Payment$0(args[0]);
 
         }
         else if(args.length === 1) {
 
-            this.constructor$1(args[0]);
+            this.constructor$Payment$1(args[0]);
 
         }
         else if(args.length === 0) {
 
-            this.constructor$2();
+            this.constructor$Payment$2();
 
         }
 
     }
 
-    private constructor$0(payment: HashMap<any, any>): void {
+    private constructor$Payment$0(payment: HashMap<any, any>): void {
         this.name= payment.get(PaymentData.NAME) as string;
 
         this.type= payment.get(PaymentData.TYPE) as string;
@@ -195,7 +195,7 @@ export class Payment
 
     }
 
-    private constructor$1(request: ServletRequest): void {
+    private constructor$Payment$1(request: ServletRequest): void {
         this.name= request.getParameter(PaymentData.NAME);
 
         this.type= request.getParameter(PaymentData.TYPE);
@@ -227,7 +227,7 @@ export class Payment
 
     }
 
-    private constructor$2(): void {
+    private constructor$Payment$2(): void {
 
     }
 

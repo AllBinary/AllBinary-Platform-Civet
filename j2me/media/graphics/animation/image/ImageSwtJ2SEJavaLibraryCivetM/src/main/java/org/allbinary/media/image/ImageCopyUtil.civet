@@ -104,7 +104,7 @@ export class ImageCopyUtil
     extends Object {
 
 
-    private static readonly instance: ImageCopyUtil = new ImageCopyUtil();
+    static readonly instance: ImageCopyUtil = new ImageCopyUtil();
 
     public static getInstance(): ImageCopyUtil{
 
@@ -124,21 +124,21 @@ export class ImageCopyUtil
     }
 
 
-    private readonly commonStrings: CommonStrings = CommonStrings.getInstance()!;
+    readonly commonStrings: CommonStrings = CommonStrings.getInstance()!;
 
-    private readonly gameFeatureFactory: GameFeatureFactory = GameFeatureFactory.getInstance()!;
+    readonly gameFeatureFactory: GameFeatureFactory = GameFeatureFactory.getInstance()!;
 
-    private readonly features: Features = Features.getInstance()!;
+    readonly features: Features = Features.getInstance()!;
 
-    private readonly openGLFeatureFactory: OpenGLFeatureFactory = OpenGLFeatureFactory.getInstance()!;
+    readonly openGLFeatureFactory: OpenGLFeatureFactory = OpenGLFeatureFactory.getInstance()!;
 
-    private readonly openGLUtil: OpenGLUtil = OpenGLUtil.getInstance()!;
+    readonly openGLUtil: OpenGLUtil = OpenGLUtil.getInstance()!;
 
-    private readonly openGLESImageExclusionUtil: OpenGLESImageExclusionUtil = OpenGLESImageExclusionUtil.getInstance()!;
+    readonly openGLESImageExclusionUtil: OpenGLESImageExclusionUtil = OpenGLESImageExclusionUtil.getInstance()!;
 
-    private readonly NO_COPY: string = "SWT should not copy images after initial loading as the alpha is not honored";
+    readonly NO_COPY: string = "SWT should not copy images after initial loading as the alpha is not honored";
 
-    private readonly UNABLE: string = "Unable to scale image without dimensions";
+    readonly UNABLE: string = "Unable to scale image without dimensions";
 
     //@Throws(Exception.constructor)
 
@@ -213,7 +213,7 @@ export class ImageCopyUtil
 
         if(originalImage2!.isMutable()) {
 
-            let originalMutableImage: SwtMutableImage = originalImage2 as SwtMutableImage;;
+            let originalMutableImage: SwtMutableImage = originalImage2 as unknown as SwtMutableImage;;
 
             image= new SwtMutableImage(SwtDeviceComponent.createImage(originalMutableImage!.image.getImageData()));
 
@@ -222,7 +222,7 @@ export class ImageCopyUtil
 
         else {
 
-            let originalImmutableImage: SwtImmutableImage = originalImage2 as SwtImmutableImage;;
+            let originalImmutableImage: SwtImmutableImage = originalImage2 as unknown as SwtImmutableImage;;
 
             image= new SwtMutableImage(SwtDeviceComponent.createImage(originalImmutableImage!.image.getImageData()));
 
@@ -292,7 +292,7 @@ export class ImageCopyUtil
 
         if(originalImage2!.isMutable() && mutable) {
 
-            let originalMutableImage: SwtMutableImage = originalImage2 as SwtMutableImage;;
+            let originalMutableImage: SwtMutableImage = originalImage2 as unknown as SwtMutableImage;;
 
 
             if(originalMutableImage!.getImage() != 
@@ -320,7 +320,7 @@ export class ImageCopyUtil
 
         else {
 
-            let originalImmutableImage: SwtImmutableImage = originalImage2 as SwtImmutableImage;;
+            let originalImmutableImage: SwtImmutableImage = originalImage2 as unknown as SwtImmutableImage;;
 
 
             if(originalImmutableImage!.getImage() != 
@@ -370,9 +370,9 @@ export class ImageCopyUtil
     }
 
 
-    private readonly INFORMATION: string = "about_";
+    readonly INFORMATION: string = "about_";
 
-    private readonly LEADERBOARD: string = "leaderboard";
+    readonly LEADERBOARD: string = "leaderboard";
 
     //@Throws(Exception.constructor)
 
@@ -456,7 +456,7 @@ export class ImageCopyUtil
                     openGLESImage!.openGLESImageTranslate= new OpenGLESDeviceImageTranslate();
 
 
-                    let openGLESDeviceImageTranslate: OpenGLESDeviceImageTranslate = openGLESImage!.openGLESImageTranslate as OpenGLESDeviceImageTranslate;;
+                    let openGLESDeviceImageTranslate: OpenGLESDeviceImageTranslate = openGLESImage!.openGLESImageTranslate as unknown as OpenGLESDeviceImageTranslate;;
 
                     openGLESDeviceImageTranslate!.translateX= displayInfoSingleton!.getLastWidth() / 1.4 / openGLESImageProperties!.scaleX;
 
@@ -479,7 +479,7 @@ export class ImageCopyUtil
                         openGLESImage!.openGLESImageTranslate= new OpenGLESDeviceImageTranslate();
 
 
-                        let openGLESDeviceImageTranslate: OpenGLESDeviceImageTranslate = openGLESImage!.openGLESImageTranslate as OpenGLESDeviceImageTranslate;;
+                        let openGLESDeviceImageTranslate: OpenGLESDeviceImageTranslate = openGLESImage!.openGLESImageTranslate as unknown as OpenGLESDeviceImageTranslate;;
 
                         openGLESDeviceImageTranslate!.translateX=  -displayInfoSingleton!.getLastWidth() / 40 / openGLESImageProperties!.scaleX;
 
@@ -514,7 +514,7 @@ export class ImageCopyUtil
 
             if(originalImage2!.isMutable() && mutable) {
 
-                let originalMutableImage: SwtMutableImage = originalImage2 as SwtMutableImage;;
+                let originalMutableImage: SwtMutableImage = originalImage2 as unknown as SwtMutableImage;;
 
 
                 if(originalMutableImage!.getImage() != 
@@ -542,7 +542,7 @@ export class ImageCopyUtil
 
             else {
 
-                let originalImmutableImage: SwtImmutableImage = originalImage2 as SwtImmutableImage;;
+                let originalImmutableImage: SwtImmutableImage = originalImage2 as unknown as SwtImmutableImage;;
 
 
                 if(originalImmutableImage!.getImage() != 
@@ -629,10 +629,10 @@ export class ImageCopyUtil
 
         if(image.isMutable()) {
 
-            let originalImageData: ImageData = (originalImage!.getImage() as org.eclipse.swt.graphics.Image).getImageData()!;;
+            let originalImageData: ImageData = (originalImage!.getImage() as unknown as org.eclipse.swt.graphics.Image).getImageData()!;;
 
 
-            let mutableImage2: SwtMutableImage = image as SwtMutableImage;;
+            let mutableImage2: SwtMutableImage = image as unknown as SwtMutableImage;;
 
 
             let halfWidthDelta: number = (newWidth - originalImage!.getWidth()) / 2;;
@@ -680,7 +680,7 @@ export class ImageCopyUtil
 
             }
 
-            (mutableImage2!.getImage() as org.eclipse.swt.graphics.Image).getImageData()!.setPixels(0, 0, image.getWidth(), newPixelArray, 0);
+            (mutableImage2!.getImage() as unknown as org.eclipse.swt.graphics.Image).getImageData()!.setPixels(0, 0, image.getWidth(), newPixelArray, 0);
 
 
 
@@ -693,10 +693,10 @@ export class ImageCopyUtil
 
         else {
 
-            let originalImmutableImage: SwtImmutableImage = image as SwtImmutableImage;;
+            let originalImmutableImage: SwtImmutableImage = image as unknown as SwtImmutableImage;;
 
 
-            let originalImageData: ImageData = (originalImage!.getImage() as org.eclipse.swt.graphics.Image).getImageData()!;;
+            let originalImageData: ImageData = (originalImage!.getImage() as unknown as org.eclipse.swt.graphics.Image).getImageData()!;;
 
 
             let halfWidthDelta: number = (newWidth - originalImage!.getWidth()) / 2;;
@@ -744,7 +744,7 @@ export class ImageCopyUtil
 
             }
 
-            (originalImmutableImage!.getImage() as org.eclipse.swt.graphics.Image).getImageData()!.setPixels(0, 0, image.getWidth(), newPixelArray, 0);
+            (originalImmutableImage!.getImage() as unknown as org.eclipse.swt.graphics.Image).getImageData()!.setPixels(0, 0, image.getWidth(), newPixelArray, 0);
 
 
 

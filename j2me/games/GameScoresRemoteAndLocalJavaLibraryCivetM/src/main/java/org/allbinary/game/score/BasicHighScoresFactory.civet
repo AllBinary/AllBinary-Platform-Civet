@@ -117,9 +117,9 @@ export class BasicHighScoresFactory extends HighScoresBase {
 
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
 
-    private readonly abeClientInformation: AbeClientInformationInterface;
+    readonly abeClientInformation: AbeClientInformationInterface;
 
-    private readonly softwareInformation: SoftwareInformation;
+    readonly softwareInformation: SoftwareInformation;
 
     public constructor(abeClientInformation: AbeClientInformationInterface, softwareInformation: SoftwareInformation){
 
@@ -131,17 +131,17 @@ export class BasicHighScoresFactory extends HighScoresBase {
     }
 
 
-    private readonly highScoresArray: HighScores[] = new Array(2);
+    readonly highScoresArray: HighScores[] = new Array(2);
 
-    private readonly TOP: string = "Top";
+    readonly TOP: string = "Top";
 
-    private readonly SCORES: string = "Scores";
+    readonly SCORES: string = "Scores";
 
-    private readonly PERSONAL_HIGH_SCORES: string = "Personal Top Scores";
+    readonly PERSONAL_HIGH_SCORES: string = "Personal Top Scores";
 
-    private readonly WORLD_TOP_SCORES: string = "World Top Scores";
+    readonly WORLD_TOP_SCORES: string = "World Top Scores";
 
-    private readonly FETCH: string = "fetchHighScores";
+    readonly FETCH: string = "fetchHighScores";
 
     public fetchHighScores(gameInfo: GameInfo, highScoresResultsListener: HighScoresResultsListener){
         this.logUtil!.putF("Getting Remote/Local HighScores", this, this.FETCH);
@@ -152,62 +152,62 @@ export class BasicHighScoresFactory extends HighScoresBase {
 
 
     public fetchHighScoresPreload(gameInfo: GameInfo, highScoresResultsListener: HighScoresResultsListener, preload: boolean){
-        SecondaryThreadPool.getInstance()!.runTask(new class extends ARunnable {
+        SecondaryThreadPool.getInstance()!.runTask(((outer$BasicHighScoresFactory: BasicHighScoresFactory) => new class extends ARunnable {
 
-                public run(){
+                    public run(){
 
-                    let logUtil: LogUtil = LogUtil.getInstance()!;;
-
-
-                    try {
-                        logUtil!.putF(outer$BasicHighScoresFactory.commonStrings!.START, this, FETCH);
-
-                        highScoresArray[0]= RecordStoreHighScores.getInstance(abeClientInformation, gameInfo, TOP, PERSONAL_HIGH_SCORES, SCORES, new ScoreComparator(true));
+                        let logUtil: LogUtil = LogUtil.getInstance()!;;
 
 
-                        let gameType: GameType = gameInfo!.getGameType()!;;
+                        try {
+                            logUtil!.putF(outer$BasicHighScoresFactory.commonStrings!.START, this, outer$BasicHighScoresFactory.FETCH);
+
+                            outer$BasicHighScoresFactory.highScoresArray[0]= RecordStoreHighScores.getInstance(outer$BasicHighScoresFactory.abeClientInformation, gameInfo, outer$BasicHighScoresFactory.TOP, outer$BasicHighScoresFactory.PERSONAL_HIGH_SCORES, outer$BasicHighScoresFactory.SCORES, new ScoreComparator(true));
 
 
-                        let gameTypeFactory: GameTypeFactory = GameTypeFactory.getInstance()!;;
+                            let gameType: GameType = gameInfo!.getGameType()!;;
 
 
-                        let gameInfo2: GameInfo = gameInfo;;
+                            let gameTypeFactory: GameTypeFactory = GameTypeFactory.getInstance()!;;
 
 
-                        if(gameType == gameTypeFactory!.SINGLE_PLAYER || gameType == gameTypeFactory!.BOT) {
-                            gameInfo2= BasicHighScoresGameInfoFactory.getInstance()!.SINGLE_PLAYER_SERVER;
+                            let gameInfo2: GameInfo = gameInfo;;
 
+
+                            if(gameType == gameTypeFactory!.SINGLE_PLAYER || gameType == gameTypeFactory!.BOT) {
+                                gameInfo2= BasicHighScoresGameInfoFactory.getInstance()!.SINGLE_PLAYER_SERVER;
+
+
+                            }
+
+                            else  if(gameType == gameTypeFactory!.MULTI_PLAYER) {
+                                gameInfo2= BasicHighScoresGameInfoFactory.getInstance()!.MULTI_PLAYER_SERVER;
+
+
+                            }
+
+                            outer$BasicHighScoresFactory.highScoresArray[1]= RemoteHighScores.getInstancePreload(outer$BasicHighScoresFactory.abeClientInformation, outer$BasicHighScoresFactory.softwareInformation, gameInfo2, outer$BasicHighScoresFactory.WORLD_TOP_SCORES, outer$BasicHighScoresFactory.SCORES, BooleanFactory.getInstance()!.FALSE, preload);
+
+                            logUtil!.putF(outer$BasicHighScoresFactory.commonStrings!.END, this, outer$BasicHighScoresFactory.FETCH);
+
+                            LastFetchHighScoresFactory.getInstance()!.highScoresArray= outer$BasicHighScoresFactory.highScoresArray;
+
+                            highScoresResultsListener!.setHighScoresArray(outer$BasicHighScoresFactory.highScoresArray);
 
                         }
+                        catch (caught: any) {
+                            {
+                                const e = caught;
 
-                        else  if(gameType == gameTypeFactory!.MULTI_PLAYER) {
-                            gameInfo2= BasicHighScoresGameInfoFactory.getInstance()!.MULTI_PLAYER_SERVER;
+                                logUtil!.put(outer$BasicHighScoresFactory.commonStrings!.EXCEPTION, this, outer$BasicHighScoresFactory.FETCH, e);
 
 
+                            }
                         }
-
-                        highScoresArray[1]= RemoteHighScores.getInstancePreload(abeClientInformation, softwareInformation, gameInfo2, WORLD_TOP_SCORES, SCORES, BooleanFactory.getInstance()!.FALSE, preload);
-
-                        logUtil!.putF(outer$BasicHighScoresFactory.commonStrings!.END, this, FETCH);
-
-                        LastFetchHighScoresFactory.getInstance()!.highScoresArray= highScoresArray;
-
-                        highScoresResultsListener!.setHighScoresArray(highScoresArray);
 
                     }
-                    catch (caught: any) {
-                        {
-                            const e = caught;
 
-                            logUtil!.put(commonStrings!.EXCEPTION, this, FETCH, e);
-
-
-                        }
-                    }
-
-                }
-
-            }());
+                }())(this));
 
     }
 

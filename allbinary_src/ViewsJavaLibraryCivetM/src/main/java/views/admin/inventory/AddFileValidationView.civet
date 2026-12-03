@@ -125,9 +125,9 @@ import { InventoryItemView } from './InventoryItemView.js';
 export class AddFileValidationView extends InventoryItemView implements ValidationComponentInterface {
 
 
-    private static readonly ADDPRODUCT: string = "Add Product";
+    static readonly ADDPRODUCT: string = "Add Product";
 
-    private static readonly NEXTSTEP: string = CommonLabels.getInstance()!.NEXT + " Step";
+    static readonly NEXTSTEP: string = CommonLabels.getInstance()!.NEXT + " Step";
 
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
 
@@ -156,7 +156,7 @@ export class AddFileValidationView extends InventoryItemView implements Validati
             let command: string = this.getRequestHashMap()!.get(GLOBALS2.ADMINCOMMAND) as string;;
 
 
-            if(StringValidationUtil.getInstance()!.isEmpty(command) || (command.compareTo(AddFileValidationView.ADDPRODUCT) != 0 && command.compareTo(NEXTSTEP) != 0)) {
+            if(StringValidationUtil.getInstance()!.isEmpty(command) || (command.compareTo(AddFileValidationView.ADDPRODUCT) != 0 && command.compareTo(AddFileValidationView.NEXTSTEP) != 0)) {
 
                 if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.VIEW)) {
 
@@ -264,7 +264,7 @@ export class AddFileValidationView extends InventoryItemView implements Validati
 
             if(HttpFileUploadUtil.getInstance()!.isValid(imageFileItemObject)) {
 
-                let fileItem: FileItem = imageFileItemObject as FileItem;;
+                let fileItem: FileItem = imageFileItemObject as unknown as FileItem;;
 
 
                 let fileName: string = fileItem!.getName()!;;
@@ -356,7 +356,7 @@ export class AddFileValidationView extends InventoryItemView implements Validati
             let command: string = this.getRequestHashMap()!.get(GLOBALS2.ADMINCOMMAND) as string;;
 
 
-            if(StringValidationUtil.getInstance()!.isEmpty(command) || (command.compareTo(AddFileValidationView.ADDPRODUCT) != 0 && command.compareTo(NEXTSTEP) != 0)) {
+            if(StringValidationUtil.getInstance()!.isEmpty(command) || (command.compareTo(AddFileValidationView.ADDPRODUCT) != 0 && command.compareTo(AddFileValidationView.NEXTSTEP) != 0)) {
 
 
 
@@ -437,7 +437,7 @@ export class AddFileValidationView extends InventoryItemView implements Validati
 
             if(HttpFileUploadUtil.getInstance()!.isValid(anyType)) {
 
-                let fileItem: FileItem = anyType as FileItem;;
+                let fileItem: FileItem = anyType as unknown as FileItem;;
 
 
                 let fileName: string = fileItem!.getName()!;;

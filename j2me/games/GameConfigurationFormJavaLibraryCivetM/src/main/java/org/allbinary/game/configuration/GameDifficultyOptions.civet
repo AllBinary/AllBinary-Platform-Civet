@@ -84,9 +84,9 @@ type BasicArrayList<T = any, U = any> = import('../../util/BasicArrayList.js').B
 export class GameDifficultyOptions extends CommandForm {
 
 
-    private readonly meUtil: MIDPUtil = MIDPUtil.getInstance()!;
+    readonly meUtil: MIDPUtil = MIDPUtil.getInstance()!;
 
-    private readonly list: BasicArrayList;
+    readonly list: BasicArrayList;
 
     public constructor(commandListener: CommandListener, title: string, list: BasicArrayList, backgrounBasicColor: BasicColor, foregroundBasicColor: BasicColor){
         super(commandListener, title, backgrounBasicColor, foregroundBasicColor);
@@ -217,7 +217,7 @@ export class GameDifficultyOptions extends CommandForm {
 
     public setSelectedId(id: number){
 
-        let choiceGroup: ChoiceGroup = this.get(0) as ChoiceGroup;;
+        let choiceGroup: ChoiceGroup = this.get(0) as unknown as ChoiceGroup;;
 
         choiceGroup!.setSelectedIndex(id, true);
 
@@ -226,7 +226,7 @@ export class GameDifficultyOptions extends CommandForm {
 
     public getSelectedId(): number{
 
-        let choiceGroup: ChoiceGroup = this.get(0) as ChoiceGroup;;
+        let choiceGroup: ChoiceGroup = this.get(0) as unknown as ChoiceGroup;;
 
 
 
@@ -239,7 +239,7 @@ export class GameDifficultyOptions extends CommandForm {
 
     public getSelectedText(): number{
 
-        let choiceGroup: ChoiceGroup = this.get(0) as ChoiceGroup;;
+        let choiceGroup: ChoiceGroup = this.get(0) as unknown as ChoiceGroup;;
 
 
         let value: number = Integer.valueOf(choiceGroup!.getString(choiceGroup!.getSelectedIndex()))!.intValue()!;;

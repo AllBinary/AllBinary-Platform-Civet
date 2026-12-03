@@ -90,7 +90,7 @@ import { ABTextFieldItem } from './ABTextFieldItem.js';
 export class CustomTextBox extends GameCommandCanvas implements RawKeyEventListener {
 
 
-    private readonly textFieldItem: ABTextFieldItem;
+    readonly textFieldItem: ABTextFieldItem;
 
     public constructor(cmdListener: CommandListener, label: string, text: string, maxSize: number, constraints: number, font: Font, backgroundBasicColor: BasicColor, foregroundBasicColor: BasicColor){
         super(cmdListener, label, backgroundBasicColor, foregroundBasicColor);
@@ -117,7 +117,7 @@ export class CustomTextBox extends GameCommandCanvas implements RawKeyEventListe
     }
 
 
-    private readonly inputFactory: InputFactory = InputFactory.getInstance()!;
+    readonly inputFactory: InputFactory = InputFactory.getInstance()!;
 
     public onEventRaw(keyCode: number, deviceId: number, repeated: boolean){
         this.logUtil!.putF(new StringMaker().append(this.commonStrings!.START)!.appendint(keyCode)!.toString(), this, "onEvent");

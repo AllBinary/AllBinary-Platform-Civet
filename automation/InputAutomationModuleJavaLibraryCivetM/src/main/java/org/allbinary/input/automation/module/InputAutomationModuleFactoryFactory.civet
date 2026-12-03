@@ -94,11 +94,11 @@ export class InputAutomationModuleFactoryFactory
 
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
 
-    private hashMap: HashMap<any, any>;
+    hashMap: HashMap<any, any>;
 
-    private defaultListModelHelper: DefaultListModelHelper;
+    defaultListModelHelper: DefaultListModelHelper;
 
-    private helpSetListenerInterface: HelpSetListener;
+    helpSetListenerInterface: HelpSetListener;
 
     public constructor(inputAutomationModuleConfigurations: InputAutomationModuleConfigurations, helpSetListenerInterface: HelpSetListener){
 
@@ -120,7 +120,7 @@ export class InputAutomationModuleFactoryFactory
 
 
         while(iterator.hasNext()) {
-            inputAutomationModuleConfiguration= iterator.next() as InputAutomationModuleConfiguration;
+            inputAutomationModuleConfiguration= iterator.next() as unknown as InputAutomationModuleConfiguration;
 
             this.add(inputAutomationModuleConfiguration);
 
@@ -162,7 +162,7 @@ export class InputAutomationModuleFactoryFactory
 
 
         //if statement needs to be on the same line and ternary does not work the same way.
-        return this.defaultListModelHelper!.getListModel() as ListModel;
+        return this.defaultListModelHelper!.getListModel() as unknown as ListModel;
 
     }
 
@@ -174,7 +174,7 @@ export class InputAutomationModuleFactoryFactory
         this.logUtil!.putF("Getting Module: " + moduleName, this, commonStrings!.GET_INSTANCE);
 
 
-        let inputAutomationModuleFactoryInterface: InputAutomationModuleFactoryInterface = this.hashMap!.get(moduleName) as InputAutomationModuleFactoryInterface;;
+        let inputAutomationModuleFactoryInterface: InputAutomationModuleFactoryInterface = this.hashMap!.get(moduleName) as unknown as InputAutomationModuleFactoryInterface;;
 
 
         if(inputAutomationModuleFactoryInterface == 

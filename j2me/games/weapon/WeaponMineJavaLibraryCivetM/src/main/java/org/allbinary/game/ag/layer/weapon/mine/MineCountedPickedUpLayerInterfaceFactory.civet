@@ -83,7 +83,7 @@ import { MineWeaponResources } from './MineWeaponResources.js';
 export class MineCountedPickedUpLayerInterfaceFactory extends CountedPickedUpLayerInterfaceFactory {
 
 
-    private static pickedUpLayerInterfaceFactoryInterface: PickedUpLayerInterfaceFactoryInterface = CountedPickedUpLayerInterfaceFactory.NULL_COUNTED_PICKUP_LAYER_FACTORY;
+    static pickedUpLayerInterfaceFactoryInterface: PickedUpLayerInterfaceFactoryInterface = CountedPickedUpLayerInterfaceFactory.NULL_COUNTED_PICKUP_LAYER_FACTORY;
 
     //@Throws(Exception.constructor)
 
@@ -103,7 +103,7 @@ export class MineCountedPickedUpLayerInterfaceFactory extends CountedPickedUpLay
     }
 
 
-    private readonly weaponLayerCircularStaticPool: WeaponLayerCircularPool = MineLayerCircularStaticPool.getInstance()!;
+    readonly weaponLayerCircularStaticPool: WeaponLayerCircularPool = MineLayerCircularStaticPool.getInstance()!;
 
     private constructor(){
         super(PickedUpLayerTypeFactory.getInstance()!.MINE, IconLayerFactory.getInstance(FeaturedAnimationInterfaceFactoryInterfaceFactory.getInstance()!.get(MineWeaponResources.getInstance()!.DROP_ICON_RESOURCE)!.getInstance(0), 10, 10), FeaturedAnimationInterfaceFactoryInterfaceFactory.getInstance()!.get(MineWeaponResources.getInstance()!.DROP_RESOURCE)!.getInstance(0));
@@ -124,21 +124,21 @@ export class MineCountedPickedUpLayerInterfaceFactory extends CountedPickedUpLay
     }
 
 
-    private readonly weaponProperties: WeaponProperties = new WeaponProperties( -1,  -1, 0, 8000, 10);
+    readonly weaponProperties: WeaponProperties = new WeaponProperties( -1,  -1, 0, 8000, 10);
 
-    private readonly smallIntegerSingletonFactory: SmallIntegerSingletonFactory = SmallIntegerSingletonFactory.getInstance()!;
+    readonly smallIntegerSingletonFactory: SmallIntegerSingletonFactory = SmallIntegerSingletonFactory.getInstance()!;
 
     //@Throws(Exception.constructor)
 
     public getNextInstance(hashtable: ABHashtable<any, any>, x: number, y: number, z: number): AllBinaryLayer{
 
-        let sourceLayerInterface: AllBinaryLayer = hashtable.get(this.smallIntegerSingletonFactory!.getAt(0)) as AllBinaryLayer;;
+        let sourceLayerInterface: AllBinaryLayer = hashtable.get(this.smallIntegerSingletonFactory!.getAt(0)) as unknown as AllBinaryLayer;;
 
 
-        let angle: Integer = hashtable.get(this.smallIntegerSingletonFactory!.getAt(1)) as Integer;;
+        let angle: Integer = hashtable.get(this.smallIntegerSingletonFactory!.getAt(1)) as unknown as Integer;;
 
 
-        let scoreableInterface: ScoreableInterface = sourceLayerInterface as unknown as ScoreableInterface;;
+        let scoreableInterface: ScoreableInterface = sourceLayerInterface as unknown as unknown as ScoreableInterface;;
 
 
 

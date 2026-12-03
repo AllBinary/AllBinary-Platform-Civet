@@ -137,15 +137,15 @@ export class CanvasImageJPanel extends JPanel implements ImageProcessedVisitor {
 
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
 
-    private readonly commonStrings: CommonStrings = CommonStrings.getInstance()!;
+    readonly commonStrings: CommonStrings = CommonStrings.getInstance()!;
 
-    private readonly commonSeps: CommonSeps = CommonSeps.getInstance()!;
+    readonly commonSeps: CommonSeps = CommonSeps.getInstance()!;
 
-    private readonly imageStrings: ImageStrings = ImageStrings.getInstance()!;
+    readonly imageStrings: ImageStrings = ImageStrings.getInstance()!;
 
-    private imageProcessorInput: ImageProcessorInput;
+    imageProcessorInput: ImageProcessorInput;
 
-    private result: BufferedImage;
+    result: BufferedImage;
 
     public constructor(imageProcessorInput: ImageProcessorInput){
         super();
@@ -153,7 +153,7 @@ export class CanvasImageJPanel extends JPanel implements ImageProcessedVisitor {
 
         //For kotlin this is before the body of the constructor.
 
-        initComponents();
+        this.initComponents();
 
         this.imageProcessorInput= imageProcessorInput;
 
@@ -161,58 +161,58 @@ export class CanvasImageJPanel extends JPanel implements ImageProcessedVisitor {
 
 
     public process(){
-        new class extends Thread {
+        ((outer$CanvasImageJPanel: CanvasImageJPanel) => new class extends Thread {
 
-            public run(){
+                public run(){
 
-                let logUtil: LogUtil = LogUtil.getInstance()!;;
-
-
-                try { 
-                    let canvasTrimUtil: CanvasTrimUtil = CanvasTrimUtil.getInstance()!;;
+                    let logUtil: LogUtil = LogUtil.getInstance()!;;
 
 
-                    let canvasExpandUtil: CanvasExpandUtil = CanvasExpandUtil.getInstance()!;;
+                    try { 
+                        let canvasTrimUtil: CanvasTrimUtil = CanvasTrimUtil.getInstance()!;;
 
 
-                    let leftReduction: number = Integer.valueOf(widthReductionTextField1!.getText())!;;
+                        let canvasExpandUtil: CanvasExpandUtil = CanvasExpandUtil.getInstance()!;;
 
 
-                    let topReduction: number = Integer.valueOf(heightReductionTextField1!.getText())!;;
+                        let leftReduction: number = Integer.valueOf(outer$CanvasImageJPanel.widthReductionTextField1!.getText())!;;
 
 
-                    let widthReduction: number = Integer.valueOf(widthReductionTextField!.getText())!;;
+                        let topReduction: number = Integer.valueOf(outer$CanvasImageJPanel.heightReductionTextField1!.getText())!;;
 
 
-                    let heightReduction: number = Integer.valueOf(heightReductionTextField!.getText())!;;
+                        let widthReduction: number = Integer.valueOf(outer$CanvasImageJPanel.widthReductionTextField!.getText())!;;
 
 
-                    if(leftReduction <= 0 || topReduction <= 0 || widthReduction <= 0 || heightReduction <= 0) {
-                        canvasTrimUtil!.process(outer$CanvasImageJPanel.getImageProcessorInput(),  -leftReduction,  -topReduction,  -widthReduction,  -heightReduction, outer$CanvasImageJPanel);
+                        let heightReduction: number = Integer.valueOf(outer$CanvasImageJPanel.heightReductionTextField!.getText())!;;
 
+
+                        if(leftReduction <= 0 || topReduction <= 0 || widthReduction <= 0 || heightReduction <= 0) {
+                            canvasTrimUtil!.process(outer$CanvasImageJPanel.getImageProcessorInput(),  -leftReduction,  -topReduction,  -widthReduction,  -heightReduction, outer$CanvasImageJPanel);
+
+
+                        }
+
+                        else {
+                            canvasExpandUtil!.process(outer$CanvasImageJPanel.getImageProcessorInput(), leftReduction, topReduction, outer$CanvasImageJPanel);
+
+
+                        }
 
                     }
+                    catch (caught: any) {
+                        {
+                            const e = caught;
 
-                    else {
-                        canvasExpandUtil!.process(outer$CanvasImageJPanel.getImageProcessorInput(), leftReduction, topReduction, outer$CanvasImageJPanel);
+                            logUtil!.put(outer$CanvasImageJPanel.commonStrings!.EXCEPTION, this, outer$CanvasImageJPanel.commonStrings!.RUN, e);
 
 
+                        }
                     }
 
                 }
-                catch (caught: any) {
-                    {
-                        const e = caught;
 
-                        logUtil!.put(commonStrings!.EXCEPTION, this, commonStrings!.RUN, e);
-
-
-                    }
-                }
-
-            }
-
-        }().start();
+            }())(this).start();
 
     }
 
@@ -220,24 +220,24 @@ export class CanvasImageJPanel extends JPanel implements ImageProcessedVisitor {
     initComponents(){
         this.writeOverOriginalJCheckBox= new JCheckBox();
 
-        this.jPanel1= new class extends JPanel {
+        this.jPanel1= ((outer$CanvasImageJPanel: CanvasImageJPanel) => new class extends JPanel {
 
-            public paint(graphics: Graphics){
+                public paint(graphics: Graphics){
 
-                if(outer$CanvasImageJPanel.result != 
-                    null
-                ) {
-                    graphics.drawImage(outer$CanvasImageJPanel.result, 0, 0, outer$CanvasImageJPanel.result.getWidth(
-                            null), outer$CanvasImageJPanel.result.getHeight(
-                            null), 
-                        null);
+                    if(outer$CanvasImageJPanel.result != 
+                        null
+                    ) {
+                        graphics.drawImage(outer$CanvasImageJPanel.result, 0, 0, outer$CanvasImageJPanel.result.getWidth(
+                                null), outer$CanvasImageJPanel.result.getHeight(
+                                null), 
+                            null);
 
+
+                    }
 
                 }
 
-            }
-
-        }();
+            }())(this);
 
         this.generateJButton= new JButton();
 
@@ -265,14 +265,14 @@ export class CanvasImageJPanel extends JPanel implements ImageProcessedVisitor {
 
         this.writeOverOriginalJCheckBox!.setText("Write Over Original");
 
-        this.writeOverOriginalJCheckBox!.addActionListener(new class extends ActionListener {
+        this.writeOverOriginalJCheckBox!.addActionListener(((outer$CanvasImageJPanel: CanvasImageJPanel) => new class extends ActionListener {
 
-                public actionPerformed(evt: ActionEvent){
-                    writeOverOriginalJCheckBoxActionPerformed(evt);
+                    public actionPerformed(evt: ActionEvent){
+                        outer$CanvasImageJPanel.writeOverOriginalJCheckBoxActionPerformed(evt);
 
-                }
+                    }
 
-            }());
+                }())(this));
 
 
         let jPanel1Layout: GroupLayout = new GroupLayout(this.jPanel1);;
@@ -285,14 +285,14 @@ export class CanvasImageJPanel extends JPanel implements ImageProcessedVisitor {
 
         this.generateJButton!.setText("Generate");
 
-        this.generateJButton!.addActionListener(new class extends ActionListener {
+        this.generateJButton!.addActionListener(((outer$CanvasImageJPanel: CanvasImageJPanel) => new class extends ActionListener {
 
-                public actionPerformed(evt: ActionEvent){
-                    generateJButtonActionPerformed(evt);
+                    public actionPerformed(evt: ActionEvent){
+                        outer$CanvasImageJPanel.generateJButtonActionPerformed(evt);
 
-                }
+                    }
 
-            }());
+                }())(this));
 
         this.jLabel4!.setText("Results:");
 
@@ -300,14 +300,14 @@ export class CanvasImageJPanel extends JPanel implements ImageProcessedVisitor {
 
         this.widthReductionTextField!.setText(CommonPhoneStrings.getInstance()!.ZERO);
 
-        this.widthReductionTextField!.addActionListener(new class extends ActionListener {
+        this.widthReductionTextField!.addActionListener(((outer$CanvasImageJPanel: CanvasImageJPanel) => new class extends ActionListener {
 
-                public actionPerformed(evt: ActionEvent){
-                    widthReductionTextFieldActionPerformed(evt);
+                    public actionPerformed(evt: ActionEvent){
+                        outer$CanvasImageJPanel.widthReductionTextFieldActionPerformed(evt);
 
-                }
+                    }
 
-            }());
+                }())(this));
 
         this.jLabel6!.setText("Bottom");
 
@@ -315,14 +315,14 @@ export class CanvasImageJPanel extends JPanel implements ImageProcessedVisitor {
 
         this.widthReductionTextField1!.setText(CommonPhoneStrings.getInstance()!.ZERO);
 
-        this.widthReductionTextField1!.addActionListener(new class extends ActionListener {
+        this.widthReductionTextField1!.addActionListener(((outer$CanvasImageJPanel: CanvasImageJPanel) => new class extends ActionListener {
 
-                public actionPerformed(evt: ActionEvent){
-                    widthReductionTextField1ActionPerformed(evt);
+                    public actionPerformed(evt: ActionEvent){
+                        outer$CanvasImageJPanel.widthReductionTextField1ActionPerformed(evt);
 
-                }
+                    }
 
-            }());
+                }())(this));
 
         this.jLabel7!.setText("Top");
 
@@ -369,31 +369,31 @@ export class CanvasImageJPanel extends JPanel implements ImageProcessedVisitor {
     }
 
 
-    private generateJButton: JButton;
+    generateJButton: JButton;
 
-    private heightReductionTextField: JTextField;
+    heightReductionTextField: JTextField;
 
-    private heightReductionTextField1: JTextField;
+    heightReductionTextField1: JTextField;
 
-    private jLabel4: JLabel;
+    jLabel4: JLabel;
 
-    private jLabel5: JLabel;
+    jLabel5: JLabel;
 
-    private jLabel6: JLabel;
+    jLabel6: JLabel;
 
-    private jLabel7: JLabel;
+    jLabel7: JLabel;
 
-    private jLabel8: JLabel;
+    jLabel8: JLabel;
 
-    private jPanel1: JPanel;
+    jPanel1: JPanel;
 
-    private jPanel2: JPanel;
+    jPanel2: JPanel;
 
-    private widthReductionTextField: JTextField;
+    widthReductionTextField: JTextField;
 
-    private widthReductionTextField1: JTextField;
+    widthReductionTextField1: JTextField;
 
-    private writeOverOriginalJCheckBox: JCheckBox;
+    writeOverOriginalJCheckBox: JCheckBox;
 
     public getImageProcessorInput(): ImageProcessorInput{
 
@@ -439,7 +439,7 @@ export class CanvasImageJPanel extends JPanel implements ImageProcessedVisitor {
         }
 
 
-        let isWritten: boolean = ImageIO.write(this.result as RenderedImage, this.imageStrings!.PNG, file)!;;
+        let isWritten: boolean = ImageIO.write(this.result as unknown as RenderedImage, this.imageStrings!.PNG, file)!;;
 
         this.logUtil!.putF(new StringMaker().append("File: ")!.append(StringUtil.getInstance()!.toString(file))!.append(" Wrote: ")!.appendboolean(isWritten)!.toString(), this, this.commonStrings!.RUN);
 

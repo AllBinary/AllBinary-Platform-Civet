@@ -53,7 +53,7 @@ import { TrackingEventHandler } from './TrackingEventHandler.js';
 export class TrackingEvent extends AllBinaryEventObject {
 
 
-    private layerInterface: AllBinaryLayer = AllBinaryLayer.NULL_ALLBINARY_LAYER;
+    layerInterface: AllBinaryLayer = AllBinaryLayer.NULL_ALLBINARY_LAYER;
 
     public constructor(allBinaryLayerInterface: any){
         super(allBinaryLayerInterface);
@@ -63,7 +63,7 @@ export class TrackingEvent extends AllBinaryEventObject {
 
 
         if(allBinaryLayerInterface != TrackingEventHandler.getInstance()) {
-            this.setLayerInterface(allBinaryLayerInterface as AllBinaryLayer);
+            this.setLayerInterface(allBinaryLayerInterface as unknown as AllBinaryLayer);
 
 
         }

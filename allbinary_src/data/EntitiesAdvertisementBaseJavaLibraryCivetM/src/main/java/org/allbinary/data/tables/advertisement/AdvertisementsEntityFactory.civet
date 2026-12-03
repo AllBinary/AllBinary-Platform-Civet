@@ -64,7 +64,7 @@ export class AdvertisementsEntityFactory
     extends Object {
 
 
-    private static readonly CLASSNAME: string = "org.allbinary.data.tables.AdvertisementEntity";
+    static readonly CLASSNAME: string = "org.allbinary.data.tables.AdvertisementEntity";
 
     public static getInstance(): AdvertisementsEntityInterface{
 
@@ -75,7 +75,7 @@ export class AdvertisementsEntityFactory
 
 
             //if statement needs to be on the same line and ternary does not work the same way.
-            return new AdvertisementsEntity() as AdvertisementsEntityInterface;
+            return new AdvertisementsEntity() as unknown as AdvertisementsEntityInterface;
 
         }
         catch (caught: any) {

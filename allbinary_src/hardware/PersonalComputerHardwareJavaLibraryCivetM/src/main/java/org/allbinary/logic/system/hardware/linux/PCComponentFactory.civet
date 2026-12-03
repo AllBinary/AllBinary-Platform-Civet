@@ -90,7 +90,7 @@ export class PCComponentFactory
     extends Object {
 
 
-    private static readonly instance: PCComponentFactory = new PCComponentFactory();
+    static readonly instance: PCComponentFactory = new PCComponentFactory();
     static getInstance(...args: any[]): any {
 
 
@@ -110,7 +110,7 @@ export class PCComponentFactory
 
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
 
-    private readonly componentFactory: ComponentFactory = ComponentFactory.getInstance()!;
+    readonly componentFactory: ComponentFactory = ComponentFactory.getInstance()!;
 
     private constructor(){
 
@@ -136,7 +136,7 @@ export class PCComponentFactory
 
 
                     //if statement needs to be on the same line and ternary does not work the same way.
-                    return new Ethernet(componentData) as HardwareComponentInterface;
+                    return new Ethernet(componentData) as unknown as HardwareComponentInterface;
 
 
                 }
@@ -146,7 +146,7 @@ export class PCComponentFactory
 
 
                     //if statement needs to be on the same line and ternary does not work the same way.
-                    return new Bridge(componentData) as HardwareComponentInterface;
+                    return new Bridge(componentData) as unknown as HardwareComponentInterface;
 
 
                 }
@@ -156,7 +156,7 @@ export class PCComponentFactory
 
 
                     //if statement needs to be on the same line and ternary does not work the same way.
-                    return new HardDriveController(componentData) as HardwareComponentInterface;
+                    return new HardDriveController(componentData) as unknown as HardwareComponentInterface;
 
 
                 }
@@ -166,7 +166,7 @@ export class PCComponentFactory
 
 
                     //if statement needs to be on the same line and ternary does not work the same way.
-                    return new Media(componentData) as HardwareComponentInterface;
+                    return new Media(componentData) as unknown as HardwareComponentInterface;
 
 
                 }
@@ -176,7 +176,7 @@ export class PCComponentFactory
 
 
                     //if statement needs to be on the same line and ternary does not work the same way.
-                    return new HardDriveController(componentData) as HardwareComponentInterface;
+                    return new HardDriveController(componentData) as unknown as HardwareComponentInterface;
 
 
                 }
@@ -186,7 +186,7 @@ export class PCComponentFactory
 
 
                     //if statement needs to be on the same line and ternary does not work the same way.
-                    return new Usb(componentData) as HardwareComponentInterface;
+                    return new Usb(componentData) as unknown as HardwareComponentInterface;
 
 
                 }
@@ -196,7 +196,7 @@ export class PCComponentFactory
 
 
                     //if statement needs to be on the same line and ternary does not work the same way.
-                    return new Video(componentData) as HardwareComponentInterface;
+                    return new Video(componentData) as unknown as HardwareComponentInterface;
 
 
                 }
@@ -206,7 +206,7 @@ export class PCComponentFactory
 
 
                     //if statement needs to be on the same line and ternary does not work the same way.
-                    return new PCI(componentData) as HardwareComponentInterface;
+                    return new PCI(componentData) as unknown as HardwareComponentInterface;
 
 
                 }
@@ -218,7 +218,7 @@ export class PCComponentFactory
 
 
             //if statement needs to be on the same line and ternary does not work the same way.
-            return new Unknown(componentData) as HardwareComponentInterface;
+            return new Unknown(componentData) as unknown as HardwareComponentInterface;
 
         }
         catch (caught: any) {

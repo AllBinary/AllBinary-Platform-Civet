@@ -53,7 +53,7 @@ import { Layer } from '../../../../org/allbinary/layer/Layer.js';
 export class PaintableLayerComposite extends Paintable {
 
 
-    private readonly paintableArray: Layer[];
+    readonly paintableArray: Layer[];
 
     public constructor(paintableArray: Layer[]){
 
@@ -89,7 +89,7 @@ export class PaintableLayerComposite extends Paintable {
         for (
             let index: number = this.paintableArray!.length
             ;--index >= 0; ) {
-            paintableInterface= this.paintableArray[index]! as PaintableInterface;
+            paintableInterface= this.paintableArray[index]! as unknown as PaintableInterface;
 
             paintableInterface!.paintThreed(graphics);
 

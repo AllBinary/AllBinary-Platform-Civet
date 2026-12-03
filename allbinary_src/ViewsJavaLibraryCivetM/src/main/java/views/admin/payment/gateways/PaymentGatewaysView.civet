@@ -99,7 +99,7 @@ export class PaymentGatewaysView extends HttpStoreComponentView implements DomNo
 
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
 
-    private paymentGatewayVector: BasicArrayList;
+    paymentGatewayVector: BasicArrayList;
 
     public constructor(transformInfoInterface: TransformInfoInterface, gatewayVector: BasicArrayList){
         super(transformInfoInterface);
@@ -132,7 +132,7 @@ export class PaymentGatewaysView extends HttpStoreComponentView implements DomNo
             for (
                 let index: number = 0;index < size; index++) {
 
-                let paymentType: BasicPaymentType = this.paymentGatewayVector!.get(index) as BasicPaymentType;;
+                let paymentType: BasicPaymentType = this.paymentGatewayVector!.get(index) as unknown as BasicPaymentType;;
 
 
                 let hashMap: HashMap<any, any> = paymentType!.toHashMap()!;;
@@ -177,7 +177,7 @@ export class PaymentGatewaysView extends HttpStoreComponentView implements DomNo
 
 
     public addDomNodeInterfaces(){
-        this.addDomNodeInterface(this as DomNodeInterface);
+        this.addDomNodeInterface(this as unknown as DomNodeInterface);
 
     }
 

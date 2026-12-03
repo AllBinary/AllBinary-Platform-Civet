@@ -48,23 +48,23 @@ import { HtmlTag } from '../../../../../../../org/allbinary/logic/visual/dhtml/h
 export class HtmlInput extends HtmlTag {
 
 
-    private readonly END: string = ">";
+    readonly END: string = ">";
 
-    private readonly STARTINPUT: string = "<INPUT ";
+    readonly STARTINPUT: string = "<INPUT ";
 
-    private readonly ENDINPUT: string = "</INPUT>";
+    readonly ENDINPUT: string = "</INPUT>";
 
-    private readonly TYPE: string = "TYPE=\"";
+    readonly TYPE: string = "TYPE=\"";
 
-    private readonly NAME: string = "NAME=\"";
+    readonly NAME: string = "NAME=\"";
 
-    private before: string;
+    before: string;
 
-    private type: string;
+    type: string;
 
-    private name: string;
+    name: string;
 
-    private after: string;
+    after: string;
 
     public constructor(before: string, type: string, name: string, after: string){
 
@@ -119,7 +119,7 @@ export class HtmlInput extends HtmlTag {
             let key: string = attributeKeys[i]! as string;;
 
 
-            let value: string = otherAttributes!.get(key) as string;;
+            let value: string = this.otherAttributes!.get(key) as string;;
 
 
             if(value != 

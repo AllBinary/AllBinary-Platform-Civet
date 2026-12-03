@@ -66,9 +66,9 @@ export class WaypointEventHandler extends BasicEventHandler {
 
     process(eventObject: AllBinaryEventObject, eventListenerInterface: EventListenerInterface){
 
-        let waypointEventListenerInterface: WaypointEventListenerInterface = (eventListenerInterface as WaypointEventListenerInterface);;
+        let waypointEventListenerInterface: WaypointEventListenerInterface = (eventListenerInterface as unknown as WaypointEventListenerInterface);;
 
-        waypointEventListenerInterface!.onWaypointEvent(eventObject as RTSLayerEvent);
+        waypointEventListenerInterface!.onWaypointEvent(eventObject as unknown as RTSLayerEvent);
 
     }
 

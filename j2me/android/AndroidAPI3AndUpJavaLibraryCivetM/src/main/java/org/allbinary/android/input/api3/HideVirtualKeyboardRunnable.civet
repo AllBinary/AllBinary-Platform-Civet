@@ -81,7 +81,7 @@ export class HideVirtualKeyboardRunnable
 
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
 
-    private readonly activity: Activity;
+    readonly activity: Activity;
 
     public constructor(activity: Activity){
 
@@ -97,10 +97,10 @@ export class HideVirtualKeyboardRunnable
 
 
         try { 
-            let inputMethodManager: InputMethodManager = this.activity.getSystemService(Context.INPUT_METHOD_SERVICE) as unknown as InputMethodManager;;
+            let inputMethodManager: InputMethodManager = this.activity.getSystemService(Context.INPUT_METHOD_SERVICE) as unknown as unknown as InputMethodManager;;
 
 
-            let viewCompositeInterface: ViewCompositeInterface = this.activity as unknown as ViewCompositeInterface;;
+            let viewCompositeInterface: ViewCompositeInterface = this.activity as unknown as unknown as ViewCompositeInterface;;
 
 
             if(viewCompositeInterface == 

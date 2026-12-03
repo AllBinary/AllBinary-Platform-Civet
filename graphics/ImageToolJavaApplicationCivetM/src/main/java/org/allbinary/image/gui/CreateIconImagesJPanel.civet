@@ -115,9 +115,9 @@ export class CreateIconImagesJPanel extends JPanel implements ImageProcessorInpu
 
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
 
-    private readonly commonStrings: CommonStrings = CommonStrings.getInstance()!;
+    readonly commonStrings: CommonStrings = CommonStrings.getInstance()!;
 
-    private imageProcessorInput: ImageProcessorInput;
+    imageProcessorInput: ImageProcessorInput;
 
     public constructor(imageProcessorInput: ImageProcessorInput){
         super();
@@ -125,7 +125,7 @@ export class CreateIconImagesJPanel extends JPanel implements ImageProcessorInpu
 
         //For kotlin this is before the body of the constructor.
 
-        initComponents();
+        this.initComponents();
 
         this.imageProcessorInput= imageProcessorInput;
 
@@ -166,118 +166,118 @@ export class CreateIconImagesJPanel extends JPanel implements ImageProcessorInpu
 
 
     public process(){
-        new class extends Thread {
+        ((outer$CreateIconImagesJPanel: CreateIconImagesJPanel) => new class extends Thread {
 
-            public run(){
+                public run(){
 
-                let logUtil: LogUtil = LogUtil.getInstance()!;;
-
-
-                try { 
-                    let imageUtil: ImageUtil = ImageUtil.getInstance()!;;
+                    let logUtil: LogUtil = LogUtil.getInstance()!;;
 
 
-                    let stringMaker: StringMaker = new StringMaker();;
+                    try { 
+                        let imageUtil: ImageUtil = ImageUtil.getInstance()!;;
 
 
-                    let imageProcessorInput: ImageProcessorInput = outer$CreateIconImagesJPanel.getImageProcessorInput()!;;
+                        let stringMaker: StringMaker = new StringMaker();;
 
 
-                    let files: File[] = imageProcessorInput!.getFiles()!;;
+                        let imageProcessorInput: ImageProcessorInput = outer$CreateIconImagesJPanel.getImageProcessorInput()!;;
 
 
-                    let iconWidthList: BasicArrayList = new BasicArrayListD();;
+                        let files: File[] = imageProcessorInput!.getFiles()!;;
 
 
-                    let iconHeightList: BasicArrayList = new BasicArrayListD();;
-
-                    iconWidthList!.add(864);
-
-                    iconHeightList!.add(864);
+                        let iconWidthList: BasicArrayList = new BasicArrayListD();;
 
 
-                    let ANDROID: string = "android-icon-";;
+                        let iconHeightList: BasicArrayList = new BasicArrayListD();;
+
+                        iconWidthList!.add(864);
+
+                        iconHeightList!.add(864);
 
 
-                    let IOS: string = "ios-icon-";;
+                        let ANDROID: string = "android-icon-";;
 
 
-                    let size: number = iconWidthList!.size()!;;
+                        let IOS: string = "ios-icon-";;
 
 
-                    let width: number = 0;;
+                        let size: number = iconWidthList!.size()!;;
 
 
-                    let height: number = 0;;
+                        let width: number = 0;;
 
 
-
-
-
-                    for (
-                        let index2: number = 0;index2 < size; index2++) {
-                        width= (iconWidthList!.get(index2) as Integer).intValue();
-
-                        height= (iconHeightList!.get(index2) as Integer).intValue();
-
-
-                        let generatedBufferedImageArray: BufferedImage[] = imageUtil!.createBufferedImage3(imageProcessorInput!.getBufferedImageArray(), width, height, true)!;;
-
-
-                        let imagePersistanceUtil: ImagePersistanceUtil = ImagePersistanceUtil.getInstance()!;;
+                        let height: number = 0;;
 
 
 
 
 
                         for (
-                            let index: number = 0;index < generatedBufferedImageArray!.length; index++) {
+                            let index2: number = 0;index2 < size; index2++) {
+                            width= (iconWidthList!.get(index2) as unknown as Integer).intValue();
 
-                            let filePath: string = files[index]!.getAbsolutePath()!;;
-
-
-                            let endIndex: number = filePath!.lastIndexOf('\\')!;;
+                            height= (iconHeightList!.get(index2) as unknown as Integer).intValue();
 
 
-                            let path: string = filePath!.substring(0, endIndex + 1)!;;
-
-                            stringMaker!.delete(0, stringMaker!.length());
-
-                            stringMaker!.append(path)!.append(ANDROID)!.appendint(width)!.append(CanvasStrings.getInstance()!._PNG);
+                            let generatedBufferedImageArray: BufferedImage[] = imageUtil!.createBufferedImage3(imageProcessorInput!.getBufferedImageArray(), width, height, true)!;;
 
 
-                            let newFilePath: string = stringMaker!.toString()!;;
+                            let imagePersistanceUtil: ImagePersistanceUtil = ImagePersistanceUtil.getInstance()!;;
 
-                            imagePersistanceUtil!.saveWithBatik(AbFile.createAbFile(newFilePath), generatedBufferedImageArray[index]!);
 
-                            stringMaker!.delete(0, stringMaker!.length());
 
-                            stringMaker!.append(path)!.append(IOS)!.appendint(width)!.append(CanvasStrings.getInstance()!._PNG);
 
-                            newFilePath= stringMaker!.toString();
 
-                            imagePersistanceUtil!.saveWithBatik(AbFile.createAbFile(newFilePath), generatedBufferedImageArray[index]!);
+                            for (
+                                let index: number = 0;index < generatedBufferedImageArray!.length; index++) {
+
+                                let filePath: string = files[index]!.getAbsolutePath()!;;
+
+
+                                let endIndex: number = filePath!.lastIndexOf('\\')!;;
+
+
+                                let path: string = filePath!.substring(0, endIndex + 1)!;;
+
+                                stringMaker!.delete(0, stringMaker!.length());
+
+                                stringMaker!.append(path)!.append(ANDROID)!.appendint(width)!.append(CanvasStrings.getInstance()!._PNG);
+
+
+                                let newFilePath: string = stringMaker!.toString()!;;
+
+                                imagePersistanceUtil!.saveWithBatik(AbFile.createAbFile(newFilePath), generatedBufferedImageArray[index]!);
+
+                                stringMaker!.delete(0, stringMaker!.length());
+
+                                stringMaker!.append(path)!.append(IOS)!.appendint(width)!.append(CanvasStrings.getInstance()!._PNG);
+
+                                newFilePath= stringMaker!.toString();
+
+                                imagePersistanceUtil!.saveWithBatik(AbFile.createAbFile(newFilePath), generatedBufferedImageArray[index]!);
+
+                            }
 
                         }
 
-                    }
-
-                    outer$CreateIconImagesJPanel.getParent()!.repaint();
-
-                }
-                catch (caught: any) {
-                    {
-                        const e = caught;
-
-                        logUtil!.put(commonStrings!.EXCEPTION, this, commonStrings!.RUN, e);
-
+                        outer$CreateIconImagesJPanel.getParent()!.repaint();
 
                     }
+                    catch (caught: any) {
+                        {
+                            const e = caught;
+
+                            logUtil!.put(outer$CreateIconImagesJPanel.commonStrings!.EXCEPTION, this, outer$CreateIconImagesJPanel.commonStrings!.RUN, e);
+
+
+                        }
+                    }
+
                 }
 
-            }
-
-        }().start();
+            }())(this).start();
 
     }
 
@@ -303,14 +303,14 @@ export class CreateIconImagesJPanel extends JPanel implements ImageProcessorInpu
 
         this.aboveJButton!.setText("Process");
 
-        this.aboveJButton!.addActionListener(new class extends ActionListener {
+        this.aboveJButton!.addActionListener(((outer$CreateIconImagesJPanel: CreateIconImagesJPanel) => new class extends ActionListener {
 
-                public actionPerformed(evt: ActionEvent){
-                    aboveJButtonActionPerformed(evt);
+                    public actionPerformed(evt: ActionEvent){
+                        outer$CreateIconImagesJPanel.aboveJButtonActionPerformed(evt);
 
-                }
+                    }
 
-            }());
+                }())(this));
 
 
         let layout: GroupLayout = new GroupLayout(this);;
@@ -330,7 +330,7 @@ export class CreateIconImagesJPanel extends JPanel implements ImageProcessorInpu
     }
 
 
-    private aboveJButton: JButton;
+    aboveJButton: JButton;
 
 }
 

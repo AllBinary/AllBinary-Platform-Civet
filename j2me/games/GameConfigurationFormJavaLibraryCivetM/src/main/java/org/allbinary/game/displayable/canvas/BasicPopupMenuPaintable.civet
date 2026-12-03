@@ -109,27 +109,27 @@ import { SWTJOGLProcessor } from '../../../../../org/allbinary/graphics/threed/S
 export class BasicPopupMenuPaintable extends Paintable implements UpdateMyFontInterface {
 
 
-    private static readonly NAME: string = "MENU";
+    static readonly NAME: string = "MENU";
 
     readonly basicSetColorUtil: BasicColorSetUtil = BasicColorSetUtil.getInstance()!;
 
-    private readonly drawStringUtil: DrawVerticalStringUtil = DrawVerticalStringUtil.getInstance()!;
+    readonly drawStringUtil: DrawVerticalStringUtil = DrawVerticalStringUtil.getInstance()!;
 
-    private readonly label: string;
+    readonly label: string;
 
-    private readonly foregroundBasicColor: BasicColor;
+    readonly foregroundBasicColor: BasicColor;
 
-    private myFontProcessor: MyFontProcessor = new UpdateMyFontProcessor(this);
+    myFontProcessor: MyFontProcessor = new UpdateMyFontProcessor(this);
 
-    private rectangle: Rectangle;
+    rectangle: Rectangle;
 
-    private BORDER: number= 0;
+    BORDER: number= 0;
 
-    private heightOffset: number= 0;
+    heightOffset: number= 0;
 
-    private offset: number= 0;
+    offset: number= 0;
 
-    private animationInterface: Animation;
+    animationInterface: Animation;
 
     public constructor(rectangle: Rectangle, backgroundBasicColor: BasicColor, foregroundBasicColor: BasicColor){
 
@@ -241,7 +241,7 @@ export class BasicPopupMenuPaintable extends Paintable implements UpdateMyFontIn
 
         else {
 
-            let rectangleFilledAnimation: RectangleFilledAnimation = this.animationInterface as RectangleFilledAnimation;;
+            let rectangleFilledAnimation: RectangleFilledAnimation = this.animationInterface as unknown as RectangleFilledAnimation;;
 
             rectangleFilledAnimation!.setWidth(width);
 

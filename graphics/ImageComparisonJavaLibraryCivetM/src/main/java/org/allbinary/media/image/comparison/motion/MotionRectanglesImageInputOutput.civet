@@ -131,7 +131,7 @@ export class MotionRectanglesImageInputOutput
 
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
 
-    private readonly NUMBER_OF_IMAGES: number = 1;
+    readonly NUMBER_OF_IMAGES: number = 1;
 
     public constructor(){
 
@@ -154,7 +154,7 @@ export class MotionRectanglesImageInputOutput
         let commonStrings: CommonStrings = CommonStrings.getInstance()!;;
 
 
-        let motionRectanglesResultsFrameCacheable: MotionRectanglesResultsFrameCacheable = (AllMotionRectanglesResultsCacheSingleton.getInstance() as AutomaticCacheInterface).get(frame) as MotionRectanglesResultsFrameCacheable;;
+        let motionRectanglesResultsFrameCacheable: MotionRectanglesResultsFrameCacheable = (AllMotionRectanglesResultsCacheSingleton.getInstance() as unknown as AutomaticCacheInterface).get(frame) as unknown as MotionRectanglesResultsFrameCacheable;;
 
 
         if(motionRectanglesResultsFrameCacheable != 
@@ -165,13 +165,13 @@ export class MotionRectanglesImageInputOutput
 
             this.save(motionRectangles, frame);
 
-            motionRectanglesResultsFrameCacheable= (ConsolidatedMotionRectanglesResultsCacheSingleton.getInstance() as AutomaticCacheInterface).get(frame) as MotionRectanglesResultsFrameCacheable;
+            motionRectanglesResultsFrameCacheable= (ConsolidatedMotionRectanglesResultsCacheSingleton.getInstance() as unknown as AutomaticCacheInterface).get(frame) as unknown as MotionRectanglesResultsFrameCacheable;
 
             motionRectangles= motionRectanglesResultsFrameCacheable!.getMotionRectangles();
 
             this.save(motionRectangles, frame);
 
-            motionRectanglesResultsFrameCacheable= (ConstrainedMotionRectanglesResultsCacheSingleton.getInstance() as AutomaticCacheInterface).get(frame) as MotionRectanglesResultsFrameCacheable;
+            motionRectanglesResultsFrameCacheable= (ConstrainedMotionRectanglesResultsCacheSingleton.getInstance() as unknown as AutomaticCacheInterface).get(frame) as unknown as MotionRectanglesResultsFrameCacheable;
 
             motionRectangles= motionRectanglesResultsFrameCacheable!.getMotionRectangles();
 
@@ -258,7 +258,7 @@ export class MotionRectanglesImageInputOutput
 
         for (
             let index: number = 0;index < this.NUMBER_OF_IMAGES; index++) {
-            bufferedImageCacheables[index]= poolInterface!.remove(bufferedImageInfo) as BufferedImageCacheable;
+            bufferedImageCacheables[index]= poolInterface!.remove(bufferedImageInfo) as unknown as BufferedImageCacheable;
 
         }
 
@@ -299,7 +299,7 @@ export class MotionRectanglesImageInputOutput
         for (
             let index2: number = 0;index2 < size; index2++) {
 
-            let motionRectangle: MotionRectangle = rectangelList!.get(index2) as MotionRectangle;;
+            let motionRectangle: MotionRectangle = rectangelList!.get(index2) as unknown as MotionRectangle;;
 
 
             let rectangle: Rectangle = motionRectangle!.getRectangle()!;;

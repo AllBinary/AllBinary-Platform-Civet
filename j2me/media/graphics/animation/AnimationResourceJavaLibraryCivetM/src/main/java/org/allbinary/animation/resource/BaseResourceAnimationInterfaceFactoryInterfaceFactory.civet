@@ -91,15 +91,15 @@ export class BaseResourceAnimationInterfaceFactoryInterfaceFactory
 
     readonly commonStrings: CommonStrings = CommonStrings.getInstance()!;
 
-    private readonly hashtable: ABHashtable<any, any>;
+    readonly hashtable: ABHashtable<any, any>;
 
-    private readonly rectangleHashtable: ABHashtable<any, any>;
+    readonly rectangleHashtable: ABHashtable<any, any>;
 
-    private readonly rectangleArrayOfArraysHashtable: ABHashtable<any, any>;
+    readonly rectangleArrayOfArraysHashtable: ABHashtable<any, any>;
 
-    private readonly name: string;
+    readonly name: string;
 
-    private initialized: boolean= false;
+    initialized: boolean= false;
 
     public constructor(name: string, hashtable: ABHashtable<any, any>, rectangleHashtable: ABHashtable<any, any>, rectangleArrayHashtable: ABHashtable<any, any>){
 
@@ -185,7 +185,7 @@ export class BaseResourceAnimationInterfaceFactoryInterfaceFactory
 
 
         //if statement needs to be on the same line and ternary does not work the same way.
-        return basicAnimationInterfaceFactoryInterfaceCanBeNull as BasicAnimationInterfaceFactoryInterface;
+        return basicAnimationInterfaceFactoryInterfaceCanBeNull as unknown as BasicAnimationInterfaceFactoryInterface;
 
     }
 
@@ -213,7 +213,7 @@ export class BaseResourceAnimationInterfaceFactoryInterfaceFactory
 
 
         //if statement needs to be on the same line and ternary does not work the same way.
-        return rectangleCanBeNull as Rectangle;
+        return rectangleCanBeNull as unknown as Rectangle;
 
     }
 

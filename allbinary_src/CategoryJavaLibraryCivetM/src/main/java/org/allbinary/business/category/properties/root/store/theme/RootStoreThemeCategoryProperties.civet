@@ -92,34 +92,34 @@ export class RootStoreThemeCategoryProperties extends RootStoreCategoryPropertie
         if(args.length === 1) {
             const transformInfoInterface = args[0];
             super(transformInfoInterface);
-            this.constructor$0(transformInfoInterface);
+            this.constructor$RootStoreThemeCategoryProperties$0(transformInfoInterface);
 
         }
-        else if(args.length === 2 && args[0] instanceof TransformInfoInterface && args[1] instanceof AbPath) {
+        else if(args.length === 2 && (args[0] != null && typeof args[0].log === 'function') && args[1] instanceof AbPath) {
             const transformInfoInterface = args[0];
             const abPath = args[1];
             super(transformInfoInterface, abPath);
-            this.constructor$1(transformInfoInterface, abPath);
+            this.constructor$RootStoreThemeCategoryProperties$1(transformInfoInterface, abPath);
 
         }
-        else if(args.length === 2 && args[0] instanceof TransformInfoInterface && args[1] instanceof Node) {
+        else if(args.length === 2 && (args[0] != null && typeof args[0].log === 'function') && args[1] instanceof Node) {
             const transformInfoInterface = args[0];
             const node = args[1];
             super(transformInfoInterface, node);
-            this.constructor$2(transformInfoInterface, node);
+            this.constructor$RootStoreThemeCategoryProperties$2(transformInfoInterface, node);
 
         }
         else if(args.length === 2) {
             const transformInfoInterface = args[0];
             const categoryPropertiesHashMap = args[1];
             super(transformInfoInterface, categoryPropertiesHashMap);
-            this.constructor$3(transformInfoInterface, categoryPropertiesHashMap);
+            this.constructor$RootStoreThemeCategoryProperties$3(transformInfoInterface, categoryPropertiesHashMap);
 
         }
 
     }
 
-    private constructor$0(transformInfoInterface: TransformInfoInterface): void {
+    private constructor$RootStoreThemeCategoryProperties$0(transformInfoInterface: TransformInfoInterface): void {
 
 
         //For kotlin this is before the body of the constructor.
@@ -127,7 +127,7 @@ export class RootStoreThemeCategoryProperties extends RootStoreCategoryPropertie
 
     }
 
-    private constructor$1(transformInfoInterface: TransformInfoInterface, abPath: AbPath): void {
+    private constructor$RootStoreThemeCategoryProperties$1(transformInfoInterface: TransformInfoInterface, abPath: AbPath): void {
 
 
         //For kotlin this is before the body of the constructor.
@@ -135,7 +135,7 @@ export class RootStoreThemeCategoryProperties extends RootStoreCategoryPropertie
 
     }
 
-    private constructor$2(transformInfoInterface: TransformInfoInterface, node: Node): void {
+    private constructor$RootStoreThemeCategoryProperties$2(transformInfoInterface: TransformInfoInterface, node: Node): void {
 
 
         //For kotlin this is before the body of the constructor.
@@ -143,7 +143,7 @@ export class RootStoreThemeCategoryProperties extends RootStoreCategoryPropertie
 
     }
 
-    private constructor$3(transformInfoInterface: TransformInfoInterface, categoryPropertiesHashMap: HashMap<any, any>): void {
+    private constructor$RootStoreThemeCategoryProperties$3(transformInfoInterface: TransformInfoInterface, categoryPropertiesHashMap: HashMap<any, any>): void {
 
 
         //For kotlin this is before the body of the constructor.
@@ -155,7 +155,7 @@ export class RootStoreThemeCategoryProperties extends RootStoreCategoryPropertie
 
     public initPath(){
 
-        let transformInfoHttpStoreInterface: TransformInfoHttpStoreInterface = this.transformInfoInterface as TransformInfoHttpStoreInterface;;
+        let transformInfoHttpStoreInterface: TransformInfoHttpStoreInterface = this.transformInfoInterface as unknown as TransformInfoHttpStoreInterface;;
 
 
         let storeFrontInterface: StoreFrontInterface = StoreFrontFactory.getInstance(transformInfoHttpStoreInterface!.getStoreName())!;;
@@ -177,7 +177,7 @@ export class RootStoreThemeCategoryProperties extends RootStoreCategoryPropertie
         let abPath: AbPath = new AbPath(stringBuffer!.toString(), StringUtil.getInstance()!.EMPTY_STRING);;
 
 
-        let httpServletRequest: HttpServletRequest = transformInfoHttpStoreInterface!.getPageContext()!.getRequest() as HttpServletRequest;;
+        let httpServletRequest: HttpServletRequest = transformInfoHttpStoreInterface!.getPageContext()!.getRequest() as unknown as HttpServletRequest;;
 
         this.webAppAbPath= new AbPath(httpServletRequest!.getContextPath() + abPath!.toString(), StringUtil.getInstance()!.EMPTY_STRING);
 

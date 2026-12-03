@@ -90,14 +90,14 @@ export class UniqueIdGenerator
 
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
 
-    private readonly idGeneratorEntity: IdGeneratorEntity;
+    readonly idGeneratorEntity: IdGeneratorEntity;
 
-    private name: string;
+    name: string;
 
     public constructor(){
 
         super();
-        this.idGeneratorEntity= IdGeneratorEntityFactory.getInstance() as IdGeneratorEntity;
+        this.idGeneratorEntity= IdGeneratorEntityFactory.getInstance() as unknown as IdGeneratorEntity;
 
     }
 

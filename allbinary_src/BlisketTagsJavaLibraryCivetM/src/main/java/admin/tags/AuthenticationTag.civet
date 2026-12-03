@@ -117,17 +117,17 @@ export class AuthenticationTag extends CustomTagSupport {
 
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
 
-    private command: string;
+    command: string;
 
-    private userName: string;
+    userName: string;
 
-    private password: string;
+    password: string;
 
-    private newPassword: string;
+    newPassword: string;
 
-    private roles: BasicArrayList;
+    roles: BasicArrayList;
 
-    private propertiesHashMap: HashMap<any, any>;
+    propertiesHashMap: HashMap<any, any>;
 
     public constructor(){
 
@@ -188,7 +188,7 @@ export class AuthenticationTag extends CustomTagSupport {
 
 
             let result: Boolean = method.invoke(anyType, 
-                null) as Boolean;;
+                null) as unknown as Boolean;;
 
 
 
@@ -247,7 +247,7 @@ export class AuthenticationTag extends CustomTagSupport {
 
 
             let result: Boolean = method.invoke(anyType, 
-                null) as Boolean;;
+                null) as unknown as Boolean;;
 
 
 
@@ -306,7 +306,7 @@ export class AuthenticationTag extends CustomTagSupport {
 
 
             let resultInteger: Integer = method.invoke(anyType, 
-                null) as Integer;;
+                null) as unknown as Integer;;
 
 
 
@@ -365,7 +365,7 @@ export class AuthenticationTag extends CustomTagSupport {
 
 
             let resultBoolean: Boolean = method.invoke(anyType, 
-                null) as Boolean;;
+                null) as unknown as Boolean;;
 
 
 
@@ -434,7 +434,7 @@ export class AuthenticationTag extends CustomTagSupport {
             ];;
 
 
-            let resultBoolean: Boolean = method.invoke(anyType, methodArgs) as Boolean;;
+            let resultBoolean: Boolean = method.invoke(anyType, methodArgs) as unknown as Boolean;;
 
 
 
@@ -627,7 +627,7 @@ export class AuthenticationTag extends CustomTagSupport {
             ];;
 
 
-            let resultBoolean: Boolean = method.invoke(anyType, methodArgs) as Boolean;;
+            let resultBoolean: Boolean = method.invoke(anyType, methodArgs) as unknown as Boolean;;
 
 
 
@@ -696,7 +696,7 @@ export class AuthenticationTag extends CustomTagSupport {
             ];;
 
 
-            let resultBoolean: Boolean = method.invoke(anyType, methodArgs) as Boolean;;
+            let resultBoolean: Boolean = method.invoke(anyType, methodArgs) as unknown as Boolean;;
 
 
 
@@ -755,7 +755,7 @@ export class AuthenticationTag extends CustomTagSupport {
 
 
             let resultBoolean: Boolean = method.invoke(anyType, 
-                null) as Boolean;;
+                null) as unknown as Boolean;;
 
 
 
@@ -808,7 +808,7 @@ export class AuthenticationTag extends CustomTagSupport {
 
             if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.JSPTAG)) {
 
-                let request: HttpServletRequest = this.pageContext!.getRequest() as HttpServletRequest;;
+                let request: HttpServletRequest = this.pageContext!.getRequest() as unknown as HttpServletRequest;;
 
 
                 let stringBuffer: StringMaker = new StringMaker();;
@@ -817,7 +817,7 @@ export class AuthenticationTag extends CustomTagSupport {
 
                 stringBuffer!.append(request.getRequestURI());
 
-                this.logUtil!.putF(stringBuffer!.toString(), this, tagStrings!.DO_START_TAG);
+                this.logUtil!.putF(stringBuffer!.toString(), this, this.tagStrings!.DO_START_TAG);
 
 
             }
@@ -832,7 +832,7 @@ export class AuthenticationTag extends CustomTagSupport {
                 if(this.command.compareTo(GLOBALS2.NEWPASSWORD) == 0) {
 
                     if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.JSPTAG)) {
-                        this.logUtil!.putF("New Password", this, tagStrings!.DO_START_TAG);
+                        this.logUtil!.putF("New Password", this, this.tagStrings!.DO_START_TAG);
 
 
                     }
@@ -868,7 +868,7 @@ export class AuthenticationTag extends CustomTagSupport {
                 else  if(this.command.compareTo(GLOBALS2.CHANGEPASSWORD) == 0) {
 
                     if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.JSPTAG)) {
-                        this.logUtil!.putF("Change Password", this, tagStrings!.DO_START_TAG);
+                        this.logUtil!.putF("Change Password", this, this.tagStrings!.DO_START_TAG);
 
 
                     }
@@ -904,7 +904,7 @@ export class AuthenticationTag extends CustomTagSupport {
                 else  if(this.command.compareTo(WeblisketSessionData.INVALIDATESESSION) == 0) {
 
                     if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.JSPTAG)) {
-                        this.logUtil!.putF("INVALIDATESESSION", this, tagStrings!.DO_START_TAG);
+                        this.logUtil!.putF("INVALIDATESESSION", this, this.tagStrings!.DO_START_TAG);
 
 
                     }
@@ -925,7 +925,7 @@ export class AuthenticationTag extends CustomTagSupport {
                         if(this.processInvalidation()) {
 
                             if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.JSPTAG)) {
-                                this.logUtil!.putF("Processing Invalidation", this, tagStrings!.DO_START_TAG);
+                                this.logUtil!.putF("Processing Invalidation", this, this.tagStrings!.DO_START_TAG);
 
 
                             }
@@ -959,7 +959,7 @@ export class AuthenticationTag extends CustomTagSupport {
                         else {
 
                             if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.JSPTAG)) {
-                                this.logUtil!.putF("Preparing session for invalidation", this, tagStrings!.DO_START_TAG);
+                                this.logUtil!.putF("Preparing session for invalidation", this, this.tagStrings!.DO_START_TAG);
 
 
                             }
@@ -1001,7 +1001,7 @@ export class AuthenticationTag extends CustomTagSupport {
                         && this.isAuthenticationSessionValid()) {
 
                         if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.JSPTAG)) {
-                            this.logUtil!.putF("Authenticated session is valid", this, tagStrings!.DO_START_TAG);
+                            this.logUtil!.putF("Authenticated session is valid", this, this.tagStrings!.DO_START_TAG);
 
 
                         }
@@ -1038,7 +1038,7 @@ export class AuthenticationTag extends CustomTagSupport {
                         && this.processIfNewLogin()) {
 
                         if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.JSPTAG)) {
-                            this.logUtil!.putF("Processing new login.", this, tagStrings!.DO_START_TAG);
+                            this.logUtil!.putF("Processing new login.", this, this.tagStrings!.DO_START_TAG);
 
 
                         }
@@ -1047,12 +1047,12 @@ export class AuthenticationTag extends CustomTagSupport {
                         if(this.isRoleValid()) {
 
                             if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.JSPTAG)) {
-                                this.logUtil!.putF("Role is valid - Processing new login", this, tagStrings!.DO_START_TAG);
+                                this.logUtil!.putF("Role is valid - Processing new login", this, this.tagStrings!.DO_START_TAG);
 
 
                             }
 
-                            pageContext!.getOut()!.print(validRole());
+                            pageContext!.getOut()!.print(this.validRole());
 
 
                             if(this.command.compareTo(GLOBALS2.PROCESSBODYIFAUTHENTICATED) == 0) {
@@ -1081,12 +1081,12 @@ export class AuthenticationTag extends CustomTagSupport {
                         else {
 
                             if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.JSPTAG)) {
-                                this.logUtil!.putF("Role is not valid - Processing new login", this, tagStrings!.DO_START_TAG);
+                                this.logUtil!.putF("Role is not valid - Processing new login", this, this.tagStrings!.DO_START_TAG);
 
 
                             }
 
-                            pageContext!.getOut()!.print(invalidRole());
+                            pageContext!.getOut()!.print(this.invalidRole());
 
 
                             if(this.command.compareTo(GLOBALS2.PROCESSBODYIFAUTHENTICATED) == 0) {
@@ -1118,7 +1118,7 @@ export class AuthenticationTag extends CustomTagSupport {
                     else {
 
                         if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.JSPTAG)) {
-                            this.logUtil!.putF("Invalid Login", this, tagStrings!.DO_START_TAG);
+                            this.logUtil!.putF("Invalid Login", this, this.tagStrings!.DO_START_TAG);
 
 
                         }
@@ -1139,7 +1139,7 @@ export class AuthenticationTag extends CustomTagSupport {
 
 
                     if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.JSPTAG)) {
-                        this.logUtil!.putF(new StringMaker().append("Major authentication error - userName: ")!.append(this.userName)!.append(" Password: ")!.append(this.password)!.append(" Command: ")!.append(this.command)!.toString(), this, tagStrings!.DO_START_TAG);
+                        this.logUtil!.putF(new StringMaker().append("Major authentication error - userName: ")!.append(this.userName)!.append(" Password: ")!.append(this.password)!.append(" Command: ")!.append(this.command)!.toString(), this, this.tagStrings!.DO_START_TAG);
 
 
                     }

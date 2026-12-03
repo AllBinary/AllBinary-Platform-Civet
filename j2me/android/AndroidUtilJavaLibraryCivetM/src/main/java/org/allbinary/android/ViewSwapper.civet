@@ -43,15 +43,15 @@ export class ViewSwapper
 
     public static readonly NULL_VIEW_ARRAY: View[] = [];
 
-    private readonly rootViewId: number;
+    readonly rootViewId: number;
 
-    private readonly activity: Activity;
+    readonly activity: Activity;
 
-    private currentMainViewId: number =  -1;
+    currentMainViewId: number =  -1;
 
-    private mainViewArray: View[] = ViewSwapper.NULL_VIEW_ARRAY;
+    mainViewArray: View[] = ViewSwapper.NULL_VIEW_ARRAY;
 
-    private topViewArray: View[] = ViewSwapper.NULL_VIEW_ARRAY;
+    topViewArray: View[] = ViewSwapper.NULL_VIEW_ARRAY;
 
     public constructor(activity: Activity, rootViewId: number){
 
@@ -77,7 +77,7 @@ export class ViewSwapper
 
     public setMainView(id: number){
 
-        let viewGroup: ViewGroup = this.activity.findViewById(this.rootViewId) as unknown as ViewGroup;;
+        let viewGroup: ViewGroup = this.activity.findViewById(this.rootViewId) as unknown as unknown as ViewGroup;;
 
 
         if(id != this.currentMainViewId) {

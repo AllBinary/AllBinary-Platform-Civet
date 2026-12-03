@@ -131,7 +131,7 @@ export class UploadFileServlet extends HttpServlet {
 
     requestHashMap: HashMap<any, any>;
 
-    private fileName: string;
+    fileName: string;
 
     //@Throws(ServletException.constructor, IOException.constructor)
 
@@ -173,7 +173,7 @@ export class UploadFileServlet extends HttpServlet {
             let hashMap: HashMap<any, any> = StdUtil.getInstance()!.createHashMap()!;;
 
 
-            let authenticationHelper: AuthenticationHelper = new AuthenticationHelperFactory().getInstance(hashMap, request) as AuthenticationHelper;;
+            let authenticationHelper: AuthenticationHelper = new AuthenticationHelperFactory().getInstance(hashMap, request) as unknown as AuthenticationHelper;;
 
 
             if(authenticationHelper!.isAuthenticated()) {
@@ -251,7 +251,7 @@ export class UploadFileServlet extends HttpServlet {
 
 
         try { 
-            let fileItem: FileItem = this.requestHashMap!.get(FileUploadData.getInstance()!.FILE_DATA) as FileItem;;
+            let fileItem: FileItem = this.requestHashMap!.get(FileUploadData.getInstance()!.FILE_DATA) as unknown as FileItem;;
 
 
             if(fileItem != 

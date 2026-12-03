@@ -65,11 +65,11 @@ export class MotionEventFactory
     implements AllBinaryEventObjectFactoryInterface {
 
 
-    private static index: number = 0;
+    static index: number = 0;
 
-    private readonly source: any;
+    readonly source: any;
 
-    private readonly id: number;
+    readonly id: number;
 
     public constructor(source: any, id: number){
 
@@ -96,7 +96,7 @@ export class MotionEventFactory
 
 
             //if statement needs to be on the same line and ternary does not work the same way.
-            return new MotionGestureEvent(this.source, this.id, TouchMotionGestureFactory.getInstance()!.NO_MOTION as MotionGestureInput);
+            return new MotionGestureEvent(this.source, this.id, TouchMotionGestureFactory.getInstance()!.NO_MOTION as unknown as MotionGestureInput);
 
 
         }
@@ -106,7 +106,7 @@ export class MotionEventFactory
 
 
             //if statement needs to be on the same line and ternary does not work the same way.
-            return new MotionGestureEvent(this.source, this.id, input as MotionGestureInput);
+            return new MotionGestureEvent(this.source, this.id, input as unknown as MotionGestureInput);
 
 
         }

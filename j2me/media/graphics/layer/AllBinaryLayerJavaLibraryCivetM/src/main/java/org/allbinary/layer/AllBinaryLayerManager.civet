@@ -57,15 +57,15 @@ import { AllBinaryLayer } from './AllBinaryLayer.js';
 export class AllBinaryLayerManager extends LayerManager {
 
 
-    private readonly layerManagerEventHandler: LayerManagerEventHandler = LayerManagerEventHandler.getInstance()!;
+    readonly layerManagerEventHandler: LayerManagerEventHandler = LayerManagerEventHandler.getInstance()!;
 
-    private readonly createLayerManagerEvent: LayerManagerEvent = new LayerManagerEvent(this, this.layerManagerEventHandler!.CREATE);
+    readonly createLayerManagerEvent: LayerManagerEvent = new LayerManagerEvent(this, this.layerManagerEventHandler!.CREATE);
 
-    private readonly deleteLayerManagerEvent: LayerManagerEvent = new LayerManagerEvent(this, this.layerManagerEventHandler!.DELETE);
+    readonly deleteLayerManagerEvent: LayerManagerEvent = new LayerManagerEvent(this, this.layerManagerEventHandler!.DELETE);
 
-    private basicLayerProcessorArray: LayerProcessor[] = [];
+    basicLayerProcessorArray: LayerProcessor[] = [];
 
-    protected constructor(){
+    public constructor(){
         super(LayerManagerNoDebug.getInstance());
 
 

@@ -97,23 +97,23 @@ export class RTSLayerCostAnimation extends Animation implements TechEventListene
 
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
 
-    private readonly primitiveLongUtil: PrimitiveLongUtil = PrimitiveLongUtil.createPowerOfTen(10000)!;
+    readonly primitiveLongUtil: PrimitiveLongUtil = PrimitiveLongUtil.createPowerOfTen(10000)!;
 
-    private readonly DOLLAR: string = "$";
+    readonly DOLLAR: string = "$";
 
-    private readonly image: Image;
+    readonly image: Image;
 
-    private readonly layerInterfaceFactoryInterface: CostLayerInterfaceFactoryInterface;
+    readonly layerInterfaceFactoryInterface: CostLayerInterfaceFactoryInterface;
 
-    private myFontProcessor: MyFontProcessor = new UpdateMyFontProcessor(this);
+    myFontProcessor: MyFontProcessor = new UpdateMyFontProcessor(this);
 
-    private costString: string[] = NullUtil.getInstance()!.NULL_CHAR_ARRAY;
+    costString: string[] = NullUtil.getInstance()!.NULL_CHAR_ARRAY;
 
-    private len: number= 0;
+    len: number= 0;
 
-    private adjustedCostX: number= 0;
+    adjustedCostX: number= 0;
 
-    private fontHeight: number = 0;
+    fontHeight: number = 0;
 
     public constructor(image: Image, layerInterfaceFactoryInterface: CostLayerInterfaceFactoryInterface){
 

@@ -65,7 +65,7 @@ export class GameKeyEventFactory
     extends Object {
 
 
-    private static instance: any = NullUtil.getInstance()!.NULL_OBJECT;
+    static instance: any = NullUtil.getInstance()!.NULL_OBJECT;
 
     public static getInstance(): GameKeyEventFactory{
 
@@ -79,7 +79,7 @@ export class GameKeyEventFactory
 
 
         //if statement needs to be on the same line and ternary does not work the same way.
-        return GameKeyEventFactory.instance as GameKeyEventFactory;
+        return GameKeyEventFactory.instance as unknown as GameKeyEventFactory;
 
     }
 
@@ -90,9 +90,9 @@ export class GameKeyEventFactory
 
     public readonly MOTION_GESTURE_SOURCE_ID: number = 3;
 
-    private readonly MAX_SOURCES: number = 4;
+    readonly MAX_SOURCES: number = 4;
 
-    private ARRAY: GameKeyEvent[][] = new Array(this.MAX_SOURCES).fill(null).map(() => new Array(InputFactory.getInstance()!.MAX).fill(null));
+    ARRAY: GameKeyEvent[][] = new Array(this.MAX_SOURCES).fill(null).map(() => new Array(InputFactory.getInstance()!.MAX).fill(null));
 
     private constructor(){
 

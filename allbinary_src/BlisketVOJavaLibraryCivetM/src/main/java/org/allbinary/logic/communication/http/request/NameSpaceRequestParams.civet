@@ -119,10 +119,37 @@ import { NameSpaceRequestParam } from './NameSpaceRequestParam.js';
 export class NameSpaceRequestParams extends RequestParams {
 
 
-    readonly logUtil: LogUtil = LogUtil.getInstance()!;
+    logUtil: LogUtil = LogUtil.getInstance()!;
 
-    public constructor(){
-        super();
+    public constructor(...args: any[]) {
+        super(...((function superArguments$(args: any[]): any[] {
+                        if(args.length === 0) {
+                            return Array.of<any>();
+                        }
+                        else if(args.length === 1 && args[0] instanceof HttpServletRequest) {
+                            const httpServletRequest = args[0];
+                            return Array.of<any>(httpServletRequest);
+                        }
+                        else if(args.length === 1) {
+                            const pageContext = args[0];
+                            return Array.of<any>(pageContext);
+                        }
+
+                        return [];
+                })(args) as any[]));
+        if(args.length === 0) {
+            this.constructor$NameSpaceRequestParams$0();
+        }
+        else if(args.length === 1 && args[0] instanceof HttpServletRequest) {
+            this.constructor$NameSpaceRequestParams$1(args[0]);
+        }
+        else if(args.length === 1) {
+            this.constructor$NameSpaceRequestParams$2(args[0]);
+        }
+
+    }
+
+    private constructor$NameSpaceRequestParams$0(): void {
 
 
         //For kotlin this is before the body of the constructor.
@@ -134,11 +161,10 @@ export class NameSpaceRequestParams extends RequestParams {
 
         }
 
+
     }
 
-
-    public constructor(httpServletRequest: HttpServletRequest){
-        super(httpServletRequest);
+    private constructor$NameSpaceRequestParams$1(httpServletRequest: HttpServletRequest): void {
 
 
         //For kotlin this is before the body of the constructor.
@@ -150,11 +176,10 @@ export class NameSpaceRequestParams extends RequestParams {
 
         }
 
+
     }
 
-
-    public constructor(pageContext: PageContext){
-        super(pageContext);
+    private constructor$NameSpaceRequestParams$2(pageContext: PageContext): void {
 
 
         //For kotlin this is before the body of the constructor.
@@ -166,8 +191,8 @@ export class NameSpaceRequestParams extends RequestParams {
 
         }
 
-    }
 
+    }
 
     //@Throws(Exception.constructor)
 
@@ -497,7 +522,7 @@ export class NameSpaceRequestParams extends RequestParams {
         for (
             let index: number = 0;index < size; index++) {
 
-            let existingElementNode: Node = elementNodeVector!.get(index) as Node;;
+            let existingElementNode: Node = elementNodeVector!.get(index) as unknown as Node;;
 
 
             if(this.isElementValueTextNodeEqual(nextPackagePropertiesHashMap, existingElementNode)) {
@@ -620,7 +645,7 @@ export class NameSpaceRequestParams extends RequestParams {
                 }
 
 
-                let nodeNameDuplicateNode: Node = elementNodeVector!.get(isElementValueTextNodeUniqueIndex) as Node;;
+                let nodeNameDuplicateNode: Node = elementNodeVector!.get(isElementValueTextNodeUniqueIndex) as unknown as Node;;
 
                 node= this.addNewProperties(document, nodeNameDuplicateNode, nextPackagePropertiesHashMap);
 
@@ -685,7 +710,7 @@ export class NameSpaceRequestParams extends RequestParams {
 
 
                 //if statement needs to be on the same line and ternary does not work the same way.
-                return this.addChildren(document, rootNode as Node, nameSpaceRequestParam);;
+                return this.addChildren(document, rootNode as unknown as Node, nameSpaceRequestParam);;
 
 
             }

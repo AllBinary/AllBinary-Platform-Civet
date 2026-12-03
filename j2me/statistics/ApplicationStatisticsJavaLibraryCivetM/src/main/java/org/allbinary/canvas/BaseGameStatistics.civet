@@ -75,13 +75,13 @@ export class BaseGameStatistics
     extends Object {
 
 
-    private readonly timeDelayHelper: TimeDelayHelper = new TimeDelayHelper(Integer.MAX_VALUE);
+    readonly timeDelayHelper: TimeDelayHelper = new TimeDelayHelper(Integer.MAX_VALUE);
 
-    private readonly updateDelayHelper: TimeDelayHelper = new TimeDelayHelper(2000);
+    readonly updateDelayHelper: TimeDelayHelper = new TimeDelayHelper(2000);
 
-    private totalRefreshes: number= 0;
+    totalRefreshes: number= 0;
 
-    private totalFrames: number= 0;
+    totalFrames: number= 0;
 
     readonly gameTickTimeDelayHelper: GameTickTimeDelayHelper = GameTickTimeDelayHelperFactory.getInstance()!;
 
@@ -121,7 +121,7 @@ export class BaseGameStatistics
     }
 
 
-    private readonly DEFAULT_SCALE_FACTOR: number = ScaleFactorFactory.getInstance()!.DEFAULT_SCALE_FACTOR;
+    readonly DEFAULT_SCALE_FACTOR: number = ScaleFactorFactory.getInstance()!.DEFAULT_SCALE_FACTOR;
 
     public getRefreshRate(): number{
 
@@ -166,25 +166,25 @@ export class BaseGameStatistics
 
     readonly NOT: string = "Not enough Time to Calculate";
 
-    private readonly EMPTY_STRING: string = StringUtil.getInstance()!.EMPTY_STRING;
+    readonly EMPTY_STRING: string = StringUtil.getInstance()!.EMPTY_STRING;
 
-    private readonly STRING_ARRAY: string[] = 
+    readonly STRING_ARRAY: string[] = 
         [
         " Total Time: ",this.EMPTY_STRING," Total Frames: ",this.EMPTY_STRING," Frames/10 Sec: ",this.EMPTY_STRING," Total Paints: ",this.EMPTY_STRING," Paints/10 Sec: ",this.EMPTY_STRING
     ];
 
-    private readonly SPACE_CHAR: string = ' ';
+    readonly SPACE_CHAR: string = ' ';
 
-    private readonly PLUS_CHAR: string = '+';
+    readonly PLUS_CHAR: string = '+';
 
-    private readonly X_CHAR: string = 'X';
+    readonly X_CHAR: string = 'X';
 
-    private readonly CHAR_ARRAY: string[][] = 
+    readonly CHAR_ARRAY: string[][] = 
         [
         ['F','r','a','m','e','s','/','1','0',' ','S','e','c',':'],['X','X'],['P','a','i','n','t','s','/','1','0',' ','S','e','c',':'],['X','X']
     ];
 
-    private readonly primitiveLongSingleton: PrimitiveLongSingleton = PrimitiveLongSingleton.getInstance()!;
+    readonly primitiveLongSingleton: PrimitiveLongSingleton = PrimitiveLongSingleton.getInstance()!;
 
     public to2DCharArray(): string[][]{
 

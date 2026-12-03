@@ -50,12 +50,37 @@ type LogUtil<T = any, U = any> = import('../../logic/communication/log/LogUtil.j
 export class GraphicsException extends Exception {
 
 
-    readonly logUtil: LogUtil = LogUtil.getInstance()!;
+    logUtil: LogUtil = LogUtil.getInstance()!;
 
-    private readonly guiLog: GuiLog = GuiLog.getInstance()!;
+    guiLog: GuiLog = GuiLog.getInstance()!;
 
-    public constructor(msg: string, obj: any, method: string){
-        super(msg);
+    public constructor(...args: any[]) {
+        super(...((function superArguments$(args: any[]): any[] {
+                        if(args.length === 3 && typeof args[0] === 'string' && true && typeof args[2] === 'string') {
+                            const msg = args[0];
+                            const obj = args[1];
+                            const method = args[2];
+                            return Array.of<any>(msg);
+                        }
+                        else if(args.length === 3) {
+                            const msg = args[0];
+                            const className = args[1];
+                            const method = args[2];
+                            return Array.of<any>(msg);
+                        }
+
+                        return [];
+                })(args) as [any]));
+        if(args.length === 3 && typeof args[0] === 'string' && true && typeof args[2] === 'string') {
+            this.constructor$GraphicsException$0(args[0], args[1], args[2]);
+        }
+        else if(args.length === 3) {
+            this.constructor$GraphicsException$1(args[0], args[1], args[2]);
+        }
+
+    }
+
+    private constructor$GraphicsException$0(msg: string, obj: any, method: string): void {
 
 
         //For kotlin this is before the body of the constructor.
@@ -75,11 +100,10 @@ export class GraphicsException extends Exception {
             }
         }
 
+
     }
 
-
-    public constructor(msg: string, className: string, method: string){
-        super(msg);
+    private constructor$GraphicsException$1(msg: string, className: string, method: string): void {
 
 
         //For kotlin this is before the body of the constructor.
@@ -99,8 +123,8 @@ export class GraphicsException extends Exception {
             }
         }
 
-    }
 
+    }
 
 }
 

@@ -54,13 +54,13 @@ import { MotionRecognizer } from './MotionRecognizer.js';
 export class GestureOnlyMotionRecognizer extends MotionRecognizer {
 
 
-    private static index: number = 0;
+    static index: number = 0;
 
-    private static readonly pointCircularPool: GPointCircularPool = new GPointCircularPool(40);
+    static readonly pointCircularPool: GPointCircularPool = new GPointCircularPool(40);
 
-    private readonly motionGestureRecognizer: MotionGestureRecognizer;
+    readonly motionGestureRecognizer: MotionGestureRecognizer;
 
-    private readonly id: number;
+    readonly id: number;
 
     public constructor(){
 
@@ -76,7 +76,7 @@ export class GestureOnlyMotionRecognizer extends MotionRecognizer {
 
     public processStartMotionEvent(x: number, y: number, deviceId: number, modifiers: number){
 
-        let point: CustomGPoint = GestureOnlyMotionRecognizer.pointCircularPool!.getNextInstance() as CustomGPoint;;
+        let point: CustomGPoint = GestureOnlyMotionRecognizer.pointCircularPool!.getNextInstance() as unknown as CustomGPoint;;
 
         point.setX(x);
 
@@ -91,7 +91,7 @@ export class GestureOnlyMotionRecognizer extends MotionRecognizer {
 
     public processEndMotionEvent(x: number, y: number, deviceId: number, modifiers: number){
 
-        let point: CustomGPoint = GestureOnlyMotionRecognizer.pointCircularPool!.getNextInstance() as CustomGPoint;;
+        let point: CustomGPoint = GestureOnlyMotionRecognizer.pointCircularPool!.getNextInstance() as unknown as CustomGPoint;;
 
         point.setX(x);
 
@@ -106,7 +106,7 @@ export class GestureOnlyMotionRecognizer extends MotionRecognizer {
 
     public processDraggedMotionEvent(x: number, y: number, deviceId: number, modifiers: number){
 
-        let point: CustomGPoint = GestureOnlyMotionRecognizer.pointCircularPool!.getNextInstance() as CustomGPoint;;
+        let point: CustomGPoint = GestureOnlyMotionRecognizer.pointCircularPool!.getNextInstance() as unknown as CustomGPoint;;
 
         point.setX(x);
 

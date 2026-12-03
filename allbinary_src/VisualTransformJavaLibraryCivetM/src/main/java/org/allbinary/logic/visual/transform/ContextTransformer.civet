@@ -66,7 +66,7 @@ export class ContextTransformer extends BasicTransformer {
 
         //For kotlin this is before the body of the constructor.
 
-        this.setURIResolver(new ContextUriResolver(this.getURIResolver() as BasicUriResolver) as URIResolver);
+        this.setURIResolver(new ContextUriResolver(this.getURIResolver() as unknown as BasicUriResolver) as unknown as URIResolver);
 
     }
 

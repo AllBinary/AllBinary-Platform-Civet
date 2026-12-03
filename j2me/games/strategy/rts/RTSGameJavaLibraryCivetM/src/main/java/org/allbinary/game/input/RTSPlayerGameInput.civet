@@ -170,25 +170,25 @@ export class RTSPlayerGameInput extends PlayerGameInput {
 
     readonly removeInputProcessorArray: GameInputProcessor[] = new Array(InputFactory.getInstance()!.MAX);
 
-    private readonly inputList: BasicArrayList;
+    readonly inputList: BasicArrayList;
 
-    private readonly isSingleKeyProcessing: boolean = Features.getInstance()!.isFeature(InputFeatureFactory.getInstance()!.SINGLE_KEY_REPEAT_PRESS) || Features.getInstance()!.isFeature(InputFeatureFactory.getInstance()!.SINGLE_KEY_PRESS);
+    readonly isSingleKeyProcessing: boolean = Features.getInstance()!.isFeature(InputFeatureFactory.getInstance()!.SINGLE_KEY_REPEAT_PRESS) || Features.getInstance()!.isFeature(InputFeatureFactory.getInstance()!.SINGLE_KEY_PRESS);
 
-    private readonly gameCanvas: AllBinaryGameCanvas;
+    readonly gameCanvas: AllBinaryGameCanvas;
 
-    private readonly motionGestureInputList: BasicArrayList = new BasicArrayListD();
+    readonly motionGestureInputList: BasicArrayList = new BasicArrayListD();
 
-    private readonly scrollPlayerGameInput: ScrollMapPlayerGameInput;
+    readonly scrollPlayerGameInput: ScrollMapPlayerGameInput;
 
-    private readonly selectedRTSLayerPlayerGameInput: SelectedRTSLayersPlayerGameInput;
+    readonly selectedRTSLayerPlayerGameInput: SelectedRTSLayersPlayerGameInput;
 
-    private readonly towerInfoPaintable: RTSLayerInfoPaintable;
+    readonly towerInfoPaintable: RTSLayerInfoPaintable;
 
-    private readonly rtsPlayerLayerInterface: RTSPlayerLayerInterface;
+    readonly rtsPlayerLayerInterface: RTSPlayerLayerInterface;
 
-    private readonly layerPositionFinderInterface: LayerPositionFinderInterface;
+    readonly layerPositionFinderInterface: LayerPositionFinderInterface;
 
-    private selectedRtsFormInput: RTSFormInput = NullRTSFormInputFactory.getInstance()!;
+    selectedRtsFormInput: RTSFormInput = NullRTSFormInputFactory.getInstance()!;
 
     public constructor(gameCanvas: AllBinaryGameCanvas, inputList: BasicArrayList, playerInputId: number, towerInfoPaintable: RTSLayerInfoPaintable, rtsPlayerLayerInterface: RTSPlayerLayerInterface, layerPositionFinderInterface: LayerPositionFinderInterface, selectRTSLayerVisitorFactoryInterface: SelectRTSLayerVisitorFactoryInterface){
         super(inputList, new BasicArrayListD(), playerInputId);
@@ -216,7 +216,7 @@ export class RTSPlayerGameInput extends PlayerGameInput {
         }
 
 
-        let geographicMapCompositeInterface: GeographicMapCompositeInterface = this.gameCanvas!.getLayerManager() as GeographicMapCompositeInterface;;
+        let geographicMapCompositeInterface: GeographicMapCompositeInterface = this.gameCanvas!.getLayerManager() as unknown as GeographicMapCompositeInterface;;
 
 
         let geographicMapInterface: BasicGeographicMap = geographicMapCompositeInterface!.getGeographicMapInterface()[0]!;;
@@ -330,7 +330,7 @@ export class RTSPlayerGameInput extends PlayerGameInput {
             for (
                 let index: number = 0;index < size; index++) {
 
-                let gameKeyEvent: GameKeyEvent = this.inputList!.get(index) as GameKeyEvent;;
+                let gameKeyEvent: GameKeyEvent = this.inputList!.get(index) as unknown as GameKeyEvent;;
 
                 key= gameKeyEvent!.getKey();
 
@@ -384,7 +384,7 @@ export class RTSPlayerGameInput extends PlayerGameInput {
         let point: GPoint = motionGestureEvent!.getCurrentPoint()!;;
 
 
-        let geographicMapCompositeInterface: GeographicMapCompositeInterface = this.gameCanvas!.getLayerManager() as GeographicMapCompositeInterface;;
+        let geographicMapCompositeInterface: GeographicMapCompositeInterface = this.gameCanvas!.getLayerManager() as unknown as GeographicMapCompositeInterface;;
 
 
         let geographicMapInterface: BasicGeographicMap = geographicMapCompositeInterface!.getGeographicMapInterface()[0]!;;
@@ -422,7 +422,7 @@ export class RTSPlayerGameInput extends PlayerGameInput {
             }
 
 
-            let foundRTSLayer: CollidableDestroyableDamageableLayer = layer as CollidableDestroyableDamageableLayer;;
+            let foundRTSLayer: CollidableDestroyableDamageableLayer = layer as unknown as CollidableDestroyableDamageableLayer;;
 
             this.setSelectedRTSLayer(foundRTSLayer, geographicMapCellPosition);
 
@@ -454,7 +454,7 @@ export class RTSPlayerGameInput extends PlayerGameInput {
         let geographicMapCellPosition: GeographicMapCellPosition = this.getSelectedRtsFormInput()!.getSelectedGeographicCellPosition()!;;
 
 
-        let geographicMapCompositeInterface: GeographicMapCompositeInterface = this.gameCanvas!.getLayerManager() as GeographicMapCompositeInterface;;
+        let geographicMapCompositeInterface: GeographicMapCompositeInterface = this.gameCanvas!.getLayerManager() as unknown as GeographicMapCompositeInterface;;
 
 
         let geographicMapInterface: BasicGeographicMap = geographicMapCompositeInterface!.getGeographicMapInterface()[0]!;;
@@ -482,7 +482,7 @@ export class RTSPlayerGameInput extends PlayerGameInput {
             for (
                 let index: number = list.size() - 1;index >= 0; index--) {
 
-                let rtsLayer: RTSLayer = list.get(index) as RTSLayer;;
+                let rtsLayer: RTSLayer = list.get(index) as unknown as RTSLayer;;
 
                 width= rtsLayer!.getWidth();
 

@@ -105,17 +105,17 @@ import { TimeDelayHelper } from '../../../../../../org/allbinary/time/TimeDelayH
 export class SavedCaptureImagesWorker extends BasicEventHandler implements CaptureWorkerInterface {
 
 
-    private static index: number;
+    static index: number;
 
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
 
-    private readonly commonStrings: CommonStrings = CommonStrings.getInstance()!;
+    readonly commonStrings: CommonStrings = CommonStrings.getInstance()!;
 
-    private running: boolean= false;
+    running: boolean= false;
 
-    private screenScavangerRobot: ScreenScavangerRobot;
+    screenScavangerRobot: ScreenScavangerRobot;
 
-    private savedCaptureGenericProfileDataWorkerType: SavedCaptureGenericProfileDataWorkerType;
+    savedCaptureGenericProfileDataWorkerType: SavedCaptureGenericProfileDataWorkerType;
 
     public constructor(savedCaptureGenericProfileDataWorkerType: SavedCaptureGenericProfileDataWorkerType){
 
@@ -168,7 +168,7 @@ export class SavedCaptureImagesWorker extends BasicEventHandler implements Captu
                 timeHelper!.setStartTimeTNT();
 
 
-                let frame: Long = new Long(index);;
+                let frame: Long = new Long(SavedCaptureImagesWorker.index);;
 
 
                 let filePathStringBuffer: StringMaker = new StringMaker();;

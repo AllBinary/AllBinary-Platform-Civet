@@ -121,7 +121,7 @@ import { InventoryItemView } from './InventoryItemView.js';
 export class UpdateFileValidationView extends InventoryItemView implements ValidationComponentInterface {
 
 
-    private static readonly UPDATEPRODUCT: string = CommonStrings.getInstance()!.UPDATE;
+    static readonly UPDATEPRODUCT: string = CommonStrings.getInstance()!.UPDATE;
 
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
 
@@ -238,12 +238,12 @@ export class UpdateFileValidationView extends InventoryItemView implements Valid
             }
 
 
-            let anyType: any = this.getRequestHashMap()!.get(basicItemData!.IMAGE)!;;
+            let anyType: any = this.getRequestHashMap()!.get(this.basicItemData!.IMAGE)!;;
 
 
             if(HttpFileUploadUtil.getInstance()!.isValid(anyType)) {
 
-                let fileItem: FileItem = anyType as FileItem;;
+                let fileItem: FileItem = anyType as unknown as FileItem;;
 
 
                 let size: number = fileItem!.getSize()!;;
@@ -390,12 +390,12 @@ export class UpdateFileValidationView extends InventoryItemView implements Valid
             else { throw caught; } }
 
 
-        let anyType: any = this.getRequestHashMap()!.get(basicItemData!.IMAGE)!;;
+        let anyType: any = this.getRequestHashMap()!.get(this.basicItemData!.IMAGE)!;;
 
 
         if(HttpFileUploadUtil.getInstance()!.isValid(anyType)) {
 
-            let fileItem: FileItem = anyType as FileItem;;
+            let fileItem: FileItem = anyType as unknown as FileItem;;
 
 
             let size: number = fileItem!.getSize()!;;
@@ -493,7 +493,7 @@ export class UpdateFileValidationView extends InventoryItemView implements Valid
 
         if(size > fileData!.MINIMAGEFILESIZE) {
 
-            if(fileItemFieldName!.compareTo(basicItemData!.IMAGE) == 0) {
+            if(fileItemFieldName!.compareTo(this.basicItemData!.IMAGE) == 0) {
 
                 if(size < fileData!.MAXIMAGEFILESIZE) {
 

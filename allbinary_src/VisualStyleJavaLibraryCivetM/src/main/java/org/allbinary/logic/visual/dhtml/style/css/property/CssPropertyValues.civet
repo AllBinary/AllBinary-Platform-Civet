@@ -107,31 +107,31 @@ export class CssPropertyValues
     implements DomNodeInterface {
 
 
-    readonly logUtil: LogUtil = LogUtil.getInstance()!;
+    logUtil: LogUtil = LogUtil.getInstance()!;
 
-    private propertyValueVector: BasicArrayList;
+    propertyValueVector: BasicArrayList;
 
     public constructor(...args: any[]) {
         super();if(args.length === 0) {
 
-            this.constructor$0();
+            this.constructor$CssPropertyValues$0();
 
         }
         else if(args.length === 1) {
 
-            this.constructor$1(args[0]);
+            this.constructor$CssPropertyValues$1(args[0]);
 
         }
 
     }
 
-    private constructor$0(): void {
+    private constructor$CssPropertyValues$0(): void {
         this.propertyValueVector= new BasicArrayListD();
 
 
     }
 
-    private constructor$1(node: Node): void {
+    private constructor$CssPropertyValues$1(node: Node): void {
 
         let indexPropertyValueHashMap: HashMap<any, any> = StdUtil.getInstance()!.createHashMap()!;;
 
@@ -157,7 +157,7 @@ export class CssPropertyValues
         for (
             let index: number = 0;index < size; index++) {
 
-            let cssPropertyValueNode: Node = cssPropertyNodeVector!.get(index) as Node;;
+            let cssPropertyValueNode: Node = cssPropertyNodeVector!.get(index) as unknown as Node;;
 
 
             let valueNode: Node = DomSearchHelper.getNode(DomData.VALUE, cssPropertyValueNode!.getChildNodes())!;;

@@ -78,7 +78,7 @@ export class BasicPlatormGeographicMapCellType
     }
 
 
-    private readonly types: number[];
+    readonly types: number[];
 
     public constructor(types: BasicArrayList){
 
@@ -101,7 +101,7 @@ export class BasicPlatormGeographicMapCellType
 
         for (
             let index: number = 0;index < size; index++) {
-            typeAsInteger= (types.get(index) as Integer);
+            typeAsInteger= (types.get(index) as unknown as Integer);
 
             type= typeAsInteger!.intValue();
 

@@ -78,7 +78,7 @@ export class BasicRandomAIFactory
 
     public getInstance(hashtable: ABHashtable<any, any>, ownerLayerInterface: AllBinaryLayer, gameInput: GameInput): ArtificialIntelligenceInterface{
 
-        let visitor: Visitor = hashtable.get(BasicAI.AI_VISITOR) as Visitor;;
+        let visitor: Visitor = hashtable.get(BasicAI.AI_VISITOR) as unknown as Visitor;;
 
 
         if(visitor == 
@@ -93,7 +93,7 @@ export class BasicRandomAIFactory
         }
 
 
-        let inputProbability: InputProbability = hashtable.get(InputProbability.INPUT_PROBABILITY) as InputProbability;;
+        let inputProbability: InputProbability = hashtable.get(InputProbability.INPUT_PROBABILITY) as unknown as InputProbability;;
 
 
 

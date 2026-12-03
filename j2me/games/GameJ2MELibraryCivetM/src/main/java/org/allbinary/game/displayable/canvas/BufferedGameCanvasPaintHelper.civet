@@ -73,17 +73,17 @@ import { AllBinaryGameCanvas } from './AllBinaryGameCanvas.js';
 export class BufferedGameCanvasPaintHelper extends ProcessPaintable {
 
 
-    private static readonly MAX_IMAGES: number = 4;
+    static readonly MAX_IMAGES: number = 4;
 
-    private gameCanvas: Canvas = NullCanvas.NULL_CANVAS;
+    gameCanvas: Canvas = NullCanvas.NULL_CANVAS;
 
-    private readonly offScreenImage: Image[] = new Array(BufferedGameCanvasPaintHelper.MAX_IMAGES);
+    readonly offScreenImage: Image[] = new Array(BufferedGameCanvasPaintHelper.MAX_IMAGES);
 
-    private previousImage: Image = NullImage.NULL_IMAGE;
+    previousImage: Image = NullImage.NULL_IMAGE;
 
-    private readonly circularIndexUtil: CircularIndexUtil = CircularIndexUtil.createInstance(BufferedGameCanvasPaintHelper.MAX_IMAGES)!;
+    readonly circularIndexUtil: CircularIndexUtil = CircularIndexUtil.createInstance(BufferedGameCanvasPaintHelper.MAX_IMAGES)!;
 
-    private readonly drawCircularIndexUtil: CircularIndexUtil = CircularIndexUtil.createInstanceAt(BufferedGameCanvasPaintHelper.MAX_IMAGES - 1, BufferedGameCanvasPaintHelper.MAX_IMAGES)!;
+    readonly drawCircularIndexUtil: CircularIndexUtil = CircularIndexUtil.createInstanceAt(BufferedGameCanvasPaintHelper.MAX_IMAGES - 1, BufferedGameCanvasPaintHelper.MAX_IMAGES)!;
 
     public constructor(gameCanvas: AllBinaryGameCanvas){
 
@@ -98,7 +98,7 @@ export class BufferedGameCanvasPaintHelper extends ProcessPaintable {
 
     public process(){
 
-        let myCanvas: MyCanvas = (this.gameCanvas as MyCanvas);;
+        let myCanvas: MyCanvas = (this.gameCanvas as unknown as MyCanvas);;
 
         myCanvas!.draw(this.offScreenImage[this.circularIndexUtil!.getIndex()]!.getGraphics());
 
@@ -109,7 +109,7 @@ export class BufferedGameCanvasPaintHelper extends ProcessPaintable {
     }
 
 
-    private anchor: number = Anchor.TOP_LEFT;
+    anchor: number = Anchor.TOP_LEFT;
 
     public paint(graphics: Graphics){
         this.previousImage= this.offScreenImage[this.drawCircularIndexUtil!.getIndex()]!;

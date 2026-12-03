@@ -92,32 +92,32 @@ import { HeadingData } from './HeadingData.js';
 export class HeadingValidation extends Validation implements DomNodeInterface {
 
 
-    readonly logUtil: LogUtil = LogUtil.getInstance()!;
+    logUtil: LogUtil = LogUtil.getInstance()!;
 
-    private title: TitleValidation;
+    title: TitleValidation;
 
-    private logo: LogoValidation;
+    logo: LogoValidation;
 
     public constructor(...args: any[]) {
         super();if(args.length === 0) {
 
-            this.constructor$0();
+            this.constructor$HeadingValidation$0();
 
         }
         else if(args.length === 1 && args[0] instanceof Document) {
 
-            this.constructor$1(args[0]);
+            this.constructor$HeadingValidation$1(args[0]);
 
         }
         else if(args.length === 1) {
 
-            this.constructor$2(args[0]);
+            this.constructor$HeadingValidation$2(args[0]);
 
         }
 
     }
 
-    private constructor$0(): void {
+    private constructor$HeadingValidation$0(): void {
         this.title= new TitleValidation();
 
         this.logo= new LogoValidation();
@@ -125,7 +125,7 @@ export class HeadingValidation extends Validation implements DomNodeInterface {
 
     }
 
-    private constructor$1(document: Document): void {
+    private constructor$HeadingValidation$1(document: Document): void {
 
         let headingNodeList: NodeList = document.getElementsByTagName(HeadingData.NAME)!;;
 
@@ -142,7 +142,7 @@ export class HeadingValidation extends Validation implements DomNodeInterface {
 
     }
 
-    private constructor$2(hashMap: HashMap<any, any>): void {
+    private constructor$HeadingValidation$2(hashMap: HashMap<any, any>): void {
         this.getFormData(hashMap);
 
 

@@ -76,7 +76,7 @@ export class FileLockUtil
     extends Object {
 
 
-    private static readonly instance: FileLockUtil = new FileLockUtil();
+    static readonly instance: FileLockUtil = new FileLockUtil();
 
     public static getInstance(): FileLockUtil{
 
@@ -112,7 +112,7 @@ export class FileLockUtil
         for (
             let index: number = 0;index < size; index++) {
 
-            let file: AbFile = vector.get(index) as AbFile;;
+            let file: AbFile = vector.get(index) as unknown as AbFile;;
 
 
             let fileLock: FileLock = this.getLock(file)!;;

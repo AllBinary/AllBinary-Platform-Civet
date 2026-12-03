@@ -68,7 +68,7 @@ import { BasicPlatormGeographicMapCellType } from './BasicPlatormGeographicMapCe
 export class BasicPlatormGeographicMapCellTypeFactory extends GeographicMapCellTypeFactory {
 
 
-    private readonly enumerationUtil: EnumerationUtil = EnumerationUtil.getInstance()!;
+    readonly enumerationUtil: EnumerationUtil = EnumerationUtil.getInstance()!;
 
     public readonly BLOCK_CELL_TYPE: BasicPlatormGeographicMapCellType;
 
@@ -76,7 +76,7 @@ export class BasicPlatormGeographicMapCellTypeFactory extends GeographicMapCellT
 
     public readonly LADDER_CELL_TYPE: BasicPlatormGeographicMapCellType;
 
-    private readonly maxTileId: number;
+    readonly maxTileId: number;
 
     public constructor(tileTypeToTileIdsMap: ABHashtable<any, any>, maxTileId: number){
 
@@ -126,7 +126,7 @@ export class BasicPlatormGeographicMapCellTypeFactory extends GeographicMapCellT
 
             this.logUtil!.putF(key, this, commonStrings!.INIT);
 
-            idsWithTypeList= tileTypeToTileIdsMap!.get(key) as BasicArrayList;
+            idsWithTypeList= tileTypeToTileIdsMap!.get(key) as unknown as BasicArrayList;
 
             basicPlatormGeographicMapCellType= new BasicPlatormGeographicMapCellType(idsWithTypeList);
 

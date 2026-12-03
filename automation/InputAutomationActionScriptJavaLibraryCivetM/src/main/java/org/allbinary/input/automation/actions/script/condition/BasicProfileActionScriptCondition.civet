@@ -128,14 +128,36 @@ import { ColorAtActionScriptCondition } from './ColorAtActionScriptCondition.js'
 export class BasicProfileActionScriptCondition extends ProfileActionScriptItem implements ProfileActionScriptConditionInterface {
 
 
-    readonly logUtil: LogUtil = LogUtil.getInstance()!;
+    logUtil: LogUtil = LogUtil.getInstance()!;
 
-    private profileActionProcessorInterfaceVector: BasicArrayList;
+    profileActionProcessorInterfaceVector: BasicArrayList;
 
-    private profileActionConditionInterfaceVector: BasicArrayList;
+    profileActionConditionInterfaceVector: BasicArrayList;
 
-    public constructor(label: string, node: Node){
-        super(label, node);
+    public constructor(...args: any[]) {
+        super(...((function superArguments$(args: any[]): any[] {
+                        if(args.length === 2) {
+                            const label = args[0];
+                            const node = args[1];
+                            return Array.of<any>(label, node);
+                        }
+                        else if(args.length === 1) {
+                            const label = args[0];
+                            return Array.of<any>(label);
+                        }
+
+                        return [];
+                })(args) as any[]));
+        if(args.length === 2) {
+            this.constructor$BasicProfileActionScriptCondition$0(args[0], args[1]);
+        }
+        else if(args.length === 1) {
+            this.constructor$BasicProfileActionScriptCondition$1(args[0]);
+        }
+
+    }
+
+    private constructor$BasicProfileActionScriptCondition$0(label: string, node: Node): void {
 
 
         //For kotlin this is before the body of the constructor.
@@ -180,8 +202,8 @@ export class BasicProfileActionScriptCondition extends ProfileActionScriptItem i
 
         }
 
-    }
 
+    }
 
     //@Throws(Exception.constructor)
 
@@ -216,16 +238,15 @@ export class BasicProfileActionScriptCondition extends ProfileActionScriptItem i
     }
 
 
-    public constructor(label: string){
-        super(label);
+    private constructor$BasicProfileActionScriptCondition$1(label: string): void {
 
 
         //For kotlin this is before the body of the constructor.
 
         this.init();
 
-    }
 
+    }
 
     init(){
         this.setProfileActionProcessorInterfaceVector(new BasicArrayListD());
@@ -243,16 +264,16 @@ export class BasicProfileActionScriptCondition extends ProfileActionScriptItem i
 
     getConditionJPopupMenu(): JMenu{
 
-        let jMenu: JMenu = new JMenu(NEW_CONDITION);;
+        let jMenu: JMenu = new JMenu(BasicProfileActionScriptCondition.NEW_CONDITION);;
 
 
-        let jMenuItemColorAt: JMenuItem = new JMenuItem(NEW_COLOR_AT);;
+        let jMenuItemColorAt: JMenuItem = new JMenuItem(BasicProfileActionScriptCondition.NEW_COLOR_AT);;
 
 
-        let jMenuItemAlways: JMenuItem = new JMenuItem(NEW_ALWAYS);;
+        let jMenuItemAlways: JMenuItem = new JMenuItem(BasicProfileActionScriptCondition.NEW_ALWAYS);;
 
 
-        let jMenuItemTimeInterval: JMenuItem = new JMenuItem(NEW_TIME_INTERVAL);;
+        let jMenuItemTimeInterval: JMenuItem = new JMenuItem(BasicProfileActionScriptCondition.NEW_TIME_INTERVAL);;
 
         jMenuItemColorAt!.addActionListener(this);
 
@@ -277,16 +298,16 @@ export class BasicProfileActionScriptCondition extends ProfileActionScriptItem i
 
     getInputJPopupMenu(): JMenu{
 
-        let jMenu: JMenu = new JMenu(NEW_INPUT);;
+        let jMenu: JMenu = new JMenu(BasicProfileActionScriptCondition.NEW_INPUT);;
 
 
-        let jMenuItemKey: JMenuItem = new JMenuItem(NEW_KEY_INPUT);;
+        let jMenuItemKey: JMenuItem = new JMenuItem(BasicProfileActionScriptCondition.NEW_KEY_INPUT);;
 
 
-        let jMenuItemMouse: JMenuItem = new JMenuItem(NEW_MOUSE_INPUT);;
+        let jMenuItemMouse: JMenuItem = new JMenuItem(BasicProfileActionScriptCondition.NEW_MOUSE_INPUT);;
 
 
-        let jMenuItemJoystick: JMenuItem = new JMenuItem(NEW_JOYSTICK_INPUT);;
+        let jMenuItemJoystick: JMenuItem = new JMenuItem(BasicProfileActionScriptCondition.NEW_JOYSTICK_INPUT);;
 
         jMenuItemKey!.addActionListener(this);
 
@@ -311,10 +332,10 @@ export class BasicProfileActionScriptCondition extends ProfileActionScriptItem i
 
     getOutputJPopupMenu(): JMenu{
 
-        let jMenu: JMenu = new JMenu(NEW_OUTPUT);;
+        let jMenu: JMenu = new JMenu(BasicProfileActionScriptCondition.NEW_OUTPUT);;
 
 
-        let jMenuItemImage: JMenuItem = new JMenuItem(NEW_IMAGE_OUTPUT);;
+        let jMenuItemImage: JMenuItem = new JMenuItem(BasicProfileActionScriptCondition.NEW_IMAGE_OUTPUT);;
 
         jMenuItemImage!.addActionListener(this);
 
@@ -388,7 +409,7 @@ export class BasicProfileActionScriptCondition extends ProfileActionScriptItem i
         for (
             let index: number = 0;index < size; index++) {
 
-            let profileActionConditionInterface: ProfileActionScriptConditionInterface = profileActionConditionInterfaceVector!.get(index) as ProfileActionScriptConditionInterface;;
+            let profileActionConditionInterface: ProfileActionScriptConditionInterface = profileActionConditionInterfaceVector!.get(index) as unknown as ProfileActionScriptConditionInterface;;
 
             node.appendChild(profileActionConditionInterface!.toXmlNode(document));
 
@@ -407,7 +428,7 @@ export class BasicProfileActionScriptCondition extends ProfileActionScriptItem i
         for (
             let index: number = 0;index < size2; index++) {
 
-            let profileActionProcessorInterface: ProfileActionScriptProcessorInterface = profileActionProcessorInterfaceVector!.get(index) as ProfileActionScriptProcessorInterface;;
+            let profileActionProcessorInterface: ProfileActionScriptProcessorInterface = profileActionProcessorInterfaceVector!.get(index) as unknown as ProfileActionScriptProcessorInterface;;
 
             node.appendChild(profileActionProcessorInterface!.toXmlNode(document));
 
@@ -444,11 +465,11 @@ export class BasicProfileActionScriptCondition extends ProfileActionScriptItem i
             super.actionPerformed(actionEvent);
 
 
-            if(actionEvent!.getActionCommand()!.compareTo(DELETE) == 0) {
+            if(actionEvent!.getActionCommand()!.compareTo(BasicProfileActionScriptCondition.DELETE) == 0) {
 
-                if(this.getParent() instanceof ProfileActionScriptNodeInterface) {
+                if(((value: any) => value != null && typeof value.addCondition === 'function')(this.getParent())) {
 
-                    let profileActionScriptNodeInterface: ProfileActionScriptNodeInterface = this.getParent() as ProfileActionScriptNodeInterface;;
+                    let profileActionScriptNodeInterface: ProfileActionScriptNodeInterface = this.getParent() as unknown as ProfileActionScriptNodeInterface;;
 
                     profileActionScriptNodeInterface!.removeCondition(this);
 
@@ -460,7 +481,7 @@ export class BasicProfileActionScriptCondition extends ProfileActionScriptItem i
 
             }
 
-            else  if(actionEvent!.getActionCommand()!.compareTo(NEW_COLOR_AT) == 0) {
+            else  if(actionEvent!.getActionCommand()!.compareTo(BasicProfileActionScriptCondition.NEW_COLOR_AT) == 0) {
                 this.addCondition(new ColorAtActionScriptCondition());
 
                 this.updateTree();
@@ -468,7 +489,7 @@ export class BasicProfileActionScriptCondition extends ProfileActionScriptItem i
 
             }
 
-            else  if(actionEvent!.getActionCommand()!.compareTo(NEW_ALWAYS) == 0) {
+            else  if(actionEvent!.getActionCommand()!.compareTo(BasicProfileActionScriptCondition.NEW_ALWAYS) == 0) {
                 this.addCondition(new AlwaysActionScriptCondition());
 
                 this.updateTree();
@@ -476,7 +497,7 @@ export class BasicProfileActionScriptCondition extends ProfileActionScriptItem i
 
             }
 
-            else  if(actionEvent!.getActionCommand()!.compareTo(NEW_TIME_INTERVAL) == 0) {
+            else  if(actionEvent!.getActionCommand()!.compareTo(BasicProfileActionScriptCondition.NEW_TIME_INTERVAL) == 0) {
                 this.addCondition(new TimeIntervalActionScriptCondition());
 
                 this.updateTree();
@@ -484,7 +505,7 @@ export class BasicProfileActionScriptCondition extends ProfileActionScriptItem i
 
             }
 
-            else  if(actionEvent!.getActionCommand()!.compareTo(NEW_KEY_INPUT) == 0) {
+            else  if(actionEvent!.getActionCommand()!.compareTo(BasicProfileActionScriptCondition.NEW_KEY_INPUT) == 0) {
                 this.addProcessor(new KeyboardActionScriptInput());
 
                 this.updateTree();
@@ -492,7 +513,7 @@ export class BasicProfileActionScriptCondition extends ProfileActionScriptItem i
 
             }
 
-            else  if(actionEvent!.getActionCommand()!.compareTo(NEW_MOUSE_INPUT) == 0) {
+            else  if(actionEvent!.getActionCommand()!.compareTo(BasicProfileActionScriptCondition.NEW_MOUSE_INPUT) == 0) {
                 this.addProcessor(new MouseActionScriptInput());
 
                 this.updateTree();
@@ -500,7 +521,7 @@ export class BasicProfileActionScriptCondition extends ProfileActionScriptItem i
 
             }
 
-            else  if(actionEvent!.getActionCommand()!.compareTo(NEW_IMAGE_OUTPUT) == 0) {
+            else  if(actionEvent!.getActionCommand()!.compareTo(BasicProfileActionScriptCondition.NEW_IMAGE_OUTPUT) == 0) {
                 this.addProcessor(new ImageActionScriptOutput());
 
                 this.updateTree();
@@ -565,7 +586,7 @@ export class BasicProfileActionScriptCondition extends ProfileActionScriptItem i
         for (
             let index: number = 0;index < size; index++) {
 
-            let profileActionScriptConditionInterface: ProfileActionScriptConditionInterface = profileActionConditionInterfaceVector!.get(index) as ProfileActionScriptConditionInterface;;
+            let profileActionScriptConditionInterface: ProfileActionScriptConditionInterface = profileActionConditionInterfaceVector!.get(index) as unknown as ProfileActionScriptConditionInterface;;
 
 
             if(!profileActionScriptConditionInterface!.shouldProcess(frame)) {
@@ -607,7 +628,7 @@ export class BasicProfileActionScriptCondition extends ProfileActionScriptItem i
         for (
             let index: number = 0;index < size; index++) {
 
-            let profileActionScriptProcessorInterface: ProfileActionScriptProcessorInterface = profileActionProcessorInterfaceVector!.get(index) as ProfileActionScriptProcessorInterface;;
+            let profileActionScriptProcessorInterface: ProfileActionScriptProcessorInterface = profileActionProcessorInterfaceVector!.get(index) as unknown as ProfileActionScriptProcessorInterface;;
 
             profileActionScriptProcessorInterface!.process(frame);
 

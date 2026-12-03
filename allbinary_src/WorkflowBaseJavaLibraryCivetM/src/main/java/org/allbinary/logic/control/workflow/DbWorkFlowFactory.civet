@@ -83,7 +83,7 @@ export class DbWorkFlowFactory
     extends Object {
 
 
-    private static readonly instance: DbWorkFlowFactory = new DbWorkFlowFactory();
+    static readonly instance: DbWorkFlowFactory = new DbWorkFlowFactory();
     static getInstance(...args: any[]): any {
 
 
@@ -139,7 +139,7 @@ export class DbWorkFlowFactory
 
 
             //if statement needs to be on the same line and ternary does not work the same way.
-            return new WorkFlowWrapper(anyType) as WorkFlowInterface;
+            return new WorkFlowWrapper(anyType) as unknown as WorkFlowInterface;
 
         }
         catch (caught: any) {

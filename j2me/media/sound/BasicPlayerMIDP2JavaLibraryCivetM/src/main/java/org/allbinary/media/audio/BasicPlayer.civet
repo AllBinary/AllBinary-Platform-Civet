@@ -32,6 +32,7 @@ import { Player, PlayerI } from '../../../../javax/microedition/media/Player.js'
 
 import { PlayerListenerI } from '../../../../javax/microedition/media/PlayerListener.js';
 const PlayerListener = PlayerListenerI;
+type PlayerListener = import('../../../../javax/microedition/media/PlayerListener.js').PlayerListener;
 //not GWT import const PlayerListener
 
 import { TimeBase } from '../../../../javax/microedition/media/TimeBase.js';
@@ -83,7 +84,7 @@ export class BasicPlayer
 
     readonly listenersList: BasicArrayList = new BasicArrayListD();
 
-    private timeBase: TimeBase;
+    timeBase: TimeBase;
 
     stateP: number= 0;
 

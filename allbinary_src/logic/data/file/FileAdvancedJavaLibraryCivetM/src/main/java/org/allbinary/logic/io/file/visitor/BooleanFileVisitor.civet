@@ -65,7 +65,7 @@ export class BooleanFileVisitor
 
     readonly commonStrings: CommonStrings = CommonStrings.getInstance()!;
 
-    private filterStringBasicArrayList: BasicArrayList;
+    filterStringBasicArrayList: BasicArrayList;
 
     public constructor(filterStringBasicArrayList: BasicArrayList){
 
@@ -96,7 +96,7 @@ export class BooleanFileVisitor
 
 
         //if statement needs to be on the same line and ternary does not work the same way.
-        return this.visit(anyType as AbFile);
+        return this.visit(anyType as unknown as AbFile);
 
     }
 

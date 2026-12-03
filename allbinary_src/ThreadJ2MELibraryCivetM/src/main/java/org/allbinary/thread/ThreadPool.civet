@@ -89,7 +89,7 @@ export class ThreadPool
     extends Object {
 
 
-    private static readonly ROOT_NAME: string = "-PooledThread-";
+    static readonly ROOT_NAME: string = "-PooledThread-";
 
     public static readonly NORMAL_PRIORITY: number = Thread.NORM_PRIORITY;
 
@@ -103,17 +103,17 @@ export class ThreadPool
 
     readonly threadObjectUtil: ThreadObjectUtil = ThreadObjectUtil.getInstance()!;
 
-    private readonly poolName: string;
+    readonly poolName: string;
 
-    private readonly priority: number;
+    readonly priority: number;
 
-    private isAlive: boolean = false;
+    isAlive: boolean = false;
 
-    private taskQueue: BasicArrayList = BasicArrayListUtil.getInstance()!.getImmutableInstance()!;
+    taskQueue: BasicArrayList = BasicArrayListUtil.getInstance()!.getImmutableInstance()!;
 
-    private threadID: number= 0;
+    threadID: number= 0;
 
-    private numThreads: number;
+    numThreads: number;
 
     runningTask: boolean= false;
 
@@ -204,7 +204,7 @@ export class ThreadPool
 
             for (
                 let index: number = 0;index < size; index++) {
-                runnable= this.taskQueue!.get(index) as PriorityRunnable;
+                runnable= this.taskQueue!.get(index) as unknown as PriorityRunnable;
 
 
                 if(runnable.getPriority() > task.getPriority()) {
@@ -303,7 +303,7 @@ export class ThreadPool
         }
 
 
-        let runnable: Runnable = this.taskQueue!.removeAt(0) as Runnable;;
+        let runnable: Runnable = this.taskQueue!.removeAt(0) as unknown as Runnable;;
 
 
 

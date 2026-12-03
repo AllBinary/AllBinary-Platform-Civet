@@ -61,7 +61,7 @@ export class AbCryptUtil
     extends Object {
 
 
-    private static readonly instance: AbCryptUtil = new AbCryptUtil();
+    static readonly instance: AbCryptUtil = new AbCryptUtil();
 
     public static getInstance(): AbCryptUtil{
 
@@ -73,7 +73,7 @@ export class AbCryptUtil
     }
 
 
-    private readonly streamUtil: StreamUtil = StreamUtil.getInstance()!;
+    readonly streamUtil: StreamUtil = StreamUtil.getInstance()!;
 
     private constructor(){
 
@@ -90,7 +90,7 @@ export class AbCryptUtil
 
 
         try {
-            outputStream= this.streamUtil!.get(inputStream, new ByteArrayOutputStream(), new Array(16384).fill(0)) as ByteArrayOutputStream;
+            outputStream= this.streamUtil!.get(inputStream, new ByteArrayOutputStream(), new Array(16384).fill(0)) as unknown as ByteArrayOutputStream;
 
 
             let abCrypt: AbCrypt = new AbCrypt(KeySpecFactory.getInstance()!.DESEDE);;

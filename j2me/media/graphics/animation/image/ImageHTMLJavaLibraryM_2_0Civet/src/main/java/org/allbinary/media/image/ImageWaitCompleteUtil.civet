@@ -79,9 +79,9 @@ export class ImageWaitCompleteUtil extends ImageCompleteUtil {
 
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
 
-    private readonly timeDelayHelper: TimeDelayHelper = new TimeDelayHelper(18000);
+    readonly timeDelayHelper: TimeDelayHelper = new TimeDelayHelper(18000);
 
-    private readonly allTimeDelayHelper: TimeDelayHelper = new TimeDelayHelper(120000);
+    readonly allTimeDelayHelper: TimeDelayHelper = new TimeDelayHelper(120000);
 
     public constructor(){
 
@@ -119,10 +119,10 @@ export class ImageWaitCompleteUtil extends ImageCompleteUtil {
 
     waitForATime(image: Image, name: string, timeDelayHelper: TimeDelayHelper){
 
-        let playnImage: PlaynImage = image as PlaynImage;;
+        let playnImage: PlaynImage = image as unknown as PlaynImage;;
 
 
-        let playnCoreImage: CoreImage = playnImage!.getImage() as CoreImage;;
+        let playnCoreImage: CoreImage = playnImage!.getImage() as unknown as CoreImage;;
 
 
         while(!playnCoreImage!.isReady() || playnCoreImage!.width() + playnCoreImage!.height() <= 0) {
@@ -170,7 +170,7 @@ export class ImageWaitCompleteUtil extends ImageCompleteUtil {
 
         for (
             let index: number = 0;index < size; index++) {
-            this.waitForATime(hashtable.get(objectArray[index]!) as Image, objectArray[index]! as string, this.allTimeDelayHelper);
+            this.waitForATime(hashtable.get(objectArray[index]!) as unknown as Image, objectArray[index]! as string, this.allTimeDelayHelper);
 
         }
 

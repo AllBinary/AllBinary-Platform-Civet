@@ -79,7 +79,7 @@ export class Basket
     implements BasketInterface, Serializable {
 
 
-    private items: HashMap<any, any> = StdUtil.getInstance()!.createHashMap()!;
+    items: HashMap<any, any> = StdUtil.getInstance()!.createHashMap()!;
 
     public constructor(){
 
@@ -173,7 +173,7 @@ export class Basket
 
                 weightFloat= new number(new InventoryEntity().getWeight(product));
 
-                weightFloat= new number(getNumberOf(product)! * weightFloat!);
+                weightFloat= new number(this.getNumberOf(product)! * weightFloat!);
 
                 totalWeight!.add(weightFloat!.toString());
 
@@ -255,7 +255,7 @@ export class Basket
             let inventoryEntityFactory: InventoryEntityFactory = InventoryEntityFactory.getInstance()!;;
 
 
-            let inventoryEntity: InventoryEntity = inventoryEntityFactory!.getInventoryEntityInstance() as InventoryEntity;;
+            let inventoryEntity: InventoryEntity = inventoryEntityFactory!.getInventoryEntityInstance() as unknown as InventoryEntity;;
 
 
             let itemArray: any[] = items.toArray()!;;
@@ -278,7 +278,7 @@ export class Basket
 
                 let productTotal: Money = itemInterface!.getPrice()!;;
 
-                productTotal!.multiply(getNumberOf(product)!.intValue());
+                productTotal!.multiply(this.getNumberOf(product)!.intValue());
 
                 subTotal!.add(productTotal!.toString());
 

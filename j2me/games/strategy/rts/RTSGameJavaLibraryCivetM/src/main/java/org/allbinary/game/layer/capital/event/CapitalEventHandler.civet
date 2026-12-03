@@ -65,9 +65,9 @@ export class CapitalEventHandler extends BasicEventHandler {
 
     process(eventObject: AllBinaryEventObject, eventListenerInterface: EventListenerInterface){
 
-        let capitalEventListenerInterface: CapitalEventListenerInterface = (eventListenerInterface as CapitalEventListenerInterface);;
+        let capitalEventListenerInterface: CapitalEventListenerInterface = (eventListenerInterface as unknown as CapitalEventListenerInterface);;
 
-        capitalEventListenerInterface!.onCapitalChangeEvent(eventObject as CapitalEvent);
+        capitalEventListenerInterface!.onCapitalChangeEvent(eventObject as unknown as CapitalEvent);
 
     }
 

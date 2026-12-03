@@ -98,17 +98,17 @@ export class TableTag extends PropertiesTag {
 
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
 
-    private enabled: string;
+    enabled: string;
 
-    private tagHelperFactoryInterface: TagHelperFactoryInterface;
+    tagHelperFactoryInterface: TagHelperFactoryInterface;
 
-    private tagRequestHelperFactoryInterface: TagHelperFactoryInterface;
+    tagRequestHelperFactoryInterface: TagHelperFactoryInterface;
 
-    private requestObject: any;
+    requestObject: any;
 
-    private current: Integer;
+    current: Integer;
 
-    private total: Integer;
+    total: Integer;
 
     public constructor(){
 
@@ -486,7 +486,7 @@ export class TableTag extends PropertiesTag {
             let helperClass: Function = this.requestObject!.constructor!;;
 
 
-            let method: Method = helperClass!.getMethod(commonStrings!.delete, 
+            let method: Method = helperClass!.getMethod(this.commonStrings!.delete, 
                 null)!;;
 
 
@@ -583,7 +583,7 @@ export class TableTag extends PropertiesTag {
         try { 
             if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.JSPTAG)) {
 
-                let request: HttpServletRequest = this.pageContext!.getRequest() as HttpServletRequest;;
+                let request: HttpServletRequest = this.pageContext!.getRequest() as unknown as HttpServletRequest;;
 
 
                 let stringBuffer: StringMaker = new StringMaker();;
@@ -628,7 +628,7 @@ export class TableTag extends PropertiesTag {
 
 
             if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.JSPTAG)) {
-                this.logUtil!.putF("TableTag this.getCommand(): " + this.getCommand(), this, tagStrings!.DO_START_TAG);
+                this.logUtil!.putF("TableTag this.getCommand(): " + this.getCommand(), this, this.tagStrings!.DO_START_TAG);
 
 
             }
@@ -640,7 +640,7 @@ export class TableTag extends PropertiesTag {
                     null
                 ) {
 
-                    if(this.getCommand()!.compareTo(this.commonStrings!.INSERT) == 0 || this.getCommand()!.compareTo(SqlStrings.getInstance()!.INSERT_INTO) == 0 || this.getCommand()!.compareTo(commonStrings!.DELETE) == 0 || this.getCommand()!.compareTo(commonStrings!.UPDATE) == 0 || this.getCommand()!.compareTo(SqlStrings.getInstance()!.UPDATE) == 0) {
+                    if(this.getCommand()!.compareTo(this.commonStrings!.INSERT) == 0 || this.getCommand()!.compareTo(SqlStrings.getInstance()!.INSERT_INTO) == 0 || this.getCommand()!.compareTo(this.commonStrings!.DELETE) == 0 || this.getCommand()!.compareTo(this.commonStrings!.UPDATE) == 0 || this.getCommand()!.compareTo(SqlStrings.getInstance()!.UPDATE) == 0) {
                         this.requestObject= this.getTagRequestHelperFactoryInterface()!.getInstance(this.getPropertiesHashMap(), pageContext);
 
 
@@ -653,13 +653,13 @@ export class TableTag extends PropertiesTag {
 
                     }
 
-                    else  if(this.getCommand()!.compareTo(commonStrings!.DELETE) == 0) {
+                    else  if(this.getCommand()!.compareTo(this.commonStrings!.DELETE) == 0) {
                         this.delete();
 
 
                     }
 
-                    else  if(this.getCommand()!.compareTo(commonStrings!.UPDATE) == 0 || this.getCommand()!.compareTo(SqlStrings.getInstance()!.UPDATE) == 0) {
+                    else  if(this.getCommand()!.compareTo(this.commonStrings!.UPDATE) == 0 || this.getCommand()!.compareTo(SqlStrings.getInstance()!.UPDATE) == 0) {
                         this.update();
 
 
@@ -710,7 +710,7 @@ export class TableTag extends PropertiesTag {
 
                     }
 
-                    else  if(this.getCommand()!.compareTo(commonStrings!.DROP) == 0) {
+                    else  if(this.getCommand()!.compareTo(this.commonStrings!.DROP) == 0) {
 
                         let output: string = this.drop()!;;
 
@@ -730,7 +730,7 @@ export class TableTag extends PropertiesTag {
 
                     }
 
-                    else  if(this.getCommand()!.compareTo(commonStrings!.CREATE) == 0) {
+                    else  if(this.getCommand()!.compareTo(this.commonStrings!.CREATE) == 0) {
 
                         let output: string = this.create()!;;
 
@@ -750,7 +750,7 @@ export class TableTag extends PropertiesTag {
 
                     }
 
-                    else  if(this.getCommand()!.compareTo(commonStrings!.INSERT) == 0) {
+                    else  if(this.getCommand()!.compareTo(this.commonStrings!.INSERT) == 0) {
 
                         let output: string = this.insert()!;;
 
@@ -764,7 +764,7 @@ export class TableTag extends PropertiesTag {
 
                     }
 
-                    else  if(this.getCommand()!.compareTo(commonStrings!.DELETE) == 0) {
+                    else  if(this.getCommand()!.compareTo(this.commonStrings!.DELETE) == 0) {
 
                         let output: string = this.delete()!;;
 
@@ -778,7 +778,7 @@ export class TableTag extends PropertiesTag {
 
                     }
 
-                    else  if(this.getCommand()!.compareTo(commonStrings!.UPDATE) == 0) {
+                    else  if(this.getCommand()!.compareTo(this.commonStrings!.UPDATE) == 0) {
 
                         let output: string = this.update()!;;
 

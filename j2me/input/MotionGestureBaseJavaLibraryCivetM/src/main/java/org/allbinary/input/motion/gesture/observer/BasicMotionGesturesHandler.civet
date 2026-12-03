@@ -56,7 +56,7 @@ import { MotionGestureEvent } from './MotionGestureEvent.js';
 export class BasicMotionGesturesHandler extends BasicEventHandler {
 
 
-    private static readonly SINGLETON: BasicMotionGesturesHandler = new BasicMotionGesturesHandler();
+    static readonly SINGLETON: BasicMotionGesturesHandler = new BasicMotionGesturesHandler();
 
     public static getInstance(): BasicMotionGesturesHandler{
 
@@ -68,7 +68,7 @@ export class BasicMotionGesturesHandler extends BasicEventHandler {
     }
 
 
-    protected constructor(){
+    public constructor(){
 
         super();
     }
@@ -78,9 +78,9 @@ export class BasicMotionGesturesHandler extends BasicEventHandler {
 
     process(eventObject: AllBinaryEventObject, eventListenerInterface: EventListenerInterface){
 
-        let baseMotionGestureEventListener: BaseMotionGestureEventListener = eventListenerInterface as BaseMotionGestureEventListener;;
+        let baseMotionGestureEventListener: BaseMotionGestureEventListener = eventListenerInterface as unknown as BaseMotionGestureEventListener;;
 
-        baseMotionGestureEventListener!.onMotionGestureEvent(eventObject as MotionGestureEvent);
+        baseMotionGestureEventListener!.onMotionGestureEvent(eventObject as unknown as MotionGestureEvent);
 
     }
 

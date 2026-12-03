@@ -89,7 +89,7 @@ export class ImageModifierUtil
     extends Object {
 
 
-    private static readonly instance: ImageModifierUtil = new ImageModifierUtil();
+    static readonly instance: ImageModifierUtil = new ImageModifierUtil();
 
     public static getInstanceOrCreate(): ImageModifierUtil{
 
@@ -103,9 +103,9 @@ export class ImageModifierUtil
 
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
 
-    private readonly imageCopyUtil: ImageCopyUtil = ImageCopyUtil.getInstance()!;
+    readonly imageCopyUtil: ImageCopyUtil = ImageCopyUtil.getInstance()!;
 
-    private readonly features: Features = Features.getInstance()!;
+    readonly features: Features = Features.getInstance()!;
 
     public setBasicColorP(basicColor: BasicColor){
     }
@@ -118,18 +118,18 @@ export class ImageModifierUtil
 
         if(image.isMutable()) {
 
-            let swtImage: SwtMutableImage = image as SwtMutableImage;;
+            let swtImage: SwtMutableImage = image as unknown as SwtMutableImage;;
 
-            newBufferedImage= swtImage!.getImage() as org.eclipse.swt.graphics.Image;
+            newBufferedImage= swtImage!.getImage() as unknown as org.eclipse.swt.graphics.Image;
 
 
         }
 
         else {
 
-            let swtImage: SwtImmutableImage = image as SwtImmutableImage;;
+            let swtImage: SwtImmutableImage = image as unknown as SwtImmutableImage;;
 
-            newBufferedImage= swtImage!.getImage() as org.eclipse.swt.graphics.Image;
+            newBufferedImage= swtImage!.getImage() as unknown as org.eclipse.swt.graphics.Image;
 
 
         }
@@ -241,18 +241,18 @@ export class ImageModifierUtil
 
         if(image.isMutable()) {
 
-            let swtImage: SwtMutableImage = image as SwtMutableImage;;
+            let swtImage: SwtMutableImage = image as unknown as SwtMutableImage;;
 
-            newBufferedImage= swtImage!.getImage() as org.eclipse.swt.graphics.Image;
+            newBufferedImage= swtImage!.getImage() as unknown as org.eclipse.swt.graphics.Image;
 
 
         }
 
         else {
 
-            let swtImage: SwtImmutableImage = image as SwtImmutableImage;;
+            let swtImage: SwtImmutableImage = image as unknown as SwtImmutableImage;;
 
-            newBufferedImage= swtImage!.getImage() as org.eclipse.swt.graphics.Image;
+            newBufferedImage= swtImage!.getImage() as unknown as org.eclipse.swt.graphics.Image;
 
 
         }
@@ -357,18 +357,18 @@ export class ImageModifierUtil
 
         if(image.isMutable()) {
 
-            let swtImage: SwtMutableImage = image as SwtMutableImage;;
+            let swtImage: SwtMutableImage = image as unknown as SwtMutableImage;;
 
-            newBufferedImage= swtImage!.getImage() as org.eclipse.swt.graphics.Image;
+            newBufferedImage= swtImage!.getImage() as unknown as org.eclipse.swt.graphics.Image;
 
 
         }
 
         else {
 
-            let swtImage: SwtImmutableImage = image as SwtImmutableImage;;
+            let swtImage: SwtImmutableImage = image as unknown as SwtImmutableImage;;
 
-            newBufferedImage= swtImage!.getImage() as org.eclipse.swt.graphics.Image;
+            newBufferedImage= swtImage!.getImage() as unknown as org.eclipse.swt.graphics.Image;
 
 
         }

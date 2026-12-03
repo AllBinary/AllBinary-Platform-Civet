@@ -69,7 +69,7 @@ export class AbEmail
     implements EmailInterface {
 
 
-    private email: Email;
+    email: Email;
 
     public constructor(server: string, from: string, to: string, subject: string, textBody: string, htmlAttachment: string, contentBase: string){
 
@@ -151,7 +151,7 @@ export class AbEmail
 
 
         //if statement needs to be on the same line and ternary does not work the same way.
-        return this.email as Email;
+        return this.email as unknown as Email;
 
     }
 

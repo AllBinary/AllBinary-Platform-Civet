@@ -122,9 +122,9 @@ import { InputFactory } from './InputFactory.js';
 export class InputPersistance extends BasicPersitance {
 
 
-    private readonly tsUtil: TsUtil = TsUtil.getInstance()!;
+    readonly tsUtil: TsUtil = TsUtil.getInstance()!;
 
-    private readonly hashtableUtil: HashtableUtil = HashtableUtil.getInstance()!;
+    readonly hashtableUtil: HashtableUtil = HashtableUtil.getInstance()!;
 
     public constructor(name: string){
         super(name);
@@ -372,9 +372,9 @@ export class InputPersistance extends BasicPersitance {
 
             for (
                 let index: number = 0;index < size; index++) {
-                gameActionInput= inputObjectArray[index]! as Input;
+                gameActionInput= inputObjectArray[index]! as unknown as Input;
 
-                list= hashtable.get(inputObjectArray[index]!) as BasicArrayList;
+                list= hashtable.get(inputObjectArray[index]!) as unknown as BasicArrayList;
 
 
 
@@ -389,7 +389,7 @@ export class InputPersistance extends BasicPersitance {
 
                     outputStream!.writeUTF(commonSeps!.EQUALS);
 
-                    input= list.objectArray[index2]! as Input;
+                    input= list.objectArray[index2]! as unknown as Input;
 
 
                     let inputIdAsString: string = smallIntegerSingletonFactory!.getAt(input.getId())!.toString()!;;

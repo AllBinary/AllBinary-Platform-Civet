@@ -73,43 +73,43 @@ export class CategoryPropertiesFactory
     implements CategoryPropertiesFactoryInterface {
 
 
-    readonly logUtil: LogUtil = LogUtil.getInstance()!;
+    logUtil: LogUtil = LogUtil.getInstance()!;
 
-    private categoryPropertiesInterface: CategoryPropertiesInterface;
+    categoryPropertiesInterface: CategoryPropertiesInterface;
 
     public constructor(...args: any[]) {
         super();if(args.length === 1 && typeof args[0] === 'string') {
 
-            this.constructor$0(args[0]);
+            this.constructor$CategoryPropertiesFactory$0(args[0]);
 
         }
         else if(args.length === 1 && args[0] instanceof Node) {
 
-            this.constructor$1(args[0]);
+            this.constructor$CategoryPropertiesFactory$1(args[0]);
 
         }
         else if(args.length === 1) {
 
-            this.constructor$2(args[0]);
+            this.constructor$CategoryPropertiesFactory$2(args[0]);
 
         }
 
     }
 
-    private constructor$0(name: string): void {
-        this.categoryPropertiesInterface= new CategoryProperties(name) as CategoryPropertiesInterface;
+    private constructor$CategoryPropertiesFactory$0(name: string): void {
+        this.categoryPropertiesInterface= new CategoryProperties(name) as unknown as CategoryPropertiesInterface;
 
 
     }
 
-    private constructor$1(node: Node): void {
-        this.categoryPropertiesInterface= new CategoryProperties(node) as CategoryPropertiesInterface;
+    private constructor$CategoryPropertiesFactory$1(node: Node): void {
+        this.categoryPropertiesInterface= new CategoryProperties(node) as unknown as CategoryPropertiesInterface;
 
 
     }
 
-    private constructor$2(categoryPropertiesHashMap: HashMap<any, any>): void {
-        this.categoryPropertiesInterface= new CategoryProperties(categoryPropertiesHashMap) as CategoryPropertiesInterface;
+    private constructor$CategoryPropertiesFactory$2(categoryPropertiesHashMap: HashMap<any, any>): void {
+        this.categoryPropertiesInterface= new CategoryProperties(categoryPropertiesHashMap) as unknown as CategoryPropertiesInterface;
 
 
     }
@@ -120,7 +120,7 @@ export class CategoryPropertiesFactory
 
 
             //if statement needs to be on the same line and ternary does not work the same way.
-            return this.categoryPropertiesInterface as CategoryPropertiesInterface;
+            return this.categoryPropertiesInterface as unknown as CategoryPropertiesInterface;
 
         }
         catch (caught: any) {

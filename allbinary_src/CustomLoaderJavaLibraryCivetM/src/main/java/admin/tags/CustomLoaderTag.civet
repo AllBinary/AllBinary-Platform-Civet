@@ -87,11 +87,11 @@ export class CustomLoaderTag extends CustomTagSupport {
 
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
 
-    private command: string;
+    command: string;
 
-    private webappPath: string;
+    webappPath: string;
 
-    private propertiesHashMap: HashMap<any, any>;
+    propertiesHashMap: HashMap<any, any>;
 
     public constructor(){
 
@@ -173,7 +173,7 @@ export class CustomLoaderTag extends CustomTagSupport {
 
         try { 
             if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.JSPTAG)) {
-                this.logUtil!.putF(this.commonStrings!.START, this, tagStrings!.DO_START_TAG);
+                this.logUtil!.putF(this.commonStrings!.START, this, this.tagStrings!.DO_START_TAG);
 
 
             }

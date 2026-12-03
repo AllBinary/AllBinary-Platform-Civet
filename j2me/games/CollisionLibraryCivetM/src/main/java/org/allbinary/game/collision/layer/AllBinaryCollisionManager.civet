@@ -58,7 +58,7 @@ export class AllBinaryCollisionManager
     extends Object {
 
 
-    private static allBinaryCollisionManager: AllBinaryCollisionManager = new AllBinaryCollisionManager();
+    static allBinaryCollisionManager: AllBinaryCollisionManager = new AllBinaryCollisionManager();
 
     public static getInstance(): AllBinaryCollisionManager{
 
@@ -89,7 +89,7 @@ export class AllBinaryCollisionManager
         for (
             let index: number = startIndex + 1;index < size; index++) {
 
-            let collidableInterfaceCompositeInterface2: CollidableInterfaceCompositeInterface = layerManager!.getLayerAt(index) as CollidableInterfaceCompositeInterface;;
+            let collidableInterfaceCompositeInterface2: CollidableInterfaceCompositeInterface = layerManager!.getLayerAt(index) as unknown as CollidableInterfaceCompositeInterface;;
 
             this.collide(layerManager, collidableInterfaceCompositeInterface, collidableInterfaceCompositeInterface2);
 
@@ -108,12 +108,12 @@ export class AllBinaryCollisionManager
         let collidableBase: CollidableBaseBehavior = collidableInterfaceCompositeInterface!.getCollidableInferface()!;;
 
 
-        if(collidableBase2!.isCollidable(collidableInterfaceCompositeInterface as CollidableCompositeLayer)) {
+        if(collidableBase2!.isCollidable(collidableInterfaceCompositeInterface as unknown as CollidableCompositeLayer)) {
 
-            if(collidableBase!.isCollisionInterface(collidableInterfaceCompositeInterface as CollidableCompositeLayer, collidableInterfaceCompositeInterface2)) {
-                collidableBase!.collideInterface(collidableInterfaceCompositeInterface as CollidableCompositeLayer, collidableInterfaceCompositeInterface2);
+            if(collidableBase!.isCollisionInterface(collidableInterfaceCompositeInterface as unknown as CollidableCompositeLayer, collidableInterfaceCompositeInterface2)) {
+                collidableBase!.collideInterface(collidableInterfaceCompositeInterface as unknown as CollidableCompositeLayer, collidableInterfaceCompositeInterface2);
 
-                collidableBase2!.collideInterface(collidableInterfaceCompositeInterface as CollidableCompositeLayer, collidableInterfaceCompositeInterface);
+                collidableBase2!.collideInterface(collidableInterfaceCompositeInterface as unknown as CollidableCompositeLayer, collidableInterfaceCompositeInterface);
 
 
             }

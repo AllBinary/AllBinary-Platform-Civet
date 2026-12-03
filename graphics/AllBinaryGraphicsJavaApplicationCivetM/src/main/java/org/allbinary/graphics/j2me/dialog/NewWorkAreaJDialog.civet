@@ -108,18 +108,18 @@ export class NewWorkAreaJDialog extends JDialog {
     }
 
 
-    private parent: MyFrame;
+    parent: MyFrame;
 
-    private dimension: Dimension;
+    dimension: Dimension;
 
-    private xSizeJTextField: JTextField;
+    xSizeJTextField: JTextField;
 
-    private ySizeJTextField: JTextField;
+    ySizeJTextField: JTextField;
 
-    private nameJTextField: JTextField;
+    nameJTextField: JTextField;
 
     public constructor(parent: MyFrame, modal: boolean, dimension: Dimension, newName: string){
-        super(parent as Frame, modal);
+        super(parent as unknown as Frame, modal);
 
 
         //For kotlin this is before the body of the constructor.
@@ -141,25 +141,25 @@ export class NewWorkAreaJDialog extends JDialog {
 
             let submitButton: JButton = new JButton("Ok");;
 
-            submitButton!.addActionListener(new class extends ActionListener {
+            submitButton!.addActionListener(((outer$NewWorkAreaJDialog: NewWorkAreaJDialog) => new class extends ActionListener {
 
-                    public actionPerformed(evt: ActionEvent){
+                        public actionPerformed(evt: ActionEvent){
 
-                        try {
-                            disposeNewDialog();
-
-                        }
-                        catch (caught: any) {
-                            {
-                                const e = caught;
-
+                            try {
+                                outer$NewWorkAreaJDialog.disposeNewDialog();
 
                             }
+                            catch (caught: any) {
+                                {
+                                    const e = caught;
+
+
+                                }
+                            }
+
                         }
 
-                    }
-
-                }());
+                    }())(this));
 
             this.setSize(150, 100);
 
@@ -227,7 +227,7 @@ export class NewWorkAreaJDialog extends JDialog {
 
             workAreaJPanel!.setLayout(new GridLayout(1, 1));
 
-            this.parent.add(workAreaJPanel as WorkAreaJPanelInterface);
+            this.parent.add(workAreaJPanel as unknown as WorkAreaJPanelInterface);
 
             this.dispose();
 
@@ -249,14 +249,14 @@ export class NewWorkAreaJDialog extends JDialog {
 
 
     initComponents(){
-        addWindowListener(new class extends WindowAdapter {
+        addWindowListener(((outer$NewWorkAreaJDialog: NewWorkAreaJDialog) => new class extends WindowAdapter {
 
-                public windowClosing(evt: WindowEvent){
-                    closeDialog(evt);
+                    public windowClosing(evt: WindowEvent){
+                        outer$NewWorkAreaJDialog.closeDialog(evt);
 
-                }
+                    }
 
-            }());
+                }())(this));
 
         pack();
 

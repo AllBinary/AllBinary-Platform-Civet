@@ -54,7 +54,7 @@ export class GameKeyMappingFactory
     extends Object {
 
 
-    private static instance: any = NullUtil.getInstance()!.NULL_OBJECT;
+    static instance: any = NullUtil.getInstance()!.NULL_OBJECT;
 
     public static getInstance(): GameKeyMappingFactory{
 
@@ -68,12 +68,12 @@ export class GameKeyMappingFactory
 
 
         //if statement needs to be on the same line and ternary does not work the same way.
-        return GameKeyMappingFactory.instance as GameKeyMappingFactory;
+        return GameKeyMappingFactory.instance as unknown as GameKeyMappingFactory;
 
     }
 
 
-    private intKeyToGameKey: GameKey[] = new Array(InputFactory.getInstance()!.MAX);
+    intKeyToGameKey: GameKey[] = new Array(InputFactory.getInstance()!.MAX);
 
     private constructor(){
 

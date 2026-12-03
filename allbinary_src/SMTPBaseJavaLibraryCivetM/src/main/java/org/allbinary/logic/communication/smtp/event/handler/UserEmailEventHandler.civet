@@ -70,11 +70,11 @@ export class UserEmailEventHandler
     extends Object {
 
 
-    private emailVector: BasicArrayList;
+    emailVector: BasicArrayList;
 
-    private emailInfo: EmailInfo;
+    emailInfo: EmailInfo;
 
-    private userEmailEventNameData: UserEmailEventNameData;
+    userEmailEventNameData: UserEmailEventNameData;
 
     public constructor(){
 
@@ -121,7 +121,7 @@ export class UserEmailEventHandler
         for (
             let index: number = 0;index < size; index++) {
 
-            let userEmailEventListenerInterface: UserEmailEventListenerInterface = vector.get(index) as UserEmailEventListenerInterface;;
+            let userEmailEventListenerInterface: UserEmailEventListenerInterface = vector.get(index) as unknown as UserEmailEventListenerInterface;;
 
             this.addListener(userEmailEventListenerInterface);
 
@@ -161,7 +161,7 @@ export class UserEmailEventHandler
         for (
             let index: number = 0;index < size; index++) {
 
-            let emailEventListenerInterface: UserEmailEventListenerInterface = this.emailVector!.get(index) as UserEmailEventListenerInterface;;
+            let emailEventListenerInterface: UserEmailEventListenerInterface = this.emailVector!.get(index) as unknown as UserEmailEventListenerInterface;;
 
             emailEventListenerInterface!.onEmailSendRequest(emailEvent);
 

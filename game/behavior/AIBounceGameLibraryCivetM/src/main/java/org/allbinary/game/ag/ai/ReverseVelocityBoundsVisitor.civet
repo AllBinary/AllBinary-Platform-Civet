@@ -65,7 +65,7 @@ export class ReverseVelocityBoundsVisitor
 
     velocityInterface: VelocityInterface;
 
-    private layerInterface: LayerInterface;
+    layerInterface: LayerInterface;
 
     public constructor(layerInterface: LayerInterface){
 
@@ -73,9 +73,9 @@ export class ReverseVelocityBoundsVisitor
         this.layerInterface= layerInterface;
 
 
-        let velocityInterfaceCompositeInterface: VelocityInterfaceCompositeInterface = layerInterface as VelocityInterfaceCompositeInterface;;
+        let velocityInterfaceCompositeInterface: VelocityInterfaceCompositeInterface = layerInterface as unknown as VelocityInterfaceCompositeInterface;;
 
-        this.velocityInterface= velocityInterfaceCompositeInterface!.getVelocityProperties() as VelocityInterface;
+        this.velocityInterface= velocityInterfaceCompositeInterface!.getVelocityProperties() as unknown as VelocityInterface;
 
     }
 

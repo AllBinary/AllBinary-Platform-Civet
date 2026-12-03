@@ -90,38 +90,67 @@ import { LogConfigTypes } from '../../../../../../../../org/allbinary/logic/comm
 export class NoTemplateTransformInfoObjectConfig extends TransformInfoObjectConfig {
 
 
-    readonly logUtil: LogUtil = LogUtil.getInstance()!;
+    logUtil: LogUtil = LogUtil.getInstance()!;
 
-    public constructor(transformInfoInterface: Object){
-        super(transformInfoInterface);
+    public constructor(...args: any[]) {
+        super(...((function superArguments$(args: any[]): any[] {
+                        if(args.length === 1) {
+                            const transformInfoInterface = args[0];
+                            return Array.of<any>(transformInfoInterface);
+                        }
+                        else if(args.length === 2) {
+                            const transformInfoInterface = args[0];
+                            const document = args[1];
+                            return Array.of<any>(transformInfoInterface, document);
+                        }
+                        else if(args.length === 3) {
+                            const transformInfoInterface = args[0];
+                            const name = args[1];
+                            const type = args[2];
+                            return Array.of<any>(transformInfoInterface, name, type);
+                        }
+
+                        return [];
+                })(args) as any[]));
+        if(args.length === 1) {
+            this.constructor$NoTemplateTransformInfoObjectConfig$0(args[0]);
+        }
+        else if(args.length === 2) {
+            this.constructor$NoTemplateTransformInfoObjectConfig$1(args[0], args[1]);
+        }
+        else if(args.length === 3) {
+            this.constructor$NoTemplateTransformInfoObjectConfig$2(args[0], args[1], args[2]);
+        }
+
+    }
+
+    private constructor$NoTemplateTransformInfoObjectConfig$0(transformInfoInterface: Object): void {
 
 
         //For kotlin this is before the body of the constructor.
 
+
     }
 
-
-    public constructor(transformInfoInterface: Object, document: Object){
-        super(transformInfoInterface, document);
+    private constructor$NoTemplateTransformInfoObjectConfig$1(transformInfoInterface: Object, document: Object): void {
 
 
         //For kotlin this is before the body of the constructor.
 
         this.setDocument(this.generate(this.toXmlDoc()));
 
+
     }
 
-
-    public constructor(transformInfoInterface: Object, name: string, type: string){
-        super(transformInfoInterface, name, type);
+    private constructor$NoTemplateTransformInfoObjectConfig$2(transformInfoInterface: Object, name: string, type: string): void {
 
 
         //For kotlin this is before the body of the constructor.
 
         this.setDocument(this.generate(this.toXmlDoc()));
 
-    }
 
+    }
 
     //@Throws(Exception.constructor)
 

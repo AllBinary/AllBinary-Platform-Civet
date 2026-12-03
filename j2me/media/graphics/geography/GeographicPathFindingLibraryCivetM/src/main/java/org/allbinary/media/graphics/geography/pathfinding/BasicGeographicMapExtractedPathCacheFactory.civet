@@ -38,7 +38,7 @@ type BasicArrayListS<T = any, U = any> = import('../../../../util/BasicArrayList
 export class BasicGeographicMapExtractedPathCacheFactory extends BaseBasicArrayListCache {
 
 
-    private static readonly instance: BasicGeographicMapExtractedPathCacheFactory = new BasicGeographicMapExtractedPathCacheFactory();
+    static readonly instance: BasicGeographicMapExtractedPathCacheFactory = new BasicGeographicMapExtractedPathCacheFactory();
 
     public static getInstance(): BasicGeographicMapExtractedPathCacheFactory{
 
@@ -50,9 +50,9 @@ export class BasicGeographicMapExtractedPathCacheFactory extends BaseBasicArrayL
     }
 
 
-    private maxConcurrentPaths: number= 0;
+    maxConcurrentPaths: number= 0;
 
-    private maxPaths: number= 0;
+    maxPaths: number= 0;
 
     private constructor(){
 
@@ -90,7 +90,7 @@ export class BasicGeographicMapExtractedPathCacheFactory extends BaseBasicArrayL
 
 
             //if statement needs to be on the same line and ternary does not work the same way.
-            return this.list.removeAt(0) as BasicArrayList;
+            return this.list.removeAt(0) as unknown as BasicArrayList;
 
 
         }

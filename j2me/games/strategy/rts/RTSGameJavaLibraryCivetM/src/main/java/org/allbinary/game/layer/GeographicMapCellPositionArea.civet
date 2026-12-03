@@ -76,23 +76,23 @@ import { GeographicMapCellPositionAreaBase } from './GeographicMapCellPositionAr
 export class GeographicMapCellPositionArea extends GeographicMapCellPositionAreaBase {
 
 
-    private readonly cellPositionsUtil: CellPositionsUtil = CellPositionsUtil.getInstance()!;
+    readonly cellPositionsUtil: CellPositionsUtil = CellPositionsUtil.getInstance()!;
 
-    private readonly layerCoveringCellPositionsUtil: LayerCoveringCellPositionsUtil = LayerCoveringCellPositionsUtil.getInstance()!;
+    readonly layerCoveringCellPositionsUtil: LayerCoveringCellPositionsUtil = LayerCoveringCellPositionsUtil.getInstance()!;
 
-    private readonly reusableOccupyingGeographicMapCellPositionList: BasicArrayList = new BasicArrayListS(4);
+    readonly reusableOccupyingGeographicMapCellPositionList: BasicArrayList = new BasicArrayListS(4);
 
-    private readonly reusableSurroundingGeographicMapCellPositionList: BasicArrayList = new BasicArrayListS(12);
+    readonly reusableSurroundingGeographicMapCellPositionList: BasicArrayList = new BasicArrayListS(12);
 
-    private readonly surroundingCircularIndexUtil: CircularIndexUtil = CircularIndexUtil.createInstance(0)!;
+    readonly surroundingCircularIndexUtil: CircularIndexUtil = CircularIndexUtil.createInstance(0)!;
 
-    private readonly layerInterface: AllBinaryLayer;
+    readonly layerInterface: AllBinaryLayer;
 
-    private LIST: BasicArrayList = BasicArrayListUtil.getInstance()!.getImmutableInstance()!;
+    LIST: BasicArrayList = BasicArrayListUtil.getInstance()!.getImmutableInstance()!;
 
-    private occupyingGeographicMapCellPositionList: BasicArrayList = this.LIST;
+    occupyingGeographicMapCellPositionList: BasicArrayList = this.LIST;
 
-    private surroundingGeographicMapCellPositionList: BasicArrayList = this.LIST;
+    surroundingGeographicMapCellPositionList: BasicArrayList = this.LIST;
 
     public constructor(layerInterface: AllBinaryLayer){
 
@@ -136,7 +136,7 @@ export class GeographicMapCellPositionArea extends GeographicMapCellPositionArea
 
     public getNextSurroundingGeographicMapCellPosition(): GeographicMapCellPosition{
 
-        let geographicMapCellPosition: GeographicMapCellPosition = this.surroundingGeographicMapCellPositionList!.get(this.surroundingCircularIndexUtil!.getIndex()) as GeographicMapCellPosition;;
+        let geographicMapCellPosition: GeographicMapCellPosition = this.surroundingGeographicMapCellPositionList!.get(this.surroundingCircularIndexUtil!.getIndex()) as unknown as GeographicMapCellPosition;;
 
         this.surroundingCircularIndexUtil!.next();
 

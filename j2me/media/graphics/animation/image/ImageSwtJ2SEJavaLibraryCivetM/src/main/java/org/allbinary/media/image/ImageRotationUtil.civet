@@ -75,7 +75,7 @@ export class ImageRotationUtil
     extends Object {
 
 
-    private static readonly instance: ImageRotationUtil = new ImageRotationUtil();
+    static readonly instance: ImageRotationUtil = new ImageRotationUtil();
 
     public static getInstance(): ImageRotationUtil{
 
@@ -87,7 +87,7 @@ export class ImageRotationUtil
     }
 
 
-    private readonly imageSwtRotationUtil: ImageSwtRotationUtil = ImageSwtRotationUtil.getInstance()!;
+    readonly imageSwtRotationUtil: ImageSwtRotationUtil = ImageSwtRotationUtil.getInstance()!;
 
     private constructor(){
 
@@ -95,7 +95,7 @@ export class ImageRotationUtil
     }
 
 
-    private readonly features: Features = Features.getInstance()!;
+    readonly features: Features = Features.getInstance()!;
 
     public rotateImage(originalImage: Image, image: Image, totalAngle: number){
 
@@ -129,7 +129,7 @@ export class ImageRotationUtil
         }
 
 
-        let originalSwtImage: org.eclipse.swt.graphics.Image = (originalImage2!.getImage() as org.eclipse.swt.graphics.Image);;
+        let originalSwtImage: org.eclipse.swt.graphics.Image = (originalImage2!.getImage() as unknown as org.eclipse.swt.graphics.Image);;
 
 
         let gc: GC = 
@@ -142,9 +142,9 @@ export class ImageRotationUtil
 
         if(image.isMutable()) {
 
-            let swtImage: SwtMutableImage = image as SwtMutableImage;;
+            let swtImage: SwtMutableImage = image as unknown as SwtMutableImage;;
 
-            copySwtImage= swtImage!.getImage() as org.eclipse.swt.graphics.Image;
+            copySwtImage= swtImage!.getImage() as unknown as org.eclipse.swt.graphics.Image;
 
             gc= swtImage!.getGc();
 

@@ -82,7 +82,7 @@ export class TransformInfoObjectFactory
     extends Object {
 
 
-    private static readonly instance: TransformInfoObjectFactory = new TransformInfoObjectFactory();
+    static readonly instance: TransformInfoObjectFactory = new TransformInfoObjectFactory();
     static getInstance(...args: any[]): any {
 
 
@@ -141,7 +141,7 @@ export class TransformInfoObjectFactory
             params[0]= transformInfoInterface;
 
 
-            let anyType: TransformInterface = AbeFactory.getInstance()!.getInstance(abeClientInformation, transformInfoInterface!.getObjectFile(), classes, params) as TransformInterface;;
+            let anyType: TransformInterface = AbeFactory.getInstance()!.getInstance(abeClientInformation, transformInfoInterface!.getObjectFile(), classes, params) as unknown as TransformInterface;;
 
 
             if(anyType == 

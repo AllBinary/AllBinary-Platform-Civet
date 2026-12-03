@@ -88,7 +88,7 @@ import { TestInputInterface } from './TestInputInterface.js';
 export class TestingInputSingleton extends AllBinaryGameLayer implements GameInputInterface {
 
 
-    private static readonly instance: TestingInputSingleton = new TestingInputSingleton();
+    static readonly instance: TestingInputSingleton = new TestingInputSingleton();
 
     public static getInstance(): TestingInputSingleton{
 
@@ -113,7 +113,7 @@ export class TestingInputSingleton extends AllBinaryGameLayer implements GameInp
     }
 
 
-    private testInputPaintable: PaintableInterface = NullPaintable.getInstance()!;
+    testInputPaintable: PaintableInterface = NullPaintable.getInstance()!;
 
     public initInputProcessors(){
     }
@@ -215,7 +215,7 @@ export class TestingInputSingleton extends AllBinaryGameLayer implements GameInp
 
         for (
             let index: number = 0;index < size; index++) {
-            gameKeyEvent= (list.objectArray[index]! as GameKeyEvent);
+            gameKeyEvent= (list.objectArray[index]! as unknown as GameKeyEvent);
 
             key= gameKeyEvent!.getKey();
 

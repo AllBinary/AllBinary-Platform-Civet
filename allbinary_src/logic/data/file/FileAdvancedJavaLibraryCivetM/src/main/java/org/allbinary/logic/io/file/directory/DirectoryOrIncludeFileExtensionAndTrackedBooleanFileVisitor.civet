@@ -85,14 +85,36 @@ export class DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor extends
     }
 
 
-    private readonly trackedStrings: TrackedStrings = TrackedStrings.getInstance()!;
+    trackedStrings: TrackedStrings = TrackedStrings.getInstance()!;
 
-    private readonly gitProcessHelper: GitProcessHelper = GitProcessHelper.getInstance()!;
+    gitProcessHelper: GitProcessHelper = GitProcessHelper.getInstance()!;
 
-    private readonly includesString: string;
+    includesString: string;
 
-    public constructor(filterStringBasicArrayList: BasicArrayList){
-        super(filterStringBasicArrayList);
+    public constructor(...args: any[]) {
+        super(...((function superArguments$(args: any[]): any[] {
+                        if(args.length === 1) {
+                            const filterStringBasicArrayList = args[0];
+                            return Array.of<any>(filterStringBasicArrayList);
+                        }
+                        else if(args.length === 2) {
+                            const filterStringBasicArrayList = args[0];
+                            const includesString = args[1];
+                            return Array.of<any>(filterStringBasicArrayList);
+                        }
+
+                        return [];
+                })(args) as [any]));
+        if(args.length === 1) {
+            this.constructor$DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor$0(args[0]);
+        }
+        else if(args.length === 2) {
+            this.constructor$DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor$1(args[0], args[1]);
+        }
+
+    }
+
+    private constructor$DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor$0(filterStringBasicArrayList: BasicArrayList): void {
 
 
         //For kotlin this is before the body of the constructor.
@@ -100,19 +122,18 @@ export class DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor extends
         this.includesString= 
             null;
 
+
     }
 
-
-    public constructor(filterStringBasicArrayList: BasicArrayList, includesString: string){
-        super(filterStringBasicArrayList);
+    private constructor$DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor$1(filterStringBasicArrayList: BasicArrayList, includesString: string): void {
 
 
         //For kotlin this is before the body of the constructor.
 
         this.includesString= includesString;
 
-    }
 
+    }
     visit(...args: any[]): any {
 
 

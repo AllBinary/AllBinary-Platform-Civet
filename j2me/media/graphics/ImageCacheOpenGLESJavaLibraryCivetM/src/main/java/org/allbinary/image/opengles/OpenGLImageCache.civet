@@ -85,17 +85,17 @@ import { OpenGLESImage } from './OpenGLESImage.js';
 export class OpenGLImageCache extends ImageCache {
 
 
-    private readonly imageCache: ImageCache = ImageCacheFactory.getInstance()!;
+    readonly imageCache: ImageCache = ImageCacheFactory.getInstance()!;
 
-    private readonly preResourceImageUtil: PreResourceImageUtil = PreResourceImageUtil.getInstance()!;
+    readonly preResourceImageUtil: PreResourceImageUtil = PreResourceImageUtil.getInstance()!;
 
-    private gl: GL10 = NullGL10.NULL_GL10;
+    gl: GL10 = NullGL10.NULL_GL10;
 
-    private readonly lock: SynchObject = new SynchObject();
+    readonly lock: SynchObject = new SynchObject();
 
-    private readonly list: BasicArrayList = new BasicArrayListD();
+    readonly list: BasicArrayList = new BasicArrayListD();
 
-    private renderer: AllBinaryRendererBase3 = new AllBinaryRendererBase3();
+    renderer: AllBinaryRendererBase3 = new AllBinaryRendererBase3();
 
     public constructor(){
 
@@ -104,7 +104,7 @@ export class OpenGLImageCache extends ImageCache {
 
 
     public addListener(renderer: any){
-        this.renderer= renderer as AllBinaryRendererBase3;
+        this.renderer= renderer as unknown as AllBinaryRendererBase3;
 
     }
 
@@ -128,7 +128,7 @@ export class OpenGLImageCache extends ImageCache {
         for (
             let index: number = this.list.size() - 1;index >= 0; index--) {
 
-            let openGLESImage: OpenGLESImage = (this.list.objectArray[index]! as OpenGLESImage);;
+            let openGLESImage: OpenGLESImage = (this.list.objectArray[index]! as unknown as OpenGLESImage);;
 
 
             if(openGLESImage != OpenGLESImage.NULL_OPENGL_IMAGE) {

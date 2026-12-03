@@ -59,7 +59,7 @@ export class InitDbHelperFactory
     extends Object {
 
 
-    private static readonly CLASSNAME: string = "org.allbinary.business.installer.InitDbCrypted";
+    static readonly CLASSNAME: string = "org.allbinary.business.installer.InitDbCrypted";
     static getInstance(...args: any[]): any {
 
 
@@ -85,7 +85,7 @@ export class InitDbHelperFactory
         params[0]= databaseConnectionInfoInterface;
 
 
-        let anyType: any = AbeFactory.getInstance()!.getInstance(abeClientInformation, CLASSNAME, classes, params)!;;
+        let anyType: any = AbeFactory.getInstance()!.getInstance(abeClientInformation, InitDbHelperFactory.CLASSNAME, classes, params)!;;
 
 
 
@@ -100,7 +100,7 @@ export class InitDbHelperFactory
 
     public static getInstance$overload2(abeClientInformation: AbeClientInformationInterface): any{
 
-        let anyType: any = AbeFactory.getInstance()!.getInstance(abeClientInformation, CLASSNAME, 
+        let anyType: any = AbeFactory.getInstance()!.getInstance(abeClientInformation, InitDbHelperFactory.CLASSNAME, 
             null, 
             null)!;;
 

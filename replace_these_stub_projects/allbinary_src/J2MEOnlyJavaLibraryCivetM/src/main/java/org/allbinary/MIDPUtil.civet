@@ -68,7 +68,7 @@ export class MIDPUtil
     extends Object {
 
 
-    private static readonly instance: MIDPUtil = new MIDPUtil();
+    static readonly instance: MIDPUtil = new MIDPUtil();
 
     public static getInstance(): MIDPUtil{
 
@@ -119,7 +119,7 @@ export class MIDPUtil
 
 
         //if statement needs to be on the same line and ternary does not work the same way.
-        return Manager.createPlayer(inputStream, type);;
+        return Manager.createPlayerFromInputStream(inputStream, type);;
 
     }
 
@@ -129,7 +129,7 @@ export class MIDPUtil
 
 
         //if statement needs to be on the same line and ternary does not work the same way.
-        return form.append(item);;
+        return form.appendItem(item);;
 
     }
 

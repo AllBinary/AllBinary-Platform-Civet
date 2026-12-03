@@ -69,9 +69,9 @@ export class GameInput
 
     readonly commonStrings: CommonStrings = CommonStrings.getInstance()!;
 
-    private readonly gameKeyEventList: BasicArrayList;
+    readonly gameKeyEventList: BasicArrayList;
 
-    private readonly removalGameKeyEventList: BasicArrayList;
+    readonly removalGameKeyEventList: BasicArrayList;
 
     readonly isRemoveDuplicateKeyPresses: boolean;
 
@@ -157,7 +157,7 @@ export class GameInput
 
         for (
             let index: number = list.size()!;--index >= 0; ) {
-            gameKeyEvent= list.objectArray[index]! as GameKeyEvent;
+            gameKeyEvent= list.objectArray[index]! as unknown as GameKeyEvent;
 
 
             if(gameKeyEvent!.getSourceId() != 1) {

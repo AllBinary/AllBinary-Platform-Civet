@@ -60,13 +60,13 @@ import { TagHelper } from './TagHelper.js';
 export class PaymentProcessHelper extends TagHelper {
 
 
-    private paymentProcessorComponent: PaymentProcessorComponent;
+    paymentProcessorComponent: PaymentProcessorComponent;
 
     public constructor(propertiesHashMap: HashMap<any, any>, pageContext: PageContext){
 
         super();
 
-        let transformInfoInterface: TransformInfoHttpInterface = TransformInfoHttpFactory.getInstance(propertiesHashMap, pageContext) as TransformInfoHttpInterface;;
+        let transformInfoInterface: TransformInfoHttpInterface = TransformInfoHttpFactory.getInstance(propertiesHashMap, pageContext) as unknown as TransformInfoHttpInterface;;
 
         this.paymentProcessorComponent= new PaymentProcessorComponent(transformInfoInterface);
 

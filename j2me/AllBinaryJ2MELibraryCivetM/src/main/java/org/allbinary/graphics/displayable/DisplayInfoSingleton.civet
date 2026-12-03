@@ -112,7 +112,7 @@ export class DisplayInfoSingleton
     extends Object {
 
 
-    private static readonly SINGLETON: DisplayInfoSingleton = new DisplayInfoSingleton();
+    static readonly SINGLETON: DisplayInfoSingleton = new DisplayInfoSingleton();
 
     public static getInstance(): DisplayInfoSingleton{
 
@@ -126,11 +126,11 @@ export class DisplayInfoSingleton
 
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
 
-    private readonly commonLabels: CommonLabels = CommonLabels.getInstance()!;
+    readonly commonLabels: CommonLabels = CommonLabels.getInstance()!;
 
-    private readonly commonSeps: CommonSeps = CommonSeps.getInstance()!;
+    readonly commonSeps: CommonSeps = CommonSeps.getInstance()!;
 
-    private readonly commonStrings: CommonStrings = CommonStrings.getInstance()!;
+    readonly commonStrings: CommonStrings = CommonStrings.getInstance()!;
 
     public readonly ORIENTATION: string = "ORIENTATION";
 
@@ -138,21 +138,21 @@ export class DisplayInfoSingleton
 
     public readonly ADJUSTING_FOR_SCALING_IN_LANDSCAPE: string = "Adjusting for Scaling in landscape display ratio: ";
 
-    private last: number[] = new Array(4).fill(0);
+    last: number[] = new Array(4).fill(0);
 
-    private lastHalf: number[] = new Array(4).fill(0);
+    lastHalf: number[] = new Array(4).fill(0);
 
-    private full: number[] = new Array(4).fill(0);
+    full: number[] = new Array(4).fill(0);
 
-    private top: number= 0;
+    top: number= 0;
 
-    private left: number= 0;
+    left: number= 0;
 
-    private xOffset: number= 0;
+    xOffset: number= 0;
 
-    private yOffset: number= 0;
+    yOffset: number= 0;
 
-    private scaleLargestTo: number= 0.0;
+    scaleLargestTo: number= 0.0;
 
     public readonly WIDTH: number = 0;
 
@@ -162,11 +162,11 @@ export class DisplayInfoSingleton
 
     public readonly CUSTOM_HEIGHT: number = 3;
 
-    private scalableListener: BaseScalable = new BaseScalable();
+    scalableListener: BaseScalable = new BaseScalable();
 
-    private displayRatio: number= 0.0;
+    displayRatio: number= 0.0;
 
-    private ratio: number = 1.0;
+    ratio: number = 1.0;
 
     private constructor(){
 
@@ -250,19 +250,19 @@ export class DisplayInfoSingleton
     }
 
 
-    private readonly SET_LAST_SIZE_METHOD_NAME: string = "setLastSize";
+    readonly SET_LAST_SIZE_METHOD_NAME: string = "setLastSize";
 
-    private readonly FULL_WIDTH: string = " FullWidth: ";
+    readonly FULL_WIDTH: string = " FullWidth: ";
 
-    private readonly FULL_HEIGHT: string = " FullHeight: ";
+    readonly FULL_HEIGHT: string = " FullHeight: ";
 
-    private readonly LAST_WIDTH: string = "LastWidth: ";
+    readonly LAST_WIDTH: string = "LastWidth: ";
 
-    private readonly LAST_HEIGHT: string = " LastHeight: ";
+    readonly LAST_HEIGHT: string = " LastHeight: ";
 
-    private readonly PORTRAIT: string = "Portrait";
+    readonly PORTRAIT: string = "Portrait";
 
-    private readonly LANDSCAPE: string = "Landscape";
+    readonly LANDSCAPE: string = "Landscape";
 
     public setLastSize(aLastWidth: number, aLastHeight: number, reason: string){
 
@@ -439,13 +439,13 @@ export class DisplayInfoSingleton
 
     public readonly displayChangeEvent: DisplayChangeEvent = new DisplayChangeEvent(this);
 
-    private readonly FIRE_METHOD_NAME: string = "fire";
+    readonly FIRE_METHOD_NAME: string = "fire";
 
-    private readonly REASON: string = "reason: ";
+    readonly REASON: string = "reason: ";
 
-    private readonly UPDATE_FROM_ORIENTATION_CHANGE: string = "Updating from Orientation Change ";
+    readonly UPDATE_FROM_ORIENTATION_CHANGE: string = "Updating from Orientation Change ";
 
-    private readonly list: BasicArrayList = new BasicArrayListD();
+    readonly list: BasicArrayList = new BasicArrayListD();
 
     public add(reason: string){
 
@@ -663,13 +663,13 @@ export class DisplayInfoSingleton
     }
 
 
-    private readonly DISPLAY_INFO: string = "Display Info: ";
+    readonly DISPLAY_INFO: string = "Display Info: ";
 
-    private readonly FULL: string = "full";
+    readonly FULL: string = "full";
 
-    private readonly LAST: string = "last";
+    readonly LAST: string = "last";
 
-    private readonly LAST_HALF: string = "lastHalf";
+    readonly LAST_HALF: string = "lastHalf";
 
     public toString(): string{
 

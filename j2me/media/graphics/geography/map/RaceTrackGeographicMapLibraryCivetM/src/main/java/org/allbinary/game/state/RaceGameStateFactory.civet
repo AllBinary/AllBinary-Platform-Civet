@@ -52,7 +52,7 @@ export class RaceGameStateFactory
     extends Object {
 
 
-    private static instance: any = NullUtil.getInstance()!.NULL_OBJECT;
+    static instance: any = NullUtil.getInstance()!.NULL_OBJECT;
 
     public static getInstance(): RaceGameStateFactory{
 
@@ -66,7 +66,7 @@ export class RaceGameStateFactory
 
 
         //if statement needs to be on the same line and ternary does not work the same way.
-        return RaceGameStateFactory.instance as RaceGameStateFactory;
+        return RaceGameStateFactory.instance as unknown as RaceGameStateFactory;
 
     }
 

@@ -101,19 +101,19 @@ import { NoClassDefFoundError } from './NoClassDefFoundError.js';
 export class AbeClassLoader extends ClassLoader {
 
 
-    private static classes: Map = StdUtil.getInstance()!.createHashMap()!;
+    static classes: Map = StdUtil.getInstance()!.createHashMap()!;
 
-    private static PATH: string;
+    static PATH: string;
 
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
 
-    private readonly abCryptUtil: AbCryptUtil = AbCryptUtil.getInstance()!;
+    readonly abCryptUtil: AbCryptUtil = AbCryptUtil.getInstance()!;
 
-    private readonly LOAD_CLASS: string = "loadClass";
+    readonly LOAD_CLASS: string = "loadClass";
 
-    private readonly ENCRYPTED_EXTENSION: string = AbPathData.getInstance()!.EXTENSION_SEP + "abc";
+    readonly ENCRYPTED_EXTENSION: string = AbPathData.getInstance()!.EXTENSION_SEP + "abc";
 
-    private key: string;
+    key: string;
 
     public constructor(parent: ClassLoader, key: string){
         super(parent);
@@ -133,7 +133,7 @@ export class AbeClassLoader extends ClassLoader {
 
 
         //if statement needs to be on the same line and ternary does not work the same way.
-        return AbeClassLoader.classes.get(name) as Class<any>;
+        return AbeClassLoader.classes.get(name) as unknown as Class<any>;
 
     }
 

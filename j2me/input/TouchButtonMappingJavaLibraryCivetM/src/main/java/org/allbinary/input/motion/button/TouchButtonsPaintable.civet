@@ -67,7 +67,7 @@ export class TouchButtonsPaintable extends Paintable {
 
     readonly basicSetColorUtil: BasicColorSetUtil = BasicColorSetUtil.getInstance()!;
 
-    private readonly touchButtonFactory: TouchButtonFactory = TouchButtonFactory.getInstance()!;
+    readonly touchButtonFactory: TouchButtonFactory = TouchButtonFactory.getInstance()!;
 
     public constructor(basicColor: BasicColor){
 
@@ -94,7 +94,7 @@ export class TouchButtonsPaintable extends Paintable {
 
         for (
             let index: number = list.size()!;--index >= 0; ) {
-            touchButton= list.objectArray[index]! as TouchButton;
+            touchButton= list.objectArray[index]! as unknown as TouchButton;
 
             touchButton!.paint(graphics);
 
@@ -106,7 +106,7 @@ export class TouchButtonsPaintable extends Paintable {
 
         for (
             let index: number = list.size()!;--index >= 0; ) {
-            touchButton= list.objectArray[index]! as TouchButton;
+            touchButton= list.objectArray[index]! as unknown as TouchButton;
 
             touchButton!.paintHint(graphics);
 

@@ -87,11 +87,11 @@ import { UnitRTSFormInput } from './UnitRTSFormInput.js';
 export class CompositeRTSFormInput extends RTSFormInput {
 
 
-    private readonly rtsFormInputArray: RTSFormInput[];
+    readonly rtsFormInputArray: RTSFormInput[];
 
-    private readonly itemIndex: number[];
+    readonly itemIndex: number[];
 
-    private readonly isPrimaryWaypointCreator: boolean;
+    readonly isPrimaryWaypointCreator: boolean;
 
     public constructor(groupInterface: Group[], isPrimaryWaypointCreator: boolean, itemIndex: number[]){
         super(groupInterface);
@@ -118,7 +118,7 @@ export class CompositeRTSFormInput extends RTSFormInput {
         super.setAllBinaryGameLayerManager(allBinaryGameLayerManager);
 
 
-        let geographicMapCompositeInterface: GeographicMapCompositeInterface = allBinaryGameLayerManager as GeographicMapCompositeInterface;;
+        let geographicMapCompositeInterface: GeographicMapCompositeInterface = allBinaryGameLayerManager as unknown as GeographicMapCompositeInterface;;
 
 
         let geographicMapInterface: BasicGeographicMap = geographicMapCompositeInterface!.getGeographicMapInterface()[0]!;;

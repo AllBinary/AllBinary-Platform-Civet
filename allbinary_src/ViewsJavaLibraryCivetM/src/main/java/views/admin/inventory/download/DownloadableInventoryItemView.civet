@@ -132,11 +132,11 @@ export class DownloadableInventoryItemView extends HttpStoreComponentView implem
 
     public static TYPE_ID: number = 11;
 
-    readonly logUtil: LogUtil = LogUtil.getInstance()!;
+    logUtil: LogUtil = LogUtil.getInstance()!;
 
-    readonly basicItemData: BasicItemData = BasicItemData.getInstance()!;
+    basicItemData: BasicItemData = BasicItemData.getInstance()!;
 
-    readonly request: HttpServletRequest;
+    request: HttpServletRequest;
 
     id: string;
 
@@ -144,31 +144,52 @@ export class DownloadableInventoryItemView extends HttpStoreComponentView implem
 
     downloadableItem: DownloadableItem;
 
-    private requestHashMap: HashMap<any, any>;
+    requestHashMap: HashMap<any, any>;
 
-    public constructor(transformInfoInterface: TransformInfoInterface){
-        super(transformInfoInterface);
+    public constructor(...args: any[]) {
+        super(...((function superArguments$(args: any[]): any[] {
+                        if(args.length === 1) {
+                            const transformInfoInterface = args[0];
+                            return Array.of<any>(transformInfoInterface);
+                        }
+                        else if(args.length === 2) {
+                            const transformInfoInterface = args[0];
+                            const empty = args[1];
+                            return Array.of<any>(transformInfoInterface);
+                        }
+
+                        return [];
+                })(args) as [any]));
+        if(args.length === 1) {
+            this.constructor$DownloadableInventoryItemView$0(args[0]);
+        }
+        else if(args.length === 2) {
+            this.constructor$DownloadableInventoryItemView$1(args[0], args[1]);
+        }
+
+    }
+
+    private constructor$DownloadableInventoryItemView$0(transformInfoInterface: TransformInfoInterface): void {
 
 
         //For kotlin this is before the body of the constructor.
 
-        this.request= this.getPageContext()!.getRequest() as HttpServletRequest;
+        this.request= this.getPageContext()!.getRequest() as unknown as HttpServletRequest;
 
         this.getFormData();
 
+
     }
 
-
-    public constructor(transformInfoInterface: TransformInfoInterface, empty: string){
-        super(transformInfoInterface);
+    private constructor$DownloadableInventoryItemView$1(transformInfoInterface: TransformInfoInterface, empty: string): void {
 
 
         //For kotlin this is before the body of the constructor.
 
-        this.request= this.getPageContext()!.getRequest() as HttpServletRequest;
+        this.request= this.getPageContext()!.getRequest() as unknown as HttpServletRequest;
+
 
     }
-
 
     public getTypeId(): number{
 

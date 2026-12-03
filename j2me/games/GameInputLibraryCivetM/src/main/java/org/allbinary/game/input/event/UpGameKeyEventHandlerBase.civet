@@ -74,11 +74,11 @@ import { UpGameKeyEventListenerInterface } from './UpGameKeyEventListenerInterfa
 export class UpGameKeyEventHandlerBase extends BasicEventHandler {
 
 
-    private static readonly TOTAL_LISTENERS: string = " Total PlayerGameInput Listeners: ";
+    static readonly TOTAL_LISTENERS: string = " Total PlayerGameInput Listeners: ";
 
-    private static readonly LISTENER_LABEL: string = " PlayerGameInput Listener: ";
+    static readonly LISTENER_LABEL: string = " PlayerGameInput Listener: ";
 
-    private readonly list: BasicArrayList = new BasicArrayListD();
+    readonly list: BasicArrayList = new BasicArrayListD();
 
     constructor(){
 
@@ -133,9 +133,9 @@ export class UpGameKeyEventHandlerBase extends BasicEventHandler {
             let index: number = this.list.size()!;--index >= 0; ) {
 
             try { 
-                let playerGameInput: PlayerGameInput = this.list.objectArray[index]! as PlayerGameInput;;
+                let playerGameInput: PlayerGameInput = this.list.objectArray[index]! as unknown as PlayerGameInput;;
 
-                playerGameInput!.onUpGameKeyEvent(eventObject as GameKeyEvent);
+                playerGameInput!.onUpGameKeyEvent(eventObject as unknown as GameKeyEvent);
 
             }
             catch (caught: any) {
@@ -159,9 +159,9 @@ export class UpGameKeyEventHandlerBase extends BasicEventHandler {
 
     process(eventObject: AllBinaryEventObject, eventListenerInterface: EventListenerInterface){
 
-        let upGameKeyEventListenerInterface: UpGameKeyEventListenerInterface = eventListenerInterface as UpGameKeyEventListenerInterface;;
+        let upGameKeyEventListenerInterface: UpGameKeyEventListenerInterface = eventListenerInterface as unknown as UpGameKeyEventListenerInterface;;
 
-        upGameKeyEventListenerInterface!.onUpGameKeyEvent(eventObject as GameKeyEvent);
+        upGameKeyEventListenerInterface!.onUpGameKeyEvent(eventObject as unknown as GameKeyEvent);
 
     }
 
@@ -187,7 +187,7 @@ export class UpGameKeyEventHandlerBase extends BasicEventHandler {
             let index: number = 0;index < size; index++) {
 
             try { 
-                let eventListenerInterface: EventListenerInterface = this.list.get(index) as EventListenerInterface;;
+                let eventListenerInterface: EventListenerInterface = this.list.get(index) as unknown as EventListenerInterface;;
 
                 stringBuffer!.append(UpGameKeyEventHandlerBase.LISTENER_LABEL);
 

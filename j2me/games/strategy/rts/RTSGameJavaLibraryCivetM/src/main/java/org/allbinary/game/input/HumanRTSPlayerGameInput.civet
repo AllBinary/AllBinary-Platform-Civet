@@ -190,23 +190,23 @@ import { SelectRTSLayerVisitorFactoryInterface } from './SelectRTSLayerVisitorFa
 export class HumanRTSPlayerGameInput extends RTSPlayerGameInput implements BaseMotionGestureEventListener {
 
 
-    private isDragging: boolean = false;
+    isDragging: boolean = false;
 
     readonly gameStateFactory: GameStateFactory = GameStateFactory.getInstance()!;
 
-    private readonly rectangleCollisionUtil: RectangleCollisionUtil = RectangleCollisionUtil.getInstance()!;
+    readonly rectangleCollisionUtil: RectangleCollisionUtil = RectangleCollisionUtil.getInstance()!;
 
-    private readonly touchMotionGestureFactory: TouchMotionGestureFactory = TouchMotionGestureFactory.getInstance()!;
+    readonly touchMotionGestureFactory: TouchMotionGestureFactory = TouchMotionGestureFactory.getInstance()!;
 
-    private readonly PRESSED: MotionGestureInput = this.touchMotionGestureFactory!.PRESSED;
+    readonly PRESSED: MotionGestureInput = this.touchMotionGestureFactory!.PRESSED;
 
-    private readonly RELEASED: MotionGestureInput = this.touchMotionGestureFactory!.RELEASED;
+    readonly RELEASED: MotionGestureInput = this.touchMotionGestureFactory!.RELEASED;
 
-    private readonly touchButtonsBuilderFactory: TouchButtonsBuilderFactory;
+    readonly touchButtonsBuilderFactory: TouchButtonsBuilderFactory;
 
-    private readonly notYoursGameNotificationEvent: GameNotificationEvent;
+    readonly notYoursGameNotificationEvent: GameNotificationEvent;
 
-    private selectedRtsLayer: CollidableDestroyableDamageableLayer = CollidableDestroyableDamageableLayer.getNullInstance()!;
+    selectedRtsLayer: CollidableDestroyableDamageableLayer = CollidableDestroyableDamageableLayer.getNullInstance()!;
 
     public constructor(gameCanvas: AllBinaryGameCanvas, inputList: BasicArrayList, playerInputId: number, towerInfoPaintable: RTSLayerInfoPaintable, rtsPlayerLayerInterface: RTSPlayerLayerInterface, layerPositionFinderInterface: LayerPositionFinderInterface, selectRTSLayerVisitorFactoryInterface: SelectRTSLayerVisitorFactoryInterface, touchButtonsBuilderFactory: TouchButtonsBuilderFactory){
         super(gameCanvas, inputList, playerInputId, towerInfoPaintable, rtsPlayerLayerInterface, layerPositionFinderInterface, selectRTSLayerVisitorFactoryInterface);
@@ -230,7 +230,7 @@ export class HumanRTSPlayerGameInput extends RTSPlayerGameInput implements BaseM
 
     public setAllBinaryGameLayerManager(allBinaryGameLayerManager: AllBinaryGameLayerManager){
 
-        let geographicMapCompositeInterface: GeographicMapCompositeInterface = allBinaryGameLayerManager as GeographicMapCompositeInterface;;
+        let geographicMapCompositeInterface: GeographicMapCompositeInterface = allBinaryGameLayerManager as unknown as GeographicMapCompositeInterface;;
 
 
         let geographicMapInterface: BasicGeographicMap = geographicMapCompositeInterface!.getGeographicMapInterface()[0]!;;
@@ -244,7 +244,7 @@ export class HumanRTSPlayerGameInput extends RTSPlayerGameInput implements BaseM
 
     processDraggingMotionInput(layerManager: AllBinaryLayerManager): boolean{
 
-        let motionGestureEvent: MotionGestureEvent = this.getMotionGestureInputList()!.get(this.getMotionGestureInputList()!.size() - 1) as MotionGestureEvent;;
+        let motionGestureEvent: MotionGestureEvent = this.getMotionGestureInputList()!.get(this.getMotionGestureInputList()!.size() - 1) as unknown as MotionGestureEvent;;
 
 
         let motionGestureInput: MotionGestureInput = motionGestureEvent!.getMotionGesture()!;;
@@ -323,9 +323,9 @@ export class HumanRTSPlayerGameInput extends RTSPlayerGameInput implements BaseM
     }
 
 
-    private startPoint: GPoint = PointFactory.getInstance()!.ZERO_ZERO;
+    startPoint: GPoint = PointFactory.getInstance()!.ZERO_ZERO;
 
-    private endPoint: GPoint = PointFactory.getInstance()!.ZERO_ZERO;
+    endPoint: GPoint = PointFactory.getInstance()!.ZERO_ZERO;
 
     readonly POSSIBLE: string = "Possible: ";
 
@@ -401,7 +401,7 @@ export class HumanRTSPlayerGameInput extends RTSPlayerGameInput implements BaseM
 
         for (
             let index: number = rtsLayerList!.size() - 1;index >= 0; index--) {
-            rtsLayer= rtsLayerList!.get(index) as RTSLayer;
+            rtsLayer= rtsLayerList!.get(index) as unknown as RTSLayer;
 
             stringBuffer!.delete(0, stringBuffer!.length());
 
@@ -443,7 +443,7 @@ export class HumanRTSPlayerGameInput extends RTSPlayerGameInput implements BaseM
 
         if(gameLayer != CollidableDestroyableDamageableLayer.getNullInstance()) {
 
-            let lastRTSLayer: RTSLayer = gameLayer as RTSLayer;;
+            let lastRTSLayer: RTSLayer = gameLayer as unknown as RTSLayer;;
 
 
             if(lastRTSLayer!.getScrollSelectionForm() != ScrollSelectionForm.getNullScrollSelectionForm()) {
@@ -472,7 +472,7 @@ export class HumanRTSPlayerGameInput extends RTSPlayerGameInput implements BaseM
         for (
             let index: number = this.getMotionGestureInputList()!.size() - 1;index >= 0; index--) {
 
-            let motionGestureEvent: MotionGestureEvent = this.getMotionGestureInputList()!.get(index) as MotionGestureEvent;;
+            let motionGestureEvent: MotionGestureEvent = this.getMotionGestureInputList()!.get(index) as unknown as MotionGestureEvent;;
 
 
             let motionGestureInput: MotionGestureInput = motionGestureEvent!.getMotionGesture()!;;
@@ -617,7 +617,7 @@ export class HumanRTSPlayerGameInput extends RTSPlayerGameInput implements BaseM
             this.getRtsPlayerLayerInterface()!.add(SelectBuildingSound.getInstance());
 
 
-            let rtsLayer: RTSLayer = rtSLayer as RTSLayer;;
+            let rtsLayer: RTSLayer = rtSLayer as unknown as RTSLayer;;
 
             rtsLayer!.select();
 
@@ -708,7 +708,7 @@ export class HumanRTSPlayerGameInput extends RTSPlayerGameInput implements BaseM
     }
 
 
-    private readonly multiSelectPaintable: MultiSelectPaintable = new MultiSelectPaintable();
+    readonly multiSelectPaintable: MultiSelectPaintable = new MultiSelectPaintable();
 
     public updatePaintable(){
 
@@ -717,7 +717,7 @@ export class HumanRTSPlayerGameInput extends RTSPlayerGameInput implements BaseM
 
         if(list.size() > 1) {
 
-            let geographicMapCompositeInterface: GeographicMapCompositeInterface = this.getGameCanvas() as GeographicMapCompositeInterface;;
+            let geographicMapCompositeInterface: GeographicMapCompositeInterface = this.getGameCanvas() as unknown as GeographicMapCompositeInterface;;
 
 
             let geographicMapInterface: BasicGeographicMap = geographicMapCompositeInterface!.getGeographicMapInterface()[0]!;;
@@ -733,7 +733,7 @@ export class HumanRTSPlayerGameInput extends RTSPlayerGameInput implements BaseM
 
         else  if(list.size() == 1) {
 
-            let rtsLayer: RTSLayer = list.get(0) as RTSLayer;;
+            let rtsLayer: RTSLayer = list.get(0) as unknown as RTSLayer;;
 
             this.getRTSLayerInfoPaintable()!.updateRTSLayerInfoSelection(rtsLayer!.createHudPaintable());
 

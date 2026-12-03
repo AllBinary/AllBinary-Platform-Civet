@@ -64,9 +64,9 @@ import { BasicDecimal } from '../../../../../org/allbinary/logic/math/BasicDecim
 export class UpDownVectorAI extends BasicAI {
 
 
-    private readonly velocityInterface: BasicVelocityProperties;
+    readonly velocityInterface: BasicVelocityProperties;
 
-    private index: number = 0;
+    index: number = 0;
 
     public constructor(ownerLayerInterface: AllBinaryLayer, gameInput: GameInput){
         super(ownerLayerInterface, gameInput);
@@ -75,7 +75,7 @@ export class UpDownVectorAI extends BasicAI {
         //For kotlin this is before the body of the constructor.
 
 
-        let velocityInterfaceCompositeInterface: VelocityInterfaceCompositeInterface = this.getOwnerLayerInterface() as unknown as VelocityInterfaceCompositeInterface;;
+        let velocityInterfaceCompositeInterface: VelocityInterfaceCompositeInterface = this.getOwnerLayerInterface() as unknown as unknown as VelocityInterfaceCompositeInterface;;
 
         this.velocityInterface= velocityInterfaceCompositeInterface!.getVelocityProperties();
 

@@ -108,21 +108,21 @@ export class UserNameOrderHistoryView extends HttpStoreComponentView implements 
 
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
 
-    private request: HttpServletRequest;
+    request: HttpServletRequest;
 
-    private userName: string;
+    userName: string;
 
-    private shipped: string;
+    shipped: string;
 
-    private partiallyShipped: string;
+    partiallyShipped: string;
 
-    private processing: string;
+    processing: string;
 
-    private preprocessing: string;
+    preprocessing: string;
 
-    private cancelled: string;
+    cancelled: string;
 
-    private readonly ON: string = "on";
+    readonly ON: string = "on";
 
     public constructor(transformInfoInterface: TransformInfoInterface){
         super(transformInfoInterface);
@@ -130,7 +130,7 @@ export class UserNameOrderHistoryView extends HttpStoreComponentView implements 
 
         //For kotlin this is before the body of the constructor.
 
-        this.request= this.getPageContext()!.getRequest() as HttpServletRequest;
+        this.request= this.getPageContext()!.getRequest() as unknown as HttpServletRequest;
 
         this.userName= this.request.getParameter(UserData.USERNAME);
 
@@ -148,7 +148,7 @@ export class UserNameOrderHistoryView extends HttpStoreComponentView implements 
 
 
     public addDomNodeInterfaces(){
-        this.addDomNodeInterface(this as DomNodeInterface);
+        this.addDomNodeInterface(this as unknown as DomNodeInterface);
 
     }
 
@@ -211,7 +211,7 @@ export class UserNameOrderHistoryView extends HttpStoreComponentView implements 
             for (
                 let index: number = 0;index < size; index++) {
 
-                let orderHistory: OrderHistory = orderReviewVector!.get(index) as OrderHistory;;
+                let orderHistory: OrderHistory = orderReviewVector!.get(index) as unknown as OrderHistory;;
 
 
                 let orderHistoryNode: Node = orderHistory!.toXmlNode(document)!;;

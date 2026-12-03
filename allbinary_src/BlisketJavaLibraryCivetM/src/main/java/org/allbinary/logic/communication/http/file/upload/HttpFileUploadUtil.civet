@@ -73,7 +73,7 @@ export class HttpFileUploadUtil
     extends Object {
 
 
-    private static readonly instance: HttpFileUploadUtil = new HttpFileUploadUtil();
+    static readonly instance: HttpFileUploadUtil = new HttpFileUploadUtil();
 
     public static getInstance(): HttpFileUploadUtil{
 
@@ -133,7 +133,7 @@ export class HttpFileUploadUtil
 
 
         if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.HTTP)) {
-            logUtil!.putF(stringBuffer!.toString(), getInstance(), "log()");
+            logUtil!.putF(stringBuffer!.toString(), HttpFileUploadUtil.getInstance(), "log()");
 
 
         }
@@ -179,7 +179,7 @@ export class HttpFileUploadUtil
 
 
         if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.HTTPREQUEST)) {
-            logUtil!.putF(stringBuffer!.toString(), getInstance(), "log()");
+            logUtil!.putF(stringBuffer!.toString(), HttpFileUploadUtil.getInstance(), "log()");
 
 
         }

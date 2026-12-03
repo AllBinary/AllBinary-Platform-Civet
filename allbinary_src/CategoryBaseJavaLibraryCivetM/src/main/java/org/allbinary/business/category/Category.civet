@@ -112,44 +112,44 @@ export class Category
     implements CategoryInterface {
 
 
-    private static readonly NOT_ROOT: string = "This is not the root so it has no file path.";
+    static readonly NOT_ROOT: string = "This is not the root so it has no file path.";
 
-    readonly logUtil: LogUtil = LogUtil.getInstance()!;
+    logUtil: LogUtil = LogUtil.getInstance()!;
 
-    readonly commonStrings: CommonStrings = CommonStrings.getInstance()!;
+    commonStrings: CommonStrings = CommonStrings.getInstance()!;
 
-    private categoryHierarchyInterface: CategoryHierarchyInterface;
+    categoryHierarchyInterface: CategoryHierarchyInterface;
 
-    private categoryPropertiesInterface: CategoryPropertiesInterface;
+    categoryPropertiesInterface: CategoryPropertiesInterface;
 
-    private childCategoryVector: BasicArrayList = new BasicArrayListD();
+    childCategoryVector: BasicArrayList = new BasicArrayListD();
 
-    private typeVector: BasicArrayList = new BasicArrayListD();
+    typeVector: BasicArrayList = new BasicArrayListD();
 
-    private PROPERTIES: Integer = new Integer(1);
+    PROPERTIES: Integer = new Integer(1);
 
-    private CATEGORY: Integer = new Integer(0);
+    CATEGORY: Integer = new Integer(0);
 
     public constructor(...args: any[]) {
         super();if(args.length === 1) {
 
-            this.constructor$0(args[0]);
+            this.constructor$Category$0(args[0]);
 
         }
         else if(args.length === 2) {
 
-            this.constructor$1(args[0], args[1]);
+            this.constructor$Category$1(args[0], args[1]);
 
         }
         else if(args.length === 3) {
 
-            this.constructor$2(args[0], args[1], args[2]);
+            this.constructor$Category$2(args[0], args[1], args[2]);
 
         }
 
     }
 
-    private constructor$0(categoryPropertiesFactoryInterface: CategoryPropertiesFactoryInterface): void {
+    private constructor$Category$0(categoryPropertiesFactoryInterface: CategoryPropertiesFactoryInterface): void {
 
         if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.CATEGORY)) {
             this.logUtil!.putF(this.commonStrings!.CONSTRUCTOR, this, "Category(CategoryPropertiesFactoryInterface)");
@@ -159,27 +159,27 @@ export class Category
 
         this.categoryPropertiesInterface= categoryPropertiesFactoryInterface!.getInstance();
 
-        this.categoryHierarchyInterface= new CategoryHierarchy(this, this) as CategoryHierarchyInterface;
+        this.categoryHierarchyInterface= new CategoryHierarchy(this, this) as unknown as CategoryHierarchyInterface;
 
         this.log();
 
 
     }
 
-    private constructor$1(categoryPropertiesFactoryInterface: CategoryPropertiesFactoryInterface, level: number): void {
+    private constructor$Category$1(categoryPropertiesFactoryInterface: CategoryPropertiesFactoryInterface, level: number): void {
         this.categoryPropertiesInterface= categoryPropertiesFactoryInterface!.getInstance();
 
-        this.categoryHierarchyInterface= new CategoryHierarchy(this, this, level) as CategoryHierarchyInterface;
+        this.categoryHierarchyInterface= new CategoryHierarchy(this, this, level) as unknown as CategoryHierarchyInterface;
 
         this.log();
 
 
     }
 
-    private constructor$2(rootCategoryInterface: CategoryInterface, parentCategoryInterface: CategoryInterface, categoryPropertiesFactoryInterface: CategoryPropertiesFactoryInterface): void {
-        this.categoryPropertiesInterface= categoryPropertiesFactoryInterface!.getInstance() as CategoryPropertiesInterface;
+    private constructor$Category$2(rootCategoryInterface: CategoryInterface, parentCategoryInterface: CategoryInterface, categoryPropertiesFactoryInterface: CategoryPropertiesFactoryInterface): void {
+        this.categoryPropertiesInterface= categoryPropertiesFactoryInterface!.getInstance() as unknown as CategoryPropertiesInterface;
 
-        this.categoryHierarchyInterface= new CategoryHierarchy(rootCategoryInterface, parentCategoryInterface) as CategoryHierarchyInterface;
+        this.categoryHierarchyInterface= new CategoryHierarchy(rootCategoryInterface, parentCategoryInterface) as unknown as CategoryHierarchyInterface;
 
         this.log();
 
@@ -202,7 +202,7 @@ export class Category
 
     public getRootFilePath(): AbPath{
 
-        let rootAbPath: AbPath = new AbPath(NOT_ROOT, StringUtil.getInstance()!.EMPTY_STRING);;
+        let rootAbPath: AbPath = new AbPath(Category.NOT_ROOT, StringUtil.getInstance()!.EMPTY_STRING);;
 
 
         let categoryInterface: CategoryInterface = this.categoryHierarchyInterface!.getRoot()!;;
@@ -210,7 +210,7 @@ export class Category
 
         if(categoryInterface!.getProperties()!.isRoot()) {
 
-            let rootCategoryPropertiesInterface: RootCategoryPropertiesInterface = categoryInterface!.getProperties() as RootCategoryPropertiesInterface;;
+            let rootCategoryPropertiesInterface: RootCategoryPropertiesInterface = categoryInterface!.getProperties() as unknown as RootCategoryPropertiesInterface;;
 
             rootAbPath= rootCategoryPropertiesInterface!.getRootFilePath();
 
@@ -342,7 +342,7 @@ export class Category
                 let anyType: any = this.childCategoryVector!.get(index)!;;
 
 
-                let currentCategoryInterface: CategoryInterface = anyType as CategoryInterface;;
+                let currentCategoryInterface: CategoryInterface = anyType as unknown as CategoryInterface;;
 
 
                 if(currentCategoryInterface!.getProperties()!.getValue()!.compareTo(categoryInterface!.getProperties()!.getValue()) == 0) {
@@ -417,7 +417,7 @@ export class Category
 
             if(this.PROPERTIES == this.typeVector!.get(index)) {
 
-                let categoryPropertiesInterface: CategoryPropertiesInterface = anyType as CategoryPropertiesInterface;;
+                let categoryPropertiesInterface: CategoryPropertiesInterface = anyType as unknown as CategoryPropertiesInterface;;
 
 
                 if(categoryInterface!.getProperties()!.getValue()!.compareTo(categoryPropertiesInterface!.getValue()) == 0) {
@@ -436,7 +436,7 @@ export class Category
 
             else  if(this.CATEGORY == this.typeVector!.get(index)) {
 
-                let existingCategoryInterface: CategoryInterface = anyType as CategoryInterface;;
+                let existingCategoryInterface: CategoryInterface = anyType as unknown as CategoryInterface;;
 
 
                 let categoryPropertiesInterface: CategoryPropertiesInterface = existingCategoryInterface!.getProperties()!;;
@@ -570,7 +570,7 @@ export class Category
 
             if(this.PROPERTIES == this.typeVector!.get(index)) {
 
-                let categoryPropertiesInterface: CategoryPropertiesInterface = anyType as CategoryPropertiesInterface;;
+                let categoryPropertiesInterface: CategoryPropertiesInterface = anyType as unknown as CategoryPropertiesInterface;;
 
 
                 if(!categoryPropertiesInterface!.isValid().valueOf()) {
@@ -588,7 +588,7 @@ export class Category
 
             else  if(this.CATEGORY == this.typeVector!.get(index)) {
 
-                let categoryInterface: CategoryInterface = anyType as CategoryInterface;;
+                let categoryInterface: CategoryInterface = anyType as unknown as CategoryInterface;;
 
 
                 if(!categoryInterface!.isValid().valueOf()) {

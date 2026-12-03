@@ -90,17 +90,17 @@ export class TouchButtonRecognizer
 
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
 
-    private readonly rectangleCollisionUtil: RectangleCollisionUtil = RectangleCollisionUtil.getInstance()!;
+    readonly rectangleCollisionUtil: RectangleCollisionUtil = RectangleCollisionUtil.getInstance()!;
 
     readonly upGameKeyEventHandler: UpGameKeyEventHandler = UpGameKeyEventHandler.getInstance()!;
 
-    private readonly downGameKeyEventHandler: DownGameKeyEventHandler = DownGameKeyEventHandler.getInstance()!;
+    readonly downGameKeyEventHandler: DownGameKeyEventHandler = DownGameKeyEventHandler.getInstance()!;
 
-    private lastPressedTouchButtonInput: TouchButtonInput = BasicTouchInputFactory.getInstance()!.NONE;
+    lastPressedTouchButtonInput: TouchButtonInput = BasicTouchInputFactory.getInstance()!.NONE;
 
     readonly currentlyPressedTouchButtonSingleton: CurrentlyPressedTouchButtonSingleton = CurrentlyPressedTouchButtonSingleton.getInstance()!;
 
-    private readonly releaseHelper: ReleaseHelper;
+    readonly releaseHelper: ReleaseHelper;
 
     public constructor(){
 
@@ -179,7 +179,7 @@ export class TouchButtonRecognizer
 
             for (
                 let index: number = list.size() - 1;index >= 0; index--) {
-                touchButton= list.objectArray[index]! as TouchButton;
+                touchButton= list.objectArray[index]! as unknown as TouchButton;
 
                 rectangle= touchButton!.getRectangle();
 
@@ -242,7 +242,7 @@ export class TouchButtonRecognizer
 
         for (
             let index: number = list.size() - 1;index >= 0; index--) {
-            touchButton= list.objectArray[index]! as TouchButton;
+            touchButton= list.objectArray[index]! as unknown as TouchButton;
 
             rectangle= touchButton!.getRectangle();
 

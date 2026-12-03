@@ -66,7 +66,7 @@ export class GroupFactory
     extends Object {
 
 
-    private static readonly instance: GroupFactory = new GroupFactory();
+    static readonly instance: GroupFactory = new GroupFactory();
 
     public static getInstance(): GroupFactory{
 
@@ -82,13 +82,13 @@ export class GroupFactory
 
     public readonly NULL_GROUP_ARRAY: Group[] = [];
 
-    private readonly list: BasicArrayList = new BasicArrayListD();
+    readonly list: BasicArrayList = new BasicArrayListD();
 
-    private index: number = 0;
+    index: number = 0;
 
     public getNextGroup(): Group{
 
-        let group: Group = this.list.objectArray[this.index]! as Group;;
+        let group: Group = this.list.objectArray[this.index]! as unknown as Group;;
 
         this.index++;
 

@@ -147,11 +147,11 @@ type BuildingSteeringVisitor = InstanceType<UnitWaypointBehavior2['BuildingSteer
 export class UnitWaypointBehavior2 extends UnitWaypointBehavior {
 
 
-    private static readonly runningWaypointPathList: BasicArrayList = new BasicArrayListD();
+    static readonly runningWaypointPathList: BasicArrayList = new BasicArrayListD();
 
-    private static readonly TARGET_DISTANCE: string = "Target Distance";
+    static readonly TARGET_DISTANCE: string = "Target Distance";
 
-    private static readonly TARGET_LAYER: string = "Target Layer";
+    static readonly TARGET_LAYER: string = "Target Layer";
 
     //inner= member=true isStatic=
     BuildingSteeringVisitor = (() => {
@@ -160,7 +160,7 @@ export class UnitWaypointBehavior2 extends UnitWaypointBehavior {
                 /*Static stuff is not allowed for TypeScript inner classes*//**/
 
 
-                private readonly positionList: BasicArrayList = new BasicArrayListD();
+                readonly positionList: BasicArrayList = new BasicArrayListD();
 
                 public visit(anyType: any): any{
 
@@ -170,10 +170,10 @@ export class UnitWaypointBehavior2 extends UnitWaypointBehavior {
                     try { 
                         if(this.getList()!.size() > 0) {
 
-                            let allbinaryLayer: AllBinaryLayer = this.getList()!.get(0) as AllBinaryLayer;;
+                            let allbinaryLayer: AllBinaryLayer = this.getList()!.get(0) as unknown as AllBinaryLayer;;
 
 
-                            let cellPosition: GeographicMapCellPosition = this.getPositionList()!.get(0) as GeographicMapCellPosition;;
+                            let cellPosition: GeographicMapCellPosition = this.getPositionList()!.get(0) as unknown as GeographicMapCellPosition;;
 
 
                             let clear: boolean = outer$UnitWaypointBehavior2.buildingChase(allbinaryLayer, cellPosition)!;;
@@ -244,33 +244,33 @@ export class UnitWaypointBehavior2 extends UnitWaypointBehavior {
             }; })();
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
 
-    private readonly unitWaypointStrings: UnitWaypointStrings = UnitWaypointStrings.getInstance()!;
+    readonly unitWaypointStrings: UnitWaypointStrings = UnitWaypointStrings.getInstance()!;
 
-    private readonly basicColorFactory: BasicColorFactory = BasicColorFactory.getInstance()!;
+    readonly basicColorFactory: BasicColorFactory = BasicColorFactory.getInstance()!;
 
-    private readonly layerDistanceUtil: LayerDistanceUtil = LayerDistanceUtil.getInstance()!;
+    readonly layerDistanceUtil: LayerDistanceUtil = LayerDistanceUtil.getInstance()!;
 
-    private readonly pathFindingThreadPool: ThreadPool = PathFindingThreadPool.getInstance()!;
+    readonly pathFindingThreadPool: ThreadPool = PathFindingThreadPool.getInstance()!;
 
-    private readonly progressTimeDelayHelper: TimeDelayHelper;
+    readonly progressTimeDelayHelper: TimeDelayHelper;
 
-    private readonly wanderPathsList: BasicArrayList;
+    readonly wanderPathsList: BasicArrayList;
 
-    private readonly waypointPathRunnable: WaypointPathRunnableBase;
+    readonly waypointPathRunnable: WaypointPathRunnableBase;
 
-    private sensorRange: number = 0;
+    sensorRange: number = 0;
 
-    private closeRange: number = 0;
+    closeRange: number = 0;
 
-    private nextUnvisitedPathGeographicMapCellPosition: GeographicMapCellPosition = SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION;
+    nextUnvisitedPathGeographicMapCellPosition: GeographicMapCellPosition = SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION;
 
-    private afterNextUnvisitedPathGeographicMapCellPosition: GeographicMapCellPosition = SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION;
+    afterNextUnvisitedPathGeographicMapCellPosition: GeographicMapCellPosition = SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION;
 
-    private waitingOnTargetPath: boolean= false;
+    waitingOnTargetPath: boolean= false;
 
-    private waitingOnWaypointPath: boolean= false;
+    waitingOnWaypointPath: boolean= false;
 
-    private targetWithoutCachedPathLayerInterface: CollidableDestroyableDamageableLayer = CollidableDestroyableDamageableLayer.getNullInstance()!;
+    targetWithoutCachedPathLayerInterface: CollidableDestroyableDamageableLayer = CollidableDestroyableDamageableLayer.getNullInstance()!;
 
     public constructor(ownerAdvancedRTSGameLayer: UnitLayer, fakeWaypoint: AdvancedRTSGameLayer){
         super(ownerAdvancedRTSGameLayer, fakeWaypoint);
@@ -354,7 +354,7 @@ export class UnitWaypointBehavior2 extends UnitWaypointBehavior {
                 }
 
                 else  if(this.waitingOnWaypointPath) {
-                    this.setWaypointPath(this.waypointPathRunnable!.getTargetLayer() as AdvancedRTSGameLayer);
+                    this.setWaypointPath(this.waypointPathRunnable!.getTargetLayer() as unknown as AdvancedRTSGameLayer);
 
 
                 }
@@ -508,7 +508,7 @@ export class UnitWaypointBehavior2 extends UnitWaypointBehavior {
 
             if(this.getCompleteTimeDelayHelper()!.isTimeTNT()) {
 
-                let geographicMapCellPosition: GeographicMapCellPosition = this.currentGeographicMapCellHistoryP!.getTracked()!.get(this.currentGeographicMapCellHistoryP!.getSize() - 1) as GeographicMapCellPosition;;
+                let geographicMapCellPosition: GeographicMapCellPosition = this.currentGeographicMapCellHistoryP!.getTracked()!.get(this.currentGeographicMapCellHistoryP!.getSize() - 1) as unknown as GeographicMapCellPosition;;
 
                 this.associatedAdvancedRTSGameLayer!.teleportTo(geographicMapCellPosition);
 
@@ -523,7 +523,7 @@ export class UnitWaypointBehavior2 extends UnitWaypointBehavior {
 
     //@Throws(Exception.constructor)
 
-    setTarget(layerInterface: AdvancedRTSGameLayer, anotherTargetDistance: number){
+    setTarget(layerInterface: any, anotherTargetDistance?: any){
         this.associatedAdvancedRTSGameLayer!.waypoint2LogHelperP!.setTarget(this.associatedAdvancedRTSGameLayer, this, layerInterface, anotherTargetDistance);
 
         this.associatedAdvancedRTSGameLayer!.getCaptionAnimationHelper()!.update(this.unitWaypointStrings!.TARGET, BasicColorFactory.getInstance()!.GREEN);
@@ -544,7 +544,7 @@ export class UnitWaypointBehavior2 extends UnitWaypointBehavior {
             let geographicMapCellPosition: GeographicMapCellPosition = this.associatedAdvancedRTSGameLayer!.getCurrentGeographicMapCellPosition()!;;
 
 
-            let pathFindingLayerInterface: PathFindingLayerInterface = (this.currentTargetLayerInterfaceP as PathFindingLayerInterface);;
+            let pathFindingLayerInterface: PathFindingLayerInterface = (this.currentTargetLayerInterfaceP as unknown as PathFindingLayerInterface);;
 
 
             let waypoint: WaypointBase = pathFindingLayerInterface!.getWaypointBehavior()!.getWaypoint()!;;
@@ -635,7 +635,7 @@ export class UnitWaypointBehavior2 extends UnitWaypointBehavior {
 
         if(size > 0) {
 
-            let targetLayer: AdvancedRTSGameLayer = this.targetList!.get(0) as AdvancedRTSGameLayer;;
+            let targetLayer: AdvancedRTSGameLayer = this.targetList!.get(0) as unknown as AdvancedRTSGameLayer;;
 
             this.associatedAdvancedRTSGameLayer!.waypoint2LogHelperP!.processWaypoint(this.associatedAdvancedRTSGameLayer, this, targetLayer, size);
 
@@ -666,13 +666,13 @@ export class UnitWaypointBehavior2 extends UnitWaypointBehavior {
 
                     if(this.currentGeographicMapCellHistoryP!.isAllVisited2() && this.currentTargetLayerInterfaceP != CollidableDestroyableDamageableLayer.getNullInstance()) {
 
-                        let oldWaypointLayer: AdvancedRTSGameLayer = this.currentTargetLayerInterfaceP as AdvancedRTSGameLayer;;
+                        let oldWaypointLayer: AdvancedRTSGameLayer = this.currentTargetLayerInterfaceP as unknown as AdvancedRTSGameLayer;;
 
                         oldWaypointLayer!.getWaypointBehavior()!.getWaypoint()!.visit(this.associatedAdvancedRTSGameLayer);
 
                         this.associatedAdvancedRTSGameLayer!.getCaptionAnimationHelper()!.update(this.unitWaypointStrings!.ALL_VISITED_SHORT, this.basicColorFactory!.GREEN);
 
-                        this.removeWaypoint(this.currentTargetLayerInterfaceP as AdvancedRTSGameLayer, this.unitWaypointStrings!.ALL_VISITED);
+                        this.removeWaypoint(this.currentTargetLayerInterfaceP as unknown as AdvancedRTSGameLayer, this.unitWaypointStrings!.ALL_VISITED);
 
 
                     }
@@ -852,7 +852,7 @@ export class UnitWaypointBehavior2 extends UnitWaypointBehavior {
         for (
             let index: number = this.getPossibleTargetList()!.size() - 1;index >= 0; index--) {
 
-            let layerInterface: AdvancedRTSGameLayer = this.getPossibleTargetList()!.get(index) as AdvancedRTSGameLayer;;
+            let layerInterface: AdvancedRTSGameLayer = this.getPossibleTargetList()!.get(index) as unknown as AdvancedRTSGameLayer;;
 
 
             if(layerInterface!.isDestroyed()) {
@@ -875,7 +875,7 @@ export class UnitWaypointBehavior2 extends UnitWaypointBehavior {
 
             this.associatedAdvancedRTSGameLayer!.getCaptionAnimationHelper()!.update(this.unitWaypointStrings!.THINKING_ABOUT_TARGET, this.basicColorFactory!.GREEN);
 
-            this.runWaypointPathTask(this.currentTargetLayerInterfaceP as AdvancedRTSGameLayer);
+            this.runWaypointPathTask(this.currentTargetLayerInterfaceP as unknown as AdvancedRTSGameLayer);
 
 
         }
@@ -1108,7 +1108,7 @@ export class UnitWaypointBehavior2 extends UnitWaypointBehavior {
         for (
             let index: number = list.size() - 1;index >= 0; index--) {
 
-            let layerInterface: AdvancedRTSGameLayer = list.get(index) as AdvancedRTSGameLayer;;
+            let layerInterface: AdvancedRTSGameLayer = list.get(index) as unknown as AdvancedRTSGameLayer;;
 
 
             if(layerInterface!.isWaypointListEmptyOrOnlyTargets()) {
@@ -1208,7 +1208,7 @@ export class UnitWaypointBehavior2 extends UnitWaypointBehavior {
     }
 
 
-    private readonly buildingSteeringVisitor = new this.BuildingSteeringVisitor();
+    readonly buildingSteeringVisitor = new this.BuildingSteeringVisitor();
 
     //@Throws(Exception.constructor)
 

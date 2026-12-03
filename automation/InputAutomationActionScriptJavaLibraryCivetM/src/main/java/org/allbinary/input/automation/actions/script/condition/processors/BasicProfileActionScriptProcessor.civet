@@ -70,19 +70,19 @@ export class BasicProfileActionScriptProcessor extends ProfileActionScriptItem i
             const label = args[0];
             const node = args[1];
             super(label, node);
-            this.constructor$0(label, node);
+            this.constructor$BasicProfileActionScriptProcessor$0(label, node);
 
         }
         else if(args.length === 1) {
             const label = args[0];
             super(label);
-            this.constructor$1(label);
+            this.constructor$BasicProfileActionScriptProcessor$1(label);
 
         }
 
     }
 
-    private constructor$0(label: string, node: Node): void {
+    private constructor$BasicProfileActionScriptProcessor$0(label: string, node: Node): void {
 
 
         //For kotlin this is before the body of the constructor.
@@ -90,7 +90,7 @@ export class BasicProfileActionScriptProcessor extends ProfileActionScriptItem i
 
     }
 
-    private constructor$1(label: string): void {
+    private constructor$BasicProfileActionScriptProcessor$1(label: string): void {
 
 
         //For kotlin this is before the body of the constructor.
@@ -102,13 +102,13 @@ export class BasicProfileActionScriptProcessor extends ProfileActionScriptItem i
         super.actionPerformed(actionEvent);
 
 
-        if(actionEvent!.getActionCommand()!.compareTo(DELETE) == 0) {
+        if(actionEvent!.getActionCommand()!.compareTo(BasicProfileActionScriptProcessor.DELETE) == 0) {
 
-            if(this.getParent() instanceof ProfileActionScriptConditionInterface) {
+            if(((value: any) => value != null && typeof value.addProcessor === 'function')(this.getParent())) {
 
-                let profileActionScriptConditionInterface: ProfileActionScriptConditionInterface = this.getParent() as ProfileActionScriptConditionInterface;;
+                let profileActionScriptConditionInterface: ProfileActionScriptConditionInterface = this.getParent() as unknown as ProfileActionScriptConditionInterface;;
 
-                profileActionScriptConditionInterface!.removeProcessor(this as ProfileActionScriptProcessorInterface);
+                profileActionScriptConditionInterface!.removeProcessor(this as unknown as ProfileActionScriptProcessorInterface);
 
                 JTreeInterfaceFactory.getInstance()!.getJTreeInterface()!.updateJTree();
 

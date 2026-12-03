@@ -111,7 +111,7 @@ import { KeyboardInputAutomationProcessor } from './KeyboardInputAutomationProce
 export class KeyboardActionScriptInput extends BasicProfileActionScriptInput implements KeyboardActionScriptInputInterface {
 
 
-    private static readonly NAME: string = "Keyboard";
+    static readonly NAME: string = "Keyboard";
     static getText(...args: any[]): any {
 
 
@@ -157,23 +157,43 @@ export class KeyboardActionScriptInput extends BasicProfileActionScriptInput imp
     }
 
 
-    readonly logUtil: LogUtil = LogUtil.getInstance()!;
+    logUtil: LogUtil = LogUtil.getInstance()!;
 
-    private keyArray: Integer[] = 
+    keyArray: Integer[] = 
         [
         KeySingletonFactory.getInstance(KeyEvent.VK_0)
     ];
 
-    private keyboardActionScriptInputJPanel: KeyboardActionScriptInputJPanel;
+    keyboardActionScriptInputJPanel: KeyboardActionScriptInputJPanel;
 
-    private press: boolean= false;
+    press: boolean= false;
 
-    private release: boolean= false;
+    release: boolean= false;
 
-    private delayBetweenKeys: number= 0;
+    delayBetweenKeys: number= 0;
 
-    public constructor(node: Node){
-        super(NAME, node);
+    public constructor(...args: any[]) {
+        super(...((function superArguments$(args: any[]): any[] {
+                        if(args.length === 1) {
+                            const node = args[0];
+                            return Array.of<any>(KeyboardActionScriptInput.NAME, node);
+                        }
+                        else if(args.length === 0) {
+                            return Array.of<any>(KeyboardActionScriptInput.NAME);
+                        }
+
+                        return [];
+                })(args) as any[]));
+        if(args.length === 1) {
+            this.constructor$KeyboardActionScriptInput$0(args[0]);
+        }
+        else if(args.length === 0) {
+            this.constructor$KeyboardActionScriptInput$1();
+        }
+
+    }
+
+    private constructor$KeyboardActionScriptInput$0(node: Node): void {
 
 
         //For kotlin this is before the body of the constructor.
@@ -275,11 +295,10 @@ export class KeyboardActionScriptInput extends BasicProfileActionScriptInput imp
 
         this.keyboardActionScriptInputJPanel= new KeyboardActionScriptInputJPanel(this);
 
+
     }
 
-
-    public constructor(){
-        super(NAME);
+    private constructor$KeyboardActionScriptInput$1(): void {
 
 
         //For kotlin this is before the body of the constructor.
@@ -297,8 +316,8 @@ export class KeyboardActionScriptInput extends BasicProfileActionScriptInput imp
 
         this.keyboardActionScriptInputJPanel= new KeyboardActionScriptInputJPanel(this);
 
-    }
 
+    }
 
     public getDelayBetweenKeys(): number{
 

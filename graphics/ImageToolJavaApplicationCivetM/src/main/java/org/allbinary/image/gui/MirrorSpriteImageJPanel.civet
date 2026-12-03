@@ -112,13 +112,13 @@ export class MirrorSpriteImageJPanel extends JPanel implements ImageProcessorInp
 
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
 
-    private readonly commonStrings: CommonStrings = CommonStrings.getInstance()!;
+    readonly commonStrings: CommonStrings = CommonStrings.getInstance()!;
 
-    private readonly imageStrings: ImageStrings = ImageStrings.getInstance()!;
+    readonly imageStrings: ImageStrings = ImageStrings.getInstance()!;
 
-    private imageProcessorInput: ImageProcessorInput;
+    imageProcessorInput: ImageProcessorInput;
 
-    private result: BufferedImage;
+    result: BufferedImage;
 
     public constructor(imageProcessorInput: ImageProcessorInput){
         super();
@@ -136,75 +136,75 @@ export class MirrorSpriteImageJPanel extends JPanel implements ImageProcessorInp
 
 
     public process(){
-        new class extends Thread {
+        ((outer$MirrorSpriteImageJPanel: MirrorSpriteImageJPanel) => new class extends Thread {
 
-            public run(){
+                public run(){
 
-                let logUtil: LogUtil = LogUtil.getInstance()!;;
-
-
-                try { 
-                    let generatedBufferedImageArray: BufferedImage[];;
+                    let logUtil: LogUtil = LogUtil.getInstance()!;;
 
 
-                    let imageProcessorInput: ImageProcessorInput = outer$MirrorSpriteImageJPanel.getImageProcessorInput()!;;
+                    try { 
+                        let generatedBufferedImageArray: BufferedImage[];;
 
 
-                    let bufferedImageArray: BufferedImage[] = imageProcessorInput!.getBufferedImageArray()!;;
+                        let imageProcessorInput: ImageProcessorInput = outer$MirrorSpriteImageJPanel.getImageProcessorInput()!;;
 
 
+                        let bufferedImageArray: BufferedImage[] = imageProcessorInput!.getBufferedImageArray()!;;
 
 
 
-                    for (
-                        let index: number = 0;index < bufferedImageArray!.length; index++) {
-                        generatedBufferedImageArray= MirrorImageUtil.getInstance()!.getImages(bufferedImageArray[index]!, outer$MirrorSpriteImageJPanel.verticleJCheckBox!.isSelected(), outer$MirrorSpriteImageJPanel.horizontalJCheckBox!.isSelected());
-
-                        outer$MirrorSpriteImageJPanel.result= BufferedImageUtil2.getInstance()!.createSpriteImage(generatedBufferedImageArray);
-
-                        outer$MirrorSpriteImageJPanel.getParent()!.repaint();
 
 
-                        let file: File = imageProcessorInput!.getFiles()[index]!;;
+                        for (
+                            let index: number = 0;index < bufferedImageArray!.length; index++) {
+                            generatedBufferedImageArray= MirrorImageUtil.getInstance()!.getImages(bufferedImageArray[index]!, outer$MirrorSpriteImageJPanel.verticleJCheckBox!.isSelected(), outer$MirrorSpriteImageJPanel.horizontalJCheckBox!.isSelected());
+
+                            outer$MirrorSpriteImageJPanel.result= BufferedImageUtil2.getInstance()!.createSpriteImage(generatedBufferedImageArray);
+
+                            outer$MirrorSpriteImageJPanel.getParent()!.repaint();
 
 
-                        if(!outer$MirrorSpriteImageJPanel.writeOverOriginalJCheckBox!.isSelected()) {
-
-                            let filePath: string = file.getAbsolutePath()!;;
+                            let file: File = imageProcessorInput!.getFiles()[index]!;;
 
 
-                            let extensionIndex: number = filePath!.indexOf(imageStrings!.PNG_EXTENSION)!;;
+                            if(!outer$MirrorSpriteImageJPanel.writeOverOriginalJCheckBox!.isSelected()) {
 
-                            filePath= filePath!.substring(0, extensionIndex) + "_mirror" + imageStrings!.PNG_EXTENSION;
+                                let filePath: string = file.getAbsolutePath()!;;
 
-                            logUtil!.putF("Renamed File: " + filePath, this, commonStrings!.RUN);
 
-                            file= new File(filePath);
+                                let extensionIndex: number = filePath!.indexOf(outer$MirrorSpriteImageJPanel.imageStrings!.PNG_EXTENSION)!;;
 
+                                filePath= filePath!.substring(0, extensionIndex) + "_mirror" + outer$MirrorSpriteImageJPanel.imageStrings!.PNG_EXTENSION;
+
+                                logUtil!.putF("Renamed File: " + filePath, this, outer$MirrorSpriteImageJPanel.commonStrings!.RUN);
+
+                                file= new File(filePath);
+
+
+                            }
+
+
+                            let isWritten: boolean = ImageIO.write(outer$MirrorSpriteImageJPanel.result as unknown as RenderedImage, outer$MirrorSpriteImageJPanel.imageStrings!.PNG, file)!;;
+
+                            logUtil!.putF("File: " + file + " Wrote: " + isWritten, this, outer$MirrorSpriteImageJPanel.commonStrings!.RUN);
 
                         }
 
+                    }
+                    catch (caught: any) {
+                        {
+                            const e = caught;
 
-                        let isWritten: boolean = ImageIO.write(outer$MirrorSpriteImageJPanel.result as RenderedImage, imageStrings!.PNG, file)!;;
+                            logUtil!.put(outer$MirrorSpriteImageJPanel.commonStrings!.EXCEPTION, this, outer$MirrorSpriteImageJPanel.commonStrings!.RUN, e);
 
-                        logUtil!.putF("File: " + file + " Wrote: " + isWritten, this, commonStrings!.RUN);
 
+                        }
                     }
 
                 }
-                catch (caught: any) {
-                    {
-                        const e = caught;
 
-                        logUtil!.put(commonStrings!.EXCEPTION, this, commonStrings!.RUN, e);
-
-
-                    }
-                }
-
-            }
-
-        }().start();
+            }())(this).start();
 
     }
 
@@ -212,24 +212,24 @@ export class MirrorSpriteImageJPanel extends JPanel implements ImageProcessorInp
     initComponents(){
         this.jLayeredPane1= new JLayeredPane();
 
-        this.jPanel1= new class extends JPanel {
+        this.jPanel1= ((outer$MirrorSpriteImageJPanel: MirrorSpriteImageJPanel) => new class extends JPanel {
 
-            public paint(graphics: Graphics){
+                public paint(graphics: Graphics){
 
-                if(outer$MirrorSpriteImageJPanel.result != 
-                    null
-                ) {
-                    graphics.drawImage(outer$MirrorSpriteImageJPanel.result, 0, 0, outer$MirrorSpriteImageJPanel.result.getWidth(
-                            null), outer$MirrorSpriteImageJPanel.result.getHeight(
-                            null), 
-                        null);
+                    if(outer$MirrorSpriteImageJPanel.result != 
+                        null
+                    ) {
+                        graphics.drawImage(outer$MirrorSpriteImageJPanel.result, 0, 0, outer$MirrorSpriteImageJPanel.result.getWidth(
+                                null), outer$MirrorSpriteImageJPanel.result.getHeight(
+                                null), 
+                            null);
 
+
+                    }
 
                 }
 
-            }
-
-        }();
+            }())(this);
 
         this.jPanel2= new JPanel();
 
@@ -262,14 +262,14 @@ export class MirrorSpriteImageJPanel extends JPanel implements ImageProcessorInp
 
         this.imageHeightIsFrameSizeJCheckBox!.setEnabled(false);
 
-        this.imageHeightIsFrameSizeJCheckBox!.addActionListener(new class extends ActionListener {
+        this.imageHeightIsFrameSizeJCheckBox!.addActionListener(((outer$MirrorSpriteImageJPanel: MirrorSpriteImageJPanel) => new class extends ActionListener {
 
-                public actionPerformed(evt: ActionEvent){
-                    imageHeightIsFrameSizeJCheckBoxActionPerformed(evt);
+                    public actionPerformed(evt: ActionEvent){
+                        outer$MirrorSpriteImageJPanel.imageHeightIsFrameSizeJCheckBoxActionPerformed(evt);
 
-                }
+                    }
 
-            }());
+                }())(this));
 
         this.horizontalJCheckBox!.setSelected(true);
 
@@ -285,14 +285,14 @@ export class MirrorSpriteImageJPanel extends JPanel implements ImageProcessorInp
 
         this.generateJButton!.setText("Generate");
 
-        this.generateJButton!.addActionListener(new class extends ActionListener {
+        this.generateJButton!.addActionListener(((outer$MirrorSpriteImageJPanel: MirrorSpriteImageJPanel) => new class extends ActionListener {
 
-                public actionPerformed(evt: ActionEvent){
-                    generateJButtonActionPerformed(evt);
+                    public actionPerformed(evt: ActionEvent){
+                        outer$MirrorSpriteImageJPanel.generateJButtonActionPerformed(evt);
 
-                }
+                    }
 
-            }());
+                }())(this));
 
 
         let jPanel2Layout: org.jdesktop.layout.GroupLayout = new org.jdesktop.layout.GroupLayout(this.jPanel2);;
@@ -336,25 +336,25 @@ export class MirrorSpriteImageJPanel extends JPanel implements ImageProcessorInp
     }
 
 
-    private generateJButton: JButton;
+    generateJButton: JButton;
 
-    private horizontalJCheckBox: JCheckBox;
+    horizontalJCheckBox: JCheckBox;
 
-    private imageHeightIsFrameSizeJCheckBox: JCheckBox;
+    imageHeightIsFrameSizeJCheckBox: JCheckBox;
 
-    private jLabel2: JLabel;
+    jLabel2: JLabel;
 
-    private jLayeredPane1: JLayeredPane;
+    jLayeredPane1: JLayeredPane;
 
-    private jPanel1: JPanel;
+    jPanel1: JPanel;
 
-    private jPanel2: JPanel;
+    jPanel2: JPanel;
 
-    private jPanel3: JPanel;
+    jPanel3: JPanel;
 
-    private verticleJCheckBox: JCheckBox;
+    verticleJCheckBox: JCheckBox;
 
-    private writeOverOriginalJCheckBox: JCheckBox;
+    writeOverOriginalJCheckBox: JCheckBox;
 
     public getImageProcessorInput(): ImageProcessorInput{
 

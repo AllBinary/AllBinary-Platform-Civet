@@ -67,7 +67,7 @@ import { AnalogControllerConfigurationEvent } from './AnalogControllerConfigurat
 export class AnalogControllerConfigurationEventHandler extends BasicEventHandler {
 
 
-    private static readonly instance: AnalogControllerConfigurationEventHandler = new AnalogControllerConfigurationEventHandler();
+    static readonly instance: AnalogControllerConfigurationEventHandler = new AnalogControllerConfigurationEventHandler();
 
     public static getInstance(): AnalogControllerConfigurationEventHandler{
 
@@ -79,7 +79,7 @@ export class AnalogControllerConfigurationEventHandler extends BasicEventHandler
     }
 
 
-    private readonly list: BasicArrayList = new BasicArrayListD();
+    readonly list: BasicArrayList = new BasicArrayListD();
 
     private constructor(){
 
@@ -125,9 +125,9 @@ export class AnalogControllerConfigurationEventHandler extends BasicEventHandler
             let index: number = this.list.size()!;--index >= 0; ) {
 
             try { 
-                let playerGameInput: AnalogControllerConfigurationEventListenerInterface = this.list.objectArray[index]! as AnalogControllerConfigurationEventListenerInterface;;
+                let playerGameInput: AnalogControllerConfigurationEventListenerInterface = this.list.objectArray[index]! as unknown as AnalogControllerConfigurationEventListenerInterface;;
 
-                playerGameInput!.onAnalogControllerConfigurationEvent(eventObject as AnalogControllerConfigurationEvent);
+                playerGameInput!.onAnalogControllerConfigurationEvent(eventObject as unknown as AnalogControllerConfigurationEvent);
 
             }
             catch (caught: any) {
@@ -151,9 +151,9 @@ export class AnalogControllerConfigurationEventHandler extends BasicEventHandler
 
     process(eventObject: AllBinaryEventObject, eventListenerInterface: EventListenerInterface){
 
-        let analogControllerConfigurationEventListenerInterface: AnalogControllerConfigurationEventListenerInterface = (eventListenerInterface as AnalogControllerConfigurationEventListenerInterface);;
+        let analogControllerConfigurationEventListenerInterface: AnalogControllerConfigurationEventListenerInterface = (eventListenerInterface as unknown as AnalogControllerConfigurationEventListenerInterface);;
 
-        analogControllerConfigurationEventListenerInterface!.onAnalogControllerConfigurationEvent(eventObject as AnalogControllerConfigurationEvent);
+        analogControllerConfigurationEventListenerInterface!.onAnalogControllerConfigurationEvent(eventObject as unknown as AnalogControllerConfigurationEvent);
 
     }
 

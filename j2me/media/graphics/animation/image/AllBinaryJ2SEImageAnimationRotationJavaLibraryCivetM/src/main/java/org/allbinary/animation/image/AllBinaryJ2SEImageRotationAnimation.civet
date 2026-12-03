@@ -89,39 +89,39 @@ import { AlphaProcessor } from './AlphaProcessor.js';
 export class AllBinaryJ2SEImageRotationAnimation extends ImageBaseRotationAnimation {
 
 
-    private readonly imageRotationUtil: ImageRotationUtil = ImageRotationUtil.getInstance()!;
+    readonly imageRotationUtil: ImageRotationUtil = ImageRotationUtil.getInstance()!;
 
-    private readonly imageModifierUtil: ImageModifierUtil = ImageModifierUtil.getInstanceOrCreate()!;
+    readonly imageModifierUtil: ImageModifierUtil = ImageModifierUtil.getInstanceOrCreate()!;
 
-    private readonly realOriginalImage: Image;
+    readonly realOriginalImage: Image;
 
-    private readonly originalImageArray: Image[] = new Array(1);
+    readonly originalImageArray: Image[] = new Array(1);
 
-    private readonly twoImages: Image[] = new Array(2);
+    readonly twoImages: Image[] = new Array(2);
 
-    private imageToShow: Image;
+    imageToShow: Image;
 
-    private bufferedImageIndex: number= 0;
+    bufferedImageIndex: number= 0;
 
-    private lastScaleX: number = 1.0;
+    lastScaleX: number = 1.0;
 
-    private lastScaleY: number = 1.0;
+    lastScaleY: number = 1.0;
 
-    private scaleX: number = 1.0;
+    scaleX: number = 1.0;
 
-    private scaleY: number = 1.0;
+    scaleY: number = 1.0;
 
-    private maxScaleX: number= 0.0;
+    maxScaleX: number= 0.0;
 
-    private maxScaleY: number= 0.0;
+    maxScaleY: number= 0.0;
 
-    private alphaProcessor: ModifierBaseProcessor = ModifierBaseProcessor.getInstance()!;
+    alphaProcessor: ModifierBaseProcessor = ModifierBaseProcessor.getInstance()!;
 
-    private setColorProcessor: ModifierBaseProcessor = ModifierBaseProcessor.getInstance()!;
+    setColorProcessor: ModifierBaseProcessor = ModifierBaseProcessor.getInstance()!;
 
-    private changeColorProcessor: ModifierBaseProcessor = ModifierBaseProcessor.getInstance()!;
+    changeColorProcessor: ModifierBaseProcessor = ModifierBaseProcessor.getInstance()!;
 
-    private scaleProcessor: ScaleBaseProcessor = ScaleProcessor.getInstance()!;
+    scaleProcessor: ScaleBaseProcessor = ScaleProcessor.getInstance()!;
 
     public constructor(originalImage: Image, image: Image, angleInfo: AngleInfo, totalAngle: number, animationBehavior: AnimationBehavior){
         super(image, angleInfo, totalAngle, animationBehavior);

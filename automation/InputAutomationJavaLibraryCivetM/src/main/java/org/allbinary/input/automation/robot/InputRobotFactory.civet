@@ -99,7 +99,7 @@ export class InputRobotFactory
     extends Object {
 
 
-    private static readonly inputRobotFactory: InputRobotFactory = new InputRobotFactory();
+    static readonly inputRobotFactory: InputRobotFactory = new InputRobotFactory();
 
     //@Throws(Exception.constructor)
 
@@ -132,7 +132,7 @@ export class InputRobotFactory
 
 
         while(iterator.hasNext()) {
-            InputRobotFactory.loadLibrary(iterator.next() as InputRobotInterface);
+            InputRobotFactory.loadLibrary(iterator.next() as unknown as InputRobotInterface);
 
         }
 
@@ -146,11 +146,11 @@ export class InputRobotFactory
         let logUtil: LogUtil = LogUtil.getInstance()!;;
 
 
-        if(InterfaceUtil.isImplemented(SecuredNativeLibraryInterface, inputRobotInterface)) {
+        if(InterfaceUtil.isImplemented(('SecuredNativeLibraryInterface' as unknown as Function), inputRobotInterface)) {
             logUtil!.putF("Loading Library: " + inputRobotInterface!.getName(), "InputRobotFactory", "loadLibraries");
 
 
-            let securedNativeLibraryInterface: SecuredNativeLibraryInterface = inputRobotInterface as SecuredNativeLibraryInterface;;
+            let securedNativeLibraryInterface: SecuredNativeLibraryInterface = inputRobotInterface as unknown as SecuredNativeLibraryInterface;;
 
             securedNativeLibraryInterface!.load();
 
@@ -162,11 +162,11 @@ export class InputRobotFactory
 
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
 
-    private readonly commonStrings: CommonStrings = CommonStrings.getInstance()!;
+    readonly commonStrings: CommonStrings = CommonStrings.getInstance()!;
 
-    private readonly hashtable: ABHashtable<any, any> = StdUtil.getInstance()!.createHashtable()!;
+    readonly hashtable: ABHashtable<any, any> = StdUtil.getInstance()!.createHashtable()!;
 
-    private helpSetListenerInterface: HelpSetListener;
+    helpSetListenerInterface: HelpSetListener;
 
     private constructor(){
 
@@ -187,7 +187,7 @@ export class InputRobotFactory
 
             for (
                 let i: number = 0;i < screens.length; i++) {
-                inputRobotInterface= new InputRobot(screens[i]!) as InputRobotInterface;
+                inputRobotInterface= new InputRobot(screens[i]!) as unknown as InputRobotInterface;
 
                 this.logUtil!.putF("Adding Robot: " + inputRobotInterface!.getName(), this, "getRobots");
 
@@ -328,11 +328,11 @@ export class InputRobotFactory
             inputRobotInterface= this.get(inputRobotArray[index]! as string);
 
 
-            if(InterfaceUtil.isImplemented(SecuredNativeLibraryInterface, inputRobotInterface)) {
+            if(InterfaceUtil.isImplemented(('SecuredNativeLibraryInterface' as unknown as Function), inputRobotInterface)) {
                 this.logUtil!.putF("Unloading Library: " + inputRobotInterface!.getName(), this, "unloadLibraries");
 
 
-                let securedNativeLibraryInterface: SecuredNativeLibraryInterface = inputRobotInterface as SecuredNativeLibraryInterface;;
+                let securedNativeLibraryInterface: SecuredNativeLibraryInterface = inputRobotInterface as unknown as SecuredNativeLibraryInterface;;
 
                 securedNativeLibraryInterface!.unload();
 
@@ -371,7 +371,7 @@ export class InputRobotFactory
 
 
         //if statement needs to be on the same line and ternary does not work the same way.
-        return this.hashtable.get(name) as InputRobotInterface;
+        return this.hashtable.get(name) as unknown as InputRobotInterface;
 
     }
 

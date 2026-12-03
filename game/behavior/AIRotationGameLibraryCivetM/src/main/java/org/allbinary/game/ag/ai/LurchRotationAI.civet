@@ -62,7 +62,7 @@ import { AngleIncrementInfo } from '../../../../../org/allbinary/math/AngleIncre
 export class LurchRotationAI extends LurchAI {
 
 
-    private rotationAnimationInterface: IndexedAnimation;
+    rotationAnimationInterface: IndexedAnimation;
 
     public constructor(ownerLayerInterface: AllBinaryLayer, gameInput: GameInput){
         super(ownerLayerInterface, gameInput);
@@ -71,7 +71,7 @@ export class LurchRotationAI extends LurchAI {
         //For kotlin this is before the body of the constructor.
 
 
-        let rotationAnimationInterfaceCompositeInterface: RotationAnimationInterfaceCompositeInterface = this.getOwnerLayerInterface() as RotationAnimationInterfaceCompositeInterface;;
+        let rotationAnimationInterfaceCompositeInterface: RotationAnimationInterfaceCompositeInterface = this.getOwnerLayerInterface() as unknown as RotationAnimationInterfaceCompositeInterface;;
 
         this.rotationAnimationInterface= rotationAnimationInterfaceCompositeInterface!.getRotationAnimationInterface();
 
@@ -92,13 +92,13 @@ export class LurchRotationAI extends LurchAI {
 
         if(this.currentRelativeAngle == 0) {
 
-            let rotationAnimationInterface: RotationAnimationInterface = this.rotationAnimationInterface as RotationAnimationInterface;;
+            let rotationAnimationInterface: RotationAnimationInterface = this.rotationAnimationInterface as unknown as RotationAnimationInterface;;
 
 
             let angleIncrementInfo: AngleIncrementInfo = rotationAnimationInterface!.getAngleInfoP()!.getAngleIncrementInfo()!;;
 
 
-            let rotationAnimationInterfaceCompositeInterface: RotationAnimationInterfaceCompositeInterface = this.getOwnerLayerInterface() as RotationAnimationInterfaceCompositeInterface;;
+            let rotationAnimationInterfaceCompositeInterface: RotationAnimationInterfaceCompositeInterface = this.getOwnerLayerInterface() as unknown as RotationAnimationInterfaceCompositeInterface;;
 
             rotationAnimationInterfaceCompositeInterface!.setFrame(angleIncrementInfo!.RIGHT_FRAME.intValue());
 
@@ -107,13 +107,13 @@ export class LurchRotationAI extends LurchAI {
 
         else  if(this.currentRelativeAngle == 180) {
 
-            let rotationAnimationInterface: RotationAnimationInterface = this.rotationAnimationInterface as RotationAnimationInterface;;
+            let rotationAnimationInterface: RotationAnimationInterface = this.rotationAnimationInterface as unknown as RotationAnimationInterface;;
 
 
             let angleIncrementInfo: AngleIncrementInfo = rotationAnimationInterface!.getAngleInfoP()!.getAngleIncrementInfo()!;;
 
 
-            let rotationAnimationInterfaceCompositeInterface: RotationAnimationInterfaceCompositeInterface = this.getOwnerLayerInterface() as RotationAnimationInterfaceCompositeInterface;;
+            let rotationAnimationInterfaceCompositeInterface: RotationAnimationInterfaceCompositeInterface = this.getOwnerLayerInterface() as unknown as RotationAnimationInterfaceCompositeInterface;;
 
             rotationAnimationInterfaceCompositeInterface!.setFrame(angleIncrementInfo!.LEFT_FRAME.intValue());
 

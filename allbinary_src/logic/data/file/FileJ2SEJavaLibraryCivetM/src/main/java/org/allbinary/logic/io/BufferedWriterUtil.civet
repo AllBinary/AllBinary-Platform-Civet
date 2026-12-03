@@ -78,7 +78,7 @@ export class BufferedWriterUtil
     extends Object {
 
 
-    private static readonly instance: BufferedWriterUtil = new BufferedWriterUtil();
+    static readonly instance: BufferedWriterUtil = new BufferedWriterUtil();
 
     public static getInstance(): BufferedWriterUtil{
 
@@ -90,13 +90,13 @@ export class BufferedWriterUtil
     }
 
 
-    private readonly logUtil: LogUtil = LogUtil.getInstance()!;
+    readonly logUtil: LogUtil = LogUtil.getInstance()!;
 
-    private readonly commonStrings: CommonStrings = CommonStrings.getInstance()!;
+    readonly commonStrings: CommonStrings = CommonStrings.getInstance()!;
 
-    private readonly commonLabels: CommonLabels = CommonLabels.getInstance()!;
+    readonly commonLabels: CommonLabels = CommonLabels.getInstance()!;
 
-    private readonly REMOVING_OLD: string = "Remove old for overwriting: ";
+    readonly REMOVING_OLD: string = "Remove old for overwriting: ";
     overwrite(...args: any[]): any {
 
 

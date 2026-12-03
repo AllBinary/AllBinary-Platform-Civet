@@ -63,11 +63,11 @@ export class ToastUtil
         /*Static stuff is not allowed for TypeScript inner classes*//**/
 
 
-        private readonly context: Context;
+        readonly context: Context;
 
-        private readonly string: string;
+        readonly string: string;
 
-        private readonly time: number;
+        readonly time: number;
 
         public constructor(context: Context, string: string, time: number){
 
@@ -107,7 +107,7 @@ export class ToastUtil
 
 
     }
-    private static readonly instance: ToastUtil = new ToastUtil();
+    static readonly instance: ToastUtil = new ToastUtil();
 
     public static getInstance(): ToastUtil{
 

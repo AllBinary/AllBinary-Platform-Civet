@@ -80,7 +80,7 @@ export class GameKeyFromMotionGestureEventListener extends CompleteMotionGesture
 
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
 
-    private previousGameKeyEvent: GameKeyEvent = GameKeyEvent.NONE;
+    previousGameKeyEvent: GameKeyEvent = GameKeyEvent.NONE;
 
     public onEvent(eventObject: AllBinaryEventObject){
         ForcedLogUtil.log(EventStrings.getInstance()!.PERFORMANCE_MESSAGE, this);
@@ -91,7 +91,7 @@ export class GameKeyFromMotionGestureEventListener extends CompleteMotionGesture
     public onCompleteMotionGestureInputEvent(completeMotionGestureInputEvent: CompleteMotionGestureInputEvent){
 
         try { 
-            let gameKeyCompleteMotionGestureInputEvent: GameKeyCompleteMotionGestureInputEvent = completeMotionGestureInputEvent as GameKeyCompleteMotionGestureInputEvent;;
+            let gameKeyCompleteMotionGestureInputEvent: GameKeyCompleteMotionGestureInputEvent = completeMotionGestureInputEvent as unknown as GameKeyCompleteMotionGestureInputEvent;;
 
 
             let gameKeyEvent: GameKeyEvent = gameKeyCompleteMotionGestureInputEvent!.getGameKeyEvent()!;;

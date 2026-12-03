@@ -57,7 +57,7 @@ export class ApplicationConfiguration
     extends Object {
 
 
-    private static instance: any = NullUtil.getInstance()!.NULL_OBJECT;
+    static instance: any = NullUtil.getInstance()!.NULL_OBJECT;
 
     public static getInstance(): ApplicationConfiguration{
 
@@ -71,18 +71,18 @@ export class ApplicationConfiguration
 
 
         //if statement needs to be on the same line and ternary does not work the same way.
-        return ApplicationConfiguration.instance as ApplicationConfiguration;
+        return ApplicationConfiguration.instance as unknown as ApplicationConfiguration;
 
     }
 
 
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
 
-    private fullscreen: boolean = true;
+    fullscreen: boolean = true;
 
-    private showTitleBar: boolean = false;
+    showTitleBar: boolean = false;
 
-    private progressBarView: boolean = false;
+    progressBarView: boolean = false;
 
     private constructor(){
 

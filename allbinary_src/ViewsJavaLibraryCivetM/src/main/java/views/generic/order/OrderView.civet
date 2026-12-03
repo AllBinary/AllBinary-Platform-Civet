@@ -88,7 +88,7 @@ export class OrderView extends HttpStoreComponentView implements DomNodeInterfac
 
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
 
-    private request: HttpServletRequest;
+    request: HttpServletRequest;
 
     order: Order;
 
@@ -102,7 +102,7 @@ export class OrderView extends HttpStoreComponentView implements DomNodeInterfac
 
         //For kotlin this is before the body of the constructor.
 
-        this.request= this.getPageContext()!.getRequest() as HttpServletRequest;
+        this.request= this.getPageContext()!.getRequest() as unknown as HttpServletRequest;
 
         this.getFormData();
 
@@ -175,7 +175,7 @@ export class OrderView extends HttpStoreComponentView implements DomNodeInterfac
 
 
     public addDomNodeInterfaces(){
-        this.addDomNodeInterface(this as DomNodeInterface);
+        this.addDomNodeInterface(this as unknown as DomNodeInterface);
 
     }
 

@@ -56,10 +56,10 @@ export class LoggingInitInfo
     extends Object {
 
 
-    private static logConfigInfoList: BasicArrayList = 
+    static logConfigInfoList: BasicArrayList = 
         null;
 
-    private static hasRead: boolean = false;
+    static hasRead: boolean = false;
 
     //@Throws(Exception.constructor)
     //@Synchronized //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
@@ -182,7 +182,7 @@ export class LoggingInitInfo
         for (
             let index: number = 0;index < size; index++) {
 
-            let logConfigInfo: LogConfig = LoggingInitInfo.logConfigInfoList!.objectArray[index]! as LogConfig;;
+            let logConfigInfo: LogConfig = LoggingInitInfo.logConfigInfoList!.objectArray[index]! as unknown as LogConfig;;
 
 
             let logTypeVector: BasicArrayList = logConfigInfo!.getTypeVector()!;;

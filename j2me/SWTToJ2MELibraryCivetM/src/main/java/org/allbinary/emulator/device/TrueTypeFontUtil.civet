@@ -111,7 +111,7 @@ import { TrueTypeFontUtilBase } from './TrueTypeFontUtilBase.js';
 export class TrueTypeFontUtil extends TrueTypeFontUtilBase {
 
 
-    private static readonly instance: TrueTypeFontUtil = new TrueTypeFontUtil();
+    static readonly instance: TrueTypeFontUtil = new TrueTypeFontUtil();
 
     public static getInstance(): TrueTypeFontUtil{
 
@@ -123,13 +123,13 @@ export class TrueTypeFontUtil extends TrueTypeFontUtilBase {
     }
 
 
-    private readonly preResourceImageUtil: PreResourceImageUtil = PreResourceImageUtil.getInstance()!;
+    readonly preResourceImageUtil: PreResourceImageUtil = PreResourceImageUtil.getInstance()!;
 
-    private readonly widthFloatArray: number[];
+    readonly widthFloatArray: number[];
 
     public fontImage: OpenGLESImage = OpenGLESImage.NULL_OPENGL_IMAGE;
 
-    private readonly widthScale: number;
+    readonly widthScale: number;
 
     private constructor(){
         super(2);
@@ -595,7 +595,7 @@ export class TrueTypeFontUtil extends TrueTypeFontUtilBase {
 
                     image.setName(canvasStrings!.FONT_ATLAS);
 
-                    this.fontImage= this.preResourceImageUtil!.encapsulate(image) as OpenGLESImage;
+                    this.fontImage= this.preResourceImageUtil!.encapsulate(image) as unknown as OpenGLESImage;
 
 
                 }
@@ -609,7 +609,7 @@ export class TrueTypeFontUtil extends TrueTypeFontUtilBase {
 
                     image.setName(canvasStrings!.FONT_ATLAS);
 
-                    this.fontImage= this.preResourceImageUtil!.encapsulate(image) as OpenGLESImage;
+                    this.fontImage= this.preResourceImageUtil!.encapsulate(image) as unknown as OpenGLESImage;
 
 
                 }
@@ -623,7 +623,7 @@ export class TrueTypeFontUtil extends TrueTypeFontUtilBase {
 
                     image.setName(canvasStrings!.FONT_ATLAS);
 
-                    this.fontImage= this.preResourceImageUtil!.encapsulate(image) as OpenGLESImage;
+                    this.fontImage= this.preResourceImageUtil!.encapsulate(image) as unknown as OpenGLESImage;
 
 
                 }
@@ -672,7 +672,7 @@ export class TrueTypeFontUtil extends TrueTypeFontUtilBase {
     public saveFontAtlasAsFile(){
 
         let image: Image = this.getFontBitmap(
-            null, cellSize, BasicColorFactory.getInstance()!.WHITE)!;;
+            null, this.cellSize, BasicColorFactory.getInstance()!.WHITE)!;;
 
 
         let imageLoader: ImageLoader = new ImageLoader();;
@@ -742,7 +742,7 @@ export class TrueTypeFontUtil extends TrueTypeFontUtilBase {
         let cellsPerRow7: number = this.CELLS_PER_ROW * 7;;
 
 
-        let image: Image = Image.createImage(textureSize, textureSize)!;;
+        let image: Image = Image.createImage(this.textureSize, this.textureSize)!;;
 
 
         let graphics: Graphics = image.getGraphics()!;;
@@ -766,10 +766,10 @@ export class TrueTypeFontUtil extends TrueTypeFontUtilBase {
 
 
         for (
-            let index: number = 0;index < size; index++) {
-            this.characterArray[0]= pattern[index];
+            let index: number = 0;index < this.size; index++) {
+            this.characterArray[0]= this.pattern[index];
 
-            _characterWidth[index]= bounds.getMaxX();
+            this._characterWidth[index]= bounds.getMaxX();
 
 
             if(bounds.getMaxY() - bounds.getPoint()!.getX() > biggestHeight)
@@ -778,7 +778,7 @@ export class TrueTypeFontUtil extends TrueTypeFontUtilBase {
 
             x += (cellSize>>1);
 
-            x -= (_characterWidth[index]>>1);
+            x -= (this._characterWidth[index]>>1);
 
             y=  -(cellSize>>1);
 
@@ -829,12 +829,12 @@ export class TrueTypeFontUtil extends TrueTypeFontUtilBase {
 
 
         for (
-            let index: number = 0;index < size; index++) {
-            this.characterArray[0]= pattern[index];
+            let index: number = 0;index < this.size; index++) {
+            this.characterArray[0]= this.pattern[index];
 
 
             if(this.characterArray[0] == ' ') {
-                _characterWidth[index]= (globalThis.Math.trunc(fontSize / 4));
+                this._characterWidth[index]= (globalThis.Math.trunc(fontSize / 4));
 
 
             }
@@ -846,30 +846,30 @@ export class TrueTypeFontUtil extends TrueTypeFontUtilBase {
 
                 let w: number = globalThis.Math.trunc((this.widthFloatArray[shortPatternIndex] / 75)) + 19;;
 
-                _characterWidth[index]= globalThis.Math.trunc(w);
+                this._characterWidth[index]= globalThis.Math.trunc(w);
 
 
                 if(this.characterArray[0] == '.' || this.characterArray[0] == '1')
-                    _characterWidth[index] += 4
+                    this._characterWidth[index] += 4
 
                 if(this.characterArray[0] >= 'a' && this.characterArray[0] < 'k')
-                    _characterWidth[index] -= 2
+                    this._characterWidth[index] -= 2
 
                 if(this.characterArray[0] >= 'k' && this.characterArray[0] < 'v')
-                    _characterWidth[index] -= 4
+                    this._characterWidth[index] -= 4
 
                 if(this.characterArray[0] >= 'v' && this.characterArray[0] < 'z')
-                    _characterWidth[index] -= 8
+                    this._characterWidth[index] -= 8
 
                 if(this.characterArray[0] == 'D')
-                    _characterWidth[index] -= 4
+                    this._characterWidth[index] -= 4
 
                 if(this.characterArray[0] >= 'A' && this.characterArray[0] <= 'Z')
-                    _characterWidth[index] -= 2
+                    this._characterWidth[index] -= 2
 
             }
 
-            _characterWidth[index]= globalThis.Math.trunc((_characterWidth[index] * this.widthScale));
+            this._characterWidth[index]= globalThis.Math.trunc((this._characterWidth[index] * this.widthScale));
 
         }
 
@@ -877,7 +877,7 @@ export class TrueTypeFontUtil extends TrueTypeFontUtilBase {
 
 
         //if statement needs to be on the same line and ternary does not work the same way.
-        return _characterWidth;
+        return this._characterWidth;
 
     }
 

@@ -63,7 +63,7 @@ export class StoreThemeCategoriesView
     implements DomNodeInterface {
 
 
-    private categoryInterface: StoreThemeCategoryInterface;
+    categoryInterface: StoreThemeCategoryInterface;
 
     public constructor(categoryInterface: StoreThemeCategoryInterface){
 
@@ -92,10 +92,10 @@ export class StoreThemeCategoriesView
         for (
             let i: number = 0;i < size; i++) {
 
-            let childCategoryInterface: CategoryInterface = childArray[i]! as CategoryInterface;;
+            let childCategoryInterface: CategoryInterface = childArray[i]! as unknown as CategoryInterface;;
 
 
-            let childCategoryNode: Node = new StoreThemeCategoriesView(childCategoryInterface as StoreThemeCategoryInterface).toXmlNode(document)!;;
+            let childCategoryNode: Node = new StoreThemeCategoriesView(childCategoryInterface as unknown as StoreThemeCategoryInterface).toXmlNode(document)!;;
 
             node.appendChild(childCategoryNode);
 

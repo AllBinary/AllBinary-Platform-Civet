@@ -115,57 +115,57 @@ import { OrderHistoryData } from './OrderHistoryData.js';
 export class OrderHistory extends Order implements OrderHistoryInterface {
 
 
-    private userName: string;
+    userName: string;
 
-    private shippingAddress: StreetAddress;
+    shippingAddress: StreetAddress;
 
-    private billingAddress: StreetAddress;
+    billingAddress: StreetAddress;
 
-    private payment: Payment;
+    payment: Payment;
 
-    private shipDate: string;
+    shipDate: string;
 
-    private orderDate: string;
+    orderDate: string;
 
-    private transDate: string;
+    transDate: string;
 
-    private cancelDate: string;
+    cancelDate: string;
 
-    private status: string;
+    status: string;
 
-    private subTotal: Money;
+    subTotal: Money;
 
-    private shippingCost: Money;
+    shippingCost: Money;
 
-    private taxes: Money;
+    taxes: Money;
 
-    private total: Money;
+    total: Money;
 
     public constructor(...args: any[]) {
         if(args.length === 1) {
             const basketInterface = args[0];
             super(basketInterface);
-            this.constructor$0(basketInterface);
+            this.constructor$OrderHistory$0(basketInterface);
 
         }
-        else if(args.length === 2 && args[0] instanceof BasketInterface && args[1] instanceof OrderHistory) {
+        else if(args.length === 2 && (args[0] != null && typeof args[0].addItem === 'function') && args[1] instanceof OrderHistory) {
             const basketInterface = args[0];
             const orderHistory = args[1];
             super(orderHistory!.getStoreName(), basketInterface, orderHistory!.getId(), orderHistory!.getShippingMethod(), orderHistory!.getSpecial(), orderHistory!.getPaymentMethod());
-            this.constructor$1(basketInterface, orderHistory);
+            this.constructor$OrderHistory$1(basketInterface, orderHistory);
 
         }
         else if(args.length === 2) {
             const basketInterface = args[0];
             const orderHistoryHashMap = args[1];
             super(orderHistoryHashMap!.get(StoreFrontData.getInstance()!.NAME) as string, basketInterface, orderHistoryHashMap!.get(OrderData.ID) as string, orderHistoryHashMap!.get(ShippingMethodData.NAME) as string, orderHistoryHashMap!.get(EntryData.getInstance()!.SPECIAL) as string, orderHistoryHashMap!.get(PaymentData.METHOD) as string);
-            this.constructor$2(basketInterface, orderHistoryHashMap);
+            this.constructor$OrderHistory$2(basketInterface, orderHistoryHashMap);
 
         }
 
     }
 
-    private constructor$0(basketInterface: BasketInterface): void {
+    private constructor$OrderHistory$0(basketInterface: BasketInterface): void {
 
 
         //For kotlin this is before the body of the constructor.
@@ -173,7 +173,7 @@ export class OrderHistory extends Order implements OrderHistoryInterface {
 
     }
 
-    private constructor$1(basketInterface: BasketInterface, orderHistory: OrderHistory): void {
+    private constructor$OrderHistory$1(basketInterface: BasketInterface, orderHistory: OrderHistory): void {
 
 
         //For kotlin this is before the body of the constructor.
@@ -215,7 +215,7 @@ export class OrderHistory extends Order implements OrderHistoryInterface {
 
     }
 
-    private constructor$2(basketInterface: BasketInterface, orderHistoryHashMap: HashMap<any, any>): void {
+    private constructor$OrderHistory$2(basketInterface: BasketInterface, orderHistoryHashMap: HashMap<any, any>): void {
 
 
         //For kotlin this is before the body of the constructor.

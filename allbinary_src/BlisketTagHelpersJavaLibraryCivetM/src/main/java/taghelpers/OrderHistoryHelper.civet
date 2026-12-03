@@ -103,25 +103,25 @@ export class OrderHistoryHelper extends TagHelper {
 
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
 
-    private weblisketSession: WeblisketSession;
+    weblisketSession: WeblisketSession;
 
-    private storeFrontInterface: StoreFrontInterface;
+    storeFrontInterface: StoreFrontInterface;
 
-    private readonly propertiesHashMap: HashMap<any, any>;
+    readonly propertiesHashMap: HashMap<any, any>;
 
-    private readonly pageContext: PageContext;
+    readonly pageContext: PageContext;
 
-    private readonly request: HttpServletRequest;
+    readonly request: HttpServletRequest;
 
-    private streetAddress: StreetAddress;
+    streetAddress: StreetAddress;
 
-    private id: string;
+    id: string;
 
-    private groupId: string;
+    groupId: string;
 
-    private status: string;
+    status: string;
 
-    private newStatus: string;
+    newStatus: string;
 
     public constructor(propertiesHashMap: HashMap<any, any>, pageContext: PageContext){
 
@@ -130,7 +130,7 @@ export class OrderHistoryHelper extends TagHelper {
 
         this.pageContext= pageContext;
 
-        this.request= pageContext!.getRequest() as HttpServletRequest;
+        this.request= pageContext!.getRequest() as unknown as HttpServletRequest;
 
 
         let storeName: string = propertiesHashMap!.get(StoreFrontData.getInstance()!.NAME) as string;;

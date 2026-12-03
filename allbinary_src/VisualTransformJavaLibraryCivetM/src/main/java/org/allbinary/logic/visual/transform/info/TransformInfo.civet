@@ -164,64 +164,64 @@ export class TransformInfo
     implements TransformInfoInterface {
 
 
-    readonly logUtil: LogUtil = LogUtil.getInstance()!;
+    logUtil: LogUtil = LogUtil.getInstance()!;
 
-    readonly commonStrings: CommonStrings = CommonStrings.getInstance()!;
+    commonStrings: CommonStrings = CommonStrings.getInstance()!;
 
-    private abeClientInformation: AbeClientInformationInterface = ServiceClientInformationInterfaceFactory.getInstance()!;
+    abeClientInformation: AbeClientInformationInterface = ServiceClientInformationInterfaceFactory.getInstance()!;
 
-    private isChild: boolean = false;
+    isChild: boolean = false;
 
-    private name: string;
+    name: string;
 
-    private storeName: string;
+    storeName: string;
 
-    private objectFileName: string;
+    objectFileName: string;
 
-    private anyType: any;
+    anyType: any;
 
-    private objectConfigFileName: string;
+    objectConfigFileName: string;
 
-    private objectConfigInterface: TransformInfoObjectConfigInterface;
+    objectConfigInterface: TransformInfoObjectConfigInterface;
 
-    private template: string;
+    template: string;
 
-    private templateFileName: string;
+    templateFileName: string;
 
-    private dataFileName: string;
+    dataFileName: string;
 
-    private data: string = StringUtil.getInstance()!.EMPTY_STRING;
+    data: string = StringUtil.getInstance()!.EMPTY_STRING;
 
     public constructor(...args: any[]) {
         super();if(args.length === 0) {
 
-            this.constructor$0();
+            this.constructor$TransformInfo$0();
 
         }
         else if(args.length === 1) {
 
-            this.constructor$1(args[0]);
+            this.constructor$TransformInfo$1(args[0]);
 
         }
         else if(args.length === 5) {
 
-            this.constructor$2(args[0], args[1], args[2], args[3], args[4]);
+            this.constructor$TransformInfo$2(args[0], args[1], args[2], args[3], args[4]);
 
         }
 
     }
 
-    private constructor$0(): void {
+    private constructor$TransformInfo$0(): void {
 
     }
 
-    private constructor$1(name: string): void {
+    private constructor$TransformInfo$1(name: string): void {
         this.setName(name);
 
 
     }
 
-    private constructor$2(name: string, objectFileName: string, objectConfigFileName: string, templateFileName: string, dataFileName: string): void {
+    private constructor$TransformInfo$2(name: string, objectFileName: string, objectConfigFileName: string, templateFileName: string, dataFileName: string): void {
         this.setName(name);
 
         this.setObjectFile(objectFileName);

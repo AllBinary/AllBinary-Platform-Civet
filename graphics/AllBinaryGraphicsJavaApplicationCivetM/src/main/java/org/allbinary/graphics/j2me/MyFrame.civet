@@ -195,15 +195,15 @@ import { ChangeListener } from '../../../../javax/swing/event/ChangeListener.js'
 export class MyFrame extends JFrame implements FileJDialogListenerInterface, HashMapJDialogListenerInterface, KeyListener {
 
 
-    private static readonly MAXWORKAREAS: number = 10;
+    static readonly MAXWORKAREAS: number = 10;
 
-    private static numberOfWorkAreas: number = 0;
+    static numberOfWorkAreas: number = 0;
 
-    private static readonly PATH: string = "G:/mnt/bc/mydev/work/graphics/AllBinaryGraphicsJavaApplication";
+    static readonly PATH: string = "G:/mnt/bc/mydev/work/graphics/AllBinaryGraphicsJavaApplication";
 
-    private static readonly SAVE_PATH: string = MyFrame.PATH + "/save";
+    static readonly SAVE_PATH: string = MyFrame.PATH + "/save";
 
-    private static readonly TEMPLATE_EXPORT_PATH: string = MyFrame.PATH + "/templates/export";
+    static readonly TEMPLATE_EXPORT_PATH: string = MyFrame.PATH + "/templates/export";
 
     public static main(args: string[]){
 
@@ -236,21 +236,21 @@ export class MyFrame extends JFrame implements FileJDialogListenerInterface, Has
 
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
 
-    private readonly commonStrings: CommonStrings = CommonStrings.getInstance()!;
+    readonly commonStrings: CommonStrings = CommonStrings.getInstance()!;
 
-    private readonly guiLog: GuiLog = GuiLog.getInstance()!;
+    readonly guiLog: GuiLog = GuiLog.getInstance()!;
 
-    private readonly xslHelper: XslHelper = XslHelper.getInstance()!;
+    readonly xslHelper: XslHelper = XslHelper.getInstance()!;
 
-    private readonly JAVA_TEMPLATE: string = "svgExport.xsl";
+    readonly JAVA_TEMPLATE: string = "svgExport.xsl";
 
-    private readonly SAVEEXTENSION: string = ".gxml";
+    readonly SAVEEXTENSION: string = ".gxml";
 
-    private readonly JAVAEXTENSION: string = ".javax";
+    readonly JAVAEXTENSION: string = ".javax";
 
-    private fileJDialog: FileJDialog;
+    fileJDialog: FileJDialog;
 
-    private rotateJDialog: RotateJDialog;
+    rotateJDialog: RotateJDialog;
 
     public constructor(){
 
@@ -367,64 +367,64 @@ export class MyFrame extends JFrame implements FileJDialogListenerInterface, Has
 
         this.jMenu1= new JMenu();
 
-        addWindowListener(new class extends WindowAdapter {
+        addWindowListener(((outer$MyFrame: MyFrame) => new class extends WindowAdapter {
 
-                public windowClosing(evt: WindowEvent){
-                    exitForm(evt);
+                    public windowClosing(evt: WindowEvent){
+                        outer$MyFrame.exitForm(evt);
 
-                }
+                    }
 
-            }());
+                }())(this));
 
         this.jButton2!.setText("New");
 
-        this.jButton2!.addActionListener(new class extends ActionListener {
+        this.jButton2!.addActionListener(((outer$MyFrame: MyFrame) => new class extends ActionListener {
 
-                public actionPerformed(evt: ActionEvent){
-                    jButton2ActionPerformed(evt);
+                    public actionPerformed(evt: ActionEvent){
+                        outer$MyFrame.jButton2ActionPerformed(evt);
 
-                }
+                    }
 
-            }());
+                }())(this));
 
         this.jToolBar1!.add(this.jButton2);
 
         this.saveJButton!.setText("Save");
 
-        this.saveJButton!.addActionListener(new class extends ActionListener {
+        this.saveJButton!.addActionListener(((outer$MyFrame: MyFrame) => new class extends ActionListener {
 
-                public actionPerformed(evt: ActionEvent){
-                    saveJButtonActionPerformed(evt);
+                    public actionPerformed(evt: ActionEvent){
+                        outer$MyFrame.saveJButtonActionPerformed(evt);
 
-                }
+                    }
 
-            }());
+                }())(this));
 
         this.jToolBar1!.add(this.saveJButton);
 
         this.jButton1!.setText("Export");
 
-        this.jButton1!.addActionListener(new class extends ActionListener {
+        this.jButton1!.addActionListener(((outer$MyFrame: MyFrame) => new class extends ActionListener {
 
-                public actionPerformed(evt: ActionEvent){
-                    jButton1ActionPerformed(evt);
+                    public actionPerformed(evt: ActionEvent){
+                        outer$MyFrame.jButton1ActionPerformed(evt);
 
-                }
+                    }
 
-            }());
+                }())(this));
 
         this.jToolBar1!.add(this.jButton1);
 
         this.openJButton!.setText("Open");
 
-        this.openJButton!.addActionListener(new class extends ActionListener {
+        this.openJButton!.addActionListener(((outer$MyFrame: MyFrame) => new class extends ActionListener {
 
-                public actionPerformed(evt: ActionEvent){
-                    openJButtonActionPerformed(evt);
+                    public actionPerformed(evt: ActionEvent){
+                        outer$MyFrame.openJButtonActionPerformed(evt);
 
-                }
+                    }
 
-            }());
+                }())(this));
 
         this.jToolBar1!.add(this.openJButton);
 
@@ -450,27 +450,27 @@ export class MyFrame extends JFrame implements FileJDialogListenerInterface, Has
 
         this.playJButton!.setText("Play");
 
-        this.playJButton!.addMouseListener(new class extends MouseAdapter {
+        this.playJButton!.addMouseListener(((outer$MyFrame: MyFrame) => new class extends MouseAdapter {
 
-                public mousePressed(evt: MouseEvent){
-                    playJButtonMousePressed(evt);
+                    public mousePressed(evt: MouseEvent){
+                        outer$MyFrame.playJButtonMousePressed(evt);
 
-                }
+                    }
 
-            }());
+                }())(this));
 
         this.jToolBar1!.add(this.playJButton);
 
         this.stopJjButton!.setText("Stop");
 
-        this.stopJjButton!.addMouseListener(new class extends MouseAdapter {
+        this.stopJjButton!.addMouseListener(((outer$MyFrame: MyFrame) => new class extends MouseAdapter {
 
-                public mousePressed(evt: MouseEvent){
-                    stopJjButtonMousePressed(evt);
+                    public mousePressed(evt: MouseEvent){
+                        outer$MyFrame.stopJjButtonMousePressed(evt);
 
-                }
+                    }
 
-            }());
+                }())(this));
 
         this.jToolBar1!.add(this.stopJjButton);
 
@@ -482,14 +482,14 @@ export class MyFrame extends JFrame implements FileJDialogListenerInterface, Has
 
         this.jTabbedPane!.setMinimumSize(new Dimension(550, 400));
 
-        this.jTabbedPane!.addChangeListener(new class extends ChangeListener {
+        this.jTabbedPane!.addChangeListener(((outer$MyFrame: MyFrame) => new class extends ChangeListener {
 
-                public stateChanged(evt: ChangeEvent){
-                    jTabbedPaneStateChanged(evt);
+                    public stateChanged(evt: ChangeEvent){
+                        outer$MyFrame.jTabbedPaneStateChanged(evt);
 
-                }
+                    }
 
-            }());
+                }())(this));
 
         this.mainJPanel!.add(this.jTabbedPane);
 
@@ -507,51 +507,51 @@ export class MyFrame extends JFrame implements FileJDialogListenerInterface, Has
 
         this.fileJMenu!.setText("File");
 
-        this.fileJMenu!.addActionListener(new class extends ActionListener {
+        this.fileJMenu!.addActionListener(((outer$MyFrame: MyFrame) => new class extends ActionListener {
 
-                public actionPerformed(evt: ActionEvent){
-                    fileJMenuActionPerformed(evt);
+                    public actionPerformed(evt: ActionEvent){
+                        outer$MyFrame.fileJMenuActionPerformed(evt);
 
-                }
+                    }
 
-            }());
+                }())(this));
 
         this.newJMenuItem!.setText("New");
 
-        this.newJMenuItem!.addActionListener(new class extends ActionListener {
+        this.newJMenuItem!.addActionListener(((outer$MyFrame: MyFrame) => new class extends ActionListener {
 
-                public actionPerformed(evt: ActionEvent){
-                    newJMenuItemActionPerformed(evt);
+                    public actionPerformed(evt: ActionEvent){
+                        outer$MyFrame.newJMenuItemActionPerformed(evt);
 
-                }
+                    }
 
-            }());
+                }())(this));
 
         this.fileJMenu!.add(this.newJMenuItem);
 
         this.openJMenuItem!.setText("Open");
 
-        this.openJMenuItem!.addActionListener(new class extends ActionListener {
+        this.openJMenuItem!.addActionListener(((outer$MyFrame: MyFrame) => new class extends ActionListener {
 
-                public actionPerformed(evt: ActionEvent){
-                    openJMenuItemActionPerformed(evt);
+                    public actionPerformed(evt: ActionEvent){
+                        outer$MyFrame.openJMenuItemActionPerformed(evt);
 
-                }
+                    }
 
-            }());
+                }())(this));
 
         this.fileJMenu!.add(this.openJMenuItem);
 
         this.saveJMenuItem!.setText("Save");
 
-        this.saveJMenuItem!.addMouseListener(new class extends MouseAdapter {
+        this.saveJMenuItem!.addMouseListener(((outer$MyFrame: MyFrame) => new class extends MouseAdapter {
 
-                public mousePressed(evt: MouseEvent){
-                    saveJMenuItemMousePressed(evt);
+                    public mousePressed(evt: MouseEvent){
+                        outer$MyFrame.saveJMenuItemMousePressed(evt);
 
-                }
+                    }
 
-            }());
+                }())(this));
 
         this.fileJMenu!.add(this.saveJMenuItem);
 
@@ -561,27 +561,27 @@ export class MyFrame extends JFrame implements FileJDialogListenerInterface, Has
 
         this.exportJMenuItem1!.setText("Export");
 
-        this.exportJMenuItem1!.addActionListener(new class extends ActionListener {
+        this.exportJMenuItem1!.addActionListener(((outer$MyFrame: MyFrame) => new class extends ActionListener {
 
-                public actionPerformed(evt: ActionEvent){
-                    exportJMenuItem1ActionPerformed(evt);
+                    public actionPerformed(evt: ActionEvent){
+                        outer$MyFrame.exportJMenuItem1ActionPerformed(evt);
 
-                }
+                    }
 
-            }());
+                }())(this));
 
         this.fileJMenu!.add(this.exportJMenuItem1);
 
         this.exitJMenuItem!.setText("Exit");
 
-        this.exitJMenuItem!.addActionListener(new class extends ActionListener {
+        this.exitJMenuItem!.addActionListener(((outer$MyFrame: MyFrame) => new class extends ActionListener {
 
-                public actionPerformed(evt: ActionEvent){
-                    exitJMenuItemActionPerformed(evt);
+                    public actionPerformed(evt: ActionEvent){
+                        outer$MyFrame.exitJMenuItemActionPerformed(evt);
 
-                }
+                    }
 
-            }());
+                }())(this));
 
         this.fileJMenu!.add(this.exitJMenuItem);
 
@@ -591,27 +591,27 @@ export class MyFrame extends JFrame implements FileJDialogListenerInterface, Has
 
         this.zoomInJMenuItem!.setText("Zoom In");
 
-        this.zoomInJMenuItem!.addMouseListener(new class extends MouseAdapter {
+        this.zoomInJMenuItem!.addMouseListener(((outer$MyFrame: MyFrame) => new class extends MouseAdapter {
 
-                public mousePressed(evt: MouseEvent){
-                    zoomInJMenuItemMousePressed(evt);
+                    public mousePressed(evt: MouseEvent){
+                        outer$MyFrame.zoomInJMenuItemMousePressed(evt);
 
-                }
+                    }
 
-            }());
+                }())(this));
 
         this.viewJMenu!.add(this.zoomInJMenuItem);
 
         this.zoomOutJMenuItem!.setText("Zoom Out");
 
-        this.zoomOutJMenuItem!.addMouseListener(new class extends MouseAdapter {
+        this.zoomOutJMenuItem!.addMouseListener(((outer$MyFrame: MyFrame) => new class extends MouseAdapter {
 
-                public mousePressed(evt: MouseEvent){
-                    zoomOutJMenuItemMousePressed(evt);
+                    public mousePressed(evt: MouseEvent){
+                        outer$MyFrame.zoomOutJMenuItemMousePressed(evt);
 
-                }
+                    }
 
-            }());
+                }())(this));
 
         this.viewJMenu!.add(this.zoomOutJMenuItem);
 
@@ -621,14 +621,14 @@ export class MyFrame extends JFrame implements FileJDialogListenerInterface, Has
 
         this.explodeAllJMenuItem!.setText("Explode All");
 
-        this.explodeAllJMenuItem!.addMouseListener(new class extends MouseAdapter {
+        this.explodeAllJMenuItem!.addMouseListener(((outer$MyFrame: MyFrame) => new class extends MouseAdapter {
 
-                public mousePressed(evt: MouseEvent){
-                    explodeAllJMenuItemMousePressed(evt);
+                    public mousePressed(evt: MouseEvent){
+                        outer$MyFrame.explodeAllJMenuItemMousePressed(evt);
 
-                }
+                    }
 
-            }());
+                }())(this));
 
         this.objectJMenu!.add(this.explodeAllJMenuItem);
 
@@ -636,14 +636,14 @@ export class MyFrame extends JFrame implements FileJDialogListenerInterface, Has
 
         this.frameJMenu!.setText("Frame");
 
-        this.frameJMenu!.addActionListener(new class extends ActionListener {
+        this.frameJMenu!.addActionListener(((outer$MyFrame: MyFrame) => new class extends ActionListener {
 
-                public actionPerformed(evt: ActionEvent){
-                    frameJMenuActionPerformed(evt);
+                    public actionPerformed(evt: ActionEvent){
+                        outer$MyFrame.frameJMenuActionPerformed(evt);
 
-                }
+                    }
 
-            }());
+                }())(this));
 
         this.previousFrameJMenuItem!.setText("Previous");
 
@@ -675,14 +675,14 @@ export class MyFrame extends JFrame implements FileJDialogListenerInterface, Has
 
         this.centerJMenuItem!.setText("Center");
 
-        this.centerJMenuItem!.addActionListener(new class extends ActionListener {
+        this.centerJMenuItem!.addActionListener(((outer$MyFrame: MyFrame) => new class extends ActionListener {
 
-                public actionPerformed(evt: ActionEvent){
-                    centerJMenuItemActionPerformed(evt);
+                    public actionPerformed(evt: ActionEvent){
+                        outer$MyFrame.centerJMenuItemActionPerformed(evt);
 
-                }
+                    }
 
-            }());
+                }())(this));
 
         this.generateJMenu!.add(this.centerJMenuItem);
 
@@ -692,14 +692,14 @@ export class MyFrame extends JFrame implements FileJDialogListenerInterface, Has
 
         this.autoExplodeJMenuItem!.setText("Explode");
 
-        this.autoExplodeJMenuItem!.addMouseListener(new class extends MouseAdapter {
+        this.autoExplodeJMenuItem!.addMouseListener(((outer$MyFrame: MyFrame) => new class extends MouseAdapter {
 
-                public mousePressed(evt: MouseEvent){
-                    autoExplodeJMenuItemMousePressed(evt);
+                    public mousePressed(evt: MouseEvent){
+                        outer$MyFrame.autoExplodeJMenuItemMousePressed(evt);
 
-                }
+                    }
 
-            }());
+                }())(this));
 
         this.generateJMenu!.add(this.autoExplodeJMenuItem);
 
@@ -709,27 +709,27 @@ export class MyFrame extends JFrame implements FileJDialogListenerInterface, Has
 
         this.jMenuItem1!.setText("Mirror");
 
-        this.jMenuItem1!.addActionListener(new class extends ActionListener {
+        this.jMenuItem1!.addActionListener(((outer$MyFrame: MyFrame) => new class extends ActionListener {
 
-                public actionPerformed(evt: ActionEvent){
-                    jMenuItem1ActionPerformed(evt);
+                    public actionPerformed(evt: ActionEvent){
+                        outer$MyFrame.jMenuItem1ActionPerformed(evt);
 
-                }
+                    }
 
-            }());
+                }())(this));
 
         this.generateJMenu!.add(this.jMenuItem1);
 
         this.autoRotateGenerationJMenuItem!.setText("Rotate");
 
-        this.autoRotateGenerationJMenuItem!.addMouseListener(new class extends MouseAdapter {
+        this.autoRotateGenerationJMenuItem!.addMouseListener(((outer$MyFrame: MyFrame) => new class extends MouseAdapter {
 
-                public mousePressed(evt: MouseEvent){
-                    autoRotateGenerationJMenuItemMousePressed(evt);
+                    public mousePressed(evt: MouseEvent){
+                        outer$MyFrame.autoRotateGenerationJMenuItemMousePressed(evt);
 
-                }
+                    }
 
-            }());
+                }())(this));
 
         this.generateJMenu!.add(this.autoRotateGenerationJMenuItem);
 
@@ -956,7 +956,7 @@ export class MyFrame extends JFrame implements FileJDialogListenerInterface, Has
 
                 workAreaJPanel!.setLayout(new GridLayout(1, 1));
 
-                this.add(workAreaJPanel as WorkAreaJPanelInterface);
+                this.add(workAreaJPanel as unknown as WorkAreaJPanelInterface);
 
             }
 
@@ -1035,7 +1035,7 @@ export class MyFrame extends JFrame implements FileJDialogListenerInterface, Has
     export(){
 
         try { 
-            let workAreaJPanel: WorkAreaJPanelInterface = this.jTabbedPane!.getSelectedComponent() as WorkAreaJPanelInterface;;
+            let workAreaJPanel: WorkAreaJPanelInterface = this.jTabbedPane!.getSelectedComponent() as unknown as WorkAreaJPanelInterface;;
 
 
             let file: File = new File(this.SAVE_PATH + "/" + workAreaJPanel!.getName() + this.JAVAEXTENSION);;
@@ -1069,7 +1069,7 @@ export class MyFrame extends JFrame implements FileJDialogListenerInterface, Has
     save(){
 
         try { 
-            let workAreaJPanel: WorkAreaJPanelInterface = this.jTabbedPane!.getSelectedComponent() as WorkAreaJPanelInterface;;
+            let workAreaJPanel: WorkAreaJPanelInterface = this.jTabbedPane!.getSelectedComponent() as unknown as WorkAreaJPanelInterface;;
 
             DomHelper.getInstance()!.save(new File(this.SAVE_PATH + "/" + workAreaJPanel!.getName() + this.SAVEEXTENSION), workAreaJPanel!.toDocument());
 
@@ -1096,10 +1096,10 @@ export class MyFrame extends JFrame implements FileJDialogListenerInterface, Has
 
     public onHashMap(hashMap: HashMap<any, any>){
 
-        let angleIncrementInteger: Integer = hashMap!.get(Integer.valueOf(0)) as Integer;;
+        let angleIncrementInteger: Integer = hashMap!.get(Integer.valueOf(0)) as unknown as Integer;;
 
 
-        let totalRotationInteger: Integer = hashMap!.get(Integer.valueOf(1)) as Integer;;
+        let totalRotationInteger: Integer = hashMap!.get(Integer.valueOf(1)) as unknown as Integer;;
 
         this.getSelectedWorkArea()!.autoRotate(angleIncrementInteger!.intValue(), totalRotationInteger!.intValue());
 
@@ -1111,7 +1111,7 @@ export class MyFrame extends JFrame implements FileJDialogListenerInterface, Has
 
 
         //if statement needs to be on the same line and ternary does not work the same way.
-        return this.jTabbedPane!.getSelectedComponent() as WorkAreaJPanelInterface;
+        return this.jTabbedPane!.getSelectedComponent() as unknown as WorkAreaJPanelInterface;
 
     }
 
@@ -1127,14 +1127,14 @@ export class MyFrame extends JFrame implements FileJDialogListenerInterface, Has
         for (
             let index: number = 0;index < numberOfTabs; index++) {
 
-            let workAreaJPanel: WorkAreaJPanelInterface = this.jTabbedPane!.getComponentAt(index) as WorkAreaJPanelInterface;;
+            let workAreaJPanel: WorkAreaJPanelInterface = this.jTabbedPane!.getComponentAt(index) as unknown as WorkAreaJPanelInterface;;
 
             workAreaJPanel!.deselect();
 
         }
 
 
-        let workAreaJPanel: WorkAreaJPanelInterface = this.jTabbedPane!.getSelectedComponent() as WorkAreaJPanelInterface;;
+        let workAreaJPanel: WorkAreaJPanelInterface = this.jTabbedPane!.getSelectedComponent() as unknown as WorkAreaJPanelInterface;;
 
 
         if(workAreaJPanel != 
@@ -1165,12 +1165,12 @@ export class MyFrame extends JFrame implements FileJDialogListenerInterface, Has
 
             }
 
-            this.jTabbedPane!.addTab(newCanvasInterface!.getName(), newCanvasInterface as JPanel);
+            this.jTabbedPane!.addTab(newCanvasInterface!.getName(), newCanvasInterface as unknown as JPanel);
 
-            this.jTabbedPane!.setSelectedComponent(newCanvasInterface as JPanel);
+            this.jTabbedPane!.setSelectedComponent(newCanvasInterface as unknown as JPanel);
 
 
-            let animationThread: Thread = new Thread(newCanvasInterface as Runnable);;
+            let animationThread: Thread = new Thread(newCanvasInterface as unknown as Runnable);;
 
             animationThread!.start();
 
@@ -1209,97 +1209,97 @@ export class MyFrame extends JFrame implements FileJDialogListenerInterface, Has
     }
 
 
-    private animateJButton: JButton;
+    animateJButton: JButton;
 
-    private autoDamageJMenuItem: JMenuItem;
+    autoDamageJMenuItem: JMenuItem;
 
-    private autoExplodeJMenuItem: JMenuItem;
+    autoExplodeJMenuItem: JMenuItem;
 
-    private autoGrowJMenuItem: JMenuItem;
+    autoGrowJMenuItem: JMenuItem;
 
-    private autoRotateGenerationJMenuItem: JMenuItem;
+    autoRotateGenerationJMenuItem: JMenuItem;
 
-    private autoSheildMenuItem: JMenuItem;
+    autoSheildMenuItem: JMenuItem;
 
-    private autoShrinkJMenuItem: JMenuItem;
+    autoShrinkJMenuItem: JMenuItem;
 
-    private centerJMenuItem: JMenuItem;
+    centerJMenuItem: JMenuItem;
 
-    private copyJMenuItem1: JMenuItem;
+    copyJMenuItem1: JMenuItem;
 
-    private exitJMenuItem: JMenuItem;
+    exitJMenuItem: JMenuItem;
 
-    private explodeAllJMenuItem: JMenuItem;
+    explodeAllJMenuItem: JMenuItem;
 
-    private exportJMenuItem1: JMenuItem;
+    exportJMenuItem1: JMenuItem;
 
-    private fileJMenu: JMenu;
+    fileJMenu: JMenu;
 
-    private frameJMenu: JMenu;
+    frameJMenu: JMenu;
 
-    private generateJMenu: JMenu;
+    generateJMenu: JMenu;
 
-    private insertAfterJMenuItem: JMenuItem;
+    insertAfterJMenuItem: JMenuItem;
 
-    private insertBeforeJMenuItem: JMenuItem;
+    insertBeforeJMenuItem: JMenuItem;
 
-    private jButton1: JButton;
+    jButton1: JButton;
 
-    private jButton2: JButton;
+    jButton2: JButton;
 
-    private jButton3: JButton;
+    jButton3: JButton;
 
-    private jButton4: JButton;
+    jButton4: JButton;
 
-    private jButton41: JButton;
+    jButton41: JButton;
 
-    private jButton5: JButton;
+    jButton5: JButton;
 
-    private jMenu1: JMenu;
+    jMenu1: JMenu;
 
-    private jMenuItem1: JMenuItem;
+    jMenuItem1: JMenuItem;
 
-    private jPanel1: JPanel;
+    jPanel1: JPanel;
 
-    private jTabbedPane: JTabbedPane;
+    jTabbedPane: JTabbedPane;
 
-    private jToolBar1: JToolBar;
+    jToolBar1: JToolBar;
 
-    private mainJPanel: JPanel;
+    mainJPanel: JPanel;
 
-    private menuJMenuBar: JMenuBar;
+    menuJMenuBar: JMenuBar;
 
-    private newJMenuItem: JMenuItem;
+    newJMenuItem: JMenuItem;
 
-    private nextFrameJMenuItem: JMenuItem;
+    nextFrameJMenuItem: JMenuItem;
 
-    private objectJMenu: JMenu;
+    objectJMenu: JMenu;
 
-    private openJButton: JButton;
+    openJButton: JButton;
 
-    private openJMenuItem: JMenuItem;
+    openJMenuItem: JMenuItem;
 
-    private playJButton: JButton;
+    playJButton: JButton;
 
-    private previousFrameJMenuItem: JMenuItem;
+    previousFrameJMenuItem: JMenuItem;
 
-    private removeJMenuItem: JMenuItem;
+    removeJMenuItem: JMenuItem;
 
-    private saveAsJMenuItem: JMenuItem;
+    saveAsJMenuItem: JMenuItem;
 
-    private saveJButton: JButton;
+    saveJButton: JButton;
 
-    private saveJMenuItem: JMenuItem;
+    saveJMenuItem: JMenuItem;
 
-    private statusJPanel: JPanel;
+    statusJPanel: JPanel;
 
-    private stopJjButton: JButton;
+    stopJjButton: JButton;
 
-    private viewJMenu: JMenu;
+    viewJMenu: JMenu;
 
-    private zoomInJMenuItem: JMenuItem;
+    zoomInJMenuItem: JMenuItem;
 
-    private zoomOutJMenuItem: JMenuItem;
+    zoomOutJMenuItem: JMenuItem;
 
 }
 

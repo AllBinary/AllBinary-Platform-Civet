@@ -82,7 +82,7 @@ export class StoreCustomizerComponentUtil
     extends Object {
 
 
-    private static readonly instance: StoreCustomizerComponentUtil = new StoreCustomizerComponentUtil();
+    static readonly instance: StoreCustomizerComponentUtil = new StoreCustomizerComponentUtil();
 
     public static getInstance(): StoreCustomizerComponentUtil{
 
@@ -136,7 +136,7 @@ export class StoreCustomizerComponentUtil
         for (
             let index: number = 0;index < size; index++) {
 
-            let nextTransformInfoInterface: TransformInfo = allCustomizedViews!.get(index) as TransformInfo;;
+            let nextTransformInfoInterface: TransformInfo = allCustomizedViews!.get(index) as unknown as TransformInfo;;
 
 
             let allViewsToBeModified: BasicArrayList = customizerUtil!.getTransformInfoObjectConfigComponentNodesToCustomize(transformInfoInterface, nextTransformInfoInterface)!;;
@@ -177,7 +177,7 @@ export class StoreCustomizerComponentUtil
         for (
             let index: number = 0;index < size; index++) {
 
-            let nextTransformInfoInterface: TransformInfo = allViewsToBeModifiedVector!.get(index) as TransformInfo;;
+            let nextTransformInfoInterface: TransformInfo = allViewsToBeModifiedVector!.get(index) as unknown as TransformInfo;;
 
 
             let specifiedTransformInfoInterface: TransformInfoInterface = customizerUtil!.getTransformInfoInterfaceToCustomize(transformInfoInterface, nextTransformInfoInterface)!;;

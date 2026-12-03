@@ -115,38 +115,70 @@ import { LogConfigTypes } from '../../../org/allbinary/logic/communication/log/c
 export class CompoundContextTransformInfoObjectConfig extends GenericStoreTransformInfoObjectConfig {
 
 
-    readonly logUtil: LogUtil = LogUtil.getInstance()!;
+    logUtil: LogUtil = LogUtil.getInstance()!;
 
-    public constructor(abeClientInformation: Object, transformInfoInterface: Object){
-        super(abeClientInformation, transformInfoInterface);
+    public constructor(...args: any[]) {
+        super(...((function superArguments$(args: any[]): any[] {
+                        if(args.length === 2) {
+                            const abeClientInformation = args[0];
+                            const transformInfoInterface = args[1];
+                            return Array.of<any>(abeClientInformation, transformInfoInterface);
+                        }
+                        else if(args.length === 3) {
+                            const abeClientInformation = args[0];
+                            const transformInfoInterface = args[1];
+                            const document = args[2];
+                            return Array.of<any>(abeClientInformation, transformInfoInterface, document);
+                        }
+                        else if(args.length === 4) {
+                            const abeClientInformation = args[0];
+                            const transformInfoInterface = args[1];
+                            const name = args[2];
+                            const type = args[3];
+                            return Array.of<any>(abeClientInformation, transformInfoInterface, name, type);
+                        }
+
+                        return [];
+                })(args) as any[]));
+        if(args.length === 2) {
+            this.constructor$CompoundContextTransformInfoObjectConfig$0(args[0], args[1]);
+        }
+        else if(args.length === 3) {
+            this.constructor$CompoundContextTransformInfoObjectConfig$1(args[0], args[1], args[2]);
+        }
+        else if(args.length === 4) {
+            this.constructor$CompoundContextTransformInfoObjectConfig$2(args[0], args[1], args[2], args[3]);
+        }
+
+    }
+
+    private constructor$CompoundContextTransformInfoObjectConfig$0(abeClientInformation: Object, transformInfoInterface: Object): void {
 
 
         //For kotlin this is before the body of the constructor.
 
+
     }
 
-
-    public constructor(abeClientInformation: Object, transformInfoInterface: Object, document: Object){
-        super(abeClientInformation, transformInfoInterface, document);
+    private constructor$CompoundContextTransformInfoObjectConfig$1(abeClientInformation: Object, transformInfoInterface: Object, document: Object): void {
 
 
         //For kotlin this is before the body of the constructor.
 
         this.setDocument(this.generate(this.toXmlDoc()));
 
+
     }
 
-
-    public constructor(abeClientInformation: Object, transformInfoInterface: Object, name: string, type: string){
-        super(abeClientInformation, transformInfoInterface, name, type);
+    private constructor$CompoundContextTransformInfoObjectConfig$2(abeClientInformation: Object, transformInfoInterface: Object, name: string, type: string): void {
 
 
         //For kotlin this is before the body of the constructor.
 
         this.setDocument(this.generate(this.toXmlDoc()));
 
-    }
 
+    }
 
     //@Throws(Exception.constructor)
 
@@ -155,7 +187,7 @@ export class CompoundContextTransformInfoObjectConfig extends GenericStoreTransf
         let storeName: string = this.getTransformInfoInterface()!.getStoreName()!;;
 
 
-        let httpTransformInfoInterface: TransformInfoHttpInterface = this.getTransformInfoInterface() as TransformInfoHttpInterface;;
+        let httpTransformInfoInterface: TransformInfoHttpInterface = this.getTransformInfoInterface() as unknown as TransformInfoHttpInterface;;
 
 
         let templateNameOverride: string = StringUtil.getInstance()!.getNonNull(httpTransformInfoInterface!.getPropertiesHashMap()!.get(TransformInfoData.getInstance()!.PARTIAL) as string)!;;
@@ -172,7 +204,7 @@ export class CompoundContextTransformInfoObjectConfig extends GenericStoreTransf
         stringBuffer!.append(RootTransformInfoData.NAME);
 
 
-        let rootComponentInterface: TransformInterface = TransformFactory.getInstance()!.getInstance(abeClientInformation, stringBuffer!.toString(), this.getTransformInfoInterface())!;;
+        let rootComponentInterface: TransformInterface = TransformFactory.getInstance()!.getInstance(this.abeClientInformation, stringBuffer!.toString(), this.getTransformInfoInterface())!;;
 
 
         let viewVector: BasicArrayList = this.getTransformDomNodes()!;;
@@ -203,13 +235,13 @@ export class CompoundContextTransformInfoObjectConfig extends GenericStoreTransf
         for (
             let index: number = 0;index < size; index++) {
 
-            let objectConfigTransformInfoDomNode: TransformInfoDomNode = viewVector!.get(index) as TransformInfoDomNode;;
+            let objectConfigTransformInfoDomNode: TransformInfoDomNode = viewVector!.get(index) as unknown as TransformInfoDomNode;;
 
 
             let templateKey: string = objectConfigTransformInfoDomNode!.getReplaceKey()!;;
 
 
-            let componentInterface: TransformInterface = TransformFactory.getInstance()!.getInstance(abeClientInformation, objectConfigTransformInfoDomNode!.getTransformInfoInterface()!.getName(), this.getTransformInfoInterface())!;;
+            let componentInterface: TransformInterface = TransformFactory.getInstance()!.getInstance(this.abeClientInformation, objectConfigTransformInfoDomNode!.getTransformInfoInterface()!.getName(), this.getTransformInfoInterface())!;;
 
 
             let replacementViewString: string = componentInterface!.view()!;;

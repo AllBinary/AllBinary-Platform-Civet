@@ -100,9 +100,9 @@ export class AllBinaryMediaManager
     extends Object {
 
 
-    private static readonly THIS: string = "AllBinaryMediaManagerAndroid";
+    static readonly THIS: string = "AllBinaryMediaManagerAndroid";
 
-    private static mostUsedTotal: number = 0;
+    static mostUsedTotal: number = 0;
 
     public static isMuted(): boolean{
 
@@ -195,11 +195,11 @@ export class AllBinaryMediaManager
                     if(player != 
                         null
                     ) {
-                        player2= (player as PlayerComposite).getPlayerP();
+                        player2= (player as unknown as PlayerComposite).getPlayerP();
 
 
                         if(player2 instanceof AndroidMediaPlayerWrapper) {
-                            androidMediaPlayerWrapper= player2 as AndroidMediaPlayerWrapper;
+                            androidMediaPlayerWrapper= player2 as unknown as AndroidMediaPlayerWrapper;
 
                             MediaPlayerUtil.getInstance()!.waitForMediaPlayer(androidMediaPlayerWrapper!.getMediaPlayer());
 

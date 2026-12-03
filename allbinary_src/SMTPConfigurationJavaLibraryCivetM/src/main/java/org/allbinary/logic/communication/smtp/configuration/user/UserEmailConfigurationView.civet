@@ -99,27 +99,27 @@ export class UserEmailConfigurationView
     implements DomNodeInterface {
 
 
-    readonly logUtil: LogUtil = LogUtil.getInstance()!;
+    logUtil: LogUtil = LogUtil.getInstance()!;
 
-    readonly commonStrings: CommonStrings = CommonStrings.getInstance()!;
+    commonStrings: CommonStrings = CommonStrings.getInstance()!;
 
-    private userEmailConfigurationInterface: UserEmailConfigurationInterface;
+    userEmailConfigurationInterface: UserEmailConfigurationInterface;
 
     public constructor(...args: any[]) {
         super();if(args.length === 1 && args[0] instanceof Node) {
 
-            this.constructor$0(args[0]);
+            this.constructor$UserEmailConfigurationView$0(args[0]);
 
         }
         else if(args.length === 1) {
 
-            this.constructor$1(args[0]);
+            this.constructor$UserEmailConfigurationView$1(args[0]);
 
         }
 
     }
 
-    private constructor$0(node: Node): void {
+    private constructor$UserEmailConfigurationView$0(node: Node): void {
 
         if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.EMAILLOGGING)) {
             this.logUtil!.putF(this.commonStrings!.CONSTRUCTOR, this, this.commonStrings!.CONSTRUCTOR);
@@ -127,7 +127,7 @@ export class UserEmailConfigurationView
 
         }
 
-        this.userEmailConfigurationInterface= new UserEmailConfiguration() as UserEmailConfigurationInterface;
+        this.userEmailConfigurationInterface= new UserEmailConfiguration() as unknown as UserEmailConfigurationInterface;
 
 
         let childNodeList: NodeList = node.getChildNodes()!;;
@@ -143,7 +143,7 @@ export class UserEmailConfigurationView
 
     }
 
-    private constructor$1(userEmailConfigurationInterface: UserEmailConfigurationInterface): void {
+    private constructor$UserEmailConfigurationView$1(userEmailConfigurationInterface: UserEmailConfigurationInterface): void {
         this.userEmailConfigurationInterface= userEmailConfigurationInterface;
 
 

@@ -56,7 +56,7 @@ type CommonLabels<T = any, U = any> = import('../../../../string/CommonLabels.js
 //Current folder imports from return types, extended types, and scope (deduplicated)
 import { PathFindingNode } from './PathFindingNode.js';
 //sameFolderImports - not GWT import - same folder const PathFindingNode
-import { Comparable } from './Comparable.js';
+import { Comparable } from '../../../../../../java/lang/Comparable.js';
 //sameFolderImports - not GWT import - same folder const Comparable
 import { PathFindingNodeCostInfo } from './PathFindingNodeCostInfo.js';
 //sameFolderImports - not GWT import - same folder const PathFindingNodeCostInfo
@@ -66,7 +66,7 @@ export class PathFindingNodeCost extends PathFindingNode implements Comparable<P
 
     public static readonly NULL_PATH_FINDING_NODE_COST_ARRAY_ARRAY: PathFindingNodeCost[][] = new Array(0).fill(null).map(() => new Array(0).fill(null));
 
-    private readonly commonSeps: CommonSeps = CommonSeps.getInstance()!;
+    readonly commonSeps: CommonSeps = CommonSeps.getInstance()!;
 
     public pathFindingNodeCostInfoP: PathFindingNodeCostInfo;
 
@@ -146,7 +146,7 @@ export class PathFindingNodeCost extends PathFindingNode implements Comparable<P
         stringBuffer!.append(this.geographicMapCellPosition!.toString());
 
 
-        let pathFindingNode: PathFindingNode = this.parent as PathFindingNode;;
+        let pathFindingNode: PathFindingNode = this.parent as unknown as PathFindingNode;;
 
 
         while(pathFindingNode != 
@@ -156,7 +156,7 @@ export class PathFindingNodeCost extends PathFindingNode implements Comparable<P
 
             stringBuffer!.append(this.commonSeps!.SPACE);
 
-            pathFindingNode= pathFindingNode!.parent as PathFindingNode;
+            pathFindingNode= pathFindingNode!.parent as unknown as PathFindingNode;
 
         }
 

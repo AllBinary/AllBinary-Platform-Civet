@@ -79,21 +79,21 @@ export class AndroidServicesUtil
     }
 
 
-    private static readonly instance: AndroidServicesUtil = new AndroidServicesUtil();
+    static readonly instance: AndroidServicesUtil = new AndroidServicesUtil();
 
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
 
-    private readonly resourceUtil: ResourceUtil = ResourceUtil.getInstance()!;
+    readonly resourceUtil: ResourceUtil = ResourceUtil.getInstance()!;
 
-    private readonly SERVICE_LIMIT_MAX: number = 1000;
+    readonly SERVICE_LIMIT_MAX: number = 1000;
 
-    private readonly IS_SERVICE_RUNNING: string = "isServiceRunning";
+    readonly IS_SERVICE_RUNNING: string = "isServiceRunning";
 
-    private readonly SERVICE_NOT_FOUND_RUNNING: string = "Service not found Running: ";
+    readonly SERVICE_NOT_FOUND_RUNNING: string = "Service not found Running: ";
 
     public isServiceRunning(name: string): boolean{
 
-        let activityManager: ActivityManager = this.resourceUtil!.getContext()!.getSystemService(Context.ACTIVITY_SERVICE) as unknown as ActivityManager;;
+        let activityManager: ActivityManager = this.resourceUtil!.getContext()!.getSystemService(Context.ACTIVITY_SERVICE) as unknown as unknown as ActivityManager;;
 
 
         let runningServicesList: List<RunningServiceInfo> = activityManager!.getRunningServices(this.SERVICE_LIMIT_MAX)!;;

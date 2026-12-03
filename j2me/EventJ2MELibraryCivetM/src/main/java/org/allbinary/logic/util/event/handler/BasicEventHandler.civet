@@ -86,7 +86,7 @@ export class BasicEventHandler
 
     readonly commonStrings: CommonStrings = CommonStrings.getInstance()!;
 
-    private readonly eventStrings: EventStrings = EventStrings.getInstance()!;
+    readonly eventStrings: EventStrings = EventStrings.getInstance()!;
 
     eventListenerInterfaceList: BasicArrayList;
 
@@ -117,7 +117,7 @@ export class BasicEventHandler
 
         for (
             let index: number = 0;index < size; index++) {
-            eventListenerInterface= vector.get(index) as EventListenerInterface;
+            eventListenerInterface= vector.get(index) as unknown as EventListenerInterface;
 
             this.addListenerInterface(eventListenerInterface);
 
@@ -139,7 +139,7 @@ export class BasicEventHandler
 
         for (
             let index: number = 0;index < size; index++) {
-            eventListenerInterface= vector.get(index) as EventListenerInterface;
+            eventListenerInterface= vector.get(index) as unknown as EventListenerInterface;
 
             this.removeListener(eventListenerInterface);
 
@@ -195,7 +195,7 @@ export class BasicEventHandler
         while(index < this.eventListenerInterfaceList!.size()) {
 
             try {
-                eventListenerInterface= this.eventListenerInterfaceList!.get(index) as EventListenerInterface;
+                eventListenerInterface= this.eventListenerInterfaceList!.get(index) as unknown as EventListenerInterface;
 
                 this.process(eventObject, eventListenerInterface);
 
@@ -253,7 +253,7 @@ export class BasicEventHandler
         while(index < this.eventListenerInterfaceList!.size()) {
 
             try {
-                eventListenerInterface= this.eventListenerInterfaceList!.get(index) as EventListenerInterface;
+                eventListenerInterface= this.eventListenerInterfaceList!.get(index) as unknown as EventListenerInterface;
 
                 stringBuffer!.append(this.eventStrings!.LISTENER_LABEL);
 

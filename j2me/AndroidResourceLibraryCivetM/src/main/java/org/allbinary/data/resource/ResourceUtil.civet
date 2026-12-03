@@ -106,7 +106,7 @@ export class ResourceUtil
     extends Object {
 
 
-    private static readonly instance: ResourceUtil = new ResourceUtil();
+    static readonly instance: ResourceUtil = new ResourceUtil();
 
     public static getInstance(): ResourceUtil{
 
@@ -120,11 +120,11 @@ export class ResourceUtil
 
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
 
-    private context: any = NullUtil.getInstance()!.NULL_OBJECT;
+    context: any = NullUtil.getInstance()!.NULL_OBJECT;
 
-    private resources: any = NullUtil.getInstance()!.NULL_OBJECT;
+    resources: any = NullUtil.getInstance()!.NULL_OBJECT;
 
-    private hashMap: ABHashtable<any, any> = StdUtil.getInstance()!.createHashtable()!;
+    hashMap: ABHashtable<any, any> = StdUtil.getInstance()!.createHashtable()!;
 
     private constructor(){
 
@@ -143,7 +143,7 @@ export class ResourceUtil
 
 
         //if statement needs to be on the same line and ternary does not work the same way.
-        return this.context as Context;
+        return this.context as unknown as Context;
 
     }
 
@@ -162,7 +162,7 @@ export class ResourceUtil
 
     public getResourceId(resource: string): Integer{
 
-        let value: Integer = this.hashMap!.get(resource) as Integer;;
+        let value: Integer = this.hashMap!.get(resource) as unknown as Integer;;
 
 
         if(DebugFactory.getInstance() != NoDebug.getInstance()) {
@@ -212,7 +212,7 @@ export class ResourceUtil
             let index: number = objectArray!.length
             ;--index >= 0; ) {
 
-            let integer: Integer = this.hashMap!.get(objectArray[index]!) as Integer;;
+            let integer: Integer = this.hashMap!.get(objectArray[index]!) as unknown as Integer;;
 
 
             if(resource != objectArray[index]) {
@@ -258,13 +258,13 @@ export class ResourceUtil
 
     public getResourceAsStream(resource: string): InputStream{
 
-        let integer: Integer = this.hashMap!.get(resource) as Integer;;
+        let integer: Integer = this.hashMap!.get(resource) as unknown as Integer;;
 
 
         let id: number = integer.intValue()!;;
 
 
-        let resources: Resources = (this.resources as Resources);;
+        let resources: Resources = (this.resources as unknown as Resources);;
 
 
         let inputStream: InputStream = resources.openRawResource(id)!;;

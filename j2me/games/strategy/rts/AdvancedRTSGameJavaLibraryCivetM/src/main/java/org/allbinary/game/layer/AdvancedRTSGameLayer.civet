@@ -214,7 +214,7 @@ export class AdvancedRTSGameLayer extends RTSLayer implements DestroyedEventList
 
     readonly duration: number;
 
-    private parentLayer: PathFindingLayerInterface = NullPathFindingLayer.NULL_PATH_FINDING_LAYER;
+    parentLayer: PathFindingLayerInterface = NullPathFindingLayer.NULL_PATH_FINDING_LAYER;
 
     waypointBehaviorBase: TickableInterface = NullTickable.getInstance()!;
 
@@ -251,7 +251,7 @@ export class AdvancedRTSGameLayer extends RTSLayer implements DestroyedEventList
 
     initVisibility(rtsPlayerLayerInterface: RTSPlayerLayerInterface){
 
-        let advancedRTSPlayerLayerInterface: AdvancedRTSPlayerLayerInterface = rtsPlayerLayerInterface as AdvancedRTSPlayerLayerInterface;;
+        let advancedRTSPlayerLayerInterface: AdvancedRTSPlayerLayerInterface = rtsPlayerLayerInterface as unknown as AdvancedRTSPlayerLayerInterface;;
 
 
         if(advancedRTSPlayerLayerInterface!.isLocalPlayer() || advancedRTSPlayerLayerInterface!.getGameType() == GameTypeFactory.getInstance()!.BOT) {
@@ -323,7 +323,7 @@ export class AdvancedRTSGameLayer extends RTSLayer implements DestroyedEventList
 
 
         //if statement needs to be on the same line and ternary does not work the same way.
-        return this.waypointBehaviorBase as WaypointBehaviorBase;
+        return this.waypointBehaviorBase as unknown as WaypointBehaviorBase;
 
     }
 
@@ -368,7 +368,7 @@ export class AdvancedRTSGameLayer extends RTSLayer implements DestroyedEventList
 
         if(this.parentLayer != NullPathFindingLayer.NULL_PATH_FINDING_LAYER) {
 
-            let parentAdvancedRTSGameLayer: AdvancedRTSGameLayer = this.parentLayer as AdvancedRTSGameLayer;;
+            let parentAdvancedRTSGameLayer: AdvancedRTSGameLayer = this.parentLayer as unknown as AdvancedRTSGameLayer;;
 
 
             if(parentAdvancedRTSGameLayer!.getType() != 1) {
@@ -636,7 +636,7 @@ export class AdvancedRTSGameLayer extends RTSLayer implements DestroyedEventList
 
     public getSurroundingGeographicMapCellPositionList(): BasicArrayList{
 
-        let geographicMapCompositeInterface: GeographicMapCompositeInterface = this.allBinaryGameLayerManagerP as GeographicMapCompositeInterface;;
+        let geographicMapCompositeInterface: GeographicMapCompositeInterface = this.allBinaryGameLayerManagerP as unknown as GeographicMapCompositeInterface;;
 
 
         let geographicMapInterface: BasicGeographicMap = geographicMapCompositeInterface!.getGeographicMapInterface()[0]!;;
@@ -694,7 +694,7 @@ export class AdvancedRTSGameLayer extends RTSLayer implements DestroyedEventList
                 DestroyedEventHandler.getInstance()!.removeListener(this);
 
 
-                let waypoint: WaypointBase = this.getWaypointBehavior()!.getWaypoint() as WaypointBase;;
+                let waypoint: WaypointBase = this.getWaypointBehavior()!.getWaypoint() as unknown as WaypointBase;;
 
                 waypoint.reset();
 

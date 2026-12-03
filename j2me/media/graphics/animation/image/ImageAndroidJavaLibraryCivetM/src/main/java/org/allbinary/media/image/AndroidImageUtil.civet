@@ -65,7 +65,7 @@ export class AndroidImageUtil
     extends Object {
 
 
-    private static readonly instance: AndroidImageUtil = new AndroidImageUtil();
+    static readonly instance: AndroidImageUtil = new AndroidImageUtil();
 
     public static getInstance(): AndroidImageUtil{
 
@@ -92,7 +92,7 @@ export class AndroidImageUtil
 
     public paint(image: Image, originalImage: Image, paint: Paint){
 
-        let androidImage: AndroidImageInterface = image as AndroidImageInterface;;
+        let androidImage: AndroidImageInterface = image as unknown as AndroidImageInterface;;
 
         androidImage!.getBitmap()!.eraseColor(Color.TRANSPARENT);
 
@@ -100,7 +100,7 @@ export class AndroidImageUtil
         let canvas: Canvas = androidImage!.getCanvas()!;;
 
 
-        let originalAndroidImage: AndroidImageInterface = originalImage as AndroidImageInterface;;
+        let originalAndroidImage: AndroidImageInterface = originalImage as unknown as AndroidImageInterface;;
 
         canvas.drawBitmap(originalAndroidImage!.getBitmap(), 0.0, 0.0, paint);
 
@@ -109,7 +109,7 @@ export class AndroidImageUtil
 
     public rotate(image: Image, originalImage: Image, matrix: Matrix, paint: Paint){
 
-        let androidImage: AndroidImageInterface = image as AndroidImageInterface;;
+        let androidImage: AndroidImageInterface = image as unknown as AndroidImageInterface;;
 
         androidImage!.getBitmap()!.eraseColor(Color.TRANSPARENT);
 
@@ -119,7 +119,7 @@ export class AndroidImageUtil
         canvas.concat(matrix);
 
 
-        let originalAndroidImage: AndroidImageInterface = originalImage as AndroidImageInterface;;
+        let originalAndroidImage: AndroidImageInterface = originalImage as unknown as AndroidImageInterface;;
 
         canvas.drawBitmap(originalAndroidImage!.getBitmap(), 0.0, 0.0, paint);
 

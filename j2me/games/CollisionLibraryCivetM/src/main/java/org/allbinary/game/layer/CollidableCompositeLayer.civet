@@ -90,7 +90,7 @@ import { AllBinaryGameLayer } from './AllBinaryGameLayer.js';
 export class CollidableCompositeLayer extends AllBinaryGameLayer implements CollidableInterfaceCompositeInterface {
 
 
-    private static NULL_COLLIDABLE_COMPOSITE_LAYER: any = NullUtil.getInstance()!.NULL_OBJECT;
+    static NULL_COLLIDABLE_COMPOSITE_LAYER: any = NullUtil.getInstance()!.NULL_OBJECT;
 
     public static getNullInstance(): CollidableCompositeLayer{
 
@@ -104,12 +104,12 @@ export class CollidableCompositeLayer extends AllBinaryGameLayer implements Coll
 
 
         //if statement needs to be on the same line and ternary does not work the same way.
-        return CollidableCompositeLayer.NULL_COLLIDABLE_COMPOSITE_LAYER as CollidableCompositeLayer;
+        return CollidableCompositeLayer.NULL_COLLIDABLE_COMPOSITE_LAYER as unknown as CollidableCompositeLayer;
 
     }
 
 
-    private collidableInferface: CollidableBaseBehavior = CollidableNeverCollideBehaviorFactory.getInstance()!.createBehavior()!;
+    collidableInferface: CollidableBaseBehavior = CollidableNeverCollideBehaviorFactory.getInstance()!.createBehavior()!;
 
     public constructor(name: string, layerInfo: Rectangle, viewPosition: ViewPositionBase, collidableBaseBehaviorFactory: CollidableBaseBehaviorFactory){
         super(name, layerInfo, viewPosition);

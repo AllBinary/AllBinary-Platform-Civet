@@ -66,57 +66,57 @@ import { HtmlRow } from './HtmlRow.js';
 export class HtmlTable extends HtmlTag {
 
 
-    private readonly END: string = ">";
+    readonly END: string = ">";
 
-    private readonly START: string = "<table ";
+    readonly START: string = "<table ";
 
-    private readonly ENDTAG: string = "</table>";
+    readonly ENDTAG: string = "</table>";
 
-    private readonly CLASS: string = "class";
+    readonly CLASS: string = "class";
 
-    private readonly DIRECTION: string = "dir";
+    readonly DIRECTION: string = "dir";
 
-    private readonly ID: string = "id";
+    readonly ID: string = "id";
 
-    private readonly LANG: string = "lang";
+    readonly LANG: string = "lang";
 
-    private readonly UNITS: string = "units";
+    readonly UNITS: string = "units";
 
-    private readonly BORDER: string = "border";
+    readonly BORDER: string = "border";
 
-    private readonly CELLPADDING: string = "cellpadding";
+    readonly CELLPADDING: string = "cellpadding";
 
-    private readonly CELLSPACING: string = "cellspacing";
+    readonly CELLSPACING: string = "cellspacing";
 
-    private readonly COLS: string = "cols";
+    readonly COLS: string = "cols";
 
-    private readonly FLOAT: string = "float";
+    readonly FLOAT: string = "float";
 
-    private readonly FRAME: string = "frame";
+    readonly FRAME: string = "frame";
 
-    private readonly RULES: string = "rules";
+    readonly RULES: string = "rules";
 
-    private readonly STYLE: string = "style";
+    readonly STYLE: string = "style";
 
     public readonly BORDERCOLLAPSE: string = "border-collapse: collapse";
 
-    private numberOfColumns: number = 0;
+    numberOfColumns: number = 0;
 
-    private before: string;
+    before: string;
 
-    private border: string;
+    border: string;
 
-    private cellpadding: string;
+    cellpadding: string;
 
-    private cellspacing: string;
+    cellspacing: string;
 
-    private style: string;
+    style: string;
 
-    private name: string;
+    name: string;
 
-    private after: string;
+    after: string;
 
-    private htmlRowsVector: BasicArrayList;
+    htmlRowsVector: BasicArrayList;
 
     public constructor(before: string, cellpadding: string, cellspacing: string, after: string){
 
@@ -131,13 +131,13 @@ export class HtmlTable extends HtmlTag {
 
         this.htmlRowsVector= new BasicArrayListD();
 
-        addAttribute(this.BORDER, CommonPhoneStrings.getInstance()!.ZERO);
+        this.addAttribute(this.BORDER, CommonPhoneStrings.getInstance()!.ZERO);
 
-        addAttribute(this.CELLPADDING, this.cellpadding);
+        this.addAttribute(this.CELLPADDING, this.cellpadding);
 
-        addAttribute(this.CELLSPACING, this.cellspacing);
+        this.addAttribute(this.CELLSPACING, this.cellspacing);
 
-        addAttribute(this.STYLE, this.BORDERCOLLAPSE);
+        this.addAttribute(this.STYLE, this.BORDERCOLLAPSE);
 
     }
 
@@ -177,7 +177,7 @@ export class HtmlTable extends HtmlTag {
             let key: string = attributeKeys[i]! as string;;
 
 
-            let value: string = otherAttributes!.get(key) as string;;
+            let value: string = this.otherAttributes!.get(key) as string;;
 
 
             if(value != 

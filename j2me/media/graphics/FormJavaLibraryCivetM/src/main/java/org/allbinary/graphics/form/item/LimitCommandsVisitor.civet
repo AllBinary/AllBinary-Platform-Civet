@@ -59,7 +59,7 @@ import { Visitor } from '../../../../../org/allbinary/logic/util/visitor/Visitor
 export class LimitCommandsVisitor extends Visitor {
 
 
-    private readonly isNotSmallDisplay: boolean;
+    readonly isNotSmallDisplay: boolean;
 
     public constructor(){
 
@@ -74,7 +74,7 @@ export class LimitCommandsVisitor extends Visitor {
 
     public visit(anyType: any): any{
 
-        let command: Command = anyType as Command;;
+        let command: Command = anyType as unknown as Command;;
 
 
         let booleanFactory: BooleanFactory = BooleanFactory.getInstance()!;;

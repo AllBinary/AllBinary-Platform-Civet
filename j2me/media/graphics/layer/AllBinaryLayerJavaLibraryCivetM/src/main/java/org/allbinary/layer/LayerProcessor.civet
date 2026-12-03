@@ -61,7 +61,7 @@ export class LayerProcessor
 
     readonly commonStrings: CommonStrings = CommonStrings.getInstance()!;
 
-    private readonly layerManager: LayerManager;
+    readonly layerManager: LayerManager;
 
     public constructor(layerManager: LayerManager){
 
@@ -118,7 +118,7 @@ export class LayerProcessor
 
         for (
             let index: number = 0;index < size; index++) {
-            this.processAt(allBinaryLayerManager, layerManager!.getLayerAt(index) as AllBinaryLayer, index);
+            this.processAt(allBinaryLayerManager, layerManager!.getLayerAt(index) as unknown as AllBinaryLayer, index);
 
         }
 

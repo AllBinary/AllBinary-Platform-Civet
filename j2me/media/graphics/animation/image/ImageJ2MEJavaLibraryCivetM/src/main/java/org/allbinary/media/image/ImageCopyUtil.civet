@@ -71,7 +71,7 @@ export class ImageCopyUtil
     extends Object {
 
 
-    private static readonly instance: ImageCopyUtil = new ImageCopyUtil();
+    static readonly instance: ImageCopyUtil = new ImageCopyUtil();
 
     public static getInstance(): ImageCopyUtil{
 
@@ -85,9 +85,9 @@ export class ImageCopyUtil
 
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
 
-    private readonly commonStrings: CommonStrings = CommonStrings.getInstance()!;
+    readonly commonStrings: CommonStrings = CommonStrings.getInstance()!;
 
-    private readonly imageCreationUtil: ImageCreationUtil = ImageCreationUtil.getInstance()!;
+    readonly imageCreationUtil: ImageCreationUtil = ImageCreationUtil.getInstance()!;
 
     private constructor(){
 
@@ -95,13 +95,13 @@ export class ImageCopyUtil
     }
 
 
-    private anchor: number = Anchor.TOP_LEFT;
+    anchor: number = Anchor.TOP_LEFT;
 
-    private readonly gameFeatureFactory: GameFeatureFactory = GameFeatureFactory.getInstance()!;
+    readonly gameFeatureFactory: GameFeatureFactory = GameFeatureFactory.getInstance()!;
 
-    private readonly features: Features = Features.getInstance()!;
+    readonly features: Features = Features.getInstance()!;
 
-    private readonly NO_COPY: string = "J2ME does not need to copy images after initial loading";
+    readonly NO_COPY: string = "J2ME does not need to copy images after initial loading";
 
     //@Throws(Exception.constructor)
 

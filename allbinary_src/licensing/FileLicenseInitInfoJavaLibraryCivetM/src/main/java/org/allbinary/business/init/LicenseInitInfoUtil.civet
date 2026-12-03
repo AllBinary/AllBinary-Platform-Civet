@@ -94,7 +94,7 @@ export class LicenseInitInfoUtil
     extends Object {
 
 
-    private static readonly instance: LicenseInitInfoUtil = new LicenseInitInfoUtil();
+    static readonly instance: LicenseInitInfoUtil = new LicenseInitInfoUtil();
 
     public static getInstance(): LicenseInitInfoUtil{
 
@@ -108,7 +108,7 @@ export class LicenseInitInfoUtil
 
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
 
-    private readonly stringUtil: StringUtil = StringUtil.getInstance()!;
+    readonly stringUtil: StringUtil = StringUtil.getInstance()!;
 
     public readonly INITFILENAME: string = "licenseinitdata.dat";
 
@@ -116,7 +116,7 @@ export class LicenseInitInfoUtil
 
     public readonly PRIVACY_POLICY: string = "privacy_policy";
 
-    private filePath: string = this.stringUtil!.EMPTY_STRING;
+    filePath: string = this.stringUtil!.EMPTY_STRING;
     //@Synchronized //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
 
     public setFilePath(filePath: string){

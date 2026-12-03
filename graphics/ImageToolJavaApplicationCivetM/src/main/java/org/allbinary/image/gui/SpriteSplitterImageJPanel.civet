@@ -140,15 +140,15 @@ export class SpriteSplitterImageJPanel extends JPanel implements ImageProcessedV
 
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
 
-    private readonly commonStrings: CommonStrings = CommonStrings.getInstance()!;
+    readonly commonStrings: CommonStrings = CommonStrings.getInstance()!;
 
-    private readonly commonSeps: CommonSeps = CommonSeps.getInstance()!;
+    readonly commonSeps: CommonSeps = CommonSeps.getInstance()!;
 
-    private readonly imageStrings: ImageStrings = ImageStrings.getInstance()!;
+    readonly imageStrings: ImageStrings = ImageStrings.getInstance()!;
 
-    private imageProcessorInput: ImageProcessorInput;
+    imageProcessorInput: ImageProcessorInput;
 
-    private result: BufferedImage;
+    result: BufferedImage;
 
     public constructor(imageProcessorInput: ImageProcessorInput){
         super();
@@ -156,7 +156,7 @@ export class SpriteSplitterImageJPanel extends JPanel implements ImageProcessedV
 
         //For kotlin this is before the body of the constructor.
 
-        initComponents();
+        this.initComponents();
 
         this.imageProcessorInput= imageProcessorInput;
 
@@ -164,53 +164,53 @@ export class SpriteSplitterImageJPanel extends JPanel implements ImageProcessedV
 
 
     public process(){
-        new class extends Thread {
+        ((outer$SpriteSplitterImageJPanel: SpriteSplitterImageJPanel) => new class extends Thread {
 
-            public run(){
+                public run(){
 
-                let logUtil: LogUtil = LogUtil.getInstance()!;;
-
-
-                try { 
-                    let spriteSplitterUtil: SpriteSplitterUtil = SpriteSplitterUtil.getInstance()!;;
+                    let logUtil: LogUtil = LogUtil.getInstance()!;;
 
 
-                    let spriteType: string = spriteTypeJComboBox!.getSelectedItem() as string;;
+                    try { 
+                        let spriteSplitterUtil: SpriteSplitterUtil = SpriteSplitterUtil.getInstance()!;;
 
 
-                    let totalFrames: Integer = Integer.valueOf(totalFramesJComboBox!.getSelectedItem() as string)!;;
+                        let spriteType: string = outer$SpriteSplitterImageJPanel.spriteTypeJComboBox!.getSelectedItem() as string;;
 
 
-                    let totalAnimations: Integer = Integer.valueOf(totalAnimationsJComboBox!.getSelectedItem() as string)!;;
+                        let totalFrames: Integer = Integer.valueOf(outer$SpriteSplitterImageJPanel.totalFramesJComboBox!.getSelectedItem() as string)!;;
 
 
-                    let widthReduction: number = Integer.valueOf(widthReductionTextField!.getText())!;;
+                        let totalAnimations: Integer = Integer.valueOf(outer$SpriteSplitterImageJPanel.totalAnimationsJComboBox!.getSelectedItem() as string)!;;
 
 
-                    let heightReduction: number = Integer.valueOf(heightReductionTextField!.getText())!;;
+                        let widthReduction: number = Integer.valueOf(outer$SpriteSplitterImageJPanel.widthReductionTextField!.getText())!;;
 
 
-                    let increaseWidth: number = Integer.valueOf(increaseWidthTextField!.getText())!;;
+                        let heightReduction: number = Integer.valueOf(outer$SpriteSplitterImageJPanel.heightReductionTextField!.getText())!;;
 
 
-                    let increaseHeight: number = Integer.valueOf(increaseHeightTextField!.getText())!;;
+                        let increaseWidth: number = Integer.valueOf(outer$SpriteSplitterImageJPanel.increaseWidthTextField!.getText())!;;
 
-                    spriteSplitterUtil!.process(outer$SpriteSplitterImageJPanel.getImageProcessorInput(), totalFrames, totalAnimations, widthReduction, heightReduction, increaseWidth, increaseHeight, spriteType, outer$SpriteSplitterImageJPanel);
 
-                }
-                catch (caught: any) {
-                    {
-                        const e = caught;
+                        let increaseHeight: number = Integer.valueOf(outer$SpriteSplitterImageJPanel.increaseHeightTextField!.getText())!;;
 
-                        logUtil!.put(commonStrings!.EXCEPTION, this, commonStrings!.RUN, e);
-
+                        spriteSplitterUtil!.process(outer$SpriteSplitterImageJPanel.getImageProcessorInput(), totalFrames, totalAnimations, widthReduction, heightReduction, increaseWidth, increaseHeight, spriteType, outer$SpriteSplitterImageJPanel);
 
                     }
+                    catch (caught: any) {
+                        {
+                            const e = caught;
+
+                            logUtil!.put(outer$SpriteSplitterImageJPanel.commonStrings!.EXCEPTION, this, outer$SpriteSplitterImageJPanel.commonStrings!.RUN, e);
+
+
+                        }
+                    }
+
                 }
 
-            }
-
-        }().start();
+            }())(this).start();
 
     }
 
@@ -222,24 +222,24 @@ export class SpriteSplitterImageJPanel extends JPanel implements ImageProcessedV
 
         this.jLabel5= new JLabel();
 
-        this.jPanel1= new class extends JPanel {
+        this.jPanel1= ((outer$SpriteSplitterImageJPanel: SpriteSplitterImageJPanel) => new class extends JPanel {
 
-            public paint(graphics: Graphics){
+                public paint(graphics: Graphics){
 
-                if(outer$SpriteSplitterImageJPanel.result != 
-                    null
-                ) {
-                    graphics.drawImage(outer$SpriteSplitterImageJPanel.result, 0, 0, outer$SpriteSplitterImageJPanel.result.getWidth(
-                            null), outer$SpriteSplitterImageJPanel.result.getHeight(
-                            null), 
-                        null);
+                    if(outer$SpriteSplitterImageJPanel.result != 
+                        null
+                    ) {
+                        graphics.drawImage(outer$SpriteSplitterImageJPanel.result, 0, 0, outer$SpriteSplitterImageJPanel.result.getWidth(
+                                null), outer$SpriteSplitterImageJPanel.result.getHeight(
+                                null), 
+                            null);
 
+
+                    }
 
                 }
 
-            }
-
-        }();
+            }())(this);
 
         this.jLabel4= new JLabel();
 
@@ -310,25 +310,25 @@ export class SpriteSplitterImageJPanel extends JPanel implements ImageProcessedV
 
         this.writeOverOriginalJCheckBox!.setText("Write Over Original");
 
-        this.writeOverOriginalJCheckBox!.addActionListener(new class extends ActionListener {
+        this.writeOverOriginalJCheckBox!.addActionListener(((outer$SpriteSplitterImageJPanel: SpriteSplitterImageJPanel) => new class extends ActionListener {
 
-                public actionPerformed(evt: ActionEvent){
-                    writeOverOriginalJCheckBoxActionPerformed(evt);
+                    public actionPerformed(evt: ActionEvent){
+                        outer$SpriteSplitterImageJPanel.writeOverOriginalJCheckBoxActionPerformed(evt);
 
-                }
+                    }
 
-            }());
+                }())(this));
 
         this.widthReductionTextField!.setText(CommonPhoneStrings.getInstance()!.ZERO);
 
-        this.widthReductionTextField!.addActionListener(new class extends ActionListener {
+        this.widthReductionTextField!.addActionListener(((outer$SpriteSplitterImageJPanel: SpriteSplitterImageJPanel) => new class extends ActionListener {
 
-                public actionPerformed(evt: ActionEvent){
-                    widthReductionTextFieldActionPerformed(evt);
+                    public actionPerformed(evt: ActionEvent){
+                        outer$SpriteSplitterImageJPanel.widthReductionTextFieldActionPerformed(evt);
 
-                }
+                    }
 
-            }());
+                }())(this));
 
         this.jLabel5!.setText("Less Width:");
 
@@ -349,51 +349,51 @@ export class SpriteSplitterImageJPanel extends JPanel implements ImageProcessedV
 
         this.generateJButton!.setText("Generate");
 
-        this.generateJButton!.addActionListener(new class extends ActionListener {
+        this.generateJButton!.addActionListener(((outer$SpriteSplitterImageJPanel: SpriteSplitterImageJPanel) => new class extends ActionListener {
 
-                public actionPerformed(evt: ActionEvent){
-                    generateJButtonActionPerformed(evt);
+                    public actionPerformed(evt: ActionEvent){
+                        outer$SpriteSplitterImageJPanel.generateJButtonActionPerformed(evt);
 
-                }
+                    }
 
-            }());
+                }())(this));
 
         this.jLabel1!.setText("Row Total:");
 
         this.totalFramesJComboBox!.setSelectedIndex(1);
 
-        this.totalFramesJComboBox!.addActionListener(new class extends ActionListener {
+        this.totalFramesJComboBox!.addActionListener(((outer$SpriteSplitterImageJPanel: SpriteSplitterImageJPanel) => new class extends ActionListener {
 
-                public actionPerformed(evt: ActionEvent){
-                    totalFramesJComboBoxActionPerformed(evt);
+                    public actionPerformed(evt: ActionEvent){
+                        outer$SpriteSplitterImageJPanel.totalFramesJComboBoxActionPerformed(evt);
 
-                }
+                    }
 
-            }());
+                }())(this));
 
         this.jLabel2!.setText("Column Total :");
 
         this.totalAnimationsJComboBox!.setSelectedIndex(3);
 
-        this.totalAnimationsJComboBox!.addActionListener(new class extends ActionListener {
+        this.totalAnimationsJComboBox!.addActionListener(((outer$SpriteSplitterImageJPanel: SpriteSplitterImageJPanel) => new class extends ActionListener {
 
-                public actionPerformed(evt: ActionEvent){
-                    totalAnimationsJComboBoxActionPerformed(evt);
+                    public actionPerformed(evt: ActionEvent){
+                        outer$SpriteSplitterImageJPanel.totalAnimationsJComboBoxActionPerformed(evt);
 
-                }
+                    }
 
-            }());
+                }())(this));
 
         this.jLabel3!.setText("Type:");
 
-        this.spriteTypeJComboBox!.addActionListener(new class extends ActionListener {
+        this.spriteTypeJComboBox!.addActionListener(((outer$SpriteSplitterImageJPanel: SpriteSplitterImageJPanel) => new class extends ActionListener {
 
-                public actionPerformed(evt: ActionEvent){
-                    spriteTypeJComboBoxActionPerformed(evt);
+                    public actionPerformed(evt: ActionEvent){
+                        outer$SpriteSplitterImageJPanel.spriteTypeJComboBoxActionPerformed(evt);
 
-                }
+                    }
 
-            }());
+                }())(this));
 
 
         let jPanel2Layout: GroupLayout = new GroupLayout(this.jPanel2);;
@@ -408,14 +408,14 @@ export class SpriteSplitterImageJPanel extends JPanel implements ImageProcessedV
 
         this.increaseWidthTextField!.setText(CommonPhoneStrings.getInstance()!.ZERO);
 
-        this.increaseWidthTextField!.addActionListener(new class extends ActionListener {
+        this.increaseWidthTextField!.addActionListener(((outer$SpriteSplitterImageJPanel: SpriteSplitterImageJPanel) => new class extends ActionListener {
 
-                public actionPerformed(evt: ActionEvent){
-                    increaseWidthTextFieldActionPerformed(evt);
+                    public actionPerformed(evt: ActionEvent){
+                        outer$SpriteSplitterImageJPanel.increaseWidthTextFieldActionPerformed(evt);
 
-                }
+                    }
 
-            }());
+                }())(this));
 
         this.jLabel8!.setText("More Height:");
 
@@ -470,43 +470,43 @@ export class SpriteSplitterImageJPanel extends JPanel implements ImageProcessedV
     }
 
 
-    private generateJButton: JButton;
+    generateJButton: JButton;
 
-    private heightReductionTextField: JTextField;
+    heightReductionTextField: JTextField;
 
-    private increaseHeightTextField: JTextField;
+    increaseHeightTextField: JTextField;
 
-    private increaseWidthTextField: JTextField;
+    increaseWidthTextField: JTextField;
 
-    private jLabel1: JLabel;
+    jLabel1: JLabel;
 
-    private jLabel2: JLabel;
+    jLabel2: JLabel;
 
-    private jLabel3: JLabel;
+    jLabel3: JLabel;
 
-    private jLabel4: JLabel;
+    jLabel4: JLabel;
 
-    private jLabel5: JLabel;
+    jLabel5: JLabel;
 
-    private jLabel6: JLabel;
+    jLabel6: JLabel;
 
-    private jLabel7: JLabel;
+    jLabel7: JLabel;
 
-    private jLabel8: JLabel;
+    jLabel8: JLabel;
 
-    private jPanel1: JPanel;
+    jPanel1: JPanel;
 
-    private jPanel2: JPanel;
+    jPanel2: JPanel;
 
-    private spriteTypeJComboBox: JComboBox<string>;
+    spriteTypeJComboBox: JComboBox<string>;
 
-    private totalAnimationsJComboBox: JComboBox<string>;
+    totalAnimationsJComboBox: JComboBox<string>;
 
-    private totalFramesJComboBox: JComboBox<string>;
+    totalFramesJComboBox: JComboBox<string>;
 
-    private widthReductionTextField: JTextField;
+    widthReductionTextField: JTextField;
 
-    private writeOverOriginalJCheckBox: JCheckBox;
+    writeOverOriginalJCheckBox: JCheckBox;
 
     public getImageProcessorInput(): ImageProcessorInput{
 
@@ -552,7 +552,7 @@ export class SpriteSplitterImageJPanel extends JPanel implements ImageProcessedV
         }
 
 
-        let isWritten: boolean = ImageIO.write(this.result as RenderedImage, this.imageStrings!.PNG, file)!;;
+        let isWritten: boolean = ImageIO.write(this.result as unknown as RenderedImage, this.imageStrings!.PNG, file)!;;
 
         this.logUtil!.putF(new StringMaker().append("File: ")!.append(StringUtil.getInstance()!.toString(file))!.append(" Wrote: ")!.appendboolean(isWritten)!.toString(), this, this.commonStrings!.RUN);
 

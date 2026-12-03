@@ -94,7 +94,7 @@ import { Input } from './Input.js';
 export class InputPersistance extends BasicPersitance {
 
 
-    private readonly hashtableUtil: HashtableUtil = HashtableUtil.getInstance()!;
+    readonly hashtableUtil: HashtableUtil = HashtableUtil.getInstance()!;
 
     public constructor(name: string){
         super(name);
@@ -176,9 +176,9 @@ export class InputPersistance extends BasicPersitance {
 
         for (
             let index: number = 0;index < size; index++) {
-            gameActionInput= inputObjectArray[index]! as Input;
+            gameActionInput= inputObjectArray[index]! as unknown as Input;
 
-            list= hashtable.get(inputObjectArray[index]!) as BasicArrayList;
+            list= hashtable.get(inputObjectArray[index]!) as unknown as BasicArrayList;
 
 
 
@@ -186,7 +186,7 @@ export class InputPersistance extends BasicPersitance {
 
             for (
                 let index2: number = 0;index2 < list.size(); index2++) {
-                input= list.get(index2) as Input;
+                input= list.get(index2) as unknown as Input;
 
             }
 

@@ -118,7 +118,7 @@ export class PersistentInputMapping
 
 
         //if statement needs to be on the same line and ternary does not work the same way.
-        return PersistentInputMapping.instance as PersistentInputMapping;
+        return PersistentInputMapping.instance as unknown as PersistentInputMapping;
 
     }
 
@@ -127,15 +127,15 @@ export class PersistentInputMapping
 
     readonly commonStrings: CommonStrings = CommonStrings.getInstance()!;
 
-    private readonly enumerationUtil: EnumerationUtil = EnumerationUtil.getInstance()!;
+    readonly enumerationUtil: EnumerationUtil = EnumerationUtil.getInstance()!;
 
-    private readonly inputMapping: InputToGameKeyMapping = new InputToGameKeyMapping();
+    readonly inputMapping: InputToGameKeyMapping = new InputToGameKeyMapping();
 
-    private inputMappingEventListenerInterface: InputMappingEventListenerInterface = NullInputMappingEventListener.NULL_INPUT_MAPPING_EVENT_LISTENER;
+    inputMappingEventListenerInterface: InputMappingEventListenerInterface = NullInputMappingEventListener.NULL_INPUT_MAPPING_EVENT_LISTENER;
 
-    private readonly inputPersistance: InputPersistance;
+    readonly inputPersistance: InputPersistance;
 
-    protected constructor(name: string){
+    public constructor(name: string){
 
         super();
         this.inputPersistance= new InputPersistance(name);
@@ -195,7 +195,7 @@ export class PersistentInputMapping
     }
 
 
-    private inputMappingEvent: InputMappingEvent = new InputMappingEvent(this);
+    inputMappingEvent: InputMappingEvent = new InputMappingEvent(this);
 
     //@Throws(Exception.constructor)
 
@@ -269,15 +269,15 @@ export class PersistentInputMapping
 
         for (
             let index: number = 0;index < size; index++) {
-            hashtable= list.objectArray[index]! as ABHashtable<any, any>;
+            hashtable= list.objectArray[index]! as unknown as ABHashtable<any, any>;
 
             enumeration= hashtable.keys();
 
 
             while(this.enumerationUtil!.hasMoreElements(enumeration)) {
-                mappedToInput= this.enumerationUtil!.nextElement(enumeration)! as Input;
+                mappedToInput= this.enumerationUtil!.nextElement(enumeration)! as unknown as Input;
 
-                gameActionInput= hashtable.get(mappedToInput) as Input;
+                gameActionInput= hashtable.get(mappedToInput) as unknown as Input;
 
                 totalMappedTo++;
 

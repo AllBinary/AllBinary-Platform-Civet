@@ -219,7 +219,7 @@ import { ListSelectionListener } from '../../../../javax/swing/event/ListSelecti
 export class InputAutomationJFrame extends JFrame implements InputAutomationConfigurationModuleChangeListener, InputAutomationRobotChangeListener, HelpSetListener {
 
 
-    private static INPUTAUTOMATION_JFRAME: InputAutomationJFrame;
+    static INPUTAUTOMATION_JFRAME: InputAutomationJFrame;
 
     public static getInstance(): InputAutomationJFrame{
 
@@ -262,7 +262,7 @@ export class InputAutomationJFrame extends JFrame implements InputAutomationConf
                     try {
                         logUtil!.putF("Running", this, commonStrings!.RUN);
 
-                        INPUTAUTOMATION_JFRAME= new InputAutomationJFrame();
+                        InputAutomationJFrame.INPUTAUTOMATION_JFRAME= new InputAutomationJFrame();
 
                         InputRobotFactory.getInstance()!.addListener(InputAutomationJFrame.getInstance());
 
@@ -277,7 +277,7 @@ export class InputAutomationJFrame extends JFrame implements InputAutomationConf
 
                         }
 
-                        INPUTAUTOMATION_JFRAME.setVisible(true);
+                        InputAutomationJFrame.INPUTAUTOMATION_JFRAME.setVisible(true);
 
                     }
                     catch (caught: any) {
@@ -310,19 +310,19 @@ export class InputAutomationJFrame extends JFrame implements InputAutomationConf
 
     readonly commonStrings: CommonStrings = CommonStrings.getInstance()!;
 
-    private inputAutomationModuleConfigurations: InputAutomationModuleConfigurations = new InputAutomationModuleConfigurations();
+    inputAutomationModuleConfigurations: InputAutomationModuleConfigurations = new InputAutomationModuleConfigurations();
 
-    private inputAutomationModuleFactory: InputAutomationModuleFactoryFactory;
+    inputAutomationModuleFactory: InputAutomationModuleFactoryFactory;
 
-    private inputAutomationModuleInterface: InputAutomationModuleFactoryInterface;
+    inputAutomationModuleInterface: InputAutomationModuleFactoryInterface;
 
-    private runnableInterface: RunnableInterface;
+    runnableInterface: RunnableInterface;
 
-    private thread: Thread;
+    thread: Thread;
 
-    private helpSet: HelpSet;
+    helpSet: HelpSet;
 
-    private readonly uri: URI = new URI("http://geocities.com/allbinary/");
+    readonly uri: URI = new URI("http://geocities.com/allbinary/");
 
     public constructor(){
 
@@ -455,46 +455,46 @@ export class InputAutomationJFrame extends JFrame implements InputAutomationConf
 
         setResizable(false);
 
-        addWindowFocusListener(new class extends WindowFocusListener {
+        addWindowFocusListener(((outer$InputAutomationJFrame: InputAutomationJFrame) => new class extends WindowFocusListener {
 
-                public windowGainedFocus(evt: WindowEvent){
-                    formWindowGainedFocus(evt);
+                    public windowGainedFocus(evt: WindowEvent){
+                        outer$InputAutomationJFrame.formWindowGainedFocus(evt);
 
-                }
+                    }
 
-                public windowLostFocus(evt: WindowEvent){
-                    formWindowLostFocus(evt);
+                    public windowLostFocus(evt: WindowEvent){
+                        outer$InputAutomationJFrame.formWindowLostFocus(evt);
 
-                }
+                    }
 
-            }());
+                }())(this));
 
-        addFocusListener(new class extends FocusAdapter {
+        addFocusListener(((outer$InputAutomationJFrame: InputAutomationJFrame) => new class extends FocusAdapter {
 
-                public focusGained(evt: FocusEvent){
-                    formFocusGained(evt);
+                    public focusGained(evt: FocusEvent){
+                        outer$InputAutomationJFrame.formFocusGained(evt);
 
-                }
+                    }
 
-                public focusLost(evt: FocusEvent){
-                    formFocusLost(evt);
+                    public focusLost(evt: FocusEvent){
+                        outer$InputAutomationJFrame.formFocusLost(evt);
 
-                }
+                    }
 
-            }());
+                }())(this));
 
         this.gameRobotJTabbedPane!.setMinimumSize(new Dimension(320, 200));
 
         this.inputAutomationModuleJList!.setMinimumSize(new Dimension(200, 0));
 
-        this.inputAutomationModuleJList!.addListSelectionListener(new class extends ListSelectionListener {
+        this.inputAutomationModuleJList!.addListSelectionListener(((outer$InputAutomationJFrame: InputAutomationJFrame) => new class extends ListSelectionListener {
 
-                public valueChanged(evt: ListSelectionEvent){
-                    inputAutomationModuleJListValueChanged(evt);
+                    public valueChanged(evt: ListSelectionEvent){
+                        outer$InputAutomationJFrame.inputAutomationModuleJListValueChanged(evt);
 
-                }
+                    }
 
-            }());
+                }())(this));
 
         this.jScrollPane1!.setViewportView(this.inputAutomationModuleJList);
 
@@ -526,27 +526,27 @@ export class InputAutomationJFrame extends JFrame implements InputAutomationConf
 
         this.startJMenuItem!.setText(this.commonStrings!.START);
 
-        this.startJMenuItem!.addActionListener(new class extends ActionListener {
+        this.startJMenuItem!.addActionListener(((outer$InputAutomationJFrame: InputAutomationJFrame) => new class extends ActionListener {
 
-                public actionPerformed(evt: ActionEvent){
-                    startJMenuItemActionPerformed(evt);
+                    public actionPerformed(evt: ActionEvent){
+                        outer$InputAutomationJFrame.startJMenuItemActionPerformed(evt);
 
-                }
+                    }
 
-            }());
+                }())(this));
 
         this.processingJMenu!.add(this.startJMenuItem);
 
         this.stopJMenuItem!.setText("Stop");
 
-        this.stopJMenuItem!.addActionListener(new class extends ActionListener {
+        this.stopJMenuItem!.addActionListener(((outer$InputAutomationJFrame: InputAutomationJFrame) => new class extends ActionListener {
 
-                public actionPerformed(evt: ActionEvent){
-                    stopJMenuItemActionPerformed(evt);
+                    public actionPerformed(evt: ActionEvent){
+                        outer$InputAutomationJFrame.stopJMenuItemActionPerformed(evt);
 
-                }
+                    }
 
-            }());
+                }())(this));
 
         this.processingJMenu!.add(this.stopJMenuItem);
 
@@ -554,14 +554,14 @@ export class InputAutomationJFrame extends JFrame implements InputAutomationConf
 
         this.optionsJMenu!.setText("Options");
 
-        this.optionsJMenu!.addActionListener(new class extends ActionListener {
+        this.optionsJMenu!.addActionListener(((outer$InputAutomationJFrame: InputAutomationJFrame) => new class extends ActionListener {
 
-                public actionPerformed(evt: ActionEvent){
-                    optionsJMenuActionPerformed(evt);
+                    public actionPerformed(evt: ActionEvent){
+                        outer$InputAutomationJFrame.optionsJMenuActionPerformed(evt);
 
-                }
+                    }
 
-            }());
+                }())(this));
 
         this.stopOnFocusJCheckBoxMenuItem!.setSelected(true);
 
@@ -569,14 +569,14 @@ export class InputAutomationJFrame extends JFrame implements InputAutomationConf
 
         this.stopOnFocusJCheckBoxMenuItem!.setLabel("Stop Module On Focus");
 
-        this.stopOnFocusJCheckBoxMenuItem!.addActionListener(new class extends ActionListener {
+        this.stopOnFocusJCheckBoxMenuItem!.addActionListener(((outer$InputAutomationJFrame: InputAutomationJFrame) => new class extends ActionListener {
 
-                public actionPerformed(evt: ActionEvent){
-                    stopOnFocusJCheckBoxMenuItemActionPerformed(evt);
+                    public actionPerformed(evt: ActionEvent){
+                        outer$InputAutomationJFrame.stopOnFocusJCheckBoxMenuItemActionPerformed(evt);
 
-                }
+                    }
 
-            }());
+                }())(this));
 
         this.optionsJMenu!.add(this.stopOnFocusJCheckBoxMenuItem);
 
@@ -586,66 +586,66 @@ export class InputAutomationJFrame extends JFrame implements InputAutomationConf
 
         this.helpJMenuItem!.setText("Help");
 
-        this.helpJMenuItem!.addActionListener(new class extends ActionListener {
+        this.helpJMenuItem!.addActionListener(((outer$InputAutomationJFrame: InputAutomationJFrame) => new class extends ActionListener {
 
-                public actionPerformed(evt: ActionEvent){
-                    helpJMenuItemActionPerformed(evt);
+                    public actionPerformed(evt: ActionEvent){
+                        outer$InputAutomationJFrame.helpJMenuItemActionPerformed(evt);
 
-                }
+                    }
 
-            }());
+                }())(this));
 
         this.toolsJMenu!.add(this.helpJMenuItem);
 
         this.updatesJMenuItem!.setText("Updates");
 
-        this.updatesJMenuItem!.addActionListener(new class extends ActionListener {
+        this.updatesJMenuItem!.addActionListener(((outer$InputAutomationJFrame: InputAutomationJFrame) => new class extends ActionListener {
 
-                public actionPerformed(evt: ActionEvent){
-                    updatesJMenuItemActionPerformed(evt);
+                    public actionPerformed(evt: ActionEvent){
+                        outer$InputAutomationJFrame.updatesJMenuItemActionPerformed(evt);
 
-                }
+                    }
 
-            }());
+                }())(this));
 
         this.toolsJMenu!.add(this.updatesJMenuItem);
 
         this.subscriptionJMenuItem!.setText("Subscription");
 
-        this.subscriptionJMenuItem!.addActionListener(new class extends ActionListener {
+        this.subscriptionJMenuItem!.addActionListener(((outer$InputAutomationJFrame: InputAutomationJFrame) => new class extends ActionListener {
 
-                public actionPerformed(evt: ActionEvent){
-                    subscriptionJMenuItemActionPerformed(evt);
+                    public actionPerformed(evt: ActionEvent){
+                        outer$InputAutomationJFrame.subscriptionJMenuItemActionPerformed(evt);
 
-                }
+                    }
 
-            }());
+                }())(this));
 
         this.toolsJMenu!.add(this.subscriptionJMenuItem);
 
         this.modulesJMenuItem!.setText("Module Manager");
 
-        this.modulesJMenuItem!.addActionListener(new class extends ActionListener {
+        this.modulesJMenuItem!.addActionListener(((outer$InputAutomationJFrame: InputAutomationJFrame) => new class extends ActionListener {
 
-                public actionPerformed(evt: ActionEvent){
-                    modulesJMenuItemActionPerformed(evt);
+                    public actionPerformed(evt: ActionEvent){
+                        outer$InputAutomationJFrame.modulesJMenuItemActionPerformed(evt);
 
-                }
+                    }
 
-            }());
+                }())(this));
 
         this.toolsJMenu!.add(this.modulesJMenuItem);
 
         this.aboutJMenuItem!.setText("About");
 
-        this.aboutJMenuItem!.addActionListener(new class extends ActionListener {
+        this.aboutJMenuItem!.addActionListener(((outer$InputAutomationJFrame: InputAutomationJFrame) => new class extends ActionListener {
 
-                public actionPerformed(evt: ActionEvent){
-                    aboutJMenuItemActionPerformed(evt);
+                    public actionPerformed(evt: ActionEvent){
+                        outer$InputAutomationJFrame.aboutJMenuItemActionPerformed(evt);
 
-                }
+                    }
 
-            }());
+                }())(this));
 
         this.toolsJMenu!.add(this.aboutJMenuItem);
 
@@ -797,7 +797,7 @@ export class InputAutomationJFrame extends JFrame implements InputAutomationConf
                 this.getAutomationModuleConfigurationJPanel()!.removeAll();
 
 
-                let layout: GroupLayout = this.getAutomationModuleConfigurationJPanel()!.getLayout() as GroupLayout;;
+                let layout: GroupLayout = this.getAutomationModuleConfigurationJPanel()!.getLayout() as unknown as GroupLayout;;
 
                 layout.setHorizontalGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING)!.addGap(0, 395, Short.MAX_VALUE)!.addComponent(this.inputAutomationModuleInterface!.getConfigurationJPanel(), GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE));
 
@@ -1079,43 +1079,43 @@ export class InputAutomationJFrame extends JFrame implements InputAutomationConf
     }
 
 
-    private aboutJMenuItem: JMenuItem;
+    aboutJMenuItem: JMenuItem;
 
-    private automationModuleConfigurationJPanel: JPanel;
+    automationModuleConfigurationJPanel: JPanel;
 
-    private gameRobotJTabbedPane: JTabbedPane;
+    gameRobotJTabbedPane: JTabbedPane;
 
-    private helpJMenuItem: JMenuItem;
+    helpJMenuItem: JMenuItem;
 
-    private inputAutomationModuleJList: JList;
+    inputAutomationModuleJList: JList;
 
-    private inputAutomationModuleJPanel: JPanel;
+    inputAutomationModuleJPanel: JPanel;
 
-    private jScrollPane1: JScrollPane;
+    jScrollPane1: JScrollPane;
 
-    private mainJMenuBar: JMenuBar;
+    mainJMenuBar: JMenuBar;
 
-    private modulesJMenuItem: JMenuItem;
+    modulesJMenuItem: JMenuItem;
 
-    private noModuleSelectedJDialog: JDialog;
+    noModuleSelectedJDialog: JDialog;
 
-    private noModuleSelectedJLabel: JLabel;
+    noModuleSelectedJLabel: JLabel;
 
-    private optionsJMenu: JMenu;
+    optionsJMenu: JMenu;
 
-    private processingJMenu: JMenu;
+    processingJMenu: JMenu;
 
-    private startJMenuItem: JMenuItem;
+    startJMenuItem: JMenuItem;
 
-    private stopJMenuItem: JMenuItem;
+    stopJMenuItem: JMenuItem;
 
-    private stopOnFocusJCheckBoxMenuItem: JCheckBoxMenuItem;
+    stopOnFocusJCheckBoxMenuItem: JCheckBoxMenuItem;
 
-    private subscriptionJMenuItem: JMenuItem;
+    subscriptionJMenuItem: JMenuItem;
 
-    private toolsJMenu: JMenu;
+    toolsJMenu: JMenu;
 
-    private updatesJMenuItem: JMenuItem;
+    updatesJMenuItem: JMenuItem;
 
 }
 

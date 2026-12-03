@@ -66,7 +66,7 @@ export class GameKeyCompleteMotionGestureInputEventFactory
     extends Object {
 
 
-    private static readonly SINGLETON: GameKeyCompleteMotionGestureInputEventFactory = new GameKeyCompleteMotionGestureInputEventFactory();
+    static readonly SINGLETON: GameKeyCompleteMotionGestureInputEventFactory = new GameKeyCompleteMotionGestureInputEventFactory();
 
     public static getInstance(): GameKeyCompleteMotionGestureInputEventFactory{
 
@@ -80,7 +80,7 @@ export class GameKeyCompleteMotionGestureInputEventFactory
 
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
 
-    private readonly eventList: BasicArrayList = new BasicArrayListD();
+    readonly eventList: BasicArrayList = new BasicArrayListD();
 
     public add(gameKeyCompleteMotionGestureInputEvent: GameKeyCompleteMotionGestureInputEvent){
         this.eventList!.add(gameKeyCompleteMotionGestureInputEvent);
@@ -98,7 +98,7 @@ export class GameKeyCompleteMotionGestureInputEventFactory
         for (
             let index: number = this.eventList!.size() - 1;index >= 0; index--) {
 
-            let gameKeyCompleteMotionGestureInputEvent: GameKeyCompleteMotionGestureInputEvent = this.eventList!.objectArray[index]! as GameKeyCompleteMotionGestureInputEvent;;
+            let gameKeyCompleteMotionGestureInputEvent: GameKeyCompleteMotionGestureInputEvent = this.eventList!.objectArray[index]! as unknown as GameKeyCompleteMotionGestureInputEvent;;
 
             gameKeyCompleteMotionGestureInputEvent!.update();
 

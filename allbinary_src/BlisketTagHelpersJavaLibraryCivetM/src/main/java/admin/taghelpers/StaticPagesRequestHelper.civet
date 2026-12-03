@@ -140,15 +140,15 @@ export class StaticPagesRequestHelper extends AbContext implements TagHelperInte
 
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
 
-    private readonly abeClientInformation: AbeClientInformationInterface = ServiceClientInformationInterfaceFactory.getInstance()!;
+    readonly abeClientInformation: AbeClientInformationInterface = ServiceClientInformationInterfaceFactory.getInstance()!;
 
-    private request: HttpServletRequest;
+    request: HttpServletRequest;
 
-    private storeName: string;
+    storeName: string;
 
-    private searchParams: SearchParams;
+    searchParams: SearchParams;
 
-    private xslFile: string;
+    xslFile: string;
 
     public constructor(propertiesHashMap: HashMap<any, any>, pageContext: PageContext){
         super(propertiesHashMap, pageContext);
@@ -156,7 +156,7 @@ export class StaticPagesRequestHelper extends AbContext implements TagHelperInte
 
         //For kotlin this is before the body of the constructor.
 
-        this.request= pageContext!.getRequest() as HttpServletRequest;
+        this.request= pageContext!.getRequest() as unknown as HttpServletRequest;
 
         this.xslFile= propertiesHashMap!.get(TransformInfoData.getInstance()!.TEMPLATEFILENAME) as string;
 
@@ -194,10 +194,10 @@ export class StaticPagesRequestHelper extends AbContext implements TagHelperInte
             let adminEmailTextBody: string = "Generated static pages for store: " + this.storeName;;
 
 
-            let adminBasicEmailInfo: BasicEmailInfo = new AdminEmailInfo(adminEmailSubject, adminEmailTextBody) as BasicEmailInfo;;
+            let adminBasicEmailInfo: BasicEmailInfo = new AdminEmailInfo(adminEmailSubject, adminEmailTextBody) as unknown as BasicEmailInfo;;
 
 
-            let storeAdminBasicEmailInfo: BasicEmailInfo = new StoreEmailInfo(storeFrontInterface, adminEmailSubject, adminEmailTextBody) as BasicEmailInfo;;
+            let storeAdminBasicEmailInfo: BasicEmailInfo = new StoreEmailInfo(storeFrontInterface, adminEmailSubject, adminEmailTextBody) as unknown as BasicEmailInfo;;
 
 
             let storeAdminEmailInfo: EmailInfo = new EmailInfo(storeAdminBasicEmailInfo);;

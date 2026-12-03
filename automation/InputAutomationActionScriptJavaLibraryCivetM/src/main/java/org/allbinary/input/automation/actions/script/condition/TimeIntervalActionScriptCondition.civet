@@ -87,16 +87,36 @@ import { TimeIntervalActionScriptConditionData } from './TimeIntervalActionScrip
 export class TimeIntervalActionScriptCondition extends BasicProfileActionScriptCondition implements TimeIntervalActionScriptConditionInterface {
 
 
-    private static readonly NAME: string = "Time Interval";
+    static readonly NAME: string = "Time Interval";
 
-    readonly logUtil: LogUtil = LogUtil.getInstance()!;
+    logUtil: LogUtil = LogUtil.getInstance()!;
 
-    private timeIntervalActionScriptConditionJPanel: TimeIntervalActionScriptConditionJPanel;
+    timeIntervalActionScriptConditionJPanel: TimeIntervalActionScriptConditionJPanel;
 
-    private timeHelper: TimeDelayHelper;
+    timeHelper: TimeDelayHelper;
 
-    public constructor(node: Node){
-        super(TimeIntervalActionScriptCondition.NAME, node);
+    public constructor(...args: any[]) {
+        super(...((function superArguments$(args: any[]): any[] {
+                        if(args.length === 1) {
+                            const node = args[0];
+                            return Array.of<any>(TimeIntervalActionScriptCondition.NAME, node);
+                        }
+                        else if(args.length === 0) {
+                            return Array.of<any>(TimeIntervalActionScriptCondition.NAME);
+                        }
+
+                        return [];
+                })(args) as any[]));
+        if(args.length === 1) {
+            this.constructor$TimeIntervalActionScriptCondition$0(args[0]);
+        }
+        else if(args.length === 0) {
+            this.constructor$TimeIntervalActionScriptCondition$1();
+        }
+
+    }
+
+    private constructor$TimeIntervalActionScriptCondition$0(node: Node): void {
 
 
         //For kotlin this is before the body of the constructor.
@@ -155,11 +175,10 @@ export class TimeIntervalActionScriptCondition extends BasicProfileActionScriptC
 
         this.init();
 
+
     }
 
-
-    public constructor(){
-        super(TimeIntervalActionScriptCondition.NAME);
+    private constructor$TimeIntervalActionScriptCondition$1(): void {
 
 
         //For kotlin this is before the body of the constructor.
@@ -168,8 +187,8 @@ export class TimeIntervalActionScriptCondition extends BasicProfileActionScriptC
 
         this.init();
 
-    }
 
+    }
 
     init(){
         this.timeIntervalActionScriptConditionJPanel= new TimeIntervalActionScriptConditionJPanel(this);

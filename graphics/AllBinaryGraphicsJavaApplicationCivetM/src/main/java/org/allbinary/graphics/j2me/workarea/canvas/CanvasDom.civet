@@ -123,31 +123,31 @@ export class CanvasDom
 
     public static readonly REAL_SIZE: string = "realSize";
 
-    private graphicsStrings: GraphicsStrings = GraphicsStrings.getInstance()!;
+    graphicsStrings: GraphicsStrings = GraphicsStrings.getInstance()!;
 
-    private graphicItemHashMap: HashMap<any, any>;
+    graphicItemHashMap: HashMap<any, any>;
 
-    private angle: number;
+    angle: number;
 
-    private dimension: IntegerDimension;
+    dimension: IntegerDimension;
 
-    private grid: Grid;
+    grid: Grid;
 
     public constructor(...args: any[]) {
         super();if(args.length === 1 && args[0] instanceof Node) {
 
-            this.constructor$0(args[0]);
+            this.constructor$CanvasDom$0(args[0]);
 
         }
         else if(args.length === 1) {
 
-            this.constructor$1(args[0]);
+            this.constructor$CanvasDom$1(args[0]);
 
         }
 
     }
 
-    private constructor$0(canvasNode: Node): void {
+    private constructor$CanvasDom$0(canvasNode: Node): void {
         this.grid= new Grid();
 
         this.grid.grid= PointFactory.getInstance()!.createXY(0, 0);
@@ -272,7 +272,7 @@ export class CanvasDom
 
     }
 
-    private constructor$1(canvasJPanel: CanvasJPanel): void {
+    private constructor$CanvasDom$1(canvasJPanel: CanvasJPanel): void {
         this.angle= canvasJPanel!.getAngle();
 
         this.graphicItemHashMap= canvasJPanel!.getGraphicItemHashMap();
@@ -333,21 +333,21 @@ export class CanvasDom
         let document: Document = WorkAreaJPanel.getDocument()!;;
 
 
-        let pointNode: Node = document.createElement(pointName) as Node;;
+        let pointNode: Node = document.createElement(pointName) as unknown as Node;;
 
 
-        let xNode: Node = document.createElement(this.X) as Node;;
+        let xNode: Node = document.createElement(this.X) as unknown as Node;;
 
 
-        let xTextNode: Node = document.createTextNode(Integer.toString(point.getX())) as Node;;
+        let xTextNode: Node = document.createTextNode(Integer.toString(point.getX())) as unknown as Node;;
 
         xNode!.appendChild(xTextNode);
 
 
-        let yNode: Node = document.createElement(this.Y) as Node;;
+        let yNode: Node = document.createElement(this.Y) as unknown as Node;;
 
 
-        let yTextNode: Node = document.createTextNode(Integer.toString(point.getY())) as Node;;
+        let yTextNode: Node = document.createTextNode(Integer.toString(point.getY())) as unknown as Node;;
 
         yNode!.appendChild(yTextNode);
 
@@ -371,57 +371,57 @@ export class CanvasDom
         let document: Document = WorkAreaJPanel.getDocument()!;;
 
 
-        let frameNode: Node = document.createElement(this.FRAME) as Node;;
+        let frameNode: Node = document.createElement(this.FRAME) as unknown as Node;;
 
 
-        let angleNode: Node = document.createElement(this.ROTATE) as Node;;
+        let angleNode: Node = document.createElement(this.ROTATE) as unknown as Node;;
 
 
-        let angleTextNode: Node = document.createTextNode(new number(this.getAngle()).toString()) as Node;;
+        let angleTextNode: Node = document.createTextNode(new number(this.getAngle()).toString()) as unknown as Node;;
 
         angleNode!.appendChild(angleTextNode);
 
 
-        let sizeNode: Node = this.getPointNode(PointFactory.getInstance()!.createXY(this.getDimension()!.getWidth(), this.getDimension()!.getHeight()), this.SIZE) as Node;;
+        let sizeNode: Node = this.getPointNode(PointFactory.getInstance()!.createXY(this.getDimension()!.getWidth(), this.getDimension()!.getHeight()), this.SIZE) as unknown as Node;;
 
 
-        let zoomNode: Node = document.createElement(this.ZOOM) as Node;;
+        let zoomNode: Node = document.createElement(this.ZOOM) as unknown as Node;;
 
 
-        let zoomTextNode: Node = document.createTextNode(new Integer(this.getGrid()!.getZoom()).toString()) as Node;;
+        let zoomTextNode: Node = document.createTextNode(new Integer(this.getGrid()!.getZoom()).toString()) as unknown as Node;;
 
         zoomNode!.appendChild(zoomTextNode);
 
 
-        let gridNode: Node = document.createElement(this.GRID) as Node;;
+        let gridNode: Node = document.createElement(this.GRID) as unknown as Node;;
 
 
-        let gridSizeNode: Node = this.getPointNode(this.getGrid()!.grid, this.SIZE) as Node;;
+        let gridSizeNode: Node = this.getPointNode(this.getGrid()!.grid, this.SIZE) as unknown as Node;;
 
         gridNode!.appendChild(gridSizeNode);
 
 
-        let enableNode: Node = document.createElement(this.ENABLED) as Node;;
+        let enableNode: Node = document.createElement(this.ENABLED) as unknown as Node;;
 
 
-        let enableTextNode: Node = document.createTextNode(.toString()) as Node;;
+        let enableTextNode: Node = document.createTextNode(.toString()) as unknown as Node;;
 
         enableNode!.appendChild(enableTextNode);
 
         gridNode!.appendChild(enableNode);
 
 
-        let possibleNode: Node = document.createElement(this.POSSIBLE) as Node;;
+        let possibleNode: Node = document.createElement(this.POSSIBLE) as unknown as Node;;
 
 
-        let possibleTextNode: Node = document.createTextNode(.toString()) as Node;;
+        let possibleTextNode: Node = document.createTextNode(.toString()) as unknown as Node;;
 
         possibleNode!.appendChild(possibleTextNode);
 
         gridNode!.appendChild(possibleNode);
 
 
-        let realSizeNode: Node = document.createElement(REAL_SIZE) as Node;;
+        let realSizeNode: Node = document.createElement(CanvasDom.REAL_SIZE) as unknown as Node;;
 
 
         let vectorCenterGenerator: VectorCenterGenerator = new VectorCenterGenerator();;
@@ -429,20 +429,20 @@ export class CanvasDom
         vectorCenterGenerator!.calculate(this.getGraphicItemHashMap());
 
 
-        let widthNode: Node = document.createElement(this.graphicsStrings!.WIDTH) as Node;;
+        let widthNode: Node = document.createElement(this.graphicsStrings!.WIDTH) as unknown as Node;;
 
 
-        let widthTextNode: Node = document.createTextNode(Integer.toString(vectorCenterGenerator!.getWidth())) as Node;;
+        let widthTextNode: Node = document.createTextNode(Integer.toString(vectorCenterGenerator!.getWidth())) as unknown as Node;;
 
         widthNode!.appendChild(widthTextNode);
 
         realSizeNode!.appendChild(widthNode);
 
 
-        let heightNode: Node = document.createElement(this.graphicsStrings!.HEIGHT) as Node;;
+        let heightNode: Node = document.createElement(this.graphicsStrings!.HEIGHT) as unknown as Node;;
 
 
-        let heightTextNode: Node = document.createTextNode(Integer.toString(vectorCenterGenerator!.getHeight())) as Node;;
+        let heightTextNode: Node = document.createTextNode(Integer.toString(vectorCenterGenerator!.getHeight())) as unknown as Node;;
 
         heightNode!.appendChild(heightTextNode);
 
@@ -459,7 +459,7 @@ export class CanvasDom
         frameNode!.appendChild(realSizeNode);
 
 
-        let graphicItemNode: Node = document.createElement(this.GRAPHICITEMS) as Node;;
+        let graphicItemNode: Node = document.createElement(this.GRAPHICITEMS) as unknown as Node;;
 
 
         let graphicItemArray: any[] = this.getGraphicItemHashMap()!.keys().toArray()!;;
@@ -474,7 +474,7 @@ export class CanvasDom
         for (
             let index: number = 0;index < size; index++) {
 
-            let item: GraphicItemInterface = this.graphicItemHashMap!.get(graphicItemArray[index]!) as GraphicItemInterface;;
+            let item: GraphicItemInterface = this.graphicItemHashMap!.get(graphicItemArray[index]!) as unknown as GraphicItemInterface;;
 
 
             if(item.getName() == LinesGraphicItem.getStaticName()) {

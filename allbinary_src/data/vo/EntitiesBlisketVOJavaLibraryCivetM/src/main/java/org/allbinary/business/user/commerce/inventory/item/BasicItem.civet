@@ -110,11 +110,11 @@ export class BasicItem
     implements ItemInterface {
 
 
-    readonly logUtil: LogUtil = LogUtil.getInstance()!;
+    logUtil: LogUtil = LogUtil.getInstance()!;
 
-    readonly commonStrings: CommonStrings = CommonStrings.getInstance()!;
+    commonStrings: CommonStrings = CommonStrings.getInstance()!;
 
-    readonly basicItemData: BasicItemData = BasicItemData.getInstance()!;
+    basicItemData: BasicItemData = BasicItemData.getInstance()!;
 
     itemId: string;
 
@@ -160,7 +160,7 @@ export class BasicItem
 
     customs: string;
 
-    private downloads: string;
+    downloads: string;
 
     groups: string;
 
@@ -170,7 +170,7 @@ export class BasicItem
 
     specials: string;
 
-    private downloadable: boolean= false;
+    downloadable: boolean= false;
 
     timeEntered: string;
 
@@ -179,18 +179,18 @@ export class BasicItem
     public constructor(...args: any[]) {
         super();if(args.length === 1) {
 
-            this.constructor$0(args[0]);
+            this.constructor$BasicItem$0(args[0]);
 
         }
         else if(args.length === 0) {
 
-            this.constructor$1();
+            this.constructor$BasicItem$1();
 
         }
 
     }
 
-    private constructor$0(itemHashMap: HashMap<any, any>): void {
+    private constructor$BasicItem$0(itemHashMap: HashMap<any, any>): void {
 
         if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.PRODUCTSEARCHLOGGING)) {
             this.logUtil!.putF(this.commonStrings!.START, this, "Constructor(HashMap)");
@@ -259,7 +259,7 @@ export class BasicItem
 
     }
 
-    private constructor$1(): void {
+    private constructor$BasicItem$1(): void {
 
         if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.PRODUCTSEARCHLOGGING)) {
             this.logUtil!.putF(this.commonStrings!.START, this, this.commonStrings!.CONSTRUCTOR);

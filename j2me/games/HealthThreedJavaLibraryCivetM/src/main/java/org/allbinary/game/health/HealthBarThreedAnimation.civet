@@ -81,9 +81,9 @@ import { HealthBarAnimation } from './HealthBarAnimation.js';
 export class HealthBarThreedAnimation extends HealthBarAnimation {
 
 
-    private rectangle: Rectangle;
+    rectangle: Rectangle;
 
-    private readonly basicColorFactory: BasicColorFactory = BasicColorFactory.getInstance()!;
+    readonly basicColorFactory: BasicColorFactory = BasicColorFactory.getInstance()!;
 
     public constructor(layerInterface: AllBinaryLayer, location: number){
         super(layerInterface, location);
@@ -194,11 +194,11 @@ export class HealthBarThreedAnimation extends HealthBarAnimation {
     }
 
 
-    private readonly object3dProcessor: Object3dProcessor = Object3dProcessorUtil.getInstance()!.getInstanceObject3dProcessor()!;
+    readonly object3dProcessor: Object3dProcessor = Object3dProcessorUtil.getInstance()!.getInstanceObject3dProcessor()!;
 
     public paintThreedXYZ(graphics: Graphics, x: number, y: number, z: number){
 
-        let openGLESGraphics: OpenGLESGraphics = graphics as OpenGLESGraphics;;
+        let openGLESGraphics: OpenGLESGraphics = graphics as unknown as OpenGLESGraphics;;
 
 
         let gl: GL10 = openGLESGraphics!.getGl10()!;;

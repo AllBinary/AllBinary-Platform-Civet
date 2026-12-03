@@ -83,9 +83,9 @@ export class ValidationTransformTag extends TransformTag {
 
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
 
-    private xslFile: string;
+    xslFile: string;
 
-    private logic: boolean;
+    logic: boolean;
 
     public constructor(){
         super(new ValidatedViewHelperFactory());
@@ -120,12 +120,12 @@ export class ValidationTransformTag extends TransformTag {
             let helperClass: Function = this.getHelper()!.constructor!;;
 
 
-            let method: Method = helperClass!.getMethod(commonStrings!.IS_VALID, 
+            let method: Method = helperClass!.getMethod(this.commonStrings!.IS_VALID, 
                 null)!;;
 
 
             let result: Boolean = method.invoke(this.getHelper(), 
-                null) as Boolean;;
+                null) as unknown as Boolean;;
 
 
 
@@ -212,7 +212,7 @@ export class ValidationTransformTag extends TransformTag {
                 let stringBuffer: StringMaker = new StringMaker();;
 
 
-                let request: HttpServletRequest = this.pageContext!.getRequest() as HttpServletRequest;;
+                let request: HttpServletRequest = this.pageContext!.getRequest() as unknown as HttpServletRequest;;
 
                 stringBuffer!.append("ValidationViewTag Start For: ");
 
@@ -226,7 +226,7 @@ export class ValidationTransformTag extends TransformTag {
 
                 stringBuffer!.append(request.getRequestURI());
 
-                this.logUtil!.putF(stringBuffer!.toString(), this, tagStrings!.DO_START_TAG);
+                this.logUtil!.putF(stringBuffer!.toString(), this, this.tagStrings!.DO_START_TAG);
 
 
             }
@@ -250,7 +250,7 @@ export class ValidationTransformTag extends TransformTag {
 
                     stringBuffer!.appendboolean(this.logic);
 
-                    this.logUtil!.putF(stringBuffer!.toString(), this, tagStrings!.DO_START_TAG);
+                    this.logUtil!.putF(stringBuffer!.toString(), this, this.tagStrings!.DO_START_TAG);
 
 
                 }
@@ -297,7 +297,7 @@ export class ValidationTransformTag extends TransformTag {
 
                     stringBuffer!.appendboolean(this.logic);
 
-                    this.logUtil!.putF(stringBuffer!.toString(), this, tagStrings!.DO_START_TAG);
+                    this.logUtil!.putF(stringBuffer!.toString(), this, this.tagStrings!.DO_START_TAG);
 
 
                 }

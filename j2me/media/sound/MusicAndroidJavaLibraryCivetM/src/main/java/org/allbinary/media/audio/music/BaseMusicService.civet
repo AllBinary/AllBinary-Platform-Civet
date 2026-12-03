@@ -82,11 +82,11 @@ export class BaseMusicService extends Service {
         /*Static stuff is not allowed for TypeScript inner classes*//**/
 
 
-        private readonly baseMusicService: BaseMusicService;
+        readonly baseMusicService: BaseMusicService;
 
-        private readonly player: MediaPlayer;
+        readonly player: MediaPlayer;
 
-        private readonly intent: Intent;
+        readonly intent: Intent;
 
         constructor(baseMusicService: BaseMusicService, player: MediaPlayer, intent: Intent){
 
@@ -138,21 +138,21 @@ export class BaseMusicService extends Service {
     }
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
 
-    private readonly commonStrings: CommonStrings = CommonStrings.getInstance()!;
+    readonly commonStrings: CommonStrings = CommonStrings.getInstance()!;
 
-    private readonly commonStateStrings: CommonStateStrings = CommonStateStrings.getInstance()!;
+    readonly commonStateStrings: CommonStateStrings = CommonStateStrings.getInstance()!;
 
-    private readonly ALREADY_PLAYING: string = "This is one song per music service";
+    readonly ALREADY_PLAYING: string = "This is one song per music service";
 
-    private readonly WAITING_FOR_MUSIC_TO_END: string = "Waiting for music to end";
+    readonly WAITING_FOR_MUSIC_TO_END: string = "Waiting for music to end";
 
-    private player: MediaPlayer = NullAndroidCanvas.NULL_MEDIA_PLAYER;
+    player: MediaPlayer = NullAndroidCanvas.NULL_MEDIA_PLAYER;
 
-    private songId: number =  -1;
+    songId: number =  -1;
 
-    private leftVolume: number =  -1;
+    leftVolume: number =  -1;
 
-    private rightVolume: number =  -1;
+    rightVolume: number =  -1;
 
     public onBind(intent: Intent): IBinder{
         this.logUtil!.putF(this.commonStrings!.START, this, this.commonStateStrings!.BIND);

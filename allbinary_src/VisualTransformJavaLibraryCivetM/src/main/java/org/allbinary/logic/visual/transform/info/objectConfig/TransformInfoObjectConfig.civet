@@ -125,36 +125,36 @@ export class TransformInfoObjectConfig
     implements TransformInfoObjectConfigInterface {
 
 
-    readonly logUtil: LogUtil = LogUtil.getInstance()!;
+    logUtil: LogUtil = LogUtil.getInstance()!;
 
-    private commonStrings: CommonStrings = CommonStrings.getInstance()!;
+    commonStrings: CommonStrings = CommonStrings.getInstance()!;
 
-    private ownerTransformInfoInterface: TransformInfoInterface;
+    ownerTransformInfoInterface: TransformInfoInterface;
 
-    private document: Document;
+    document: Document;
 
-    private outputTypeName: string;
+    outputTypeName: string;
 
     public constructor(...args: any[]) {
         super();if(args.length === 1) {
 
-            this.constructor$0(args[0]);
+            this.constructor$TransformInfoObjectConfig$0(args[0]);
 
         }
         else if(args.length === 2) {
 
-            this.constructor$1(args[0], args[1]);
+            this.constructor$TransformInfoObjectConfig$1(args[0], args[1]);
 
         }
         else if(args.length === 3) {
 
-            this.constructor$2(args[0], args[1], args[2]);
+            this.constructor$TransformInfoObjectConfig$2(args[0], args[1], args[2]);
 
         }
 
     }
 
-    private constructor$0(transformInfoInterface: Object): void {
+    private constructor$TransformInfoObjectConfig$0(transformInfoInterface: Object): void {
         this.ownerTransformInfoInterface= transformInfoInterface;
 
         this.createDocument();
@@ -193,7 +193,7 @@ export class TransformInfoObjectConfig
 
     }
 
-    private constructor$1(transformInfoInterface: Object, document: Object): void {
+    private constructor$TransformInfoObjectConfig$1(transformInfoInterface: Object, document: Object): void {
         this.ownerTransformInfoInterface= transformInfoInterface;
 
         this.document= document;
@@ -244,7 +244,7 @@ export class TransformInfoObjectConfig
 
     }
 
-    private constructor$2(transformInfoInterface: Object, name: string, type: string): void {
+    private constructor$TransformInfoObjectConfig$2(transformInfoInterface: Object, name: string, type: string): void {
         this.ownerTransformInfoInterface= transformInfoInterface;
 
         this.createDocument();
@@ -355,7 +355,7 @@ export class TransformInfoObjectConfig
             let viewAttributes: NamedNodeMap = viewNode!.getAttributes()!;;
 
 
-            let attrNode: Attr = viewAttributes!.getNamedItem(TransformInfoData.getInstance()!.NAME) as Attr;;
+            let attrNode: Attr = viewAttributes!.getNamedItem(TransformInfoData.getInstance()!.NAME) as unknown as Attr;;
 
 
             if(transformInfoInterface!.getName()!.compareTo(attrNode!.getValue()) == 0) {
@@ -398,7 +398,7 @@ export class TransformInfoObjectConfig
 
     public getName(): string{
 
-        let attrNode: Attr = this.getTemplateAttributes()!.getNamedItem(TransformInfoObjectConfigData.getInstance()!.NAME) as Attr;;
+        let attrNode: Attr = this.getTemplateAttributes()!.getNamedItem(TransformInfoObjectConfigData.getInstance()!.NAME) as unknown as Attr;;
 
 
 
@@ -413,7 +413,7 @@ export class TransformInfoObjectConfig
 
     public setName(name: string){
 
-        let attrNode: Attr = this.getTemplateAttributes()!.getNamedItem(TransformInfoObjectConfigData.getInstance()!.NAME) as Attr;;
+        let attrNode: Attr = this.getTemplateAttributes()!.getNamedItem(TransformInfoObjectConfigData.getInstance()!.NAME) as unknown as Attr;;
 
         attrNode!.setValue(name);
 
@@ -499,7 +499,7 @@ export class TransformInfoObjectConfig
         for (
             let index: number = 0;index < size; index++) {
 
-            let viewNode: Node = viewNodeVector!.get(index) as Node;;
+            let viewNode: Node = viewNodeVector!.get(index) as unknown as Node;;
 
             viewVector!.add(new TransformInfoDomNode(viewNode));
 
@@ -541,7 +541,7 @@ export class TransformInfoObjectConfig
         for (
             let index: number = 0;index < size; index++) {
 
-            let viewNode: Node = viewNodeVector!.get(index) as Node;;
+            let viewNode: Node = viewNodeVector!.get(index) as unknown as Node;;
 
             viewVector!.add(new TransformInfoDomNode(viewNode).getTransformInfoInterface());
 
@@ -598,7 +598,7 @@ export class TransformInfoObjectConfig
                 let attributes: NamedNodeMap = node.getAttributes()!;;
 
 
-                let attrNode: Attr = attributes.getNamedItem(GROUP) as Attr;;
+                let attrNode: Attr = attributes.getNamedItem(GROUP) as unknown as Attr;;
 
 
                 let value: string = attrNode!.getValue()!;;
@@ -638,7 +638,7 @@ export class TransformInfoObjectConfig
             for (
                 let index: number = 0;index < size; index++) {
 
-                let viewNode: Node = viewNodeVector!.get(index) as Node;;
+                let viewNode: Node = viewNodeVector!.get(index) as unknown as Node;;
 
                 viewVector!.add(new TransformInfoDomNode(viewNode));
 

@@ -75,10 +75,10 @@ export class CollidableInterfaceLayerProcessor extends LayerProcessor {
 
     public processAt(allBinaryLayerManager: AllBinaryLayerManager, layerInterface: AllBinaryLayer, index: number){
 
-        let collidableInterfaceCompositeInterface: CollidableInterfaceCompositeInterface = layerInterface as CollidableInterfaceCompositeInterface;;
+        let collidableInterfaceCompositeInterface: CollidableInterfaceCompositeInterface = layerInterface as unknown as CollidableInterfaceCompositeInterface;;
 
 
-        if(collidableInterfaceCompositeInterface!.getCollidableInferface()!.isCollidable(collidableInterfaceCompositeInterface as CollidableCompositeLayer)) {
+        if(collidableInterfaceCompositeInterface!.getCollidableInferface()!.isCollidable(collidableInterfaceCompositeInterface as unknown as CollidableCompositeLayer)) {
             AllBinaryCollisionManager.getInstance()!.process(this.getLayerManager(), collidableInterfaceCompositeInterface, index);
 
 

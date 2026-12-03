@@ -90,7 +90,7 @@ export class GameConfigurationCentral
     extends Object {
 
 
-    private static SINGLETON: any = NullUtil.getInstance()!.NULL_OBJECT;
+    static SINGLETON: any = NullUtil.getInstance()!.NULL_OBJECT;
 
     public static getInstance(): GameConfigurationCentral{
 
@@ -104,7 +104,7 @@ export class GameConfigurationCentral
 
 
         //if statement needs to be on the same line and ternary does not work the same way.
-        return GameConfigurationCentral.SINGLETON as GameConfigurationCentral;
+        return GameConfigurationCentral.SINGLETON as unknown as GameConfigurationCentral;
 
     }
 
@@ -141,7 +141,7 @@ export class GameConfigurationCentral
 
     public readonly MAX_LAYERS: GameConfiguration;
 
-    private gameControlFidelity: number = 36;
+    gameControlFidelity: number = 36;
 
     private constructor(){
 

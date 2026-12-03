@@ -89,7 +89,7 @@ export class StoreCategoryFactory extends CategoryAbstractFactory implements Cat
 
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
 
-    private transformInfoInterface: TransformInfoInterface;
+    transformInfoInterface: TransformInfoInterface;
 
     public constructor(transformInfoInterface: TransformInfoInterface){
 
@@ -117,13 +117,13 @@ export class StoreCategoryFactory extends CategoryAbstractFactory implements Cat
     public getRootInstance$overload1(): CategoryInterface{
 
         try { 
-            let categoryPropertiesFactoryInterface: CategoryPropertiesFactoryInterface = new RootStoreCategoryPropertiesFactory(this.transformInfoInterface) as CategoryPropertiesFactoryInterface;;
+            let categoryPropertiesFactoryInterface: CategoryPropertiesFactoryInterface = new RootStoreCategoryPropertiesFactory(this.transformInfoInterface) as unknown as CategoryPropertiesFactoryInterface;;
 
 
 
 
             //if statement needs to be on the same line and ternary does not work the same way.
-            return new Category(categoryPropertiesFactoryInterface) as CategoryInterface;
+            return new Category(categoryPropertiesFactoryInterface) as unknown as CategoryInterface;
 
         }
         catch (caught: any) {
@@ -156,13 +156,13 @@ export class StoreCategoryFactory extends CategoryAbstractFactory implements Cat
             let level: number = CategoryUtil.getPathLevel(categoryPath)!;;
 
 
-            let categoryPropertiesFactoryInterface: CategoryPropertiesFactoryInterface = new RootStoreCategoryPropertiesFactory(this.transformInfoInterface, categoryPath) as CategoryPropertiesFactoryInterface;;
+            let categoryPropertiesFactoryInterface: CategoryPropertiesFactoryInterface = new RootStoreCategoryPropertiesFactory(this.transformInfoInterface, categoryPath) as unknown as CategoryPropertiesFactoryInterface;;
 
 
 
 
             //if statement needs to be on the same line and ternary does not work the same way.
-            return new Category(categoryPropertiesFactoryInterface, level) as CategoryInterface;
+            return new Category(categoryPropertiesFactoryInterface, level) as unknown as CategoryInterface;
 
         }
         catch (caught: any) {
@@ -171,7 +171,7 @@ export class StoreCategoryFactory extends CategoryAbstractFactory implements Cat
 
 
                 if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.ENTITYFACTORYERROR)) {
-                    this.logUtil!.put(commonStrings!.EXCEPTION, this, "getInstance(String, int)", e);
+                    this.logUtil!.put(this.commonStrings!.EXCEPTION, this, "getInstance(String, int)", e);
 
 
                 }
@@ -192,7 +192,7 @@ export class StoreCategoryFactory extends CategoryAbstractFactory implements Cat
     public getRootInstanceFromNode(node: Node): CategoryInterface{
 
         try { 
-            let categoryPropertiesFactoryInterface: CategoryPropertiesFactoryInterface = new RootStoreCategoryPropertiesFactory(this.transformInfoInterface, node) as CategoryPropertiesFactoryInterface;;
+            let categoryPropertiesFactoryInterface: CategoryPropertiesFactoryInterface = new RootStoreCategoryPropertiesFactory(this.transformInfoInterface, node) as unknown as CategoryPropertiesFactoryInterface;;
 
 
             let categoryPath: AbPath = new AbPath(CategoryUtil.getNameFromNode(node), StringUtil.getInstance()!.EMPTY_STRING);;
@@ -204,7 +204,7 @@ export class StoreCategoryFactory extends CategoryAbstractFactory implements Cat
 
 
             //if statement needs to be on the same line and ternary does not work the same way.
-            return new Category(categoryPropertiesFactoryInterface, level) as CategoryInterface;
+            return new Category(categoryPropertiesFactoryInterface, level) as unknown as CategoryInterface;
 
         }
         catch (caught: any) {

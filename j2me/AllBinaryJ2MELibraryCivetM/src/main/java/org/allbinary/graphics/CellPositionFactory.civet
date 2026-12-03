@@ -60,7 +60,7 @@ export class CellPositionFactory
     extends Object {
 
 
-    private static SINGLETON: CellPositionFactory = new CellPositionFactory();
+    static SINGLETON: CellPositionFactory = new CellPositionFactory();
 
     public static getInstance(): CellPositionFactory{
 
@@ -76,11 +76,11 @@ export class CellPositionFactory
 
     public readonly NONE: CellPosition = new CellPosition( -1,  -1,  -1,  -1);
 
-    private cellPositionArray: CellPosition[][] = new Array(0).fill(null).map(() => new Array(0).fill(null));
+    cellPositionArray: CellPosition[][] = new Array(0).fill(null).map(() => new Array(0).fill(null));
 
-    private columns: number= 0;
+    columns: number= 0;
 
-    private rows: number= 0;
+    rows: number= 0;
 
     private constructor(){
 

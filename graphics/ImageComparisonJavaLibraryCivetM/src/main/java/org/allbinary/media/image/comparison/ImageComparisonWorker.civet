@@ -102,17 +102,17 @@ export class ImageComparisonWorker extends BasicEventHandler implements Captured
 
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
 
-    private readonly commonStrings: CommonStrings = CommonStrings.getInstance()!;
+    readonly commonStrings: CommonStrings = CommonStrings.getInstance()!;
 
-    private readonly bufferedImageVector: BasicArrayList = new BasicArrayListD();
+    readonly bufferedImageVector: BasicArrayList = new BasicArrayListD();
 
-    private readonly imageComparatorConstraintsInterface: ImageComparatorConstraintsInterface;
+    readonly imageComparatorConstraintsInterface: ImageComparatorConstraintsInterface;
 
-    private readonly imageComparator: ImageComparator;
+    readonly imageComparator: ImageComparator;
 
-    private running: boolean= false;
+    running: boolean= false;
 
-    private index2: number= 0;
+    index2: number= 0;
 
     public constructor(imageComparatorConstraintsInterface: ImageComparatorConstraintsInterface){
 
@@ -158,7 +158,7 @@ export class ImageComparisonWorker extends BasicEventHandler implements Captured
     //@Synchronized //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
 
     public onEvent(allBinaryEventObject: AllBinaryEventObject){
-        this.onCaptureEvent(allBinaryEventObject as CapturedImageWorkerResultsEvent);
+        this.onCaptureEvent(allBinaryEventObject as unknown as CapturedImageWorkerResultsEvent);
 
     }
 
@@ -180,9 +180,9 @@ export class ImageComparisonWorker extends BasicEventHandler implements Captured
 
                 let capturedImageWorkerResultsEvent: CapturedImageWorkerResultsEvent[] = new Array(2);;
 
-                capturedImageWorkerResultsEvent[0]= this.bufferedImageVector!.get(0) as CapturedImageWorkerResultsEvent;
+                capturedImageWorkerResultsEvent[0]= this.bufferedImageVector!.get(0) as unknown as CapturedImageWorkerResultsEvent;
 
-                capturedImageWorkerResultsEvent[1]= this.bufferedImageVector!.get(1) as CapturedImageWorkerResultsEvent;
+                capturedImageWorkerResultsEvent[1]= this.bufferedImageVector!.get(1) as unknown as CapturedImageWorkerResultsEvent;
 
 
                 if(this.imageComparatorConstraintsInterface!.isImageValid(capturedImageWorkerResultsEvent[0]!.getBufferedImage()) && this.imageComparatorConstraintsInterface!.isImageValid(capturedImageWorkerResultsEvent[1]!.getBufferedImage())) {

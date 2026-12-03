@@ -38,7 +38,7 @@ import { AndroidGameKey } from './AndroidGameKey.js';
 export class AndroidAPI12KeyFactory extends AndroidAPI9KeyFactory {
 
 
-    private static instance12: any = NullUtil.getInstance()!.NULL_OBJECT;
+    static instance12: any = NullUtil.getInstance()!.NULL_OBJECT;
 
     public static getAPI12Instance(): AndroidAPI12KeyFactory{
 
@@ -52,7 +52,7 @@ export class AndroidAPI12KeyFactory extends AndroidAPI9KeyFactory {
 
 
         //if statement needs to be on the same line and ternary does not work the same way.
-        return AndroidAPI12KeyFactory.instance12 as AndroidAPI12KeyFactory;
+        return AndroidAPI12KeyFactory.instance12 as unknown as AndroidAPI12KeyFactory;
 
     }
 

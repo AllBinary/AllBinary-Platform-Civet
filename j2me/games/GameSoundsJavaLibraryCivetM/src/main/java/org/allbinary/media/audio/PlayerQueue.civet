@@ -74,13 +74,13 @@ export class PlayerQueue
     extends Object {
 
 
-    private static readonly TOTAL: string = "Sounds In Queue: ";
+    static readonly TOTAL: string = "Sounds In Queue: ";
 
-    private readonly commonStrings: CommonStrings = CommonStrings.getInstance()!;
+    readonly commonStrings: CommonStrings = CommonStrings.getInstance()!;
 
-    private readonly list: BasicArrayList = new BasicArrayListD();
+    readonly list: BasicArrayList = new BasicArrayListD();
 
-    private max: number;
+    max: number;
 
     constructor(max: number){
 
@@ -123,7 +123,7 @@ export class PlayerQueue
 
 
             if(this.list.size() > 0) {
-                sound= this.list.removeAt(0) as Sound;
+                sound= this.list.removeAt(0) as unknown as Sound;
 
 
                 if(sound != 

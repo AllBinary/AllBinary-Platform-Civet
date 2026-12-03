@@ -54,7 +54,7 @@ import { AndroidGameStatistics } from './AndroidGameStatistics.js';
 export class ProfilingRefreshHelper extends AndroidGameStatistics {
 
 
-    private static readonly instance: ProfilingRefreshHelper = new ProfilingRefreshHelper();
+    static readonly instance: ProfilingRefreshHelper = new ProfilingRefreshHelper();
 
     public static getInstance(): AndroidGameStatistics{
 
@@ -66,13 +66,13 @@ export class ProfilingRefreshHelper extends AndroidGameStatistics {
     }
 
 
-    private firstTime: boolean = true;
+    firstTime: boolean = true;
 
-    private bestFrameProcessingTime: number= 0;
+    bestFrameProcessingTime: number= 0;
 
-    private worstFrameProcessingTime: number= 0;
+    worstFrameProcessingTime: number= 0;
 
-    private frameProcessingTimeElapsed: number= 0;
+    frameProcessingTimeElapsed: number= 0;
 
     private constructor(){
 

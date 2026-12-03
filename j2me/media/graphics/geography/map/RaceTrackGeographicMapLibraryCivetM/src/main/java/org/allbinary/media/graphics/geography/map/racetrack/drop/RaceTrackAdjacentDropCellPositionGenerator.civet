@@ -123,7 +123,7 @@ import { RaceTrackAdjacentDropLayerFactory } from './RaceTrackAdjacentDropLayerF
 export class RaceTrackAdjacentDropCellPositionGenerator extends RaceTrackDropCellPositionGenerator {
 
 
-    private static SINGLETON: RaceTrackAdjacentDropCellPositionGenerator = new RaceTrackAdjacentDropCellPositionGenerator();
+    static SINGLETON: RaceTrackAdjacentDropCellPositionGenerator = new RaceTrackAdjacentDropCellPositionGenerator();
 
     public static getInstance(): DropCellPositionGeneratorInterface{
 
@@ -135,11 +135,11 @@ export class RaceTrackAdjacentDropCellPositionGenerator extends RaceTrackDropCel
     }
 
 
-    private readonly layerCoveringCellPositionsUtil: LayerCoveringCellPositionsUtil = LayerCoveringCellPositionsUtil.getInstance()!;
+    readonly layerCoveringCellPositionsUtil: LayerCoveringCellPositionsUtil = LayerCoveringCellPositionsUtil.getInstance()!;
 
-    private readonly groupCommonFactory: GroupCommonFactory = GroupCommonFactory.getInstance()!;
+    readonly groupCommonFactory: GroupCommonFactory = GroupCommonFactory.getInstance()!;
 
-    private surroundingCellPositions: GeographicMapCellPosition[] = new Array(4);
+    surroundingCellPositions: GeographicMapCellPosition[] = new Array(4);
 
     private constructor(){
 
@@ -165,10 +165,10 @@ export class RaceTrackAdjacentDropCellPositionGenerator extends RaceTrackDropCel
         this.surroundingCellPositions[3]= geographicMapCellPositionFactory!.getAt(column + 1, row);
 
 
-        let baseRaceTrackGeographicMap: BaseRaceTrackGeographicMap = this.raceTrackGeographicMap as BaseRaceTrackGeographicMap;;
+        let baseRaceTrackGeographicMap: BaseRaceTrackGeographicMap = this.raceTrackGeographicMap as unknown as BaseRaceTrackGeographicMap;;
 
 
-        let raceTrackGeographicMapCellTypeFactory: RaceTrackGeographicMapCellTypeFactory = baseRaceTrackGeographicMap!.getGeographicMapCellTypeFactory() as RaceTrackGeographicMapCellTypeFactory;;
+        let raceTrackGeographicMapCellTypeFactory: RaceTrackGeographicMapCellTypeFactory = baseRaceTrackGeographicMap!.getGeographicMapCellTypeFactory() as unknown as RaceTrackGeographicMapCellTypeFactory;;
 
 
         let geographicMapCellPosition: GeographicMapCellPosition;;
@@ -185,7 +185,7 @@ export class RaceTrackAdjacentDropCellPositionGenerator extends RaceTrackDropCel
             ;--index >= 0; ) {
             geographicMapCellPosition= this.surroundingCellPositions[index]!;
 
-            raceTrackGeographicMapCellType= this.raceTrackGeographicMap!.getCellTypeAt(geographicMapCellPosition) as RaceTrackGeographicMapCellType;
+            raceTrackGeographicMapCellType= this.raceTrackGeographicMap!.getCellTypeAt(geographicMapCellPosition) as unknown as RaceTrackGeographicMapCellType;
 
 
             if(!raceTrackGeographicMapCellTypeFactory!.isPath(raceTrackGeographicMapCellType)) {
@@ -208,7 +208,7 @@ export class RaceTrackAdjacentDropCellPositionGenerator extends RaceTrackDropCel
     }
 
 
-    private readonly hashtable: ABHashtable<any, any> = StdUtil.getInstance()!.createHashtable()!;
+    readonly hashtable: ABHashtable<any, any> = StdUtil.getInstance()!.createHashtable()!;
 
     //@Throws(Exception.constructor)
 
@@ -220,13 +220,13 @@ export class RaceTrackAdjacentDropCellPositionGenerator extends RaceTrackDropCel
     }
 
 
-    private readonly geographicMapDirectionUtil: GeographicMapDirectionUtil = GeographicMapDirectionUtil.getInstance()!;
+    readonly geographicMapDirectionUtil: GeographicMapDirectionUtil = GeographicMapDirectionUtil.getInstance()!;
 
     //@Throws(Exception.constructor)
 
     drop(allBinaryLayerManager: AllBinaryLayerManager, index: number){
 
-        let geographicMapCellPosition: GeographicMapCellPosition = this.list.get(index) as GeographicMapCellPosition;;
+        let geographicMapCellPosition: GeographicMapCellPosition = this.list.get(index) as unknown as GeographicMapCellPosition;;
 
 
         let randomGeographicMapCellPosition: GeographicMapCellPosition = this.getFirstNonRoadAdjacentCellPosition(geographicMapCellPosition!.getColumn(), geographicMapCellPosition!.getRow())!;;
@@ -286,7 +286,7 @@ export class RaceTrackAdjacentDropCellPositionGenerator extends RaceTrackDropCel
             let layerInterface: AllBinaryLayer = RaceTrackAdjacentDropLayerFactory.getInstance()!.getRandomInstance()!.getNextInstance(this.hashtable, x, y, z)!;;
 
 
-            let baseRaceTrackGeographicMap: BaseRaceTrackGeographicMap = this.raceTrackGeographicMap as BaseRaceTrackGeographicMap;;
+            let baseRaceTrackGeographicMap: BaseRaceTrackGeographicMap = this.raceTrackGeographicMap as unknown as BaseRaceTrackGeographicMap;;
 
 
             let list: BasicArrayList = this.layerCoveringCellPositionsUtil!.getAll(baseRaceTrackGeographicMap, randomGeographicMapCellPosition, layerInterface, new BasicArrayListD())!;;
@@ -311,7 +311,7 @@ export class RaceTrackAdjacentDropCellPositionGenerator extends RaceTrackDropCel
 
             for (
                 let index2: number = list.size()!;--index2 >= 0; ) {
-                geographicMapCellType= this.raceTrackGeographicMap!.getCellTypeAt(list.get(index2) as GeographicMapCellPosition);
+                geographicMapCellType= this.raceTrackGeographicMap!.getCellTypeAt(list.get(index2) as unknown as GeographicMapCellPosition);
 
 
                 if(this.raceTrackGeographicMapCellTypeFactory!.isPath(geographicMapCellType)) {

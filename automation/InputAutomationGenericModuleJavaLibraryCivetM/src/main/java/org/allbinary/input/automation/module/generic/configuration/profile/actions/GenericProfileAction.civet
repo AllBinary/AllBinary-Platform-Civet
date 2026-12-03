@@ -83,29 +83,29 @@ export class GenericProfileAction
     implements DomNodeInterface {
 
 
-    readonly logUtil: LogUtil = LogUtil.getInstance()!;
+    logUtil: LogUtil = LogUtil.getInstance()!;
 
-    private name: string;
+    name: string;
 
-    private genericProfileActionScript: GenericProfileActionScript;
+    genericProfileActionScript: GenericProfileActionScript;
 
-    private genericProfileActionJPanel: GenericProfileActionJPanel;
+    genericProfileActionJPanel: GenericProfileActionJPanel;
 
     public constructor(...args: any[]) {
         super();if(args.length === 2) {
 
-            this.constructor$0(args[0], args[1]);
+            this.constructor$GenericProfileAction$0(args[0], args[1]);
 
         }
         else if(args.length === 1) {
 
-            this.constructor$1(args[0]);
+            this.constructor$GenericProfileAction$1(args[0]);
 
         }
 
     }
 
-    private constructor$0(genericProfileActionJPanel: GenericProfileActionJPanel, node: Node): void {
+    private constructor$GenericProfileAction$0(genericProfileActionJPanel: GenericProfileActionJPanel, node: Node): void {
 
         let actionNameNode: Node = DomSearchHelper.getNode(GenericProfileActionData.NAME, node.getChildNodes())!;;
 
@@ -132,7 +132,7 @@ export class GenericProfileAction
 
     }
 
-    private constructor$1(name: string): void {
+    private constructor$GenericProfileAction$1(name: string): void {
         this.name= name;
 
         this.setGenericProfileActionScript(new GenericProfileActionScript(this.genericProfileActionJPanel));
@@ -179,7 +179,7 @@ export class GenericProfileAction
 
         let node: Node = ModDomHelper.createNodeWithValueNodes(document, GenericProfileActionData.NAME, this.toHashMap())!;;
 
-        node.appendChild(getGenericProfileActionScript()!.toXmlNode(document));
+        node.appendChild(this.getGenericProfileActionScript()!.toXmlNode(document));
 
 
 

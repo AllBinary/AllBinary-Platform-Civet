@@ -94,13 +94,13 @@ export class BasicWorkFlow
 
     readonly commonStrings: CommonStrings = CommonStrings.getInstance()!;
 
-    private readonly abeClientInformation: AbeClientInformationInterface = ServiceClientInformationInterfaceFactory.getInstance()!;
+    readonly abeClientInformation: AbeClientInformationInterface = ServiceClientInformationInterfaceFactory.getInstance()!;
 
-    private validationDomNodeInterface: ValidationComponentInterface;
+    validationDomNodeInterface: ValidationComponentInterface;
 
-    private propertiesHashMap: HashMap<any, any>;
+    propertiesHashMap: HashMap<any, any>;
 
-    private pageContext: PageContext;
+    pageContext: PageContext;
 
     public constructor(propertiesHashMap: HashMap<any, any>, pageContext: PageContext){
 
@@ -116,7 +116,7 @@ export class BasicWorkFlow
 
         this.pageContext= pageContext;
 
-        this.validationDomNodeInterface= TransformFactory.getInstance()!.getInstance(this.abeClientInformation, propertiesHashMap, pageContext) as ValidationComponentInterface;
+        this.validationDomNodeInterface= TransformFactory.getInstance()!.getInstance(this.abeClientInformation, propertiesHashMap, pageContext) as unknown as ValidationComponentInterface;
 
     }
 

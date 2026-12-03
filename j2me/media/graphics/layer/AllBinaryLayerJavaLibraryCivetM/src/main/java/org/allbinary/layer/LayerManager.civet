@@ -71,15 +71,15 @@ export class LayerManager
 
     readonly commonStrings: CommonStrings = CommonStrings.getInstance()!;
 
-    private readonly systemWrapper: ABSystemWrapper = ABSystemWrapper.getInstance()!;
+    readonly systemWrapper: ABSystemWrapper = ABSystemWrapper.getInstance()!;
 
-    private readonly tsUtil: TsUtil = TsUtil.getInstance()!;
+    readonly tsUtil: TsUtil = TsUtil.getInstance()!;
 
-    private readonly layerManagerLogging: LayerManagerLoggingBase;
+    readonly layerManagerLogging: LayerManagerLoggingBase;
 
-    private readonly list: BasicArrayList = new BasicArrayListD();
+    readonly list: BasicArrayList = new BasicArrayListD();
 
-    private readonly anyType: SynchObject = new SynchObject();
+    readonly anyType: SynchObject = new SynchObject();
 
     public constructor(layerManagerLogging: LayerManagerLoggingBase){
 
@@ -121,7 +121,7 @@ export class LayerManager
 
             for (
                 let index: number = 0;index < size; index++) {
-                nextLayerInterface= this.list.get(index) as AllBinaryLayer;
+                nextLayerInterface= this.list.get(index) as unknown as AllBinaryLayer;
 
 
                 if(layerInterface!.getZP() > nextLayerInterface!.getZP()) {
@@ -161,7 +161,7 @@ export class LayerManager
 
         for (
             let index: number = 0;index < size; index++) {
-            nextLayerInterface= this.list.get(index) as AllBinaryLayer;
+            nextLayerInterface= this.list.get(index) as unknown as AllBinaryLayer;
 
 
             if(layerInterface!.getZP() > nextLayerInterface!.getZP()) {
@@ -230,7 +230,7 @@ export class LayerManager
 
 
         //if statement needs to be on the same line and ternary does not work the same way.
-        return this.list.objectArray[index]! as Layer;
+        return this.list.objectArray[index]! as unknown as Layer;
 
     }
 
@@ -285,7 +285,7 @@ export class LayerManager
 
         for (
             let index: number = this.list.size()!;--index >= 0; ) {
-            comp= this.list.objectArray[index]! as Layer;
+            comp= this.list.objectArray[index]! as unknown as Layer;
 
 
             if(comp != 

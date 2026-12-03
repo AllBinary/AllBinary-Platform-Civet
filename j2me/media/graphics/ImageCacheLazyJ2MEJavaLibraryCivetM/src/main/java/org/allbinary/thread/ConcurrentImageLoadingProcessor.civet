@@ -74,7 +74,7 @@ export class ConcurrentImageLoadingProcessor extends BaseImageLoadingProcessor {
             const outer$ConcurrentImageLoadingProcessor = this; return class extends ABRunnable {
 
 
-                private readonly imageCache: ImageCache;
+                readonly imageCache: ImageCache;
 
                 public constructor(imageCache: ImageCache){
 
@@ -132,7 +132,7 @@ export class ConcurrentImageLoadingProcessor extends BaseImageLoadingProcessor {
             }; })();
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
 
-    private readonly runnable: ABRunnable;
+    readonly runnable: ABRunnable;
 
     public constructor(imageCache: ImageCache){
 

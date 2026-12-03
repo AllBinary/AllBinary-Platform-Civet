@@ -96,7 +96,7 @@ export class BasicTopViewGeographicMapCellType
 
     public readonly cost: number;
 
-    private readonly types: number[];
+    readonly types: number[];
 
     public constructor(name: string, types: BasicArrayList, cost: number){
 
@@ -119,7 +119,7 @@ export class BasicTopViewGeographicMapCellType
 
         for (
             let index: number = 0;index < size; index++) {
-            typeAsInteger= (types.get(index) as Integer);
+            typeAsInteger= (types.get(index) as unknown as Integer);
 
             type= typeAsInteger!.intValue();
 

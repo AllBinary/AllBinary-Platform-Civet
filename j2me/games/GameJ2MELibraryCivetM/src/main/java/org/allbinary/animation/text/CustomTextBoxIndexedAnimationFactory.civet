@@ -91,7 +91,7 @@ export class CustomTextBoxIndexedAnimationFactory
 
     public scaleProperties: ScaleProperties;
 
-    private readonly maxLength: number;
+    readonly maxLength: number;
 
     public constructor(fontSize: number, maxLength: number){
 
@@ -112,7 +112,7 @@ export class CustomTextBoxIndexedAnimationFactory
         let abToGBUtil: ABToGBUtil = ABToGBUtil.getInstance()!;;
 
 
-        let abCanvas: AllBinaryGameCanvas = abToGBUtil!.abCanvas as AllBinaryGameCanvas;;
+        let abCanvas: AllBinaryGameCanvas = abToGBUtil!.abCanvas as unknown as AllBinaryGameCanvas;;
 
 
         let font: Font = Font.getFont(Font.FACE_SYSTEM, Font.STYLE_PLAIN, this.scaleProperties!.scaleHeight)!;;

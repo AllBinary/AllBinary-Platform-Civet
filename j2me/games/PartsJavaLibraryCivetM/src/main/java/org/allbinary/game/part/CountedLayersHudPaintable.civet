@@ -76,23 +76,23 @@ export class CountedLayersHudPaintable
     implements PaintableInterface, UpdateMyFontInterface {
 
 
-    private static XXStringWidth: number = 0;
+    static XXStringWidth: number = 0;
 
-    private readonly displayInfoSingleton: DisplayInfoSingleton = DisplayInfoSingleton.getInstance()!;
+    readonly displayInfoSingleton: DisplayInfoSingleton = DisplayInfoSingleton.getInstance()!;
 
-    private readonly partInterfaceArray: PartInterface[];
+    readonly partInterfaceArray: PartInterface[];
 
-    private readonly countedTotalStringColor: number;
+    readonly countedTotalStringColor: number;
 
-    private readonly countedPartsBorder: number;
+    readonly countedPartsBorder: number;
 
-    private readonly startIndex: number;
+    readonly startIndex: number;
 
-    private readonly dropSize: number;
+    readonly dropSize: number;
 
-    private myFontProcessor: MyFontProcessor = new UpdateMyFontProcessor(this);
+    myFontProcessor: MyFontProcessor = new UpdateMyFontProcessor(this);
 
-    private height: number= 0;
+    height: number= 0;
 
     public constructor(partInterfaceArray: PartInterface[], dropSize: number, startIndex: number, countedTotalStringColor: number, countedPartsBorder: number){
 
@@ -174,7 +174,7 @@ export class CountedLayersHudPaintable
 
         for (
             let index: number = this.startIndex;index < size; index++) {
-            countedLayerInterfaceFactory= this.partInterfaceArray[index]! as CountedLayerInterfaceFactoryPart;
+            countedLayerInterfaceFactory= this.partInterfaceArray[index]! as unknown as CountedLayerInterfaceFactoryPart;
 
 
             if(countedLayerInterfaceFactory!.getTotal() > 0) {

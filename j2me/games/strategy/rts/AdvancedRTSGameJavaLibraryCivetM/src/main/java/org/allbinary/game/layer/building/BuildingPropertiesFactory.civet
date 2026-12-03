@@ -89,7 +89,7 @@ export class BuildingPropertiesFactory
     extends Object {
 
 
-    private static readonly instance: BuildingPropertiesFactory = new BuildingPropertiesFactory();
+    static readonly instance: BuildingPropertiesFactory = new BuildingPropertiesFactory();
 
     public static getInstance(): BuildingPropertiesFactory{
 
@@ -149,7 +149,7 @@ export class BuildingPropertiesFactory
 
 
         if(Features.getInstance()!.isFeature(GameFeatureFactory.getInstance()!.HEALTH_BARS)) {
-            healthBar= new HealthBar(buildingLayer, buildingLayer!.getHealthInterface(), new HealthBarTwodAnimation(buildingLayer as AllBinaryLayer, BasicHudFactory.getInstance()!.BOTTOMLEFT),  -1);
+            healthBar= new HealthBar(buildingLayer, buildingLayer!.getHealthInterface(), new HealthBarTwodAnimation(buildingLayer as unknown as AllBinaryLayer, BasicHudFactory.getInstance()!.BOTTOMLEFT),  -1);
 
 
         }

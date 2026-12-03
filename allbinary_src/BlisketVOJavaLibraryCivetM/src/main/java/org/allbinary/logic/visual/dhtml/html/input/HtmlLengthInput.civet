@@ -45,13 +45,13 @@ import { HtmlValueInput } from './HtmlValueInput.js';
 export class HtmlLengthInput extends HtmlValueInput {
 
 
-    private readonly MAXLENGTH: string = "MAXLENGTH";
+    readonly MAXLENGTH: string = "MAXLENGTH";
 
-    private readonly SIZE: string = "SIZE";
+    readonly SIZE: string = "SIZE";
 
-    private length: string;
+    length: string;
 
-    private size: string;
+    size: string;
 
     public constructor(before: string, type: string, name: string, value: string, after: string){
         super(before, type, name, value, after);
@@ -65,7 +65,7 @@ export class HtmlLengthInput extends HtmlValueInput {
     public setMaxLength(length: Integer){
         this.length= length.toString();
 
-        addAttribute(this.MAXLENGTH, this.length);
+        this.addAttribute(this.MAXLENGTH, this.length);
 
     }
 
@@ -73,7 +73,7 @@ export class HtmlLengthInput extends HtmlValueInput {
     public setSize(size: Integer){
         this.size= size.toString();
 
-        addAttribute(this.MAXLENGTH, this.size);
+        this.addAttribute(this.MAXLENGTH, this.size);
 
     }
 

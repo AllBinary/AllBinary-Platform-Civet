@@ -82,7 +82,7 @@ export class CompoundTransform extends AbTransformer {
 
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
 
-    private readonly abeClientInformation: AbeClientInformationInterface = ServiceClientInformationInterfaceFactory.getInstance()!;
+    readonly abeClientInformation: AbeClientInformationInterface = ServiceClientInformationInterfaceFactory.getInstance()!;
 
     public constructor(transformInfoInterface: TransformInfoInterface){
         super(transformInfoInterface);
@@ -90,7 +90,7 @@ export class CompoundTransform extends AbTransformer {
 
         //For kotlin this is before the body of the constructor.
 
-        this.setURIResolver(new StoreUriResolver(this.getTransformInfoInterface(), this.getURIResolver() as BasicUriResolver) as URIResolver);
+        this.setURIResolver(new StoreUriResolver(this.getTransformInfoInterface(), this.getURIResolver() as unknown as BasicUriResolver) as unknown as URIResolver);
 
 
         let objectConfig: CompoundContextTransformInfoObjectConfig = new CompoundContextTransformInfoObjectConfig(this.abeClientInformation, this.getTransformInfoInterface(), this.getTransformInfoInterface()!.getObjectConfigInterface()!.toXmlDoc());;

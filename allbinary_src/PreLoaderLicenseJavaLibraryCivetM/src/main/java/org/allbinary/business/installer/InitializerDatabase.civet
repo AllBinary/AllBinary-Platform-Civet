@@ -101,45 +101,45 @@ export class InitializerDatabase
     extends Object {
 
 
-    private static readonly MAXDB: number = 30;
+    static readonly MAXDB: number = 30;
 
-    private static readonly MAX: number = 16;
+    static readonly MAX: number = 16;
 
-    private static readonly MIN: number = 4;
+    static readonly MIN: number = 4;
 
-    private static readonly MINPASSWORD: number = 0;
+    static readonly MINPASSWORD: number = 0;
 
-    readonly logUtil: LogUtil = LogUtil.getInstance()!;
+    logUtil: LogUtil = LogUtil.getInstance()!;
 
-    private adminDbUserName: string;
+    adminDbUserName: string;
 
-    private adminDbPassword: string;
+    adminDbPassword: string;
 
-    private adminJdbcDriver: string;
+    adminJdbcDriver: string;
 
-    private adminSchema: string;
+    adminSchema: string;
 
-    private adminServer: string;
+    adminServer: string;
 
-    private adminPort: string;
+    adminPort: string;
 
-    private initDb: DynamicInitDb;
+    initDb: DynamicInitDb;
 
     public constructor(...args: any[]) {
-        super();if(args.length === 2 && args[0] instanceof AbeClientInformationInterface && args[1] instanceof Map) {
+        super();if(args.length === 2 && (args[0] != null && typeof args[0].init === 'function') && (args[1] != null && typeof args[1].size === 'function')) {
 
-            this.constructor$0(args[0], args[1]);
+            this.constructor$InitializerDatabase$0(args[0], args[1]);
 
         }
         else if(args.length === 2) {
 
-            this.constructor$1(args[0], args[1]);
+            this.constructor$InitializerDatabase$1(args[0], args[1]);
 
         }
 
     }
 
-    private constructor$0(abeClientInformation: AbeClientInformationInterface, map: Map): void {
+    private constructor$InitializerDatabase$0(abeClientInformation: AbeClientInformationInterface, map: Map): void {
 
         let stringBuffer: StringMaker = new StringMaker();;
 
@@ -188,7 +188,7 @@ export class InitializerDatabase
 
     }
 
-    private constructor$1(abeClientInformation: AbeClientInformationInterface, initHashMap: HashMap<any, any>): void {
+    private constructor$InitializerDatabase$1(abeClientInformation: AbeClientInformationInterface, initHashMap: HashMap<any, any>): void {
         this.getFormData(abeClientInformation, initHashMap);
 
 
@@ -217,21 +217,21 @@ export class InitializerDatabase
 
             let adminDbName: string = StringUtil.getInstance()!.EMPTY_STRING;;
 
-            dbConnectionInfo!.setJdbcDriver(getAdminJdbcDriver());
+            dbConnectionInfo!.setJdbcDriver(this.getAdminJdbcDriver());
 
             dbConnectionInfo!.setName(adminDbName);
 
-            dbConnectionInfo!.setUserName(getAdminDbUserName());
+            dbConnectionInfo!.setUserName(this.getAdminDbUserName());
 
-            dbConnectionInfo!.setPassword(getAdminDbPassword());
+            dbConnectionInfo!.setPassword(this.getAdminDbPassword());
 
-            dbConnectionInfo!.setSchema(getAdminSchema());
+            dbConnectionInfo!.setSchema(this.getAdminSchema());
 
-            dbConnectionInfo!.setServer(getAdminServer());
+            dbConnectionInfo!.setServer(this.getAdminServer());
 
-            dbConnectionInfo!.setPort(getAdminPort());
+            dbConnectionInfo!.setPort(this.getAdminPort());
 
-            this.initDb= new DynamicInitDb(abeClientInformation, dbConnectionInfo as DatabaseConnectionInfoInterface);
+            this.initDb= new DynamicInitDb(abeClientInformation, dbConnectionInfo as unknown as DatabaseConnectionInfoInterface);
 
         }
         catch (caught: any) {

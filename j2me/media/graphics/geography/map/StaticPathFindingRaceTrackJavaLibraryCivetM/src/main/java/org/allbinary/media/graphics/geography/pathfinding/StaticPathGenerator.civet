@@ -110,9 +110,9 @@ export class StaticPathGenerator
 
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
 
-    private readonly basicArrayListUtil: BasicArrayListUtil = BasicArrayListUtil.getInstance()!;
+    readonly basicArrayListUtil: BasicArrayListUtil = BasicArrayListUtil.getInstance()!;
 
-    protected constructor(){
+    public constructor(){
 
         super();
         PreLogUtil.put("Using Static Path Finding", this, CommonStrings.getInstance()!.CONSTRUCTOR);
@@ -147,7 +147,7 @@ export class StaticPathGenerator
 
         for (
             let index: number = 0;index < size; index++) {
-            basicGeographicMapCellPosition= pathList!.get(index) as CellPosition;
+            basicGeographicMapCellPosition= pathList!.get(index) as unknown as CellPosition;
 
             geographicMapCellPosition= geographicMapCellPositionFactory!.getAt(basicGeographicMapCellPosition!.getColumn(), basicGeographicMapCellPosition!.getRow());
 
@@ -208,7 +208,7 @@ export class StaticPathGenerator
 
                 for (
                     let index: number = 0;index < size; index++) {
-                    pathList= this.getGeographicMapCellPositionListFromBasicGeographicMapCellPositionList(geographicMapCellPositionFactory, basicList!.get(index) as BasicArrayList);
+                    pathList= this.getGeographicMapCellPositionListFromBasicGeographicMapCellPositionList(geographicMapCellPositionFactory, basicList!.get(index) as unknown as BasicArrayList);
 
                     list.add(pathList);
 

@@ -80,11 +80,11 @@ import { PacePatrolAI } from './PacePatrolAI.js';
 export class TerrainPatrolAI extends PacePatrolAI {
 
 
-    private readonly terrainEventListener: TerrainEventListener = new TerrainEventListener();
+    readonly terrainEventListener: TerrainEventListener = new TerrainEventListener();
 
-    private readonly DOWN: Angle = AngleFactory.getInstance()!.DOWN;
+    readonly DOWN: Angle = AngleFactory.getInstance()!.DOWN;
 
-    private readonly CLIFF: BasicTerrainInfo = new BasicTerrainInfo(this.DOWN);
+    readonly CLIFF: BasicTerrainInfo = new BasicTerrainInfo(this.DOWN);
 
     public constructor(hashtable: ABHashtable<any, any>, ownerLayerInterface: AllBinaryLayer, gameInput: GameInput){
         super(hashtable, ownerLayerInterface, gameInput);
@@ -121,7 +121,7 @@ export class TerrainPatrolAI extends PacePatrolAI {
         for (
             let index: number = 0;index < size; index++) {
 
-            let terrainEvent: TerrainEvent = list.removeAt(index) as TerrainEvent;;
+            let terrainEvent: TerrainEvent = list.removeAt(index) as unknown as TerrainEvent;;
 
 
             let basicTerrainInfo: BasicTerrainInfo = terrainEvent!.getBasicTerrainInfo()!;;

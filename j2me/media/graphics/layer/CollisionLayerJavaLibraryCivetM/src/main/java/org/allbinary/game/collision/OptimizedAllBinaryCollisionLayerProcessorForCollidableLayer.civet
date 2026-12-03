@@ -75,7 +75,7 @@ export class OptimizedAllBinaryCollisionLayerProcessorForCollidableLayer extends
 
     public processAt(allBinaryLayerManager: AllBinaryLayerManager, layerInterface: AllBinaryLayer, startIndex: number){
 
-        let collidableInterfaceCompositeInterface: CollidableCompositeLayer = layerInterface as CollidableCompositeLayer;;
+        let collidableInterfaceCompositeInterface: CollidableCompositeLayer = layerInterface as unknown as CollidableCompositeLayer;;
 
 
         let collidableBase: CollidableBaseBehavior = collidableInterfaceCompositeInterface!.getCollidableInferface()!;;
@@ -100,7 +100,7 @@ export class OptimizedAllBinaryCollisionLayerProcessorForCollidableLayer extends
 
             for (
                 let index: number = startIndex + 1;index < size; index++) {
-                collidableInterfaceCompositeInterface2= layerManager!.getLayerAt(index) as CollidableCompositeLayer;
+                collidableInterfaceCompositeInterface2= layerManager!.getLayerAt(index) as unknown as CollidableCompositeLayer;
 
                 collidableBase2= collidableInterfaceCompositeInterface2!.getCollidableInferface();
 

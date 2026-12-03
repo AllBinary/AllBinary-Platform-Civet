@@ -58,7 +58,7 @@ export class AllBinaryMediaManagerShutdown
     extends Object {
 
 
-    private static readonly instance: AllBinaryMediaManagerShutdown = new AllBinaryMediaManagerShutdown();
+    static readonly instance: AllBinaryMediaManagerShutdown = new AllBinaryMediaManagerShutdown();
 
     //@Throws(Exception.constructor)
 
@@ -69,7 +69,7 @@ export class AllBinaryMediaManagerShutdown
 
         let commonStrings: CommonStrings = CommonStrings.getInstance()!;;
 
-        logUtil!.putF(commonStrings!.START, instance, "shutdown");
+        logUtil!.putF(commonStrings!.START, AllBinaryMediaManagerShutdown.instance, "shutdown");
 
         AllBinaryMediaManager.shutdown(soundsFactoryInterface);
 

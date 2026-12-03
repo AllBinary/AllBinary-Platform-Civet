@@ -97,10 +97,10 @@ export class NewUserFactory
 
     public static getInstance$overload2(transformInfoInterface: TransformInfoInterface): UserInterface{
 
-        let httpTransformInfoInterface: TransformInfoHttpInterface = transformInfoInterface as TransformInfoHttpInterface;;
+        let httpTransformInfoInterface: TransformInfoHttpInterface = transformInfoInterface as unknown as TransformInfoHttpInterface;;
 
 
-        let httpServletRequest: HttpServletRequest = httpTransformInfoInterface!.getPageContext()!.getRequest() as HttpServletRequest;;
+        let httpServletRequest: HttpServletRequest = httpTransformInfoInterface!.getPageContext()!.getRequest() as unknown as HttpServletRequest;;
 
 
         let hashMap: HashMap<any, any> = new RequestParams(httpServletRequest).toHashMap()!;;

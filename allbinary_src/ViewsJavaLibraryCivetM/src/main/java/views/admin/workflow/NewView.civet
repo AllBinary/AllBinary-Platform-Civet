@@ -88,7 +88,7 @@ export class NewView extends WorkFlowView implements ValidationComponentInterfac
 
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
 
-    private readonly abeClientInformation: AbeClientInformationInterface = ServiceClientInformationInterfaceFactory.getInstance()!;
+    readonly abeClientInformation: AbeClientInformationInterface = ServiceClientInformationInterfaceFactory.getInstance()!;
 
     public constructor(transformInfoInterface: TransformInfoInterface){
         super(transformInfoInterface);
@@ -97,7 +97,7 @@ export class NewView extends WorkFlowView implements ValidationComponentInterfac
         //For kotlin this is before the body of the constructor.
 
 
-        let httpTransformInfoInterface: TransformInfoHttpInterface = this.getTransformInfoInterface() as TransformInfoHttpInterface;;
+        let httpTransformInfoInterface: TransformInfoHttpInterface = this.getTransformInfoInterface() as unknown as TransformInfoHttpInterface;;
 
         this.workFlowInterface= NewWorkFlowFactory.getInstance()!.getInstance(this.abeClientInformation, httpTransformInfoInterface!.getPropertiesHashMap()!.get(DynamicObjectData.NAME) as string);
 

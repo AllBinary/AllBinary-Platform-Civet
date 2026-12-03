@@ -74,7 +74,7 @@ type BasicArrayListS<T = any, U = any> = import('../../../../../../util/BasicArr
 export class PathFindingInfoFactory extends BasePathFindingInfoFactory {
 
 
-    private static readonly instance: PathFindingInfoFactory = new PathFindingInfoFactory();
+    static readonly instance: PathFindingInfoFactory = new PathFindingInfoFactory();
 
     public static getInstance(): PathFindingInfoFactory{
 
@@ -86,7 +86,7 @@ export class PathFindingInfoFactory extends BasePathFindingInfoFactory {
     }
 
 
-    private static MAX: number = 32768;
+    static MAX: number = 32768;
 
     public static initMax(max: number){
         PathFindingInfoFactory.MAX= max;
@@ -94,9 +94,9 @@ export class PathFindingInfoFactory extends BasePathFindingInfoFactory {
     }
 
 
-    private readonly pathFindingInfo: PathFindingInfo;
+    readonly pathFindingInfo: PathFindingInfo;
 
-    private readonly pathFinder: PathFinder;
+    readonly pathFinder: PathFinder;
 
     private constructor(){
 

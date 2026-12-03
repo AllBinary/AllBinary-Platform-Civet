@@ -74,15 +74,15 @@ import { TopViewCharacterInterface } from './TopViewCharacterInterface.js';
 export class GeographicMapTopViewGameLayerBehavior2 extends GeographicMapTopViewLayerBehavior {
 
 
-    private readonly gravityUtil: GravityUtil = GravityUtil.getInstance()!;
+    readonly gravityUtil: GravityUtil = GravityUtil.getInstance()!;
 
-    private readonly geographicMapBehavior: MultiGeographicMapBehavior = new MultiGeographicMapBehavior();
+    readonly geographicMapBehavior: MultiGeographicMapBehavior = new MultiGeographicMapBehavior();
 
-    private readonly autoStepBlocks: boolean;
+    readonly autoStepBlocks: boolean;
 
-    private readonly offsetY: number;
+    readonly offsetY: number;
 
-    private previousGeographicMapCellPosition: GeographicMapCellPosition = SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION;
+    previousGeographicMapCellPosition: GeographicMapCellPosition = SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION;
 
     public constructor(maxGravityActionIndex: number, autoStepBlocks: boolean, offsetY: number){
         super(maxGravityActionIndex);
@@ -386,7 +386,7 @@ export class GeographicMapTopViewGameLayerBehavior2 extends GeographicMapTopView
 
         if(geographicMapCellPosition != SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION) {
 
-            let topViewCharacterInterface: TopViewCharacterInterface = (layer as TopViewCharacterInterface);;
+            let topViewCharacterInterface: TopViewCharacterInterface = (layer as unknown as TopViewCharacterInterface);;
 
             topViewCharacterInterface!.terrainMove(geographicMapInterfaceArray, geographicMapCellTypeArray, x, y);
 
@@ -453,7 +453,7 @@ export class GeographicMapTopViewGameLayerBehavior2 extends GeographicMapTopView
 
                 if(this.autoStepBlocks) {
 
-                    let topViewCharacterInterface: TopViewCharacterInterface = (layer as TopViewCharacterInterface);;
+                    let topViewCharacterInterface: TopViewCharacterInterface = (layer as unknown as TopViewCharacterInterface);;
 
                     topViewCharacterInterface!.leftp();
 
@@ -471,7 +471,7 @@ export class GeographicMapTopViewGameLayerBehavior2 extends GeographicMapTopView
 
             else {
 
-                let topViewCharacterInterface: TopViewCharacterInterface = (layer as TopViewCharacterInterface);;
+                let topViewCharacterInterface: TopViewCharacterInterface = (layer as unknown as TopViewCharacterInterface);;
 
                 topViewCharacterInterface!.leftp();
 
@@ -505,7 +505,7 @@ export class GeographicMapTopViewGameLayerBehavior2 extends GeographicMapTopView
 
                 if(this.autoStepBlocks) {
 
-                    let topViewCharacterInterface: TopViewCharacterInterface = (layer as TopViewCharacterInterface);;
+                    let topViewCharacterInterface: TopViewCharacterInterface = (layer as unknown as TopViewCharacterInterface);;
 
                     topViewCharacterInterface!.rightp();
 
@@ -523,7 +523,7 @@ export class GeographicMapTopViewGameLayerBehavior2 extends GeographicMapTopView
 
             else {
 
-                let topViewCharacterInterface: TopViewCharacterInterface = (layer as TopViewCharacterInterface);;
+                let topViewCharacterInterface: TopViewCharacterInterface = (layer as unknown as TopViewCharacterInterface);;
 
                 topViewCharacterInterface!.rightp();
 

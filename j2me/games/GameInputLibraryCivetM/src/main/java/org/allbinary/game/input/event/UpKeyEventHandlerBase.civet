@@ -71,11 +71,11 @@ import { UpKeyEventListenerInterface } from './UpKeyEventListenerInterface.js';
 export class UpKeyEventHandlerBase extends BasicEventHandler {
 
 
-    private static readonly TOTAL_LISTENERS: string = " Total PlayerGameInput Listeners: ";
+    static readonly TOTAL_LISTENERS: string = " Total PlayerGameInput Listeners: ";
 
-    private static readonly LISTENER_LABEL: string = " PlayerGameInput Listener: ";
+    static readonly LISTENER_LABEL: string = " PlayerGameInput Listener: ";
 
-    private readonly list: BasicArrayList = new BasicArrayListD();
+    readonly list: BasicArrayList = new BasicArrayListD();
 
     constructor(){
 
@@ -130,7 +130,7 @@ export class UpKeyEventHandlerBase extends BasicEventHandler {
             let index: number = this.list.size()!;--index >= 0; ) {
 
             try { 
-                let playerGameInput: PlayerGameInput = this.list.objectArray[index]! as PlayerGameInput;;
+                let playerGameInput: PlayerGameInput = this.list.objectArray[index]! as unknown as PlayerGameInput;;
 
                 playerGameInput!.onUpKeyEvent(eventObject);
 
@@ -157,7 +157,7 @@ export class UpKeyEventHandlerBase extends BasicEventHandler {
         while(index < this.eventListenerInterfaceList!.size()) {
 
             try {
-                eventListenerInterface= this.eventListenerInterfaceList!.get(index) as EventListenerInterface;
+                eventListenerInterface= this.eventListenerInterfaceList!.get(index) as unknown as EventListenerInterface;
 
                 this.processForInteger(eventObject, eventListenerInterface);
 
@@ -183,7 +183,7 @@ export class UpKeyEventHandlerBase extends BasicEventHandler {
 
     processForInteger(eventObject: Integer, eventListenerInterface: EventListenerInterface){
 
-        let upKeyEventListenerInterface: UpKeyEventListenerInterface = eventListenerInterface as UpKeyEventListenerInterface;;
+        let upKeyEventListenerInterface: UpKeyEventListenerInterface = eventListenerInterface as unknown as UpKeyEventListenerInterface;;
 
         upKeyEventListenerInterface!.onUpKeyEvent(eventObject);
 
@@ -208,7 +208,7 @@ export class UpKeyEventHandlerBase extends BasicEventHandler {
             let index: number = 0;index < this.list.size(); index++) {
 
             try { 
-                let eventListenerInterface: EventListenerInterface = this.list.get(index) as EventListenerInterface;;
+                let eventListenerInterface: EventListenerInterface = this.list.get(index) as unknown as EventListenerInterface;;
 
                 stringBuffer!.append(UpKeyEventHandlerBase.LISTENER_LABEL);
 

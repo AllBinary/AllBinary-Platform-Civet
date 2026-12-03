@@ -160,7 +160,7 @@ export class ModifyTag extends HelperTag {
             let helperClass: Function = this.getHelper()!.constructor!;;
 
 
-            let method: Method = helperClass!.getMethod(commonStrings!.delete, 
+            let method: Method = helperClass!.getMethod(this.commonStrings!.delete, 
                 null)!;;
 
 
@@ -257,7 +257,7 @@ export class ModifyTag extends HelperTag {
         try { 
             if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.JSPTAG)) {
 
-                let request: HttpServletRequest = this.pageContext!.getRequest() as HttpServletRequest;;
+                let request: HttpServletRequest = this.pageContext!.getRequest() as unknown as HttpServletRequest;;
 
 
                 let stringBuffer: StringMaker = new StringMaker();;
@@ -270,7 +270,7 @@ export class ModifyTag extends HelperTag {
 
                 stringBuffer!.append(request.getRequestURI());
 
-                this.logUtil!.putF(stringBuffer!.toString(), this, tagStrings!.DO_START_TAG);
+                this.logUtil!.putF(stringBuffer!.toString(), this, this.tagStrings!.DO_START_TAG);
 
 
             }

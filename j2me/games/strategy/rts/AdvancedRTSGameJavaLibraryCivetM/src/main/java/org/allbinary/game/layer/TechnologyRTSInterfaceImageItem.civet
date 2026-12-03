@@ -78,35 +78,35 @@ import { RTSInterface } from './RTSInterface.js';
 export class TechnologyRTSInterfaceImageItem extends ABCustomImageItem implements UpdateMyFontInterface {
 
 
-    private readonly rtsInterface: RTSInterface;
+    readonly rtsInterface: RTSInterface;
 
-    private readonly primitiveLongUtil: PrimitiveLongUtil = PrimitiveLongUtil.createPowerOfTen(10000)!;
+    readonly primitiveLongUtil: PrimitiveLongUtil = PrimitiveLongUtil.createPowerOfTen(10000)!;
 
-    private readonly LEVEL: string = "Level";
+    readonly LEVEL: string = "Level";
 
-    private readonly COST: string = "Cost";
+    readonly COST: string = "Cost";
 
-    private readonly DOLLAR: string = "$";
+    readonly DOLLAR: string = "$";
 
-    private myFontProcessor: MyFontProcessor = new UpdateMyFontProcessor(this);
+    myFontProcessor: MyFontProcessor = new UpdateMyFontProcessor(this);
 
-    private costString: string[] = CharArrayFactory.getInstance()!.getZeroCharArray()!;
+    costString: string[] = CharArrayFactory.getInstance()!.getZeroCharArray()!;
 
-    private costLength: number= 0;
+    costLength: number= 0;
 
-    private levelString: string[] = CharArrayFactory.getInstance()!.getZeroCharArray()!;
+    levelString: string[] = CharArrayFactory.getInstance()!.getZeroCharArray()!;
 
-    private levelLength: number= 0;
+    levelLength: number= 0;
 
-    private adjustedCostLabelY: number= 0;
+    adjustedCostLabelY: number= 0;
 
-    private adjustedCostX: number= 0;
+    adjustedCostX: number= 0;
 
-    private adjustedCostY: number= 0;
+    adjustedCostY: number= 0;
 
-    private adjustedLevelX: number= 0;
+    adjustedLevelX: number= 0;
 
-    private adjustedLevelY: number= 0;
+    adjustedLevelY: number= 0;
 
     public constructor(label: string, img: Image, layout: number, altText: string, basicColor: BasicColor, rtsInterface: RTSInterface){
         super(label, img, layout, altText, basicColor, 0);

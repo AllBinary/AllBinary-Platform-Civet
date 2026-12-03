@@ -116,38 +116,38 @@ export class GenericProfileActions
 
     public static readonly DEFAULT_PROFILE_ACTIONS_PATH: string = GenericProfiles.DEFAULT_PROFILES_PATH + "actions/";
 
-    readonly logUtil: LogUtil = LogUtil.getInstance()!;
+    logUtil: LogUtil = LogUtil.getInstance()!;
 
-    private commonFileStrings: CommonDataFileStrings = CommonDataFileStrings.getInstance()!;
+    commonFileStrings: CommonDataFileStrings = CommonDataFileStrings.getInstance()!;
 
-    private name: string;
+    name: string;
 
-    private genericProfileActionsJPanel: GenericProfileActionsJPanel;
+    genericProfileActionsJPanel: GenericProfileActionsJPanel;
 
-    private actionsDefaultListModelHelper: DefaultListModelHelper;
+    actionsDefaultListModelHelper: DefaultListModelHelper;
 
-    private hashMap: HashMap<any, any>;
+    hashMap: HashMap<any, any>;
 
     public constructor(...args: any[]) {
         super();if(args.length === 2) {
 
-            this.constructor$0(args[0], args[1]);
+            this.constructor$GenericProfileActions$0(args[0], args[1]);
 
         }
         else if(args.length === 3 && args[0] instanceof GenericProfileActionsJPanel && args[1] instanceof AbPath && typeof args[2] === 'string') {
 
-            this.constructor$1(args[0], args[1], args[2]);
+            this.constructor$GenericProfileActions$1(args[0], args[1], args[2]);
 
         }
         else if(args.length === 3) {
 
-            this.constructor$2(args[0], args[1], args[2]);
+            this.constructor$GenericProfileActions$2(args[0], args[1], args[2]);
 
         }
 
     }
 
-    private constructor$0(genericProfileActionsJPanel: GenericProfileActionsJPanel, name: string): void {
+    private constructor$GenericProfileActions$0(genericProfileActionsJPanel: GenericProfileActionsJPanel, name: string): void {
         this.setName(name);
 
         this.init(genericProfileActionsJPanel);
@@ -157,7 +157,7 @@ export class GenericProfileActions
 
     }
 
-    private constructor$1(genericProfileActionsJPanel: GenericProfileActionsJPanel, abPath: AbPath, name: string): void {
+    private constructor$GenericProfileActions$1(genericProfileActionsJPanel: GenericProfileActionsJPanel, abPath: AbPath, name: string): void {
         this.setName(name);
 
         this.init(genericProfileActionsJPanel);
@@ -167,7 +167,7 @@ export class GenericProfileActions
 
     }
 
-    private constructor$2(genericProfileActionsJPanel: GenericProfileActionsJPanel, fileInputStream: FileInputStream, name: string): void {
+    private constructor$GenericProfileActions$2(genericProfileActionsJPanel: GenericProfileActionsJPanel, fileInputStream: FileInputStream, name: string): void {
         this.setName(name);
 
         this.init(genericProfileActionsJPanel);
@@ -193,7 +193,7 @@ export class GenericProfileActions
 
     public save(){
 
-        let idFile: FileOutputStream = new FileOutputStream(GenericProfileActions.DEFAULT_PROFILE_ACTIONS_PATH + getName() + this.commonFileStrings!._XML);;
+        let idFile: FileOutputStream = new FileOutputStream(GenericProfileActions.DEFAULT_PROFILE_ACTIONS_PATH + this.getName() + this.commonFileStrings!._XML);;
 
 
         let idOutData: DataOutputStream = new DataOutputStream(idFile);;
@@ -205,7 +205,7 @@ export class GenericProfileActions
 
     public getFile(name: string): File{
 
-        let fileName: string = DEFAULT_PROFILE_ACTIONS_PATH + name + this.commonFileStrings!._XML;;
+        let fileName: string = GenericProfileActions.DEFAULT_PROFILE_ACTIONS_PATH + name + this.commonFileStrings!._XML;;
 
 
 
@@ -220,7 +220,7 @@ export class GenericProfileActions
 
     load(){
 
-        let file: File = this.getFile(getName())!;;
+        let file: File = this.getFile(this.getName())!;;
 
 
         if(file.isFile()) {
@@ -358,7 +358,7 @@ export class GenericProfileActions
 
 
         //if statement needs to be on the same line and ternary does not work the same way.
-        return this.getHashMap()!.get(string) as GenericProfileAction;
+        return this.getHashMap()!.get(string) as unknown as GenericProfileAction;
 
     }
 
@@ -434,7 +434,7 @@ export class GenericProfileActions
             let nextActionName: string = actionNameArray[index]! as string;;
 
 
-            let nextGenericProfileAction: GenericProfileAction = this.getAction(nextActionName) as GenericProfileAction;;
+            let nextGenericProfileAction: GenericProfileAction = this.getAction(nextActionName) as unknown as GenericProfileAction;;
 
             node.appendChild(nextGenericProfileAction!.toXmlNode(document));
 

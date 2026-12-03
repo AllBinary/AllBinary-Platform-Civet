@@ -68,7 +68,7 @@ export class ImageCompleteUtil
     extends Object {
 
 
-    private static readonly instance: ImageCompleteUtil = new ImageCompleteUtil();
+    static readonly instance: ImageCompleteUtil = new ImageCompleteUtil();
 
     public static getInstance(): ImageCompleteUtil{
 
@@ -80,9 +80,9 @@ export class ImageCompleteUtil
     }
 
 
-    private readonly timeDelayHelper: TimeDelayHelper = new TimeDelayHelper(18000);
+    readonly timeDelayHelper: TimeDelayHelper = new TimeDelayHelper(18000);
 
-    private readonly allTimeDelayHelper: TimeDelayHelper = new TimeDelayHelper(120000);
+    readonly allTimeDelayHelper: TimeDelayHelper = new TimeDelayHelper(120000);
 
     //@Throws(Exception.constructor)
 
@@ -98,7 +98,7 @@ export class ImageCompleteUtil
 
     public isReady(image: Image, name: string, timeDelayHelper: TimeDelayHelper): boolean{
 
-        let playnImage: PlaynImage = image as PlaynImage;;
+        let playnImage: PlaynImage = image as unknown as PlaynImage;;
 
 
         if(!playnImage!.getImage()!.isReady() && playnImage!.getImage()!.width() + playnImage!.getImage()!.height() == 0) {
@@ -134,7 +134,7 @@ export class ImageCompleteUtil
 
     waitForATime(image: Image, name: string, timeDelayHelper: TimeDelayHelper){
 
-        let playnImage: PlaynImage = image as PlaynImage;;
+        let playnImage: PlaynImage = image as unknown as PlaynImage;;
 
 
         while(!playnImage!.getImage()!.isReady() && playnImage!.getImage()!.width() + playnImage!.getImage()!.height() == 0) {
@@ -175,7 +175,7 @@ export class ImageCompleteUtil
 
         for (
             let index: number = 0;index < size; index++) {
-            this.waitForATime(hashtable.get(objectArray[index]!) as Image, objectArray[index]! as string, this.allTimeDelayHelper);
+            this.waitForATime(hashtable.get(objectArray[index]!) as unknown as Image, objectArray[index]! as string, this.allTimeDelayHelper);
 
         }
 

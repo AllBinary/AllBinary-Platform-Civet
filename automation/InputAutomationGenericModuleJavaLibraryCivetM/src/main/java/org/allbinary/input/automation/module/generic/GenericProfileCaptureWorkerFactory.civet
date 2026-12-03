@@ -87,7 +87,7 @@ export class GenericProfileCaptureWorkerFactory
         for (
             let index: number = 0;index < size; index++) {
 
-            let genericProfileDataWorkerType: GenericProfileDataWorkerType = vector.get(index) as GenericProfileDataWorkerType;;
+            let genericProfileDataWorkerType: GenericProfileDataWorkerType = vector.get(index) as unknown as GenericProfileDataWorkerType;;
 
 
             if(genericProfileDataWorkerType == GenericProfileDataWorkerType.SCREEN_CAPTURE) {
@@ -105,7 +105,7 @@ export class GenericProfileCaptureWorkerFactory
 
 
                 //if statement needs to be on the same line and ternary does not work the same way.
-                return new SavedCaptureImagesWorker(genericProfileDataWorkerType as SavedCaptureGenericProfileDataWorkerType);
+                return new SavedCaptureImagesWorker(genericProfileDataWorkerType as unknown as SavedCaptureGenericProfileDataWorkerType);
 
 
             }

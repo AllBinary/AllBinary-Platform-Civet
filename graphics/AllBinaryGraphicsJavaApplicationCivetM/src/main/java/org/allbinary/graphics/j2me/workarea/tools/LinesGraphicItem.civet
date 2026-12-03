@@ -146,19 +146,19 @@ export class LinesGraphicItem
     implements GraphicItemInterface {
 
 
-    private static readonly RECT: string = "rect";
+    static readonly RECT: string = "rect";
 
-    private static readonly ARC: string = "arc";
+    static readonly ARC: string = "arc";
 
-    private static readonly STRING: string = "string";
+    static readonly STRING: string = "string";
 
-    private static readonly CHAR: string = "char";
+    static readonly CHAR: string = "char";
 
-    private static readonly IMAGE: string = "image";
+    static readonly IMAGE: string = "image";
 
-    private static item: number = 0;
+    static item: number = 0;
 
-    private static readonly NAME: string = "Line Tool";
+    static readonly NAME: string = "Line Tool";
 
     public static getStaticName(): string{
 
@@ -170,43 +170,43 @@ export class LinesGraphicItem
     }
 
 
-    readonly logUtil: LogUtil = LogUtil.getInstance()!;
+    logUtil: LogUtil = LogUtil.getInstance()!;
 
-    private commonStrings: CommonStrings = CommonStrings.getInstance()!;
+    commonStrings: CommonStrings = CommonStrings.getInstance()!;
 
-    private gameInputStrings: GameInputStrings = GameInputStrings.getInstance()!;
+    gameInputStrings: GameInputStrings = GameInputStrings.getInstance()!;
 
-    private treeNode: DefaultMutableTreeNode;
+    treeNode: DefaultMutableTreeNode;
 
-    private pointTreeNodeVector: BasicArrayList;
+    pointTreeNodeVector: BasicArrayList;
 
-    private currentMousePoint: GPoint;
+    currentMousePoint: GPoint;
 
-    private fulcrumPoint: GPoint;
+    fulcrumPoint: GPoint;
 
-    private active: boolean = false;
+    active: boolean = false;
 
-    private theta: number = 0;
+    theta: number = 0;
 
-    private color: Color = new Color(BasicColorFactory.getInstance()!.WHITE.intValue());
+    color: Color = new Color(BasicColorFactory.getInstance()!.WHITE.intValue());
 
-    private points: Points;
+    points: Points;
 
     public constructor(...args: any[]) {
         super();if(args.length === 0) {
 
-            this.constructor$0();
+            this.constructor$LinesGraphicItem$0();
 
         }
         else if(args.length === 1) {
 
-            this.constructor$1(args[0]);
+            this.constructor$LinesGraphicItem$1(args[0]);
 
         }
 
     }
 
-    private constructor$0(): void {
+    private constructor$LinesGraphicItem$0(): void {
         this.points= new Points();
 
 
@@ -229,7 +229,7 @@ export class LinesGraphicItem
 
     }
 
-    private constructor$1(linesNode: Node): void {
+    private constructor$LinesGraphicItem$1(linesNode: Node): void {
         this.points= new Points();
 
         this.init();
@@ -249,7 +249,7 @@ export class LinesGraphicItem
         for (
             let index: number = 0;index < numberOfLines; index++) {
 
-            let lineNode: Node = lineNodes!.get(index) as Node;;
+            let lineNode: Node = lineNodes!.get(index) as unknown as Node;;
 
 
             let pointNodes: BasicArrayList = DomHelper.getInstance()!.getWithoutTextNodes(lineNode!.getChildNodes())!;;
@@ -358,7 +358,7 @@ export class LinesGraphicItem
 
 
         //if statement needs to be on the same line and ternary does not work the same way.
-        return this.treeNode as MutableTreeNode;
+        return this.treeNode as unknown as MutableTreeNode;
 
     }
 
@@ -426,7 +426,7 @@ export class LinesGraphicItem
 
         this.pointTreeNodeVector!.add(new DefaultMutableTreeNode(point.toString()));
 
-        this.treeNode!.add(this.pointTreeNodeVector!.get(this.pointTreeNodeVector!.size() - 1) as DefaultMutableTreeNode);
+        this.treeNode!.add(this.pointTreeNodeVector!.get(this.pointTreeNodeVector!.size() - 1) as unknown as DefaultMutableTreeNode);
 
     }
 
@@ -442,14 +442,14 @@ export class LinesGraphicItem
 
             let lastPoint: number = this.points.getSize() - 1;;
 
-            point= this.points.getPoints()!.removeAt(lastPoint) as GPoint;
+            point= this.points.getPoints()!.removeAt(lastPoint) as unknown as GPoint;
 
 
             let index: number = this.pointTreeNodeVector!.size() - 1;;
 
 
             if(index > 0) {
-                this.treeNode!.remove(this.pointTreeNodeVector!.get(index) as DefaultMutableTreeNode);
+                this.treeNode!.remove(this.pointTreeNodeVector!.get(index) as unknown as DefaultMutableTreeNode);
 
                 this.pointTreeNodeVector!.remove(index);
 
@@ -503,7 +503,7 @@ export class LinesGraphicItem
         for (
             let index: number = 0;index < size; index++) {
 
-            let point: GPoint = list.get(index) as GPoint;;
+            let point: GPoint = list.get(index) as unknown as GPoint;;
 
 
             if(point != 
@@ -513,7 +513,7 @@ export class LinesGraphicItem
 
                 this.pointTreeNodeVector!.add(new DefaultMutableTreeNode(point.toString()));
 
-                this.treeNode!.add(this.pointTreeNodeVector!.get(this.pointTreeNodeVector!.size() - 1) as DefaultMutableTreeNode);
+                this.treeNode!.add(this.pointTreeNodeVector!.get(this.pointTreeNodeVector!.size() - 1) as unknown as DefaultMutableTreeNode);
 
 
             }
@@ -561,9 +561,9 @@ export class LinesGraphicItem
     public paint(g: Graphics, canvasAngle: number, dimension: IntegerDimension, x: number, y: number){
 
         try { 
-            let graphics: Graphics2D = g as Graphics2D;;
+            let graphics: Graphics2D = g as unknown as Graphics2D;;
 
-            graphics.setColor(getColor());
+            graphics.setColor(this.getColor());
 
             graphics.setStroke(new BasicStroke(x));
 
@@ -583,7 +583,7 @@ export class LinesGraphicItem
             if(this.isActive() && this.currentMousePoint != 
                 null
             ) {
-                this.currentMousePoint= this.points.getPoints()!.removeAt(this.points.getSize() - 1) as GPoint;
+                this.currentMousePoint= this.points.getPoints()!.removeAt(this.points.getSize() - 1) as unknown as GPoint;
 
 
             }
@@ -597,7 +597,7 @@ export class LinesGraphicItem
 
 
             if(size > 0) {
-                firstPoint= tempPointVector!.get(0) as GPoint;
+                firstPoint= tempPointVector!.get(0) as unknown as GPoint;
 
 
             }
@@ -609,7 +609,7 @@ export class LinesGraphicItem
             for (
                 let index: number = 1;index < size; index++) {
 
-                let secondPoint: GPoint = tempPointVector!.get(index) as GPoint;;
+                let secondPoint: GPoint = tempPointVector!.get(index) as unknown as GPoint;;
 
                 graphics.drawLine((firstPoint!.getX() * x) - (globalThis.Math.trunc(x / 4)), (firstPoint!.getY() * y) - (globalThis.Math.trunc(y / 4)), (secondPoint!.getX() * x) - (globalThis.Math.trunc(x / 4)), (secondPoint!.getY() * y) - (globalThis.Math.trunc(y / 4)));
 

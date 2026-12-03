@@ -58,9 +58,9 @@ export class CategoryHelperFactory
     implements TagHelperFactoryInterface {
 
 
-    private static readonly CLASSNAME: string = "admin.taghelpers.CategoryHelper";
+    static readonly CLASSNAME: string = "admin.taghelpers.CategoryHelper";
 
-    private static readonly FACTORYNAME: string = "CategoryHelperFactory";
+    static readonly FACTORYNAME: string = "CategoryHelperFactory";
 
     public constructor(){
 
@@ -75,7 +75,7 @@ export class CategoryHelperFactory
 
 
         //if statement needs to be on the same line and ternary does not work the same way.
-        return HelperFactory.getInstance(FACTORYNAME, CLASSNAME, hashMap, pageContext);;
+        return HelperFactory.getInstance(CategoryHelperFactory.FACTORYNAME, CategoryHelperFactory.CLASSNAME, hashMap, pageContext);;
 
     }
 

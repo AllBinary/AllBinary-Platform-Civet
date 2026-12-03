@@ -70,15 +70,15 @@ import { GameKeyCompleteMotionGestureInputEventFactory } from './GameKeyComplete
 export class GameKeyCompleteMotionGestureInputEvent extends CompleteMotionGestureInputEvent implements GameKeyEventSourceInterface {
 
 
-    private readonly gameKeyEventFactory: GameKeyEventFactory = GameKeyEventFactory.getInstance()!;
+    readonly gameKeyEventFactory: GameKeyEventFactory = GameKeyEventFactory.getInstance()!;
 
-    private readonly SOURCE_ID: number = this.gameKeyEventFactory!.MOTION_GESTURE_SOURCE_ID;
+    readonly SOURCE_ID: number = this.gameKeyEventFactory!.MOTION_GESTURE_SOURCE_ID;
 
-    private gameKey: GameKey = GameKey.NULL_GAME_KEY;
+    gameKey: GameKey = GameKey.NULL_GAME_KEY;
 
-    private gameKeyEvent: GameKeyEvent = GameKeyEvent.NONE;
+    gameKeyEvent: GameKeyEvent = GameKeyEvent.NONE;
 
-    private inputToGameKeyMapping: InputToGameKeyMapping;
+    inputToGameKeyMapping: InputToGameKeyMapping;
 
     public constructor(name: string, motionGestureInput: MotionGestureInput, inputToGameKeyMapping: InputToGameKeyMapping){
         super(name, motionGestureInput);

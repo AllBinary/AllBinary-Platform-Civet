@@ -72,10 +72,10 @@ export class LifeLayerCircularStaticPool extends AllBinaryLayerCircularPool {
 
     public visit(sourceLayerInterface: AllBinaryLayer){
 
-        let lifeLayer: LifeLayer = this.getNextInstance() as LifeLayer;;
+        let lifeLayer: LifeLayer = this.getNextInstance() as unknown as LifeLayer;;
 
 
-        let lifeInterfaceCompositeInterface: LifeInterfaceCompositeInterface = sourceLayerInterface as unknown as LifeInterfaceCompositeInterface;;
+        let lifeInterfaceCompositeInterface: LifeInterfaceCompositeInterface = sourceLayerInterface as unknown as unknown as LifeInterfaceCompositeInterface;;
 
 
         let lifeInterface: Life = lifeInterfaceCompositeInterface!.getLifeInterface()!;;

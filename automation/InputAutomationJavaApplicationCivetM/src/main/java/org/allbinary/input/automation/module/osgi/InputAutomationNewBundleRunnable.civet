@@ -127,23 +127,23 @@ export class InputAutomationNewBundleRunnable
     implements RunnableInterface {
 
 
-    private static readonly FILE: string = "file:";
+    static readonly FILE: string = "file:";
 
-    private static readonly JAR_DIR_PROP: string = "org.knopflerfish.gosg.jars";
+    static readonly JAR_DIR_PROP: string = "org.knopflerfish.gosg.jars";
 
-    private static readonly INPUT_AUTMATION_MODULE_BUNDLE_JAR_PATH: string = "ia/auto";
+    static readonly INPUT_AUTMATION_MODULE_BUNDLE_JAR_PATH: string = "ia/auto";
 
-    private static readonly MODULES_START_LEVEL: number = 8;
+    static readonly MODULES_START_LEVEL: number = 8;
 
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
 
     readonly commonStrings: CommonStrings = CommonStrings.getInstance()!;
 
-    private readonly inputAutomationBundleActivator: InputAutomationBundleActivator;
+    readonly inputAutomationBundleActivator: InputAutomationBundleActivator;
 
-    private running: boolean= false;
+    running: boolean= false;
 
-    private fileBasicArrayList: BasicArrayList;
+    fileBasicArrayList: BasicArrayList;
 
     public constructor(inputAutomationBundleActivator: InputAutomationBundleActivator){
 
@@ -199,7 +199,7 @@ export class InputAutomationNewBundleRunnable
 
         for (
             let index: number = 0;index < size; index++) {
-            bundle= this.install(list.get(index) as URL);
+            bundle= this.install(list.get(index) as unknown as URL);
 
 
             if(bundle != 
@@ -240,7 +240,7 @@ export class InputAutomationNewBundleRunnable
 
         for (
             let index: number = 0;index < size; index++) {
-            file= jarFileBasicArrayList!.get(index) as File;
+            file= jarFileBasicArrayList!.get(index) as unknown as File;
 
 
             if(!file.isDirectory()) {
@@ -290,7 +290,7 @@ export class InputAutomationNewBundleRunnable
         this.logUtil!.putF(this.commonStrings!.START, this, "getJarModuleFileBasicArrayList");
 
 
-        let baseJarPath: string = System.getProperty(JAR_DIR_PROP)!;;
+        let baseJarPath: string = System.getProperty(InputAutomationNewBundleRunnable.JAR_DIR_PROP)!;;
 
 
         if(baseJarPath!.startsWith(InputAutomationNewBundleRunnable.FILE)) {

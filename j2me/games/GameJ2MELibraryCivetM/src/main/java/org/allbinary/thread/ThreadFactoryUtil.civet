@@ -92,7 +92,7 @@ export class ThreadFactoryUtil
     extends Object {
 
 
-    private static readonly instance: ThreadFactoryUtil = new ThreadFactoryUtil();
+    static readonly instance: ThreadFactoryUtil = new ThreadFactoryUtil();
 
     public static getInstance(): ThreadFactoryUtil{
 
@@ -135,7 +135,7 @@ export class ThreadFactoryUtil
 
             if(type == DemoCanvas.TYPE || type == AllBinaryGameCanvas.TYPE) {
 
-                let demoGameSingleThreadStartRunnable: RunnableCanvasSingleThreadStartRunnable = new RunnableCanvasSingleThreadStartRunnable(runnable as RunnableCanvas);;
+                let demoGameSingleThreadStartRunnable: RunnableCanvasSingleThreadStartRunnable = new RunnableCanvasSingleThreadStartRunnable(runnable as unknown as RunnableCanvas);;
 
                 PreLogUtil.put(new StringMaker().append("Using Pseudo Thread for DemoCanvas/AllBinaryGameCanvas under PlayN/HTML5: ")!.append(StringUtil.getInstance()!.toString(runnable))!.toString(), this, commonStrings!.CONSTRUCTOR);
 

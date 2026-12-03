@@ -66,7 +66,7 @@ export class ImageRotationUtil
     extends Object {
 
 
-    private static readonly instance: ImageRotationUtil = new ImageRotationUtil();
+    static readonly instance: ImageRotationUtil = new ImageRotationUtil();
 
     public static getInstance(): ImageRotationUtil{
 
@@ -78,7 +78,7 @@ export class ImageRotationUtil
     }
 
 
-    private readonly matrix: Matrix = new Matrix();
+    readonly matrix: Matrix = new Matrix();
 
     private constructor(){
 
@@ -86,7 +86,7 @@ export class ImageRotationUtil
     }
 
 
-    private anchor: number = Anchor.TOP_LEFT;
+    anchor: number = Anchor.TOP_LEFT;
 
     //@Throws(Exception.constructor)
 
@@ -97,7 +97,7 @@ export class ImageRotationUtil
 
         if(image.isMutable()) {
 
-            let bitmap: Bitmap = (image as AndroidImageInterface).getBitmap()!;;
+            let bitmap: Bitmap = (image as unknown as AndroidImageInterface).getBitmap()!;;
 
 
             let width: number = bitmap.getWidth()!;;
@@ -108,7 +108,7 @@ export class ImageRotationUtil
             this.matrix.setRotate(rotationInDegrees, (width>>1), (height>>1));
 
 
-            let canvas: Canvas = (image as AndroidImageInterface).getCanvas()!;;
+            let canvas: Canvas = (image as unknown as AndroidImageInterface).getCanvas()!;;
 
             canvas.concat(this.matrix);
 

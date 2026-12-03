@@ -94,33 +94,33 @@ export class AbSqlRow extends AbSqlColumn {
 
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
 
-    private readonly EQUAL_QUOTE: string = "=\"";
+    readonly EQUAL_QUOTE: string = "=\"";
 
-    private readonly ESCAPE_QUOTES: string = "\\\"";
+    readonly ESCAPE_QUOTES: string = "\\\"";
 
-    private readonly GET_ROW: string = "Row Value: ";
+    readonly GET_ROW: string = "Row Value: ";
 
-    private readonly METHOD_GET_ROW: string = "getRow()";
+    readonly METHOD_GET_ROW: string = "getRow()";
 
-    private readonly METHOD_GET_ROWS: string = "getRows()";
+    readonly METHOD_GET_ROWS: string = "getRows()";
 
-    private readonly METHOD_GET_ALL_ROWS: string = "getAllRows()";
+    readonly METHOD_GET_ALL_ROWS: string = "getAllRows()";
 
-    private readonly METHOD_UPDATE_WHERE: string = "updateWhere()";
+    readonly METHOD_UPDATE_WHERE: string = "updateWhere()";
 
-    private readonly METHOD_GET_ROWS_WHERE_BETWEEN: string = "getRowsWhereBetween()";
+    readonly METHOD_GET_ROWS_WHERE_BETWEEN: string = "getRowsWhereBetween()";
 
-    private readonly METHOD_DELETE_WHERE: string = "deleteWhere()";
+    readonly METHOD_DELETE_WHERE: string = "deleteWhere()";
 
-    private readonly ROW_VALUE_LABEL: string = "Row Value: ";
+    readonly ROW_VALUE_LABEL: string = "Row Value: ";
 
-    private readonly ROW_VALUES_LABEL: string = "Row Values: ";
+    readonly ROW_VALUES_LABEL: string = "Row Values: ";
 
-    private readonly NO_RESULTS_IN_RESULT_SET: string = "No Results in ResultSet";
+    readonly NO_RESULTS_IN_RESULT_SET: string = "No Results in ResultSet";
 
-    private readonly COLUMN_NAME_LABEL: string = "columnName: ";
+    readonly COLUMN_NAME_LABEL: string = "columnName: ";
 
-    private readonly INSERT_END: string = "')";
+    readonly INSERT_END: string = "')";
 
     public constructor(databaseConnectionInfoInterface: DbConnectionInfo){
         super(databaseConnectionInfoInterface);
@@ -625,7 +625,7 @@ export class AbSqlRow extends AbSqlColumn {
 
 
                 if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLLOGGINGERROR)) {
-                    this.logUtil!.put(this.FAILED_SQL_STATEMENT + stringBuffer!.toString(), this, INSERT, e);
+                    this.logUtil!.put(this.FAILED_SQL_STATEMENT + stringBuffer!.toString(), this, this.INSERT, e);
 
 
                 }

@@ -49,16 +49,16 @@ export class Portion
     extends Object {
 
 
-    private readonly current: Integer;
+    readonly current: Integer;
 
-    private readonly total: Integer;
+    readonly total: Integer;
 
     public constructor(hashMap: HashMap<any, any>){
 
         super();
-        this.current= hashMap!.get("current") as Integer;
+        this.current= hashMap!.get("current") as unknown as Integer;
 
-        this.total= hashMap!.get("total") as Integer;
+        this.total= hashMap!.get("total") as unknown as Integer;
 
     }
 

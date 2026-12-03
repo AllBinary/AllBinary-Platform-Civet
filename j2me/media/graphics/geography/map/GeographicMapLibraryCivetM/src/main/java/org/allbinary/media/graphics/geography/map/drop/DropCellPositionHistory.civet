@@ -61,7 +61,7 @@ export class DropCellPositionHistory
     extends Object {
 
 
-    private static readonly SINGLETON: DropCellPositionHistory = new DropCellPositionHistory();
+    static readonly SINGLETON: DropCellPositionHistory = new DropCellPositionHistory();
 
     public static getInstance(): DropCellPositionHistory{
 
@@ -73,11 +73,11 @@ export class DropCellPositionHistory
     }
 
 
-    private readonly cellPositionFactory: CellPositionFactory = CellPositionFactory.getInstance()!;
+    readonly cellPositionFactory: CellPositionFactory = CellPositionFactory.getInstance()!;
 
-    private positionList: BasicArrayList = new BasicArrayListD();
+    positionList: BasicArrayList = new BasicArrayListD();
 
-    private layerList: BasicArrayList = new BasicArrayListD();
+    layerList: BasicArrayList = new BasicArrayListD();
 
     public add(cellPosition: CellPosition, layerInterface: AllBinaryLayer){
         this.positionList!.add(cellPosition);
@@ -94,7 +94,7 @@ export class DropCellPositionHistory
 
         for (
             let index: number = list.size() - 1;index >= 0; index--) {
-            this.add(list.get(index) as CellPosition, layerInterface);
+            this.add(list.get(index) as unknown as CellPosition, layerInterface);
 
         }
 
@@ -165,7 +165,7 @@ export class DropCellPositionHistory
         for (
             let index: number = list.size() - 1;index >= 0; index--) {
 
-            if(this.isCellPositionWithDrop(list.get(index) as CellPosition)) {
+            if(this.isCellPositionWithDrop(list.get(index) as unknown as CellPosition)) {
 
 
 
@@ -196,7 +196,7 @@ export class DropCellPositionHistory
 
         for (
             let index: number = list.size() - 1;index >= 0; index--) {
-            cellPosition= list.get(index) as CellPosition;
+            cellPosition= list.get(index) as unknown as CellPosition;
 
 
             if(this.isCellPositionWithDrop(cellPosition)) {
@@ -230,7 +230,7 @@ export class DropCellPositionHistory
 
 
             //if statement needs to be on the same line and ternary does not work the same way.
-            return this.layerList!.get(index) as AllBinaryLayer;
+            return this.layerList!.get(index) as unknown as AllBinaryLayer;
 
 
         }

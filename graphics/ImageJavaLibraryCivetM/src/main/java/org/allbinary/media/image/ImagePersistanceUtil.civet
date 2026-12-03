@@ -85,7 +85,7 @@ export class ImagePersistanceUtil
     extends Object {
 
 
-    private static readonly instance: ImagePersistanceUtil = new ImagePersistanceUtil();
+    static readonly instance: ImagePersistanceUtil = new ImagePersistanceUtil();
 
     public static getInstance(): ImagePersistanceUtil{
 
@@ -99,7 +99,7 @@ export class ImagePersistanceUtil
 
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
 
-    private readonly commonStrings: CommonStrings = CommonStrings.getInstance()!;
+    readonly commonStrings: CommonStrings = CommonStrings.getInstance()!;
 
     //@Throws(Exception.constructor)
 
@@ -166,7 +166,7 @@ export class ImagePersistanceUtil
 
             }
 
-            writer= iter.next() as ImageWriter;
+            writer= iter.next() as unknown as ImageWriter;
 
             ios= ImageIO.createImageOutputStream(file);
 

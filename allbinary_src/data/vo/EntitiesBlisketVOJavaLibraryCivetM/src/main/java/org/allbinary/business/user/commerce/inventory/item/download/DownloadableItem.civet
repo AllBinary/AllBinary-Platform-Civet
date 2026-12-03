@@ -87,47 +87,47 @@ export class DownloadableItem
     extends Object {
 
 
-    private id: string;
+    id: string;
 
-    private basicItemId: string;
+    basicItemId: string;
 
-    private enabled: string;
+    enabled: string;
 
-    private system: string;
+    system: string;
 
-    private platform: string;
+    platform: string;
 
-    private specialName: string;
+    specialName: string;
 
-    private version: string;
+    version: string;
 
-    private changes: string;
+    changes: string;
 
-    private licenseFile: string;
+    licenseFile: string;
 
-    private file: string;
+    file: string;
 
-    private size: Long;
+    size: Long;
 
-    private validTime: Long;
+    validTime: Long;
 
-    private retries: string;
+    retries: string;
 
     public constructor(...args: any[]) {
         super();if(args.length === 1 && typeof args[0] === 'string') {
 
-            this.constructor$0(args[0]);
+            this.constructor$DownloadableItem$0(args[0]);
 
         }
         else if(args.length === 1) {
 
-            this.constructor$1(args[0]);
+            this.constructor$DownloadableItem$1(args[0]);
 
         }
 
     }
 
-    private constructor$0(id: string): void {
+    private constructor$DownloadableItem$0(id: string): void {
 
         let EMPTY_STRING: string = StringUtil.getInstance()!.EMPTY_STRING;;
 
@@ -160,7 +160,7 @@ export class DownloadableItem
 
     }
 
-    private constructor$1(hashMap: HashMap<any, any>): void {
+    private constructor$DownloadableItem$1(hashMap: HashMap<any, any>): void {
         this.id= hashMap!.get(DownloadItemData.ID) as string;
 
         this.basicItemId= hashMap!.get(BasicItemData.getInstance()!.ID) as string;
@@ -249,7 +249,7 @@ export class DownloadableItem
 
         let values: BasicArrayList = new BasicArrayListD();;
 
-        values.add(getId());
+        values.add(this.getId());
 
         values.add(this.basicItemId);
 

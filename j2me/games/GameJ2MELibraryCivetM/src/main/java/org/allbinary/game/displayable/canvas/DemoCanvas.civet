@@ -382,9 +382,9 @@ import { DemoGameRunnable } from './DemoGameRunnable.js';
 export class DemoCanvas extends RunnableCanvas implements GameCanvasRunnableInterface, MenuListener, DisplayChangeEventListener, DemoPaintableInterface {
 
 
-    private static readonly id: number = 0;
+    static readonly id: number = 0;
 
-    private static readonly BOT_GAME_STATS: string = "Bot Game Statistics: ";
+    static readonly BOT_GAME_STATS: string = "Bot Game Statistics: ";
 
     public static readonly TYPE: number = 3;
 
@@ -398,61 +398,61 @@ export class DemoCanvas extends RunnableCanvas implements GameCanvasRunnableInte
 
     readonly gameStateFactory: GameStateFactory = GameStateFactory.getInstance()!;
 
-    private readonly threadFactoryUtil: ThreadFactoryUtil = ThreadFactoryUtil.getInstance()!;
+    readonly threadFactoryUtil: ThreadFactoryUtil = ThreadFactoryUtil.getInstance()!;
 
     readonly formUtil: FormUtil = FormUtil.getInstance()!;
 
     fullscreenPaintable: Paintable = FullScreenPaintableFactory.getInstance()!.paintable;
 
-    private basicGameDemoPaintable: StatePaintable = StatePaintableFactory.getInstance()!;
+    basicGameDemoPaintable: StatePaintable = StatePaintableFactory.getInstance()!;
 
-    private specialAnimationInterface: SpecialAnimation = SpecialAnimation.getInstance()!;
+    specialAnimationInterface: SpecialAnimation = SpecialAnimation.getInstance()!;
 
-    private paintedSpecialAnimationInterface: Animation = SpecialAnimation.getInstance()!;
+    paintedSpecialAnimationInterface: Animation = SpecialAnimation.getInstance()!;
 
-    private readonly fullScreenUtil: FullScreenUtil = FullScreenUtil.getInstance()!;
+    readonly fullScreenUtil: FullScreenUtil = FullScreenUtil.getInstance()!;
 
-    private gameCanvas: AllBinaryGameCanvas = NullGameCanvas.getInstance()!;
+    gameCanvas: AllBinaryGameCanvas = NullGameCanvas.getInstance()!;
 
-    private readonly highScoresHelper: HighScoresHelperBase = new HighScoresHelper();
+    readonly highScoresHelper: HighScoresHelperBase = new HighScoresHelper();
 
-    private readonly realHighScoresPaintable: HighScoresPaintable = new HighScoresPaintable();
+    readonly realHighScoresPaintable: HighScoresPaintable = new HighScoresPaintable();
 
-    private highScoresPaintable: Paintable = NullPaintable.getInstance()!;
+    highScoresPaintable: Paintable = NullPaintable.getInstance()!;
 
-    private state: number = 0;
+    state: number = 0;
 
-    private canvasThread: Thread = NullThread.NULL_THREAD;
+    canvasThread: Thread = NullThread.NULL_THREAD;
 
-    private readonly timeDelayHelper: TimeDelayHelper = new TimeDelayHelper(6000);
+    readonly timeDelayHelper: TimeDelayHelper = new TimeDelayHelper(6000);
 
-    private basicColor: BasicColor = this.basicColorFactory!.RED;
+    basicColor: BasicColor = this.basicColorFactory!.RED;
 
     readonly abeClientInformation: AbeClientInformationInterface;
 
-    private readonly highScoresFactoryInterface: HighScoresFactoryInterface;
+    readonly highScoresFactoryInterface: HighScoresFactoryInterface;
 
-    private menuInputProcessor: BasicMenuInputProcessor = NoMenuInputProcessor.getInstance()!;
+    menuInputProcessor: BasicMenuInputProcessor = NoMenuInputProcessor.getInstance()!;
 
-    private menuForm: ScrollSelectionForm = ScrollSelectionForm.getNullScrollSelectionForm()!;
+    menuForm: ScrollSelectionForm = ScrollSelectionForm.getNullScrollSelectionForm()!;
 
-    private readonly gameInitializationInterfaceFactoryInterface: BasicBuildGameInitializerFactory;
+    readonly gameInitializationInterfaceFactoryInterface: BasicBuildGameInitializerFactory;
 
-    private initialized: boolean= false;
+    initialized: boolean= false;
 
-    private readonly demoGameRunnable: DemoGameStartupRunnable;
+    readonly demoGameRunnable: DemoGameStartupRunnable;
 
-    private defaultPaintableInterface: Paintable = NullPaintable.getInstance()!;
+    defaultPaintableInterface: Paintable = NullPaintable.getInstance()!;
 
-    private paintableInterface: PaintableInterface = NullPaintable.getInstance()!;
+    paintableInterface: PaintableInterface = NullPaintable.getInstance()!;
 
-    private readonly overlayPaintable: InitUpdatePaintable;
+    readonly overlayPaintable: InitUpdatePaintable;
 
-    private readonly progressPaintable: PaintableInterface = ProgressCanvasFactory.getLazyInstance()!;
+    readonly progressPaintable: PaintableInterface = ProgressCanvasFactory.getLazyInstance()!;
 
-    private tempWait: number = NullWaitGameRunnable.getInstance()!.WAIT;
+    tempWait: number = NullWaitGameRunnable.getInstance()!.WAIT;
 
-    private readonly inputToGameKeyMapping: InputToGameKeyMapping = PlatformInputMappingFactory.getInstance()!.getPersistentInputMappingInstance()!.getInputMapping()!;
+    readonly inputToGameKeyMapping: InputToGameKeyMapping = PlatformInputMappingFactory.getInstance()!.getPersistentInputMappingInstance()!.getInputMapping()!;
 
     gameRunnable: GameRunnable = NullWaitGameRunnable.getInstance()!;
 
@@ -582,7 +582,7 @@ export class DemoCanvas extends RunnableCanvas implements GameCanvasRunnableInte
                 let list: BasicArrayList = LockableFeatureFactory.getInstance()!.getList()!;;
 
 
-                if(list.size() > 0 && !inApplicationPurchaseFactory!.isPurchased(list.get(0) as LockableFeature)) {
+                if(list.size() > 0 && !inApplicationPurchaseFactory!.isPurchased(list.get(0) as unknown as LockableFeature)) {
                     commandList!.add(gameCommandsFactory!.BUY_COMMAND);
 
 
@@ -655,7 +655,7 @@ export class DemoCanvas extends RunnableCanvas implements GameCanvasRunnableInte
 
         for (
             let index: number = 0;index < size; index++) {
-            this.addCommand(commandArray[index]! as Command);
+            this.addCommand(commandArray[index]! as unknown as Command);
 
         }
 
@@ -786,7 +786,7 @@ export class DemoCanvas extends RunnableCanvas implements GameCanvasRunnableInte
     }
 
 
-    private isSingleKeyRepeatableProcessing: boolean = Features.getInstance()!.isFeature(InputFeatureFactory.getInstance()!.SINGLE_KEY_REPEAT_PRESS)!;
+    isSingleKeyRepeatableProcessing: boolean = Features.getInstance()!.isFeature(InputFeatureFactory.getInstance()!.SINGLE_KEY_REPEAT_PRESS)!;
 
     public keyRepeatedByDevice(keyCode: number, deviceId: number){
 
@@ -799,11 +799,11 @@ export class DemoCanvas extends RunnableCanvas implements GameCanvasRunnableInte
     }
 
 
-    private readonly NONE: GameKey = GameKeyFactory.getInstance()!.NONE;
+    readonly NONE: GameKey = GameKeyFactory.getInstance()!.NONE;
 
-    private readonly gameKeyEventFactory: GameKeyEventFactory = GameKeyEventFactory.getInstance()!;
+    readonly gameKeyEventFactory: GameKeyEventFactory = GameKeyEventFactory.getInstance()!;
 
-    private lastKeyNotMapped: number =  -1;
+    lastKeyNotMapped: number =  -1;
 
     addGameKeyEvent(keyCode: number, repeated: boolean){
 
@@ -1067,7 +1067,7 @@ export class DemoCanvas extends RunnableCanvas implements GameCanvasRunnableInte
     }
 
 
-    private readonly SET_STATE: string = "setState";
+    readonly SET_STATE: string = "setState";
 
     updateDemoState(){
         PreLogUtil.put(SmallIntegerSingletonFactory.getInstance()!.createInstance(this.state)!.toString(), this, this.SET_STATE);
@@ -1153,7 +1153,7 @@ export class DemoCanvas extends RunnableCanvas implements GameCanvasRunnableInte
 
         let randomLevel: number = this.getNextRandom()!;;
 
-        this.gameCanvas= this.createRunnable(randomLevel) as AllBinaryGameCanvas;
+        this.gameCanvas= this.createRunnable(randomLevel) as unknown as AllBinaryGameCanvas;
 
         this.basicColor= this.gameCanvas!.getLayerManager()!.getForegroundBasicColor();
 
@@ -1228,7 +1228,7 @@ export class DemoCanvas extends RunnableCanvas implements GameCanvasRunnableInte
 
         if(this.state == 0) {
 
-            let indexedAnimationBehavior: IndexedAnimationBehavior = (this.getSpecialAnimationInterface()!.getAnimationBehavior() as IndexedAnimationBehavior);;
+            let indexedAnimationBehavior: IndexedAnimationBehavior = (this.getSpecialAnimationInterface()!.getAnimationBehavior() as unknown as IndexedAnimationBehavior);;
 
 
             if(indexedAnimationBehavior!.loopIndex < 1) {
@@ -1238,7 +1238,7 @@ export class DemoCanvas extends RunnableCanvas implements GameCanvasRunnableInte
             }
 
 
-            let demoGameMidlet: DemoGameMidlet = this.getCustomCommandListener() as DemoGameMidlet;;
+            let demoGameMidlet: DemoGameMidlet = this.getCustomCommandListener() as unknown as DemoGameMidlet;;
 
 
             if(this.gameCanvas != NullGameCanvas.getInstance() && this.gameCanvas!.isGameOver()) {
@@ -1548,7 +1548,7 @@ export class DemoCanvas extends RunnableCanvas implements GameCanvasRunnableInte
     }
 
 
-    private readonly baseGameStatistics: BaseGameStatistics = GameStatisticsFactory.getInstance()!;
+    readonly baseGameStatistics: BaseGameStatistics = GameStatisticsFactory.getInstance()!;
 
     //@Throws(Exception.constructor)
 

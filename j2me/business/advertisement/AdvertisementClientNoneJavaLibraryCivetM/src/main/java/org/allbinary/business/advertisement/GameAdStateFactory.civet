@@ -45,7 +45,7 @@ export class GameAdStateFactory
     implements GameAdStateFactoryInterface {
 
 
-    private static readonly instance: GameAdStateFactory = new GameAdStateFactory();
+    static readonly instance: GameAdStateFactory = new GameAdStateFactory();
 
     public static getInstance(): GameAdStateFactory{
 
@@ -57,12 +57,12 @@ export class GameAdStateFactory
     }
 
 
-    private readonly gameAdStateArray: GameAdState[] = 
+    readonly gameAdStateArray: GameAdState[] = 
         [
         new GameAdState(new AppNameLicensingAdConfiguration())
     ];
 
-    private gameAdState: GameAdState = this.gameAdStateArray[0]!;
+    gameAdState: GameAdState = this.gameAdStateArray[0]!;
 
     public getCurrentInstance(): GameAdState{
 

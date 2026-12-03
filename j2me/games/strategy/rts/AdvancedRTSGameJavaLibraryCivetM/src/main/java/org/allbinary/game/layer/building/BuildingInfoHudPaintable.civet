@@ -95,15 +95,15 @@ export class BuildingInfoHudPaintable extends SelectionHudPaintable {
         /*Static stuff is not allowed for TypeScript inner classes*//**/
 
 
-        private readonly baseTextX: number;
+        readonly baseTextX: number;
 
-        private readonly baseY: number;
+        readonly baseY: number;
 
-        private readonly row: number;
+        readonly row: number;
 
-        private readonly prefixLength: number;
+        readonly prefixLength: number;
 
-        private readonly positionBeforeMeasurement: boolean;
+        readonly positionBeforeMeasurement: boolean;
 
         constructor(label: string, maximum: number, basicHudFactory: BasicHudFactory, basicColor: BasicColor, baseTextX: number, baseY: number, row: number, prefixLength: number, positionBeforeMeasurement: boolean){
             super(label, maximum, basicHudFactory!.ABSOLUTE, basicHudFactory!.HORIZONTAL, 0, basicColor);
@@ -150,7 +150,7 @@ export class BuildingInfoHudPaintable extends SelectionHudPaintable {
 
 
     }
-    private static readonly instance: BuildingInfoHudPaintable = new BuildingInfoHudPaintable();
+    static readonly instance: BuildingInfoHudPaintable = new BuildingInfoHudPaintable();
 
     public static getInstance(): BuildingInfoHudPaintable{
 
@@ -164,19 +164,19 @@ export class BuildingInfoHudPaintable extends SelectionHudPaintable {
 
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
 
-    private readonly HEALTH: string = "Health:";
+    readonly HEALTH: string = "Health:";
 
-    private readonly productivityHud: NumberStringHud;
+    readonly productivityHud: NumberStringHud;
 
-    private readonly efficiencyHud: NumberStringHud;
+    readonly efficiencyHud: NumberStringHud;
 
-    private readonly healthHud: NumberStringHud;
+    readonly healthHud: NumberStringHud;
 
-    private readonly maxHealthHud: NumberStringHud;
+    readonly maxHealthHud: NumberStringHud;
 
-    private rtsLayer: PathFindingLayerInterface = NullPathFindingLayer.NULL_PATH_FINDING_LAYER;
+    rtsLayer: PathFindingLayerInterface = NullPathFindingLayer.NULL_PATH_FINDING_LAYER;
 
-    private currentHealth: number = 0;
+    currentHealth: number = 0;
 
     private constructor(){
 
@@ -290,7 +290,7 @@ export class BuildingInfoHudPaintable extends SelectionHudPaintable {
 
     public updateSelectionInfo(){
 
-        let buildingLayer: BuildingLayer = this.rtsLayer as BuildingLayer;;
+        let buildingLayer: BuildingLayer = this.rtsLayer as unknown as BuildingLayer;;
 
         this.setName(buildingLayer!.getName());
 

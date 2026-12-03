@@ -116,7 +116,7 @@ export class DownloadItemsEntity extends AbSqlBean implements DownloadItemsEntit
 
 
             if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLLOGGING)) {
-                this.logUtil!.putF(this.commonStrings!.SUCCESS, this, INSERT);
+                this.logUtil!.putF(this.commonStrings!.SUCCESS, this, this.INSERT);
 
 
             }
@@ -128,7 +128,7 @@ export class DownloadItemsEntity extends AbSqlBean implements DownloadItemsEntit
 
 
                 if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLLOGGING)) {
-                    this.logUtil!.put(this.commonStrings!.FAILURE, this, INSERT, e);
+                    this.logUtil!.put(this.commonStrings!.FAILURE, this, this.INSERT, e);
 
 
                 }
@@ -207,7 +207,7 @@ export class DownloadItemsEntity extends AbSqlBean implements DownloadItemsEntit
         for (
             let index: number = 0;index < size; index++) {
 
-            let hashMap: HashMap<any, any> = vector.get(index) as HashMap<any, any>;;
+            let hashMap: HashMap<any, any> = vector.get(index) as unknown as HashMap<any, any>;;
 
             returnVector!.add(new DownloadableItem(hashMap));
 
@@ -253,7 +253,7 @@ export class DownloadItemsEntity extends AbSqlBean implements DownloadItemsEntit
         for (
             let index: number = 0;index < size; index++) {
 
-            let hashMap: HashMap<any, any> = vector.get(index) as HashMap<any, any>;;
+            let hashMap: HashMap<any, any> = vector.get(index) as unknown as HashMap<any, any>;;
 
             returnVector!.add(new DownloadableItem(hashMap));
 

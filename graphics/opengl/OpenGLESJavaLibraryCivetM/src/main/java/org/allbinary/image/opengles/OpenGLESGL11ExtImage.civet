@@ -81,9 +81,9 @@ export class OpenGLESGL11ExtImage extends OpenGLESImage {
 
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
 
-    private a: number= 0;
+    a: number= 0;
 
-    private readonly rectangle: number[];
+    readonly rectangle: number[];
 
     public constructor(image: Image, bitmapFactory: PlatformBitmapBaseFactory, textureFactory: PlatformTextureBaseFactory){
         super(image, bitmapFactory, textureFactory);
@@ -123,7 +123,7 @@ export class OpenGLESGL11ExtImage extends OpenGLESImage {
         this.onDisplayChangeEvent(DisplayInfoSingleton.getInstance()!.displayChangeEvent);
 
 
-        let gl11: GL11 = gl as GL11;;
+        let gl11: GL11 = gl as unknown as GL11;;
 
 
         if(super.initTexture(gl11)) {
@@ -147,7 +147,7 @@ export class OpenGLESGL11ExtImage extends OpenGLESImage {
         gl.glBindTexture(GL10.GL_TEXTURE_2D, this.openGLESImageProperties!.textureID);
 
 
-        let gl11Ext: GL11Ext = gl as GL11Ext;;
+        let gl11Ext: GL11Ext = gl as unknown as GL11Ext;;
 
         gl11Ext!.glDrawTexfOES(x, (this.a - y), z, this.getWidth(), this.getHeight());
 

@@ -82,11 +82,11 @@ export class InputAutomationServiceConsumer
 
     readonly osgiServiceUtil: OSGIServiceUtil = OSGIServiceUtil.getInstance()!;
 
-    private registryName: string;
+    registryName: string;
 
-    private bundleContext: BundleContext;
+    bundleContext: BundleContext;
 
-    private osgiServiceVisitorInterface: OSGIServiceVisitorInterface;
+    osgiServiceVisitorInterface: OSGIServiceVisitorInterface;
 
     public constructor(registryName: string, bundleContext: BundleContext, osgiServiceVisitorInterface: OSGIServiceVisitorInterface){
 
@@ -122,10 +122,10 @@ export class InputAutomationServiceConsumer
 
         for (
             let index: number = 0;index < size; index++) {
-            osgiServiceInterface= vector.get(index) as OSGIServiceInterface;
+            osgiServiceInterface= vector.get(index) as unknown as OSGIServiceInterface;
 
 
-            if(!getOsgiServiceVisitorInterface()!.visit(osgiServiceInterface)) {
+            if(!this.getOsgiServiceVisitorInterface()!.visit(osgiServiceInterface)) {
 
 
 

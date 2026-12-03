@@ -110,15 +110,15 @@ export class MyCanvas extends Canvas implements DisplayableInterface, MyCommandI
 
     readonly displayInfo: DisplayInfoSingleton = DisplayInfoSingleton.getInstance()!;
 
-    private readonly name: string;
+    readonly name: string;
 
-    private readonly childNameList: BasicArrayList;
+    readonly childNameList: BasicArrayList;
 
-    private readonly commandStack: ABStack<any>;
+    readonly commandStack: ABStack<any>;
 
-    private commandListener: CommandListener = NullCommandListener.NULL_COMMAND_LISTENER;
+    commandListener: CommandListener = NullCommandListener.NULL_COMMAND_LISTENER;
 
-    private paused: boolean= false;
+    paused: boolean= false;
 
     public constructor(name: string, childNameList: BasicArrayList){
 
@@ -225,7 +225,7 @@ export class MyCanvas extends Canvas implements DisplayableInterface, MyCommandI
 
         for (
             let index: number = 0;index < size; index++) {
-            super.removeCommand(this.commandStack!.pop() as Command);
+            super.removeCommand(this.commandStack!.pop() as unknown as Command);
 
         }
 
@@ -305,7 +305,7 @@ export class MyCanvas extends Canvas implements DisplayableInterface, MyCommandI
     }
 
 
-    public draw(graphics: Graphics){
+    public draw(graphics: any){
     }
 
 
@@ -343,7 +343,7 @@ export class MyCanvas extends Canvas implements DisplayableInterface, MyCommandI
     }
 
 
-    private readonly touchME: TouchJ2ME = new TouchJ2ME();
+    readonly touchME: TouchJ2ME = new TouchJ2ME();
 
     pointerDragged(x: number, y: number){
         this.touchME!.pointerDragged(x, y);

@@ -47,9 +47,9 @@ import { HtmlInput } from './HtmlInput.js';
 export class HtmlValueInput extends HtmlInput {
 
 
-    private value: string;
+    value: string;
 
-    private readonly VALUE: string = "VALUE";
+    readonly VALUE: string = "VALUE";
 
     public constructor(before: string, type: string, name: string, value: string, after: string){
         super(before, type, name, after);
@@ -62,7 +62,7 @@ export class HtmlValueInput extends HtmlInput {
 
         this.value= stringUtil!.EMPTY_STRING;
 
-        addAttribute(this.VALUE, value);
+        this.addAttribute(this.VALUE, value);
 
     }
 

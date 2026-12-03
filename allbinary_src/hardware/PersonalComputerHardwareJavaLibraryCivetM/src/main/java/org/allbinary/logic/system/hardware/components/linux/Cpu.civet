@@ -108,35 +108,35 @@ export class Cpu
     implements CpuInterface, HardwareComponentInterface {
 
 
-    readonly logUtil: LogUtil = LogUtil.getInstance()!;
+    logUtil: LogUtil = LogUtil.getInstance()!;
 
-    readonly commonStrings: CommonStrings = CommonStrings.getInstance()!;
+    commonStrings: CommonStrings = CommonStrings.getInstance()!;
 
-    private CPUFILE: string = "/proc/cpuinfo";
+    CPUFILE: string = "/proc/cpuinfo";
 
-    private cpuHashMap: HashMap<any, any>;
+    cpuHashMap: HashMap<any, any>;
 
     public constructor(...args: any[]) {
         super();if(args.length === 1) {
 
-            this.constructor$0(args[0]);
+            this.constructor$Cpu$0(args[0]);
 
         }
         else if(args.length === 0) {
 
-            this.constructor$1();
+            this.constructor$Cpu$1();
 
         }
 
     }
 
-    private constructor$0(filePath: string): void {
+    private constructor$Cpu$0(filePath: string): void {
         this.init(filePath);
 
 
     }
 
-    private constructor$1(): void {
+    private constructor$Cpu$1(): void {
         this.init(this.CPUFILE);
 
 
@@ -213,7 +213,7 @@ export class Cpu
 
                 if(!fileVector!.isEmpty()) {
 
-                    let file: AbFile = fileVector!.get(0) as AbFile;;
+                    let file: AbFile = fileVector!.get(0) as unknown as AbFile;;
 
                     lineNumberReader= new LineNumberReader(new FileReader(file.getPath()));
 

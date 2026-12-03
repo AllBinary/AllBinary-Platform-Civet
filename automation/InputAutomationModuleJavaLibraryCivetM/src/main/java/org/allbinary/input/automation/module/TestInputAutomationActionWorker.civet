@@ -74,7 +74,7 @@ export class TestInputAutomationActionWorker extends AbstractInputAutomationWork
 
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
 
-    private sleep: number;
+    sleep: number;
 
     public constructor(sleep: number, inputAutomationActionInterface: InputAutomationActionInterface, imageComparatorConstraintsInterface: ImageComparatorConstraintsInterface, motionRectangleConstraintsInterface: MotionRectangleConstraintsInterface){
         super(inputAutomationActionInterface);
@@ -124,7 +124,7 @@ export class TestInputAutomationActionWorker extends AbstractInputAutomationWork
             let inputTypeNameString: string = inputTypeNameArray[index]! as string;;
 
 
-            let robot: InputRobotInterface = hashtable.get(inputTypeNameString) as InputRobotInterface;;
+            let robot: InputRobotInterface = hashtable.get(inputTypeNameString) as unknown as InputRobotInterface;;
 
 
             if(this.sleep > 0) {

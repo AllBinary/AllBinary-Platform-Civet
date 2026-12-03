@@ -137,7 +137,7 @@ export class UpdateFileValidationView extends DownloadableInventoryItemView impl
 
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
 
-    private readonly commonStrings: CommonStrings = CommonStrings.getInstance()!;
+    readonly commonStrings: CommonStrings = CommonStrings.getInstance()!;
 
     public constructor(transformInfoInterface: TransformInfoInterface){
         super(transformInfoInterface);
@@ -272,7 +272,7 @@ export class UpdateFileValidationView extends DownloadableInventoryItemView impl
 
             if(HttpFileUploadUtil.getInstance()!.isValid(downloadableFileObject)) {
 
-                let fileItem: FileItem = downloadableFileObject as FileItem;;
+                let fileItem: FileItem = downloadableFileObject as unknown as FileItem;;
 
 
                 let fileName: string = fileItem!.getName()!;;
@@ -316,7 +316,7 @@ export class UpdateFileValidationView extends DownloadableInventoryItemView impl
 
             if(HttpFileUploadUtil.getInstance()!.isValid(licenseFileObject)) {
 
-                let fileItem: FileItem = licenseFileObject as FileItem;;
+                let fileItem: FileItem = licenseFileObject as unknown as FileItem;;
 
 
                 let fileName: string = fileItem!.getName()!;;
@@ -352,7 +352,7 @@ export class UpdateFileValidationView extends DownloadableInventoryItemView impl
 
             if(HttpFileUploadUtil.getInstance()!.isValid(extraFilesObject)) {
 
-                let fileItem: FileItem = extraFilesObject as FileItem;;
+                let fileItem: FileItem = extraFilesObject as unknown as FileItem;;
 
 
                 let fileName: string = fileItem!.getName()!;;
@@ -387,7 +387,7 @@ export class UpdateFileValidationView extends DownloadableInventoryItemView impl
 
             let hashMap: HashMap<any, any> = this.getRequestHashMap()!;;
 
-            hashMap!.put(basicItemData!.ID, this.itemInterface!.getId());
+            hashMap!.put(this.basicItemData!.ID, this.itemInterface!.getId());
 
 
             let licenseObject: any = hashMap!.get(DownloadItemData.LICENSE_FILE)!;;
@@ -396,7 +396,7 @@ export class UpdateFileValidationView extends DownloadableInventoryItemView impl
             if(licenseObject != 
                 null
             ) {
-                hashMap!.put(DownloadItemData.LICENSE_FILE, (licenseObject as FileItem).getName());
+                hashMap!.put(DownloadItemData.LICENSE_FILE, (licenseObject as unknown as FileItem).getName());
 
 
             }
@@ -414,7 +414,7 @@ export class UpdateFileValidationView extends DownloadableInventoryItemView impl
             if(fileObject != 
                 null
             ) {
-                hashMap!.put(DownloadItemData.FILE, (fileObject as FileItem).getName());
+                hashMap!.put(DownloadItemData.FILE, (fileObject as unknown as FileItem).getName());
 
 
             }
@@ -596,7 +596,7 @@ export class UpdateFileValidationView extends DownloadableInventoryItemView impl
 
             if(HttpFileUploadUtil.getInstance()!.isValid(downloadableFileObject)) {
 
-                let fileItem: FileItem = downloadableFileObject as FileItem;;
+                let fileItem: FileItem = downloadableFileObject as unknown as FileItem;;
 
 
                 let fileName: string = fileItem!.getName()!;;
@@ -623,7 +623,7 @@ export class UpdateFileValidationView extends DownloadableInventoryItemView impl
 
             if(HttpFileUploadUtil.getInstance()!.isValid(licenseFileObject)) {
 
-                let fileItem: FileItem = licenseFileObject as FileItem;;
+                let fileItem: FileItem = licenseFileObject as unknown as FileItem;;
 
 
                 let fileName: string = fileItem!.getName()!;;
@@ -646,7 +646,7 @@ export class UpdateFileValidationView extends DownloadableInventoryItemView impl
 
             if(HttpFileUploadUtil.getInstance()!.isValid(extraFilesObject)) {
 
-                let fileItem: FileItem = extraFilesObject as FileItem;;
+                let fileItem: FileItem = extraFilesObject as unknown as FileItem;;
 
 
                 let fileName: string = fileItem!.getName()!;;

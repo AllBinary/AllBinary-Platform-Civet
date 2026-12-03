@@ -90,9 +90,9 @@ type BasicArrayList<T = any, U = any> = import('../../util/BasicArrayList.js').B
 export class LoadGameForm extends CommandForm {
 
 
-    private readonly meUtil: MIDPUtil = MIDPUtil.getInstance()!;
+    readonly meUtil: MIDPUtil = MIDPUtil.getInstance()!;
 
-    private areChoices: boolean= false;
+    areChoices: boolean= false;
 
     public constructor(commandListener: CommandListener, title: string, backgrounBasicColor: BasicColor, foregroundBasicColor: BasicColor){
         super(commandListener, title, backgrounBasicColor, foregroundBasicColor);
@@ -213,7 +213,7 @@ export class LoadGameForm extends CommandForm {
 
         if(this.areChoices) {
 
-            let choiceGroup: ChoiceGroup = this.get(0) as ChoiceGroup;;
+            let choiceGroup: ChoiceGroup = this.get(0) as unknown as ChoiceGroup;;
 
 
 
@@ -241,7 +241,7 @@ export class LoadGameForm extends CommandForm {
 
         if(this.areChoices) {
 
-            let choiceGroup: ChoiceGroup = this.get(0) as ChoiceGroup;;
+            let choiceGroup: ChoiceGroup = this.get(0) as unknown as ChoiceGroup;;
 
 
             let value: number = Integer.valueOf(choiceGroup!.getString(choiceGroup!.getSelectedIndex()))!.intValue()!;;

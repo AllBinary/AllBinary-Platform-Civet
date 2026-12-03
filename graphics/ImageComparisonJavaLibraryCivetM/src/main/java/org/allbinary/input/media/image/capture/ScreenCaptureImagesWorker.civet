@@ -81,15 +81,15 @@ import { CapturedImageWorkerResultsEvent } from './CapturedImageWorkerResultsEve
 export class ScreenCaptureImagesWorker extends BasicEventHandler implements CaptureWorkerInterface {
 
 
-    private static index: number;
+    static index: number;
 
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
 
     readonly commonStrings: CommonStrings = CommonStrings.getInstance()!;
 
-    private running: boolean= false;
+    running: boolean= false;
 
-    private screenScavangerRobot: ScreenScavangerRobot;
+    screenScavangerRobot: ScreenScavangerRobot;
 
     public constructor(){
 
@@ -136,14 +136,14 @@ export class ScreenCaptureImagesWorker extends BasicEventHandler implements Capt
             let timeHelper: TimeDelayHelper = new TimeDelayHelper(1000);;
 
 
-            while(isRunning()) {
+            while(this.isRunning()) {
                 timeHelper!.setStartTimeTNT();
 
 
                 let bufferedImage: BufferedImage = this.screenScavangerRobot!.getScreenAsBufferedImages()[0]!;;
 
 
-                let frame: Long = new Long(index);;
+                let frame: Long = new Long(ScreenCaptureImagesWorker.index);;
 
                 ScreenCaptureImagesWorker.index++;
 
@@ -152,7 +152,7 @@ export class ScreenCaptureImagesWorker extends BasicEventHandler implements Capt
 
                 let capturedImageEvent: CapturedImageWorkerResultsEvent = new CapturedImageWorkerResultsEvent(this, frame, bufferedImage);;
 
-                fireEvent(capturedImageEvent);
+                this.fireEvent(capturedImageEvent);
 
                 this.logUtil!.putF(CommonLabels.getInstance()!.ELAPSED + timeHelper!.getElapsedTNT(), this, this.commonStrings!.RUN);
 

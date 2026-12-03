@@ -223,23 +223,23 @@ export class BuildingLayer extends AdvancedRTSGameLayer implements RotationAnima
     }
 
 
-    private buildingLevelCost: number= 0;
+    buildingLevelCost: number= 0;
 
-    private productivity: number= 0;
+    productivity: number= 0;
 
-    private efficiency: number;
+    efficiency: number;
 
-    private efficiencyPerLevel: number;
+    efficiencyPerLevel: number;
 
-    private readonly trackingEvent: TrackingEvent;
+    readonly trackingEvent: TrackingEvent;
 
-    private readonly damageFloaters: DamageFloaters;
+    readonly damageFloaters: DamageFloaters;
 
-    private readonly damageFloatersPaintableInterface: Paintable;
+    readonly damageFloatersPaintableInterface: Paintable;
 
-    private readonly healthBar: Paintable;
+    readonly healthBar: Paintable;
 
-    private readonly pathsHashtable: ABHashtable<any, any>;
+    readonly pathsHashtable: ABHashtable<any, any>;
 
     public constructor(remoteInfo: RemoteInfo, buildingPropertiesFactory: BuildingPropertiesFactory, advancedRTSProperties: AdvancedRTSProperties, groupInterface: Group[], rootName: string, name: string, healthInterface: Health, rtsFormInput: RTSFormInput, animationInterfaceFactoryInterface: AnimationInterfaceFactoryInterface, emptyAnimationInterfaceFactoryInterface: AnimationInterfaceFactoryInterface, baseAnimationInterfaceFactoryInterface: AnimationInterfaceFactoryInterface, buildAnimationInterfaceFactoryInterface: AnimationInterfaceFactoryInterface, verticleBuildAnimationInterfaceFactoryInterface: AnimationInterfaceFactoryInterface, proceduralAnimationInterfaceFactoryInterface: ProceduralAnimationInterfaceFactoryInterface, rectangle: Rectangle, x: number, y: number){
         super(remoteInfo, NullPathFindingLayer.NULL_PATH_FINDING_LAYER, advancedRTSProperties, groupInterface, rootName, name, healthInterface, rtsFormInput, animationInterfaceFactoryInterface, emptyAnimationInterfaceFactoryInterface, baseAnimationInterfaceFactoryInterface, buildAnimationInterfaceFactoryInterface, verticleBuildAnimationInterfaceFactoryInterface, proceduralAnimationInterfaceFactoryInterface, rectangle, x, y, new TileLayerPositionIntoViewPosition());
@@ -280,7 +280,7 @@ export class BuildingLayer extends AdvancedRTSGameLayer implements RotationAnima
 
     initVisibility(rtsPlayerLayerInterface: RTSPlayerLayerInterface){
 
-        let advancedRTSPlayerLayerInterface: AdvancedRTSPlayerLayerInterface = rtsPlayerLayerInterface as AdvancedRTSPlayerLayerInterface;;
+        let advancedRTSPlayerLayerInterface: AdvancedRTSPlayerLayerInterface = rtsPlayerLayerInterface as unknown as AdvancedRTSPlayerLayerInterface;;
 
 
         if(advancedRTSPlayerLayerInterface!.isLocalPlayer()) {
@@ -315,7 +315,7 @@ export class BuildingLayer extends AdvancedRTSGameLayer implements RotationAnima
     public onMovement(trackingEvent: TrackingEvent){
 
         try { 
-            let layerInterface: AdvancedRTSGameLayer = trackingEvent!.getLayerInterface() as AdvancedRTSGameLayer;;
+            let layerInterface: AdvancedRTSGameLayer = trackingEvent!.getLayerInterface() as unknown as AdvancedRTSGameLayer;;
 
 
             if(layerInterface!.getGroupInterface()[0] != this.getGroupInterface()[0]) {
@@ -569,7 +569,7 @@ export class BuildingLayer extends AdvancedRTSGameLayer implements RotationAnima
             let index2: number = occupyList!.size() - 1;index2 >= 0; index2--) {
             pathsList= new BasicArrayListD();
 
-            occupyGeographicMapCellPosition= occupyList!.get(index2) as GeographicMapCellPosition;
+            occupyGeographicMapCellPosition= occupyList!.get(index2) as unknown as GeographicMapCellPosition;
 
 
 
@@ -577,7 +577,7 @@ export class BuildingLayer extends AdvancedRTSGameLayer implements RotationAnima
 
             for (
                 let index: number = surroundList!.size() - 1;index >= 0; index--) {
-                surroundGeographicMapCellPosition= surroundList!.get(index) as GeographicMapCellPosition;
+                surroundGeographicMapCellPosition= surroundList!.get(index) as unknown as GeographicMapCellPosition;
 
 
                 if(geographicMapDirectionUtil!.getEightDirectionFromCellPositionToAdjacentCellPosition(surroundGeographicMapCellPosition, occupyGeographicMapCellPosition) != NO_DIRECTION) {
@@ -601,7 +601,7 @@ export class BuildingLayer extends AdvancedRTSGameLayer implements RotationAnima
 
     public getMoveOutOfBuildAreaPath(geographicMapCellPosition: GeographicMapCellPosition): BasicArrayList{
 
-        let pathsList: BasicArrayList = this.pathsHashtable!.get(geographicMapCellPosition) as BasicArrayList;;
+        let pathsList: BasicArrayList = this.pathsHashtable!.get(geographicMapCellPosition) as unknown as BasicArrayList;;
 
 
 

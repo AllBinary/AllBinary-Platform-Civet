@@ -118,11 +118,11 @@ export class GenericProfiles
 
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
 
-    private hashMap: HashMap<any, any>;
+    hashMap: HashMap<any, any>;
 
-    private profilesDefaultListModelHelper: DefaultListModelHelper;
+    profilesDefaultListModelHelper: DefaultListModelHelper;
 
-    private readonly fileName: string;
+    readonly fileName: string;
 
     public constructor(fileName: string){
 
@@ -238,7 +238,7 @@ export class GenericProfiles
 
     public get(name: string): GenericProfile{
 
-        let genericProfile: GenericProfile = this.hashMap!.get(name) as GenericProfile;;
+        let genericProfile: GenericProfile = this.hashMap!.get(name) as unknown as GenericProfile;;
 
 
         if(genericProfile == 
@@ -311,7 +311,7 @@ export class GenericProfiles
         for (
             let index: number = 0;index < size; index++) {
 
-            let genericProfile: GenericProfile = this.hashMap!.get(nameArray[index]! as string) as GenericProfile;;
+            let genericProfile: GenericProfile = this.hashMap!.get(nameArray[index]! as string) as unknown as GenericProfile;;
 
             node.appendChild(genericProfile!.toXmlNode(document));
 

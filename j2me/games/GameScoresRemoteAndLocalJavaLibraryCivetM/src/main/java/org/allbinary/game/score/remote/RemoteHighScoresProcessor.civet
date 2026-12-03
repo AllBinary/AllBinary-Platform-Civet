@@ -99,7 +99,7 @@ export class RemoteHighScoresProcessor
 
     readonly commonStrings: CommonStrings = CommonStrings.getInstance()!;
 
-    private readonly noCrypt: NoCrypt = new NoCrypt();
+    readonly noCrypt: NoCrypt = new NoCrypt();
 
     public constructor(){
 
@@ -135,7 +135,7 @@ export class RemoteHighScoresProcessor
 
         if(XmlRpcAbeClient.isOnline) {
 
-            let resultHashtable: ABHashtable<any, any> = new XmlRpcRemoteHighScoresClient(abeClientInformation, "highscoresservicessl.php", "HighScoresService.process").get(hashtable, this.noCrypt) as ABHashtable<any, any>;;
+            let resultHashtable: ABHashtable<any, any> = new XmlRpcRemoteHighScoresClient(abeClientInformation, "highscoresservicessl.php", "HighScoresService.process").get(hashtable, this.noCrypt) as unknown as ABHashtable<any, any>;;
 
             remoteHighScores!.update(resultHashtable);
 

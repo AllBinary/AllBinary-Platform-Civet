@@ -96,18 +96,40 @@ import { NodeList } from '../../../../../../../../../../org/w3c/dom/NodeList.js'
 export class GenericProfileActionScript extends DefaultMutableTreeNode implements ProfileActionScriptNodeInterface {
 
 
-    private static readonly NAME: string = "Root";
+    static readonly NAME: string = "Root";
 
-    readonly logUtil: LogUtil = LogUtil.getInstance()!;
+    logUtil: LogUtil = LogUtil.getInstance()!;
 
-    private readonly commonStrings: CommonStrings = CommonStrings.getInstance()!;
+    commonStrings: CommonStrings = CommonStrings.getInstance()!;
 
-    private genericProfileActionJPanel: GenericProfileActionJPanel;
+    genericProfileActionJPanel: GenericProfileActionJPanel;
 
-    private profileActionConditionInterfaceVector: BasicArrayList;
+    profileActionConditionInterfaceVector: BasicArrayList;
 
-    public constructor(genericProfileActionJPanel: GenericProfileActionJPanel, node: Node){
-        super(NAME);
+    public constructor(...args: any[]) {
+        super(...((function superArguments$(args: any[]): any[] {
+                        if(args.length === 2) {
+                            const genericProfileActionJPanel = args[0];
+                            const node = args[1];
+                            return Array.of<any>(GenericProfileActionScript.NAME);
+                        }
+                        else if(args.length === 1) {
+                            const genericProfileActionJPanel = args[0];
+                            return [];
+                        }
+
+                        return [];
+                })(args) as any[]));
+        if(args.length === 2) {
+            this.constructor$GenericProfileActionScript$0(args[0], args[1]);
+        }
+        else if(args.length === 1) {
+            this.constructor$GenericProfileActionScript$1(args[0]);
+        }
+
+    }
+
+    private constructor$GenericProfileActionScript$0(genericProfileActionJPanel: GenericProfileActionJPanel, node: Node): void {
 
 
         //For kotlin this is before the body of the constructor.
@@ -156,18 +178,16 @@ export class GenericProfileActionScript extends DefaultMutableTreeNode implement
 
         }
 
+
     }
 
-
-    public constructor(genericProfileActionJPanel: GenericProfileActionJPanel){
-
-        super();
+    private constructor$GenericProfileActionScript$1(genericProfileActionJPanel: GenericProfileActionJPanel): void {
         this.genericProfileActionJPanel= genericProfileActionJPanel;
 
         this.setProfileActionConditionInterfaceVector(new BasicArrayListD());
 
-    }
 
+    }
 
     public addCondition(profileActionScriptNodeInterface: ProfileActionScriptNodeInterface){
         this.logUtil!.putF(this.commonStrings!.START, this, "addCondition");
@@ -239,7 +259,7 @@ export class GenericProfileActionScript extends DefaultMutableTreeNode implement
         for (
             let index: number = 0;index < size; index++) {
 
-            let profileActionConditionInterface: ProfileActionScriptConditionInterface = vector.get(index) as ProfileActionScriptConditionInterface;;
+            let profileActionConditionInterface: ProfileActionScriptConditionInterface = vector.get(index) as unknown as ProfileActionScriptConditionInterface;;
 
             node.appendChild(profileActionConditionInterface!.toXmlNode(document));
 

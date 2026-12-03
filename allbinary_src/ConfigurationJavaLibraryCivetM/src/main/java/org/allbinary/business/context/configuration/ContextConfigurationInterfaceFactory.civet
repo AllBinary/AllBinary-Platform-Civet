@@ -72,7 +72,7 @@ export class ContextConfigurationInterfaceFactory
     extends Object {
 
 
-    private static readonly instance: ContextConfigurationInterfaceFactory = new ContextConfigurationInterfaceFactory();
+    static readonly instance: ContextConfigurationInterfaceFactory = new ContextConfigurationInterfaceFactory();
     static getInstance(...args: any[]): any {
 
 
@@ -117,7 +117,7 @@ export class ContextConfigurationInterfaceFactory
 
 
         //if statement needs to be on the same line and ternary does not work the same way.
-        return new ContextConfigurationView(contextConfigurationNode).getContextConfigurationInterface() as ContextConfigurationInterface;
+        return new ContextConfigurationView(contextConfigurationNode).getContextConfigurationInterface() as unknown as ContextConfigurationInterface;
 
     }
 

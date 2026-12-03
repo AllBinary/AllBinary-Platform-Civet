@@ -57,7 +57,7 @@ import { PreGameLockablePaintable } from './PreGameLockablePaintable.js';
 export class PreGameLockableFormPaintableFactory extends ItemPaintableFactory {
 
 
-    private readonly lockedIndex: number;
+    readonly lockedIndex: number;
 
     public constructor(lockedIndex: number){
 
@@ -74,7 +74,7 @@ export class PreGameLockableFormPaintableFactory extends ItemPaintableFactory {
 
 
         //if statement needs to be on the same line and ternary does not work the same way.
-        return new PreGameLockablePaintable(paintableForm as ScrollCurrentSelectionForm, this.lockedIndex);
+        return new PreGameLockablePaintable(paintableForm as unknown as ScrollCurrentSelectionForm, this.lockedIndex);
 
     }
 

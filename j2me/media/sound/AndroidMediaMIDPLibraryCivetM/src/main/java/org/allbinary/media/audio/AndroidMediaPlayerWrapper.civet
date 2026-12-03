@@ -31,6 +31,7 @@ import { Player, PlayerI } from '../../../../javax/microedition/media/Player.js'
 
 import { PlayerListenerI } from '../../../../javax/microedition/media/PlayerListener.js';
 const PlayerListener = PlayerListenerI;
+type PlayerListener = import('../../../../javax/microedition/media/PlayerListener.js').PlayerListener;
 //not GWT import const PlayerListener
 
 import { MediaPlayer } from '../../../../android/media/MediaPlayer.js';
@@ -112,7 +113,7 @@ export class AndroidMediaPlayerWrapper extends BasicPlayer {
 
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
 
-    private mediaPlayer: MediaPlayer = NullAndroidCanvas.NULL_MEDIA_PLAYER;
+    mediaPlayer: MediaPlayer = NullAndroidCanvas.NULL_MEDIA_PLAYER;
 
     public constructor(resource: string){
 
@@ -322,7 +323,7 @@ export class AndroidMediaPlayerWrapper extends BasicPlayer {
         for (
             let index: number = 0;index < size; index++) {
 
-            let listener: PlayerListener = this.listenersList!.objectArray[index]! as PlayerListener;;
+            let listener: PlayerListener = this.listenersList!.objectArray[index]! as unknown as PlayerListener;;
 
             listener.playerUpdate(this, event, NullUtil.getInstance()!.NULL_OBJECT);
 

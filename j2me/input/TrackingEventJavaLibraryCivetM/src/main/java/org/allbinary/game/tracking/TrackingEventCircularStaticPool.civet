@@ -56,7 +56,7 @@ export class TrackingEventCircularStaticPool
     extends Object {
 
 
-    private static instance: TrackingEventCircularStaticPool = new TrackingEventCircularStaticPool();
+    static instance: TrackingEventCircularStaticPool = new TrackingEventCircularStaticPool();
 
     public static getInstance(): TrackingEventCircularStaticPool{
 
@@ -68,7 +68,7 @@ export class TrackingEventCircularStaticPool
     }
 
 
-    private EVENT_POOL: AllBinaryEventCircularPool = new AllBinaryEventCircularPool(20);
+    EVENT_POOL: AllBinaryEventCircularPool = new AllBinaryEventCircularPool(20);
 
     public init(){
         this.EVENT_POOL.initAllBinaryEventCircularPool(new TrackingEventFactory());
@@ -81,7 +81,7 @@ export class TrackingEventCircularStaticPool
 
     public getNextInstance(layerInterface: AllBinaryLayer): TrackingEvent{
 
-        let trackingEvent: TrackingEvent = this.EVENT_POOL.getNextInstance() as TrackingEvent;;
+        let trackingEvent: TrackingEvent = this.EVENT_POOL.getNextInstance() as unknown as TrackingEvent;;
 
         trackingEvent!.setLayerInterfaceForCircularStaticPool(layerInterface);
 

@@ -62,7 +62,7 @@ export class GameConfigurationSingleton
     extends Object {
 
 
-    private static SINGLETON: GameConfigurationSingleton = new GameConfigurationSingleton();
+    static SINGLETON: GameConfigurationSingleton = new GameConfigurationSingleton();
 
     public static getInstance(): GameConfigurationSingleton{
 
@@ -74,9 +74,9 @@ export class GameConfigurationSingleton
     }
 
 
-    private list: BasicArrayList;
+    list: BasicArrayList;
 
-    private hashtable: ABHashtable<any, any>;
+    hashtable: ABHashtable<any, any>;
 
     private constructor(){
 
@@ -93,7 +93,7 @@ export class GameConfigurationSingleton
 
 
         //if statement needs to be on the same line and ternary does not work the same way.
-        return this.hashtable.get(name) as GameConfiguration;
+        return this.hashtable.get(name) as unknown as GameConfiguration;
 
     }
 

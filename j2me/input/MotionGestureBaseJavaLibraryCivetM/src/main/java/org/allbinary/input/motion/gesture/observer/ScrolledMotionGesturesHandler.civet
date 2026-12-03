@@ -56,7 +56,7 @@ import { MotionGestureEvent } from './MotionGestureEvent.js';
 export class ScrolledMotionGesturesHandler extends BasicEventHandler {
 
 
-    private static readonly SINGLETON: ScrolledMotionGesturesHandler = new ScrolledMotionGesturesHandler();
+    static readonly SINGLETON: ScrolledMotionGesturesHandler = new ScrolledMotionGesturesHandler();
 
     public static getInstance(): ScrolledMotionGesturesHandler{
 
@@ -68,7 +68,7 @@ export class ScrolledMotionGesturesHandler extends BasicEventHandler {
     }
 
 
-    protected constructor(){
+    public constructor(){
 
         super();
     }
@@ -78,9 +78,9 @@ export class ScrolledMotionGesturesHandler extends BasicEventHandler {
 
     process(eventObject: AllBinaryEventObject, eventListenerInterface: EventListenerInterface){
 
-        let baseMotionGestureEventListener: BaseMotionGestureEventListener = eventListenerInterface as BaseMotionGestureEventListener;;
+        let baseMotionGestureEventListener: BaseMotionGestureEventListener = eventListenerInterface as unknown as BaseMotionGestureEventListener;;
 
-        baseMotionGestureEventListener!.onScrolledMotionGestureEvent(eventObject as MotionGestureEvent);
+        baseMotionGestureEventListener!.onScrolledMotionGestureEvent(eventObject as unknown as MotionGestureEvent);
 
     }
 

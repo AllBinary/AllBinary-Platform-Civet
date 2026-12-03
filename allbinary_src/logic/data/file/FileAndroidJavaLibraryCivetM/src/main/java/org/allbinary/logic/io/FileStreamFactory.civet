@@ -61,7 +61,7 @@ export class FileStreamFactory
     extends Object {
 
 
-    private static SINGLETON: any = NullUtil.getInstance()!.NULL_OBJECT;
+    static SINGLETON: any = NullUtil.getInstance()!.NULL_OBJECT;
 
     public static getInstance(): FileStreamFactory{
 
@@ -75,12 +75,12 @@ export class FileStreamFactory
 
 
         //if statement needs to be on the same line and ternary does not work the same way.
-        return FileStreamFactory.SINGLETON as FileStreamFactory;
+        return FileStreamFactory.SINGLETON as unknown as FileStreamFactory;
 
     }
 
 
-    private context: any;
+    context: any;
 
     private constructor(context: Context){
 
@@ -132,7 +132,7 @@ export class FileStreamFactory
 
 
         //if statement needs to be on the same line and ternary does not work the same way.
-        return this.context as Context;
+        return this.context as unknown as Context;
 
     }
 

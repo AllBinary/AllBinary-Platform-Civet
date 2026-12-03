@@ -65,7 +65,7 @@ export class GraphicsAnalysisUtil
     extends Object {
 
 
-    private static readonly MAX: number = 122;
+    static readonly MAX: number = 122;
 
     //@Throws(Exception.constructor)
 
@@ -83,7 +83,7 @@ export class GraphicsAnalysisUtil
             let automaticCacheInterface: AutomaticCacheInterface = ColorCacheFactory.getInstance()!;;
 
 
-            let colorCacheable: ColorCacheable = automaticCacheInterface!.get(colorInteger) as ColorCacheable;;
+            let colorCacheable: ColorCacheable = automaticCacheInterface!.get(colorInteger) as unknown as ColorCacheable;;
 
 
             let color: Color = colorCacheable!.getColor()!;;

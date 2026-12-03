@@ -58,9 +58,9 @@ export class PaymentProcessHelperFactory
     implements TagHelperFactoryInterface {
 
 
-    private static readonly CLASSNAME: string = "admin.taghelpers.PaymentProcessHelper";
+    static readonly CLASSNAME: string = "admin.taghelpers.PaymentProcessHelper";
 
-    private static readonly FACTORYNAME: string = "PaymentProcessFactory";
+    static readonly FACTORYNAME: string = "PaymentProcessFactory";
 
     public constructor(){
 
@@ -75,7 +75,7 @@ export class PaymentProcessHelperFactory
 
 
         //if statement needs to be on the same line and ternary does not work the same way.
-        return HelperFactory.getInstance(FACTORYNAME, CLASSNAME, hashMap, pageContext);;
+        return HelperFactory.getInstance(PaymentProcessHelperFactory.FACTORYNAME, PaymentProcessHelperFactory.CLASSNAME, hashMap, pageContext);;
 
     }
 

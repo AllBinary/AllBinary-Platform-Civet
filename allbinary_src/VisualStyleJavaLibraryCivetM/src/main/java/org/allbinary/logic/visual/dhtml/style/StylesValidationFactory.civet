@@ -99,7 +99,7 @@ export class StylesValidationFactory
     extends Object {
 
 
-    private static readonly instance: StylesValidationFactory = new StylesValidationFactory();
+    static readonly instance: StylesValidationFactory = new StylesValidationFactory();
     static getInstance(...args: any[]): any {
 
 
@@ -123,7 +123,7 @@ export class StylesValidationFactory
 
     public static getInstance$overload3(hashMap: HashMap<any, any>): BasicArrayList{
 
-        let stylesDocument: Document = hashMap!.get(NameSpaceRequestParamData.DOCUMENT) as Document;;
+        let stylesDocument: Document = hashMap!.get(NameSpaceRequestParamData.DOCUMENT) as unknown as Document;;
 
 
 
@@ -197,7 +197,7 @@ export class StylesValidationFactory
             for (
                 let styleNodesIndex: number = 0;styleNodesIndex < styleNodeList!.size(); styleNodesIndex++) {
 
-                let styleNode: Node = styleNodeList!.get(styleNodesIndex) as Node;;
+                let styleNode: Node = styleNodeList!.get(styleNodesIndex) as unknown as Node;;
 
 
                 let cssElementStyleNodeList: BasicArrayList = DomSearchHelper.getAllNodes(CssElementData.getInstance()!.NAME, styleNode!.getChildNodes())!;;

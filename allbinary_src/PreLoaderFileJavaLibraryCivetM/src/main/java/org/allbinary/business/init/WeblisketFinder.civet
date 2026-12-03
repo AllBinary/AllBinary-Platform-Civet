@@ -80,7 +80,7 @@ export class WeblisketFinder
     extends Object {
 
 
-    private static readonly instance: WeblisketFinder = new WeblisketFinder();
+    static readonly instance: WeblisketFinder = new WeblisketFinder();
 
     public static getInstance(): WeblisketFinder{
 
@@ -92,7 +92,7 @@ export class WeblisketFinder
     }
 
 
-    private static readonly KEY: string = "installerdata.dat";
+    static readonly KEY: string = "installerdata.dat";
 
     //@Throws(Exception.constructor)
 
@@ -110,9 +110,9 @@ export class WeblisketFinder
 
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
 
-    private readonly commonStrings: CommonStrings = CommonStrings.getInstance()!;
+    readonly commonStrings: CommonStrings = CommonStrings.getInstance()!;
 
-    private readonly subDirectory: SubDirectory = SubDirectory.getInstance()!;
+    readonly subDirectory: SubDirectory = SubDirectory.getInstance()!;
 
     private constructor(){
 
@@ -164,7 +164,7 @@ export class WeblisketFinder
             let filePath: string = file.getPath()!;;
 
 
-            let end: number = filePath!.indexOf(KEY)!;;
+            let end: number = filePath!.indexOf(WeblisketFinder.KEY)!;;
 
 
             if(end < 0) {

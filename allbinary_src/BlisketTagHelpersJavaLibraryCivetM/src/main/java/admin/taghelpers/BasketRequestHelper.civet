@@ -95,21 +95,21 @@ export class BasketRequestHelper extends TagHelper {
 
     readonly basicItemData: BasicItemData = BasicItemData.getInstance()!;
 
-    private readonly weblisketSession: WeblisketSession;
+    readonly weblisketSession: WeblisketSession;
 
-    private readonly storeFrontInterface: StoreFrontInterface;
+    readonly storeFrontInterface: StoreFrontInterface;
 
-    private readonly propertiesHashMap: HashMap<any, any>;
+    readonly propertiesHashMap: HashMap<any, any>;
 
-    private readonly pageContext: PageContext;
+    readonly pageContext: PageContext;
 
-    private readonly request: HttpServletRequest;
+    readonly request: HttpServletRequest;
 
-    private id: string;
+    id: string;
 
-    private num: string;
+    num: string;
 
-    private readonly MAX: number = 200;
+    readonly MAX: number = 200;
 
     public constructor(propertiesHashMap: HashMap<any, any>, pageContext: PageContext){
 
@@ -118,7 +118,7 @@ export class BasketRequestHelper extends TagHelper {
 
         this.pageContext= pageContext;
 
-        this.request= pageContext!.getRequest() as HttpServletRequest;
+        this.request= pageContext!.getRequest() as unknown as HttpServletRequest;
 
 
         let storeName: string = propertiesHashMap!.get(StoreFrontData.getInstance()!.NAME) as string;;

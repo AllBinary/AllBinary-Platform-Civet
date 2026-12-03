@@ -76,7 +76,7 @@ export class ImageModifierUtil
     extends Object {
 
 
-    private static readonly instance: ImageModifierUtil = new ImageModifierUtil();
+    static readonly instance: ImageModifierUtil = new ImageModifierUtil();
 
     public static getInstanceOrCreate(): ImageModifierUtil{
 
@@ -88,13 +88,13 @@ export class ImageModifierUtil
     }
 
 
-    private readonly imageUtil: ImageUtil = ImageUtil.getInstance()!;
+    readonly imageUtil: ImageUtil = ImageUtil.getInstance()!;
 
     public setBasicColorP(basicColor: BasicColor){
     }
 
 
-    private readonly colorArray: number[] = new Array(1).fill(0);
+    readonly colorArray: number[] = new Array(1).fill(0);
 
     public setColor(unusedOriginalImage: Image, image: Image, imageIndex: number, basicColor: BasicColor){
 

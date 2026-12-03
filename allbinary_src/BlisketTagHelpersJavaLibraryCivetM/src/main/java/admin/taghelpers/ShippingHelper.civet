@@ -84,24 +84,24 @@ export class ShippingHelper extends TagHelper {
 
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
 
-    private weblisketSession: WeblisketSession;
+    weblisketSession: WeblisketSession;
 
-    private storeFrontInterface: StoreFrontInterface;
+    storeFrontInterface: StoreFrontInterface;
 
-    private propertiesHashMap: HashMap<any, any>;
+    propertiesHashMap: HashMap<any, any>;
 
-    private pageContext: PageContext;
+    pageContext: PageContext;
 
-    private request: HttpServletRequest;
+    request: HttpServletRequest;
 
-    private shippingType: string;
+    shippingType: string;
 
     public constructor(hashMap: HashMap<any, any>, pageContext: PageContext){
 
         super();
         this.pageContext= pageContext;
 
-        this.request= pageContext!.getRequest() as HttpServletRequest;
+        this.request= pageContext!.getRequest() as unknown as HttpServletRequest;
 
 
         let storeName: string = hashMap!.get(StoreFrontData.getInstance()!.NAME) as string;;

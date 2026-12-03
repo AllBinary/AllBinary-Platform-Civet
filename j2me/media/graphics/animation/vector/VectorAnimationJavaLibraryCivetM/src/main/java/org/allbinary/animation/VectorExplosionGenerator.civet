@@ -74,7 +74,7 @@ export class VectorExplosionGenerator
     extends Object {
 
 
-    private static readonly instance: VectorExplosionGenerator = new VectorExplosionGenerator();
+    static readonly instance: VectorExplosionGenerator = new VectorExplosionGenerator();
     static getInstance(...args: any[]): any {
 
 
@@ -96,7 +96,7 @@ export class VectorExplosionGenerator
 
     public readonly ROTATION: VectorExplosionType = new VectorExplosionType();
 
-    private readonly vectorAnimationUtil: VectorAnimationUtil = VectorAnimationUtil.getInstance()!;
+    readonly vectorAnimationUtil: VectorAnimationUtil = VectorAnimationUtil.getInstance()!;
 
     private constructor(){
 
@@ -122,7 +122,7 @@ export class VectorExplosionGenerator
 
         for (
             let index: number = 0;index < size; index++) {
-            point= list.objectArray[index]! as GPoint;
+            point= list.objectArray[index]! as unknown as GPoint;
 
             points[index]![0]= point.getX();
 
@@ -152,7 +152,7 @@ export class VectorExplosionGenerator
         let pointsBasicArrayList: BasicArrayList = this.getInstanceStartFrame(points, howMuch, type, true)!;;
 
 
-        let tempBasicArrayList: BasicArrayList = pointsBasicArrayList!.objectArray[0]! as BasicArrayList;;
+        let tempBasicArrayList: BasicArrayList = pointsBasicArrayList!.objectArray[0]! as unknown as BasicArrayList;;
 
 
         let newPoints: number[][][] = this.vectorAnimationUtil!.toAnimationArrayFromListOfPointListWithPointsPerFrame(pointsBasicArrayList, tempBasicArrayList!.size())!;;
@@ -186,7 +186,7 @@ export class VectorExplosionGenerator
 
 
             while(frameIndex < howMuch) {
-                tempBasicArrayList= pointsBasicArrayList!.objectArray[frameIndex]! as BasicArrayList;
+                tempBasicArrayList= pointsBasicArrayList!.objectArray[frameIndex]! as unknown as BasicArrayList;
 
                 pointBasicArrayList= this.createListFromPoints(tempBasicArrayList, points, howMuch, type);
 
@@ -226,7 +226,7 @@ export class VectorExplosionGenerator
     }
 
 
-    private readonly randomRotationFactory: RandomRotationFactory = RandomRotationFactory.getInstance()!;
+    readonly randomRotationFactory: RandomRotationFactory = RandomRotationFactory.getInstance()!;
 
     //@Throws(Exception.constructor)
 

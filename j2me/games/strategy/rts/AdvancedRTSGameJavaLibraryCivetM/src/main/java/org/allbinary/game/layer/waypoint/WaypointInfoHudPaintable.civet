@@ -62,11 +62,11 @@ import { KeyValueDrawString } from '../../../../../org/allbinary/graphics/draw/K
 export class WaypointInfoHudPaintable extends SelectionHudPaintable {
 
 
-    private readonly keyvalueDrawString: KeyValueDrawString;
+    readonly keyvalueDrawString: KeyValueDrawString;
 
     rtsLayerP: PathFindingLayerInterface = NullPathFindingLayer.NULL_PATH_FINDING_LAYER;
 
-    private textLine2Y: number= 0;
+    textLine2Y: number= 0;
 
     public constructor(){
 
@@ -89,7 +89,7 @@ export class WaypointInfoHudPaintable extends SelectionHudPaintable {
 
     public updateSelectionInfo(){
 
-        let rtsLayer: RTSLayer = this.rtsLayerP as RTSLayer;;
+        let rtsLayer: RTSLayer = this.rtsLayerP as unknown as RTSLayer;;
 
         this.setName(rtsLayer!.getName());
 

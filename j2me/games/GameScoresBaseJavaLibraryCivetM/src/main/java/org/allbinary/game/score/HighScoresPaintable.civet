@@ -90,17 +90,17 @@ import { HighScore } from './HighScore.js';
 export class HighScoresPaintable extends Paintable implements ColorChangeListener, UpdateMyFontInterface {
 
 
-    private readonly displayInfoSingleton: DisplayInfoSingleton = DisplayInfoSingleton.getInstance()!;
+    readonly displayInfoSingleton: DisplayInfoSingleton = DisplayInfoSingleton.getInstance()!;
 
-    private myFontProcessor: MyFontProcessor = new UpdateMyFontProcessor(this);
+    myFontProcessor: MyFontProcessor = new UpdateMyFontProcessor(this);
 
-    private basicColor: BasicColor = BasicColorFactory.getInstance()!.WHITE;
+    basicColor: BasicColor = BasicColorFactory.getInstance()!.WHITE;
 
-    private highScores: HighScores = NullHighScoresSingletonFactory.getInstance()!;
+    highScores: HighScores = NullHighScoresSingletonFactory.getInstance()!;
 
-    private anchor: number = Anchor.TOP_LEFT;
+    anchor: number = Anchor.TOP_LEFT;
 
-    private charHeight: number= 0;
+    charHeight: number= 0;
 
     public constructor(){
 
@@ -121,7 +121,7 @@ export class HighScoresPaintable extends Paintable implements ColorChangeListene
 
     public onEvent(eventObject: AllBinaryEventObject){
 
-        let colorChangeEvent: ColorChangeEvent = eventObject as ColorChangeEvent;;
+        let colorChangeEvent: ColorChangeEvent = eventObject as unknown as ColorChangeEvent;;
 
         this.basicColor= colorChangeEvent!.getBasicColorP();
 
@@ -180,7 +180,7 @@ export class HighScoresPaintable extends Paintable implements ColorChangeListene
 
 
         while(vectorIndex < size && charHeight * index < height - (charHeight * 2)) {
-            highScore= list.objectArray[vectorIndex]! as HighScore;
+            highScore= list.objectArray[vectorIndex]! as unknown as HighScore;
 
 
             let nextScoreWidth: number = graphics.getFont()!.stringWidth(highScore!.getScoreString())!;;
@@ -200,7 +200,7 @@ export class HighScoresPaintable extends Paintable implements ColorChangeListene
 
 
         while(vectorIndex < size && charHeight * index < height - (charHeight * 2)) {
-            highScore= list.objectArray[vectorIndex]! as HighScore;
+            highScore= list.objectArray[vectorIndex]! as unknown as HighScore;
 
             graphics.drawString(highScore!.getName(), 10, charHeight * index, this.anchor);
 

@@ -62,7 +62,7 @@ export class LastKeyAIVisitor extends Visitor {
 
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
 
-    private readonly TRUE: Boolean = BooleanFactory.getInstance()!.TRUE;
+    readonly TRUE: Boolean = BooleanFactory.getInstance()!.TRUE;
 
     public constructor(){
 
@@ -73,7 +73,7 @@ export class LastKeyAIVisitor extends Visitor {
     public visit(anyType: any): any{
 
         try { 
-            let basicAI: BasicAI = anyType as BasicAI;;
+            let basicAI: BasicAI = anyType as unknown as BasicAI;;
 
 
             let key: number = basicAI!.getLastKey()!;;

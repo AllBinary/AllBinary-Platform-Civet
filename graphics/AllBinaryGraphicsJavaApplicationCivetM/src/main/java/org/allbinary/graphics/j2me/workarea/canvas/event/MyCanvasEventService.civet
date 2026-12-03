@@ -60,7 +60,7 @@ export class MyCanvasEventService
     extends Object {
 
 
-    private static listenerList: EventListenerList = new EventListenerList();
+    static listenerList: EventListenerList = new EventListenerList();
 
     public static DELETE: string = "delete";
 
@@ -78,14 +78,14 @@ export class MyCanvasEventService
     //@Synchronized //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
 
     public static addListener(listener: MyCanvasEventListener){
-        MyCanvasEventService.listenerList!.add(listener.constructor as Class<any><any> as Class<EventListener><any>, listener as EventListener);
+        MyCanvasEventService.listenerList!.add(listener.constructor as unknown as Class<any><any> as unknown as Class<EventListener><any>, listener as unknown as EventListener);
 
     }
 
     //@Synchronized //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
 
     public static removeListener(listener: MyCanvasEventListener){
-        MyCanvasEventService.listenerList!.remove(listener.constructor as Class<any><any> as Class<EventListener><any>, listener as EventListener);
+        MyCanvasEventService.listenerList!.remove(listener.constructor as unknown as Class<any><any> as unknown as Class<EventListener><any>, listener as unknown as EventListener);
 
     }
 
@@ -95,7 +95,7 @@ export class MyCanvasEventService
 
     public static fire(evt: MyCanvasEvent){
 
-        let listeners: any[] = listenerList!.getListenerList()!;;
+        let listeners: any[] = MyCanvasEventService.listenerList!.getListenerList()!;;
 
 
 
@@ -107,43 +107,43 @@ export class MyCanvasEventService
             if(listeners[i] == listeners[i + 1]!.constructor) {
 
                 if(evt.getCommand()!.compareTo(MyCanvasEventService.DELETE) == 0) {
-                    (listeners[i + 1]! as MyCanvasEventListener).delete(evt);
+                    (listeners[i + 1]! as unknown as MyCanvasEventListener).delete(evt);
 
 
                 }
 
                 else  if(evt.getCommand()!.compareTo(MyCanvasEventService.DUPLICATE) == 0) {
-                    (listeners[i + 1]! as MyCanvasEventListener).duplicate(evt);
+                    (listeners[i + 1]! as unknown as MyCanvasEventListener).duplicate(evt);
 
 
                 }
 
                 else  if(evt.getCommand()!.compareTo(MyCanvasEventService.SELECT) == 0) {
-                    (listeners[i + 1]! as MyCanvasEventListener).select(evt);
+                    (listeners[i + 1]! as unknown as MyCanvasEventListener).select(evt);
 
 
                 }
 
                 else  if(evt.getCommand()!.compareTo(MyCanvasEventService.ROTATE) == 0) {
-                    (listeners[i + 1]! as MyCanvasEventListener).rotate(evt);
+                    (listeners[i + 1]! as unknown as MyCanvasEventListener).rotate(evt);
 
 
                 }
 
                 else  if(evt.getCommand()!.compareTo(MyCanvasEventService.EXPLODE) == 0) {
-                    (listeners[i + 1]! as MyCanvasEventListener).explode(evt);
+                    (listeners[i + 1]! as unknown as MyCanvasEventListener).explode(evt);
 
 
                 }
 
                 else  if(evt.getCommand()!.compareTo(MyCanvasEventService.AUTOEXPLODE) == 0) {
-                    (listeners[i + 1]! as MyCanvasEventListener).autoExplode(evt);
+                    (listeners[i + 1]! as unknown as MyCanvasEventListener).autoExplode(evt);
 
 
                 }
 
                 else  if(evt.getCommand()!.compareTo(MyCanvasEventService.CENTER) == 0) {
-                    (listeners[i + 1]! as MyCanvasEventListener).center(evt);
+                    (listeners[i + 1]! as unknown as MyCanvasEventListener).center(evt);
 
 
                 }

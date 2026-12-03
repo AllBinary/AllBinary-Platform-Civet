@@ -46,7 +46,7 @@ export class BasicUserRoleFactory
     extends Object {
 
 
-    private static readonly instance: BasicUserRoleFactory = new BasicUserRoleFactory();
+    static readonly instance: BasicUserRoleFactory = new BasicUserRoleFactory();
 
     public static getInstance(): BasicUserRoleFactory{
 
@@ -58,13 +58,13 @@ export class BasicUserRoleFactory
     }
 
 
-    private readonly INACTIVITYTIMEOUT: number = 360000000;
+    readonly INACTIVITYTIMEOUT: number = 360000000;
 
-    private readonly CUSTOMERTIMEOUT: number = 360000000;
+    readonly CUSTOMERTIMEOUT: number = 360000000;
 
-    private readonly CUSTOMERMAXSESSIONTIME: number = 360000000;
+    readonly CUSTOMERMAXSESSIONTIME: number = 360000000;
 
-    private readonly MAXSESSIONTIME: number = 360000000;
+    readonly MAXSESSIONTIME: number = 360000000;
 
     public readonly INSTALLER: BasicUserRole = new BasicUserRole("Installer", 16, this.MAXSESSIONTIME, this.INACTIVITYTIMEOUT);
 

@@ -89,11 +89,11 @@ export class BaseRaceTrackGeographicMap extends BasicGeographicMap implements Ra
 
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
 
-    private raceTrackInfo: RaceTrackInfo;
+    raceTrackInfo: RaceTrackInfo;
 
-    private raceTrackData: RaceTrackData;
+    raceTrackData: RaceTrackData;
 
-    private miniGeographicMap: BasicGeographicMap;
+    miniGeographicMap: BasicGeographicMap;
 
     public constructor(raceTrackInfo: RaceTrackInfo, raceTrackData: RaceTrackData, tiledLayer: AllBinaryTiledLayer, miniGeographicMap: BasicGeographicMap, geographicMapCellPositionFactoryInterface: GeographicMapCellPositionFactoryInterface, geographicMapCellPositionBaseFactory: GeographicMapCellPositionBaseFactory, geographicMapCellTypeFactory: GeographicMapCellTypeFactory){
         super(raceTrackInfo!.getId(), raceTrackInfo!.getName(), raceTrackData!.getCellTypeIdToGeographicMapCellTypeArray(), tiledLayer, raceTrackInfo!.getForegroundBasicColor(), raceTrackInfo!.getBackgroundBasicColor(), geographicMapCellPositionFactoryInterface, geographicMapCellPositionBaseFactory, geographicMapCellTypeFactory);

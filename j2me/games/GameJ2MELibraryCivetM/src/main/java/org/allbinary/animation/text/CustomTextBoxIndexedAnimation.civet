@@ -73,13 +73,13 @@ import { TextChangeListener } from './TextChangeListener.js';
 export class CustomTextBoxIndexedAnimation extends IndexedAnimation implements RawKeyEventListener, UpdateMyFontInterface, TextInterface {
 
 
-    private readonly customTextBox: CustomTextBox;
+    readonly customTextBox: CustomTextBox;
 
-    private lastText: string = StringUtil.getInstance()!.INIT_STRING;
+    lastText: string = StringUtil.getInstance()!.INIT_STRING;
 
     hasChanged: boolean = true;
 
-    private textChangeListener: TextChangeListener = TextChangeListener.getInstance()!;
+    textChangeListener: TextChangeListener = TextChangeListener.getInstance()!;
 
     public constructor(customTextBox: CustomTextBox){
         super(AnimationBehavior.getInstance());

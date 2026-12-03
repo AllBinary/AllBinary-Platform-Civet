@@ -86,7 +86,7 @@ export class LayerInterfaceFactory
     extends Object {
 
 
-    private static readonly SINGLETON: LayerInterfaceFactory = new LayerInterfaceFactory();
+    static readonly SINGLETON: LayerInterfaceFactory = new LayerInterfaceFactory();
 
     public static getInstance(): LayerInterfaceFactory{
 
@@ -100,7 +100,7 @@ export class LayerInterfaceFactory
 
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
 
-    private list: BasicArrayList = BasicArrayListUtil.getInstance()!.getImmutableInstance()!;
+    list: BasicArrayList = BasicArrayListUtil.getInstance()!.getImmutableInstance()!;
 
     public init(){
         this.list= new BasicArrayListD();
@@ -108,7 +108,7 @@ export class LayerInterfaceFactory
     }
 
 
-    private readonly HASHTABLE_LABEL: string = "Hashtable: ";
+    readonly HASHTABLE_LABEL: string = "Hashtable: ";
 
     //@Throws(Exception.constructor)
 
@@ -119,10 +119,10 @@ export class LayerInterfaceFactory
         this.logUtil!.putF(new StringMaker().append(this.HASHTABLE_LABEL)!.append(StringUtil.getInstance()!.toString(hashtable))!.toString(), this, commonStrings!.GET_INSTANCE);
 
 
-        let typeInteger: Integer = hashtable.get(Layer.ID) as Integer;;
+        let typeInteger: Integer = hashtable.get(Layer.ID) as unknown as Integer;;
 
 
-        let layerInterfaceFactoryInterface: LayerInterfaceFactoryInterface = this.list.objectArray[typeInteger!.intValue() - 1]! as LayerInterfaceFactoryInterface;;
+        let layerInterfaceFactoryInterface: LayerInterfaceFactoryInterface = this.list.objectArray[typeInteger!.intValue() - 1]! as unknown as LayerInterfaceFactoryInterface;;
 
 
 

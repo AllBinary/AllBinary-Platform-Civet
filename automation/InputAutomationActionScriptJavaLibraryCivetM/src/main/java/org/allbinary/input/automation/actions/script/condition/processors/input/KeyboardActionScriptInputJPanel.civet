@@ -136,7 +136,7 @@ export class KeyboardActionScriptInputJPanel extends JPanel {
 
     readonly commonStrings: CommonStrings = CommonStrings.getInstance()!;
 
-    private keyActionScriptInputInterface: KeyboardActionScriptInputInterface;
+    keyActionScriptInputInterface: KeyboardActionScriptInputInterface;
 
     public constructor(keyActionScriptInputInterface: KeyboardActionScriptInputInterface){
 
@@ -245,7 +245,7 @@ export class KeyboardActionScriptInputJPanel extends JPanel {
 
 
             //if statement needs to be on the same line and ternary does not work the same way.
-            return KeySingletonFactory.getHashtable()!.get(selectedItem) as Integer;
+            return KeySingletonFactory.getHashtable()!.get(selectedItem) as unknown as Integer;
 
 
         }
@@ -351,14 +351,14 @@ export class KeyboardActionScriptInputJPanel extends JPanel {
 
         this.addKeyJLabel!.setText("Add Key:");
 
-        this.keyNameJComboBox!.addActionListener(new class extends ActionListener {
+        this.keyNameJComboBox!.addActionListener(((outer$KeyboardActionScriptInputJPanel: KeyboardActionScriptInputJPanel) => new class extends ActionListener {
 
-                public actionPerformed(evt: ActionEvent){
-                    keyNameJComboBoxActionPerformed(evt);
+                    public actionPerformed(evt: ActionEvent){
+                        outer$KeyboardActionScriptInputJPanel.keyNameJComboBoxActionPerformed(evt);
 
-                }
+                    }
 
-            }());
+                }())(this));
 
         this.timeJTextField!.setText(CommonPhoneStrings.getInstance()!.ZERO);
 
@@ -380,14 +380,14 @@ export class KeyboardActionScriptInputJPanel extends JPanel {
 
         this.pressJRadioButton!.setMargin(new Insets(0, 0, 0, 0));
 
-        this.pressJRadioButton!.addActionListener(new class extends ActionListener {
+        this.pressJRadioButton!.addActionListener(((outer$KeyboardActionScriptInputJPanel: KeyboardActionScriptInputJPanel) => new class extends ActionListener {
 
-                public actionPerformed(evt: ActionEvent){
-                    pressJRadioButtonActionPerformed(evt);
+                    public actionPerformed(evt: ActionEvent){
+                        outer$KeyboardActionScriptInputJPanel.pressJRadioButtonActionPerformed(evt);
 
-                }
+                    }
 
-            }());
+                }())(this));
 
         this.releaseJRadioButton!.setText("Release");
 
@@ -395,14 +395,14 @@ export class KeyboardActionScriptInputJPanel extends JPanel {
 
         this.releaseJRadioButton!.setMargin(new Insets(0, 0, 0, 0));
 
-        this.releaseJRadioButton!.addActionListener(new class extends ActionListener {
+        this.releaseJRadioButton!.addActionListener(((outer$KeyboardActionScriptInputJPanel: KeyboardActionScriptInputJPanel) => new class extends ActionListener {
 
-                public actionPerformed(evt: ActionEvent){
-                    releaseJRadioButtonActionPerformed(evt);
+                    public actionPerformed(evt: ActionEvent){
+                        outer$KeyboardActionScriptInputJPanel.releaseJRadioButtonActionPerformed(evt);
 
-                }
+                    }
 
-            }());
+                }())(this));
 
         this.normalJRadioButton!.setSelected(true);
 
@@ -412,14 +412,14 @@ export class KeyboardActionScriptInputJPanel extends JPanel {
 
         this.normalJRadioButton!.setMargin(new Insets(0, 0, 0, 0));
 
-        this.normalJRadioButton!.addActionListener(new class extends ActionListener {
+        this.normalJRadioButton!.addActionListener(((outer$KeyboardActionScriptInputJPanel: KeyboardActionScriptInputJPanel) => new class extends ActionListener {
 
-                public actionPerformed(evt: ActionEvent){
-                    normalJRadioButtonActionPerformed(evt);
+                    public actionPerformed(evt: ActionEvent){
+                        outer$KeyboardActionScriptInputJPanel.normalJRadioButtonActionPerformed(evt);
 
-                }
+                    }
 
-            }());
+                }())(this));
 
         this.simultaneousJRadioButton!.setSelected(true);
 
@@ -429,14 +429,14 @@ export class KeyboardActionScriptInputJPanel extends JPanel {
 
         this.simultaneousJRadioButton!.setMargin(new Insets(0, 0, 0, 0));
 
-        this.simultaneousJRadioButton!.addActionListener(new class extends ActionListener {
+        this.simultaneousJRadioButton!.addActionListener(((outer$KeyboardActionScriptInputJPanel: KeyboardActionScriptInputJPanel) => new class extends ActionListener {
 
-                public actionPerformed(evt: ActionEvent){
-                    simultaneousJRadioButtonActionPerformed(evt);
+                    public actionPerformed(evt: ActionEvent){
+                        outer$KeyboardActionScriptInputJPanel.simultaneousJRadioButtonActionPerformed(evt);
 
-                }
+                    }
 
-            }());
+                }())(this));
 
         this.sequenceJRadioButton!.setText("Sequence");
 
@@ -444,38 +444,38 @@ export class KeyboardActionScriptInputJPanel extends JPanel {
 
         this.sequenceJRadioButton!.setMargin(new Insets(0, 0, 0, 0));
 
-        this.sequenceJRadioButton!.addActionListener(new class extends ActionListener {
+        this.sequenceJRadioButton!.addActionListener(((outer$KeyboardActionScriptInputJPanel: KeyboardActionScriptInputJPanel) => new class extends ActionListener {
 
-                public actionPerformed(evt: ActionEvent){
-                    sequenceJRadioButtonActionPerformed(evt);
+                    public actionPerformed(evt: ActionEvent){
+                        outer$KeyboardActionScriptInputJPanel.sequenceJRadioButtonActionPerformed(evt);
 
-                }
+                    }
 
-            }());
+                }())(this));
 
         this.okJButton!.setText("OK");
 
         this.okJButton!.setHorizontalTextPosition(SwingConstants.CENTER);
 
-        this.okJButton!.addActionListener(new class extends ActionListener {
+        this.okJButton!.addActionListener(((outer$KeyboardActionScriptInputJPanel: KeyboardActionScriptInputJPanel) => new class extends ActionListener {
 
-                public actionPerformed(evt: ActionEvent){
-                    okJButtonActionPerformed(evt);
+                    public actionPerformed(evt: ActionEvent){
+                        outer$KeyboardActionScriptInputJPanel.okJButtonActionPerformed(evt);
 
-                }
+                    }
 
-            }());
+                }())(this));
 
         this.jPanel1!.add(this.okJButton);
 
-        this.keyIntegerJComboBox!.addActionListener(new class extends ActionListener {
+        this.keyIntegerJComboBox!.addActionListener(((outer$KeyboardActionScriptInputJPanel: KeyboardActionScriptInputJPanel) => new class extends ActionListener {
 
-                public actionPerformed(evt: ActionEvent){
-                    keyIntegerJComboBoxActionPerformed(evt);
+                    public actionPerformed(evt: ActionEvent){
+                        outer$KeyboardActionScriptInputJPanel.keyIntegerJComboBoxActionPerformed(evt);
 
-                }
+                    }
 
-            }());
+                }())(this));
 
 
         let keyActionJDialogLayout: GroupLayout = new GroupLayout(this.keyActionJDialog!.getContentPane());;
@@ -490,14 +490,14 @@ export class KeyboardActionScriptInputJPanel extends JPanel {
 
         this.keyActionJButton!.setText("Edit");
 
-        this.keyActionJButton!.addActionListener(new class extends ActionListener {
+        this.keyActionJButton!.addActionListener(((outer$KeyboardActionScriptInputJPanel: KeyboardActionScriptInputJPanel) => new class extends ActionListener {
 
-                public actionPerformed(evt: ActionEvent){
-                    keyActionJButtonActionPerformed(evt);
+                    public actionPerformed(evt: ActionEvent){
+                        outer$KeyboardActionScriptInputJPanel.keyActionJButtonActionPerformed(evt);
 
-                }
+                    }
 
-            }());
+                }())(this));
 
         this.jLabel1!.setText("Key:");
 
@@ -650,49 +650,49 @@ export class KeyboardActionScriptInputJPanel extends JPanel {
     }
 
 
-    private addKeyJLabel: JLabel;
+    addKeyJLabel: JLabel;
 
-    private delayBetweenJLabel: JLabel;
+    delayBetweenJLabel: JLabel;
 
-    private delayJTextField: JTextField;
+    delayJTextField: JTextField;
 
-    private holdTimeJLabel: JLabel;
+    holdTimeJLabel: JLabel;
 
-    private inputAutomationTypeJComboBox: JComboBox;
+    inputAutomationTypeJComboBox: JComboBox;
 
-    private inputTypeJLabel: JLabel;
+    inputTypeJLabel: JLabel;
 
-    private jLabel1: JLabel;
+    jLabel1: JLabel;
 
-    private jPanel1: JPanel;
+    jPanel1: JPanel;
 
-    private keyActionJButton: JButton;
+    keyActionJButton: JButton;
 
-    private keyActionJDialog: JDialog;
+    keyActionJDialog: JDialog;
 
-    private keyIntegerJComboBox: JComboBox;
+    keyIntegerJComboBox: JComboBox;
 
-    private keyNameJComboBox: JComboBox;
+    keyNameJComboBox: JComboBox;
 
-    private normalJRadioButton: JRadioButton;
+    normalJRadioButton: JRadioButton;
 
-    private okJButton: JButton;
+    okJButton: JButton;
 
-    private pressJRadioButton: JRadioButton;
+    pressJRadioButton: JRadioButton;
 
-    private releaseJRadioButton: JRadioButton;
+    releaseJRadioButton: JRadioButton;
 
-    private sequenceJRadioButton: JRadioButton;
+    sequenceJRadioButton: JRadioButton;
 
-    private simultaneousJRadioButton: JRadioButton;
+    simultaneousJRadioButton: JRadioButton;
 
-    private testJLabel: JLabel;
+    testJLabel: JLabel;
 
-    private textJTextField: JTextField;
+    textJTextField: JTextField;
 
-    private timeJTextField: JTextField;
+    timeJTextField: JTextField;
 
-    private titleJLabel: JLabel;
+    titleJLabel: JLabel;
 
 }
 

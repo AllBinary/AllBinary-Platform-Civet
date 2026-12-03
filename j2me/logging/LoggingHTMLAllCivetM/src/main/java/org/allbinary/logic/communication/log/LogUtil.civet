@@ -63,7 +63,7 @@ export class LogUtil /*actual*/
     extends Object {
 
 
-    private static readonly instance: LogUtil = new LogUtil();
+    static readonly instance: LogUtil = new LogUtil();
 
     /*actual*/ public static getInstance(): LogUtil{
 
@@ -75,7 +75,7 @@ export class LogUtil /*actual*/
     }
 
 
-    private readonly LOG_SUCCESS: string = "org.allbinary: ";
+    readonly LOG_SUCCESS: string = "org.allbinary: ";
 
     private constructor(){
 
@@ -83,7 +83,7 @@ export class LogUtil /*actual*/
     }
 
 
-    private readonly logFormatUtil: LogFormatUtil = LogFormatUtil.getInstance()!;
+    readonly logFormatUtil: LogFormatUtil = LogFormatUtil.getInstance()!;
 
     /*actual*/ public putL(log: Log){
 
@@ -153,7 +153,7 @@ export class LogUtil /*actual*/
         if(exception != 
             null
         ) {
-            PlayN.log()!.error(this.LOG_SUCCESS + message, exception as Throwable);
+            PlayN.log()!.error(this.LOG_SUCCESS + message, exception as unknown as Throwable);
 
 
         }

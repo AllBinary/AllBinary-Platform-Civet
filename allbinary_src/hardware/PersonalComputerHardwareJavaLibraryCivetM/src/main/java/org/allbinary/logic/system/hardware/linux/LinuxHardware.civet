@@ -145,62 +145,62 @@ export class LinuxHardware
     implements HardwareInterface {
 
 
-    private static readonly PCIFILE: string = "/proc/pci";
+    static readonly PCIFILE: string = "/proc/pci";
 
-    readonly logUtil: LogUtil = LogUtil.getInstance()!;
+    logUtil: LogUtil = LogUtil.getInstance()!;
 
-    readonly commonStrings: CommonStrings = CommonStrings.getInstance()!;
+    commonStrings: CommonStrings = CommonStrings.getInstance()!;
 
-    private componentInterfaceVector: BasicArrayList;
+    componentInterfaceVector: BasicArrayList;
 
-    private videoInterfaceVector: BasicArrayList;
+    videoInterfaceVector: BasicArrayList;
 
-    private hardDriveControllerInterfaceVector: BasicArrayList;
+    hardDriveControllerInterfaceVector: BasicArrayList;
 
-    private cpuInterfaceVector: BasicArrayList;
+    cpuInterfaceVector: BasicArrayList;
 
-    private usbInterfaceVector: BasicArrayList;
+    usbInterfaceVector: BasicArrayList;
 
-    private ethernetInterfaceVector: BasicArrayList;
+    ethernetInterfaceVector: BasicArrayList;
 
-    private multimediaInterfaceVector: BasicArrayList;
+    multimediaInterfaceVector: BasicArrayList;
 
-    private fireWireInterfaceVector: BasicArrayList;
+    fireWireInterfaceVector: BasicArrayList;
 
-    private bridgeInterfaceVector: BasicArrayList;
+    bridgeInterfaceVector: BasicArrayList;
 
-    private hardDriveInterfaceVector: BasicArrayList;
+    hardDriveInterfaceVector: BasicArrayList;
 
-    private macInterfaceVector: BasicArrayList;
+    macInterfaceVector: BasicArrayList;
 
-    private monitorInterfaceVector: BasicArrayList;
+    monitorInterfaceVector: BasicArrayList;
 
-    private NAME: string = "Linux Hardware Profile";
+    NAME: string = "Linux Hardware Profile";
 
-    private MINHARDWARE: number = 5;
+    MINHARDWARE: number = 5;
 
     public constructor(...args: any[]) {
         super();if(args.length === 1) {
 
-            this.constructor$0(args[0]);
+            this.constructor$LinuxHardware$0(args[0]);
 
         }
         else if(args.length === 0) {
 
-            this.constructor$1();
+            this.constructor$LinuxHardware$1();
 
         }
 
     }
 
-    private constructor$0(path: string): void {
+    private constructor$LinuxHardware$0(path: string): void {
         this.init(path);
 
 
     }
 
-    private constructor$1(): void {
-        this.init(PCIFILE);
+    private constructor$LinuxHardware$1(): void {
+        this.init(LinuxHardware.PCIFILE);
 
 
         if(this.componentInterfaceVector!.size() < this.MINHARDWARE) {
@@ -323,7 +323,7 @@ export class LinuxHardware
 
                 if(!fileVector!.isEmpty()) {
 
-                    let file: AbFile = fileVector!.get(0) as AbFile;;
+                    let file: AbFile = fileVector!.get(0) as unknown as AbFile;;
 
                     lineNumberReader= new LineNumberReader(new FileReader(file.getPath()));
 
@@ -461,7 +461,7 @@ export class LinuxHardware
 
 
         //if statement needs to be on the same line and ternary does not work the same way.
-        return this.multimediaInterfaceVector!.get(index) as MediaInterface;
+        return this.multimediaInterfaceVector!.get(index) as unknown as MediaInterface;
 
     }
 
@@ -471,7 +471,7 @@ export class LinuxHardware
 
 
         //if statement needs to be on the same line and ternary does not work the same way.
-        return this.bridgeInterfaceVector!.get(index) as BridgeInterface;
+        return this.bridgeInterfaceVector!.get(index) as unknown as BridgeInterface;
 
     }
 
@@ -481,7 +481,7 @@ export class LinuxHardware
 
 
         //if statement needs to be on the same line and ternary does not work the same way.
-        return this.cpuInterfaceVector!.get(index) as CpuInterface;
+        return this.cpuInterfaceVector!.get(index) as unknown as CpuInterface;
 
     }
 
@@ -491,7 +491,7 @@ export class LinuxHardware
 
 
         //if statement needs to be on the same line and ternary does not work the same way.
-        return this.ethernetInterfaceVector!.get(index) as EthernetInterface;
+        return this.ethernetInterfaceVector!.get(index) as unknown as EthernetInterface;
 
     }
 
@@ -501,7 +501,7 @@ export class LinuxHardware
 
 
         //if statement needs to be on the same line and ternary does not work the same way.
-        return this.fireWireInterfaceVector!.get(index) as FireWireInterface;
+        return this.fireWireInterfaceVector!.get(index) as unknown as FireWireInterface;
 
     }
 
@@ -511,7 +511,7 @@ export class LinuxHardware
 
 
         //if statement needs to be on the same line and ternary does not work the same way.
-        return this.hardDriveControllerInterfaceVector!.get(index) as HardDriveControllerInterface;
+        return this.hardDriveControllerInterfaceVector!.get(index) as unknown as HardDriveControllerInterface;
 
     }
 
@@ -521,7 +521,7 @@ export class LinuxHardware
 
 
         //if statement needs to be on the same line and ternary does not work the same way.
-        return this.hardDriveInterfaceVector!.get(index) as HardDriveInterface;
+        return this.hardDriveInterfaceVector!.get(index) as unknown as HardDriveInterface;
 
     }
 
@@ -531,7 +531,7 @@ export class LinuxHardware
 
 
         //if statement needs to be on the same line and ternary does not work the same way.
-        return this.macInterfaceVector!.get(index) as MachineAccessControlAddressInterface;
+        return this.macInterfaceVector!.get(index) as unknown as MachineAccessControlAddressInterface;
 
     }
 
@@ -541,7 +541,7 @@ export class LinuxHardware
 
 
         //if statement needs to be on the same line and ternary does not work the same way.
-        return this.monitorInterfaceVector!.get(index) as MonitorInterface;
+        return this.monitorInterfaceVector!.get(index) as unknown as MonitorInterface;
 
     }
 
@@ -551,7 +551,7 @@ export class LinuxHardware
 
 
         //if statement needs to be on the same line and ternary does not work the same way.
-        return this.usbInterfaceVector!.get(index) as UsbInterface;
+        return this.usbInterfaceVector!.get(index) as unknown as UsbInterface;
 
     }
 
@@ -561,7 +561,7 @@ export class LinuxHardware
 
 
         //if statement needs to be on the same line and ternary does not work the same way.
-        return this.videoInterfaceVector!.get(index) as VideoInterface;
+        return this.videoInterfaceVector!.get(index) as unknown as VideoInterface;
 
     }
 
@@ -571,7 +571,7 @@ export class LinuxHardware
 
 
         //if statement needs to be on the same line and ternary does not work the same way.
-        return this.componentInterfaceVector!.get(index) as HardwareComponentInterface;
+        return this.componentInterfaceVector!.get(index) as unknown as HardwareComponentInterface;
 
     }
 
@@ -590,7 +590,7 @@ export class LinuxHardware
         for (
             let index: number = 0;index < size; index++) {
 
-            let componentInterface: HardwareComponentInterface = this.componentInterfaceVector!.get(index) as HardwareComponentInterface;;
+            let componentInterface: HardwareComponentInterface = this.componentInterfaceVector!.get(index) as unknown as HardwareComponentInterface;;
 
             hardwareBuffer!.append("Component ");
 

@@ -107,11 +107,11 @@ export class StoreUriResolver
 
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
 
-    private readonly uriResolverStrings: URIResolverStrings = URIResolverStrings.getInstance()!;
+    readonly uriResolverStrings: URIResolverStrings = URIResolverStrings.getInstance()!;
 
-    private basicURIResolver: BasicUriResolver;
+    basicURIResolver: BasicUriResolver;
 
-    private parentTransformInfoInterface: TransformInfoInterface;
+    parentTransformInfoInterface: TransformInfoInterface;
 
     public constructor(parentTransformInfoInterface: TransformInfoInterface, basicURIResolver: BasicUriResolver){
 
@@ -131,12 +131,12 @@ export class StoreUriResolver
             let stringBuffer: StringMaker = new StringMaker();;
 
 
-            let transformInfoHttpStoreInterface: TransformInfoHttpStoreInterface = this.parentTransformInfoInterface as TransformInfoHttpStoreInterface;;
+            let transformInfoHttpStoreInterface: TransformInfoHttpStoreInterface = this.parentTransformInfoInterface as unknown as TransformInfoHttpStoreInterface;;
 
             stringBuffer!.append(URLGLOBALS.getMainPath())!.append(FREEBLISKET_PATH_GLOBALS.getInstance()!.XSLPATH)!.append(transformInfoHttpStoreInterface!.getStoreName())!.append(AbPathData.getInstance()!.SEPARATOR)!.append(href);
 
 
-            let fileAbPath: AbPath = new AbFilePath(stringBuffer!.toString()) as AbPath;;
+            let fileAbPath: AbPath = new AbFilePath(stringBuffer!.toString()) as unknown as AbPath;;
 
 
             if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.XMLLOGGING)) {

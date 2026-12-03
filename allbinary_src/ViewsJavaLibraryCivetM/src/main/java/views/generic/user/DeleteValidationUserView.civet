@@ -88,7 +88,7 @@ export class DeleteValidationUserView extends UserView implements ValidationComp
 
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
 
-    private userName: string;
+    userName: string;
 
     public constructor(transformInfoInterface: TransformInfoInterface){
         super(transformInfoInterface);
@@ -97,7 +97,7 @@ export class DeleteValidationUserView extends UserView implements ValidationComp
         //For kotlin this is before the body of the constructor.
 
 
-        let httpServletRequest: HttpServletRequest = this.getPageContext()!.getRequest() as HttpServletRequest;;
+        let httpServletRequest: HttpServletRequest = this.getPageContext()!.getRequest() as unknown as HttpServletRequest;;
 
 
         let hashMap: HashMap<any, any> = new RequestParams(httpServletRequest).toHashMap()!;;

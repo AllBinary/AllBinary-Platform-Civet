@@ -53,7 +53,7 @@ import { PathFindingLayerInterface } from './PathFindingLayerInterface.js';
 export class RTSLayer2SelectedLogHelper extends RTSLayer2LogHelper {
 
 
-    private static readonly instanceC: RTSLayer2SelectedLogHelper = new RTSLayer2SelectedLogHelper();
+    static readonly instanceC: RTSLayer2SelectedLogHelper = new RTSLayer2SelectedLogHelper();
 
     public static getInstance(): RTSLayer2SelectedLogHelper{
 
@@ -67,9 +67,9 @@ export class RTSLayer2SelectedLogHelper extends RTSLayer2LogHelper {
 
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
 
-    private readonly TRACK_TO_FIRE_OR_MOVE: string = "trackTo:fireOrMove";
+    readonly TRACK_TO_FIRE_OR_MOVE: string = "trackTo:fireOrMove";
 
-    private readonly BUILDING_CHASE: string = "buildingChase";
+    readonly BUILDING_CHASE: string = "buildingChase";
 
     public steeringUp(pathFindingLayerInterface: PathFindingLayerInterface){
         this.logUtil!.putF(new StringMaker().append(pathFindingLayerInterface!.getName())!.append(" steering - Up")!.toString(), this, this.TRACK_TO_FIRE_OR_MOVE);
@@ -119,13 +119,13 @@ export class RTSLayer2SelectedLogHelper extends RTSLayer2LogHelper {
     }
 
 
-    public buildingLeft(pathFindingLayerInterface: PathFindingLayerInterface){
+    public buildingLeft(pathFindingLayerInterface?: any){
         this.logUtil!.putF(new StringMaker().append(pathFindingLayerInterface!.getName())!.append(" Building Left")!.toString(), this, this.BUILDING_CHASE);
 
     }
 
 
-    public buildingRight(pathFindingLayerInterface: PathFindingLayerInterface){
+    public buildingRight(pathFindingLayerInterface?: any){
         this.logUtil!.putF(new StringMaker().append(pathFindingLayerInterface!.getName())!.append(" Building Right")!.toString(), this, this.BUILDING_CHASE);
 
     }

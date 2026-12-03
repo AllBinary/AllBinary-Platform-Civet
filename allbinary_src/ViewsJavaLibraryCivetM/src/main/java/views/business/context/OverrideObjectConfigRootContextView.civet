@@ -127,7 +127,7 @@ export class OverrideObjectConfigRootContextView extends HttpStoreComponentView 
             }
 
 
-            let rootTransformInfoInterface: TransformInfoInterface = new TransformInfoHttp(this.getTransformInfoInterface() as TransformInfoHttp) as TransformInfoInterface;;
+            let rootTransformInfoInterface: TransformInfoInterface = new TransformInfoHttp(this.getTransformInfoInterface() as unknown as TransformInfoHttp) as unknown as TransformInfoInterface;;
 
 
             let stringBuffer: StringMaker = new StringMaker();;
@@ -178,7 +178,7 @@ export class OverrideObjectConfigRootContextView extends HttpStoreComponentView 
             let rootComponentInterface: TransformInterface = transformFactory!.getInstance(this.abeClientInformation, rootTransformInfoInterface!.getName(), rootTransformInfoInterface)!;;
 
 
-            let transformTemplateInterface: TransformTemplateInterface = rootComponentInterface as TransformTemplateInterface;;
+            let transformTemplateInterface: TransformTemplateInterface = rootComponentInterface as unknown as TransformTemplateInterface;;
 
 
             let componentInterface: TransformInterface = transformFactory!.getInstance(this.abeClientInformation, transformTemplateInterface!.getName(), rootComponentInterface!.getTransformInfoInterface())!;;

@@ -92,10 +92,10 @@ export class TopUBoundBounceAIFactory
 
     public getInstance(hashtable: ABHashtable<any, any>, ownerLayerInterface: AllBinaryLayer, gameInput: GameInput): ArtificialIntelligenceInterface{
 
-        let velocityInterfaceCompositeInterface: VelocityInterfaceCompositeInterface = ownerLayerInterface as VelocityInterfaceCompositeInterface;;
+        let velocityInterfaceCompositeInterface: VelocityInterfaceCompositeInterface = ownerLayerInterface as unknown as VelocityInterfaceCompositeInterface;;
 
 
-        let velocityInterface: VelocityInterface = velocityInterfaceCompositeInterface!.getVelocityProperties() as VelocityInterface;;
+        let velocityInterface: VelocityInterface = velocityInterfaceCompositeInterface!.getVelocityProperties() as unknown as VelocityInterface;;
 
 
         let maxDistancePerTick: number = (velocityInterface!.getMaxForwardVelocity()>>velocityInterface!.getVelocityXBasicDecimalP()!.getScaledFactor());;

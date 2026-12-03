@@ -69,13 +69,13 @@ export class IndependentVectorExplosionRotationAnimationFactory
     implements ProceduralAnimationInterfaceFactoryInterface {
 
 
-    private framePoints: number[][][] = NullUtil.getInstance()!.NULL_INT_ARRAY_ARRAY_ARRAY;
+    framePoints: number[][][] = NullUtil.getInstance()!.NULL_INT_ARRAY_ARRAY_ARRAY;
 
-    private vectorInfo: VectorInfo;
+    vectorInfo: VectorInfo;
 
-    private basicColor: BasicColor;
+    basicColor: BasicColor;
 
-    private vectorAnimationFactoryInterface: VectorAnimationFactoryInterface;
+    vectorAnimationFactoryInterface: VectorAnimationFactoryInterface;
 
     public constructor(vectorInfo: VectorInfo, basicColor: BasicColor, vectorAnimationFactoryInterface: VectorAnimationFactoryInterface){
 
@@ -99,7 +99,7 @@ export class IndependentVectorExplosionRotationAnimationFactory
     }
 
 
-    private readonly vectorExplosionGenerator: VectorExplosionGenerator = VectorExplosionGenerator.getInstance()!;
+    readonly vectorExplosionGenerator: VectorExplosionGenerator = VectorExplosionGenerator.getInstance()!;
 
     //@Throws(Exception.constructor)
 
@@ -112,7 +112,7 @@ export class IndependentVectorExplosionRotationAnimationFactory
             null
         ) {
 
-            let rotationAnimationInterface: IndexedAnimation = animationInterface as IndexedAnimation;;
+            let rotationAnimationInterface: IndexedAnimation = animationInterface as unknown as IndexedAnimation;;
 
             frame= rotationAnimationInterface!.getFrame();
 

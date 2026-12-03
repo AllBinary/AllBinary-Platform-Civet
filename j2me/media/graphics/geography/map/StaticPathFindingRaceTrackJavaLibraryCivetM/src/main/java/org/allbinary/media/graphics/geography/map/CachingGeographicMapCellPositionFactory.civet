@@ -58,7 +58,7 @@ import { GeographicMapCellPosition } from './GeographicMapCellPosition.js';
 export class CachingGeographicMapCellPositionFactory extends BasicGeographicMapCellPositionFactory {
 
 
-    protected constructor(geographicMapInterface: BasicGeographicMap){
+    public constructor(geographicMapInterface: BasicGeographicMap){
         super(geographicMapInterface);
 
 
@@ -85,7 +85,7 @@ export class CachingGeographicMapCellPositionFactory extends BasicGeographicMapC
         ) {
             cellPositionCanBeNull= this.geographicMapCellPositionFactoryInterface!.getInstance(this.geographicMapInterface, i_column, i_row, this.getColumns(), this.getRows(), width, height);
 
-            this.geographicMapCellPositionArray[i_row]![i_column]= cellPositionCanBeNull as GeographicMapCellPosition;
+            this.geographicMapCellPositionArray[i_row]![i_column]= cellPositionCanBeNull as unknown as GeographicMapCellPosition;
 
             hashtable.put(cellPositionKey, cellPositionCanBeNull);
 
@@ -96,7 +96,7 @@ export class CachingGeographicMapCellPositionFactory extends BasicGeographicMapC
 
 
         //if statement needs to be on the same line and ternary does not work the same way.
-        return cellPositionCanBeNull as GeographicMapCellPosition;
+        return cellPositionCanBeNull as unknown as GeographicMapCellPosition;
 
     }
 

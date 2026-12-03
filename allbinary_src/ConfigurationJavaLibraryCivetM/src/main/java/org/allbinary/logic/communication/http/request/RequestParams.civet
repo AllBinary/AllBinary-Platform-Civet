@@ -88,38 +88,38 @@ export class RequestParams
     extends Object {
 
 
-    readonly logUtil: LogUtil = LogUtil.getInstance()!;
+    logUtil: LogUtil = LogUtil.getInstance()!;
 
-    readonly commonStrings: CommonStrings = CommonStrings.getInstance()!;
+    commonStrings: CommonStrings = CommonStrings.getInstance()!;
 
-    private map: Map;
+    map: Map;
 
     public constructor(...args: any[]) {
         super();if(args.length === 0) {
 
-            this.constructor$0();
+            this.constructor$RequestParams$0();
 
         }
         else if(args.length === 1 && args[0] instanceof HttpServletRequest) {
 
-            this.constructor$1(args[0]);
+            this.constructor$RequestParams$1(args[0]);
 
         }
         else if(args.length === 1) {
 
-            this.constructor$2(args[0]);
+            this.constructor$RequestParams$2(args[0]);
 
         }
 
     }
 
-    private constructor$0(): void {
+    private constructor$RequestParams$0(): void {
         this.logUtil!.putF("New RequestParams Size: 0", this, this.commonStrings!.CONSTRUCTOR);
 
 
     }
 
-    private constructor$1(request: HttpServletRequest): void {
+    private constructor$RequestParams$1(request: HttpServletRequest): void {
         this.map= request.getParameterMap();
 
         this.logUtil!.putF("RequestParams Size: " + this.getMap()!.keySet()!.size(), this, this.commonStrings!.CONSTRUCTOR);
@@ -127,7 +127,7 @@ export class RequestParams
 
     }
 
-    private constructor$2(pageContext: PageContext): void {
+    private constructor$RequestParams$2(pageContext: PageContext): void {
         this.map= pageContext!.getRequest()!.getParameterMap();
 
         this.logUtil!.putF("Request Params Size: " + this.getMap()!.keySet()!.size(), this, this.commonStrings!.CONSTRUCTOR);
@@ -151,9 +151,9 @@ export class RequestParams
     }
 
 
-    private KEY: string = "Key: ";
+    KEY: string = "Key: ";
 
-    private VALUE: string = " Value: ";
+    VALUE: string = " Value: ";
 
     public toXmlNode(document: Document): Node{
 

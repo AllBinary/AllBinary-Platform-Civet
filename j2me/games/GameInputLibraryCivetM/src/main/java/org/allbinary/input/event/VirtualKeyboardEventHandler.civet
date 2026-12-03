@@ -61,7 +61,7 @@ import { VirtualKeyboardEventListenerInterface } from './VirtualKeyboardEventLis
 export class VirtualKeyboardEventHandler extends BasicEventHandler {
 
 
-    private static readonly gameKeyEventHandler: VirtualKeyboardEventHandler = new VirtualKeyboardEventHandler();
+    static readonly gameKeyEventHandler: VirtualKeyboardEventHandler = new VirtualKeyboardEventHandler();
 
     public static getInstance(): VirtualKeyboardEventHandler{
 
@@ -87,9 +87,9 @@ export class VirtualKeyboardEventHandler extends BasicEventHandler {
 
     process(eventObject: AllBinaryEventObject, eventListenerInterface: EventListenerInterface){
 
-        let virtualKeyboardEventListenerInterface: VirtualKeyboardEventListenerInterface = eventListenerInterface as unknown as VirtualKeyboardEventListenerInterface;;
+        let virtualKeyboardEventListenerInterface: VirtualKeyboardEventListenerInterface = eventListenerInterface as unknown as unknown as VirtualKeyboardEventListenerInterface;;
 
-        virtualKeyboardEventListenerInterface!.onVirtualKeyboardEvent(eventObject as VirtualKeyboardEvent);
+        virtualKeyboardEventListenerInterface!.onVirtualKeyboardEvent(eventObject as unknown as VirtualKeyboardEvent);
 
     }
 

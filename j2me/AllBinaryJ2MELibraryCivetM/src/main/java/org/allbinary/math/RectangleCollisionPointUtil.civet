@@ -66,7 +66,7 @@ export class RectangleCollisionPointUtil
 
         for (
             let index: number = list.size()!;--index >= 0; ) {
-            point= list.objectArray[index]! as GPoint;
+            point= list.objectArray[index]! as unknown as GPoint;
 
 
             if(!rectangleCollisionUtil!.isInside(rectX1, rectY1, rectX2, rectY2, point.getX(), point.getY())) {
@@ -103,7 +103,7 @@ export class RectangleCollisionPointUtil
 
         for (
             let index: number = list.size()!;--index >= 0; ) {
-            point= list.objectArray[index]! as GPoint;
+            point= list.objectArray[index]! as unknown as GPoint;
 
 
             if(!rectangleCollisionUtil!.isInside(rectX1, rectY1, rectX2, rectY2, point.getX() * xCellSize, point.getY() * yCellSize)) {

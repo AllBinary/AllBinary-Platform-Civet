@@ -55,7 +55,7 @@ export class AnalogControllerConfigurationFactory
     extends Object {
 
 
-    private static readonly instance: AnalogControllerConfigurationFactory = new AnalogControllerConfigurationFactory();
+    static readonly instance: AnalogControllerConfigurationFactory = new AnalogControllerConfigurationFactory();
 
     public static getInstance(): AnalogControllerConfigurationFactory{
 
@@ -71,9 +71,9 @@ export class AnalogControllerConfigurationFactory
 
     public readonly SCALE_VALUE: number = ScaleFactorFactory.getInstance()!.DEFAULT_SCALE_VALUE;
 
-    private available: boolean= false;
+    available: boolean= false;
 
-    private readonly analogControllerConfigurationEvent: AnalogControllerConfigurationEvent = new AnalogControllerConfigurationEvent(this);
+    readonly analogControllerConfigurationEvent: AnalogControllerConfigurationEvent = new AnalogControllerConfigurationEvent(this);
 
     private constructor(){
 

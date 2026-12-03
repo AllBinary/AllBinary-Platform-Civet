@@ -71,9 +71,9 @@ export class RemoveActionScriptItemJPanel extends Panel {
 
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
 
-    private genericProfileActionJPanel: GenericProfileActionJPanel;
+    genericProfileActionJPanel: GenericProfileActionJPanel;
 
-    private profileActionScriptConditionInterface: ProfileActionScriptConditionInterface;
+    profileActionScriptConditionInterface: ProfileActionScriptConditionInterface;
 
     public constructor(genericProfileActionJPanel: GenericProfileActionJPanel, profileActionScriptConditionInterface: ProfileActionScriptConditionInterface){
 
@@ -94,14 +94,14 @@ export class RemoveActionScriptItemJPanel extends Panel {
 
         this.removeJButton!.setText("Remove");
 
-        this.removeJButton!.addActionListener(new class extends ActionListener {
+        this.removeJButton!.addActionListener(((outer$RemoveActionScriptItemJPanel: RemoveActionScriptItemJPanel) => new class extends ActionListener {
 
-                public actionPerformed(evt: ActionEvent){
-                    removeJButtonActionPerformed(evt);
+                    public actionPerformed(evt: ActionEvent){
+                        outer$RemoveActionScriptItemJPanel.removeJButtonActionPerformed(evt);
 
-                }
+                    }
 
-            }());
+                }())(this));
 
         add(this.removeJButton);
 
@@ -134,7 +134,7 @@ export class RemoveActionScriptItemJPanel extends Panel {
     }
 
 
-    private removeJButton: JButton;
+    removeJButton: JButton;
 
 }
 

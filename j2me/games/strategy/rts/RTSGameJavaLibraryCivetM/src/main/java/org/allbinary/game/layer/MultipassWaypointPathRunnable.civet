@@ -98,7 +98,7 @@ export class MultipassWaypointPathRunnable extends WaypointPathRunnableBase {
             const outer$MultipassWaypointPathRunnable = this; return class extends ARunnable {
 
 
-                private readonly multipassWaypointPathRunnable: MultipassWaypointPathRunnable;
+                readonly multipassWaypointPathRunnable: MultipassWaypointPathRunnable;
 
                 constructor(multipassWaypointPathRunnable: MultipassWaypointPathRunnable){
 
@@ -120,7 +120,7 @@ export class MultipassWaypointPathRunnable extends WaypointPathRunnableBase {
             const outer$MultipassWaypointPathRunnable = this; return class extends ARunnable {
 
 
-                private readonly multipassWaypointPathRunnable: MultipassWaypointPathRunnable;
+                readonly multipassWaypointPathRunnable: MultipassWaypointPathRunnable;
 
                 constructor(multipassWaypointPathRunnable: MultipassWaypointPathRunnable){
 
@@ -142,7 +142,7 @@ export class MultipassWaypointPathRunnable extends WaypointPathRunnableBase {
             const outer$MultipassWaypointPathRunnable = this; return class extends ARunnable {
 
 
-                private readonly multipassWaypointPathRunnable: MultipassWaypointPathRunnable;
+                readonly multipassWaypointPathRunnable: MultipassWaypointPathRunnable;
 
                 constructor(multipassWaypointPathRunnable: MultipassWaypointPathRunnable){
 
@@ -161,23 +161,23 @@ export class MultipassWaypointPathRunnable extends WaypointPathRunnableBase {
             }; })();
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
 
-    private readonly basicArrayListUtil: BasicArrayListUtil = BasicArrayListUtil.getInstance()!;
+    readonly basicArrayListUtil: BasicArrayListUtil = BasicArrayListUtil.getInstance()!;
 
-    private readonly multipassState: MultipassState = new MultipassState();
+    readonly multipassState: MultipassState = new MultipassState();
 
-    private done: boolean = false;
+    done: boolean = false;
 
-    private list: BasicArrayList = this.basicArrayListUtil!.getImmutableInstance()!;
+    list: BasicArrayList = this.basicArrayListUtil!.getImmutableInstance()!;
 
-    private pathFindingInfo: any = NullUtil.getInstance()!.NULL_OBJECT;
+    pathFindingInfo: any = NullUtil.getInstance()!.NULL_OBJECT;
 
-    private readonly FIRST_RUNNABLE: Runnable = new this.FirstRunnable(this);
+    readonly FIRST_RUNNABLE: Runnable = new this.FirstRunnable(this);
 
-    private readonly SECOND_RUNNABLE: Runnable = new this.SecondRunnable(this);
+    readonly SECOND_RUNNABLE: Runnable = new this.SecondRunnable(this);
 
-    private readonly END_RUNNABLE: Runnable = new this.EndRunnable(this);
+    readonly END_RUNNABLE: Runnable = new this.EndRunnable(this);
 
-    private readonly ALREADY_ENDED_RUNNABLE: Runnable = new class extends ARunnable {
+    readonly ALREADY_ENDED_RUNNABLE: Runnable = new class extends ARunnable {
 
         public run(){
 
@@ -189,7 +189,7 @@ export class MultipassWaypointPathRunnable extends WaypointPathRunnableBase {
 
     }();
 
-    private currentPassRunnable: Runnable = this.FIRST_RUNNABLE;
+    currentPassRunnable: Runnable = this.FIRST_RUNNABLE;
 
     public constructor(){
 
@@ -306,7 +306,7 @@ export class MultipassWaypointPathRunnable extends WaypointPathRunnableBase {
             this.pathFindingInfo= this.targetPathFindingLayer!.getWaypointBehavior()!.getWaypoint()!.getPathFindingInfo(geographicMapCellPosition);
 
 
-            let localPathFindingInfo: PathFindingInfo = this.pathFindingInfo as PathFindingInfo;;
+            let localPathFindingInfo: PathFindingInfo = this.pathFindingInfo as unknown as PathFindingInfo;;
 
             this.list= this.targetPathFindingLayer!.getWaypointBehavior()!.getWaypoint()!.getPathsList(geographicMapCellPosition, localPathFindingInfo, this.multipassState);
 
@@ -350,7 +350,7 @@ export class MultipassWaypointPathRunnable extends WaypointPathRunnableBase {
             let geographicMapCellPosition: GeographicMapCellPosition = this.pathFindingLayer!.getCurrentGeographicMapCellPosition()!;;
 
 
-            let localPathFindingInfo: PathFindingInfo = this.pathFindingInfo as PathFindingInfo;;
+            let localPathFindingInfo: PathFindingInfo = this.pathFindingInfo as unknown as PathFindingInfo;;
 
             this.list= this.targetPathFindingLayer!.getWaypointBehavior()!.getWaypoint()!.getPathsList(geographicMapCellPosition, localPathFindingInfo, this.multipassState);
 

@@ -54,7 +54,7 @@ export class CurrentlyPressedTouchButtonSingleton
     extends Object {
 
 
-    private static readonly instance: CurrentlyPressedTouchButtonSingleton = new CurrentlyPressedTouchButtonSingleton();
+    static readonly instance: CurrentlyPressedTouchButtonSingleton = new CurrentlyPressedTouchButtonSingleton();
 
     public static getInstance(): CurrentlyPressedTouchButtonSingleton{
 
@@ -68,7 +68,7 @@ export class CurrentlyPressedTouchButtonSingleton
 
     readonly list: BasicArrayList = new BasicArrayListD();
 
-    protected constructor(){
+    public constructor(){
 
         super();
     }
@@ -89,7 +89,7 @@ export class CurrentlyPressedTouchButtonSingleton
 
 
         //if statement needs to be on the same line and ternary does not work the same way.
-        return this.list.removeAt(index) as TouchButtonInput;
+        return this.list.removeAt(index) as unknown as TouchButtonInput;
 
     }
 
@@ -109,7 +109,7 @@ export class CurrentlyPressedTouchButtonSingleton
 
 
         //if statement needs to be on the same line and ternary does not work the same way.
-        return this.list.objectArray[index]! as TouchButtonInput;
+        return this.list.objectArray[index]! as unknown as TouchButtonInput;
 
     }
 

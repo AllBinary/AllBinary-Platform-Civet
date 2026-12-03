@@ -122,7 +122,7 @@ export class TaxFactory
     extends Object {
 
 
-    private static readonly instance: TaxFactory = new TaxFactory();
+    static readonly instance: TaxFactory = new TaxFactory();
     static getInstance(...args: any[]): any {
 
 
@@ -144,7 +144,7 @@ export class TaxFactory
 
     readonly commonStrings: CommonStrings = CommonStrings.getInstance()!;
 
-    private readonly TAXATIONFILENAME: string = "taxationMethod.xml";
+    readonly TAXATIONFILENAME: string = "taxationMethod.xml";
 
     private constructor(){
 
@@ -225,7 +225,7 @@ export class TaxFactory
 
 
                     //if statement needs to be on the same line and ternary does not work the same way.
-                    return AbeFactory.getInstance()!.getInstance(abeClientInformation, className) as TaxModuleInterface;
+                    return AbeFactory.getInstance()!.getInstance(abeClientInformation, className) as unknown as TaxModuleInterface;
 
 
                 }
@@ -261,7 +261,7 @@ export class TaxFactory
 
 
         //if statement needs to be on the same line and ternary does not work the same way.
-        return new SimpleStateTaxModule() as TaxModuleInterface;
+        return new SimpleStateTaxModule() as unknown as TaxModuleInterface;
 
     }
 

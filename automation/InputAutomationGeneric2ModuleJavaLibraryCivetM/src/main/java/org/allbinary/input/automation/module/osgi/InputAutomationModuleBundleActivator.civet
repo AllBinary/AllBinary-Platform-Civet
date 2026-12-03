@@ -91,9 +91,9 @@ export class InputAutomationModuleBundleActivator
 
     readonly commonStrings: CommonStrings = CommonStrings.getInstance()!;
 
-    private inputAutomationModuleInterface: InputAutomationModuleFactoryInterface[];
+    inputAutomationModuleInterface: InputAutomationModuleFactoryInterface[];
 
-    private serviceFactory: ServiceFactory;
+    serviceFactory: ServiceFactory;
 
     public constructor(){
 
@@ -118,14 +118,14 @@ export class InputAutomationModuleBundleActivator
 
     getInputAutomationConfigurationModuleChangeListener(context: BundleContext): InputAutomationConfigurationModuleChangeListener{
 
-        let serviceReference: ServiceReference = context.getServiceReference(InputAutomationConfigurationModuleChangeListener.toString()!)!;;
+        let serviceReference: ServiceReference = context.getServiceReference(('InputAutomationConfigurationModuleChangeListener' as unknown as Function).toString()!)!;;
 
 
         if(serviceReference != 
             null
         ) {
 
-            let inputAutomationConfigurationModuleChangeListener: InputAutomationConfigurationModuleChangeListener = context.getService(serviceReference) as InputAutomationConfigurationModuleChangeListener;;
+            let inputAutomationConfigurationModuleChangeListener: InputAutomationConfigurationModuleChangeListener = context.getService(serviceReference) as unknown as InputAutomationConfigurationModuleChangeListener;;
 
 
             if(inputAutomationConfigurationModuleChangeListener == 
@@ -144,7 +144,7 @@ export class InputAutomationModuleBundleActivator
         }
 
         else {
-            this.logUtil!.putF("No ServiceReference: " + InputAutomationConfigurationModuleChangeListener.toString()!, this, "addModules");
+            this.logUtil!.putF("No ServiceReference: " + ('InputAutomationConfigurationModuleChangeListener' as unknown as Function).toString()!, this, "addModules");
 
 
 
@@ -203,7 +203,7 @@ export class InputAutomationModuleBundleActivator
     //@Throws(Exception.constructor)
 
     public registerAsService(bundleContext: BundleContext){
-        OSGIActivatorUtil.registerAsService(bundleContext, getServiceFactory(), InputAutomationModuleServiceInterface.toString()!);
+        OSGIActivatorUtil.registerAsService(bundleContext, this.getServiceFactory(), ('InputAutomationModuleServiceInterface' as unknown as Function).toString()!);
 
     }
 

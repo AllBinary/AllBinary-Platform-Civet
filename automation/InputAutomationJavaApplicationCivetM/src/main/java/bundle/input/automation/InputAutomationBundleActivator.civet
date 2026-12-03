@@ -89,9 +89,9 @@ export class InputAutomationBundleActivator
     implements BundleActivator, InputAutomationBundleActivatorListenerInterface {
 
 
-    private static moduleManagementThread: Thread;
+    static moduleManagementThread: Thread;
 
-    private static bundleContext: BundleContext;
+    static bundleContext: BundleContext;
 
     public static getBundleContext(): BundleContext{
 
@@ -144,9 +144,9 @@ export class InputAutomationBundleActivator
     //@Throws(Exception.constructor)
 
     public registerAsService(){
-        OSGIActivatorUtil.registerAsService(this.getBundleContext(), InputAutomationServiceFactory.getInstance(), InputAutomationConfigurationModuleChangeListener.toString()!);
+        OSGIActivatorUtil.registerAsService(this.getBundleContext(), InputAutomationServiceFactory.getInstance(), ('InputAutomationConfigurationModuleChangeListener' as unknown as Function).toString()!);
 
-        OSGIActivatorUtil.registerAsService(this.getBundleContext(), InputAutomationServiceFactory.getInstance(), InputAutomationRobotChangeListener.toString()!);
+        OSGIActivatorUtil.registerAsService(this.getBundleContext(), InputAutomationServiceFactory.getInstance(), ('InputAutomationRobotChangeListener' as unknown as Function).toString()!);
 
     }
 

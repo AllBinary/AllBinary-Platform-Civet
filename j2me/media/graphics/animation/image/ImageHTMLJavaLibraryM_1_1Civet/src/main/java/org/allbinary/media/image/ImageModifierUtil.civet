@@ -102,11 +102,11 @@ export class ImageModifierUtil
 
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
 
-    private readonly commonStrings: CommonStrings = CommonStrings.getInstance()!;
+    readonly commonStrings: CommonStrings = CommonStrings.getInstance()!;
 
-    private readonly resourceCallbackStrings: ResourceCallbackStrings = ResourceCallbackStrings.getInstance()!;
+    readonly resourceCallbackStrings: ResourceCallbackStrings = ResourceCallbackStrings.getInstance()!;
 
-    private alphaArray: boolean[];
+    alphaArray: boolean[];
 
     public setColor(unusedOriginalImage: Image, image: Image, imageIndex: number, basicColor: BasicColor){
     }
@@ -143,13 +143,13 @@ export class ImageModifierUtil
 
     public setAlpha2(originalImage: Image, image: Image, imageIndex: number, alpha: number){
 
-        let htmlImage: PlaynImage = image as PlaynImage;;
+        let htmlImage: PlaynImage = image as unknown as PlaynImage;;
 
 
-        let canvasImage: CanvasImage = htmlImage!.getImage() as CanvasImage;;
+        let canvasImage: CanvasImage = htmlImage!.getImage() as unknown as CanvasImage;;
 
 
-        let originalPlaynImage: playn.core.Image = (originalImage as PlaynImage).getImage() as playn.core.Image;;
+        let originalPlaynImage: playn.core.Image = (originalImage as unknown as PlaynImage).getImage() as unknown as playn.core.Image;;
 
 
         let canvas: Canvas = canvasImage!.canvas()!;;
@@ -171,10 +171,10 @@ export class ImageModifierUtil
         let alphaFloat: number = alphaF / 255;;
 
 
-        let htmlImage: PlaynImage = image as PlaynImage;;
+        let htmlImage: PlaynImage = image as unknown as PlaynImage;;
 
 
-        let canvasImage: CanvasImage = htmlImage!.getImage() as CanvasImage;;
+        let canvasImage: CanvasImage = htmlImage!.getImage() as unknown as CanvasImage;;
 
 
         let canvas: Canvas = canvasImage!.canvas()!;;
@@ -216,7 +216,7 @@ export class ImageModifierUtil
 
     public handleImage(imageArray: Image[], index: number, image: Image){
 
-        let image3: playn.core.Image = (image as PlaynImage).getImage() as playn.core.Image;;
+        let image3: playn.core.Image = (image as unknown as PlaynImage).getImage() as unknown as playn.core.Image;;
 
 
         if(image3 != 
@@ -231,27 +231,27 @@ export class ImageModifierUtil
 
             else {
 
-                let callback: Callback = new class extends Callback {
+                let callback: Callback = ((outer$ImageModifierUtil: ImageModifierUtil) => new class extends Callback {
 
-                    public onSuccess(resource: any){
+                        public onSuccess(resource: any){
 
-                        let logUtil: LogUtil = LogUtil.getInstance()!;;
+                            let logUtil: LogUtil = LogUtil.getInstance()!;;
 
-                        logUtil!.putF(resourceCallbackStrings!.DONE + image.getName(), this, resourceCallbackStrings!.HANDLE_IMAGE);
+                            logUtil!.putF(outer$ImageModifierUtil.resourceCallbackStrings!.DONE + image.getName(), this, outer$ImageModifierUtil.resourceCallbackStrings!.HANDLE_IMAGE);
 
-                        copy(imageArray, index, image, image3);
+                            outer$ImageModifierUtil.copy(imageArray, index, image, image3);
 
-                    }
+                        }
 
-                    public onFailure(e: Throwable){
+                        public onFailure(e: Throwable){
 
-                        let logUtil: LogUtil = LogUtil.getInstance()!;;
+                            let logUtil: LogUtil = LogUtil.getInstance()!;;
 
-                        logUtil!.putF(new StringMaker().append(commonStrings!.EXCEPTION_LABEL)!.append(resourceCallbackStrings!.ERROR)!.append(image.getName())!.toString(), this, resourceCallbackStrings!.HANDLE_IMAGE);
+                            logUtil!.putF(new StringMaker().append(outer$ImageModifierUtil.commonStrings!.EXCEPTION_LABEL)!.append(outer$ImageModifierUtil.resourceCallbackStrings!.ERROR)!.append(image.getName())!.toString(), this, outer$ImageModifierUtil.resourceCallbackStrings!.HANDLE_IMAGE);
 
-                    }
+                        }
 
-                }();;
+                    }())(this);;
 
                 image3.addCallback(callback);
 

@@ -81,23 +81,23 @@ import { DamageFloaters } from './DamageFloaters.js';
 export class PtsDamageFloaters extends DamageFloaters {
 
 
-    private static readonly basicColorArrayIndexer: BasicColorArrayIndexer = new BasicColorArrayIndexer([
+    static readonly basicColorArrayIndexer: BasicColorArrayIndexer = new BasicColorArrayIndexer([
             BasicColorFactory.getInstance()!.WHITE,BasicColorFactory.getInstance()!.RED,BasicColorFactory.getInstance()!.YELLOW,BasicColorFactory.getInstance()!.BLUE
     ]);
 
     readonly basicSetColorUtil: BasicColorSetUtil = BasicColorSetUtil.getInstance()!;
 
-    private layerInterface: AllBinaryLayer;
+    layerInterface: AllBinaryLayer;
 
-    private lastDamage: number[] = new Array(5).fill(0);
+    lastDamage: number[] = new Array(5).fill(0);
 
-    private lastDamageString: string[][] = new Array(5).fill(null).map(() => new Array(0).fill(null));
+    lastDamageString: string[][] = new Array(5).fill(null).map(() => new Array(0).fill(null));
 
-    private lastDamageStringSizeArray: number[] = new Array(5).fill(0);
+    lastDamageStringSizeArray: number[] = new Array(5).fill(0);
 
-    private circularIndexUtil: CircularIndexUtil = CircularIndexUtil.createInstance(5)!;
+    circularIndexUtil: CircularIndexUtil = CircularIndexUtil.createInstance(5)!;
 
-    private readonly primitiveLongUtil: PrimitiveLongUtil;
+    readonly primitiveLongUtil: PrimitiveLongUtil;
 
     public constructor(layerInterface: AllBinaryLayer){
 
@@ -137,7 +137,7 @@ export class PtsDamageFloaters extends DamageFloaters {
     }
 
 
-    private readonly myRandomFactory: MyRandomFactory = MyRandomFactory.getInstance()!;
+    readonly myRandomFactory: MyRandomFactory = MyRandomFactory.getInstance()!;
 
     public paint(graphics: Graphics){
 

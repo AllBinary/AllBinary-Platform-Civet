@@ -101,101 +101,101 @@ export class Initializer
     extends Object {
 
 
-    private static readonly MAXDB: number = 30;
+    static readonly MAXDB: number = 30;
 
-    private static readonly MAX: number = 16;
+    static readonly MAX: number = 16;
 
-    private static readonly MIN: number = 4;
+    static readonly MIN: number = 4;
 
-    private static readonly MINPASSWORD: number = 0;
+    static readonly MINPASSWORD: number = 0;
 
-    readonly logUtil: LogUtil = LogUtil.getInstance()!;
+    logUtil: LogUtil = LogUtil.getInstance()!;
 
-    private userJdbcDriver: string;
+    userJdbcDriver: string;
 
-    private userName: string;
+    userName: string;
 
-    private userUserName: string;
+    userUserName: string;
 
-    private userPassword: string;
+    userPassword: string;
 
-    private userSchema: string;
+    userSchema: string;
 
-    private userServer: string;
+    userServer: string;
 
-    private userPort: string;
+    userPort: string;
 
-    private historyJdbcDriver: string;
+    historyJdbcDriver: string;
 
-    private historyName: string;
+    historyName: string;
 
-    private historyUserName: string;
+    historyUserName: string;
 
-    private historyPassword: string;
+    historyPassword: string;
 
-    private historySchema: string;
+    historySchema: string;
 
-    private historyServer: string;
+    historyServer: string;
 
-    private historyPort: string;
+    historyPort: string;
 
-    private logJdbcDriver: string;
+    logJdbcDriver: string;
 
-    private logName: string;
+    logName: string;
 
-    private logUserName: string;
+    logUserName: string;
 
-    private logPassword: string;
+    logPassword: string;
 
-    private logSchema: string;
+    logSchema: string;
 
-    private logServer: string;
+    logServer: string;
 
-    private logPort: string;
+    logPort: string;
 
-    private inventoryJdbcDriver: string;
+    inventoryJdbcDriver: string;
 
-    private inventoryName: string;
+    inventoryName: string;
 
-    private inventoryUserName: string;
+    inventoryUserName: string;
 
-    private inventoryPassword: string;
+    inventoryPassword: string;
 
-    private inventorySchema: string;
+    inventorySchema: string;
 
-    private inventoryServer: string;
+    inventoryServer: string;
 
-    private inventoryPort: string;
+    inventoryPort: string;
 
-    private staticPagesJdbcDriver: string;
+    staticPagesJdbcDriver: string;
 
-    private staticPagesName: string;
+    staticPagesName: string;
 
-    private staticPagesUserName: string;
+    staticPagesUserName: string;
 
-    private staticPagesPassword: string;
+    staticPagesPassword: string;
 
-    private staticPagesSchema: string;
+    staticPagesSchema: string;
 
-    private staticPagesServer: string;
+    staticPagesServer: string;
 
-    private staticPagesPort: string;
+    staticPagesPort: string;
 
     public constructor(...args: any[]) {
-        super();if(args.length === 1 && args[0] instanceof Map) {
+        super();if(args.length === 1 && (args[0] != null && typeof args[0].size === 'function')) {
 
-            this.constructor$0(args[0]);
+            this.constructor$Initializer$0(args[0]);
 
         }
         else if(args.length === 1) {
 
-            this.constructor$1(args[0]);
+            this.constructor$Initializer$1(args[0]);
 
         }
 
     }
 
-    private constructor$0(map: Map): void {
+    private constructor$Initializer$0(map: Map): void {
 
         let stringBuffer: StringMaker = new StringMaker();;
 
@@ -244,7 +244,7 @@ export class Initializer
 
     }
 
-    private constructor$1(initHashMap: HashMap<any, any>): void {
+    private constructor$Initializer$1(initHashMap: HashMap<any, any>): void {
         this.getFormData(initHashMap);
 
 
@@ -746,7 +746,7 @@ export class Initializer
 
 
         if(!isJdbcDriversValid) {
-            stringBuffer!.append(getJdbcDriverSolutionInfo());
+            stringBuffer!.append(this.getJdbcDriverSolutionInfo());
 
 
         }

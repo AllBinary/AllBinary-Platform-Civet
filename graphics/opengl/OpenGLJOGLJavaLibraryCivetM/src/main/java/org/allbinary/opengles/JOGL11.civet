@@ -61,27 +61,50 @@ import { JOGL10 } from './JOGL10.js';
 export class JOGL11 extends JOGL10 implements GL11 {
 
 
-    private readonly gl11: GL2;
+    gl11: GL2;
 
-    public constructor(gl: GL){
-        this(gl, gl as GL2);
+    public constructor(...args: any[]) {
+        super(...((function superArguments$(args: any[]): any[] {
+                        if(args.length === 1) {
+                            const gl = args[0];
+                            return superArguments$(Array.of<any>(gl, gl as unknown as GL2));
+                        }
+                        else if(args.length === 2) {
+                            const gl = args[0];
+                            const gl2 = args[1];
+                            return Array.of<any>(gl, gl2);
+                        }
+
+                        return [];
+                })(args) as [any, any]));
+        if(args.length === 1) {
+            this.constructor$JOGL11$0(args[0]);
+        }
+        else if(args.length === 2) {
+            this.constructor$JOGL11$1(args[0], args[1]);
+        }
+
+    }
+
+    private constructor$JOGL11$0(gl: GL): void {
+
+        this.constructor$JOGL11$1(gl, gl as unknown as GL2);
 
 
         //For kotlin this is before the body of the constructor.
 
+
     }
 
-
-    public constructor(gl: GL, gl2: GL2){
-        super(gl, gl2);
+    private constructor$JOGL11$1(gl: GL, gl2: GL2): void {
 
 
         //For kotlin this is before the body of the constructor.
 
-        this.gl11= getJOGLGL();
+        this.gl11= this.getJOGLGL();
+
 
     }
-
 
     public glBindBuffer(target: number, buffer: number){
         this.gl11.glBindBuffer(target, buffer);
@@ -127,7 +150,7 @@ export class JOGL11 extends JOGL10 implements GL11 {
     }
 
 
-    public glColorPointer(size: number, type: number, stride: number, offset: number){
+    public glColorPointer(size: any, type: any, stride: any, offset: any){
         this.gl11.glColorPointer(size, type, stride, offset);
 
     }
@@ -153,7 +176,7 @@ export class JOGL11 extends JOGL10 implements GL11 {
     }
 
 
-    public glDrawElements(mode: number, count: number, type: number, offset: number){
+    public glDrawElements(mode: any, count: any, type: any, offset: any){
         this.gl11.glDrawElements(mode, count, type, offset);
 
     }
@@ -369,7 +392,7 @@ export class JOGL11 extends JOGL10 implements GL11 {
     }
 
 
-    public glNormalPointer(type: number, stride: number, offset: number){
+    public glNormalPointer(type: any, stride: any, offset: any){
         this.gl11.glNormalPointer(type, stride, offset);
 
     }
@@ -401,7 +424,7 @@ export class JOGL11 extends JOGL10 implements GL11 {
     }
 
 
-    public glTexCoordPointer(size: number, type: number, stride: number, offset: number){
+    public glTexCoordPointer(size: any, type: any, stride: any, offset: any){
         this.gl11.glTexCoordPointer(size, type, stride, offset);
 
     }
@@ -485,7 +508,7 @@ export class JOGL11 extends JOGL10 implements GL11 {
     }
 
 
-    public glVertexPointer(size: number, type: number, stride: number, offset: number){
+    public glVertexPointer(size: any, type: any, stride: any, offset: any){
         this.gl11.glVertexPointer(size, type, stride, offset);
 
     }

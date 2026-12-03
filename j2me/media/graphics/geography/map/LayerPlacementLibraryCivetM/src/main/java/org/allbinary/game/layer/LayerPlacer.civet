@@ -82,11 +82,11 @@ export class LayerPlacer
     extends Object {
 
 
-    private readonly enumerationUtil: EnumerationUtil = EnumerationUtil.getInstance()!;
+    readonly enumerationUtil: EnumerationUtil = EnumerationUtil.getInstance()!;
 
     readonly layerInterfaceVisitor: LayerInterfaceVisitor;
 
-    private readonly dimension: GPoint;
+    readonly dimension: GPoint;
 
     public constructor(layerInterfaceVisitor: LayerInterfaceVisitor, dimension: GPoint){
 
@@ -113,7 +113,7 @@ export class LayerPlacer
 
         for (
             let index: number = 0;index < size; index++) {
-            layerPlacementInterface= list.objectArray[index]! as LayerPlacementInterface;
+            layerPlacementInterface= list.objectArray[index]! as unknown as LayerPlacementInterface;
 
             this.process(layerPlacementInterface);
 
@@ -157,9 +157,9 @@ export class LayerPlacer
 
 
         while(this.enumerationUtil!.hasMoreElements(enumeration)) {
-            point= this.enumerationUtil!.nextElement(enumeration)! as GPoint;
+            point= this.enumerationUtil!.nextElement(enumeration)! as unknown as GPoint;
 
-            layerHashtable= hashtable.get(point) as ABHashtable<any, any>;
+            layerHashtable= hashtable.get(point) as unknown as ABHashtable<any, any>;
 
             x= point.getX() + relativePoint!.getX();
 

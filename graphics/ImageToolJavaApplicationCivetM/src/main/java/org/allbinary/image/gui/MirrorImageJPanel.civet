@@ -115,13 +115,13 @@ export class MirrorImageJPanel extends JPanel implements ImageProcessorInputComp
 
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
 
-    private readonly commonStrings: CommonStrings = CommonStrings.getInstance()!;
+    readonly commonStrings: CommonStrings = CommonStrings.getInstance()!;
 
-    private readonly imageStrings: ImageStrings = ImageStrings.getInstance()!;
+    readonly imageStrings: ImageStrings = ImageStrings.getInstance()!;
 
-    private imageProcessorInput: ImageProcessorInput;
+    imageProcessorInput: ImageProcessorInput;
 
-    private result: BufferedImage;
+    result: BufferedImage;
 
     public constructor(imageProcessorInput: ImageProcessorInput){
         super();
@@ -139,74 +139,74 @@ export class MirrorImageJPanel extends JPanel implements ImageProcessorInputComp
 
 
     public process(){
-        new class extends Thread {
+        ((outer$MirrorImageJPanel: MirrorImageJPanel) => new class extends Thread {
 
-            public run(){
+                public run(){
 
-                let logUtil: LogUtil = LogUtil.getInstance()!;;
-
-
-                try { 
-                    let imageProcessorInput: ImageProcessorInput = outer$MirrorImageJPanel.getImageProcessorInput()!;;
+                    let logUtil: LogUtil = LogUtil.getInstance()!;;
 
 
-                    let bufferedImageArray: BufferedImage[] = imageProcessorInput!.getBufferedImageArray()!;;
+                    try { 
+                        let imageProcessorInput: ImageProcessorInput = outer$MirrorImageJPanel.getImageProcessorInput()!;;
 
 
+                        let bufferedImageArray: BufferedImage[] = imageProcessorInput!.getBufferedImageArray()!;;
 
 
 
-                    for (
-                        let index: number = 0;index < bufferedImageArray!.length; index++) {
-                        outer$MirrorImageJPanel.result= MirrorImageUtil.getInstance()!.getImage(bufferedImageArray[index]!, outer$MirrorImageJPanel.verticleJCheckBox!.isSelected(), outer$MirrorImageJPanel.horizontalJCheckBox!.isSelected());
 
 
-                        let file: File = imageProcessorInput!.getFiles()[index]!;;
+                        for (
+                            let index: number = 0;index < bufferedImageArray!.length; index++) {
+                            outer$MirrorImageJPanel.result= MirrorImageUtil.getInstance()!.getImage(bufferedImageArray[index]!, outer$MirrorImageJPanel.verticleJCheckBox!.isSelected(), outer$MirrorImageJPanel.horizontalJCheckBox!.isSelected());
 
 
-                        if(outer$MirrorImageJPanel.writeOverOriginalJRadioButton!.isSelected()) {
+                            let file: File = imageProcessorInput!.getFiles()[index]!;;
+
+
+                            if(outer$MirrorImageJPanel.writeOverOriginalJRadioButton!.isSelected()) {
+
+                            }
+
+                            else  if(outer$MirrorImageJPanel.renameJRadioButton!.isSelected()) {
+
+                                let filePath: string = file.getAbsolutePath()!;;
+
+
+                                let extensionIndex: number = filePath!.indexOf(outer$MirrorImageJPanel.imageStrings!.PNG_EXTENSION)!;;
+
+                                filePath= filePath!.substring(0, extensionIndex) + "_mirror" + outer$MirrorImageJPanel.imageStrings!.PNG_EXTENSION;
+
+                                logUtil!.putF("Renamed File: " + filePath, this, outer$MirrorImageJPanel.commonStrings!.RUN);
+
+                                file= new File(filePath);
+
+
+                            }
+
+
+                            let isWritten: boolean = ImageIO.write(outer$MirrorImageJPanel.result as unknown as RenderedImage, outer$MirrorImageJPanel.imageStrings!.PNG, file)!;;
+
+                            logUtil!.putF("File: " + file + " Wrote: " + isWritten, this, outer$MirrorImageJPanel.commonStrings!.RUN);
+
+                            outer$MirrorImageJPanel.getParent()!.repaint();
 
                         }
 
-                        else  if(outer$MirrorImageJPanel.renameJRadioButton!.isSelected()) {
+                    }
+                    catch (caught: any) {
+                        {
+                            const e = caught;
 
-                            let filePath: string = file.getAbsolutePath()!;;
-
-
-                            let extensionIndex: number = filePath!.indexOf(imageStrings!.PNG_EXTENSION)!;;
-
-                            filePath= filePath!.substring(0, extensionIndex) + "_mirror" + imageStrings!.PNG_EXTENSION;
-
-                            logUtil!.putF("Renamed File: " + filePath, this, commonStrings!.RUN);
-
-                            file= new File(filePath);
+                            logUtil!.put(outer$MirrorImageJPanel.commonStrings!.EXCEPTION, this, outer$MirrorImageJPanel.commonStrings!.RUN, e);
 
 
                         }
-
-
-                        let isWritten: boolean = ImageIO.write(outer$MirrorImageJPanel.result as RenderedImage, imageStrings!.PNG, file)!;;
-
-                        logUtil!.putF("File: " + file + " Wrote: " + isWritten, this, commonStrings!.RUN);
-
-                        outer$MirrorImageJPanel.getParent()!.repaint();
-
                     }
 
                 }
-                catch (caught: any) {
-                    {
-                        const e = caught;
 
-                        logUtil!.put(commonStrings!.EXCEPTION, this, commonStrings!.RUN, e);
-
-
-                    }
-                }
-
-            }
-
-        }().start();
+            }())(this).start();
 
     }
 
@@ -216,24 +216,24 @@ export class MirrorImageJPanel extends JPanel implements ImageProcessorInputComp
 
         this.buttonGroup= new ButtonGroup();
 
-        this.jPanel1= new class extends JPanel {
+        this.jPanel1= ((outer$MirrorImageJPanel: MirrorImageJPanel) => new class extends JPanel {
 
-            public paint(graphics: Graphics){
+                public paint(graphics: Graphics){
 
-                if(outer$MirrorImageJPanel.result != 
-                    null
-                ) {
-                    graphics.drawImage(outer$MirrorImageJPanel.result, 0, 0, outer$MirrorImageJPanel.result.getWidth(
-                            null), outer$MirrorImageJPanel.result.getHeight(
-                            null), 
-                        null);
+                    if(outer$MirrorImageJPanel.result != 
+                        null
+                    ) {
+                        graphics.drawImage(outer$MirrorImageJPanel.result, 0, 0, outer$MirrorImageJPanel.result.getWidth(
+                                null), outer$MirrorImageJPanel.result.getHeight(
+                                null), 
+                            null);
 
+
+                    }
 
                 }
 
-            }
-
-        }();
+            }())(this);
 
         this.jPanel2= new JPanel();
 
@@ -272,25 +272,25 @@ export class MirrorImageJPanel extends JPanel implements ImageProcessorInputComp
 
         this.generateJButton!.setText("Generate");
 
-        this.generateJButton!.addActionListener(new class extends ActionListener {
+        this.generateJButton!.addActionListener(((outer$MirrorImageJPanel: MirrorImageJPanel) => new class extends ActionListener {
 
-                public actionPerformed(evt: ActionEvent){
-                    generateJButtonActionPerformed(evt);
+                    public actionPerformed(evt: ActionEvent){
+                        outer$MirrorImageJPanel.generateJButtonActionPerformed(evt);
 
-                }
+                    }
 
-            }());
+                }())(this));
 
         this.renameJRadioButton!.setText("Save As filename_mirror");
 
-        this.renameJRadioButton!.addActionListener(new class extends ActionListener {
+        this.renameJRadioButton!.addActionListener(((outer$MirrorImageJPanel: MirrorImageJPanel) => new class extends ActionListener {
 
-                public actionPerformed(evt: ActionEvent){
-                    renameJRadioButtonActionPerformed(evt);
+                    public actionPerformed(evt: ActionEvent){
+                        outer$MirrorImageJPanel.renameJRadioButtonActionPerformed(evt);
 
-                }
+                    }
 
-            }());
+                }())(this));
 
         this.writeOverOriginalJRadioButton!.setText("Write Over Original");
 
@@ -336,27 +336,27 @@ export class MirrorImageJPanel extends JPanel implements ImageProcessorInputComp
     }
 
 
-    private buttonGroup: ButtonGroup;
+    buttonGroup: ButtonGroup;
 
-    private generateJButton: JButton;
+    generateJButton: JButton;
 
-    private horizontalJCheckBox: JCheckBox;
+    horizontalJCheckBox: JCheckBox;
 
-    private jLabel2: JLabel;
+    jLabel2: JLabel;
 
-    private jLayeredPane1: JLayeredPane;
+    jLayeredPane1: JLayeredPane;
 
-    private jPanel1: JPanel;
+    jPanel1: JPanel;
 
-    private jPanel2: JPanel;
+    jPanel2: JPanel;
 
-    private jPanel3: JPanel;
+    jPanel3: JPanel;
 
-    private renameJRadioButton: JRadioButton;
+    renameJRadioButton: JRadioButton;
 
-    private verticleJCheckBox: JCheckBox;
+    verticleJCheckBox: JCheckBox;
 
-    private writeOverOriginalJRadioButton: JRadioButton;
+    writeOverOriginalJRadioButton: JRadioButton;
 
     public getImageProcessorInput(): ImageProcessorInput{
 

@@ -82,16 +82,16 @@ export class DirectoryDataModel
     implements DomNodeInterface, TransformInterface {
 
 
-    private readonly fileBasicArrayList: BasicArrayList;
+    readonly fileBasicArrayList: BasicArrayList;
 
-    private transformDocumentInterface: TransformDocumentInterface;
+    transformDocumentInterface: TransformDocumentInterface;
 
     public constructor(file: AbFile){
 
         super();
         this.fileBasicArrayList= Directory.getInstance()!.search(file);
 
-        this.transformDocumentInterface= TransformDocumentFactory.getInstance() as TransformDocumentInterface;
+        this.transformDocumentInterface= TransformDocumentFactory.getInstance() as unknown as TransformDocumentInterface;
 
     }
 
@@ -157,7 +157,7 @@ export class DirectoryDataModel
 
         for (
             let index: number = 0;index < size; index++) {
-            nextFile= this.fileBasicArrayList!.get(index) as AbFile;
+            nextFile= this.fileBasicArrayList!.get(index) as unknown as AbFile;
 
             fileNode= new FileDomDataModel(nextFile).toXmlNode(document);
 

@@ -58,7 +58,7 @@ import { DropLayerInterface } from './DropLayerInterface.js';
 export class DropLayerProcessor extends BasicLayerProcessor {
 
 
-    private static readonly LAYER_PROCESSOR: BasicLayerProcessor = new DropLayerProcessor();
+    static readonly LAYER_PROCESSOR: BasicLayerProcessor = new DropLayerProcessor();
 
     public static getInstance(): BasicLayerProcessor{
 
@@ -97,11 +97,11 @@ export class DropLayerProcessor extends BasicLayerProcessor {
 
         for (
             let index: number = 0;index < size; index++) {
-            layerInterface= list.objectArray[index]! as AllBinaryLayer;
+            layerInterface= list.objectArray[index]! as unknown as AllBinaryLayer;
 
-            dropLayerInterface= layerInterface as unknown as DropLayerInterface;
+            dropLayerInterface= layerInterface as unknown as unknown as DropLayerInterface;
 
-            layerInterface= dropLayerInterface!.getDroppedLayer() as unknown as AllBinaryLayer;
+            layerInterface= dropLayerInterface!.getDroppedLayer() as unknown as unknown as AllBinaryLayer;
 
             allBinaryLayerManager!.append(layerInterface);
 

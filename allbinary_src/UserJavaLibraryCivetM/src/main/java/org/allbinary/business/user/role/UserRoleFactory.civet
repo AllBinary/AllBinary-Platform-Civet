@@ -98,7 +98,7 @@ export class UserRoleFactory
     extends Object {
 
 
-    private static readonly instance: UserRoleFactory = new UserRoleFactory();
+    static readonly instance: UserRoleFactory = new UserRoleFactory();
 
     public static getInstance(): UserRoleFactory{
 
@@ -110,7 +110,7 @@ export class UserRoleFactory
     }
 
 
-    private readonly basicUserRoleFactory: BasicUserRoleFactory = BasicUserRoleFactory.getInstance()!;
+    readonly basicUserRoleFactory: BasicUserRoleFactory = BasicUserRoleFactory.getInstance()!;
 
     public readonly INSTALLER: UserRole = new UserRoleB(this.basicUserRoleFactory!.INSTALLER, 
         null);

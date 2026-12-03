@@ -92,13 +92,13 @@ export class DownloadItemsRequestHelper extends ModifyTable {
 
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
 
-    private readonly downloadableItem: DownloadableItem;
+    readonly downloadableItem: DownloadableItem;
 
     public constructor(hashMap: HashMap<any, any>, pageContext: PageContext){
 
         super();
 
-        let inventoryTag: HelperTag = hashMap!.get(AbTagData.PARENT) as HelperTag;;
+        let inventoryTag: HelperTag = hashMap!.get(AbTagData.PARENT) as unknown as HelperTag;;
 
 
         let inventoryItemViewParentTagHelper: InventoryItemViewParentTagHelper = InventoryItemViewParentTagHelper.getInstance()!;;

@@ -80,7 +80,7 @@ export class MakeCountedPartsSingletonArrayFactory
     extends Object {
 
 
-    private static readonly instance: MakeCountedPartsSingletonArrayFactory = new MakeCountedPartsSingletonArrayFactory();
+    static readonly instance: MakeCountedPartsSingletonArrayFactory = new MakeCountedPartsSingletonArrayFactory();
 
     public static getInstance(): MakeCountedPartsSingletonArrayFactory{
 
@@ -94,7 +94,7 @@ export class MakeCountedPartsSingletonArrayFactory
 
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
 
-    private list: BasicArrayList = BasicArrayListUtil.getInstance()!.getImmutableInstance()!;
+    list: BasicArrayList = BasicArrayListUtil.getInstance()!.getImmutableInstance()!;
 
     //@Throws(Exception.constructor)
 
@@ -126,7 +126,7 @@ export class MakeCountedPartsSingletonArrayFactory
 
         for (
             let index: number = 0;index < size; index++) {
-            layerInterfaceFactoryInterface= countedBasicArrayList!.objectArray[index]! as CountedPickedUpLayerInterfaceFactory;
+            layerInterfaceFactoryInterface= countedBasicArrayList!.objectArray[index]! as unknown as CountedPickedUpLayerInterfaceFactory;
 
             this.list.add(new CountedLayerInterfaceFactoryPart(0, layerInterfaceFactoryInterface));
 
@@ -160,7 +160,7 @@ export class MakeCountedPartsSingletonArrayFactory
 
         for (
             let index: number = 0;index < newSize; index++) {
-            newPartInterfaceArray[index]= this.list.get(index) as PartInterface;
+            newPartInterfaceArray[index]= this.list.get(index) as unknown as PartInterface;
 
         }
 

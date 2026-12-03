@@ -74,7 +74,7 @@ export class BasicArrayListUtil
     extends Object {
 
 
-    private static readonly instance: BasicArrayListUtil = new BasicArrayListUtil();
+    static readonly instance: BasicArrayListUtil = new BasicArrayListUtil();
 
     public static getInstance(): BasicArrayListUtil{
 
@@ -120,9 +120,9 @@ export class BasicArrayListUtil
 
     public readonly NULL_ARRAY_OF_ARRAY: BasicArrayList[][] = new Array(0).fill(null).map(() => new Array(0).fill(null));
 
-    private readonly myRandomFactory: MyRandomFactory = MyRandomFactory.getInstance()!;
+    readonly myRandomFactory: MyRandomFactory = MyRandomFactory.getInstance()!;
 
-    private readonly immutableInstance: BasicArrayList = new ImmutableBasicArrayList("Immutable", 0);
+    readonly immutableInstance: BasicArrayList = new ImmutableBasicArrayList("Immutable", 0);
 
     public getRandom(list: BasicArrayList): any{
 
@@ -200,7 +200,7 @@ export class BasicArrayListUtil
         for (
             let index: number = size - 1;index >= 0; index--) {
 
-            let usedList: BasicArrayList = list.objectArray[index]! as BasicArrayList;;
+            let usedList: BasicArrayList = list.objectArray[index]! as unknown as BasicArrayList;;
 
             stringBuffer!.append(S_LABEL);
 

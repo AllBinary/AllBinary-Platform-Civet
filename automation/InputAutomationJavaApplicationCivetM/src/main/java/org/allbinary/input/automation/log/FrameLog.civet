@@ -76,17 +76,17 @@ export class FrameLog
     extends Object {
 
 
-    private static frameBytes: number[] = Array.from(new TextEncoder().encode("Frame: "), byte => (byte << 24) >> 24)!;
+    static frameBytes: number[] = Array.from(new TextEncoder().encode("Frame: "), byte => (byte << 24) >> 24)!;
 
-    private static info: number[] = Array.from(new TextEncoder().encode("Info: \n"), byte => (byte << 24) >> 24)!;
+    static info: number[] = Array.from(new TextEncoder().encode("Info: \n"), byte => (byte << 24) >> 24)!;
 
-    private static actions: number[] = Array.from(new TextEncoder().encode("Actions: \n"), byte => (byte << 24) >> 24)!;
+    static actions: number[] = Array.from(new TextEncoder().encode("Actions: \n"), byte => (byte << 24) >> 24)!;
 
-    private readonly frame: Long;
+    readonly frame: Long;
 
-    private infoStringBuffer: StringMaker = new StringMaker();
+    infoStringBuffer: StringMaker = new StringMaker();
 
-    private actionsStringBuffer: StringMaker = new StringMaker();
+    actionsStringBuffer: StringMaker = new StringMaker();
 
     public constructor(frame: Long){
 
@@ -147,7 +147,7 @@ export class FrameLog
 
         fileOutputStream!.write(FrameLog.frameBytes);
 
-        fileOutputStream!.write(Array.from(new TextEncoder().encode(getFrame()!.toString()!), byte => (byte << 24) >> 24));
+        fileOutputStream!.write(Array.from(new TextEncoder().encode(this.getFrame()!.toString()!), byte => (byte << 24) >> 24));
 
         fileOutputStream!.write('\n');
 

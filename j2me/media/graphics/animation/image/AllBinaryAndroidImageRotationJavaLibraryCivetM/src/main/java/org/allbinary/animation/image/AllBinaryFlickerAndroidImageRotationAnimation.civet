@@ -66,19 +66,19 @@ import { ImageBaseRotationAnimation } from './ImageBaseRotationAnimation.js';
 export class AllBinaryFlickerAndroidImageRotationAnimation extends ImageBaseRotationAnimation {
 
 
-    private readonly imageModifierUtil: ImageModifierUtil = ImageModifierUtil.getInstanceOrCreate()!;
+    readonly imageModifierUtil: ImageModifierUtil = ImageModifierUtil.getInstanceOrCreate()!;
 
-    private readonly androidImageUtil: AndroidImageUtil = AndroidImageUtil.getInstance()!;
+    readonly androidImageUtil: AndroidImageUtil = AndroidImageUtil.getInstance()!;
 
-    private readonly matrix: Matrix = new Matrix();
+    readonly matrix: Matrix = new Matrix();
 
-    private readonly halfWidth: number;
+    readonly halfWidth: number;
 
-    private readonly halfHeight: number;
+    readonly halfHeight: number;
 
-    private readonly increment: number;
+    readonly increment: number;
 
-    private readonly originalImage: Image;
+    readonly originalImage: Image;
 
     public constructor(originalImage: Image, image: Image, angleInfo: AngleInfo, totalAngle: number, animationBehavior: AnimationBehavior){
         super(image, angleInfo, totalAngle, animationBehavior);

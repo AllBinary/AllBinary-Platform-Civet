@@ -146,25 +146,25 @@ export class SelectedRTSLayersPlayerGameInput extends PlayerGameInput {
 
     readonly inputProcessorArray: GameInputProcessor[] = new Array(InputFactory.getInstance()!.MAX);
 
-    private readonly list: BasicArrayList;
+    readonly list: BasicArrayList;
 
     readonly isSingleKeyProcessing: boolean = Features.getInstance()!.isFeature(InputFeatureFactory.getInstance()!.SINGLE_KEY_REPEAT_PRESS) || Features.getInstance()!.isFeature(InputFeatureFactory.getInstance()!.SINGLE_KEY_PRESS);
 
-    private selectedRTSLayersList: BasicArrayList = new BasicArrayListD();
+    selectedRTSLayersList: BasicArrayList = new BasicArrayListD();
 
-    private preSelectedRTSLayersList: BasicArrayList = new BasicArrayListD();
+    preSelectedRTSLayersList: BasicArrayList = new BasicArrayListD();
 
-    private paintSelectedRTSLayersList: BasicArrayList = BasicArrayListUtil.getInstance()!.getImmutableInstance()!;
+    paintSelectedRTSLayersList: BasicArrayList = BasicArrayListUtil.getInstance()!.getImmutableInstance()!;
 
-    private rtsPlayerLayerInterface: RTSPlayerLayerInterface;
+    rtsPlayerLayerInterface: RTSPlayerLayerInterface;
 
-    private readonly selectRTSLayerVisitorInterface: Visitor;
+    readonly selectRTSLayerVisitorInterface: Visitor;
 
-    private readonly upgradeGameNotificationEvent: GameNotificationEvent;
+    readonly upgradeGameNotificationEvent: GameNotificationEvent;
 
-    private readonly noMoneyGameNotificationEvent: GameNotificationEvent;
+    readonly noMoneyGameNotificationEvent: GameNotificationEvent;
 
-    private readonly downgradeGameNotificationEvent: GameNotificationEvent;
+    readonly downgradeGameNotificationEvent: GameNotificationEvent;
 
     public constructor(towerInfoPaintable: RTSLayerInfoPaintable, rtsPlayerLayerInterface: RTSPlayerLayerInterface, list: BasicArrayList, playerInputId: number, selectRTSLayerVisitorFactoryInterface: SelectRTSLayerVisitorFactoryInterface){
         super(list, new BasicArrayListD(), playerInputId);
@@ -199,7 +199,7 @@ export class SelectedRTSLayersPlayerGameInput extends PlayerGameInput {
 
     public setAllBinaryGameLayerManager(allBinaryGameLayerManager: AllBinaryGameLayerManager){
 
-        let geographicMapCompositeInterface: GeographicMapCompositeInterface = allBinaryGameLayerManager as GeographicMapCompositeInterface;;
+        let geographicMapCompositeInterface: GeographicMapCompositeInterface = allBinaryGameLayerManager as unknown as GeographicMapCompositeInterface;;
 
 
         let geographicMapInterface: BasicGeographicMap = geographicMapCompositeInterface!.getGeographicMapInterface()[0]!;;
@@ -251,7 +251,7 @@ export class SelectedRTSLayersPlayerGameInput extends PlayerGameInput {
         for (
             let index: number = this.selectedRTSLayersList!.size() - 1;index >= 0; index--) {
 
-            let rtsLayer: RTSLayer = this.selectedRTSLayersList!.get(index) as RTSLayer;;
+            let rtsLayer: RTSLayer = this.selectedRTSLayersList!.get(index) as unknown as RTSLayer;;
 
 
             if(rtsLayer!.isUpgradeable()) {
@@ -302,7 +302,7 @@ export class SelectedRTSLayersPlayerGameInput extends PlayerGameInput {
 
         if(anyChanged) {
 
-            let rtsPlayerGameInput: RTSPlayerGameInput = (this.rtsPlayerLayerInterface!.getPlayerGameInput() as RTSPlayerGameInput);;
+            let rtsPlayerGameInput: RTSPlayerGameInput = (this.rtsPlayerLayerInterface!.getPlayerGameInput() as unknown as RTSPlayerGameInput);;
 
             rtsPlayerGameInput!.updatePaintable();
 
@@ -325,7 +325,7 @@ export class SelectedRTSLayersPlayerGameInput extends PlayerGameInput {
         for (
             let index: number = this.selectedRTSLayersList!.size()!;--index >= 0; ) {
 
-            let rtsLayer: RTSLayer = this.selectedRTSLayersList!.get(index) as RTSLayer;;
+            let rtsLayer: RTSLayer = this.selectedRTSLayersList!.get(index) as unknown as RTSLayer;;
 
 
             if(rtsLayer!.isDowngradeable()) {
@@ -358,7 +358,7 @@ export class SelectedRTSLayersPlayerGameInput extends PlayerGameInput {
 
         if(anyChanged) {
 
-            let rtsPlayerGameInput: RTSPlayerGameInput = (this.rtsPlayerLayerInterface!.getPlayerGameInput() as RTSPlayerGameInput);;
+            let rtsPlayerGameInput: RTSPlayerGameInput = (this.rtsPlayerLayerInterface!.getPlayerGameInput() as unknown as RTSPlayerGameInput);;
 
             rtsPlayerGameInput!.updatePaintable();
 
@@ -410,7 +410,7 @@ export class SelectedRTSLayersPlayerGameInput extends PlayerGameInput {
             for (
                 let index: number = 0;index < size; index++) {
 
-                let gameKeyEvent: GameKeyEvent = this.list.get(index) as GameKeyEvent;;
+                let gameKeyEvent: GameKeyEvent = this.list.get(index) as unknown as GameKeyEvent;;
 
                 key= gameKeyEvent!.getKey();
 
@@ -541,7 +541,7 @@ export class SelectedRTSLayersPlayerGameInput extends PlayerGameInput {
 
 
             //if statement needs to be on the same line and ternary does not work the same way.
-            return this.selectedRTSLayersList!.get(this.selectedRTSLayersList!.size() - 1) as CollidableDestroyableDamageableLayer;
+            return this.selectedRTSLayersList!.get(this.selectedRTSLayersList!.size() - 1) as unknown as CollidableDestroyableDamageableLayer;
 
 
         }
@@ -576,7 +576,7 @@ export class SelectedRTSLayersPlayerGameInput extends PlayerGameInput {
         for (
             let index: number = this.preSelectedRTSLayersList!.size() - 1;index >= 0; index--) {
 
-            let rtsLayer: RTSLayer = this.preSelectedRTSLayersList!.get(index) as RTSLayer;;
+            let rtsLayer: RTSLayer = this.preSelectedRTSLayersList!.get(index) as unknown as RTSLayer;;
 
             rtsLayer!.select();
 
@@ -602,7 +602,7 @@ export class SelectedRTSLayersPlayerGameInput extends PlayerGameInput {
         for (
             let index: number = this.preSelectedRTSLayersList!.size() - 1;index >= 0; index--) {
 
-            let rtsLayer: RTSLayer = this.preSelectedRTSLayersList!.get(index) as RTSLayer;;
+            let rtsLayer: RTSLayer = this.preSelectedRTSLayersList!.get(index) as unknown as RTSLayer;;
 
             rtsLayer!.deselect();
 
@@ -621,7 +621,7 @@ export class SelectedRTSLayersPlayerGameInput extends PlayerGameInput {
         for (
             let index: number = this.selectedRTSLayersList!.size() - 1;index >= 0; index--) {
 
-            let rtsLayer: RTSLayer = this.selectedRTSLayersList!.get(index) as RTSLayer;;
+            let rtsLayer: RTSLayer = this.selectedRTSLayersList!.get(index) as unknown as RTSLayer;;
 
             rtsLayer!.deselect();
 

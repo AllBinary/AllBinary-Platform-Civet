@@ -67,7 +67,7 @@ export class WaypointPathRunnableBase
     implements RunnableInterface, PriorityRunnable {
 
 
-    private readonly layerDistanceUtil: LayerDistanceUtil = LayerDistanceUtil.getInstance()!;
+    readonly layerDistanceUtil: LayerDistanceUtil = LayerDistanceUtil.getInstance()!;
 
     pathFindingLayer: PathFindingLayerInterface = NullPathFindingLayer.NULL_PATH_FINDING_LAYER;
 
@@ -109,10 +109,10 @@ export class WaypointPathRunnableBase
 
     public setPriority(){
 
-        let pathFindingLayer: AllBinaryLayer = this.pathFindingLayer as AllBinaryLayer;;
+        let pathFindingLayer: AllBinaryLayer = this.pathFindingLayer as unknown as AllBinaryLayer;;
 
 
-        let targetLayer: AllBinaryLayer = this.targetPathFindingLayer as AllBinaryLayer;;
+        let targetLayer: AllBinaryLayer = this.targetPathFindingLayer as unknown as AllBinaryLayer;;
 
 
         if(targetLayer != 

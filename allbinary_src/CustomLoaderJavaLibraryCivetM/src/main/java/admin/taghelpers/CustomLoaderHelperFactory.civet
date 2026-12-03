@@ -64,9 +64,9 @@ export class CustomLoaderHelperFactory
     implements TagHelperFactoryInterface {
 
 
-    private static readonly CLASSNAME: string = "admin.taghelpers.CustomLoaderHelper";
+    static readonly CLASSNAME: string = "admin.taghelpers.CustomLoaderHelper";
 
-    private static readonly FACTORYNAME: string = "CustomLoaderHelperFactory";
+    static readonly FACTORYNAME: string = "CustomLoaderHelperFactory";
 
     public constructor(){
 
@@ -92,7 +92,7 @@ export class CustomLoaderHelperFactory
 
 
         //if statement needs to be on the same line and ternary does not work the same way.
-        return HelperFactory.getInstance(abeClientInformation, FACTORYNAME, CLASSNAME, hashMap, pageContext);;
+        return HelperFactory.getInstance(abeClientInformation, CustomLoaderHelperFactory.FACTORYNAME, CustomLoaderHelperFactory.CLASSNAME, hashMap, pageContext);;
 
     }
 
@@ -104,7 +104,7 @@ export class CustomLoaderHelperFactory
 
 
         //if statement needs to be on the same line and ternary does not work the same way.
-        return HelperFactory.getInstance(abeClientInformation, FACTORYNAME, CustomLoaderHelperFactory.CLASSNAME);;
+        return HelperFactory.getInstance(abeClientInformation, CustomLoaderHelperFactory.FACTORYNAME, CustomLoaderHelperFactory.CLASSNAME);;
 
     }
 

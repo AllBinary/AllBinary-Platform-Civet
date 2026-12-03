@@ -66,7 +66,7 @@ import { PrimitiveIntUtil } from '../../../../org/allbinary/logic/math/Primitive
 export class ImageAnimation extends IndexedAnimation {
 
 
-    private readonly image: Image;
+    readonly image: Image;
 
     public constructor(image: Image, animationBehavior: AnimationBehavior){
         super(animationBehavior);
@@ -137,7 +137,7 @@ export class ImageAnimation extends IndexedAnimation {
     }
 
 
-    private anchor: number = Anchor.TOP_LEFT;
+    anchor: number = Anchor.TOP_LEFT;
 
     public paintXY(graphics: Graphics, x: number, y: number){
         graphics.drawImage(this.image, x, y, this.anchor);

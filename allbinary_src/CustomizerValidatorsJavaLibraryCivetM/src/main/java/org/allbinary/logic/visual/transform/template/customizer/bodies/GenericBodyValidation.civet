@@ -99,36 +99,36 @@ import { BodyData } from './BodyData.js';
 export class GenericBodyValidation extends Validation implements DomNodeInterface {
 
 
-    readonly logUtil: LogUtil = LogUtil.getInstance()!;
+    logUtil: LogUtil = LogUtil.getInstance()!;
 
-    private body: string;
+    body: string;
 
     public constructor(...args: any[]) {
         super();if(args.length === 0) {
 
-            this.constructor$0();
+            this.constructor$GenericBodyValidation$0();
 
         }
         else if(args.length === 1 && args[0] instanceof Document) {
 
-            this.constructor$1(args[0]);
+            this.constructor$GenericBodyValidation$1(args[0]);
 
         }
         else if(args.length === 1) {
 
-            this.constructor$2(args[0]);
+            this.constructor$GenericBodyValidation$2(args[0]);
 
         }
 
     }
 
-    private constructor$0(): void {
+    private constructor$GenericBodyValidation$0(): void {
         this.body= StringUtil.getInstance()!.EMPTY_STRING;
 
 
     }
 
-    private constructor$1(document: Document): void {
+    private constructor$GenericBodyValidation$1(document: Document): void {
 
         let nodeList: NodeList = document.getElementsByTagName(BodyData.getInstance()!.NAME)!;;
 
@@ -151,7 +151,7 @@ export class GenericBodyValidation extends Validation implements DomNodeInterfac
 
     }
 
-    private constructor$2(hashMap: HashMap<any, any>): void {
+    private constructor$GenericBodyValidation$2(hashMap: HashMap<any, any>): void {
         this.getFormData(hashMap);
 
 

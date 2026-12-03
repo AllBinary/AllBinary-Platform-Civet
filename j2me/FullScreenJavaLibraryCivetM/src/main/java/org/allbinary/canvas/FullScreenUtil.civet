@@ -60,7 +60,7 @@ export class FullScreenUtil
     extends Object {
 
 
-    private static readonly instance: FullScreenUtil = new FullScreenUtil();
+    static readonly instance: FullScreenUtil = new FullScreenUtil();
 
     public static getInstance(): FullScreenUtil{
 
@@ -75,7 +75,7 @@ export class FullScreenUtil
     //@Throws(Exception.constructor)
 
     public initOnRun(fullScreenInterface: Canvas, commandListener: CommandListener){
-        (fullScreenInterface as RunnableCanvas).waitOnNotify(0);
+        (fullScreenInterface as unknown as RunnableCanvas).waitOnNotify(0);
 
 
         if(commandListener != 

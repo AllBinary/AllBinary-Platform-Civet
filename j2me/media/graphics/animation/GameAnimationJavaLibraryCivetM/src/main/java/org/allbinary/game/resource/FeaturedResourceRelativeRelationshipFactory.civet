@@ -75,7 +75,7 @@ import { ResourceRelativeRelationshipFactoryInterface } from './ResourceRelative
 export class FeaturedResourceRelativeRelationshipFactory extends FeaturedResourceFactory {
 
 
-    private static INSTANCE: FeaturedResourceRelativeRelationshipFactory = new FeaturedResourceRelativeRelationshipFactory();
+    static INSTANCE: FeaturedResourceRelativeRelationshipFactory = new FeaturedResourceRelativeRelationshipFactory();
 
     public static getInstance(): FeaturedResourceRelativeRelationshipFactory{
 
@@ -93,7 +93,7 @@ export class FeaturedResourceRelativeRelationshipFactory extends FeaturedResourc
     }
 
 
-    private readonly basicArrayListUtil: BasicArrayListUtil = BasicArrayListUtil.getInstance()!;
+    readonly basicArrayListUtil: BasicArrayListUtil = BasicArrayListUtil.getInstance()!;
 
     //@Throws(Exception.constructor)
 
@@ -111,7 +111,7 @@ export class FeaturedResourceRelativeRelationshipFactory extends FeaturedResourc
         for (
             let index: number = 0;index < size; index++) {
 
-            let featureInterface: ResourceRelativeRelationshipFactoryInterface = featureReleaseList!.objectArray[index]! as ResourceRelativeRelationshipFactoryInterface;;
+            let featureInterface: ResourceRelativeRelationshipFactoryInterface = featureReleaseList!.objectArray[index]! as unknown as ResourceRelativeRelationshipFactoryInterface;;
 
 
             if(featureInterface!.isFeature()) {
@@ -161,7 +161,7 @@ export class FeaturedResourceRelativeRelationshipFactory extends FeaturedResourc
         for (
             let index: number = 0;index < size; index++) {
 
-            let relativeRelationship: RelativeRelationship = list.objectArray[index]! as RelativeRelationship;;
+            let relativeRelationship: RelativeRelationship = list.objectArray[index]! as unknown as RelativeRelationship;;
 
             newList!.add(new RelativeLayerRelationship(layer, pointFactory!.createXY(relativeRelationship!.getX(), relativeRelationship!.getY()), BasicArrayListUtil.getInstance()!.getImmutableInstance()));
 

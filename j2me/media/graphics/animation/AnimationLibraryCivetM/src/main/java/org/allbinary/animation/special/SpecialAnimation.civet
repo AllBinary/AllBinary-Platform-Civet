@@ -52,7 +52,7 @@ import { SpecialAnimationInterface } from './SpecialAnimationInterface.js';
 export class SpecialAnimation extends IndexedAnimation implements SpecialAnimationInterface {
 
 
-    private static readonly NULL_SPECIAL_ANIMATION: SpecialAnimation = new SpecialAnimation(new IndexedAnimationBehavior(1, 250));
+    static readonly NULL_SPECIAL_ANIMATION: SpecialAnimation = new SpecialAnimation(new IndexedAnimationBehavior(1, 250));
 
     public static getInstance(): SpecialAnimation{
 
@@ -75,7 +75,7 @@ export class SpecialAnimation extends IndexedAnimation implements SpecialAnimati
 
     public nextFrame(){
 
-        let indexedAnimationBehavior: IndexedAnimationBehavior = (this.animationBehaviorP as IndexedAnimationBehavior);;
+        let indexedAnimationBehavior: IndexedAnimationBehavior = (this.animationBehaviorP as unknown as IndexedAnimationBehavior);;
 
         indexedAnimationBehavior!.loopIndex++;
 

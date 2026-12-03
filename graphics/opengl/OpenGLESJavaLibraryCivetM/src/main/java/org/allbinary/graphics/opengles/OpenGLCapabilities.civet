@@ -108,7 +108,7 @@ export class OpenGLCapabilities
     extends Object {
 
 
-    private static readonly instance: OpenGLCapabilities = new OpenGLCapabilities();
+    static readonly instance: OpenGLCapabilities = new OpenGLCapabilities();
 
     public static getInstance(): OpenGLCapabilities{
 
@@ -124,25 +124,25 @@ export class OpenGLCapabilities
 
     public readonly CUSTOM_GL_SURFACE_VIEW: boolean = true;
 
-    private readonly stringUtil: StringUtil = StringUtil.getInstance()!;
+    readonly stringUtil: StringUtil = StringUtil.getInstance()!;
 
-    private initialized: boolean = false;
+    initialized: boolean = false;
 
-    private glVersionString: string = this.stringUtil!.EMPTY_STRING;
+    glVersionString: string = this.stringUtil!.EMPTY_STRING;
 
-    private glShaderVersionString: string = this.stringUtil!.EMPTY_STRING;
+    glShaderVersionString: string = this.stringUtil!.EMPTY_STRING;
 
     public shaderVersion: number = 0;
 
-    private glRenderer: string = this.stringUtil!.EMPTY_STRING;
+    glRenderer: string = this.stringUtil!.EMPTY_STRING;
 
-    private glVendor: string = this.stringUtil!.EMPTY_STRING;
+    glVendor: string = this.stringUtil!.EMPTY_STRING;
 
-    private glExtensions: string = this.stringUtil!.EMPTY_STRING;
+    glExtensions: string = this.stringUtil!.EMPTY_STRING;
 
-    private possiblyAccelerated: boolean= false;
+    possiblyAccelerated: boolean= false;
 
-    private acceleratedString: string = this.stringUtil!.EMPTY_STRING;
+    acceleratedString: string = this.stringUtil!.EMPTY_STRING;
 
     public maxTextureSize: number = 64;
 
@@ -166,19 +166,19 @@ export class OpenGLCapabilities
 
     public readonly GL_EXT_GPU_SHADER4: string = "GL_EXT_gpu_shader4";
 
-    private glVersion: string = this.glVersionString;
+    glVersion: string = this.glVersionString;
 
     public glInstanceVersion: string = this.VERSION_UNK;
 
-    private glExtensionDrawTexture: boolean= false;
+    glExtensionDrawTexture: boolean= false;
 
-    private glThreedDrawTexture: boolean= false;
+    glThreedDrawTexture: boolean= false;
 
-    private glExtensionGPUShader4: boolean= false;
+    glExtensionGPUShader4: boolean= false;
 
-    private glExtensionGPUShader100: boolean= false;
+    glExtensionGPUShader100: boolean= false;
 
-    private vertexBufferObjectSupport: boolean= false;
+    vertexBufferObjectSupport: boolean= false;
 
     private constructor(){
 
@@ -360,13 +360,13 @@ export class OpenGLCapabilities
             }
 
 
-            if(gl instanceof GL11) {
+            if(((value: any) => value != null && typeof value.glBindBuffer === 'function')(gl)) {
                 this.glInstanceVersion= this.VERSION_1_1;
 
 
             }
 
-            else  if(gl instanceof GL10) {
+            else  if(((value: any) => value != null && typeof value.glActiveTexture === 'function')(gl)) {
                 this.glInstanceVersion= this.VERSION_1_0;
 
 

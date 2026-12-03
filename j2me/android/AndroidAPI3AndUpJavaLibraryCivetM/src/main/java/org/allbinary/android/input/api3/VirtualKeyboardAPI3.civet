@@ -78,13 +78,13 @@ export class VirtualKeyboardAPI3 extends VirtualKeyboard implements VirtualKeybo
 
     public static MIN_API: number = 3;
 
-    private virtualKeyboard: boolean= false;
+    virtualKeyboard: boolean= false;
 
-    private activity: Activity;
+    activity: Activity;
 
-    private readonly showVirtualKeyboardRunnable: Runnable;
+    readonly showVirtualKeyboardRunnable: Runnable;
 
-    private readonly hideVirtualKeyboardRunnable: Runnable;
+    readonly hideVirtualKeyboardRunnable: Runnable;
 
     public constructor(activity: Activity){
         super();
@@ -116,7 +116,7 @@ export class VirtualKeyboardAPI3 extends VirtualKeyboard implements VirtualKeybo
 
     public onVirtualKeyboardEvent(virtualKeyboardEvent: VirtualKeyboardEvent){
 
-        let isShow: Boolean = virtualKeyboardEvent!.getSource() as Boolean;;
+        let isShow: Boolean = virtualKeyboardEvent!.getSource() as unknown as Boolean;;
 
 
         if(isShow.valueOf()) {

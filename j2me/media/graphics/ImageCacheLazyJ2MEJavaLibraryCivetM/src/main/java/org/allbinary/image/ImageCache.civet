@@ -239,9 +239,9 @@ export class ImageCache extends ImageCacheBase {
 
 
             }; })();
-    private readonly tsUtil: TsUtil = TsUtil.getInstance()!;
+    readonly tsUtil: TsUtil = TsUtil.getInstance()!;
 
-    private readonly concurrentImageLoadingProcessor: BaseImageLoadingProcessor = new ConcurrentImageLoadingProcessor(this);
+    readonly concurrentImageLoadingProcessor: BaseImageLoadingProcessor = new ConcurrentImageLoadingProcessor(this);
 
     readonly commonStrings: CommonStrings = CommonStrings.getInstance()!;
 
@@ -249,9 +249,9 @@ export class ImageCache extends ImageCacheBase {
 
     readonly resourceUtil: ResourceUtil = ResourceUtil.getInstance()!;
 
-    private readonly gameGlobalsFactory: GameGlobalsFactory = GameGlobalsFactory.getInstance()!;
+    readonly gameGlobalsFactory: GameGlobalsFactory = GameGlobalsFactory.getInstance()!;
 
-    private readonly gdResources: GDResources = GDResources.getInstance()!;
+    readonly gdResources: GDResources = GDResources.getInstance()!;
 
     public readonly loadNowList: BasicArrayList = new BasicArrayListD();
 
@@ -261,19 +261,19 @@ export class ImageCache extends ImageCacheBase {
 
     public readonly loadAfterList: BasicArrayList = new BasicArrayListD();
 
-    private readonly lock: SynchObject = new SynchObject();
+    readonly lock: SynchObject = new SynchObject();
 
-    private firstTime: boolean = true;
+    firstTime: boolean = true;
 
-    private totalLoaded: number = 0;
+    totalLoaded: number = 0;
 
     public progressEnded: boolean = false;
 
     public hasAnyLazyAnimationFactories: boolean = false;
 
-    private processor: Processor = new this.FirstProcessor();
+    processor: Processor = new this.FirstProcessor();
 
-    private endProcessor: Processor = Processor.getInstance()!;
+    endProcessor: Processor = Processor.getInstance()!;
 
     public constructor(){
 
@@ -336,7 +336,7 @@ export class ImageCache extends ImageCacheBase {
             let abToGBUtil: ABToGBUtil = ABToGBUtil.getInstance()!;;
 
 
-            let abCanvas: AllBinaryGameCanvas = abToGBUtil!.abCanvas as AllBinaryGameCanvas;;
+            let abCanvas: AllBinaryGameCanvas = abToGBUtil!.abCanvas as unknown as AllBinaryGameCanvas;;
 
 
             while(this.loadNowList!.isEmpty() && (!abCanvas!.isInitialized() || (abCanvas!.isInitialized() && this.hasAnyLazyAnimationFactories)) && !this.progressEnded) {
@@ -352,7 +352,7 @@ export class ImageCache extends ImageCacheBase {
     }
 
 
-    private readonly LOAD_IMAGE_FOR_ANIMATION: string = "Load Image Animation";
+    readonly LOAD_IMAGE_FOR_ANIMATION: string = "Load Image Animation";
 
     //@Throws(Exception.constructor)
 
@@ -401,7 +401,7 @@ export class ImageCache extends ImageCacheBase {
                 }
 
                 else {
-                    lazyImageRotationAnimation= this.loadAfterList!.get(0) as LazyImageRotationAnimation;
+                    lazyImageRotationAnimation= this.loadAfterList!.get(0) as unknown as LazyImageRotationAnimation;
 
 
                     if(this.loadImageForLazyAnimation(lazyImageRotationAnimation)) {
@@ -417,7 +417,7 @@ export class ImageCache extends ImageCacheBase {
             }
 
             else {
-                lazyImageRotationAnimation= this.loadSoonList!.get(0) as LazyImageRotationAnimation;
+                lazyImageRotationAnimation= this.loadSoonList!.get(0) as unknown as LazyImageRotationAnimation;
 
 
                 if(this.loadImageForLazyAnimation(lazyImageRotationAnimation)) {
@@ -438,7 +438,7 @@ export class ImageCache extends ImageCacheBase {
 
         }
 
-        lazyImageRotationAnimation= this.loadNowList!.get(0) as LazyImageRotationAnimation;
+        lazyImageRotationAnimation= this.loadNowList!.get(0) as unknown as LazyImageRotationAnimation;
 
 
 
@@ -562,7 +562,7 @@ export class ImageCache extends ImageCacheBase {
 
 
             if(!this.loadAfterList!.isEmpty())
-                lazyImageRotationAnimation= this.loadAfterList!.removeAt(0) as LazyImageRotationAnimation
+                lazyImageRotationAnimation= this.loadAfterList!.removeAt(0) as unknown as LazyImageRotationAnimation
 
 
 
@@ -632,7 +632,7 @@ export class ImageCache extends ImageCacheBase {
 
         }
 
-        image= this.loadList!.removeAt(0) as Image;
+        image= this.loadList!.removeAt(0) as unknown as Image;
 
 
 
@@ -724,7 +724,7 @@ export class ImageCache extends ImageCacheBase {
 
     //@Throws(Exception.constructor)
 
-    init(image: Image, image2: Image){
+    init(image: any, image2?: any){
         image.init(image2.getImage());
 
     }
@@ -999,7 +999,7 @@ export class ImageCache extends ImageCacheBase {
 
         for (
             let index: number = 0;index < size; index++) {
-            lazyImageRotationAnimation2= this.loadAfterList!.get(index) as LazyImageRotationAnimation;
+            lazyImageRotationAnimation2= this.loadAfterList!.get(index) as unknown as LazyImageRotationAnimation;
 
 
             if(lazyImageRotationAnimation2!.instanceId == lazyImageRotationAnimation!.instanceId) {

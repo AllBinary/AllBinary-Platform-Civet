@@ -130,7 +130,7 @@ export class BasketReview
         for (
             let index: number = 0;index < size; index++) {
 
-            let item: Item = itemArray[index]! as Item;;
+            let item: Item = itemArray[index]! as unknown as Item;;
 
 
             if(item.getId()!.compareTo(id) == 0) {
@@ -158,7 +158,7 @@ export class BasketReview
         for (
             let index: number = 0;index < size; index++) {
 
-            let item: Item = itemArray[index]! as Item;;
+            let item: Item = itemArray[index]! as unknown as Item;;
 
 
             if(item.getId()!.compareTo(id) == 0) {
@@ -189,7 +189,7 @@ export class BasketReview
         for (
             let index: number = 0;index < size; index++) {
 
-            let item: Item = itemArray[index]! as Item;;
+            let item: Item = itemArray[index]! as unknown as Item;;
 
             weightFloat += new number(item.getWeight());
 
@@ -231,7 +231,7 @@ export class BasketReview
         for (
             let index: number = 0;index < size; index++) {
 
-            let item: Item = itemArray[index]! as Item;;
+            let item: Item = itemArray[index]! as unknown as Item;;
 
             idSet!.add(item.getId());
 
@@ -241,7 +241,7 @@ export class BasketReview
 
 
         //if statement needs to be on the same line and ternary does not work the same way.
-        return idSet as Set;
+        return idSet as unknown as Set;
 
     }
 
@@ -260,7 +260,7 @@ export class BasketReview
         for (
             let index: number = 0;index < size; index++) {
 
-            let item: Item = itemArray[index]! as Item;;
+            let item: Item = itemArray[index]! as unknown as Item;;
 
 
             if(item.getId()!.compareTo(id) == 0) {
@@ -303,7 +303,7 @@ export class BasketReview
         for (
             let index: number = 0;index < size; index++) {
 
-            let item: Item = itemArray[index]! as Item;;
+            let item: Item = itemArray[index]! as unknown as Item;;
 
             node.appendChild(new ItemView(item, new BasicArrayListD()).toXmlNode(document));
 

@@ -61,9 +61,9 @@ export class Advertisements
     extends Object {
 
 
-    private readonly bannerList: BasicArrayList = new BasicArrayListD();
+    readonly bannerList: BasicArrayList = new BasicArrayListD();
 
-    private readonly pageList: BasicArrayList = new BasicArrayListD();
+    readonly pageList: BasicArrayList = new BasicArrayListD();
 
     public addPage(advertisementProcessorInterface: AdvertisementProcessorInterface){
 
@@ -86,7 +86,7 @@ export class Advertisements
             let random: number = this.myRandomFactory!.getAbsoluteNextInt(size)!;;
 
 
-            let advertisementProcessorInterface: AdvertisementProcessorInterface = this.pageList!.objectArray[random]! as AdvertisementProcessorInterface;;
+            let advertisementProcessorInterface: AdvertisementProcessorInterface = this.pageList!.objectArray[random]! as unknown as AdvertisementProcessorInterface;;
 
             advertisementProcessorInterface!.start();
 
@@ -96,7 +96,7 @@ export class Advertisements
     }
 
 
-    private readonly myRandomFactory: MyRandomFactory = MyRandomFactory.getInstance()!;
+    readonly myRandomFactory: MyRandomFactory = MyRandomFactory.getInstance()!;
 
     public processRandomPage(){
 
@@ -110,7 +110,7 @@ export class Advertisements
                 let random: number = this.myRandomFactory!.getAbsoluteNextInt(size)!;;
 
 
-                let advertisementProcessorInterface: AdvertisementProcessorInterface = this.pageList!.objectArray[random]! as AdvertisementProcessorInterface;;
+                let advertisementProcessorInterface: AdvertisementProcessorInterface = this.pageList!.objectArray[random]! as unknown as AdvertisementProcessorInterface;;
 
                 advertisementProcessorInterface!.process();
 
@@ -131,7 +131,7 @@ export class Advertisements
         for (
             let index: number = this.pageList!.size()!;--index >= 0; ) {
 
-            let advertisementProcessorInterface: AdvertisementProcessorInterface = this.pageList!.objectArray[index]! as AdvertisementProcessorInterface;;
+            let advertisementProcessorInterface: AdvertisementProcessorInterface = this.pageList!.objectArray[index]! as unknown as AdvertisementProcessorInterface;;
 
             advertisementProcessorInterface!.stop();
 
@@ -159,7 +159,7 @@ export class Advertisements
         for (
             let index: number = this.bannerList!.size()!;--index >= 0; ) {
 
-            let advertisementProcessorInterface: AdvertisementProcessorInterface = this.bannerList!.objectArray[index]! as AdvertisementProcessorInterface;;
+            let advertisementProcessorInterface: AdvertisementProcessorInterface = this.bannerList!.objectArray[index]! as unknown as AdvertisementProcessorInterface;;
 
             advertisementProcessorInterface!.start();
 
@@ -176,7 +176,7 @@ export class Advertisements
         for (
             let index: number = this.bannerList!.size()!;--index >= 0; ) {
 
-            let advertisementProcessorInterface: AdvertisementProcessorInterface = this.bannerList!.objectArray[index]! as AdvertisementProcessorInterface;;
+            let advertisementProcessorInterface: AdvertisementProcessorInterface = this.bannerList!.objectArray[index]! as unknown as AdvertisementProcessorInterface;;
 
             advertisementProcessorInterface!.stop();
 
@@ -187,7 +187,7 @@ export class Advertisements
 
     public getBanner(index: number): AdvertisementProcessorInterface{
 
-        let advertisementProcessorInterface: AdvertisementProcessorInterface = this.bannerList!.objectArray[index]! as AdvertisementProcessorInterface;;
+        let advertisementProcessorInterface: AdvertisementProcessorInterface = this.bannerList!.objectArray[index]! as unknown as AdvertisementProcessorInterface;;
 
 
 

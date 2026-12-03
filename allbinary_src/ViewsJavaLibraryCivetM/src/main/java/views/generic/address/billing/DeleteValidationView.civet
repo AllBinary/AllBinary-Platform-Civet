@@ -68,7 +68,7 @@ import { BillingAddressView } from './BillingAddressView.js';
 export class DeleteValidationView extends BillingAddressView implements ValidationComponentInterface {
 
 
-    private value: string;
+    value: string;
 
     public constructor(transformInfoInterface: TransformInfoInterface){
         super(transformInfoInterface);
@@ -77,7 +77,7 @@ export class DeleteValidationView extends BillingAddressView implements Validati
         //For kotlin this is before the body of the constructor.
 
 
-        let httpTransformInfoInterface: TransformInfoHttpInterface = this.getTransformInfoInterface() as TransformInfoHttpInterface;;
+        let httpTransformInfoInterface: TransformInfoHttpInterface = this.getTransformInfoInterface() as unknown as TransformInfoHttpInterface;;
 
         this.value= httpTransformInfoInterface!.getPageContext()!.getRequest()!.getParameter(StreetAddressData.ID);
 

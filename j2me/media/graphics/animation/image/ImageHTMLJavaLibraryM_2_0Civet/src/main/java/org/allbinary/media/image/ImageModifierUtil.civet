@@ -120,15 +120,15 @@ export class ImageModifierUtil
                 /*Static stuff is not allowed for TypeScript inner classes*//**/
 
 
-                private readonly imageModifierUtil: ImageModifierUtil;
+                readonly imageModifierUtil: ImageModifierUtil;
 
-                private readonly imageArray: Image[];
+                readonly imageArray: Image[];
 
-                private readonly index: number;
+                readonly index: number;
 
-                private readonly image: Image;
+                readonly image: Image;
 
-                private readonly image3: CoreImage;
+                readonly image3: CoreImage;
 
                 constructor(imageModifierUtil: ImageModifierUtil, imageArray: Image[], index: number, image: Image, image3: CoreImage){
 
@@ -175,13 +175,13 @@ export class ImageModifierUtil
             }; })();
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
 
-    private readonly commonStrings: CommonStrings = CommonStrings.getInstance()!;
+    readonly commonStrings: CommonStrings = CommonStrings.getInstance()!;
 
-    private readonly resourceCallbackStrings: ResourceCallbackStrings = ResourceCallbackStrings.getInstance()!;
+    readonly resourceCallbackStrings: ResourceCallbackStrings = ResourceCallbackStrings.getInstance()!;
 
-    private readonly playnUtil: HTMLPlaynUtil = HTMLPlaynUtil.getInstance()!;
+    readonly playnUtil: HTMLPlaynUtil = HTMLPlaynUtil.getInstance()!;
 
-    private alphaArray: boolean[];
+    alphaArray: boolean[];
 
     public setColor(unusedOriginalImage: Image, image: Image, imageIndex: number, basicColor: BasicColor){
     }
@@ -218,13 +218,13 @@ export class ImageModifierUtil
 
     public setAlpha2(originalImage: Image, image: Image, imageIndex: number, alpha: number){
 
-        let htmlImage: PlaynImage = image as PlaynImage;;
+        let htmlImage: PlaynImage = image as unknown as PlaynImage;;
 
 
-        let canvasImage: ImageImpl = htmlImage!.getImage() as ImageImpl;;
+        let canvasImage: ImageImpl = htmlImage!.getImage() as unknown as ImageImpl;;
 
 
-        let originalPlaynImage: CoreImage = (originalImage as PlaynImage).getImage() as CoreImage;;
+        let originalPlaynImage: CoreImage = (originalImage as unknown as PlaynImage).getImage() as unknown as CoreImage;;
 
 
         let canvas: Canvas = this.playnUtil!.getCanvas(canvasImage)!;;
@@ -246,10 +246,10 @@ export class ImageModifierUtil
         let alphaFloat: number = alphaF / 255;;
 
 
-        let htmlImage: PlaynImage = image as PlaynImage;;
+        let htmlImage: PlaynImage = image as unknown as PlaynImage;;
 
 
-        let canvasImage: ImageImpl = htmlImage!.getImage() as ImageImpl;;
+        let canvasImage: ImageImpl = htmlImage!.getImage() as unknown as ImageImpl;;
 
 
         let canvas: Canvas = this.playnUtil!.getCanvas(canvasImage)!;;
@@ -291,7 +291,7 @@ export class ImageModifierUtil
 
     public handleImage(imageArray: Image[], index: number, image: Image){
 
-        let image3: CoreImage = (image as PlaynImage).getImage() as CoreImage;;
+        let image3: CoreImage = (image as unknown as PlaynImage).getImage() as unknown as CoreImage;;
 
 
         if(image3 != 

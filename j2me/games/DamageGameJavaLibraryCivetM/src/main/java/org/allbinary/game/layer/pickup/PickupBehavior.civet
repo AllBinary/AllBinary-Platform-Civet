@@ -108,16 +108,16 @@ export class PickupBehavior
 
 
         //if statement needs to be on the same line and ternary does not work the same way.
-        return PickupBehavior.NULL_PICKUP_BEHAVIOR as PickupBehavior;
+        return PickupBehavior.NULL_PICKUP_BEHAVIOR as unknown as PickupBehavior;
 
     }
 
 
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
 
-    private readonly countedIndex: number;
+    readonly countedIndex: number;
 
-    private readonly ownerLayerInterface: CollidableCompositeLayer;
+    readonly ownerLayerInterface: CollidableCompositeLayer;
 
     public constructor(ownerLayerInterface: CollidableCompositeLayer, countedIndex: number){
 
@@ -132,7 +132,7 @@ export class PickupBehavior
     public doPickup(pickupProcessorInterface: PickupProcessorInterface){
 
         try { 
-            let healthInterfaceCompositeInterface: HealthInterfaceCompositeInterface = this.ownerLayerInterface as unknown  as HealthInterfaceCompositeInterface;;
+            let healthInterfaceCompositeInterface: HealthInterfaceCompositeInterface = this.ownerLayerInterface as unknown  as unknown as HealthInterfaceCompositeInterface;;
 
 
             if(healthInterfaceCompositeInterface!.getHealthInterface()!.isAlive()) {
@@ -171,14 +171,14 @@ export class PickupBehavior
 
 
             if(pickedUpLayerType == pickedUpLayerTypeFactory!.BEAM || pickedUpLayerType == pickedUpLayerTypeFactory!.MINE || pickedUpLayerType == pickedUpLayerTypeFactory!.PROJECTILE || pickedUpLayerType == pickedUpLayerTypeFactory!.ENHANCEMENT) {
-                this.add(pickedUpLayerInterfaceFactoryInterface as CountedPickedUpLayerInterfaceFactoryInterface);
+                this.add(pickedUpLayerInterfaceFactoryInterface as unknown as CountedPickedUpLayerInterfaceFactoryInterface);
 
 
             }
 
             else  if(pickedUpLayerInterfaceFactoryInterface!.getPickedUpLayerType() == pickedUpLayerTypeFactory!.PART) {
 
-                let collidableDestroyableDamageableLayer: CollidableDestroyableDamageableLayer = this.ownerLayerInterface as CollidableDestroyableDamageableLayer;;
+                let collidableDestroyableDamageableLayer: CollidableDestroyableDamageableLayer = this.ownerLayerInterface as unknown as CollidableDestroyableDamageableLayer;;
 
                 collidableDestroyableDamageableLayer!.addPart(pickedUpLayerInterfaceFactoryInterface);
 
@@ -191,7 +191,7 @@ export class PickupBehavior
 
             else {
 
-                let pickupProcessorInterface: PickupProcessorInterface = pickedUpLayerInterfaceFactoryInterface as unknown  as PickupProcessorInterface;;
+                let pickupProcessorInterface: PickupProcessorInterface = pickedUpLayerInterfaceFactoryInterface as unknown  as unknown as PickupProcessorInterface;;
 
                 this.doPickup(pickupProcessorInterface);
 
@@ -228,10 +228,10 @@ export class PickupBehavior
 
     addAt(countedPickedUpLayerInterfaceFactoryInterface: CountedPickedUpLayerInterfaceFactoryInterface, partIndex: number){
 
-        let collidableDestroyableDamageableLayer: CollidableDestroyableDamageableLayer = this.ownerLayerInterface as CollidableDestroyableDamageableLayer;;
+        let collidableDestroyableDamageableLayer: CollidableDestroyableDamageableLayer = this.ownerLayerInterface as unknown as CollidableDestroyableDamageableLayer;;
 
 
-        let countedLayerInterfaceFactory: CountedLayerInterfaceFactoryPart = collidableDestroyableDamageableLayer!.getPartInterfaceArray()[partIndex]! as CountedLayerInterfaceFactoryPart;;
+        let countedLayerInterfaceFactory: CountedLayerInterfaceFactoryPart = collidableDestroyableDamageableLayer!.getPartInterfaceArray()[partIndex]! as unknown as CountedLayerInterfaceFactoryPart;;
 
         countedLayerInterfaceFactory!.setTotal(countedLayerInterfaceFactory!.getTotal() + countedPickedUpLayerInterfaceFactoryInterface!.getTotal());
 
@@ -240,7 +240,7 @@ export class PickupBehavior
 
     public getFirstAvailableCountedLayerInterfaceFactory(pickedUpLayerTypeArray: PickedUpLayerType[]): CountedLayerInterfaceFactoryPart{
 
-        let collidableDestroyableDamageableLayer: CollidableDestroyableDamageableLayer = this.ownerLayerInterface as CollidableDestroyableDamageableLayer;;
+        let collidableDestroyableDamageableLayer: CollidableDestroyableDamageableLayer = this.ownerLayerInterface as unknown as CollidableDestroyableDamageableLayer;;
 
 
         let partInterfaceArray: PartInterface[] = collidableDestroyableDamageableLayer!.getPartInterfaceArray()!;;
@@ -260,7 +260,7 @@ export class PickupBehavior
 
         for (
             let index: number = this.countedIndex;index < size; index++) {
-            nextCountedLayerInterfaceFactory= collidableDestroyableDamageableLayer!.getPartInterfaceArray()[index]! as CountedLayerInterfaceFactoryPart;
+            nextCountedLayerInterfaceFactory= collidableDestroyableDamageableLayer!.getPartInterfaceArray()[index]! as unknown as CountedLayerInterfaceFactoryPart;
 
             countedPickedUpLayerInterfaceFactory= nextCountedLayerInterfaceFactory!.getCountedPickedUpLayerInterfaceFactory();
 
@@ -307,7 +307,7 @@ export class PickupBehavior
         let currentSlot: number = 0;;
 
 
-        let collidableDestroyableDamageableLayer: CollidableDestroyableDamageableLayer = this.ownerLayerInterface as CollidableDestroyableDamageableLayer;;
+        let collidableDestroyableDamageableLayer: CollidableDestroyableDamageableLayer = this.ownerLayerInterface as unknown as CollidableDestroyableDamageableLayer;;
 
 
         let partInterfaceArray: PartInterface[] = collidableDestroyableDamageableLayer!.getPartInterfaceArray()!;;
@@ -324,7 +324,7 @@ export class PickupBehavior
 
         for (
             let index: number = this.countedIndex;index < size; index++) {
-            nextCountedLayerInterfaceFactory= collidableDestroyableDamageableLayer!.getPartInterfaceArray()[index]! as CountedLayerInterfaceFactoryPart;
+            nextCountedLayerInterfaceFactory= collidableDestroyableDamageableLayer!.getPartInterfaceArray()[index]! as unknown as CountedLayerInterfaceFactoryPart;
 
 
             if(nextCountedLayerInterfaceFactory!.getTotal() > 0) {

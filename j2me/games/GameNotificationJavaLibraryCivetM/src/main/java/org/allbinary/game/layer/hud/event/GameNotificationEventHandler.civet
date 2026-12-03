@@ -63,7 +63,7 @@ import { GameNotificationEvent } from './GameNotificationEvent.js';
 export class GameNotificationEventHandler extends BasicEventHandler {
 
 
-    private static readonly instance: GameNotificationEventHandler = new GameNotificationEventHandler();
+    static readonly instance: GameNotificationEventHandler = new GameNotificationEventHandler();
 
     public static getInstance(): GameNotificationEventHandler{
 
@@ -93,7 +93,7 @@ export class GameNotificationEventHandler extends BasicEventHandler {
 
 
         if(list.size() > 0) {
-            eventListenerInterface= list.objectArray[0]! as EventListenerInterface;
+            eventListenerInterface= list.objectArray[0]! as unknown as EventListenerInterface;
 
 
         }
@@ -125,9 +125,9 @@ export class GameNotificationEventHandler extends BasicEventHandler {
         }
 
 
-        let gameNotificationListenerInterface: GameNotificationListenerInterface = eventListenerInterface as GameNotificationListenerInterface;;
+        let gameNotificationListenerInterface: GameNotificationListenerInterface = eventListenerInterface as unknown as GameNotificationListenerInterface;;
 
-        gameNotificationListenerInterface!.onGameNotificationEvent(eventObject as GameNotificationEvent);
+        gameNotificationListenerInterface!.onGameNotificationEvent(eventObject as unknown as GameNotificationEvent);
 
     }
 

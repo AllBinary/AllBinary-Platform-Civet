@@ -82,9 +82,9 @@ export class CommandTextItemArrayFactory
     extends Object {
 
 
-    private readonly list: BasicArrayList = new BasicArrayListD();
+    readonly list: BasicArrayList = new BasicArrayListD();
 
-    private readonly visitorInterface: Visitor;
+    readonly visitorInterface: Visitor;
 
     public constructor(visitorInterface: Visitor){
 
@@ -131,12 +131,12 @@ export class CommandTextItemArrayFactory
 
         for (
             let index: number = 0;index < size; index++) {
-            command= vectorUtil!.elementAt(vector, index) as Command;
+            command= vectorUtil!.elementAt(vector, index) as unknown as Command;
 
 
             if(command.getPriority() < priorityLimit) {
 
-                let aBoolean: Boolean = this.visitorInterface!.visit(command) as Boolean;;
+                let aBoolean: Boolean = this.visitorInterface!.visit(command) as unknown as Boolean;;
 
 
                 if(aBoolean.valueOf()) {
@@ -164,7 +164,7 @@ export class CommandTextItemArrayFactory
 
         for (
             let index: number = 0;index < size2; index++) {
-            textItemArray[index]= this.list.objectArray[index]! as ABCustomItem;
+            textItemArray[index]= this.list.objectArray[index]! as unknown as ABCustomItem;
 
         }
 

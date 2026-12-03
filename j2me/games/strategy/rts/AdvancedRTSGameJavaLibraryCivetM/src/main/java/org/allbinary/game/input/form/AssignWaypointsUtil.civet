@@ -81,7 +81,7 @@ export class AssignWaypointsUtil
     extends Object {
 
 
-    private static readonly instance: AssignWaypointsUtil = new AssignWaypointsUtil();
+    static readonly instance: AssignWaypointsUtil = new AssignWaypointsUtil();
 
     public static getInstance(): AssignWaypointsUtil{
 
@@ -95,7 +95,7 @@ export class AssignWaypointsUtil
 
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
 
-    private readonly WAYPOINT_EVENT: RTSLayerEvent = new RTSLayerEvent(NullPathFindingLayer.NULL_PATH_FINDING_LAYER);
+    readonly WAYPOINT_EVENT: RTSLayerEvent = new RTSLayerEvent(NullPathFindingLayer.NULL_PATH_FINDING_LAYER);
 
     public set(unitLayer: UnitLayer, ownerAdvancedRTSGameLayer: AdvancedRTSGameLayer){
 
@@ -103,7 +103,7 @@ export class AssignWaypointsUtil
             let list: BasicArrayList = ownerAdvancedRTSGameLayer!.getWaypointBehavior()!.getOwnedWaypointList()!;;
 
 
-            let unitWaypointBehavior: UnitWaypointBehavior = unitLayer!.getWaypointBehavior() as UnitWaypointBehavior;;
+            let unitWaypointBehavior: UnitWaypointBehavior = unitLayer!.getWaypointBehavior() as unknown as UnitWaypointBehavior;;
 
 
 
@@ -112,7 +112,7 @@ export class AssignWaypointsUtil
             for (
                 let index: number = list.size() - 1;index >= 0; index--) {
 
-                let ownedWaypointLayer: RTSLayer = list.get(index) as RTSLayer;;
+                let ownedWaypointLayer: RTSLayer = list.get(index) as unknown as RTSLayer;;
 
                 this.WAYPOINT_EVENT.setRtsLayer(ownedWaypointLayer);
 

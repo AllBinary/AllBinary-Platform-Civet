@@ -55,16 +55,16 @@ export class ColorCacheable
     implements CacheableInterface {
 
 
-    private key: any;
+    key: any;
 
-    private color: Color;
+    color: Color;
 
     public constructor(key: any){
 
         super();
         this.key= key;
 
-        this.color= new Color((key as Integer).intValue());
+        this.color= new Color((key as unknown as Integer).intValue());
 
     }
 

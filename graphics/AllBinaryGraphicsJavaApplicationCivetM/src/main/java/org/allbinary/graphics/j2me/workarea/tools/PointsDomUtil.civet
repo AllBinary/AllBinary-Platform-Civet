@@ -79,7 +79,7 @@ export class PointsDomUtil
     extends Object {
 
 
-    private static readonly instance: PointsDomUtil = new PointsDomUtil();
+    static readonly instance: PointsDomUtil = new PointsDomUtil();
 
     public static getInstance(): PointsDomUtil{
 
@@ -97,11 +97,11 @@ export class PointsDomUtil
 
     public readonly POINTTWO: string = "pointTwo";
 
-    private readonly ROTATEDPOINTONE: string = "rotatedPointOne";
+    readonly ROTATEDPOINTONE: string = "rotatedPointOne";
 
-    private readonly ROTATEDPOINTTWO: string = "rotatedPointTwo";
+    readonly ROTATEDPOINTTWO: string = "rotatedPointTwo";
 
-    private readonly LINE: string = "line";
+    readonly LINE: string = "line";
 
     //@Throws(Exception.constructor)
 
@@ -113,7 +113,7 @@ export class PointsDomUtil
         let document: Document = WorkAreaJPanel.getDocument()!;;
 
 
-        let linesNode: Node = document.createElement(this.LINES) as Node;;
+        let linesNode: Node = document.createElement(this.LINES) as unknown as Node;;
 
 
         let size2: number = tempPointVector!.size()!;;
@@ -134,9 +134,9 @@ export class PointsDomUtil
 
 
         if(index < size && index < size2) {
-            rotatedFirstPoint= tempPointVector!.get(index) as GPoint;
+            rotatedFirstPoint= tempPointVector!.get(index) as unknown as GPoint;
 
-            firstPoint= pointVector!.get(index) as GPoint;
+            firstPoint= pointVector!.get(index) as unknown as GPoint;
 
             index++;
 
@@ -146,13 +146,13 @@ export class PointsDomUtil
 
         while(index < size && index < size2) {
 
-            let lineNode: Node = document.createElement(this.LINE) as Node;;
+            let lineNode: Node = document.createElement(this.LINE) as unknown as Node;;
 
 
-            let rotatedSecondPoint: GPoint = tempPointVector!.get(index) as GPoint;;
+            let rotatedSecondPoint: GPoint = tempPointVector!.get(index) as unknown as GPoint;;
 
 
-            let secondPoint: GPoint = pointVector!.get(index) as GPoint;;
+            let secondPoint: GPoint = pointVector!.get(index) as unknown as GPoint;;
 
 
             let pointOneNode: Node = this.getPointNode(firstPoint, this.POINTONE)!;;
@@ -198,21 +198,21 @@ export class PointsDomUtil
         let document: Document = WorkAreaJPanel.getDocument()!;;
 
 
-        let pointNode: Node = document.createElement(pointName) as Node;;
+        let pointNode: Node = document.createElement(pointName) as unknown as Node;;
 
 
-        let xNode: Node = document.createElement(PositionStrings.getInstance()!.X) as Node;;
+        let xNode: Node = document.createElement(PositionStrings.getInstance()!.X) as unknown as Node;;
 
 
-        let xTextNode: Node = document.createTextNode(Integer.toString(point.getX())) as Node;;
+        let xTextNode: Node = document.createTextNode(Integer.toString(point.getX())) as unknown as Node;;
 
         xNode!.appendChild(xTextNode);
 
 
-        let yNode: Node = document.createElement(PositionStrings.getInstance()!.Y) as Node;;
+        let yNode: Node = document.createElement(PositionStrings.getInstance()!.Y) as unknown as Node;;
 
 
-        let yTextNode: Node = document.createTextNode(Integer.toString(point.getY())) as Node;;
+        let yTextNode: Node = document.createTextNode(Integer.toString(point.getY())) as unknown as Node;;
 
         yNode!.appendChild(yTextNode);
 

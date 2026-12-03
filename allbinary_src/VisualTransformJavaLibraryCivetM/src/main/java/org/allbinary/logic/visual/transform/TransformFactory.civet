@@ -96,7 +96,7 @@ export class TransformFactory
     extends Object {
 
 
-    private static readonly instance: TransformFactory = new TransformFactory();
+    static readonly instance: TransformFactory = new TransformFactory();
     static getInstance(...args: any[]): any {
 
 
@@ -146,7 +146,7 @@ export class TransformFactory
             }
 
 
-            let ownerTransformInfoHttpInterface: TransformInfoHttpInterface = ownerTransformInfoInterface as TransformInfoHttpInterface;;
+            let ownerTransformInfoHttpInterface: TransformInfoHttpInterface = ownerTransformInfoInterface as unknown as TransformInfoHttpInterface;;
 
 
             let transformInfoEntity: TransformInfoEntity = TransformInfoEntityBuilder.getInstance()!;;
@@ -182,7 +182,7 @@ export class TransformFactory
 
 
             //if statement needs to be on the same line and ternary does not work the same way.
-            return anyType as TransformInterface;
+            return anyType as unknown as TransformInterface;
 
         }
         catch (caught: any) {
@@ -238,7 +238,7 @@ export class TransformFactory
             }
 
             else {
-                transformInfoInterface= TransformInfoHttpFactory.getInstance(propertiesHashMap, pageContext) as TransformInfoInterface;
+                transformInfoInterface= TransformInfoHttpFactory.getInstance(propertiesHashMap, pageContext) as unknown as TransformInfoInterface;
 
 
             }
@@ -257,7 +257,7 @@ export class TransformFactory
 
 
             //if statement needs to be on the same line and ternary does not work the same way.
-            return anyType as TransformInterface;
+            return anyType as unknown as TransformInterface;
 
         }
         catch (caught: any) {
@@ -317,7 +317,7 @@ export class TransformFactory
 
 
             //if statement needs to be on the same line and ternary does not work the same way.
-            return anyType as TransformInterface;
+            return anyType as unknown as TransformInterface;
 
         }
         catch (caught: any) {

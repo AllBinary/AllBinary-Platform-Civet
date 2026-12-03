@@ -56,7 +56,7 @@ import { TrackingEvent } from './TrackingEvent.js';
 export class TrackingEventHandler extends BasicEventHandler {
 
 
-    private static readonly instance: TrackingEventHandler = new TrackingEventHandler();
+    static readonly instance: TrackingEventHandler = new TrackingEventHandler();
 
     public static getInstance(): TrackingEventHandler{
 
@@ -78,9 +78,9 @@ export class TrackingEventHandler extends BasicEventHandler {
 
     process(eventObject: AllBinaryEventObject, eventListenerInterface: EventListenerInterface){
 
-        let trackingEventListenerInterface: TrackingEventListenerInterface = eventListenerInterface as TrackingEventListenerInterface;;
+        let trackingEventListenerInterface: TrackingEventListenerInterface = eventListenerInterface as unknown as TrackingEventListenerInterface;;
 
-        trackingEventListenerInterface!.onMovement(eventObject as TrackingEvent);
+        trackingEventListenerInterface!.onMovement(eventObject as unknown as TrackingEvent);
 
     }
 

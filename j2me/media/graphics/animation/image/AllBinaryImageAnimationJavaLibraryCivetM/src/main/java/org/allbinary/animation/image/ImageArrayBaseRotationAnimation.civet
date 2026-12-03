@@ -79,15 +79,15 @@ type CircularIndexUtil<T = any, U = any> = import('../../util/CircularIndexUtil.
 export class ImageArrayBaseRotationAnimation extends RotationAnimation {
 
 
-    private readonly imageModifierUtil: ImageModifierUtil = ImageModifierUtil.getInstanceOrCreate()!;
+    readonly imageModifierUtil: ImageModifierUtil = ImageModifierUtil.getInstanceOrCreate()!;
 
-    private readonly originalImageArray: Image[];
+    readonly originalImageArray: Image[];
 
-    private imageArray: Image[] = NullImage.NULL_IMAGE_ARRAY;
+    imageArray: Image[] = NullImage.NULL_IMAGE_ARRAY;
 
-    private currentImage: Image;
+    currentImage: Image;
 
-    private totalFrames: number= 0;
+    totalFrames: number= 0;
 
     public constructor(originalImageArray: Image[], angleInfo: AngleInfo, animationBehavior: AnimationBehavior){
         super(angleInfo, CircularIndexUtil.createInstance(360 / angleInfo!.getAngleIncrementInfo()!.getAngleIncrement()), animationBehavior);
@@ -197,7 +197,7 @@ export class ImageArrayBaseRotationAnimation extends RotationAnimation {
     }
 
 
-    private anchor: number = Anchor.TOP_LEFT;
+    anchor: number = Anchor.TOP_LEFT;
 
     public paintXY(graphics: Graphics, x: number, y: number){
         graphics.drawImage(this.currentImage, x, y, this.anchor);

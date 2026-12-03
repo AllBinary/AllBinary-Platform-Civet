@@ -121,55 +121,55 @@ export class DateRangeOrderHistoryView extends HttpStoreComponentView implements
 
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
 
-    private readonly VIEWALLORDERS: string = "View All";
+    readonly VIEWALLORDERS: string = "View All";
 
-    private readonly VIEWORDERSINLASTHOUR: string = "Last Hour";
+    readonly VIEWORDERSINLASTHOUR: string = "Last Hour";
 
-    private readonly VIEWORDERSINLASTDAY: string = "Last Day";
+    readonly VIEWORDERSINLASTDAY: string = "Last Day";
 
-    private readonly VIEWORDERSINLASTWEEK: string = "Last Week";
+    readonly VIEWORDERSINLASTWEEK: string = "Last Week";
 
-    private readonly VIEWORDERSINLAST30DAYS: string = "30 Days";
+    readonly VIEWORDERSINLAST30DAYS: string = "30 Days";
 
-    private request: HttpServletRequest;
+    request: HttpServletRequest;
 
-    private shipped: string;
+    shipped: string;
 
-    private partiallyShipped: string;
+    partiallyShipped: string;
 
-    private processing: string;
+    processing: string;
 
-    private preprocessing: string;
+    preprocessing: string;
 
-    private cancelled: string;
+    cancelled: string;
 
-    private dateType: string;
+    dateType: string;
 
-    private toDate: string;
+    toDate: string;
 
-    private fromDate: string;
+    fromDate: string;
 
-    private fromYear: string;
+    fromYear: string;
 
-    private fromMonth: string;
+    fromMonth: string;
 
-    private fromDay: string;
+    fromDay: string;
 
-    private fromHour: string;
+    fromHour: string;
 
-    private toYear: string;
+    toYear: string;
 
-    private toMonth: string;
+    toMonth: string;
 
-    private toDay: string;
+    toDay: string;
 
-    private toHour: string;
+    toHour: string;
 
-    private command: string;
+    command: string;
 
-    private readonly ON: string = "on";
+    readonly ON: string = "on";
 
-    private MAXLEN: number = 15;
+    MAXLEN: number = 15;
 
     public constructor(transformInfoInterface: TransformInfoInterface){
         super(transformInfoInterface);
@@ -177,7 +177,7 @@ export class DateRangeOrderHistoryView extends HttpStoreComponentView implements
 
         //For kotlin this is before the body of the constructor.
 
-        this.request= this.getPageContext()!.getRequest() as HttpServletRequest;
+        this.request= this.getPageContext()!.getRequest() as unknown as HttpServletRequest;
 
         this.getFormData();
 
@@ -219,7 +219,7 @@ export class DateRangeOrderHistoryView extends HttpStoreComponentView implements
 
 
     public addDomNodeInterfaces(){
-        this.addDomNodeInterface(this as DomNodeInterface);
+        this.addDomNodeInterface(this as unknown as DomNodeInterface);
 
     }
 
@@ -310,7 +310,7 @@ export class DateRangeOrderHistoryView extends HttpStoreComponentView implements
                 for (
                     let index: number = 0;index < size; index++) {
 
-                    let orderHistory: OrderHistory = orderHistoryVector!.get(index) as OrderHistory;;
+                    let orderHistory: OrderHistory = orderHistoryVector!.get(index) as unknown as OrderHistory;;
 
                     node.appendChild(orderHistory!.toXmlNode(document));
 
@@ -343,7 +343,7 @@ export class DateRangeOrderHistoryView extends HttpStoreComponentView implements
                 for (
                     let index: number = 0;index < size; index++) {
 
-                    let orderHistory: OrderHistory = orderHistoryVector!.get(index) as OrderHistory;;
+                    let orderHistory: OrderHistory = orderHistoryVector!.get(index) as unknown as OrderHistory;;
 
                     node.appendChild(orderHistory!.toXmlNode(document));
 
@@ -376,7 +376,7 @@ export class DateRangeOrderHistoryView extends HttpStoreComponentView implements
                 for (
                     let index: number = 0;index < size; index++) {
 
-                    let orderHistory: OrderHistory = orderHistoryVector!.get(index) as OrderHistory;;
+                    let orderHistory: OrderHistory = orderHistoryVector!.get(index) as unknown as OrderHistory;;
 
                     node.appendChild(orderHistory!.toXmlNode(document));
 
@@ -409,7 +409,7 @@ export class DateRangeOrderHistoryView extends HttpStoreComponentView implements
                 for (
                     let index: number = 0;index < size; index++) {
 
-                    let orderHistory: OrderHistory = orderHistoryVector!.get(index) as OrderHistory;;
+                    let orderHistory: OrderHistory = orderHistoryVector!.get(index) as unknown as OrderHistory;;
 
                     node.appendChild(orderHistory!.toXmlNode(document));
 
@@ -442,7 +442,7 @@ export class DateRangeOrderHistoryView extends HttpStoreComponentView implements
                 for (
                     let index: number = 0;index < size; index++) {
 
-                    let orderHistory: OrderHistory = orderHistoryVector!.get(index) as OrderHistory;;
+                    let orderHistory: OrderHistory = orderHistoryVector!.get(index) as unknown as OrderHistory;;
 
                     node.appendChild(orderHistory!.toXmlNode(document));
 

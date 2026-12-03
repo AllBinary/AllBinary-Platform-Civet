@@ -81,9 +81,9 @@ export class StoreWorkFlowTag extends HelperTag {
 
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
 
-    private viewName: string;
+    viewName: string;
 
-    private viewFile: string;
+    viewFile: string;
 
     public constructor(){
         super(new StoreTagWorkFlowHelperFactory());
@@ -124,12 +124,12 @@ export class StoreWorkFlowTag extends HelperTag {
             let helperClass: Function = this.getHelper()!.constructor!;;
 
 
-            let method: Method = helperClass!.getMethod(commonStrings!.PROCESS, 
+            let method: Method = helperClass!.getMethod(this.commonStrings!.PROCESS, 
                 null)!;;
 
 
             let result: Integer = method.invoke(this.getHelper(), 
-                null) as Integer;;
+                null) as unknown as Integer;;
 
 
 
@@ -167,7 +167,7 @@ export class StoreWorkFlowTag extends HelperTag {
 
         try { 
             if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.JSPTAG)) {
-                this.logUtil!.putF(this.commonStrings!.START, this, tagStrings!.DO_START_TAG);
+                this.logUtil!.putF(this.commonStrings!.START, this, this.tagStrings!.DO_START_TAG);
 
 
             }

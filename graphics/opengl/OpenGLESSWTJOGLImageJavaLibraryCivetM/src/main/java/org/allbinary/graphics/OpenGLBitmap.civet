@@ -47,7 +47,7 @@ export class OpenGLBitmap extends PlatformBitmapBase {
     public constructor(bitmap: any){
 
         super();
-        this.image= bitmap as Image;
+        this.image= bitmap as unknown as Image;
 
     }
 
@@ -66,7 +66,7 @@ export class OpenGLBitmap extends PlatformBitmapBase {
 
         if(this.image.isMutable()) {
 
-            let mutableImage: SwtMutableImage = this.image as SwtMutableImage;;
+            let mutableImage: SwtMutableImage = this.image as unknown as SwtMutableImage;;
 
 
 
@@ -79,7 +79,7 @@ export class OpenGLBitmap extends PlatformBitmapBase {
 
         else {
 
-            let immutableImage: SwtImmutableImage = this.image as SwtImmutableImage;;
+            let immutableImage: SwtImmutableImage = this.image as unknown as SwtImmutableImage;;
 
 
 
@@ -97,7 +97,7 @@ export class OpenGLBitmap extends PlatformBitmapBase {
 
         if(this.image.isMutable()) {
 
-            let mutableImage: SwtMutableImage = this.image as SwtMutableImage;;
+            let mutableImage: SwtMutableImage = this.image as unknown as SwtMutableImage;;
 
             mutableImage!.getRGB(pixels, offset, stride, x, y, width, height);
 
@@ -106,7 +106,7 @@ export class OpenGLBitmap extends PlatformBitmapBase {
 
         else {
 
-            let immutableImage: SwtImmutableImage = this.image as SwtImmutableImage;;
+            let immutableImage: SwtImmutableImage = this.image as unknown as SwtImmutableImage;;
 
             immutableImage!.getRGB(pixels, offset, stride, x, y, width, height);
 

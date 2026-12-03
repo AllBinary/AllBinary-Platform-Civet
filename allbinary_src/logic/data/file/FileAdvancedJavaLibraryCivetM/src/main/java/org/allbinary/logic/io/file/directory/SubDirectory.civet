@@ -64,7 +64,7 @@ export class SubDirectory
     extends Object {
 
 
-    private static readonly instance: SubDirectory = new SubDirectory();
+    static readonly instance: SubDirectory = new SubDirectory();
 
     public static getInstance(): SubDirectory{
 
@@ -93,7 +93,7 @@ export class SubDirectory
         for (
             let index: number = 0;index < size; index++) {
 
-            let file: AbFile = files.get(index) as AbFile;;
+            let file: AbFile = files.get(index) as unknown as AbFile;;
 
             stringBuffer!.append(file.getPath());
 
@@ -110,7 +110,7 @@ export class SubDirectory
     }
 
 
-    private readonly directory: Directory = Directory.getInstance()!;
+    readonly directory: Directory = Directory.getInstance()!;
 
     private constructor(){
 

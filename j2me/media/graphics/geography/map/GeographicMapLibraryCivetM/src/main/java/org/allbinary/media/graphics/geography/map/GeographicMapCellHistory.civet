@@ -110,23 +110,23 @@ export class GeographicMapCellHistory
 
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
 
-    private readonly booleanFactory: BooleanFactory = BooleanFactory.getInstance()!;
+    readonly booleanFactory: BooleanFactory = BooleanFactory.getInstance()!;
 
-    private readonly list: BasicArrayList;
+    readonly list: BasicArrayList;
 
-    private readonly visitedList: BasicArrayList;
+    readonly visitedList: BasicArrayList;
 
-    private readonly MISSED_INFO: string = "Missed";
+    readonly MISSED_INFO: string = "Missed";
 
-    private readonly animation: Animation = new TextAnimation(this.MISSED_INFO, AnimationBehavior.getInstance());
+    readonly animation: Animation = new TextAnimation(this.MISSED_INFO, AnimationBehavior.getInstance());
 
-    private myFontProcessor: MyFontProcessor = new UpdateMyFontProcessor(this);
+    myFontProcessor: MyFontProcessor = new UpdateMyFontProcessor(this);
 
-    private totalVisited: number= 0;
+    totalVisited: number= 0;
 
-    private halfWidth: number = 0;
+    halfWidth: number = 0;
 
-    private fontHeight: number = 0;
+    fontHeight: number = 0;
 
     public constructor(){
 
@@ -198,7 +198,7 @@ export class GeographicMapCellHistory
 
         for (
             let index: number = 0;index < size; index++) {
-            geographicMapCellPosition= list.get(index) as GeographicMapCellPosition;
+            geographicMapCellPosition= list.get(index) as unknown as GeographicMapCellPosition;
 
             this.track(geographicMapCellPosition);
 
@@ -253,7 +253,7 @@ export class GeographicMapCellHistory
 
 
             //if statement needs to be on the same line and ternary does not work the same way.
-            return localList!.get(index + 1) as GeographicMapCellPosition;
+            return localList!.get(index + 1) as unknown as GeographicMapCellPosition;
 
 
         }
@@ -286,7 +286,7 @@ export class GeographicMapCellHistory
 
         for (
             let index: number = 0;index < size; index++) {
-            value= this.visitedList!.get(index) as Boolean;
+            value= this.visitedList!.get(index) as unknown as Boolean;
 
 
             if(value == this.booleanFactory!.FALSE) {
@@ -294,7 +294,7 @@ export class GeographicMapCellHistory
 
 
                 //if statement needs to be on the same line and ternary does not work the same way.
-                return localList!.get(index) as GeographicMapCellPosition;
+                return localList!.get(index) as unknown as GeographicMapCellPosition;
 
 
             }
@@ -305,7 +305,7 @@ export class GeographicMapCellHistory
 
 
         //if statement needs to be on the same line and ternary does not work the same way.
-        return localList!.get(0) as GeographicMapCellPosition;
+        return localList!.get(0) as unknown as GeographicMapCellPosition;
 
     }
 
@@ -326,7 +326,7 @@ export class GeographicMapCellHistory
 
         for (
             let index: number = 0;index < size; index++) {
-            value= this.visitedList!.get(index) as Boolean;
+            value= this.visitedList!.get(index) as unknown as Boolean;
 
 
             if(value == this.booleanFactory!.FALSE) {
@@ -369,7 +369,7 @@ export class GeographicMapCellHistory
 
         for (
             let index: number = 0;index < size; index++) {
-            geographicMapCellPosition= pathList!.get(index) as GeographicMapCellPosition;
+            geographicMapCellPosition= pathList!.get(index) as unknown as GeographicMapCellPosition;
 
 
             if(!localList!.contains(geographicMapCellPosition)) {
@@ -396,7 +396,7 @@ export class GeographicMapCellHistory
 
         if(index !=  -1) {
 
-            let value: Boolean = this.visitedList!.get(index) as Boolean;;
+            let value: Boolean = this.visitedList!.get(index) as unknown as Boolean;;
 
 
             if(value == this.booleanFactory!.TRUE) {
@@ -434,7 +434,7 @@ export class GeographicMapCellHistory
 
 
         if(index !=  -1) {
-            value= this.visitedList!.get(index) as Boolean;
+            value= this.visitedList!.get(index) as unknown as Boolean;
 
 
             let TRUE: Boolean = this.booleanFactory!.TRUE;;
@@ -609,7 +609,7 @@ export class GeographicMapCellHistory
     }
 
 
-    private readonly RED: number = BasicColorFactory.getInstance()!.RED.intValue()!;
+    readonly RED: number = BasicColorFactory.getInstance()!.RED.intValue()!;
 
     public paintNotVisited(graphics: Graphics, geographicMapInterface: BasicGeographicMap){
 
@@ -636,9 +636,9 @@ export class GeographicMapCellHistory
 
             for (
                 let index: number = size;--index >= 0; ) {
-                geographicMapCellPosition= this.list.get(index) as GeographicMapCellPosition;
+                geographicMapCellPosition= this.list.get(index) as unknown as GeographicMapCellPosition;
 
-                isCellVisitedBoolean= localVisitedList!.get(index) as Boolean;
+                isCellVisitedBoolean= localVisitedList!.get(index) as unknown as Boolean;
 
 
                 if(!isCellVisitedBoolean.valueOf()) {

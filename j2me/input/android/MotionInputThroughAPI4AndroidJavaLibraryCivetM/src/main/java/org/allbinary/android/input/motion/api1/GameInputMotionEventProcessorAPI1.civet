@@ -63,7 +63,7 @@ type LogUtil<T = any, U = any> = import('../../../../logic/communication/log/Log
 export class GameInputMotionEventProcessorAPI1 extends BaseGameInputMotionEventProcessor {
 
 
-    private static instance: any = NullUtil.getInstance()!.NULL_OBJECT;
+    static instance: any = NullUtil.getInstance()!.NULL_OBJECT;
 
     public static getInstance(): GameInputMotionEventProcessorAPI1{
 
@@ -77,14 +77,14 @@ export class GameInputMotionEventProcessorAPI1 extends BaseGameInputMotionEventP
 
 
         //if statement needs to be on the same line and ternary does not work the same way.
-        return GameInputMotionEventProcessorAPI1.instance as GameInputMotionEventProcessorAPI1;
+        return GameInputMotionEventProcessorAPI1.instance as unknown as GameInputMotionEventProcessorAPI1;
 
     }
 
 
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
 
-    private readonly motionRecognizer: MotionRecognizer = new AllMotionRecognizer();
+    readonly motionRecognizer: MotionRecognizer = new AllMotionRecognizer();
 
     private constructor(){
 

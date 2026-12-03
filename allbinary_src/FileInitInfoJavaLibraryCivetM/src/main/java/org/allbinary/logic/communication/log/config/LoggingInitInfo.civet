@@ -93,14 +93,14 @@ export class LoggingInitInfo
     extends Object {
 
 
-    private static readonly INITFILENAME: string = "logConfig.xml";
+    static readonly INITFILENAME: string = "logConfig.xml";
 
-    private static readonly PACKAGE: string = PATH_GLOBALS.getInstance()!.INIT_PATH;
+    static readonly PACKAGE: string = PATH_GLOBALS.getInstance()!.INIT_PATH;
 
-    private static logConfigInfoList: BasicArrayList = 
+    static logConfigInfoList: BasicArrayList = 
         null;
 
-    private static hasRead: boolean = false;
+    static hasRead: boolean = false;
 
     //@Throws(Exception.constructor)
     //@Synchronized //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
@@ -110,7 +110,7 @@ export class LoggingInitInfo
         let path: string = URLGLOBALS.getWebappPath() + LoggingInitInfo.PACKAGE;;
 
 
-        let FILEABPATH: AbPath = new AbPath(path, INITFILENAME);;
+        let FILEABPATH: AbPath = new AbPath(path, LoggingInitInfo.INITFILENAME);;
 
 
         let file: AbFile = AbFile.createAbFileFromAbPath(FILEABPATH)!;;
@@ -181,7 +181,7 @@ export class LoggingInitInfo
             for (
                 let i: number = 0;i < size; i++) {
 
-                let node: Node = logConfigNodeVector!.get(i) as Node;;
+                let node: Node = logConfigNodeVector!.get(i) as unknown as Node;;
 
 
                 let logConfigInfo: LogConfig = new LogConfig(node);;
@@ -281,7 +281,7 @@ export class LoggingInitInfo
         for (
             let index: number = 0;index < size; index++) {
 
-            let logConfigInfo: LogConfig = LoggingInitInfo.logConfigInfoList!.objectArray[index]! as LogConfig;;
+            let logConfigInfo: LogConfig = LoggingInitInfo.logConfigInfoList!.objectArray[index]! as unknown as LogConfig;;
 
 
             let logTypeVector: BasicArrayList = logConfigInfo!.getTypeVector()!;;
@@ -322,7 +322,7 @@ export class LoggingInitInfo
         for (
             let index: number = 0;index < size; index++) {
 
-            let logConfigInfo: LogConfig = LoggingInitInfo.logConfigInfoList!.objectArray[index]! as LogConfig;;
+            let logConfigInfo: LogConfig = LoggingInitInfo.logConfigInfoList!.objectArray[index]! as unknown as LogConfig;;
 
 
             let logTypeVector: BasicArrayList = logConfigInfo!.getTypeVector()!;;

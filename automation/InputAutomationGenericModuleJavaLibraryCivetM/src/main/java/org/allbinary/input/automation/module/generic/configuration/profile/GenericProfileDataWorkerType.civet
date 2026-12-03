@@ -75,7 +75,7 @@ export class GenericProfileDataWorkerType
     implements GenericProfileDataWorkerTypeInterface {
 
 
-    private static hashMap: HashMap<any, any> = StdUtil.getInstance()!.createHashMap()!;
+    static hashMap: HashMap<any, any> = StdUtil.getInstance()!.createHashMap()!;
 
     public static SAVED_CAPTURE: GenericProfileDataWorkerType = SavedCaptureGenericProfileDataWorkerType.SAVED_CAPTURE;
 
@@ -93,12 +93,12 @@ export class GenericProfileDataWorkerType
 
 
         //if statement needs to be on the same line and ternary does not work the same way.
-        return GenericProfileDataWorkerType.hashMap!.get(name) as GenericProfileDataWorkerType;
+        return GenericProfileDataWorkerType.hashMap!.get(name) as unknown as GenericProfileDataWorkerType;
 
     }
 
 
-    private name: string;
+    name: string;
 
     public constructor(name: string){
 

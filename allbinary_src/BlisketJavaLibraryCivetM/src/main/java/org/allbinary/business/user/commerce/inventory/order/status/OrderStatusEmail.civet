@@ -109,13 +109,13 @@ export class OrderStatusEmail
 
     readonly commonStrings: CommonStrings = CommonStrings.getInstance()!;
 
-    private readonly abeClientInformation: AbeClientInformationInterface;
+    readonly abeClientInformation: AbeClientInformationInterface;
 
-    private orderHistory: OrderHistory;
+    orderHistory: OrderHistory;
 
-    private storeFrontInterface: StoreFrontInterface;
+    storeFrontInterface: StoreFrontInterface;
 
-    private user: UserInterface;
+    user: UserInterface;
 
     public constructor(abeClientInformation: AbeClientInformationInterface, orderHistory: OrderHistory){
 
@@ -162,10 +162,10 @@ export class OrderStatusEmail
             let adminEmailTextBody: string = "Order attempt: " + this.orderHistory!.getId() + " Preprocessing by: " + this.user.getUserName();;
 
 
-            let adminBasicEmailInfo: BasicEmailInfo = new AdminEmailInfo(adminEmailSubject, adminEmailTextBody) as BasicEmailInfo;;
+            let adminBasicEmailInfo: BasicEmailInfo = new AdminEmailInfo(adminEmailSubject, adminEmailTextBody) as unknown as BasicEmailInfo;;
 
 
-            let storeAdminBasicEmailInfo: BasicEmailInfo = new StoreEmailInfo(this.storeFrontInterface, adminEmailSubject, adminEmailTextBody) as BasicEmailInfo;;
+            let storeAdminBasicEmailInfo: BasicEmailInfo = new StoreEmailInfo(this.storeFrontInterface, adminEmailSubject, adminEmailTextBody) as unknown as BasicEmailInfo;;
 
 
             let storeAdminEmailInfo: EmailInfo = new EmailInfo(storeAdminBasicEmailInfo);;
@@ -223,7 +223,7 @@ export class OrderStatusEmail
             let textBody: string = "Order attempt: " + this.orderHistory!.getId() + " Preprocessing by: " + this.user.getUserName();;
 
 
-            let basicEmailInfo: BasicEmailInfo = new StoreEmailInfo(this.storeFrontInterface, subject, textBody) as BasicEmailInfo;;
+            let basicEmailInfo: BasicEmailInfo = new StoreEmailInfo(this.storeFrontInterface, subject, textBody) as unknown as BasicEmailInfo;;
 
 
             let emailInfo: EmailInfo = new EmailInfo(basicEmailInfo);;

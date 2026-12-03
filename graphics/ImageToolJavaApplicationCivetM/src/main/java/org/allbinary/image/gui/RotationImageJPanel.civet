@@ -123,13 +123,13 @@ export class RotationImageJPanel extends JPanel implements ImageProcessedVisitor
 
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
 
-    private readonly commonStrings: CommonStrings = CommonStrings.getInstance()!;
+    readonly commonStrings: CommonStrings = CommonStrings.getInstance()!;
 
-    private readonly imageStrings: ImageStrings = ImageStrings.getInstance()!;
+    readonly imageStrings: ImageStrings = ImageStrings.getInstance()!;
 
-    private imageProcessorInput: ImageProcessorInput;
+    imageProcessorInput: ImageProcessorInput;
 
-    private result: BufferedImage;
+    result: BufferedImage;
 
     public constructor(imageProcessorInput: ImageProcessorInput){
         super();
@@ -145,55 +145,55 @@ export class RotationImageJPanel extends JPanel implements ImageProcessedVisitor
 
 
     public process(){
-        new class extends Thread {
+        ((outer$RotationImageJPanel: RotationImageJPanel) => new class extends Thread {
 
-            public run(){
+                public run(){
 
-                let logUtil: LogUtil = LogUtil.getInstance()!;;
+                    let logUtil: LogUtil = LogUtil.getInstance()!;;
 
 
-                try { 
-                    let angleAsString: string = outer$RotationImageJPanel.totalAngleJComboBox!.getSelectedItem() as string;;
+                    try { 
+                        let angleAsString: string = outer$RotationImageJPanel.totalAngleJComboBox!.getSelectedItem() as string;;
 
-                    ImageArrayRotationUtil.getInstance()!.process(outer$RotationImageJPanel.getImageProcessorInput(), angleAsString, outer$RotationImageJPanel);
-
-                }
-                catch (caught: any) {
-                    {
-                        const e = caught;
-
-                        logUtil!.put(commonStrings!.EXCEPTION, this, commonStrings!.RUN, e);
-
+                        ImageArrayRotationUtil.getInstance()!.process(outer$RotationImageJPanel.getImageProcessorInput(), angleAsString, outer$RotationImageJPanel);
 
                     }
+                    catch (caught: any) {
+                        {
+                            const e = caught;
+
+                            logUtil!.put(outer$RotationImageJPanel.commonStrings!.EXCEPTION, this, outer$RotationImageJPanel.commonStrings!.RUN, e);
+
+
+                        }
+                    }
+
                 }
 
-            }
-
-        }().start();
+            }())(this).start();
 
     }
 
 
     initComponents(){
-        this.jPanel1= new class extends JPanel {
+        this.jPanel1= ((outer$RotationImageJPanel: RotationImageJPanel) => new class extends JPanel {
 
-            public paint(graphics: Graphics){
+                public paint(graphics: Graphics){
 
-                if(outer$RotationImageJPanel.result != 
-                    null
-                ) {
-                    graphics.drawImage(outer$RotationImageJPanel.result, 0, 0, outer$RotationImageJPanel.result.getWidth(
-                            null), outer$RotationImageJPanel.result.getHeight(
-                            null), 
-                        null);
+                    if(outer$RotationImageJPanel.result != 
+                        null
+                    ) {
+                        graphics.drawImage(outer$RotationImageJPanel.result, 0, 0, outer$RotationImageJPanel.result.getWidth(
+                                null), outer$RotationImageJPanel.result.getHeight(
+                                null), 
+                            null);
 
+
+                    }
 
                 }
 
-            }
-
-        }();
+            }())(this);
 
         this.jPanel2= new JPanel();
 
@@ -222,27 +222,27 @@ export class RotationImageJPanel extends JPanel implements ImageProcessedVisitor
 
         this.generateJButton!.setText("Generate");
 
-        this.generateJButton!.addActionListener(new class extends ActionListener {
+        this.generateJButton!.addActionListener(((outer$RotationImageJPanel: RotationImageJPanel) => new class extends ActionListener {
 
-                public actionPerformed(evt: ActionEvent){
-                    generateJButtonActionPerformed(evt);
+                    public actionPerformed(evt: ActionEvent){
+                        outer$RotationImageJPanel.generateJButtonActionPerformed(evt);
 
-                }
+                    }
 
-            }());
+                }())(this));
 
         this.totalAngleJComboBox!.setModel(new DefaultComboBoxModel([
                     this.commonStrings!.UP,this.commonStrings!.DOWN,"-90","90"
         ]));
 
-        this.totalAngleJComboBox!.addActionListener(new class extends ActionListener {
+        this.totalAngleJComboBox!.addActionListener(((outer$RotationImageJPanel: RotationImageJPanel) => new class extends ActionListener {
 
-                public actionPerformed(evt: ActionEvent){
-                    totalAngleJComboBoxActionPerformed(evt);
+                    public actionPerformed(evt: ActionEvent){
+                        outer$RotationImageJPanel.totalAngleJComboBoxActionPerformed(evt);
 
-                }
+                    }
 
-            }());
+                }())(this));
 
         this.jLabel3!.setText("Total Angle:");
 
@@ -290,23 +290,23 @@ export class RotationImageJPanel extends JPanel implements ImageProcessedVisitor
     }
 
 
-    private generateJButton: JButton;
+    generateJButton: JButton;
 
-    private jLabel1: JLabel;
+    jLabel1: JLabel;
 
-    private jLabel2: JLabel;
+    jLabel2: JLabel;
 
-    private jLabel3: JLabel;
+    jLabel3: JLabel;
 
-    private jPanel1: JPanel;
+    jPanel1: JPanel;
 
-    private jPanel2: JPanel;
+    jPanel2: JPanel;
 
-    private jPanel3: JPanel;
+    jPanel3: JPanel;
 
-    private totalAngleJComboBox: JComboBox;
+    totalAngleJComboBox: JComboBox;
 
-    private writeOverOriginalJCheckBox: JCheckBox;
+    writeOverOriginalJCheckBox: JCheckBox;
 
     public getImageProcessorInput(): ImageProcessorInput{
 
@@ -350,7 +350,7 @@ export class RotationImageJPanel extends JPanel implements ImageProcessedVisitor
         }
 
 
-        let isWritten: boolean = ImageIO.write(this.result as RenderedImage, this.imageStrings!.PNG, file)!;;
+        let isWritten: boolean = ImageIO.write(this.result as unknown as RenderedImage, this.imageStrings!.PNG, file)!;;
 
         this.logUtil!.putF("File: " + file + " Wrote: " + isWritten, this, this.commonStrings!.RUN);
 

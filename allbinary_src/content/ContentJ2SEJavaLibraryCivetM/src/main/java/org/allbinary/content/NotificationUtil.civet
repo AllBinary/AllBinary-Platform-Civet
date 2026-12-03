@@ -70,7 +70,7 @@ export class NotificationUtil
     extends Object {
 
 
-    private static readonly SINGLETON: NotificationUtil = new NotificationUtil();
+    static readonly SINGLETON: NotificationUtil = new NotificationUtil();
 
     public static getInstance(): NotificationUtil{
 
@@ -82,7 +82,7 @@ export class NotificationUtil
     }
 
 
-    private notificationManager: NotificationManager = ResourceUtil.getInstance()!.getContext()!.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager;
+    notificationManager: NotificationManager = ResourceUtil.getInstance()!.getContext()!.getSystemService(Context.NOTIFICATION_SERVICE) as unknown as NotificationManager;
 
     public notify(command: Command, resource: string, message: string){
 

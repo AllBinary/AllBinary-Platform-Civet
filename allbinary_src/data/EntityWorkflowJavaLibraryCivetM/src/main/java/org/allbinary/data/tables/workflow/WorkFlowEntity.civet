@@ -109,13 +109,13 @@ export class WorkFlowEntity extends AbSqlBean implements WorkFlowEntityInterface
 
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
 
-    private readonly abeClientInformation: AbeClientInformationInterface = ServiceClientInformationInterfaceFactory.getInstance()!;
+    readonly abeClientInformation: AbeClientInformationInterface = ServiceClientInformationInterfaceFactory.getInstance()!;
 
     readonly tableName: string = "workflows";
 
-    private readonly METHOD_GET: string = "get()";
+    readonly METHOD_GET: string = "get()";
 
-    private readonly METHOD_UPDATE: string = "update";
+    readonly METHOD_UPDATE: string = "update";
 
     public constructor(){
         super(new UserDbInitInfo());
@@ -135,7 +135,7 @@ export class WorkFlowEntity extends AbSqlBean implements WorkFlowEntityInterface
 
 
             if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLLOGGING)) {
-                this.logUtil!.putF(this.commonStrings!.SUCCESS, this, INSERT);
+                this.logUtil!.putF(this.commonStrings!.SUCCESS, this, this.INSERT);
 
 
             }
@@ -147,7 +147,7 @@ export class WorkFlowEntity extends AbSqlBean implements WorkFlowEntityInterface
 
 
                 if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLLOGGING)) {
-                    this.logUtil!.put(this.commonStrings!.FAILURE, this, INSERT, e);
+                    this.logUtil!.put(this.commonStrings!.FAILURE, this, this.INSERT, e);
 
 
                 }
@@ -222,7 +222,7 @@ export class WorkFlowEntity extends AbSqlBean implements WorkFlowEntityInterface
 
 
             //if statement needs to be on the same line and ternary does not work the same way.
-            return DbWorkFlowFactory.getInstance()!.getInstance(this.abeClientInformation, hashMap) as WorkFlowInterface;
+            return DbWorkFlowFactory.getInstance()!.getInstance(this.abeClientInformation, hashMap) as unknown as WorkFlowInterface;
 
         }
         catch (caught: any) {
@@ -288,7 +288,7 @@ export class WorkFlowEntity extends AbSqlBean implements WorkFlowEntityInterface
             for (
                 let i: number = 0;i < size; i++) {
 
-                let workFlowHashMap: HashMap<any, any> = hashMapVector!.get(i) as HashMap<any, any>;;
+                let workFlowHashMap: HashMap<any, any> = hashMapVector!.get(i) as unknown as HashMap<any, any>;;
 
 
                 if(workFlowHashMap != 

@@ -68,15 +68,15 @@ import { InitUpdatePaintable } from '../../../../../org/allbinary/graphics/paint
 export class GamePerformanceInitUpdatePaintable extends InitUpdatePaintable implements UpdateMyFontInterface {
 
 
-    private readonly halfHeight: number = DisplayInfoSingleton.getInstance()!.getLastHalfHeight()!;
+    readonly halfHeight: number = DisplayInfoSingleton.getInstance()!.getLastHalfHeight()!;
 
-    private readonly yArray: number[] = [this.halfHeight + 30,this.halfHeight + 30,this.halfHeight + 30 + 15,this.halfHeight + 30 + 15,this.halfHeight + 30 + 30,this.halfHeight + 30 + 30,this.halfHeight + 30 + 45,this.halfHeight + 30 + 45];
+    readonly yArray: number[] = [this.halfHeight + 30,this.halfHeight + 30,this.halfHeight + 30 + 15,this.halfHeight + 30 + 15,this.halfHeight + 30 + 30,this.halfHeight + 30 + 30,this.halfHeight + 30 + 45,this.halfHeight + 30 + 45];
 
-    private myFontProcessor: MyFontProcessor = new UpdateMyFontProcessor(this);
+    myFontProcessor: MyFontProcessor = new UpdateMyFontProcessor(this);
 
-    private baseRefreshHelperCharArray: string[][] = new Array(0).fill(null).map(() => new Array(0).fill(null));
+    baseRefreshHelperCharArray: string[][] = new Array(0).fill(null).map(() => new Array(0).fill(null));
 
-    private defaultStringWidth: number= 0;
+    defaultStringWidth: number= 0;
 
     public updateMeasurement(graphics: Graphics){
 
@@ -99,7 +99,7 @@ export class GamePerformanceInitUpdatePaintable extends InitUpdatePaintable impl
     }
 
 
-    private readonly RED: number = BasicColorFactory.getInstance()!.RED.intValue()!;
+    readonly RED: number = BasicColorFactory.getInstance()!.RED.intValue()!;
 
     public paint(graphics: Graphics){
         this.myFontProcessor!.process(graphics);

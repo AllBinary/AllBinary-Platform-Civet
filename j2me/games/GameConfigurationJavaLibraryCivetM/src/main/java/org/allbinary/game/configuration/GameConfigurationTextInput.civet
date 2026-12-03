@@ -59,7 +59,7 @@ export class GameConfigurationTextInput
     extends Object {
 
 
-    private static hashtable: ABHashtable<any, any> = StdUtil.getInstance()!.createHashtable()!;
+    static hashtable: ABHashtable<any, any> = StdUtil.getInstance()!.createHashtable()!;
 
     public static SIMULATOR_IP: GameConfigurationTextInput = new GameConfigurationTextInput("IP: ", "192.168.1.3");
 
@@ -70,7 +70,7 @@ export class GameConfigurationTextInput
         let anyType: any = textField!.getLabel();;
 
 
-        let gameConfigurationTextInput: GameConfigurationTextInput = GameConfigurationTextInput.hashtable.get(anyType) as GameConfigurationTextInput;;
+        let gameConfigurationTextInput: GameConfigurationTextInput = GameConfigurationTextInput.hashtable.get(anyType) as unknown as GameConfigurationTextInput;;
 
         gameConfigurationTextInput!.setText(textField!.getString());
 
@@ -87,9 +87,9 @@ export class GameConfigurationTextInput
     }
 
 
-    private label: string = StringUtil.getInstance()!.EMPTY_STRING;
+    label: string = StringUtil.getInstance()!.EMPTY_STRING;
 
-    private text: string = StringUtil.getInstance()!.EMPTY_STRING;
+    text: string = StringUtil.getInstance()!.EMPTY_STRING;
 
     public constructor(label: string, text: string){
 

@@ -79,7 +79,7 @@ export class SpriteSplitterUtil
     extends Object {
 
 
-    private static readonly instance: SpriteSplitterUtil = new SpriteSplitterUtil();
+    static readonly instance: SpriteSplitterUtil = new SpriteSplitterUtil();
 
     public static getInstance(): SpriteSplitterUtil{
 
@@ -93,9 +93,9 @@ export class SpriteSplitterUtil
 
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
 
-    private readonly commonSeps: CommonSeps = CommonSeps.getInstance()!;
+    readonly commonSeps: CommonSeps = CommonSeps.getInstance()!;
 
-    private readonly commonStrings: CommonStrings = CommonStrings.getInstance()!;
+    readonly commonStrings: CommonStrings = CommonStrings.getInstance()!;
 
     public readonly ANIMATIONS_LABELS: string[] = 
         [
@@ -108,12 +108,12 @@ export class SpriteSplitterUtil
 
     public readonly HORIZONTAL_SPRITE: string = "Horizontal A=R=Y F=C=X";
 
-    private readonly ROW_NAME: string[] = 
+    readonly ROW_NAME: string[] = 
         [
         "idle","walk","attack","defeat"
     ];
 
-    private readonly _ROW: string = "_row";
+    readonly _ROW: string = "_row";
 
     //@Throws(Exception.constructor)
 

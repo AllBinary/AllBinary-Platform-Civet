@@ -56,7 +56,7 @@ import { BoundsChangeEvent } from './BoundsChangeEvent.js';
 export class BoundsChangeEventHandler extends BasicEventHandler {
 
 
-    private static SINGLETON: BasicEventHandler = new BoundsChangeEventHandler();
+    static SINGLETON: BasicEventHandler = new BoundsChangeEventHandler();
 
     public static getInstance(): BasicEventHandler{
 
@@ -78,9 +78,9 @@ export class BoundsChangeEventHandler extends BasicEventHandler {
 
     process(eventObject: AllBinaryEventObject, eventListenerInterface: EventListenerInterface){
 
-        let boundsChangeEventListener: BoundsChangeEventListener = eventListenerInterface as BoundsChangeEventListener;;
+        let boundsChangeEventListener: BoundsChangeEventListener = eventListenerInterface as unknown as BoundsChangeEventListener;;
 
-        boundsChangeEventListener!.onBoundsChangeEvent(eventObject as BoundsChangeEvent);
+        boundsChangeEventListener!.onBoundsChangeEvent(eventObject as unknown as BoundsChangeEvent);
 
     }
 

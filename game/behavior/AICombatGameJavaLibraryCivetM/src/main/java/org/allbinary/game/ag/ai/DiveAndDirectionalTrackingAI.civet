@@ -142,37 +142,37 @@ type BasicArrayListD<T = any, U = any> = import('../../../util/BasicArrayListD.j
 export class DiveAndDirectionalTrackingAI extends BasicAI implements TrackingEventListenerInterface, DestroyedEventListenerInterface {
 
 
-    private readonly mathUtil: MathUtil = MathUtil.getInstance()!;
+    readonly mathUtil: MathUtil = MathUtil.getInstance()!;
 
-    private readonly directionFactory: DirectionFactory = DirectionFactory.getInstance()!;
+    readonly directionFactory: DirectionFactory = DirectionFactory.getInstance()!;
 
-    private readonly gameTickTimeDelayHelper: GameTickTimeDelayHelper = GameTickTimeDelayHelperFactory.getInstance()!;
+    readonly gameTickTimeDelayHelper: GameTickTimeDelayHelper = GameTickTimeDelayHelperFactory.getInstance()!;
 
-    private readonly timeDelayHelper: TimeDelayHelper = new TimeDelayHelper(500);
+    readonly timeDelayHelper: TimeDelayHelper = new TimeDelayHelper(500);
 
-    private readonly list: BasicArrayList = new BasicArrayListD();
+    readonly list: BasicArrayList = new BasicArrayListD();
 
-    private readonly directionalInterface: DirectionalInterface;
+    readonly directionalInterface: DirectionalInterface;
 
-    private readonly velocityInterface: BasicVelocityProperties;
+    readonly velocityInterface: BasicVelocityProperties;
 
-    private readonly directionToKeyMap: number[] = [Canvas.LEFT,Canvas.DOWN,Canvas.UP,Canvas.RIGHT];
+    readonly directionToKeyMap: number[] = [Canvas.LEFT,Canvas.DOWN,Canvas.UP,Canvas.RIGHT];
 
-    private initialDropped: boolean= false;
+    initialDropped: boolean= false;
 
-    private diveP: boolean= false;
+    diveP: boolean= false;
 
-    private directionOfTarget: Direction = Direction.getInstance(0)!;
+    directionOfTarget: Direction = Direction.getInstance(0)!;
 
-    private readonly MIN_DISTANCE: number = 40;
+    readonly MIN_DISTANCE: number = 40;
 
-    private lastTrackingLayerInterface: AllBinaryLayer = AllBinaryLayer.NULL_ALLBINARY_LAYER;
+    lastTrackingLayerInterface: AllBinaryLayer = AllBinaryLayer.NULL_ALLBINARY_LAYER;
 
-    private readonly artificialIntelligenceInterface: ArtificialIntelligenceInterface;
+    readonly artificialIntelligenceInterface: ArtificialIntelligenceInterface;
 
-    private readonly aiVistor: Visitor;
+    readonly aiVistor: Visitor;
 
-    private lastDirection: Direction = DirectionFactory.getInstance()!.NO_DIRECTION;
+    lastDirection: Direction = DirectionFactory.getInstance()!.NO_DIRECTION;
 
     public constructor(ownerLayerInterface: AllBinaryLayer, artificialIntelligenceInterface: ArtificialIntelligenceInterface, gameInput: GameInput, visitor: Visitor){
         super(ownerLayerInterface, gameInput);
@@ -185,12 +185,12 @@ export class DiveAndDirectionalTrackingAI extends BasicAI implements TrackingEve
         this.artificialIntelligenceInterface= artificialIntelligenceInterface;
 
 
-        let directionalCompositeInterface: DirectionalCompositeInterface = this.getOwnerLayerInterface() as unknown as DirectionalCompositeInterface;;
+        let directionalCompositeInterface: DirectionalCompositeInterface = this.getOwnerLayerInterface() as unknown as unknown as DirectionalCompositeInterface;;
 
         this.directionalInterface= directionalCompositeInterface!.getDirectionalInterface();
 
 
-        let velocityInterfaceCompositeInterface: VelocityInterfaceCompositeInterface = this.getOwnerLayerInterface() as unknown as VelocityInterfaceCompositeInterface;;
+        let velocityInterfaceCompositeInterface: VelocityInterfaceCompositeInterface = this.getOwnerLayerInterface() as unknown as unknown as VelocityInterfaceCompositeInterface;;
 
         this.velocityInterface= velocityInterfaceCompositeInterface!.getVelocityProperties();
 
@@ -258,7 +258,7 @@ export class DiveAndDirectionalTrackingAI extends BasicAI implements TrackingEve
         }
 
 
-        let lastTrackingEvent: TrackingEvent = this.list.removeAt(0) as TrackingEvent;;
+        let lastTrackingEvent: TrackingEvent = this.list.removeAt(0) as unknown as TrackingEvent;;
 
         this.lastTrackingLayerInterface= lastTrackingEvent!.getLayerInterface();
 

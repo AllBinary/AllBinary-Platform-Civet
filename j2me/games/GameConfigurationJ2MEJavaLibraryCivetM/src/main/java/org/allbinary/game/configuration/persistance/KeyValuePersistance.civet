@@ -102,9 +102,9 @@ import { NullRecordComparator } from './NullRecordComparator.js';
 export class KeyValuePersistance extends BasicPersitance {
 
 
-    private readonly tsUtil: TsUtil = TsUtil.getInstance()!;
+    readonly tsUtil: TsUtil = TsUtil.getInstance()!;
 
-    protected constructor(recordId: string){
+    public constructor(recordId: string){
         super(recordId);
 
 
@@ -321,7 +321,7 @@ export class KeyValuePersistance extends BasicPersitance {
 
     public get(index: number): ABHashtable<any, any>{
 
-        let hashtable: ABHashtable<any, any> = this.valueList!.objectArray[index]! as ABHashtable<any, any>;;
+        let hashtable: ABHashtable<any, any> = this.valueList!.objectArray[index]! as unknown as ABHashtable<any, any>;;
 
 
 

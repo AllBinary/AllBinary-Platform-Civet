@@ -101,11 +101,11 @@ export class CustomUriResolver
 
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
 
-    private readonly uriResolverStrings: URIResolverStrings = URIResolverStrings.getInstance()!;
+    readonly uriResolverStrings: URIResolverStrings = URIResolverStrings.getInstance()!;
 
-    private path: string;
+    path: string;
 
-    private basicURIResolver: BasicUriResolver;
+    basicURIResolver: BasicUriResolver;
 
     public constructor(path: string, basicURIResolver: BasicUriResolver){
 
@@ -131,7 +131,7 @@ export class CustomUriResolver
             stringBuffer!.append(href);
 
 
-            let fileAbPath: AbPath = new AbFilePath(stringBuffer!.toString()) as AbPath;;
+            let fileAbPath: AbPath = new AbFilePath(stringBuffer!.toString()) as unknown as AbPath;;
 
 
             if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.XMLLOGGING)) {

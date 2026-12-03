@@ -49,9 +49,9 @@ import { UpKeyEventHandlerBase } from './UpKeyEventHandlerBase.js';
 export class UpKeyEventHandler extends UpKeyEventHandlerBase {
 
 
-    private static readonly instance: UpKeyEventHandler = new UpKeyEventHandler();
+    static readonly instance: UpKeyEventHandler = new UpKeyEventHandler();
 
-    private static readonly instanceArray: UpKeyEventHandlerBase[] = 
+    static readonly instanceArray: UpKeyEventHandlerBase[] = 
         [
         new UpKeyEventHandlerBase(),new UpKeyEventHandlerBase(),new UpKeyEventHandlerBase(),new UpKeyEventHandlerBase(),new UpKeyEventHandlerBase(),new UpKeyEventHandlerBase()
     ];
@@ -66,7 +66,7 @@ export class UpKeyEventHandler extends UpKeyEventHandlerBase {
     }
 
 
-    private readonly playerInputIdFactory: LocalPlayerInputIdFactory = LocalPlayerInputIdFactory.getInstance()!;
+    readonly playerInputIdFactory: LocalPlayerInputIdFactory = LocalPlayerInputIdFactory.getInstance()!;
 
     public getInstanceForDevice(deviceId: number): UpKeyEventHandlerBase{
 

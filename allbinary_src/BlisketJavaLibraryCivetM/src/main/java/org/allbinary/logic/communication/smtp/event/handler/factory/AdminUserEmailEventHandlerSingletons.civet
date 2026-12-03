@@ -90,7 +90,7 @@ export class AdminUserEmailEventHandlerSingletons
     extends Object {
 
 
-    private static readonly instance: AdminUserEmailEventHandlerSingletons = new AdminUserEmailEventHandlerSingletons();
+    static readonly instance: AdminUserEmailEventHandlerSingletons = new AdminUserEmailEventHandlerSingletons();
     static getInstance(...args: any[]): any {
 
 
@@ -112,7 +112,7 @@ export class AdminUserEmailEventHandlerSingletons
 
     readonly commonStrings: CommonStrings = CommonStrings.getInstance()!;
 
-    private readonly userEmailEventHandlerHashMap: HashMap<any, any> = StdUtil.getInstance()!.createHashMap()!;
+    readonly userEmailEventHandlerHashMap: HashMap<any, any> = StdUtil.getInstance()!.createHashMap()!;
 
     private constructor(){
 
@@ -144,7 +144,7 @@ export class AdminUserEmailEventHandlerSingletons
         }
 
 
-        let userEmailEventHandler: UserEmailEventHandler = this.userEmailEventHandlerHashMap!.get(userEmailEventNameData) as UserEmailEventHandler;;
+        let userEmailEventHandler: UserEmailEventHandler = this.userEmailEventHandlerHashMap!.get(userEmailEventNameData) as unknown as UserEmailEventHandler;;
 
 
         if(userEmailEventHandler == 

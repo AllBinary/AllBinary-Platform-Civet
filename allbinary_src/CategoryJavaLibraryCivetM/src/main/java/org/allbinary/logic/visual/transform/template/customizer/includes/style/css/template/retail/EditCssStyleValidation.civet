@@ -72,29 +72,29 @@ export class EditCssStyleValidation extends CssStyleValidation implements Valida
     public constructor(...args: any[]) {
         if(args.length === 0) {
             super();
-            this.constructor$0();
+            this.constructor$EditCssStyleValidation$0();
 
         }
         else if(args.length === 1 && args[0] instanceof Document) {
             const document = args[0];
             super(document);
-            this.constructor$1(document);
+            this.constructor$EditCssStyleValidation$1(document);
 
         }
         else if(args.length === 1) {
             const hashMap = args[0];
             super(hashMap);
-            this.constructor$2(hashMap);
+            this.constructor$EditCssStyleValidation$2(hashMap);
 
         }
 
     }
 
-    private constructor$0(): void {
+    private constructor$EditCssStyleValidation$0(): void {
 
     }
 
-    private constructor$1(document: Document): void {
+    private constructor$EditCssStyleValidation$1(document: Document): void {
 
 
         //For kotlin this is before the body of the constructor.
@@ -102,7 +102,7 @@ export class EditCssStyleValidation extends CssStyleValidation implements Valida
 
     }
 
-    private constructor$2(hashMap: HashMap<any, any>): void {
+    private constructor$EditCssStyleValidation$2(hashMap: HashMap<any, any>): void {
 
 
         //For kotlin this is before the body of the constructor.
@@ -173,7 +173,7 @@ export class EditCssStyleValidation extends CssStyleValidation implements Valida
         for (
             let i: number = 0;i < size; i++) {
 
-            let styleDomNodeInterface: DomNodeInterface = cssStyleElementVector!.get(i) as DomNodeInterface;;
+            let styleDomNodeInterface: DomNodeInterface = this.cssStyleElementVector!.get(i) as unknown as DomNodeInterface;;
 
             styleNode!.appendChild(styleDomNodeInterface!.toXmlNode(document));
 

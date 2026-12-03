@@ -90,20 +90,40 @@ import { ImageActionScriptOutputProcessor } from './ImageActionScriptOutputProce
 export class ImageActionScriptOutput extends BasicProfileActionScriptOutput implements ImageActionScriptOutputInterface {
 
 
-    private static readonly NAME: string = "Captures";
+    static readonly NAME: string = "Captures";
 
-    readonly logUtil: LogUtil = LogUtil.getInstance()!;
+    logUtil: LogUtil = LogUtil.getInstance()!;
 
-    private saved: boolean = false;
+    saved: boolean = false;
 
-    private display: boolean = false;
+    display: boolean = false;
 
-    private imageTypes: ImageTypes;
+    imageTypes: ImageTypes;
 
-    private actionScriptOutputJPanel: ImageActionScriptOutputJPanel;
+    actionScriptOutputJPanel: ImageActionScriptOutputJPanel;
 
-    public constructor(node: Node){
-        super(NAME, node);
+    public constructor(...args: any[]) {
+        super(...((function superArguments$(args: any[]): any[] {
+                        if(args.length === 1) {
+                            const node = args[0];
+                            return Array.of<any>(ImageActionScriptOutput.NAME, node);
+                        }
+                        else if(args.length === 0) {
+                            return Array.of<any>(ImageActionScriptOutput.NAME);
+                        }
+
+                        return [];
+                })(args) as any[]));
+        if(args.length === 1) {
+            this.constructor$ImageActionScriptOutput$0(args[0]);
+        }
+        else if(args.length === 0) {
+            this.constructor$ImageActionScriptOutput$1();
+        }
+
+    }
+
+    private constructor$ImageActionScriptOutput$0(node: Node): void {
 
 
         //For kotlin this is before the body of the constructor.
@@ -181,11 +201,10 @@ export class ImageActionScriptOutput extends BasicProfileActionScriptOutput impl
 
         this.actionScriptOutputJPanel= new ImageActionScriptOutputJPanel(this);
 
+
     }
 
-
-    public constructor(){
-        super(NAME);
+    private constructor$ImageActionScriptOutput$1(): void {
 
 
         //For kotlin this is before the body of the constructor.
@@ -196,8 +215,8 @@ export class ImageActionScriptOutput extends BasicProfileActionScriptOutput impl
 
         this.actionScriptOutputJPanel= new ImageActionScriptOutputJPanel(this);
 
-    }
 
+    }
 
     public getActionScriptOutputJPanel(): ImageActionScriptOutputJPanel{
 

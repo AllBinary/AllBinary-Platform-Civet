@@ -106,7 +106,7 @@ import { TrueTypeFontUtilBase } from './TrueTypeFontUtilBase.js';
 export class TrueTypeFontUtil extends TrueTypeFontUtilBase {
 
 
-    private static readonly instance: TrueTypeFontUtil = new TrueTypeFontUtil();
+    static readonly instance: TrueTypeFontUtil = new TrueTypeFontUtil();
 
     public static getInstance(): TrueTypeFontUtil{
 
@@ -122,7 +122,7 @@ export class TrueTypeFontUtil extends TrueTypeFontUtilBase {
 
     readonly preResourceImageUtil: PreResourceImageUtil = PreResourceImageUtil.getInstance()!;
 
-    private readonly realFontSize: number = 18;
+    readonly realFontSize: number = 18;
 
     public fontImage: OpenGLESImage = OpenGLESImage.NULL_OPENGL_IMAGE;
 
@@ -152,7 +152,7 @@ export class TrueTypeFontUtil extends TrueTypeFontUtilBase {
             let fos: FileOutputStream = new FileOutputStream(path);;
 
 
-            let bitmap: Bitmap = (this.fontImage!.openGLBitmap!.getImage() as AndroidImageInterface).getBitmap()!;;
+            let bitmap: Bitmap = (this.fontImage!.openGLBitmap!.getImage() as unknown as AndroidImageInterface).getBitmap()!;;
 
             bitmap.compress(Bitmap.CompressFormat.PNG, 100, fos);
 
@@ -318,7 +318,7 @@ export class TrueTypeFontUtil extends TrueTypeFontUtilBase {
 
             let image: Image = AndroidImmutableImage.create(bitmap)!;;
 
-            this.fontImage= this.preResourceImageUtil!.encapsulate(image) as OpenGLESImage;
+            this.fontImage= this.preResourceImageUtil!.encapsulate(image) as unknown as OpenGLESImage;
 
 
 

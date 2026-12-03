@@ -89,7 +89,7 @@ import { FormType } from './FormType.js';
 export class ScrollCurrentSelectionForm extends ScrollSelectionForm implements UpdateMyFontInterface {
 
 
-    private readonly moveForSmallScreen: boolean;
+    readonly moveForSmallScreen: boolean;
 
     readonly updateMyFontProcessor: MyFontProcessor = new UpdateMyFontProcessor(this);
 
@@ -97,13 +97,13 @@ export class ScrollCurrentSelectionForm extends ScrollSelectionForm implements U
 
     processor: Processor = Processor.getInstance()!;
 
-    private preItemIndexDx: ItemIndexDx = ItemIndexDx.getInstance()!;
+    preItemIndexDx: ItemIndexDx = ItemIndexDx.getInstance()!;
 
-    private dx: number= 0;
+    dx: number= 0;
 
-    private dy: number= 0;
+    dy: number= 0;
 
-    private maxWidth: number = 0;
+    maxWidth: number = 0;
 
     public constructor(title: string, items: ABCustomItem[], formPaintableFactory: ItemPaintableFactory, border: number, adjustedExtraBorder: number, moveForSmallScreen: boolean, backgroundBasicColor: BasicColor, foregroundBasicColor: BasicColor){
         super(title, items, formPaintableFactory, border, adjustedExtraBorder, backgroundBasicColor, foregroundBasicColor);

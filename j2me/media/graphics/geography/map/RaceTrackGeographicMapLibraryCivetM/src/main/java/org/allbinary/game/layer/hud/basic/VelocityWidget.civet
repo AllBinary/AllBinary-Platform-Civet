@@ -71,25 +71,25 @@ import { PrimitiveLongUtil } from '../../../../../../org/allbinary/logic/math/Pr
 export class VelocityWidget extends BasicHud {
 
 
-    private readonly KILOMETERS_PER_HOUR_STR: string[] = [' ','k','m','/','h'];
+    readonly KILOMETERS_PER_HOUR_STR: string[] = [' ','k','m','/','h'];
 
-    private readonly totalChars: number = this.KILOMETERS_PER_HOUR_STR.length;
+    readonly totalChars: number = this.KILOMETERS_PER_HOUR_STR.length;
 
-    private velocity: number;
+    velocity: number;
 
-    private maxVelocity: number;
+    maxVelocity: number;
 
-    private string: string[] = PrimitiveLongSingleton.getInstance()!.ZERO;
+    string: string[] = PrimitiveLongSingleton.getInstance()!.ZERO;
 
-    private totalDigits: number = 1;
+    totalDigits: number = 1;
 
-    private readonly powerOfTenVelocity: number;
+    readonly powerOfTenVelocity: number;
 
-    private readonly primitiveLongUtil: PrimitiveLongUtil;
+    readonly primitiveLongUtil: PrimitiveLongUtil;
 
-    private offset: number = 0;
+    offset: number = 0;
 
-    private offset2: number = 0;
+    offset2: number = 0;
 
     public constructor(powerOfTenVelocity: number, location: number, direction: number, basicColor: BasicColor){
         super(location, direction, 2, basicColor);

@@ -122,9 +122,9 @@ export class DownloadFileServlet extends HttpServlet {
 
     readonly commonStrings: CommonStrings = CommonStrings.getInstance()!;
 
-    private readonly DOWNLOAD: string = "download";
+    readonly DOWNLOAD: string = "download";
 
-    private readonly DEFAULT_BUFFER_SIZE: number = 16384;
+    readonly DEFAULT_BUFFER_SIZE: number = 16384;
 
     //@Throws(ServletException.constructor, IOException.constructor)
 
@@ -194,7 +194,7 @@ export class DownloadFileServlet extends HttpServlet {
             let hashMap: HashMap<any, any> = StdUtil.getInstance()!.createHashMap()!;;
 
 
-            let authenticationHelper: AuthenticationHelper = new AuthenticationHelperFactory().getInstance(hashMap, request) as AuthenticationHelper;;
+            let authenticationHelper: AuthenticationHelper = new AuthenticationHelperFactory().getInstance(hashMap, request) as unknown as AuthenticationHelper;;
 
 
             if(authenticationHelper!.isAuthenticated()) {

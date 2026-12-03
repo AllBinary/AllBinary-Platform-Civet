@@ -40,7 +40,7 @@ export class AnalogLocationInputFactory
     extends Object {
 
 
-    private static readonly instance: AnalogLocationInputFactory = new AnalogLocationInputFactory();
+    static readonly instance: AnalogLocationInputFactory = new AnalogLocationInputFactory();
 
     public static getInstance(): AnalogLocationInputFactory{
 
@@ -52,7 +52,7 @@ export class AnalogLocationInputFactory
     }
 
 
-    private readonly list: BasicArrayList = new BasicArrayListD();
+    readonly list: BasicArrayList = new BasicArrayListD();
 
     private constructor(){
 
@@ -66,7 +66,7 @@ export class AnalogLocationInputFactory
 
 
         if(playerInputId < this.list.size()) {
-            analogLocationInput= this.list.get(playerInputId) as AnalogLocationInput;
+            analogLocationInput= this.list.get(playerInputId) as unknown as AnalogLocationInput;
 
 
         }
@@ -88,7 +88,7 @@ export class AnalogLocationInputFactory
 
 
         //if statement needs to be on the same line and ternary does not work the same way.
-        return this.list.get(playerInputId) as AnalogLocationInput;
+        return this.list.get(playerInputId) as unknown as AnalogLocationInput;
 
     }
 

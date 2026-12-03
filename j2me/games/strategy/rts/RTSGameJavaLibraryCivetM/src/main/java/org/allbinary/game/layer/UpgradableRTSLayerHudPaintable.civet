@@ -70,7 +70,7 @@ import { RTSLayer } from './RTSLayer.js';
 export class UpgradableRTSLayerHudPaintable extends SelectionHudPaintable {
 
 
-    private static readonly instance: UpgradableRTSLayerHudPaintable = new UpgradableRTSLayerHudPaintable();
+    static readonly instance: UpgradableRTSLayerHudPaintable = new UpgradableRTSLayerHudPaintable();
 
     public static getInstance(): UpgradableRTSLayerHudPaintable{
 
@@ -82,21 +82,21 @@ export class UpgradableRTSLayerHudPaintable extends SelectionHudPaintable {
     }
 
 
-    private readonly PERCENT: string = "%";
+    readonly PERCENT: string = "%";
 
-    private rtsLayer: CollidableDestroyableDamageableLayer = CollidableDestroyableDamageableLayer.getNullInstance()!;
+    rtsLayer: CollidableDestroyableDamageableLayer = CollidableDestroyableDamageableLayer.getNullInstance()!;
 
     costY: number= 0;
 
     costY1: number= 0;
 
-    private percentCompleteX2: number= 0;
+    percentCompleteX2: number= 0;
 
     private lateinit rtsLayerCompositePaintableLateInit: RTSLayerCompositePaintable;
 
-    private charHeight: number= 0;
+    charHeight: number= 0;
 
-    private charWidth: number= 0;
+    charWidth: number= 0;
 
     private constructor(){
 
@@ -150,7 +150,7 @@ export class UpgradableRTSLayerHudPaintable extends SelectionHudPaintable {
 
     public updateSelectionInfo(){
 
-        let rtsLayer: RTSLayer = this.getRtsLayer() as RTSLayer;;
+        let rtsLayer: RTSLayer = this.getRtsLayer() as unknown as RTSLayer;;
 
         this.rtsLayerCompositePaintableLateInit!.update(rtsLayer);
 
@@ -161,17 +161,17 @@ export class UpgradableRTSLayerHudPaintable extends SelectionHudPaintable {
     }
 
 
-    private percentComplete: number= 0;
+    percentComplete: number= 0;
 
-    private percentCompleteX: number= 0;
+    percentCompleteX: number= 0;
 
-    private percentCompleteArray: string[] = CharArrayFactory.getInstance()!.getZeroCharArray()!;
+    percentCompleteArray: string[] = CharArrayFactory.getInstance()!.getZeroCharArray()!;
 
-    private currentTotalDigits: number= 0;
+    currentTotalDigits: number= 0;
 
     public updateInfo(){
 
-        let rtsLayer: RTSLayer = this.getRtsLayer() as RTSLayer;;
+        let rtsLayer: RTSLayer = this.getRtsLayer() as unknown as RTSLayer;;
 
         this.percentComplete= rtsLayer!.getPercentComplete();
 

@@ -77,7 +77,7 @@ type BasicArrayList<T = any, U = any> = import('../../../util/BasicArrayList.js'
 export class DestroyedLayerProcessor extends BasicLayerProcessor {
 
 
-    private static DESTROYED_LAYER_PROCESSOR: BasicLayerProcessor = BasicLayerProcessor.NULL_LAYER_PROCESSOR;
+    static DESTROYED_LAYER_PROCESSOR: BasicLayerProcessor = BasicLayerProcessor.NULL_LAYER_PROCESSOR;
 
     public static init(){
         DestroyedLayerProcessor.DESTROYED_LAYER_PROCESSOR= new DestroyedLayerProcessor();
@@ -135,7 +135,7 @@ export class DestroyedLayerProcessor extends BasicLayerProcessor {
             if(layerInterfaceCanBeNull != 
                 null
             ) {
-                layerInterface= layerInterfaceCanBeNull as AllBinaryLayer;
+                layerInterface= layerInterfaceCanBeNull as unknown as AllBinaryLayer;
 
                 allBinaryLayerManager!.remove(layerInterface);
 

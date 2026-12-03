@@ -89,9 +89,9 @@ export class SaveCapturedImageWorker extends BasicEventHandler implements Captur
 
     readonly commonStrings: CommonStrings = CommonStrings.getInstance()!;
 
-    private running: boolean= false;
+    running: boolean= false;
 
-    private capturedImageWorkerResultsEventVector: BasicArrayList = new BasicArrayListD();
+    capturedImageWorkerResultsEventVector: BasicArrayList = new BasicArrayListD();
 
     public constructor(){
 
@@ -126,7 +126,7 @@ export class SaveCapturedImageWorker extends BasicEventHandler implements Captur
 
 
     public onEvent(allBinaryEventObject: AllBinaryEventObject){
-        this.onCaptureEvent(allBinaryEventObject as CapturedImageWorkerResultsEvent);
+        this.onCaptureEvent(allBinaryEventObject as unknown as CapturedImageWorkerResultsEvent);
 
     }
 
@@ -144,7 +144,7 @@ export class SaveCapturedImageWorker extends BasicEventHandler implements Captur
             timeHelper!.setStartTimeTNT();
 
 
-            let capturedImageWorkerResultsEvent: CapturedImageWorkerResultsEvent = (this.capturedImageWorkerResultsEventVector!.get(0) as CapturedImageWorkerResultsEvent);;
+            let capturedImageWorkerResultsEvent: CapturedImageWorkerResultsEvent = (this.capturedImageWorkerResultsEventVector!.get(0) as unknown as CapturedImageWorkerResultsEvent);;
 
 
             let screenBufferedImage: BufferedImage = capturedImageWorkerResultsEvent!.getBufferedImage()!;;

@@ -70,7 +70,7 @@ import { LayerManager } from './LayerManager.js';
 export class LayerManagerLogging extends LayerManagerLoggingBase {
 
 
-    private static readonly instance: LayerManagerLogging = new LayerManagerLogging();
+    static readonly instance: LayerManagerLogging = new LayerManagerLogging();
 
     public static getInstance(): LayerManagerLogging{
 
@@ -82,27 +82,27 @@ export class LayerManagerLogging extends LayerManagerLoggingBase {
     }
 
 
-    private static removeFailed: boolean = false;
+    static removeFailed: boolean = false;
 
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
 
-    private readonly stringBuilder: StringMaker = new StringMaker();
+    readonly stringBuilder: StringMaker = new StringMaker();
 
-    private readonly APPEND: string = "append";
+    readonly APPEND: string = "append";
 
-    private readonly APPEND_: string = " append: ";
+    readonly APPEND_: string = " append: ";
 
-    private readonly _AT_: string = " at: ";
+    readonly _AT_: string = " at: ";
 
-    private readonly ATTEMPT_REMOVE_: string = " Remove Attempt: ";
+    readonly ATTEMPT_REMOVE_: string = " Remove Attempt: ";
 
-    private readonly REMOVE_: string = " Remove: ";
+    readonly REMOVE_: string = " Remove: ";
 
-    private readonly REMOVE: string = "remove";
+    readonly REMOVE: string = "remove";
 
-    private readonly DID_NOT_REMOVE: string = " Did not remove: ";
+    readonly DID_NOT_REMOVE: string = " Did not remove: ";
 
-    private readonly CLEAR: string = " Clear List";
+    readonly CLEAR: string = " Clear List";
 
     //@Throws(Exception.constructor)
 
@@ -205,7 +205,7 @@ export class LayerManagerLogging extends LayerManagerLoggingBase {
 
         for (
             let index: number = 0;index < size; index++) {
-            allBinaryLayer= (layerManager!.getLayerAt(index) as AllBinaryLayer);
+            allBinaryLayer= (layerManager!.getLayerAt(index) as unknown as AllBinaryLayer);
 
             this.stringBuilder!.append(allBinaryLayer!.getName())!.append(commonSeps!.COMMA);
 

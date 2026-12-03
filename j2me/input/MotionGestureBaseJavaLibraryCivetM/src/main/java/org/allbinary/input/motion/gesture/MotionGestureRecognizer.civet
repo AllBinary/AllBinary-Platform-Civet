@@ -98,23 +98,23 @@ export class MotionGestureRecognizer
 
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
 
-    private readonly j2seMath: J2SEMath = J2SEMath.getInstance()!;
+    readonly j2seMath: J2SEMath = J2SEMath.getInstance()!;
 
-    private readonly origin: GPoint = PointFactory.getInstance()!.ZERO_ZERO;
+    readonly origin: GPoint = PointFactory.getInstance()!.ZERO_ZERO;
 
-    private previous: GPoint = this.origin;
+    previous: GPoint = this.origin;
 
-    private intermediate: GPoint = this.origin;
+    intermediate: GPoint = this.origin;
 
-    private readonly line: Line = new Line(this.origin, this.origin);
+    readonly line: Line = new Line(this.origin, this.origin);
 
-    private readonly motionGesturesHandler: BasicMotionGesturesHandler;
+    readonly motionGesturesHandler: BasicMotionGesturesHandler;
 
-    private readonly movedMotionGesturesHandler: BasicEventHandler;
+    readonly movedMotionGesturesHandler: BasicEventHandler;
 
-    private readonly scrolledMotionGesturesHandler: BasicEventHandler;
+    readonly scrolledMotionGesturesHandler: BasicEventHandler;
 
-    private readonly motionEventCircularPool: MotionEventCircularPool;
+    readonly motionEventCircularPool: MotionEventCircularPool;
 
     public constructor(id: number){
 
@@ -152,7 +152,7 @@ export class MotionGestureRecognizer
             }
         }
 
-        this.motionGesturesHandler= motionGesturesHandler as BasicMotionGesturesHandler;
+        this.motionGesturesHandler= motionGesturesHandler as unknown as BasicMotionGesturesHandler;
 
         this.movedMotionGesturesHandler= movedMotionGesturesHandler;
 

@@ -105,17 +105,17 @@ export class ScrollMapPlayerGameInput extends PlayerGameInput {
 
     readonly inputProcessorArray: GameInputProcessor[] = new Array(InputFactory.getInstance()!.MAX);
 
-    private readonly border: number = 150;
+    readonly border: number = 150;
 
-    private readonly inputList: BasicArrayList;
+    readonly inputList: BasicArrayList;
 
     readonly isSingleKeyProcessing: boolean = Features.getInstance()!.isFeature(InputFeatureFactory.getInstance()!.SINGLE_KEY_REPEAT_PRESS) || Features.getInstance()!.isFeature(InputFeatureFactory.getInstance()!.SINGLE_KEY_PRESS);
 
-    private readonly geographicMapInterface: BasicGeographicMap;
+    readonly geographicMapInterface: BasicGeographicMap;
 
-    private maxBottom: number= 0;
+    maxBottom: number= 0;
 
-    private maxRight: number= 0;
+    maxRight: number= 0;
 
     public constructor(geographicMapInterface: BasicGeographicMap, list: BasicArrayList, playerInputId: number){
         super(list, new BasicArrayListD(), playerInputId);
@@ -134,7 +134,7 @@ export class ScrollMapPlayerGameInput extends PlayerGameInput {
     }
 
 
-    private readonly scrollMapEvent: ScrollMapEvent = new ScrollMapEvent(this);
+    readonly scrollMapEvent: ScrollMapEvent = new ScrollMapEvent(this);
 
     //@Throws(Exception.constructor)
 
@@ -345,7 +345,7 @@ export class ScrollMapPlayerGameInput extends PlayerGameInput {
             for (
                 let index: number = 0;index < size; index++) {
 
-                let gameKeyEvent: GameKeyEvent = this.inputList!.get(index) as GameKeyEvent;;
+                let gameKeyEvent: GameKeyEvent = this.inputList!.get(index) as unknown as GameKeyEvent;;
 
                 key= gameKeyEvent!.getKey();
 

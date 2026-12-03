@@ -62,19 +62,19 @@ import { HtmlCell } from './HtmlCell.js';
 export class HtmlRow extends HtmlTag {
 
 
-    private readonly END: string = ">";
+    readonly END: string = ">";
 
-    private readonly START: string = "<tr ";
+    readonly START: string = "<tr ";
 
-    private readonly ENDTAG: string = "</tr>";
+    readonly ENDTAG: string = "</tr>";
 
-    private numberOfColumns: number = 0;
+    numberOfColumns: number = 0;
 
-    private before: string;
+    before: string;
 
-    private after: string;
+    after: string;
 
-    private htmlCellsVector: BasicArrayList;
+    htmlCellsVector: BasicArrayList;
 
     public constructor(before: string, after: string){
 
@@ -138,7 +138,7 @@ export class HtmlRow extends HtmlTag {
             let key: string = attributeKeys[i]! as string;;
 
 
-            let value: string = otherAttributes!.get(key) as string;;
+            let value: string = this.otherAttributes!.get(key) as string;;
 
 
             if(value != 

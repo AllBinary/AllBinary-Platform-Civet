@@ -60,7 +60,7 @@ export class VisitorFileFilter
     implements FileFilter {
 
 
-    private booleanVisitorInterface: VisitorInterface;
+    booleanVisitorInterface: VisitorInterface;
 
     public constructor(booleanVisitorInterface: VisitorInterface){
 
@@ -87,7 +87,7 @@ export class VisitorFileFilter
         let abFile: AbFile = FileWrapperUtil.wrapFile(file)!;;
 
 
-        let isFileAcceptable: boolean = (this.booleanVisitorInterface!.visit(abFile) as Boolean)..valueOf()!;;
+        let isFileAcceptable: boolean = (this.booleanVisitorInterface!.visit(abFile) as unknown as Boolean)..valueOf()!;;
 
 
 
@@ -100,7 +100,7 @@ export class VisitorFileFilter
 
     public accept$overload2(file: AbFile): boolean{
 
-        let isFileAcceptable: boolean = (this.booleanVisitorInterface!.visit(file) as Boolean)..valueOf()!;;
+        let isFileAcceptable: boolean = (this.booleanVisitorInterface!.visit(file) as unknown as Boolean)..valueOf()!;;
 
 
 

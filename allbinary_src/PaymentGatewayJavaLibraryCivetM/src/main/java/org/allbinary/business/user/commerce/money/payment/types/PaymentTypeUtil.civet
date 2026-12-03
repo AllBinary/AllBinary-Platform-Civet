@@ -124,9 +124,9 @@ export class PaymentTypeUtil
     extends Object {
 
 
-    private static readonly instance: PaymentTypeUtil = new PaymentTypeUtil();
+    static readonly instance: PaymentTypeUtil = new PaymentTypeUtil();
 
-    private static initResult: number = PaymentTypeUtil.init();
+    static initResult: number = PaymentTypeUtil.init();
     private static init(): number { 
 
 
@@ -146,16 +146,16 @@ export class PaymentTypeUtil
 
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
 
-    private readonly commonStrings: CommonStrings = CommonStrings.getInstance()!;
+    readonly commonStrings: CommonStrings = CommonStrings.getInstance()!;
 
-    private readonly PAYMENTGATEWAYFILEPATHSTRING: string;
+    readonly PAYMENTGATEWAYFILEPATHSTRING: string;
 
-    private readonly SHIPPINGMETHODSFILENAME: string = "paymentGatewayTypes.xml";
+    readonly SHIPPINGMETHODSFILENAME: string = "paymentGatewayTypes.xml";
 
-    private defaultName: string = 
+    defaultName: string = 
         null;
 
-    private paymentTypeVector: BasicArrayList = new BasicArrayListD();
+    paymentTypeVector: BasicArrayList = new BasicArrayListD();
 
     private constructor(){
 
@@ -216,7 +216,7 @@ export class PaymentTypeUtil
         for (
             let i: number = 0;i < size; i++) {
 
-            let paymentType: PaymentType = this.paymentTypeVector!.get(i) as PaymentType;;
+            let paymentType: PaymentType = this.paymentTypeVector!.get(i) as unknown as PaymentType;;
 
 
             if(paymentType!.getBasicPaymentType()!.getName()!.compareTo(paymentTypeString) == 0) {
@@ -265,7 +265,7 @@ export class PaymentTypeUtil
             stringBuffer!.append(this.PAYMENTGATEWAYFILEPATHSTRING);
 
 
-            let abPath: AbPath = new AbPath(stringBuffer!.toString(), this.SHIPPINGMETHODSFILENAME) as AbPath;;
+            let abPath: AbPath = new AbPath(stringBuffer!.toString(), this.SHIPPINGMETHODSFILENAME) as unknown as AbPath;;
 
 
             let data: string = new CryptFileReader(TransformInfoObjectConfigData.getInstance()!.UNCRYPTED_EXTENSION, TransformInfoObjectConfigData.getInstance()!.ENCRYPTED_EXTENSION).get(abPath)!;;
@@ -368,7 +368,7 @@ export class PaymentTypeUtil
         for (
             let i: number = 0;i < size; i++) {
 
-            let paymentType: PaymentType = this.paymentTypeVector!.get(i) as PaymentType;;
+            let paymentType: PaymentType = this.paymentTypeVector!.get(i) as unknown as PaymentType;;
 
 
             if(!a_PaymentTypeVector!.contains(paymentType))

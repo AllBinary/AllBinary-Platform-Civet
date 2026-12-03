@@ -71,10 +71,10 @@ import { GenericInputAutomationWorker } from './GenericInputAutomationWorker.js'
 export class GenericModuleFactory extends AbstractInputAutomationFactory {
 
 
-    private static NAME: string = "Generic" + InputAutomationModuleData.MODULE_NAME_END;
+    static NAME: string = "Generic" + InputAutomationModuleData.MODULE_NAME_END;
 
     public constructor(){
-        super(NAME, new GenericModuleConfigurationJPanel());
+        super(GenericModuleFactory.NAME, new GenericModuleConfigurationJPanel());
 
 
         //For kotlin this is before the body of the constructor.
@@ -87,16 +87,16 @@ export class GenericModuleFactory extends AbstractInputAutomationFactory {
 
     public getInstance(): RunnableInterface{
 
-        let genericProfile: GenericProfile = (this.getConfigurationJPanel() as GenericModuleConfigurationJPanel).getSelectedGenericProfile()!;;
+        let genericProfile: GenericProfile = (this.getConfigurationJPanel() as unknown as GenericModuleConfigurationJPanel).getSelectedGenericProfile()!;;
 
 
-        let inputAutomationActionInterface: InputAutomationActionInterface = new GenericInputAutomationAction() as InputAutomationActionInterface;;
+        let inputAutomationActionInterface: InputAutomationActionInterface = new GenericInputAutomationAction() as unknown as InputAutomationActionInterface;;
 
 
 
 
         //if statement needs to be on the same line and ternary does not work the same way.
-        return new GenericInputAutomationWorker(inputAutomationActionInterface, genericProfile, new NoMotionRectangleConstraints(), new NoImageComparatorConstraints()) as RunnableInterface;
+        return new GenericInputAutomationWorker(inputAutomationActionInterface, genericProfile, new NoMotionRectangleConstraints(), new NoImageComparatorConstraints()) as unknown as RunnableInterface;
 
     }
 

@@ -77,15 +77,15 @@ export class AbSqlColumn extends AbSqlTable {
 
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
 
-    private readonly LARGEST_INT_VALUE_IN_COLUMN: string = "\nLargest Int Value in column: ";
+    readonly LARGEST_INT_VALUE_IN_COLUMN: string = "\nLargest Int Value in column: ";
 
-    private readonly METHOD_GET_LARGETS_INTEGER_IN_COLUMN: string = "getLargestIntegerInColumn";
+    readonly METHOD_GET_LARGETS_INTEGER_IN_COLUMN: string = "getLargestIntegerInColumn";
 
-    private readonly METHOD_GET_COLUMN: string = "getColumn";
+    readonly METHOD_GET_COLUMN: string = "getColumn";
 
-    private readonly METHOD_GET_COLUMN_WHERE: string = "getColumnWhere";
+    readonly METHOD_GET_COLUMN_WHERE: string = "getColumnWhere";
 
-    private readonly INVALID_RESULT: string = "-1";
+    readonly INVALID_RESULT: string = "-1";
 
     public constructor(databaseConnectionInfoInterface: DbConnectionInfo){
         super(databaseConnectionInfoInterface);
@@ -126,7 +126,7 @@ export class AbSqlColumn extends AbSqlTable {
             let largest: number = 0;;
 
 
-            let rset: ResultSet = executeSQLStatement(sqlStatement)!;;
+            let rset: ResultSet = this.executeSQLStatement(sqlStatement)!;;
 
 
             while(rset.next()) {
@@ -213,7 +213,7 @@ export class AbSqlColumn extends AbSqlTable {
 
 
         try { 
-            let rset: ResultSet = executeSQLStatement(sqlStatement)!;;
+            let rset: ResultSet = this.executeSQLStatement(sqlStatement)!;;
 
 
             while(rset.next()) {
@@ -308,7 +308,7 @@ export class AbSqlColumn extends AbSqlTable {
 
 
         try {
-            rset= executeSQLStatement(sqlStatement);
+            rset= this.executeSQLStatement(sqlStatement);
 
 
             while(rset.next()) {

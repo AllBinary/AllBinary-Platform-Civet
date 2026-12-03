@@ -59,7 +59,7 @@ export class DestroyEventCircularStaticPool
     extends Object {
 
 
-    private static readonly instance: DestroyEventCircularStaticPool = new DestroyEventCircularStaticPool();
+    static readonly instance: DestroyEventCircularStaticPool = new DestroyEventCircularStaticPool();
 
     public static getInstance(): DestroyEventCircularStaticPool{
 
@@ -71,7 +71,7 @@ export class DestroyEventCircularStaticPool
     }
 
 
-    private EVENT_POOL: AllBinaryEventCircularPool = new AllBinaryEventCircularPool(20);
+    EVENT_POOL: AllBinaryEventCircularPool = new AllBinaryEventCircularPool(20);
 
     private constructor(){
 
@@ -89,7 +89,7 @@ export class DestroyEventCircularStaticPool
 
     public getInstanceForLayer(layerInterface: AllBinaryLayer): DestroyedEvent{
 
-        let destroyedEvent: DestroyedEvent = this.EVENT_POOL.getNextInstance() as DestroyedEvent;;
+        let destroyedEvent: DestroyedEvent = this.EVENT_POOL.getNextInstance() as unknown as DestroyedEvent;;
 
         destroyedEvent!.setLayerInterfaceForCircularStaticPool(layerInterface);
 

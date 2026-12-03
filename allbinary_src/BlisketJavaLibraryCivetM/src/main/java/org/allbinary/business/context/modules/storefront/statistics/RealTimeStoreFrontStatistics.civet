@@ -76,24 +76,24 @@ export class RealTimeStoreFrontStatistics
     implements StoreFrontStatisticsInterface {
 
 
-    private storeFrontAdvertisementsStatisticsInterface: StoreFrontAdvertisementsStatisticsInterface;
+    storeFrontAdvertisementsStatisticsInterface: StoreFrontAdvertisementsStatisticsInterface;
 
-    private storeFrontUsersStatisticsInterface: StoreFrontUsersStatisticsInterface;
+    storeFrontUsersStatisticsInterface: StoreFrontUsersStatisticsInterface;
 
-    private storeFrontInventoryStatisticsInterface: StoreFrontInventoryStatisticsInterface;
+    storeFrontInventoryStatisticsInterface: StoreFrontInventoryStatisticsInterface;
 
-    private storeFrontOrderHistoryStatisticsInterface: StoreFrontOrdersHistoryStatisticsInterface;
+    storeFrontOrderHistoryStatisticsInterface: StoreFrontOrdersHistoryStatisticsInterface;
 
     public constructor(storeFrontInterface: StoreFrontInterface){
 
         super();
-        this.storeFrontAdvertisementsStatisticsInterface= new StoreFrontAdvertisementsStatistics(storeFrontInterface) as StoreFrontAdvertisementsStatisticsInterface;
+        this.storeFrontAdvertisementsStatisticsInterface= new StoreFrontAdvertisementsStatistics(storeFrontInterface) as unknown as StoreFrontAdvertisementsStatisticsInterface;
 
-        this.storeFrontUsersStatisticsInterface= new StoreFrontUsersStatistics(storeFrontInterface) as StoreFrontUsersStatisticsInterface;
+        this.storeFrontUsersStatisticsInterface= new StoreFrontUsersStatistics(storeFrontInterface) as unknown as StoreFrontUsersStatisticsInterface;
 
-        this.storeFrontInventoryStatisticsInterface= new StoreFrontInventoryStatistics(storeFrontInterface) as StoreFrontInventoryStatisticsInterface;
+        this.storeFrontInventoryStatisticsInterface= new StoreFrontInventoryStatistics(storeFrontInterface) as unknown as StoreFrontInventoryStatisticsInterface;
 
-        this.storeFrontOrderHistoryStatisticsInterface= new StoreFrontOrdersHistoryStatistics(storeFrontInterface) as StoreFrontOrdersHistoryStatisticsInterface;
+        this.storeFrontOrderHistoryStatisticsInterface= new StoreFrontOrdersHistoryStatistics(storeFrontInterface) as unknown as StoreFrontOrdersHistoryStatisticsInterface;
 
     }
 

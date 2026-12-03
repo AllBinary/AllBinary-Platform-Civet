@@ -77,7 +77,7 @@ export class UserEmailEventListenerModule
 
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
 
-    private userInterface: UserInterface;
+    userInterface: UserInterface;
 
     public constructor(userInterface: UserInterface){
 
@@ -96,7 +96,7 @@ export class UserEmailEventListenerModule
 
         let email: BasicEmail = new BasicEmail(emailEvent!.getEmailInfo(), to);;
 
-        EmailQueueFactory.getInstance()!.offer(email.getEmail() as EmailInterface);
+        EmailQueueFactory.getInstance()!.offer(email.getEmail() as unknown as EmailInterface);
 
     }
 
@@ -117,7 +117,7 @@ export class UserEmailEventListenerModule
 
         let email: BasicEmail = new BasicEmail(emailEvent!.getEmailInfo(), to);;
 
-        EmailQueueFactory.getInstance()!.offer(email.getEmail() as EmailInterface);
+        EmailQueueFactory.getInstance()!.offer(email.getEmail() as unknown as EmailInterface);
 
     }
 

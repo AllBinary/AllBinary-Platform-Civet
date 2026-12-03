@@ -80,7 +80,7 @@ export class LogConfigTypes
 
     public static LOGGING: BasicArrayList = new BasicArrayListD();
 
-    private static initResult: number = LogConfigTypes.init();
+    static initResult: number = LogConfigTypes.init();
     private static init(): number { 
 
         LogConfigTypes.init();
@@ -163,7 +163,7 @@ export class LogConfigTypes
 
         for (
             let index: number = 0;index < size; index++) {
-            logConfigType= availableLogConfigTypes!.get(index) as LogConfigType;
+            logConfigType= availableLogConfigTypes!.get(index) as unknown as LogConfigType;
 
 
             if(logConfigType!.getName()!.compareTo(name) == 0) {

@@ -96,7 +96,7 @@ export class SVGAsJSONSimpleLoader
     extends Object {
 
 
-    private static readonly instance: SVGAsJSONSimpleLoader = new SVGAsJSONSimpleLoader();
+    static readonly instance: SVGAsJSONSimpleLoader = new SVGAsJSONSimpleLoader();
 
     public static getInstance(): SVGAsJSONSimpleLoader{
 
@@ -151,43 +151,43 @@ export class SVGAsJSONSimpleLoader
     }
 
 
-    private readonly graphicsStrings: GraphicsStrings = GraphicsStrings.getInstance()!;
+    readonly graphicsStrings: GraphicsStrings = GraphicsStrings.getInstance()!;
 
-    private readonly shapeTypeFactory: ShapeTypeFactory = ShapeTypeFactory.getInstance()!;
+    readonly shapeTypeFactory: ShapeTypeFactory = ShapeTypeFactory.getInstance()!;
 
-    private readonly KEY_SVG: string = "svg";
+    readonly KEY_SVG: string = "svg";
 
-    private readonly KEY_X1: string = "x1";
+    readonly KEY_X1: string = "x1";
 
-    private readonly KEY_Y1: string = "y1";
+    readonly KEY_Y1: string = "y1";
 
-    private readonly KEY_X2: string = "x2";
+    readonly KEY_X2: string = "x2";
 
-    private readonly KEY_Y2: string = "y2";
+    readonly KEY_Y2: string = "y2";
 
-    private readonly KEY_CX: string = "cx";
+    readonly KEY_CX: string = "cx";
 
-    private readonly KEY_CY: string = "cy";
+    readonly KEY_CY: string = "cy";
 
-    private readonly KEY_R: string = "r";
+    readonly KEY_R: string = "r";
 
-    private readonly KEY_X: string = PositionStrings.getInstance()!.X;
+    readonly KEY_X: string = PositionStrings.getInstance()!.X;
 
-    private readonly KEY_Y: string = PositionStrings.getInstance()!.Y;
+    readonly KEY_Y: string = PositionStrings.getInstance()!.Y;
 
-    private readonly ERROR_PARSE_SVG_JSON: string = "Unable to parse SVG JSON";
+    readonly ERROR_PARSE_SVG_JSON: string = "Unable to parse SVG JSON";
 
-    private readonly ERROR_MISSING_KEY_PREFIX: string = "Missing key: ";
+    readonly ERROR_MISSING_KEY_PREFIX: string = "Missing key: ";
 
-    private readonly ERROR_INVALID_NUMBER_PREFIX: string = "Invalid number for key: ";
+    readonly ERROR_INVALID_NUMBER_PREFIX: string = "Invalid number for key: ";
 
-    private readonly ERROR_EXPECTED_OBJECT_PREFIX: string = "Expected object for: ";
+    readonly ERROR_EXPECTED_OBJECT_PREFIX: string = "Expected object for: ";
 
-    private readonly EMPTY_POINTS: number[][] = PrimitiveIntUtil.getTwoDimensionalArrayInstance()!;
+    readonly EMPTY_POINTS: number[][] = PrimitiveIntUtil.getTwoDimensionalArrayInstance()!;
 
-    private readonly SHAPE_SEPARATOR: number[] = [1000,1000];
+    readonly SHAPE_SEPARATOR: number[] = [1000,1000];
 
-    private readonly CIRCLE_SEGMENTS: number = 16;
+    readonly CIRCLE_SEGMENTS: number = 16;
 
     //@Throws(Exception.constructor)
 
@@ -288,7 +288,7 @@ export class SVGAsJSONSimpleLoader
 
         if(value instanceof JSONArray) {
 
-            let array: JSONArray = value as JSONArray;;
+            let array: JSONArray = value as unknown as JSONArray;;
 
 
             let size: number = array.length()!;;
@@ -511,7 +511,7 @@ export class SVGAsJSONSimpleLoader
 
 
             //if statement needs to be on the same line and ternary does not work the same way.
-            return globalThis.Math.trunc(Math.round((value as Number).doubleValue()));
+            return globalThis.Math.trunc(Math.round((value as unknown as Number).doubleValue()));
 
 
         }
@@ -542,7 +542,7 @@ export class SVGAsJSONSimpleLoader
 
 
             //if statement needs to be on the same line and ternary does not work the same way.
-            return value as JSONObject;
+            return value as unknown as JSONObject;
 
 
         }

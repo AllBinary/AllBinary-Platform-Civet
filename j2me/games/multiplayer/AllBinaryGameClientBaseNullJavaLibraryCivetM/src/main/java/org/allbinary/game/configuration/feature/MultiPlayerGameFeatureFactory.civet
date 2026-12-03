@@ -36,7 +36,7 @@ export class MultiPlayerGameFeatureFactory
     extends Object {
 
 
-    private static readonly instance: MultiPlayerGameFeatureFactory = new MultiPlayerGameFeatureFactory();
+    static readonly instance: MultiPlayerGameFeatureFactory = new MultiPlayerGameFeatureFactory();
 
     public static getInstance(): MultiPlayerGameFeatureFactory{
 
@@ -59,7 +59,7 @@ export class MultiPlayerGameFeatureFactory
         let gameCommandsFactory: GameCommandsFactory = GameCommandsFactory.getInstance()!;;
 
 
-        let canvas: Canvas = anyType as Canvas;;
+        let canvas: Canvas = anyType as unknown as Canvas;;
 
         canvas.addCommand(gameCommandsFactory!.QUIT_COMMAND);
 

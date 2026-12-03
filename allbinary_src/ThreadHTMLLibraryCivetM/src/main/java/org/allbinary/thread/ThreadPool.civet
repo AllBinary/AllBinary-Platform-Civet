@@ -87,13 +87,13 @@ export class ThreadPool
 
     readonly threadObjectUtil: ThreadObjectUtil = ThreadObjectUtil.getInstance()!;
 
-    private isAlive: boolean= false;
+    isAlive: boolean= false;
 
-    private taskQueue: BasicArrayList = new BasicArrayListD();
+    taskQueue: BasicArrayList = new BasicArrayListD();
 
-    private numThreads: number= 0;
+    numThreads: number= 0;
 
-    private runningTask: boolean= false;
+    runningTask: boolean= false;
 
     public constructor(poolName: string, numThreads: number, priority: number){
 
@@ -101,7 +101,7 @@ export class ThreadPool
     }
 
 
-    private currentPriorityRunnable: PriorityRunnable = this.threadObjectUtil!.NULL_PRIORITY_RUNNABLE;
+    currentPriorityRunnable: PriorityRunnable = this.threadObjectUtil!.NULL_PRIORITY_RUNNABLE;
 
     //@Throws(Exception.constructor)
 
@@ -128,7 +128,7 @@ export class ThreadPool
 
             }
 
-            this.currentPriorityRunnable= runnable as PriorityRunnable;
+            this.currentPriorityRunnable= runnable as unknown as PriorityRunnable;
 
 
             if(!(this.currentPriorityRunnable == this.threadObjectUtil!.NULL_PRIORITY_RUNNABLE)) {
@@ -204,7 +204,7 @@ export class ThreadPool
 
             for (
                 let index: number = 0;index < size; index++) {
-                runnable= this.taskQueue!.get(index) as PriorityRunnable;
+                runnable= this.taskQueue!.get(index) as unknown as PriorityRunnable;
 
 
                 if(runnable.getPriority() > task.getPriority()) {
@@ -280,7 +280,7 @@ export class ThreadPool
 
 
         //if statement needs to be on the same line and ternary does not work the same way.
-        return this.taskQueue!.removeAt(0) as Runnable;
+        return this.taskQueue!.removeAt(0) as unknown as Runnable;
 
     }
 

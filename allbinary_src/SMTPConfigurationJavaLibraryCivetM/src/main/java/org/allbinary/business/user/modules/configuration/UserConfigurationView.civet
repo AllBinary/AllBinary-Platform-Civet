@@ -86,24 +86,24 @@ export class UserConfigurationView
     implements DomNodeInterface {
 
 
-    private userConfigurationInterface: UserConfigurationInterface;
+    userConfigurationInterface: UserConfigurationInterface;
 
     public constructor(...args: any[]) {
         super();if(args.length === 1 && args[0] instanceof Node) {
 
-            this.constructor$0(args[0]);
+            this.constructor$UserConfigurationView$0(args[0]);
 
         }
         else if(args.length === 1) {
 
-            this.constructor$1(args[0]);
+            this.constructor$UserConfigurationView$1(args[0]);
 
         }
 
     }
 
-    private constructor$0(node: Node): void {
-        this.userConfigurationInterface= new UserConfiguration() as UserConfigurationInterface;
+    private constructor$UserConfigurationView$0(node: Node): void {
+        this.userConfigurationInterface= new UserConfiguration() as unknown as UserConfigurationInterface;
 
 
         let childNodeList: NodeList = node.getChildNodes()!;;
@@ -115,7 +115,7 @@ export class UserConfigurationView
         let userEmailConfigurationView: UserEmailConfigurationView = new UserEmailConfigurationView(emailConfigurationNode);;
 
 
-        let userEmailConfigurationInterface: UserEmailConfigurationInterface = userEmailConfigurationView!.getEmailConfigurationInterface() as UserEmailConfigurationInterface;;
+        let userEmailConfigurationInterface: UserEmailConfigurationInterface = userEmailConfigurationView!.getEmailConfigurationInterface() as unknown as UserEmailConfigurationInterface;;
 
         this.userConfigurationInterface!.setUserEmailConfigurationInterface(userEmailConfigurationInterface);
 
@@ -138,7 +138,7 @@ export class UserConfigurationView
 
     }
 
-    private constructor$1(userConfigurationInterface: UserConfigurationInterface): void {
+    private constructor$UserConfigurationView$1(userConfigurationInterface: UserConfigurationInterface): void {
         this.userConfigurationInterface= userConfigurationInterface;
 
 

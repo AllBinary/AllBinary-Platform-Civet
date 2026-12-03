@@ -104,9 +104,9 @@ export class HttpComponentView extends TransformInfoHttpComposite implements Tra
 
     readonly abeClientInformation: AbeClientInformationInterface = ServiceClientInformationInterfaceFactory.getInstance()!;
 
-    private domNodeInterfaceVector: BasicArrayList;
+    domNodeInterfaceVector: BasicArrayList;
 
-    private transformDocumentInterface: TransformDocumentInterface;
+    transformDocumentInterface: TransformDocumentInterface;
 
     public constructor(transformInfoInterface: TransformInfoInterface){
         super(transformInfoInterface);
@@ -176,7 +176,7 @@ export class HttpComponentView extends TransformInfoHttpComposite implements Tra
             for (
                 let index: number = 0;index < size; index++) {
 
-                let domNodeInterface: DomNodeInterface = this.domNodeInterfaceVector!.get(index) as DomNodeInterface;;
+                let domNodeInterface: DomNodeInterface = this.domNodeInterfaceVector!.get(index) as unknown as DomNodeInterface;;
 
                 this.transformDocumentInterface!.getBaseNode()!.appendChild(domNodeInterface!.toXmlNode(this.transformDocumentInterface!.getDoc()));
 

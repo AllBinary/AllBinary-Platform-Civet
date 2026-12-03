@@ -197,19 +197,19 @@ export class MultipassNoCacheWaypoint extends WaypointBase implements BuildingEv
         }
 
 
-        let geographicMapCompositeInterface: GeographicMapCompositeInterface = this.allBinaryGameLayerManagerP as GeographicMapCompositeInterface;;
+        let geographicMapCompositeInterface: GeographicMapCompositeInterface = this.allBinaryGameLayerManagerP as unknown as GeographicMapCompositeInterface;;
 
 
         let geographicMapInterface: BasicGeographicMap = geographicMapCompositeInterface!.getGeographicMapInterface()[0]!;;
 
 
-        let raceTrackGeographicMap: RaceTrackGeographicMap = geographicMapInterface as RaceTrackGeographicMap;;
+        let raceTrackGeographicMap: RaceTrackGeographicMap = geographicMapInterface as unknown as RaceTrackGeographicMap;;
 
 
         let raceTrackGeographicMapCellTypeFactory: GeographicMapCellTypeFactory = raceTrackGeographicMap!.getGeographicMapCellTypeFactory()!;;
 
 
-        let customMapGenerator: CustomMapGenerator = raceTrackGeographicMap!.getCustomMapGenerator() as CustomMapGenerator;;
+        let customMapGenerator: CustomMapGenerator = raceTrackGeographicMap!.getCustomMapGenerator() as unknown as CustomMapGenerator;;
 
         customMapGenerator!.copyMapIntoCustomMap();
 
@@ -252,7 +252,7 @@ export class MultipassNoCacheWaypoint extends WaypointBase implements BuildingEv
             }
 
 
-            let geographicMapCompositeInterface: GeographicMapCompositeInterface = this.allBinaryGameLayerManagerP as GeographicMapCompositeInterface;;
+            let geographicMapCompositeInterface: GeographicMapCompositeInterface = this.allBinaryGameLayerManagerP as unknown as GeographicMapCompositeInterface;;
 
 
             let geographicMapInterface: BasicGeographicMap = geographicMapCompositeInterface!.getGeographicMapInterface()[0]!;;
@@ -319,7 +319,7 @@ export class MultipassNoCacheWaypoint extends WaypointBase implements BuildingEv
         let endList: BasicArrayList = this.ownerLayer!.getEndGeographicMapCellPositionList()!;;
 
 
-        let endGeographicMapCellPosition: GeographicMapCellPosition = BasicArrayListUtil.getInstance()!.getRandom(endList) as GeographicMapCellPosition;;
+        let endGeographicMapCellPosition: GeographicMapCellPosition = BasicArrayListUtil.getInstance()!.getRandom(endList) as unknown as GeographicMapCellPosition;;
 
 
         if(startGeographicMapCellPosition == endGeographicMapCellPosition) {
@@ -329,7 +329,7 @@ export class MultipassNoCacheWaypoint extends WaypointBase implements BuildingEv
 
             for (
                 let index: number = endList!.size() - 1;index >= 0; index--) {
-                endGeographicMapCellPosition= endList!.get(index) as GeographicMapCellPosition;
+                endGeographicMapCellPosition= endList!.get(index) as unknown as GeographicMapCellPosition;
 
 
                 if(startGeographicMapCellPosition != endGeographicMapCellPosition) {
@@ -391,12 +391,12 @@ export class MultipassNoCacheWaypoint extends WaypointBase implements BuildingEv
 
         if(size > 0) {
 
-            let unitWaypointBehavior: UnitWaypointBehavior = unitLayer!.getWaypointBehavior() as UnitWaypointBehavior;;
+            let unitWaypointBehavior: UnitWaypointBehavior = unitLayer!.getWaypointBehavior() as unknown as UnitWaypointBehavior;;
 
 
             while(this.getConnectedWaypointList()!.size() > 0) {
 
-                let rtsLayer: CollidableDestroyableDamageableLayer = this.getConnectedWaypointList()!.get(0) as CollidableDestroyableDamageableLayer;;
+                let rtsLayer: CollidableDestroyableDamageableLayer = this.getConnectedWaypointList()!.get(0) as unknown as CollidableDestroyableDamageableLayer;;
 
 
                 if(rtsLayer!.isDestroyed()) {

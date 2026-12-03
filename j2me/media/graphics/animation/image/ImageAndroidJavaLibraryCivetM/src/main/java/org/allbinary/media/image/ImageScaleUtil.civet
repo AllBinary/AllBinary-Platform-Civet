@@ -88,7 +88,7 @@ export class ImageScaleUtil
     extends Object {
 
 
-    private static readonly instance: ImageScaleUtil = new ImageScaleUtil();
+    static readonly instance: ImageScaleUtil = new ImageScaleUtil();
 
     public static getInstance(): ImageScaleUtil{
 
@@ -108,17 +108,17 @@ export class ImageScaleUtil
     }
 
 
-    private readonly commonStrings: CommonStrings = CommonStrings.getInstance()!;
+    readonly commonStrings: CommonStrings = CommonStrings.getInstance()!;
 
-    private anchor: number = Anchor.TOP_LEFT;
+    anchor: number = Anchor.TOP_LEFT;
 
-    private readonly imageBasicArrayList: BasicArrayList = new BasicArrayListD();
+    readonly imageBasicArrayList: BasicArrayList = new BasicArrayListD();
 
-    private readonly scaledImageBasicArrayList: BasicArrayList = new BasicArrayListD();
+    readonly scaledImageBasicArrayList: BasicArrayList = new BasicArrayListD();
 
-    private readonly scaleXBasicArrayList: BasicArrayList = new BasicArrayListD();
+    readonly scaleXBasicArrayList: BasicArrayList = new BasicArrayListD();
 
-    private readonly scaleYBasicArrayList: BasicArrayList = new BasicArrayListD();
+    readonly scaleYBasicArrayList: BasicArrayList = new BasicArrayListD();
 
     //@Throws(Exception.constructor)
 
@@ -154,7 +154,7 @@ export class ImageScaleUtil
 
     public createImage(imageCache: ImageCache, originalImage: Image, scaleX: number, scaleY: number, cached: boolean): Image{
 
-        let originalAndroidImage: AndroidImageInterface = originalImage as AndroidImageInterface;;
+        let originalAndroidImage: AndroidImageInterface = originalImage as unknown as AndroidImageInterface;;
 
 
         let originalBitmap: Bitmap = originalAndroidImage!.getBitmap()!;;
@@ -201,7 +201,7 @@ export class ImageScaleUtil
 
 
             //if statement needs to be on the same line and ternary does not work the same way.
-            return this.scaledImageBasicArrayList!.get(index) as Image;
+            return this.scaledImageBasicArrayList!.get(index) as unknown as Image;
 
 
         }
@@ -283,7 +283,7 @@ export class ImageScaleUtil
         matrix.setScale(scaleX, scaleY);
 
 
-        let canvas: Canvas = (image as AndroidImageInterface).getCanvas()!;;
+        let canvas: Canvas = (image as unknown as AndroidImageInterface).getCanvas()!;;
 
         canvas.concat(matrix);
 

@@ -123,7 +123,7 @@ export class CurrentDisplayableFactory
     extends Object {
 
 
-    private static readonly instance: CurrentDisplayableFactory = new CurrentDisplayableFactory();
+    static readonly instance: CurrentDisplayableFactory = new CurrentDisplayableFactory();
 
     public static getInstance(): CurrentDisplayableFactory{
 
@@ -135,33 +135,33 @@ export class CurrentDisplayableFactory
     }
 
 
-    private readonly commonStrings: CommonStrings = CommonStrings.getInstance()!;
+    readonly commonStrings: CommonStrings = CommonStrings.getInstance()!;
 
-    private readonly canvasStrings: CanvasStrings = CanvasStrings.getInstance()!;
+    readonly canvasStrings: CanvasStrings = CanvasStrings.getInstance()!;
 
-    private readonly stringUtil: StringUtil = StringUtil.getInstance()!;
+    readonly stringUtil: StringUtil = StringUtil.getInstance()!;
 
-    private readonly SET_DISPLAYABLE: string = "setDisplayable";
+    readonly SET_DISPLAYABLE: string = "setDisplayable";
 
-    private readonly SET_RUNNABLE: string = "setRunnable";
+    readonly SET_RUNNABLE: string = "setRunnable";
 
-    private readonly CLEAR_RUNNABLE: string = "clearRunnable";
+    readonly CLEAR_RUNNABLE: string = "clearRunnable";
 
-    private readonly SET_USED_RUNNABLE: string = "setUsedRunnable";
+    readonly SET_USED_RUNNABLE: string = "setUsedRunnable";
 
-    private readonly RUNNABLE: string = "Runnable: ";
+    readonly RUNNABLE: string = "Runnable: ";
 
-    private readonly RUNNABLE_WAS_ALREADY_IN_USE: string = "Runnable was already in use: ";
+    readonly RUNNABLE_WAS_ALREADY_IN_USE: string = "Runnable was already in use: ";
 
     public readonly DEFAULT_CHILD_NAME_LIST: BasicArrayList = new BasicArrayListD();
 
-    private displayable: Displayable = NullDisplayable.getInstance()!;
+    displayable: Displayable = NullDisplayable.getInstance()!;
 
-    private openGlReadydisplayable: Displayable = NullDisplayable.getInstance()!;
+    openGlReadydisplayable: Displayable = NullDisplayable.getInstance()!;
 
-    private runnable: GameRunnable = NullWaitGameRunnable.getInstance()!;
+    runnable: GameRunnable = NullWaitGameRunnable.getInstance()!;
 
-    private usedRunnable: GameRunnable = NullWaitGameRunnable.getInstance()!;
+    usedRunnable: GameRunnable = NullWaitGameRunnable.getInstance()!;
 
     private constructor(){
 
@@ -183,7 +183,7 @@ export class CurrentDisplayableFactory
 
         if(this.displayable instanceof MyCanvas) {
 
-            if(displayable.hasChild(this.displayable as MyCanvas)) {
+            if(displayable.hasChild(this.displayable as unknown as MyCanvas)) {
                 PreLogUtil.put(new StringMaker().append("Child Displayable is already set for: ")!.append(this.stringUtil!.toString(displayable))!.toString(), this, this.SET_DISPLAYABLE);
 
 

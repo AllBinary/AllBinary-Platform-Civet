@@ -62,7 +62,7 @@ export class SmallIntegerSingletonFactory
     extends Object {
 
 
-    private static readonly instance: SmallIntegerSingletonFactory = new SmallIntegerSingletonFactory();
+    static readonly instance: SmallIntegerSingletonFactory = new SmallIntegerSingletonFactory();
 
     public static getInstance(): SmallIntegerSingletonFactory{
 
@@ -78,15 +78,15 @@ export class SmallIntegerSingletonFactory
 
     public readonly POSITIVE_MAX: number = 0x2D1;
 
-    private readonly INTEGER_ARRAY: Integer[] = new Array(this.NEGATIVE_MAX + this.POSITIVE_MAX);
+    readonly INTEGER_ARRAY: Integer[] = new Array(this.NEGATIVE_MAX + this.POSITIVE_MAX);
 
-    private readonly STRING_ARRAY: string[] = new Array(this.NEGATIVE_MAX + this.POSITIVE_MAX);
+    readonly STRING_ARRAY: string[] = new Array(this.NEGATIVE_MAX + this.POSITIVE_MAX);
 
-    private MIN: number = 0;
+    MIN: number = 0;
 
-    private lastMin: number = 0;
+    lastMin: number = 0;
 
-    private lastNegativeMin: number = 0;
+    lastNegativeMin: number = 0;
 
     public getMin(): number{
 

@@ -107,7 +107,7 @@ export class TransformInfoPropertiesDocument
 
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
 
-    private readonly document: Document;
+    readonly document: Document;
 
     public constructor(filePath: string){
 
@@ -156,7 +156,7 @@ export class TransformInfoPropertiesDocument
 
             for (
                 let index: number = 0;index < size; index++) {
-                node= transformInfoNodeVector!.get(index) as Node;
+                node= transformInfoNodeVector!.get(index) as unknown as Node;
 
                 transformInfoProperties= TransformInfoPropertiesFactory.getInstance()!.getInstance(node);
 

@@ -70,7 +70,7 @@ import { ViewPositionEventListenerInterface } from './ViewPositionEventListenerI
 export class ViewPositionEventHandler extends BasicEventHandler {
 
 
-    private static SINGLETON: ViewPositionEventHandler = new ViewPositionEventHandler();
+    static SINGLETON: ViewPositionEventHandler = new ViewPositionEventHandler();
 
     public static getInstance(): ViewPositionEventHandler{
 
@@ -82,7 +82,7 @@ export class ViewPositionEventHandler extends BasicEventHandler {
     }
 
 
-    private readonly list: BasicArrayList = new BasicArrayListD();
+    readonly list: BasicArrayList = new BasicArrayListD();
 
     private constructor(){
 
@@ -128,9 +128,9 @@ export class ViewPositionEventHandler extends BasicEventHandler {
             let index: number = this.list.size()!;--index >= 0; ) {
 
             try { 
-                let layerInterface: AllBinaryLayer = this.list.objectArray[index]! as AllBinaryLayer;;
+                let layerInterface: AllBinaryLayer = this.list.objectArray[index]! as unknown as AllBinaryLayer;;
 
-                layerInterface!.onChangeEvent(eventObject as ViewPositionEvent);
+                layerInterface!.onChangeEvent(eventObject as unknown as ViewPositionEvent);
 
             }
             catch (caught: any) {
@@ -154,9 +154,9 @@ export class ViewPositionEventHandler extends BasicEventHandler {
 
     process(eventObject: AllBinaryEventObject, eventListenerInterface: EventListenerInterface){
 
-        let viewPositionEventListenerInterface: ViewPositionEventListenerInterface = (eventListenerInterface as ViewPositionEventListenerInterface);;
+        let viewPositionEventListenerInterface: ViewPositionEventListenerInterface = (eventListenerInterface as unknown as ViewPositionEventListenerInterface);;
 
-        viewPositionEventListenerInterface!.onChangeEvent(eventObject as ViewPositionEvent);
+        viewPositionEventListenerInterface!.onChangeEvent(eventObject as unknown as ViewPositionEvent);
 
     }
 

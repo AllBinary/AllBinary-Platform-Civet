@@ -89,9 +89,9 @@ export class SaveImageComparisonWorker
 
     readonly commonStrings: CommonStrings = CommonStrings.getInstance()!;
 
-    private running: boolean= false;
+    running: boolean= false;
 
-    private readonly imageComparisonInfoVector: BasicArrayList = new BasicArrayListD();
+    readonly imageComparisonInfoVector: BasicArrayList = new BasicArrayListD();
 
     public constructor(){
 
@@ -108,7 +108,7 @@ export class SaveImageComparisonWorker
 
 
     public onEvent(allBinaryEventObject: AllBinaryEventObject){
-        this.onImageComparisonResultsEvent(allBinaryEventObject as ImageComparisonResultsEvent);
+        this.onImageComparisonResultsEvent(allBinaryEventObject as unknown as ImageComparisonResultsEvent);
 
     }
 
@@ -144,7 +144,7 @@ export class SaveImageComparisonWorker
             timeHelper!.setStartTimeTNT();
 
 
-            let imageComparisonResultsEvent: ImageComparisonResultsEvent = this.imageComparisonInfoVector!.get(0) as ImageComparisonResultsEvent;;
+            let imageComparisonResultsEvent: ImageComparisonResultsEvent = this.imageComparisonInfoVector!.get(0) as unknown as ImageComparisonResultsEvent;;
 
 
             let imageComparisonInfo: ImageComparisonResult = imageComparisonResultsEvent!.getImageComparisonResult()!;;

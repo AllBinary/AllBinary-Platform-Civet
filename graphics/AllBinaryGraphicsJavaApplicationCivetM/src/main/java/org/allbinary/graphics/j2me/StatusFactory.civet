@@ -50,7 +50,7 @@ export class StatusFactory
     extends Object {
 
 
-    private static readonly instance: StatusFactory = new StatusFactory();
+    static readonly instance: StatusFactory = new StatusFactory();
 
     public static getInstance(): StatusFactory{
 
@@ -64,9 +64,9 @@ export class StatusFactory
 
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
 
-    private readonly SETSTATUS: string = "setStatus";
+    readonly SETSTATUS: string = "setStatus";
 
-    private readonly STATUS_LABEL: string = "Status: ";
+    readonly STATUS_LABEL: string = "Status: ";
 
     public setStatusNoLog(status: string){
         MyFrame.statusJLabel!.setText(status);

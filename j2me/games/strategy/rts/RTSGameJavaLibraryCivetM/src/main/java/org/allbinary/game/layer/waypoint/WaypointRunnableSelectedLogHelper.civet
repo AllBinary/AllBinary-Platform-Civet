@@ -58,7 +58,7 @@ import { WaypointRunnableLogHelper } from './WaypointRunnableLogHelper.js';
 export class WaypointRunnableSelectedLogHelper extends WaypointRunnableLogHelper {
 
 
-    private static readonly instanceC: WaypointRunnableSelectedLogHelper = new WaypointRunnableSelectedLogHelper();
+    static readonly instanceC: WaypointRunnableSelectedLogHelper = new WaypointRunnableSelectedLogHelper();
 
     public static getInstance(): WaypointRunnableSelectedLogHelper{
 
@@ -72,7 +72,7 @@ export class WaypointRunnableSelectedLogHelper extends WaypointRunnableLogHelper
 
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
 
-    private readonly commonStrings: CommonStrings = CommonStrings.getInstance()!;
+    readonly commonStrings: CommonStrings = CommonStrings.getInstance()!;
 
     public start(pathFindingLayerInterface: PathFindingLayerInterface){
         this.logUtil!.putF(new StringMaker().append(pathFindingLayerInterface!.getName())!.append(this.commonStrings!.START_RUNNABLE)!.toString(), this, this.commonStrings!.RUN);

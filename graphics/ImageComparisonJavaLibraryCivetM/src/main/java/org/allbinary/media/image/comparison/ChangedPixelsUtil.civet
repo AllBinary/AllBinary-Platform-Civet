@@ -79,15 +79,15 @@ export class ChangedPixelsUtil
     extends Object {
 
 
-    private static readonly START_X: number = 0;
+    static readonly START_X: number = 0;
 
-    private static readonly START_Y: number = 0;
+    static readonly START_Y: number = 0;
 
-    private static readonly OFFSET: number = 0;
+    static readonly OFFSET: number = 0;
 
-    private static readonly SCAN_SIZE: number = 0;
+    static readonly SCAN_SIZE: number = 0;
 
-    private static readonly CLEAR_INT_ARRAY: number[] = new Array(1800 * 1600).fill(0);
+    static readonly CLEAR_INT_ARRAY: number[] = new Array(1800 * 1600).fill(0);
 
     //@Throws(Exception.constructor)
 
@@ -113,7 +113,7 @@ export class ChangedPixelsUtil
         for (
             let index: number = 0;index < bufferedImageCacheables!.length; index++) {
 
-            let bufferedImageCacheable: BufferedImageCacheable = poolInterface!.remove(bufferedImageInfo) as BufferedImageCacheable;;
+            let bufferedImageCacheable: BufferedImageCacheable = poolInterface!.remove(bufferedImageInfo) as unknown as BufferedImageCacheable;;
 
             bufferedImageCacheables[index]= bufferedImageCacheable;
 
@@ -134,7 +134,7 @@ export class ChangedPixelsUtil
         for (
             let index: number = 0;index < size; index++) {
 
-            let pixelDelta: PixelDelta = vector.get(index) as PixelDelta;;
+            let pixelDelta: PixelDelta = vector.get(index) as unknown as PixelDelta;;
 
 
             if(pixelDelta!.getColorDelta() == 

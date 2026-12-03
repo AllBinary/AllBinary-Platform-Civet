@@ -39,7 +39,7 @@ import { GameStatisticsFactory } from '../../../../../org/allbinary/canvas/GameS
 export class NullDisplayable extends Canvas {
 
 
-    private static readonly SINGLETON: NullDisplayable = new NullDisplayable();
+    static readonly SINGLETON: NullDisplayable = new NullDisplayable();
 
     public static getInstance(): NullDisplayable{
 
@@ -57,7 +57,7 @@ export class NullDisplayable extends Canvas {
     }
 
 
-    private readonly baseGameStatistics: BaseGameStatistics = GameStatisticsFactory.getInstance()!;
+    readonly baseGameStatistics: BaseGameStatistics = GameStatisticsFactory.getInstance()!;
 
     public paint(graphics: Graphics){
         this.baseGameStatistics!.nextRefresh();

@@ -107,7 +107,7 @@ export class VectorCenterGenerator
 
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
 
-    private readonly commonStrings: CommonStrings = CommonStrings.getInstance()!;
+    readonly commonStrings: CommonStrings = CommonStrings.getInstance()!;
 
     minX: number = Integer.MAX_VALUE;
 
@@ -117,13 +117,13 @@ export class VectorCenterGenerator
 
     maxY: number = Integer.MIN_VALUE;
 
-    private dx: number = 0;
+    dx: number = 0;
 
-    private dy: number = 0;
+    dy: number = 0;
 
-    private width: number= 0;
+    width: number= 0;
 
-    private height: number= 0;
+    height: number= 0;
 
     public constructor(){
 
@@ -147,7 +147,7 @@ export class VectorCenterGenerator
         for (
             let index: number = 0;index < size; index++) {
 
-            let item: GraphicItemInterface = hashMap!.get(graphicItemArray[index]!) as GraphicItemInterface;;
+            let item: GraphicItemInterface = hashMap!.get(graphicItemArray[index]!) as unknown as GraphicItemInterface;;
 
 
             if(item.getName() == LinesGraphicItem.getStaticName()) {
@@ -168,7 +168,7 @@ export class VectorCenterGenerator
         let max: number = this.getWidth()!;;
 
 
-        if(getHeight() > max) {
+        if(this.getHeight() > max) {
             max= this.getHeight();
 
 
@@ -181,7 +181,7 @@ export class VectorCenterGenerator
         let commonLabels: CommonLabels = CommonLabels.getInstance()!;;
 
 
-        let s: string = new StringMaker().append(commonLabels!.WIDTH_LABEL)!.appendint(getWidth())!.append(commonLabels!.HEIGHT_LABEL)!.appendint(getHeight())!.append(" max: ")!.appendint(max)!.append(" middle: ")!.appendint(middle)!.toString()!;;
+        let s: string = new StringMaker().append(commonLabels!.WIDTH_LABEL)!.appendint(this.getWidth())!.append(commonLabels!.HEIGHT_LABEL)!.appendint(this.getHeight())!.append(" max: ")!.appendint(max)!.append(" middle: ")!.appendint(middle)!.toString()!;;
 
         this.logUtil!.putF(s, this, this.commonStrings!.GET_INSTANCE);
 
@@ -218,7 +218,7 @@ export class VectorCenterGenerator
         for (
             let index: number = 0;index < size; index++) {
 
-            let item: GraphicItemInterface = hashMap!.get(graphicItemArray[index]!) as GraphicItemInterface;;
+            let item: GraphicItemInterface = hashMap!.get(graphicItemArray[index]!) as unknown as GraphicItemInterface;;
 
 
             let list: BasicArrayList = VectorCenterGenerator.translate(item.getPointsInterface()!.getPoints(), this.dx, this.dy)!;;
@@ -249,7 +249,7 @@ export class VectorCenterGenerator
             for (
                 let index: number = 0;index < size; index++) {
 
-                let point: GPoint = pointVector!.get(index) as GPoint;;
+                let point: GPoint = pointVector!.get(index) as unknown as GPoint;;
 
 
                 if(point.getX() < this.minX) {

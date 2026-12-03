@@ -110,9 +110,9 @@ export class BasicTransformer extends AbTransformer {
 
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
 
-    private readonly streamUtil: StreamUtil = StreamUtil.getInstance()!;
+    readonly streamUtil: StreamUtil = StreamUtil.getInstance()!;
 
-    private readonly abeClientInformation: AbeClientInformationInterface;
+    readonly abeClientInformation: AbeClientInformationInterface;
 
     public constructor(abeClientInformation: AbeClientInformationInterface, transformInfoInterface: TransformInfoInterface){
         super(transformInfoInterface);
@@ -144,7 +144,7 @@ export class BasicTransformer extends AbTransformer {
 
             inputStream= AbFileInputStream.createFromAbFile(file);
 
-            outputStream= this.streamUtil!.get(inputStream, outputStream, new Array(16384).fill(0)) as ByteArrayOutputStream;
+            outputStream= this.streamUtil!.get(inputStream, outputStream, new Array(16384).fill(0)) as unknown as ByteArrayOutputStream;
 
 
             let abCrypt: AbCrypt = new AbCrypt(KeySpecFactory.DESEDE, AbKeys.getInstance()!.getKey(this.abeClientInformation, file.getAbsolutePath()));;
@@ -159,9 +159,9 @@ export class BasicTransformer extends AbTransformer {
 
             }
 
-            this.setInputStream(new ByteArrayInputStream(decrypted) as InputStream);
+            this.setInputStream(new ByteArrayInputStream(decrypted) as unknown as InputStream);
 
-            this.setURIResolver(new BasicUriResolver(TransformInfoTemplateData.getInstance()!.ENCRYPTED_EXTENSION) as URIResolver);
+            this.setURIResolver(new BasicUriResolver(TransformInfoTemplateData.getInstance()!.ENCRYPTED_EXTENSION) as unknown as URIResolver);
 
         }
         catch (caught: any) {
@@ -220,7 +220,7 @@ export class BasicTransformer extends AbTransformer {
 
             inputStream= new ByteArrayInputStream(Array.from(new TextEncoder().encode(this.getTransformInfoInterface()!.getTemplate()!), byte => (byte << 24) >> 24));
 
-            outputStream= this.streamUtil!.get(inputStream, outputStream, new Array(16384).fill(0)) as ByteArrayOutputStream;
+            outputStream= this.streamUtil!.get(inputStream, outputStream, new Array(16384).fill(0)) as unknown as ByteArrayOutputStream;
 
 
             let abCrypt: AbCrypt = new AbCrypt(KeySpecFactory.DESEDE, AbKeys.getInstance()!.getKey(this.abeClientInformation, this.getTransformInfoInterface()!.getName()));;
@@ -235,9 +235,9 @@ export class BasicTransformer extends AbTransformer {
 
             }
 
-            this.setInputStream(new ByteArrayInputStream(decrypted) as InputStream);
+            this.setInputStream(new ByteArrayInputStream(decrypted) as unknown as InputStream);
 
-            this.setURIResolver(new BasicUriResolver(TransformInfoTemplateData.getInstance()!.ENCRYPTED_EXTENSION) as URIResolver);
+            this.setURIResolver(new BasicUriResolver(TransformInfoTemplateData.getInstance()!.ENCRYPTED_EXTENSION) as unknown as URIResolver);
 
         }
         catch (caught: any) {
@@ -385,7 +385,7 @@ export class BasicTransformer extends AbTransformer {
 
                             outputStream= new ByteArrayOutputStream();
 
-                            outputStream= this.streamUtil!.get(inputStream, outputStream, new Array(16384).fill(0)) as ByteArrayOutputStream;
+                            outputStream= this.streamUtil!.get(inputStream, outputStream, new Array(16384).fill(0)) as unknown as ByteArrayOutputStream;
 
 
                             if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.TAGHELPERFACTORY)) {
@@ -394,9 +394,9 @@ export class BasicTransformer extends AbTransformer {
 
                             }
 
-                            this.setInputStream(new ByteArrayInputStream(outputStream!.toByteArray()) as InputStream);
+                            this.setInputStream(new ByteArrayInputStream(outputStream!.toByteArray()) as unknown as InputStream);
 
-                            this.setURIResolver(new BasicUriResolver(transformInfoTemplateData!.UNCRYPTED_EXTENSION) as URIResolver);
+                            this.setURIResolver(new BasicUriResolver(transformInfoTemplateData!.UNCRYPTED_EXTENSION) as unknown as URIResolver);
 
 
 

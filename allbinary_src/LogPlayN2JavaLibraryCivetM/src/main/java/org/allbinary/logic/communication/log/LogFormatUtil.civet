@@ -74,7 +74,7 @@ export class LogFormatUtil /*actual*/
     extends Object {
 
 
-    private static readonly instance: LogFormatUtil = new LogFormatUtil();
+    static readonly instance: LogFormatUtil = new LogFormatUtil();
 
     /*actual*/ public static getInstance(): LogFormatUtil{
 
@@ -86,23 +86,23 @@ export class LogFormatUtil /*actual*/
     }
 
 
-    private readonly timeStampUtil: TimeStampUtil = TimeStampUtil.getInstance()!;
+    readonly timeStampUtil: TimeStampUtil = TimeStampUtil.getInstance()!;
 
-    private readonly commonSeps: CommonSeps = CommonSeps.getInstance()!;
+    readonly commonSeps: CommonSeps = CommonSeps.getInstance()!;
 
-    private readonly LOG_ERROR: string = "\nLog-Error: ";
+    readonly LOG_ERROR: string = "\nLog-Error: ";
 
-    private readonly EMPTY: string = "Empty";
+    readonly EMPTY: string = "Empty";
 
-    private readonly STACK_TRACE: string = "\nStack Trace: ";
+    readonly STACK_TRACE: string = "\nStack Trace: ";
 
-    private readonly TIME: string = "Time: ";
+    readonly TIME: string = "Time: ";
 
-    private readonly CLASS_NAME: string = this.commonSeps!.SPACE;
+    readonly CLASS_NAME: string = this.commonSeps!.SPACE;
 
-    private readonly FUNCTION_CALL: string = CommonLabels.getInstance()!.COLON_SEP;
+    readonly FUNCTION_CALL: string = CommonLabels.getInstance()!.COLON_SEP;
 
-    private readonly SPECIAL_MESSAGE: string = "> ";
+    readonly SPECIAL_MESSAGE: string = "> ";
 
     private constructor(){
 
@@ -175,11 +175,11 @@ export class LogFormatUtil /*actual*/
     }
 
 
-    private readonly stringUtil: StringUtil = StringUtil.getInstance()!;
+    readonly stringUtil: StringUtil = StringUtil.getInstance()!;
 
-    private readonly exceptionUtil: ExceptionUtil = ExceptionUtil.getInstance()!;
+    readonly exceptionUtil: ExceptionUtil = ExceptionUtil.getInstance()!;
 
-    private readonly nullUtil: NullUtil = NullUtil.getInstance()!;
+    readonly nullUtil: NullUtil = NullUtil.getInstance()!;
 
     /*actual*/ public getO(exception: any): string{
 
@@ -211,7 +211,7 @@ export class LogFormatUtil /*actual*/
 
 
             if(exception != this.nullUtil!.NULL_OBJECT) {
-                stringBuffer!.append(this.exceptionUtil!.getStackTrace(exception as Throwable));
+                stringBuffer!.append(this.exceptionUtil!.getStackTrace(exception as unknown as Throwable));
 
 
             }

@@ -78,7 +78,7 @@ import { MineWeaponResources } from './MineWeaponResources.js';
 export class MineLayer extends SimpleWeaponLayer {
 
 
-    private static readonly NAME: string = "MineLayer";
+    static readonly NAME: string = "MineLayer";
 
     public constructor(viewPosition: ViewPositionBase){
         super(MineLayer.NAME, RemoteInfo.REMOTE_INFO,  -1, NoMovementFactory.getInstance()!.getMovmentInstance(), FeaturedAnimationInterfaceFactoryInterfaceFactory.getInstance()!.get(MineWeaponResources.getInstance()!.RESOURCE)!.getInstance(0), SimpleWeaponLayer.createDestroyed(), new Rectangle(PointFactory.getInstance()!.ZERO_ZERO, 10, 10), viewPosition);
@@ -89,12 +89,12 @@ export class MineLayer extends SimpleWeaponLayer {
     }
 
 
-    private readonly viewPositionEventHandler: ViewPositionEventHandler = ViewPositionEventHandler.getInstance()!;
+    readonly viewPositionEventHandler: ViewPositionEventHandler = ViewPositionEventHandler.getInstance()!;
 
     public initXYZ(x: number, y: number, z: number){
         this.setPosition(x + 5, y + 5, z);
 
-        this.viewPositionEventHandler!.addListener(this as AllBinaryLayer);
+        this.viewPositionEventHandler!.addListener(this as unknown as AllBinaryLayer);
 
         SecondaryPlayerQueueFactory.getInstance()!.add(DropWeaponSound.getInstance());
 

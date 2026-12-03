@@ -118,29 +118,29 @@ export class FileAuthenticationTag extends CustomTagSupport {
 
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
 
-    private attemptsInteger: Integer;
+    attemptsInteger: Integer;
 
-    private weblisketSession: BasicWeblisketSession;
+    weblisketSession: BasicWeblisketSession;
 
-    private request: HttpServletRequest;
+    request: HttpServletRequest;
 
-    private command: string;
+    command: string;
 
-    private userName: string;
+    userName: string;
 
-    private password: string;
+    password: string;
 
-    private newPassword: string;
+    newPassword: string;
 
-    private authenticated: string;
+    authenticated: string;
 
-    private sessionUserName: string;
+    sessionUserName: string;
 
-    private role: BasicUserRole;
+    role: BasicUserRole;
 
-    private timeout: string;
+    timeout: string;
 
-    private roles: BasicArrayList;
+    roles: BasicArrayList;
 
     public constructor(){
 
@@ -659,7 +659,7 @@ export class FileAuthenticationTag extends CustomTagSupport {
                 for (
                     let index: number = 0;index < size; index++) {
 
-                    let mustBeOfRole: BasicUserRole = this.roles.get(index) as BasicUserRole;;
+                    let mustBeOfRole: BasicUserRole = this.roles.get(index) as unknown as BasicUserRole;;
 
 
                     if(this.sessionUserName != 
@@ -872,7 +872,7 @@ export class FileAuthenticationTag extends CustomTagSupport {
         try { 
             let stringUtil: StringUtil = StringUtil.getInstance()!;;
 
-            this.request= pageContext!.getRequest() as HttpServletRequest;
+            this.request= pageContext!.getRequest() as unknown as HttpServletRequest;
 
             this.weblisketSession= new BasicWeblisketSession(pageContext);
 
@@ -1077,7 +1077,7 @@ export class FileAuthenticationTag extends CustomTagSupport {
 
                             }
 
-                            pageContext!.getOut()!.print(validRole());
+                            pageContext!.getOut()!.print(this.validRole());
 
 
                             if(this.command.compareTo(GLOBALS2.PROCESSBODYIFAUTHENTICATED) == 0) {
@@ -1111,7 +1111,7 @@ export class FileAuthenticationTag extends CustomTagSupport {
 
                             }
 
-                            pageContext!.getOut()!.print(invalidRole());
+                            pageContext!.getOut()!.print(this.invalidRole());
 
 
                             if(this.command.compareTo(GLOBALS2.PROCESSBODYIFAUTHENTICATED) == 0) {

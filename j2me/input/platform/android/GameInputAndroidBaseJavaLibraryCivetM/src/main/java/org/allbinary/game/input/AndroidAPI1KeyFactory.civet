@@ -33,7 +33,7 @@ import { AndroidKeyFactory } from './AndroidKeyFactory.js';
 export class AndroidAPI1KeyFactory extends AndroidKeyFactory {
 
 
-    private static instance: any = NullUtil.getInstance()!.NULL_OBJECT;
+    static instance: any = NullUtil.getInstance()!.NULL_OBJECT;
 
     public static getInstance(): AndroidAPI1KeyFactory{
 
@@ -47,12 +47,12 @@ export class AndroidAPI1KeyFactory extends AndroidKeyFactory {
 
 
         //if statement needs to be on the same line and ternary does not work the same way.
-        return AndroidAPI1KeyFactory.instance as AndroidAPI1KeyFactory;
+        return AndroidAPI1KeyFactory.instance as unknown as AndroidAPI1KeyFactory;
 
     }
 
 
-    protected constructor(){
+    public constructor(){
 
         super();
     }

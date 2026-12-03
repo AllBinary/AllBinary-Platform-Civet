@@ -76,7 +76,7 @@ import { JMenuItem } from './JMenuItem.js';
 export class ProfileActionScriptItem extends DefaultMutableTreeNode implements ProfileActionScriptItemInterface, ActionListener {
 
 
-    private static readonly EDIT: string = "Edit";
+    static readonly EDIT: string = "Edit";
 
     static readonly DELETE: string = "Delete";
 
@@ -100,14 +100,36 @@ export class ProfileActionScriptItem extends DefaultMutableTreeNode implements P
 
     static readonly NEW_IMAGE_OUTPUT: string = "Image";
 
-    readonly logUtil: LogUtil = LogUtil.getInstance()!;
+    logUtil: LogUtil = LogUtil.getInstance()!;
 
-    readonly commonStrings: CommonStrings = CommonStrings.getInstance()!;
+    commonStrings: CommonStrings = CommonStrings.getInstance()!;
 
-    private jPopupMenu: JPopupMenu;
+    jPopupMenu: JPopupMenu;
 
-    public constructor(label: string, node: Node){
-        super(label);
+    public constructor(...args: any[]) {
+        super(...((function superArguments$(args: any[]): any[] {
+                        if(args.length === 2) {
+                            const label = args[0];
+                            const node = args[1];
+                            return Array.of<any>(label);
+                        }
+                        else if(args.length === 1) {
+                            const label = args[0];
+                            return Array.of<any>(label);
+                        }
+
+                        return [];
+                })(args) as [any]));
+        if(args.length === 2) {
+            this.constructor$ProfileActionScriptItem$0(args[0], args[1]);
+        }
+        else if(args.length === 1) {
+            this.constructor$ProfileActionScriptItem$1(args[0]);
+        }
+
+    }
+
+    private constructor$ProfileActionScriptItem$0(label: string, node: Node): void {
 
 
         //For kotlin this is before the body of the constructor.
@@ -116,11 +138,10 @@ export class ProfileActionScriptItem extends DefaultMutableTreeNode implements P
 
         this.logUtil!.putF("Label: " + label, this, this.commonStrings!.CONSTRUCTOR);
 
+
     }
 
-
-    public constructor(label: string){
-        super(label);
+    private constructor$ProfileActionScriptItem$1(label: string): void {
 
 
         //For kotlin this is before the body of the constructor.
@@ -129,17 +150,17 @@ export class ProfileActionScriptItem extends DefaultMutableTreeNode implements P
 
         this.logUtil!.putF("Label: " + label, this, this.commonStrings!.CONSTRUCTOR);
 
-    }
 
+    }
 
     init(){
         this.setJPopupMenu(new JPopupMenu());
 
 
-        let jMenuItemEdit: JMenuItem = new JMenuItem(EDIT);;
+        let jMenuItemEdit: JMenuItem = new JMenuItem(ProfileActionScriptItem.EDIT);;
 
 
-        let jMenuItemDelete: JMenuItem = new JMenuItem(DELETE);;
+        let jMenuItemDelete: JMenuItem = new JMenuItem(ProfileActionScriptItem.DELETE);;
 
         jMenuItemEdit!.addActionListener(this);
 

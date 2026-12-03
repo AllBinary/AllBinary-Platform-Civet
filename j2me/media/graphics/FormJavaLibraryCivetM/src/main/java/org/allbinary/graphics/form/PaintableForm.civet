@@ -64,7 +64,7 @@ import { FormType } from './FormType.js';
 export class PaintableForm extends ABCustomForm {
 
 
-    private static NULL_PAINTABLE_FORM: any = NullUtil.getInstance()!.NULL_OBJECT;
+    static NULL_PAINTABLE_FORM: any = NullUtil.getInstance()!.NULL_OBJECT;
 
     public static getNullPaintableForm(): PaintableForm{
 
@@ -78,7 +78,7 @@ export class PaintableForm extends ABCustomForm {
 
 
         //if statement needs to be on the same line and ternary does not work the same way.
-        return PaintableForm.NULL_PAINTABLE_FORM as PaintableForm;
+        return PaintableForm.NULL_PAINTABLE_FORM as unknown as PaintableForm;
 
     }
 

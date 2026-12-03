@@ -101,63 +101,63 @@ export class StreetAddress
     extends Object {
 
 
-    readonly logUtil: LogUtil = LogUtil.getInstance()!;
+    logUtil: LogUtil = LogUtil.getInstance()!;
 
-    private id: string;
+    id: string;
 
-    private name: string;
+    name: string;
 
-    private street: string;
+    street: string;
 
-    private city: string;
+    city: string;
 
-    private state: string;
+    state: string;
 
-    private code: string;
+    code: string;
 
-    private country: string;
+    country: string;
 
-    private isDefault: boolean = false;
+    isDefault: boolean = false;
 
     public constructor(...args: any[]) {
         super();if(args.length === 0) {
 
-            this.constructor$0();
+            this.constructor$StreetAddress$0();
 
         }
         else if(args.length === 1 && args[0] instanceof Node) {
 
-            this.constructor$1(args[0]);
+            this.constructor$StreetAddress$1(args[0]);
 
         }
         else if(args.length === 1 && args[0] instanceof StreetAddress) {
 
-            this.constructor$2(args[0]);
+            this.constructor$StreetAddress$2(args[0]);
 
         }
         else if(args.length === 1 && args[0] instanceof HttpServletRequest) {
 
-            this.constructor$3(args[0]);
+            this.constructor$StreetAddress$3(args[0]);
 
         }
         else if(args.length === 6) {
 
-            this.constructor$4(args[0], args[1], args[2], args[3], args[4], args[5]);
+            this.constructor$StreetAddress$4(args[0], args[1], args[2], args[3], args[4], args[5]);
 
         }
         else if(args.length === 1) {
 
-            this.constructor$5(args[0]);
+            this.constructor$StreetAddress$5(args[0]);
 
         }
 
     }
 
-    private constructor$0(): void {
+    private constructor$StreetAddress$0(): void {
 
     }
 
-    private constructor$1(node: Node): void {
+    private constructor$StreetAddress$1(node: Node): void {
 
         let nameNode: Node = DomSearchHelper.getNode(StreetAddressData.NAME, node.getChildNodes())!;;
 
@@ -193,7 +193,7 @@ export class StreetAddress
 
     }
 
-    private constructor$2(streetAddress: StreetAddress): void {
+    private constructor$StreetAddress$2(streetAddress: StreetAddress): void {
         this.id= streetAddress!.getId();
 
         this.name= streetAddress!.getName();
@@ -215,7 +215,7 @@ export class StreetAddress
 
     }
 
-    private constructor$3(request: HttpServletRequest): void {
+    private constructor$StreetAddress$3(request: HttpServletRequest): void {
         this.setId(request.getParameter(StreetAddressData.ID));
 
         this.setName(request.getParameter(StreetAddressData.NAME));
@@ -235,7 +235,7 @@ export class StreetAddress
 
     }
 
-    private constructor$4(name: string, street: string, city: string, state: string, code: string, country: string): void {
+    private constructor$StreetAddress$4(name: string, street: string, city: string, state: string, code: string, country: string): void {
         this.name= name;
 
         this.street= street;
@@ -253,7 +253,7 @@ export class StreetAddress
 
     }
 
-    private constructor$5(address: HashMap<any, any>): void {
+    private constructor$StreetAddress$5(address: HashMap<any, any>): void {
         this.id= address.get(StreetAddressData.ID) as string;
 
         this.name= address.get(StreetAddressData.NAME) as string;

@@ -72,7 +72,7 @@ export class NumberStringHudFactory
     extends Object {
 
 
-    private static instance: any = NullUtil.getInstance()!;
+    static instance: any = NullUtil.getInstance()!;
 
     public static getInstance(): NumberStringHudFactory{
 
@@ -86,7 +86,7 @@ export class NumberStringHudFactory
 
 
         //if statement needs to be on the same line and ternary does not work the same way.
-        return NumberStringHudFactory.instance as NumberStringHudFactory;
+        return NumberStringHudFactory.instance as unknown as NumberStringHudFactory;
 
     }
 

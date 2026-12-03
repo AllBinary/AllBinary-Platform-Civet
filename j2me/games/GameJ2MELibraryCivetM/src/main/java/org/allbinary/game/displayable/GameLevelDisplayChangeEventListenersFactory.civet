@@ -61,7 +61,7 @@ export class GameLevelDisplayChangeEventListenersFactory
     extends Object {
 
 
-    private static readonly instance: GameLevelDisplayChangeEventListenersFactory = new GameLevelDisplayChangeEventListenersFactory();
+    static readonly instance: GameLevelDisplayChangeEventListenersFactory = new GameLevelDisplayChangeEventListenersFactory();
 
     public static getInstance(): GameLevelDisplayChangeEventListenersFactory{
 
@@ -73,7 +73,7 @@ export class GameLevelDisplayChangeEventListenersFactory
     }
 
 
-    private readonly list: BasicArrayList = new BasicArrayListD();
+    readonly list: BasicArrayList = new BasicArrayListD();
 
     public add(displayChangeEventListener: DisplayChangeEventListener){
         this.list.add(displayChangeEventListener);
@@ -96,7 +96,7 @@ export class GameLevelDisplayChangeEventListenersFactory
 
         for (
             let index: number = this.list.size()!;--index >= 0; ) {
-            displayChangeEventListener= this.list.objectArray[index]! as DisplayChangeEventListener;
+            displayChangeEventListener= this.list.objectArray[index]! as unknown as DisplayChangeEventListener;
 
             displayChangeEventHandler!.removeListener(displayChangeEventListener);
 

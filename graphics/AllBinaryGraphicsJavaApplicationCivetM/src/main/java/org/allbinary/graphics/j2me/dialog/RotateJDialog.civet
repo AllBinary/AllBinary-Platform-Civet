@@ -143,7 +143,7 @@ export class RotateJDialog extends JDialog {
 
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
 
-    private hashMap: HashMap<any, any> = StdUtil.getInstance()!.createHashMap()!;
+    hashMap: HashMap<any, any> = StdUtil.getInstance()!.createHashMap()!;
 
     public constructor(parent: Frame, modal: boolean){
         super(parent, modal);
@@ -181,14 +181,14 @@ export class RotateJDialog extends JDialog {
 
         this.jButton1!.setText("OK");
 
-        this.jButton1!.addActionListener(new class extends ActionListener {
+        this.jButton1!.addActionListener(((outer$RotateJDialog: RotateJDialog) => new class extends ActionListener {
 
-                public actionPerformed(evt: ActionEvent){
-                    jButton1ActionPerformed(evt);
+                    public actionPerformed(evt: ActionEvent){
+                        outer$RotateJDialog.jButton1ActionPerformed(evt);
 
-                }
+                    }
 
-            }());
+                }())(this));
 
 
         let jPanel1Layout: GroupLayout = new GroupLayout(this.jPanel1);;
@@ -220,7 +220,7 @@ export class RotateJDialog extends JDialog {
 
             this.hashMap!.put(Integer.valueOf(1)Integer.valueOf(this.totalRotationJTextField!.getText()));
 
-            (this.getParent() as HashMapJDialogListenerInterface).onHashMap(this.hashMap);
+            (this.getParent() as unknown as HashMapJDialogListenerInterface).onHashMap(this.hashMap);
 
             this.setVisible(false);
 
@@ -241,17 +241,17 @@ export class RotateJDialog extends JDialog {
     }
 
 
-    private angleIncrementJTextField: JTextField;
+    angleIncrementJTextField: JTextField;
 
-    private jButton1: JButton;
+    jButton1: JButton;
 
-    private jLabel1: JLabel;
+    jLabel1: JLabel;
 
-    private jLabel2: JLabel;
+    jLabel2: JLabel;
 
-    private jPanel1: JPanel;
+    jPanel1: JPanel;
 
-    private totalRotationJTextField: JTextField;
+    totalRotationJTextField: JTextField;
 
 }
 

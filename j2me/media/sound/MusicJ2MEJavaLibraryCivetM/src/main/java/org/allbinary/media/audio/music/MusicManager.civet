@@ -24,6 +24,7 @@ import { Player, PlayerI } from '../../../../../javax/microedition/media/Player.
 
 import { PlayerListenerI } from '../../../../../javax/microedition/media/PlayerListener.js';
 const PlayerListener = PlayerListenerI;
+type PlayerListener = import('../../../../../javax/microedition/media/PlayerListener.js').PlayerListener;
 //not GWT import const PlayerListener
 
 import { AvianUtil } from '../../../../../org/allbinary/AvianUtil.js';
@@ -112,7 +113,7 @@ export class MusicManager
                 implements PlayerListener {
 
 
-                private readonly musicManager: MusicManager;
+                readonly musicManager: MusicManager;
 
                 constructor(musicManager: MusicManager){
 
@@ -136,47 +137,47 @@ export class MusicManager
 
 
             }; })();
-    private readonly commonStrings: CommonStrings = CommonStrings.getInstance()!;
+    readonly commonStrings: CommonStrings = CommonStrings.getInstance()!;
 
-    private readonly commonSeps: CommonSeps = CommonSeps.getInstance()!;
+    readonly commonSeps: CommonSeps = CommonSeps.getInstance()!;
 
-    private readonly basicArrayListUtil: BasicArrayListUtil = BasicArrayListUtil.getInstance()!;
+    readonly basicArrayListUtil: BasicArrayListUtil = BasicArrayListUtil.getInstance()!;
 
-    private readonly gameTickTimeDelayHelper: GameTickTimeDelayHelper = GameTickTimeDelayHelperFactory.getInstance()!;
+    readonly gameTickTimeDelayHelper: GameTickTimeDelayHelper = GameTickTimeDelayHelperFactory.getInstance()!;
 
-    private readonly playerStateUtil: PlayerStateUtil = PlayerStateUtil.getInstance()!;
+    readonly playerStateUtil: PlayerStateUtil = PlayerStateUtil.getInstance()!;
 
-    private readonly timeDelayHelper: TimeDelayHelper = new TimeDelayHelper(0);
+    readonly timeDelayHelper: TimeDelayHelper = new TimeDelayHelper(0);
 
-    private readonly playerListener: PlayerListener = new this.MusicManagerPlayerListener(this);
+    readonly playerListener: PlayerListener = new this.MusicManagerPlayerListener(this);
 
-    private readonly PLAY: string = "Play ";
+    readonly PLAY: string = "Play ";
 
-    private readonly SONG: string = " for: ";
+    readonly SONG: string = " for: ";
 
-    private readonly NEXT_SONG: string = CommonLabels.getInstance()!.NEXT + " Song: ";
+    readonly NEXT_SONG: string = CommonLabels.getInstance()!.NEXT + " Song: ";
 
-    private readonly STOPPING: string = "Stopping Current Song: ";
+    readonly STOPPING: string = "Stopping Current Song: ";
 
-    private readonly ENDING: string = "Ending Current Song: ";
+    readonly ENDING: string = "Ending Current Song: ";
 
-    private readonly WAITING_FOR_MEDIA_TO_END: string = "Waiting for media to end";
+    readonly WAITING_FOR_MEDIA_TO_END: string = "Waiting for media to end";
 
-    private readonly ALREADY_PLAYING: string = "Already Playing: ";
+    readonly ALREADY_PLAYING: string = "Already Playing: ";
 
-    private readonly ALREADY_ENDED: string = "Last Song already ended: ";
+    readonly ALREADY_ENDED: string = "Last Song already ended: ";
 
-    private readonly songList: BasicArrayList;
+    readonly songList: BasicArrayList;
 
-    private currentSongSound: Sound = NoSound.getInstance()!;
+    currentSongSound: Sound = NoSound.getInstance()!;
 
-    private nextSongSound: Sound = NoSound.getInstance()!;
+    nextSongSound: Sound = NoSound.getInstance()!;
 
-    private reset: boolean= false;
+    reset: boolean= false;
 
-    private noDuration: boolean= false;
+    noDuration: boolean= false;
 
-    private stopped: boolean = true;
+    stopped: boolean = true;
 
     public constructor(musicServiceClass: Function, songList: BasicArrayList){
 
@@ -190,7 +191,7 @@ export class MusicManager
 
         if(this.nextSongSound == NoSound.getInstance()) {
 
-            let randomSongSound: Sound = this.basicArrayListUtil!.getRandom(this.songList) as Sound;;
+            let randomSongSound: Sound = this.basicArrayListUtil!.getRandom(this.songList) as unknown as Sound;;
 
             this.nextSong(randomSongSound, 0, 0);
 
@@ -260,7 +261,7 @@ export class MusicManager
 
 
                 if(nextSongSound == NoSound.getInstance()) {
-                    this.currentSongSound= BasicArrayListUtil.getInstance()!.getRandom(this.songList) as Sound;
+                    this.currentSongSound= BasicArrayListUtil.getInstance()!.getRandom(this.songList) as unknown as Sound;
 
 
                 }

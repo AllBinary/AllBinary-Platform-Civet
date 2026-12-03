@@ -48,25 +48,25 @@ import { HtmlTag } from '../../../../../../../org/allbinary/logic/visual/dhtml/h
 export class HtmlCell extends HtmlTag {
 
 
-    private readonly END: string = ">";
+    readonly END: string = ">";
 
-    private readonly START: string = "<td ";
+    readonly START: string = "<td ";
 
-    private readonly ENDTAG: string = "</td>";
+    readonly ENDTAG: string = "</td>";
 
-    private readonly HEIGHT: string = "height";
+    readonly HEIGHT: string = "height";
 
-    private readonly WIDTH: string = "width";
+    readonly WIDTH: string = "width";
 
-    private height: string;
+    height: string;
 
-    private width: string;
+    width: string;
 
-    private before: string;
+    before: string;
 
-    private body: string;
+    body: string;
 
-    private after: string;
+    after: string;
 
     public constructor(before: string, width: string, height: string, after: string){
 
@@ -79,9 +79,9 @@ export class HtmlCell extends HtmlTag {
 
         this.width= width.toCharArray().slice(0, ).join('');
 
-        addAttribute(this.HEIGHT, this.height);
+        this.addAttribute(this.HEIGHT, this.height);
 
-        addAttribute(this.WIDTH, this.width);
+        this.addAttribute(this.WIDTH, this.width);
 
     }
 
@@ -121,7 +121,7 @@ export class HtmlCell extends HtmlTag {
             let key: string = attributeKeys[i]! as string;;
 
 
-            let value: string = otherAttributes!.get(key) as string;;
+            let value: string = this.otherAttributes!.get(key) as string;;
 
 
             if(value != 

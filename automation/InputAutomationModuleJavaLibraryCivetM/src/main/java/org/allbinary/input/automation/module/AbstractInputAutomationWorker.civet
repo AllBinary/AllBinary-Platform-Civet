@@ -84,19 +84,19 @@ export class AbstractInputAutomationWorker
 
     readonly commonStrings: CommonStrings = CommonStrings.getInstance()!;
 
-    private index: number= 0;
+    index: number= 0;
 
-    private running: boolean= false;
+    running: boolean= false;
 
-    private inputAutomationActionInterface: InputAutomationActionInterface;
+    inputAutomationActionInterface: InputAutomationActionInterface;
 
-    private captureWorkerInterface: CaptureWorkerInterface;
+    captureWorkerInterface: CaptureWorkerInterface;
 
-    private imageComparisonWorker: ImageComparisonWorker;
+    imageComparisonWorker: ImageComparisonWorker;
 
-    private motionRectanglesWorker: MotionRectanglesWorker;
+    motionRectanglesWorker: MotionRectanglesWorker;
 
-    private captureThread: Thread;
+    captureThread: Thread;
 
     public constructor(inputAutomationActionInterface: InputAutomationActionInterface){
 
@@ -157,7 +157,7 @@ export class AbstractInputAutomationWorker
 
     startDataWorkers(){
 
-        if(!isAnyDataWorkerRunning()) {
+        if(!this.isAnyDataWorkerRunning()) {
             this.captureThread= new Thread(this.getCaptureWorker());
 
             this.logUtil!.putF("Starting CaptureWorkers - Need more images - Thread State: " + this.captureThread!.getState()!.toString(), this, "startCaptureWorkers");
@@ -175,7 +175,7 @@ export class AbstractInputAutomationWorker
 
     waitForDataWorkers(){
 
-        while(isAnyDataWorkerRunning()) {
+        while(this.isAnyDataWorkerRunning()) {
             this.logUtil!.putF("Waiting", this, this.commonStrings!.RUN);
 
             Thread.sleep(250);

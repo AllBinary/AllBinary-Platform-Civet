@@ -105,19 +105,19 @@ export class StartIntermissionPaintable extends InitUpdatePaintable implements U
 
     public readonly lastWidth: number[];
 
-    private readonly updateMyFontProcessor: MyFontProcessor = new UpdateMyFontProcessor(this);
+    readonly updateMyFontProcessor: MyFontProcessor = new UpdateMyFontProcessor(this);
 
-    private myFontProcessor: MyFontProcessor = this.updateMyFontProcessor;
+    myFontProcessor: MyFontProcessor = this.updateMyFontProcessor;
 
-    private basicColor: BasicColor = BasicColorFactory.getInstance()!.BLACK;
+    basicColor: BasicColor = BasicColorFactory.getInstance()!.BLACK;
 
-    private color: number;
+    color: number;
 
     lineYOffsetArray: number[] = NullUtil.getInstance()!.NULL_INT_ARRAY;
 
-    private hasChanged: boolean = true;
+    hasChanged: boolean = true;
 
-    private anchor: number = Anchor.TOP_LEFT;
+    anchor: number = Anchor.TOP_LEFT;
 
     fontHeightP: number= 0;
 
@@ -194,9 +194,9 @@ export class StartIntermissionPaintable extends InitUpdatePaintable implements U
     }
 
 
-    private readonly BEGIN_LEVEL: string = "Begin Level ";
+    readonly BEGIN_LEVEL: string = "Begin Level ";
 
-    private readonly EMPTY_STRING: string = StringUtil.getInstance()!.EMPTY_STRING;
+    readonly EMPTY_STRING: string = StringUtil.getInstance()!.EMPTY_STRING;
 
     public update(){
 

@@ -122,18 +122,38 @@ import { ColorAtActionScriptConditionData } from './ColorAtActionScriptCondition
 export class ColorAtActionScriptCondition extends BasicProfileActionScriptCondition implements ColorAtActionScriptConditionInterface {
 
 
-    private static readonly NAME: string = "If Color At";
+    static readonly NAME: string = "If Color At";
 
-    readonly logUtil: LogUtil = LogUtil.getInstance()!;
+    logUtil: LogUtil = LogUtil.getInstance()!;
 
-    private colorAtActionScriptConditionJPanel: ColorAtActionScriptConditionJPanel;
+    colorAtActionScriptConditionJPanel: ColorAtActionScriptConditionJPanel;
 
-    private point: Point;
+    point: Point;
 
-    private colorRangeInterface: ColorRangeInterface = new ColorRange() as ColorRangeInterface;
+    colorRangeInterface: ColorRangeInterface = new ColorRange() as unknown as ColorRangeInterface;
 
-    public constructor(node: Node){
-        super(ColorAtActionScriptCondition.NAME, node);
+    public constructor(...args: any[]) {
+        super(...((function superArguments$(args: any[]): any[] {
+                        if(args.length === 1) {
+                            const node = args[0];
+                            return Array.of<any>(ColorAtActionScriptCondition.NAME, node);
+                        }
+                        else if(args.length === 0) {
+                            return Array.of<any>(ColorAtActionScriptCondition.NAME);
+                        }
+
+                        return [];
+                })(args) as any[]));
+        if(args.length === 1) {
+            this.constructor$ColorAtActionScriptCondition$0(args[0]);
+        }
+        else if(args.length === 0) {
+            this.constructor$ColorAtActionScriptCondition$1();
+        }
+
+    }
+
+    private constructor$ColorAtActionScriptCondition$0(node: Node): void {
 
 
         //For kotlin this is before the body of the constructor.
@@ -248,11 +268,10 @@ export class ColorAtActionScriptCondition extends BasicProfileActionScriptCondit
 
         this.init();
 
+
     }
 
-
-    public constructor(){
-        super(ColorAtActionScriptCondition.NAME);
+    private constructor$ColorAtActionScriptCondition$1(): void {
 
 
         //For kotlin this is before the body of the constructor.
@@ -261,8 +280,8 @@ export class ColorAtActionScriptCondition extends BasicProfileActionScriptCondit
 
         this.init();
 
-    }
 
+    }
 
     init(){
         this.colorAtActionScriptConditionJPanel= new ColorAtActionScriptConditionJPanel(this);
@@ -342,9 +361,9 @@ export class ColorAtActionScriptCondition extends BasicProfileActionScriptCondit
 
     //@Throws(Exception.constructor)
 
-    public shouldProcess(frame: number): boolean{
+    public shouldProcess(frame: any): boolean{
 
-        let capturedBufferedImageCacheable: BufferedImageFrameCacheable = (CapturedBufferedImagesCacheSingleton.getInstance() as AutomaticCacheInterface).get(Number(frame)) as BufferedImageFrameCacheable;;
+        let capturedBufferedImageCacheable: BufferedImageFrameCacheable = (CapturedBufferedImagesCacheSingleton.getInstance() as unknown as AutomaticCacheInterface).get(Number(frame)) as unknown as BufferedImageFrameCacheable;;
 
 
         let bufferedImage: BufferedImage = capturedBufferedImageCacheable!.getBufferedImage()!;;
@@ -356,7 +375,7 @@ export class ColorAtActionScriptCondition extends BasicProfileActionScriptCondit
         let colorInteger: Integer = Integer.valueOf(bufferedImage!.getRGB(this.getPoint()!.x, this.getPoint()!.y))!;;
 
 
-        let colorCacheable: ColorCacheable = automaticCacheInterface!.get(colorInteger) as ColorCacheable;;
+        let colorCacheable: ColorCacheable = automaticCacheInterface!.get(colorInteger) as unknown as ColorCacheable;;
 
 
         let color: Color = colorCacheable!.getColor()!;;

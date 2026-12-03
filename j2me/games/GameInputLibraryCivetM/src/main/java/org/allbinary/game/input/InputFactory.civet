@@ -65,7 +65,7 @@ export class InputFactory
     extends Object {
 
 
-    private static instance: any = NullUtil.getInstance()!.NULL_OBJECT;
+    static instance: any = NullUtil.getInstance()!.NULL_OBJECT;
 
     public static getInstance(): InputFactory{
 
@@ -79,14 +79,14 @@ export class InputFactory
 
 
         //if statement needs to be on the same line and ternary does not work the same way.
-        return InputFactory.instance as InputFactory;
+        return InputFactory.instance as unknown as InputFactory;
 
     }
 
 
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
 
-    private readonly commonStrings: CommonStrings = CommonStrings.getInstance()!;
+    readonly commonStrings: CommonStrings = CommonStrings.getInstance()!;
 
     public readonly KEY_CODE_LABEL: string = "KeyCode: ";
 

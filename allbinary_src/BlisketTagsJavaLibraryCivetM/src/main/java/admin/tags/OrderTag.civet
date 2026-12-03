@@ -96,11 +96,11 @@ export class OrderTag extends CustomTagSupport {
 
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
 
-    private command: string;
+    command: string;
 
-    private storeName: string;
+    storeName: string;
 
-    private propertiesHashMap: HashMap<any, any>;
+    propertiesHashMap: HashMap<any, any>;
 
     public constructor(){
 
@@ -131,7 +131,7 @@ export class OrderTag extends CustomTagSupport {
             let helperClass: Function = anyType!.constructor!;;
 
 
-            let method: Method = helperClass!.getMethod(commonStrings!.PROCESS, 
+            let method: Method = helperClass!.getMethod(this.commonStrings!.PROCESS, 
                 null)!;;
 
 
@@ -198,7 +198,7 @@ export class OrderTag extends CustomTagSupport {
 
 
             let result: Boolean = method.invoke(anyType, 
-                null) as Boolean;;
+                null) as unknown as Boolean;;
 
 
 

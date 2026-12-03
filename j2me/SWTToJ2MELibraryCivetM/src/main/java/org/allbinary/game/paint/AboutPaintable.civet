@@ -78,30 +78,30 @@ export class AboutPaintable extends Paintable implements UpdateMyFontInterface {
     }
 
 
-    private readonly displayInfoSingleton: DisplayInfoSingleton = DisplayInfoSingleton.getInstance()!;
+    readonly displayInfoSingleton: DisplayInfoSingleton = DisplayInfoSingleton.getInstance()!;
 
-    private readonly ABOUT: string = CanvasStrings.getInstance()!.ABOUT;
+    readonly ABOUT: string = CanvasStrings.getInstance()!.ABOUT;
 
-    private readonly info: string[];
+    readonly info: string[];
 
-    private readonly developers: string[];
+    readonly developers: string[];
 
-    private readonly paintableArray: Paintable[] = 
+    readonly paintableArray: Paintable[] = 
         [
         this
     ];
 
-    private myFontProcessor: MyFontProcessor = new UpdateMyFontProcessor(this);
+    myFontProcessor: MyFontProcessor = new UpdateMyFontProcessor(this);
 
-    private charHeight: number= 0;
+    charHeight: number= 0;
 
-    private aboutBeginWidth: number= 0;
+    aboutBeginWidth: number= 0;
 
-    private infoBeginWidth: number[];
+    infoBeginWidth: number[];
 
-    private developersBeginWidth: number[];
+    developersBeginWidth: number[];
 
-    private anchor: number = Anchor.TOP_LEFT;
+    anchor: number = Anchor.TOP_LEFT;
 
     private constructor(info: string[], developers: string[]){
 

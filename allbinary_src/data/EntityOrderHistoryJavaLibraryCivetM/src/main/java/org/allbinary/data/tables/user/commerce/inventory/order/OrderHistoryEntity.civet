@@ -206,7 +206,7 @@ export class OrderHistoryEntity extends AbSqlBean implements OrderHistoryEntityI
 
         throw new TypeError('No matching overload: insert'); }
 
-    public insert$overload1(userName: string, order: Order){
+    public insert$overload1(userName: any, order?: any){
 
         let vector: BasicArrayList = new BasicArrayListD();;
 
@@ -417,7 +417,7 @@ export class OrderHistoryEntity extends AbSqlBean implements OrderHistoryEntityI
 
 
             if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLLOGGING)) {
-                this.logUtil!.putF(this.commonStrings!.SUCCESS, this, INSERT);
+                this.logUtil!.putF(this.commonStrings!.SUCCESS, this, this.INSERT);
 
 
             }
@@ -429,7 +429,7 @@ export class OrderHistoryEntity extends AbSqlBean implements OrderHistoryEntityI
 
 
                 if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLLOGGING)) {
-                    this.logUtil!.put("Command Failed: " + vector, this, INSERT, e);
+                    this.logUtil!.put("Command Failed: " + vector, this, this.INSERT, e);
 
 
                 }
@@ -448,7 +448,7 @@ export class OrderHistoryEntity extends AbSqlBean implements OrderHistoryEntityI
 
 
             if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLLOGGING)) {
-                this.logUtil!.putF(this.commonStrings!.SUCCESS, this, INSERT);
+                this.logUtil!.putF(this.commonStrings!.SUCCESS, this, this.INSERT);
 
 
             }
@@ -460,7 +460,7 @@ export class OrderHistoryEntity extends AbSqlBean implements OrderHistoryEntityI
 
 
                 if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLLOGGING)) {
-                    this.logUtil!.put(this.commonStrings!.FAILURE, this, INSERT, e);
+                    this.logUtil!.put(this.commonStrings!.FAILURE, this, this.INSERT, e);
 
 
                 }
@@ -579,7 +579,7 @@ export class OrderHistoryEntity extends AbSqlBean implements OrderHistoryEntityI
         for (
             let i: number = 0;i < size; i++) {
 
-            let orderReviewHashMap: HashMap<any, any> = orderHashMapVector!.get(i) as HashMap<any, any>;;
+            let orderReviewHashMap: HashMap<any, any> = orderHashMapVector!.get(i) as unknown as HashMap<any, any>;;
 
 
             let orderReview: OrderHistory = new OrderHistory(new Basket(), orderReviewHashMap);;
@@ -631,7 +631,7 @@ export class OrderHistoryEntity extends AbSqlBean implements OrderHistoryEntityI
         for (
             let index: number = 0;index < size; index++) {
 
-            let orderReviewHashMap: HashMap<any, any> = orderHashMapVector!.get(index) as HashMap<any, any>;;
+            let orderReviewHashMap: HashMap<any, any> = orderHashMapVector!.get(index) as unknown as HashMap<any, any>;;
 
 
             let orderReview: OrderHistory = new OrderHistory(new Basket(), orderReviewHashMap);;
@@ -673,7 +673,7 @@ export class OrderHistoryEntity extends AbSqlBean implements OrderHistoryEntityI
         for (
             let index: number = 0;index < size; index++) {
 
-            let orderReviewHashMap: HashMap<any, any> = orderHashMapVector!.get(index) as HashMap<any, any>;;
+            let orderReviewHashMap: HashMap<any, any> = orderHashMapVector!.get(index) as unknown as HashMap<any, any>;;
 
 
             let orderReview: OrderHistory = new OrderHistory(new Basket(), orderReviewHashMap);;
@@ -710,7 +710,7 @@ export class OrderHistoryEntity extends AbSqlBean implements OrderHistoryEntityI
         for (
             let index: number = 0;index < size; index++) {
 
-            let orderReviewHashMap: HashMap<any, any> = orderHashMapVector!.get(index) as HashMap<any, any>;;
+            let orderReviewHashMap: HashMap<any, any> = orderHashMapVector!.get(index) as unknown as HashMap<any, any>;;
 
 
             let orderReview: OrderHistory = new OrderHistory(new Basket(), orderReviewHashMap);;
@@ -969,7 +969,7 @@ export class OrderHistoryEntity extends AbSqlBean implements OrderHistoryEntityI
     public update(whereHashMap: HashMap<any, any>, orderHashMap: HashMap<any, any>){
 
         try {
-            updateWhere(whereHashMap, orderHashMap);
+            this.updateWhere(whereHashMap, orderHashMap);
 
         }
         catch (caught: any) {

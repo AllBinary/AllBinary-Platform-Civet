@@ -84,36 +84,36 @@ import { LogConfigTypes } from '../../../../../../../../org/allbinary/logic/comm
 export class PageValidation extends Validation implements DomNodeInterface {
 
 
-    readonly logUtil: LogUtil = LogUtil.getInstance()!;
+    logUtil: LogUtil = LogUtil.getInstance()!;
 
-    private title: TitleValidation;
+    title: TitleValidation;
 
     public constructor(...args: any[]) {
         super();if(args.length === 0) {
 
-            this.constructor$0();
+            this.constructor$PageValidation$0();
 
         }
         else if(args.length === 1 && args[0] instanceof Document) {
 
-            this.constructor$1(args[0]);
+            this.constructor$PageValidation$1(args[0]);
 
         }
         else if(args.length === 1) {
 
-            this.constructor$2(args[0]);
+            this.constructor$PageValidation$2(args[0]);
 
         }
 
     }
 
-    private constructor$0(): void {
+    private constructor$PageValidation$0(): void {
         this.title= new TitleValidation();
 
 
     }
 
-    private constructor$1(document: Document): void {
+    private constructor$PageValidation$1(document: Document): void {
 
         let node: Node = DomSearchHelper.getNode(TitleData.getInstance()!.NAME, document.getElementsByTagName(PageData.getInstance()!.NAME))!;;
 
@@ -122,7 +122,7 @@ export class PageValidation extends Validation implements DomNodeInterface {
 
     }
 
-    private constructor$2(hashMap: HashMap<any, any>): void {
+    private constructor$PageValidation$2(hashMap: HashMap<any, any>): void {
         this.getFormData(hashMap);
 
 

@@ -59,7 +59,7 @@ export class DropLayerFactory
     extends Object {
 
 
-    private static readonly DROP_LAYER_FACTORY: DropLayerFactory = new DropLayerFactory();
+    static readonly DROP_LAYER_FACTORY: DropLayerFactory = new DropLayerFactory();
 
     public static getInstance(): DropLayerFactory{
 
@@ -71,7 +71,7 @@ export class DropLayerFactory
     }
 
 
-    private readonly list: BasicArrayList = new BasicArrayListD();
+    readonly list: BasicArrayList = new BasicArrayListD();
 
     private constructor(){
 
@@ -95,14 +95,14 @@ export class DropLayerFactory
     }
 
 
-    private readonly basicArrayListUtil: BasicArrayListUtil = BasicArrayListUtil.getInstance()!;
+    readonly basicArrayListUtil: BasicArrayListUtil = BasicArrayListUtil.getInstance()!;
 
     public getRandomInstance(): PickedUpLayerInterfaceFactoryInterface{
 
 
 
         //if statement needs to be on the same line and ternary does not work the same way.
-        return this.basicArrayListUtil!.getRandom(this.list) as PickedUpLayerInterfaceFactoryInterface;
+        return this.basicArrayListUtil!.getRandom(this.list) as unknown as PickedUpLayerInterfaceFactoryInterface;
 
     }
 

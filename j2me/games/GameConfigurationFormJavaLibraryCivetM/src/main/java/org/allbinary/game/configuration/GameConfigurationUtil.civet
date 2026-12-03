@@ -76,7 +76,7 @@ export class GameConfigurationUtil
     extends Object {
 
 
-    private static readonly instance: GameConfigurationUtil = new GameConfigurationUtil();
+    static readonly instance: GameConfigurationUtil = new GameConfigurationUtil();
 
     public static getInstance(): GameConfigurationUtil{
 
@@ -90,7 +90,7 @@ export class GameConfigurationUtil
 
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
 
-    private readonly commonStrings: CommonStrings = CommonStrings.getInstance()!;
+    readonly commonStrings: CommonStrings = CommonStrings.getInstance()!;
 
     //@Throws(Exception.constructor)
 
@@ -108,11 +108,11 @@ export class GameConfigurationUtil
     }
 
 
-    private readonly GAUGE_UPDATE: string = "Gauge Update: ";
+    readonly GAUGE_UPDATE: string = "Gauge Update: ";
 
-    private readonly FROM: string = " from: ";
+    readonly FROM: string = " from: ";
 
-    private readonly TO: string = " to: ";
+    readonly TO: string = " to: ";
 
     //@Throws(Exception.constructor)
 
@@ -216,7 +216,7 @@ export class GameConfigurationUtil
 
                 if(item instanceof GameConfigurationGauge) {
 
-                    let gauge: GameConfigurationGauge = item as GameConfigurationGauge;;
+                    let gauge: GameConfigurationGauge = item as unknown as GameConfigurationGauge;;
 
 
                     let name: string = item.getLabel()!;;
@@ -260,7 +260,7 @@ export class GameConfigurationUtil
     }
 
 
-    private COMPETITION_VALUE: number = 1;
+    COMPETITION_VALUE: number = 1;
 
     public updateCompetitionValue(){
         this.logUtil!.putF(this.commonStrings!.START, this, "updateCompetitionValue");

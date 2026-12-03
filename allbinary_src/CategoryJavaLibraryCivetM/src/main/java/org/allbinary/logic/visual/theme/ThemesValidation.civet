@@ -72,38 +72,38 @@ import { ThemesData } from './ThemesData.js';
 export class ThemesValidation extends Validation implements DomNodeInterface {
 
 
-    private themeVector: BasicArrayList;
+    themeVector: BasicArrayList;
 
     public constructor(...args: any[]) {
         super();if(args.length === 0) {
 
-            this.constructor$0();
+            this.constructor$ThemesValidation$0();
 
         }
         else if(args.length === 1 && args[0] instanceof Node) {
 
-            this.constructor$1(args[0]);
+            this.constructor$ThemesValidation$1(args[0]);
 
         }
         else if(args.length === 1) {
 
-            this.constructor$2(args[0]);
+            this.constructor$ThemesValidation$2(args[0]);
 
         }
 
     }
 
-    private constructor$0(): void {
+    private constructor$ThemesValidation$0(): void {
         this.themeVector= new BasicArrayListD();
 
 
     }
 
-    private constructor$1(node: Node): void {
+    private constructor$ThemesValidation$1(node: Node): void {
 
     }
 
-    private constructor$2(hashMap: HashMap<any, any>): void {
+    private constructor$ThemesValidation$2(hashMap: HashMap<any, any>): void {
 
     }
 
@@ -163,7 +163,7 @@ export class ThemesValidation extends Validation implements DomNodeInterface {
         for (
             let i: number = 0;i < size; i++) {
 
-            let themeDomNodeInterface: DomNodeInterface = this.themeVector!.get(i) as DomNodeInterface;;
+            let themeDomNodeInterface: DomNodeInterface = this.themeVector!.get(i) as unknown as DomNodeInterface;;
 
             node.appendChild(themeDomNodeInterface!.toXmlNode(document));
 

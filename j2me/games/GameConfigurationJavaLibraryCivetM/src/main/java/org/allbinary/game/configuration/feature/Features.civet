@@ -102,7 +102,7 @@ export class Features
     extends Object {
 
 
-    private static SINGLETON: any = NullUtil.getInstance()!.NULL_OBJECT;
+    static SINGLETON: any = NullUtil.getInstance()!.NULL_OBJECT;
 
     public static getInstance(): Features{
 
@@ -116,18 +116,18 @@ export class Features
 
 
         //if statement needs to be on the same line and ternary does not work the same way.
-        return Features.SINGLETON as Features;
+        return Features.SINGLETON as unknown as Features;
 
     }
 
 
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
 
-    private readonly commonStrings: CommonStrings = CommonStrings.getInstance()!;
+    readonly commonStrings: CommonStrings = CommonStrings.getInstance()!;
 
-    private readonly list: BasicArrayList;
+    readonly list: BasicArrayList;
 
-    private readonly defaultList: BasicArrayList;
+    readonly defaultList: BasicArrayList;
 
     private constructor(){
 

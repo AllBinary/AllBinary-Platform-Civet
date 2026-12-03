@@ -75,7 +75,7 @@ export class TimedFireAI extends BasicAI {
 
     readonly maxFireDelayTimeHelper: TimeDelayHelper = new TimeDelayHelper(0);
 
-    private readonly delay: number;
+    readonly delay: number;
 
     public constructor(delay: number, ownerLayerInterface: AllBinaryLayer, gameInput: GameInput){
         super(ownerLayerInterface, gameInput);
@@ -92,7 +92,7 @@ export class TimedFireAI extends BasicAI {
 
     public processAI(allBinaryLayerManager: AllBinaryLayerManager){
 
-        let timeFiredInterface: TimeFiredInterface = this.getOwnerLayerInterface() as TimeFiredInterface;;
+        let timeFiredInterface: TimeFiredInterface = this.getOwnerLayerInterface() as unknown as TimeFiredInterface;;
 
 
         if(this.maxFireDelayTimeHelper!.isTime(GameTickTimeDelayHelperFactory.getInstance()!.startTime) && timeFiredInterface!.getLastFireTime() + this.maxFireDelayTimeHelper!.delay < this.maxFireDelayTimeHelper!.getStartTime()) {

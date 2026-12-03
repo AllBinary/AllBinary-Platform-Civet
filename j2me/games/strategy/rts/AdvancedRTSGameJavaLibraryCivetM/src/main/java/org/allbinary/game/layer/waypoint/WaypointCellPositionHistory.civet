@@ -58,7 +58,7 @@ export class WaypointCellPositionHistory
     extends Object {
 
 
-    private static readonly SINGLETON: WaypointCellPositionHistory = new WaypointCellPositionHistory();
+    static readonly SINGLETON: WaypointCellPositionHistory = new WaypointCellPositionHistory();
 
     public static getInstance(): WaypointCellPositionHistory{
 
@@ -70,9 +70,9 @@ export class WaypointCellPositionHistory
     }
 
 
-    private positionList: BasicArrayList = new BasicArrayListD();
+    positionList: BasicArrayList = new BasicArrayListD();
 
-    private layerList: BasicArrayList = new BasicArrayListD();
+    layerList: BasicArrayList = new BasicArrayListD();
 
     public add(cellPosition: CellPosition, layerInterface: AllBinaryLayer){
         this.positionList!.add(cellPosition);
@@ -89,7 +89,7 @@ export class WaypointCellPositionHistory
 
         for (
             let index: number = list.size() - 1;index >= 0; index--) {
-            this.add(list.get(index) as CellPosition, layerInterface);
+            this.add(list.get(index) as unknown as CellPosition, layerInterface);
 
         }
 
@@ -160,7 +160,7 @@ export class WaypointCellPositionHistory
         for (
             let index: number = list.size() - 1;index >= 0; index--) {
 
-            if(this.isCellPositionWithDrop(list.get(index) as CellPosition)) {
+            if(this.isCellPositionWithDrop(list.get(index) as unknown as CellPosition)) {
 
 
 
@@ -191,7 +191,7 @@ export class WaypointCellPositionHistory
 
 
             //if statement needs to be on the same line and ternary does not work the same way.
-            return this.layerList!.get(index) as AllBinaryLayer;
+            return this.layerList!.get(index) as unknown as AllBinaryLayer;
 
 
         }

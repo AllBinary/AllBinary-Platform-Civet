@@ -99,15 +99,15 @@ export class UnitItemArrayFactory
     implements ItemArraySingletonFactoryInterface {
 
 
-    private static readonly ITEMS: ABCustomItem[] = CustomItemUtil.getInstance()!.CUSTOM_ITEM_ARRAY;
+    static readonly ITEMS: ABCustomItem[] = CustomItemUtil.getInstance()!.CUSTOM_ITEM_ARRAY;
 
-    private readonly commonSeps: CommonSeps = CommonSeps.getInstance()!;
+    readonly commonSeps: CommonSeps = CommonSeps.getInstance()!;
 
-    private basicColor: BasicColor = BasicColorFactory.getInstance()!.WHITE;
+    basicColor: BasicColor = BasicColorFactory.getInstance()!.WHITE;
 
-    private readonly resources: BasicGameResources[];
+    readonly resources: BasicGameResources[];
 
-    protected constructor(resources: BasicGameResources[]){
+    public constructor(resources: BasicGameResources[]){
 
         super();
         this.resources= resources;

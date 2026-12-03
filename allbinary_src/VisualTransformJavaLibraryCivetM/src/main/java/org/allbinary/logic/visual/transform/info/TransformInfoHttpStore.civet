@@ -86,10 +86,43 @@ import { TransformInfoHttpStoreInterface } from './TransformInfoHttpStoreInterfa
 export class TransformInfoHttpStore extends TransformInfoHttp implements TransformInfoHttpStoreInterface {
 
 
-    readonly logUtil: LogUtil = LogUtil.getInstance()!;
+    logUtil: LogUtil = LogUtil.getInstance()!;
 
-    public constructor(propertiesHashMap: HashMap<any, any>, pageContext: PageContext){
-        super(propertiesHashMap, pageContext, true);
+    public constructor(...args: any[]) {
+        super(...((function superArguments$(args: any[]): any[] {
+                        if(args.length === 2) {
+                            const propertiesHashMap = args[0];
+                            const pageContext = args[1];
+                            return Array.of<any>(propertiesHashMap, pageContext, true);
+                        }
+                        else if(args.length === 3 && args[0] instanceof HashMap && args[1] instanceof HashMap && args[2] instanceof PageContext) {
+                            const databaseHashMap = args[0];
+                            const propertiesHashMap = args[1];
+                            const pageContext = args[2];
+                            return Array.of<any>(databaseHashMap, propertiesHashMap, pageContext);
+                        }
+                        else if(args.length === 3) {
+                            const storeFrontInterface = args[0];
+                            const propertiesHashMap = args[1];
+                            const pageContext = args[2];
+                            return Array.of<any>(propertiesHashMap, pageContext);
+                        }
+
+                        return [];
+                })(args) as any[]));
+        if(args.length === 2) {
+            this.constructor$TransformInfoHttpStore$0(args[0], args[1]);
+        }
+        else if(args.length === 3 && args[0] instanceof HashMap && args[1] instanceof HashMap && args[2] instanceof PageContext) {
+            this.constructor$TransformInfoHttpStore$1(args[0], args[1], args[2]);
+        }
+        else if(args.length === 3) {
+            this.constructor$TransformInfoHttpStore$2(args[0], args[1], args[2]);
+        }
+
+    }
+
+    private constructor$TransformInfoHttpStore$0(propertiesHashMap: HashMap<any, any>, pageContext: PageContext): void {
 
 
         //For kotlin this is before the body of the constructor.
@@ -101,11 +134,10 @@ export class TransformInfoHttpStore extends TransformInfoHttp implements Transfo
 
         }
 
+
     }
 
-
-    public constructor(databaseHashMap: HashMap<any, any>, propertiesHashMap: HashMap<any, any>, pageContext: PageContext){
-        super(databaseHashMap, propertiesHashMap, pageContext);
+    private constructor$TransformInfoHttpStore$1(databaseHashMap: HashMap<any, any>, propertiesHashMap: HashMap<any, any>, pageContext: PageContext): void {
 
 
         //For kotlin this is before the body of the constructor.
@@ -130,11 +162,10 @@ export class TransformInfoHttpStore extends TransformInfoHttp implements Transfo
 
         this.setStoreName(databaseHashMap!.get(StoreFrontData.getInstance()!.NAME) as string);
 
+
     }
 
-
-    public constructor(storeFrontInterface: StoreFrontInterface, propertiesHashMap: HashMap<any, any>, pageContext: PageContext){
-        super(propertiesHashMap, pageContext);
+    private constructor$TransformInfoHttpStore$2(storeFrontInterface: StoreFrontInterface, propertiesHashMap: HashMap<any, any>, pageContext: PageContext): void {
 
 
         //For kotlin this is before the body of the constructor.
@@ -148,8 +179,8 @@ export class TransformInfoHttpStore extends TransformInfoHttp implements Transfo
 
         this.setStoreName(storeFrontInterface!.getName());
 
-    }
 
+    }
 
     //@Throws(Exception.constructor)
 

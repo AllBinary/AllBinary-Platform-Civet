@@ -128,17 +128,17 @@ export class StoreFileGenerator extends TransformInfoObjectConfigGenerator {
 
     readonly commonStrings: CommonStrings = CommonStrings.getInstance()!;
 
-    private readonly output: string;
+    readonly output: string;
 
-    private readonly fileAbPath: AbPath;
+    readonly fileAbPath: AbPath;
 
-    private readonly file: AbFile;
+    readonly file: AbFile;
 
     public constructor(transformInfoInterface: TransformInfoInterface){
 
         super();
 
-        let httpTransformInfoInterface: TransformInfoHttpInterface = transformInfoInterface as TransformInfoHttpInterface;;
+        let httpTransformInfoInterface: TransformInfoHttpInterface = transformInfoInterface as unknown as TransformInfoHttpInterface;;
 
 
         let weblisketSession: WeblisketSession = new WeblisketSession(httpTransformInfoInterface!.getPropertiesHashMap(), httpTransformInfoInterface!.getPageContext());;
@@ -164,7 +164,7 @@ export class StoreFileGenerator extends TransformInfoObjectConfigGenerator {
 
         if(stringValidationUtil!.isEmpty(fileName)) {
 
-            let transformInfoHttpStoreInterface: TransformInfoHttpStoreInterface = transformInfoInterface as TransformInfoHttpStoreInterface;;
+            let transformInfoHttpStoreInterface: TransformInfoHttpStoreInterface = transformInfoInterface as unknown as TransformInfoHttpStoreInterface;;
 
             fileName= transformInfoInterface!.getName()!.substring(transformInfoHttpStoreInterface!.getStoreName()!.length() + 1);
 

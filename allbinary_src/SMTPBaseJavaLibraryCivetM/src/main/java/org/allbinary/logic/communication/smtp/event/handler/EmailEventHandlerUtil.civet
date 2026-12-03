@@ -98,7 +98,7 @@ export class EmailEventHandlerUtil
     extends Object {
 
 
-    private static readonly instance: EmailEventHandlerUtil = new EmailEventHandlerUtil();
+    static readonly instance: EmailEventHandlerUtil = new EmailEventHandlerUtil();
 
     public static getInstance(): EmailEventHandlerUtil{
 
@@ -181,7 +181,7 @@ export class EmailEventHandlerUtil
         for (
             let index: number = 0;index < size; index++) {
 
-            let userInterface: UserInterface = userVector!.get(index) as UserInterface;;
+            let userInterface: UserInterface = userVector!.get(index) as unknown as UserInterface;;
 
 
             let vector: BasicArrayList = EmailEventHandlerUtil.getUserEmailEventListenerVector(abeClientInformation, userEmailEventNameData, userInterface)!;;

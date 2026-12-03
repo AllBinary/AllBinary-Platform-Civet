@@ -106,32 +106,32 @@ import { LogConfigTypes } from '../../../../../../../../../org/allbinary/logic/c
 export class TitleBodyValidation extends Validation implements DomNodeInterface {
 
 
-    readonly logUtil: LogUtil = LogUtil.getInstance()!;
+    logUtil: LogUtil = LogUtil.getInstance()!;
 
-    private body: string;
+    body: string;
 
-    private titleValidation: TitleNotRequiredValidation;
+    titleValidation: TitleNotRequiredValidation;
 
     public constructor(...args: any[]) {
         super();if(args.length === 0) {
 
-            this.constructor$0();
+            this.constructor$TitleBodyValidation$0();
 
         }
         else if(args.length === 1 && args[0] instanceof Document) {
 
-            this.constructor$1(args[0]);
+            this.constructor$TitleBodyValidation$1(args[0]);
 
         }
         else if(args.length === 1) {
 
-            this.constructor$2(args[0]);
+            this.constructor$TitleBodyValidation$2(args[0]);
 
         }
 
     }
 
-    private constructor$0(): void {
+    private constructor$TitleBodyValidation$0(): void {
 
         if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.VIEW)) {
             this.logUtil!.putF(this.commonStrings!.START, this, this.commonStrings!.CONSTRUCTOR);
@@ -149,7 +149,7 @@ export class TitleBodyValidation extends Validation implements DomNodeInterface 
 
     }
 
-    private constructor$1(document: Document): void {
+    private constructor$TitleBodyValidation$1(document: Document): void {
 
         if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.VIEW)) {
             this.logUtil!.putF(this.commonStrings!.CONSTRUCTOR, this, "Constructor(document)");
@@ -196,7 +196,7 @@ export class TitleBodyValidation extends Validation implements DomNodeInterface 
 
     }
 
-    private constructor$2(hashMap: HashMap<any, any>): void {
+    private constructor$TitleBodyValidation$2(hashMap: HashMap<any, any>): void {
 
         if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.VIEW)) {
             this.logUtil!.putF(this.commonStrings!.START, this, "Constructor(hashmap)");

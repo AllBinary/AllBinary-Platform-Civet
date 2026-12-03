@@ -71,7 +71,7 @@ export class RawKeyEventHandler
     extends Object {
 
 
-    private static readonly instance: RawKeyEventHandler = new RawKeyEventHandler();
+    static readonly instance: RawKeyEventHandler = new RawKeyEventHandler();
 
     public static getInstance(): RawKeyEventHandler{
 
@@ -83,9 +83,9 @@ export class RawKeyEventHandler
     }
 
 
-    private static readonly TOTAL_LISTENERS: string = "Total Listeners: ";
+    static readonly TOTAL_LISTENERS: string = "Total Listeners: ";
 
-    private static readonly LISTENER_LABEL: string = " Listener: ";
+    static readonly LISTENER_LABEL: string = " Listener: ";
 
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
 
@@ -118,7 +118,7 @@ export class RawKeyEventHandler
 
         for (
             let index: number = 0;index < size; index++) {
-            eventListenerInterface= vector.get(index) as RawKeyEventListener;
+            eventListenerInterface= vector.get(index) as unknown as RawKeyEventListener;
 
             this.addListener(eventListenerInterface);
 
@@ -174,7 +174,7 @@ export class RawKeyEventHandler
         while(index < this.eventListenerInterfaceList!.size()) {
 
             try {
-                eventListenerInterface= this.eventListenerInterfaceList!.get(index) as RawKeyEventListener;
+                eventListenerInterface= this.eventListenerInterfaceList!.get(index) as unknown as RawKeyEventListener;
 
                 this.process(keyCode, deviceId, repeated, eventListenerInterface);
 
@@ -235,7 +235,7 @@ export class RawKeyEventHandler
         while(index < this.eventListenerInterfaceList!.size()) {
 
             try {
-                eventListenerInterface= this.eventListenerInterfaceList!.get(index) as RawKeyEventListener;
+                eventListenerInterface= this.eventListenerInterfaceList!.get(index) as unknown as RawKeyEventListener;
 
                 stringBuffer!.append(RawKeyEventHandler.LISTENER_LABEL);
 

@@ -61,7 +61,7 @@ import { ImageArrayRotationAnimationCacheable } from './ImageArrayRotationAnimat
 export class ImageArrayRotationAnimationPool extends BasicArrayListResetablePool {
 
 
-    private static IMAGE_ROTATION_ANIMATION_POOL: PoolInterface = new ImageArrayRotationAnimationPool(new ImageArrayRotationAnimationCacheableInterfaceFactory());
+    static IMAGE_ROTATION_ANIMATION_POOL: PoolInterface = new ImageArrayRotationAnimationPool(new ImageArrayRotationAnimationCacheableInterfaceFactory());
 
     public static getInstance(): PoolInterface{
 
@@ -89,10 +89,10 @@ export class ImageArrayRotationAnimationPool extends BasicArrayListResetablePool
         let cacheableInterface: CacheableInterface = super.remove(key)!;;
 
 
-        let allBinaryImageRotationAnimationInfo: ImageArrayRotationAnimationInfo = key as ImageArrayRotationAnimationInfo;;
+        let allBinaryImageRotationAnimationInfo: ImageArrayRotationAnimationInfo = key as unknown as ImageArrayRotationAnimationInfo;;
 
 
-        let imageArrayRotationAnimationCacheable: ImageArrayRotationAnimationCacheable = (cacheableInterface as ImageArrayRotationAnimationCacheable);;
+        let imageArrayRotationAnimationCacheable: ImageArrayRotationAnimationCacheable = (cacheableInterface as unknown as ImageArrayRotationAnimationCacheable);;
 
         imageArrayRotationAnimationCacheable!.setImageArray(allBinaryImageRotationAnimationInfo!.getImageArray());
 

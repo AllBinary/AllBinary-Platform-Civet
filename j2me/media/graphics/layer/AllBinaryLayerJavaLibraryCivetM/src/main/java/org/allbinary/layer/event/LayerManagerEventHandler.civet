@@ -69,7 +69,7 @@ import { LayerManagerEventListenerInterface } from './LayerManagerEventListenerI
 export class LayerManagerEventHandler extends BasicEventHandler {
 
 
-    private static instance: LayerManagerEventHandler = new LayerManagerEventHandler();
+    static instance: LayerManagerEventHandler = new LayerManagerEventHandler();
 
     public static getInstance(): LayerManagerEventHandler{
 
@@ -81,7 +81,7 @@ export class LayerManagerEventHandler extends BasicEventHandler {
     }
 
 
-    private readonly list: BasicArrayList = new BasicArrayListD();
+    readonly list: BasicArrayList = new BasicArrayListD();
 
     private constructor(){
 
@@ -127,9 +127,9 @@ export class LayerManagerEventHandler extends BasicEventHandler {
             let index: number = this.list.size()!;--index >= 0; ) {
 
             try { 
-                let layerManagerEventListener: LayerManagerEventListener = this.list.objectArray[index]! as LayerManagerEventListener;;
+                let layerManagerEventListener: LayerManagerEventListener = this.list.objectArray[index]! as unknown as LayerManagerEventListener;;
 
-                layerManagerEventListener!.onCreateLayerManagerEvent(eventObject as LayerManagerEvent);
+                layerManagerEventListener!.onCreateLayerManagerEvent(eventObject as unknown as LayerManagerEvent);
 
             }
             catch (caught: any) {
@@ -165,9 +165,9 @@ export class LayerManagerEventHandler extends BasicEventHandler {
             let index: number = this.list.size()!;--index >= 0; ) {
 
             try { 
-                let layerManagerEventListener: LayerManagerEventListener = this.list.objectArray[index]! as LayerManagerEventListener;;
+                let layerManagerEventListener: LayerManagerEventListener = this.list.objectArray[index]! as unknown as LayerManagerEventListener;;
 
-                layerManagerEventListener!.onDeleteLayerManagerEvent(eventObject as LayerManagerEvent);
+                layerManagerEventListener!.onDeleteLayerManagerEvent(eventObject as unknown as LayerManagerEvent);
 
             }
             catch (caught: any) {
@@ -198,11 +198,11 @@ export class LayerManagerEventHandler extends BasicEventHandler {
         while(listenerIndex < eventListenerInterfaceList!.size()) {
 
             try {
-                eventListenerInterface= eventListenerInterfaceList!.objectArray[listenerIndex]! as EventListenerInterface;
+                eventListenerInterface= eventListenerInterfaceList!.objectArray[listenerIndex]! as unknown as EventListenerInterface;
 
-                layerManagerEventListenerInterface= (eventListenerInterface as LayerManagerEventListenerInterface);
+                layerManagerEventListenerInterface= (eventListenerInterface as unknown as LayerManagerEventListenerInterface);
 
-                layerManagerEventListenerInterface!.onDeleteLayerManagerEvent(eventObject as LayerManagerEvent);
+                layerManagerEventListenerInterface!.onDeleteLayerManagerEvent(eventObject as unknown as LayerManagerEvent);
 
             }
             catch (caught: any) {
@@ -226,9 +226,9 @@ export class LayerManagerEventHandler extends BasicEventHandler {
 
     process(eventObject: AllBinaryEventObject, eventListenerInterface: EventListenerInterface){
 
-        let layerManagerEventListenerInterface: LayerManagerEventListenerInterface = (eventListenerInterface as LayerManagerEventListenerInterface);;
+        let layerManagerEventListenerInterface: LayerManagerEventListenerInterface = (eventListenerInterface as unknown as LayerManagerEventListenerInterface);;
 
-        layerManagerEventListenerInterface!.onCreateLayerManagerEvent(eventObject as LayerManagerEvent);
+        layerManagerEventListenerInterface!.onCreateLayerManagerEvent(eventObject as unknown as LayerManagerEvent);
 
     }
 

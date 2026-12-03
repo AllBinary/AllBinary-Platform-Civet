@@ -96,11 +96,11 @@ export class GenericProfileActionScriptJPanel extends JPanel implements JTreeInt
 
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
 
-    private readonly commonStrings: CommonStrings = CommonStrings.getInstance()!;
+    readonly commonStrings: CommonStrings = CommonStrings.getInstance()!;
 
-    private defaultMutableTreeNode: DefaultMutableTreeNode = new DefaultMutableTreeNode("Root");
+    defaultMutableTreeNode: DefaultMutableTreeNode = new DefaultMutableTreeNode("Root");
 
-    private genericProfileActionScript: GenericProfileActionScript;
+    genericProfileActionScript: GenericProfileActionScript;
 
     public constructor(){
 
@@ -166,19 +166,19 @@ export class GenericProfileActionScriptJPanel extends JPanel implements JTreeInt
 
         this.actionScriptJTree!.setPreferredSize(new Dimension(500, 500));
 
-        this.actionScriptJTree!.addMouseListener(new class extends MouseAdapter {
+        this.actionScriptJTree!.addMouseListener(((outer$GenericProfileActionScriptJPanel: GenericProfileActionScriptJPanel) => new class extends MouseAdapter {
 
-                public mouseClicked(evt: MouseEvent){
-                    actionScriptJTreeMouseClicked(evt);
+                    public mouseClicked(evt: MouseEvent){
+                        outer$GenericProfileActionScriptJPanel.actionScriptJTreeMouseClicked(evt);
 
-                }
+                    }
 
-                public mouseReleased(evt: MouseEvent){
-                    actionScriptJTreeMouseReleased(evt);
+                    public mouseReleased(evt: MouseEvent){
+                        outer$GenericProfileActionScriptJPanel.actionScriptJTreeMouseReleased(evt);
 
-                }
+                    }
 
-            }());
+                }())(this));
 
         this.jScrollPane1!.setViewportView(this.actionScriptJTree);
 
@@ -204,14 +204,14 @@ export class GenericProfileActionScriptJPanel extends JPanel implements JTreeInt
                 let anyType: any = treePath!.getLastPathComponent()!;;
 
 
-                if(anyType instanceof CustomTreeNodeInterface) {
+                if(((value: any) => value != null && typeof value.getJPopupMenu === 'function')(anyType)) {
 
-                    let customTreeNodeInterface: CustomTreeNodeInterface = anyType as CustomTreeNodeInterface;;
+                    let customTreeNodeInterface: CustomTreeNodeInterface = anyType as unknown as CustomTreeNodeInterface;;
 
 
                     let jPopupMenu: JPopupMenu = customTreeNodeInterface!.getJPopupMenu()!;;
 
-                    jPopupMenu!.show(evt.getSource() as JComponent, evt.getX(), evt.getY());
+                    jPopupMenu!.show(evt.getSource() as unknown as JComponent, evt.getX(), evt.getY());
 
 
                 }
@@ -229,9 +229,9 @@ export class GenericProfileActionScriptJPanel extends JPanel implements JTreeInt
     }
 
 
-    private actionScriptJTree: JTree;
+    actionScriptJTree: JTree;
 
-    private jScrollPane1: JScrollPane;
+    jScrollPane1: JScrollPane;
 
 }
 

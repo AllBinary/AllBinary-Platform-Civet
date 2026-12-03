@@ -89,21 +89,21 @@ export class CountedLayerInterfaceFactoryPart
 
     public static readonly NULL_COUNTED_LAYER_INTERFACE_FACTORY: CountedLayerInterfaceFactoryPart = new CountedLayerInterfaceFactoryPart(0, CountedPickedUpLayerInterfaceFactory.NULL_COUNTED_PICKUP_LAYER_FACTORY);
 
-    private readonly updateMyFontProcessor: MyFontProcessor = new UpdateMyFontProcessor(this);
+    readonly updateMyFontProcessor: MyFontProcessor = new UpdateMyFontProcessor(this);
 
-    private myFontProcessor: MyFontProcessor = this.updateMyFontProcessor;
+    myFontProcessor: MyFontProcessor = this.updateMyFontProcessor;
 
-    private animationInterface: Animation = NullAnimationFactory.getFactoryInstance()!.getInstance(0)!;
+    animationInterface: Animation = NullAnimationFactory.getFactoryInstance()!.getInstance(0)!;
 
-    private total: number= 0;
+    total: number= 0;
 
-    private totalString: string[] = NullUtil.getInstance()!.NULL_CHAR_ARRAY;
+    totalString: string[] = NullUtil.getInstance()!.NULL_CHAR_ARRAY;
 
-    private xOffset: number= 0;
+    xOffset: number= 0;
 
-    private countedPickedUpLayerInterfaceFactory: CountedPickedUpLayerInterfaceFactory = CountedPickedUpLayerInterfaceFactory.NULL_COUNTED_PICKUP_LAYER_FACTORY;
+    countedPickedUpLayerInterfaceFactory: CountedPickedUpLayerInterfaceFactory = CountedPickedUpLayerInterfaceFactory.NULL_COUNTED_PICKUP_LAYER_FACTORY;
 
-    private readonly primitiveLongUtil: PrimitiveLongUtil;
+    readonly primitiveLongUtil: PrimitiveLongUtil;
 
     public constructor(total: number, countedPickedUpLayerInterfaceFactory: CountedPickedUpLayerInterfaceFactory){
 

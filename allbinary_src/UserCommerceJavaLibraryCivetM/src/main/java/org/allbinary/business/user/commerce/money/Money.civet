@@ -67,52 +67,52 @@ export class Money
     extends Object {
 
 
-    private units: Long;
+    units: Long;
 
-    private DEFAULT_CURRENCY: string = "USD";
+    DEFAULT_CURRENCY: string = "USD";
 
     public constructor(...args: any[]) {
         super();if(args.length === 1 && args[0] instanceof Money) {
 
-            this.constructor$0(args[0]);
+            this.constructor$Money$0(args[0]);
 
         }
         else if(args.length === 0) {
 
-            this.constructor$1();
+            this.constructor$Money$1();
 
         }
         else if(args.length === 1 && typeof args[0] === 'string') {
 
-            this.constructor$2(args[0]);
+            this.constructor$Money$2(args[0]);
 
         }
         else if(args.length === 1) {
 
-            this.constructor$3(args[0]);
+            this.constructor$Money$3(args[0]);
 
         }
 
     }
 
-    private constructor$0(money: Money): void {
+    private constructor$Money$0(money: Money): void {
         this.units= new Long(money.getUnits());
 
 
     }
 
-    private constructor$1(): void {
+    private constructor$Money$1(): void {
         this.units= new Long(0);
 
 
     }
 
-    private constructor$2(usDollarStr: string): void {
+    private constructor$Money$2(usDollarStr: string): void {
 
         if(usDollarStr != 
             null
             && StringValidationUtil.getInstance()!.isNumber(usDollarStr)) {
-            this.units= new Long(convertUsdToUnits(usDollarStr));
+            this.units= new Long(this.convertUsdToUnits(usDollarStr));
 
 
         }
@@ -120,7 +120,7 @@ export class Money
 
     }
 
-    private constructor$3(units: number): void {
+    private constructor$Money$3(units: number): void {
         this.units= new Long(units);
 
 
@@ -168,13 +168,13 @@ export class Money
 
 
     public add$overload2(usDollarStr: string){
-        this.units= new Long(this.units.longValue() + convertUsdToUnits(usDollarStr));
+        this.units= new Long(this.units.longValue() + this.convertUsdToUnits(usDollarStr));
 
     }
 
 
     public subtract(usDollarStr: string){
-        this.units= new Long(this.units.longValue() - convertUsdToUnits(usDollarStr));
+        this.units= new Long(this.units.longValue() - this.convertUsdToUnits(usDollarStr));
 
     }
 

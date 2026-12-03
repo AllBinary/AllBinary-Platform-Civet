@@ -88,19 +88,19 @@ import { TextChangeListener } from './TextChangeListener.js';
 export class TextAnimation extends IndexedAnimation implements UpdateMyFontInterface {
 
 
-    private readonly updateMyFontProcessor: MyFontProcessor = new UpdateMyFontProcessor(this);
+    readonly updateMyFontProcessor: MyFontProcessor = new UpdateMyFontProcessor(this);
 
     myFontProcessor: MyFontProcessor = this.updateMyFontProcessor;
 
     textArrayP: string[] = StringUtil.getInstance()!.ONE_EMPTY_STRING_ARRAY;
 
-    private anchor: number = Anchor.TOP_LEFT;
+    anchor: number = Anchor.TOP_LEFT;
 
-    private fontHeight: number = 0;
+    fontHeight: number = 0;
 
-    private offsetY: number = 0;
+    offsetY: number = 0;
 
-    private textChangeListener: TextChangeListener = TextChangeListener.getInstance()!;
+    textChangeListener: TextChangeListener = TextChangeListener.getInstance()!;
 
     public constructor(text: string, animationBehavior: AnimationBehavior){
         super(animationBehavior);

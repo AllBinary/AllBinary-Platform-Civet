@@ -75,10 +75,30 @@ import { LogConfigTypes } from '../org/allbinary/logic/communication/log/config/
 export class TransformTag extends TransformInfoTag {
 
 
-    readonly logUtil: LogUtil = LogUtil.getInstance()!;
+    logUtil: LogUtil = LogUtil.getInstance()!;
 
-    public constructor(){
-        super(new ViewHelperFactory());
+    public constructor(...args: any[]) {
+        super(...((function superArguments$(args: any[]): any[] {
+                        if(args.length === 0) {
+                            return Array.of<any>(new ViewHelperFactory());
+                        }
+                        else if(args.length === 1) {
+                            const tagHelperFactoryInterface = args[0];
+                            return Array.of<any>(tagHelperFactoryInterface);
+                        }
+
+                        return [];
+                })(args) as [any]));
+        if(args.length === 0) {
+            this.constructor$TransformTag$0();
+        }
+        else if(args.length === 1) {
+            this.constructor$TransformTag$1(args[0]);
+        }
+
+    }
+
+    private constructor$TransformTag$0(): void {
 
 
         //For kotlin this is before the body of the constructor.
@@ -90,11 +110,10 @@ export class TransformTag extends TransformInfoTag {
 
         }
 
+
     }
 
-
-    public constructor(tagHelperFactoryInterface: TagHelperFactoryInterface){
-        super(tagHelperFactoryInterface);
+    private constructor$TransformTag$1(tagHelperFactoryInterface: TagHelperFactoryInterface): void {
 
 
         //For kotlin this is before the body of the constructor.
@@ -106,8 +125,8 @@ export class TransformTag extends TransformInfoTag {
 
         }
 
-    }
 
+    }
 
     //@Throws(Exception.constructor)
 
@@ -154,7 +173,7 @@ export class TransformTag extends TransformInfoTag {
 
         try { 
             if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.JSPTAG)) {
-                this.logUtil!.putF("Creating with: \n" + this.getPropertiesHashMap()!.toString(), this, tagStrings!.DO_START_TAG);
+                this.logUtil!.putF("Creating with: \n" + this.getPropertiesHashMap()!.toString(), this, this.tagStrings!.DO_START_TAG);
 
 
             }
@@ -172,7 +191,7 @@ export class TransformTag extends TransformInfoTag {
 
                 stringBuffer!.append(this.getObjectFile());
 
-                this.logUtil!.putF(stringBuffer!.toString(), this, tagStrings!.DO_START_TAG);
+                this.logUtil!.putF(stringBuffer!.toString(), this, this.tagStrings!.DO_START_TAG);
 
 
             }
@@ -183,7 +202,7 @@ export class TransformTag extends TransformInfoTag {
 
 
             if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.JSPTAG)) {
-                this.logUtil!.putF("Tag End", this, tagStrings!.DO_START_TAG);
+                this.logUtil!.putF("Tag End", this, this.tagStrings!.DO_START_TAG);
 
 
             }

@@ -40,7 +40,7 @@ import { BasicGeographicMapExtractedPathCacheFactory } from './BasicGeographicMa
 export class BasicGeographicMapExtractedPathsCacheFactory extends BaseBasicArrayListCache {
 
 
-    private static readonly instance: BasicGeographicMapExtractedPathsCacheFactory = new BasicGeographicMapExtractedPathsCacheFactory();
+    static readonly instance: BasicGeographicMapExtractedPathsCacheFactory = new BasicGeographicMapExtractedPathsCacheFactory();
 
     public static getInstance(): BasicGeographicMapExtractedPathsCacheFactory{
 
@@ -52,9 +52,9 @@ export class BasicGeographicMapExtractedPathsCacheFactory extends BaseBasicArray
     }
 
 
-    private maxConcurrentPaths: number= 0;
+    maxConcurrentPaths: number= 0;
 
-    private maxPaths: number= 0;
+    maxPaths: number= 0;
 
     private constructor(){
 
@@ -92,7 +92,7 @@ export class BasicGeographicMapExtractedPathsCacheFactory extends BaseBasicArray
 
 
             //if statement needs to be on the same line and ternary does not work the same way.
-            return this.list.removeAt(0) as BasicArrayList;
+            return this.list.removeAt(0) as unknown as BasicArrayList;
 
 
         }
@@ -117,7 +117,7 @@ export class BasicGeographicMapExtractedPathsCacheFactory extends BaseBasicArray
 
         for (
             let index: number = list.size() - 1;index >= 0; index--) {
-            BasicGeographicMapExtractedPathCacheFactory.getInstance()!.release(list.get(index) as BasicArrayList);
+            BasicGeographicMapExtractedPathCacheFactory.getInstance()!.release(list.get(index) as unknown as BasicArrayList);
 
         }
 

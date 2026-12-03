@@ -117,35 +117,35 @@ import { NextUnremoveableProcessor } from './NextUnremoveableProcessor.js';
 export class PlayerGameNotificationHud extends GameNotificationHud implements UpdateMyFontInterface {
 
 
-    private readonly gameTickTimeDelayHelper: GameTickTimeDelayHelper = GameTickTimeDelayHelperFactory.getInstance()!;
+    readonly gameTickTimeDelayHelper: GameTickTimeDelayHelper = GameTickTimeDelayHelperFactory.getInstance()!;
 
-    private readonly EMPTY_STRING: string = StringUtil.getInstance()!.EMPTY_STRING;
+    readonly EMPTY_STRING: string = StringUtil.getInstance()!.EMPTY_STRING;
 
-    private readonly displayInfo: DisplayInfoSingleton = DisplayInfoSingleton.getInstance()!;
+    readonly displayInfo: DisplayInfoSingleton = DisplayInfoSingleton.getInstance()!;
 
-    private readonly timeDelayHelper: TimeDelayHelper = new TimeDelayHelper(0);
+    readonly timeDelayHelper: TimeDelayHelper = new TimeDelayHelper(0);
 
-    private readonly circularIndexUtil: CircularIndexUtil;
+    readonly circularIndexUtil: CircularIndexUtil;
 
-    private readonly gameNotification: GameNotification = new GameNotification();
+    readonly gameNotification: GameNotification = new GameNotification();
 
-    private readonly permanentGameNotification: GameNotification = new GameNotification();
+    readonly permanentGameNotification: GameNotification = new GameNotification();
 
-    private readonly setAndRemoveProcessor: Processor = new SetAndRemoveProcessor(this);
+    readonly setAndRemoveProcessor: Processor = new SetAndRemoveProcessor(this);
 
-    private readonly nextUnremoveableProcessor: Processor = new NextUnremoveableProcessor(this);
+    readonly nextUnremoveableProcessor: Processor = new NextUnremoveableProcessor(this);
 
-    private processor: Processor = Processor.getInstance()!;
+    processor: Processor = Processor.getInstance()!;
 
-    private readonly PERMANENT_GAME_NOTIFICATION: string = "Permanent Game Notification: ";
+    readonly PERMANENT_GAME_NOTIFICATION: string = "Permanent Game Notification: ";
 
-    private lastString: string = StringUtil.getInstance()!.EMPTY_STRING;
+    lastString: string = StringUtil.getInstance()!.EMPTY_STRING;
 
-    private string: string = this.EMPTY_STRING;
+    string: string = this.EMPTY_STRING;
 
-    private point: CustomGPoint = CustomGPoint.NULL_CUSTOM_POINT;
+    point: CustomGPoint = CustomGPoint.NULL_CUSTOM_POINT;
 
-    private width: number= 0;
+    width: number= 0;
 
     public constructor(location: number, direction: number, bufferZone: number, basicColor: BasicColor){
         super(location, direction, bufferZone, basicColor);
@@ -309,7 +309,7 @@ export class PlayerGameNotificationHud extends GameNotificationHud implements Up
         this.point.setY(this.getY());
 
 
-        let time: Integer = this.gameNotification!.timeList!.removeAt(0) as Integer;;
+        let time: Integer = this.gameNotification!.timeList!.removeAt(0) as unknown as Integer;;
 
 
         let iTime: number = time.intValue() * 1000;;
@@ -323,7 +323,7 @@ export class PlayerGameNotificationHud extends GameNotificationHud implements Up
 
         this.timeDelayHelper!.delay= iTime;
 
-        this.setBasicColorP(this.gameNotification!.colorList!.removeAt(0) as BasicColor);
+        this.setBasicColorP(this.gameNotification!.colorList!.removeAt(0) as unknown as BasicColor);
 
     }
 
@@ -354,11 +354,11 @@ export class PlayerGameNotificationHud extends GameNotificationHud implements Up
         this.point.setY(this.getY());
 
 
-        let time: Integer = this.permanentGameNotification!.timeList!.objectArray[index]! as Integer;;
+        let time: Integer = this.permanentGameNotification!.timeList!.objectArray[index]! as unknown as Integer;;
 
         this.timeDelayHelper!.delay= time.intValue() * 1000;
 
-        this.setBasicColorP(this.permanentGameNotification!.colorList!.objectArray[index]! as BasicColor);
+        this.setBasicColorP(this.permanentGameNotification!.colorList!.objectArray[index]! as unknown as BasicColor);
 
         this.circularIndexUtil!.next();
 

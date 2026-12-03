@@ -99,9 +99,9 @@ export class StoreThemeCategoryFactory
 
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
 
-    private readonly commonStrings: CommonStrings = CommonStrings.getInstance()!;
+    readonly commonStrings: CommonStrings = CommonStrings.getInstance()!;
 
-    private transformInfoInterface: TransformInfoInterface;
+    transformInfoInterface: TransformInfoInterface;
 
     public constructor(transformInfoInterface: TransformInfoInterface){
 
@@ -129,13 +129,13 @@ export class StoreThemeCategoryFactory
     public getRootInstance$overload1(): CategoryInterface{
 
         try { 
-            let categoryPropertiesFactoryInterface: CategoryPropertiesFactoryInterface = new RootStoreThemeCategoryPropertiesFactory(this.transformInfoInterface) as CategoryPropertiesFactoryInterface;;
+            let categoryPropertiesFactoryInterface: CategoryPropertiesFactoryInterface = new RootStoreThemeCategoryPropertiesFactory(this.transformInfoInterface) as unknown as CategoryPropertiesFactoryInterface;;
 
 
 
 
             //if statement needs to be on the same line and ternary does not work the same way.
-            return new StoreThemeCategory(this.transformInfoInterface, categoryPropertiesFactoryInterface, 0) as CategoryInterface;
+            return new StoreThemeCategory(this.transformInfoInterface, categoryPropertiesFactoryInterface, 0) as unknown as CategoryInterface;
 
         }
         catch (caught: any) {
@@ -168,13 +168,13 @@ export class StoreThemeCategoryFactory
             let level: number = CategoryUtil.getPathLevel(categoryAbPath)!;;
 
 
-            let categoryPropertiesFactoryInterface: CategoryPropertiesFactoryInterface = new RootStoreThemeCategoryPropertiesFactory(this.transformInfoInterface, categoryAbPath) as CategoryPropertiesFactoryInterface;;
+            let categoryPropertiesFactoryInterface: CategoryPropertiesFactoryInterface = new RootStoreThemeCategoryPropertiesFactory(this.transformInfoInterface, categoryAbPath) as unknown as CategoryPropertiesFactoryInterface;;
 
 
 
 
             //if statement needs to be on the same line and ternary does not work the same way.
-            return new StoreThemeCategory(this.transformInfoInterface, categoryPropertiesFactoryInterface, level) as CategoryInterface;
+            return new StoreThemeCategory(this.transformInfoInterface, categoryPropertiesFactoryInterface, level) as unknown as CategoryInterface;
 
         }
         catch (caught: any) {
@@ -204,7 +204,7 @@ export class StoreThemeCategoryFactory
     public getRootInstanceFromNode(node: Node): CategoryInterface{
 
         try { 
-            let categoryPropertiesFactoryInterface: CategoryPropertiesFactoryInterface = new RootStoreThemeCategoryPropertiesFactory(this.transformInfoInterface, node) as CategoryPropertiesFactoryInterface;;
+            let categoryPropertiesFactoryInterface: CategoryPropertiesFactoryInterface = new RootStoreThemeCategoryPropertiesFactory(this.transformInfoInterface, node) as unknown as CategoryPropertiesFactoryInterface;;
 
 
             let categoryPath: AbPath = new AbPath(CategoryUtil.getNameFromNode(node), StringUtil.getInstance()!.EMPTY_STRING);;
@@ -216,7 +216,7 @@ export class StoreThemeCategoryFactory
 
 
             //if statement needs to be on the same line and ternary does not work the same way.
-            return new StoreThemeCategory(this.transformInfoInterface, node, categoryPropertiesFactoryInterface, level) as CategoryInterface;
+            return new StoreThemeCategory(this.transformInfoInterface, node, categoryPropertiesFactoryInterface, level) as unknown as CategoryInterface;
 
         }
         catch (caught: any) {
@@ -262,13 +262,13 @@ export class StoreThemeCategoryFactory
     public getInstance$overload1(categoryPath: string, level: number): CategoryInterface{
 
         try { 
-            let categoryPropertiesFactoryInterface: CategoryPropertiesFactoryInterface = new CategoryPropertiesFactory(categoryPath) as CategoryPropertiesFactoryInterface;;
+            let categoryPropertiesFactoryInterface: CategoryPropertiesFactoryInterface = new CategoryPropertiesFactory(categoryPath) as unknown as CategoryPropertiesFactoryInterface;;
 
 
 
 
             //if statement needs to be on the same line and ternary does not work the same way.
-            return new StoreThemeCategory(this.transformInfoInterface, categoryPropertiesFactoryInterface, level) as CategoryInterface;
+            return new StoreThemeCategory(this.transformInfoInterface, categoryPropertiesFactoryInterface, level) as unknown as CategoryInterface;
 
         }
         catch (caught: any) {
@@ -298,13 +298,13 @@ export class StoreThemeCategoryFactory
     public getInstance$overload2(rootCategoryInterface: CategoryInterface, parentCategoryInterface: CategoryInterface, categoryPath: string): CategoryInterface{
 
         try { 
-            let categoryPropertiesFactoryInterface: CategoryPropertiesFactoryInterface = new CategoryPropertiesFactory(categoryPath) as CategoryPropertiesFactoryInterface;;
+            let categoryPropertiesFactoryInterface: CategoryPropertiesFactoryInterface = new CategoryPropertiesFactory(categoryPath) as unknown as CategoryPropertiesFactoryInterface;;
 
 
 
 
             //if statement needs to be on the same line and ternary does not work the same way.
-            return new StoreThemeCategory(this.transformInfoInterface, rootCategoryInterface, parentCategoryInterface, categoryPropertiesFactoryInterface) as CategoryInterface;
+            return new StoreThemeCategory(this.transformInfoInterface, rootCategoryInterface, parentCategoryInterface, categoryPropertiesFactoryInterface) as unknown as CategoryInterface;
 
         }
         catch (caught: any) {
@@ -334,13 +334,13 @@ export class StoreThemeCategoryFactory
     public getInstance$overload3(node: Node, level: number): CategoryInterface{
 
         try { 
-            let categoryPropertiesFactoryInterface: CategoryPropertiesFactoryInterface = new CategoryPropertiesFactory(node) as CategoryPropertiesFactoryInterface;;
+            let categoryPropertiesFactoryInterface: CategoryPropertiesFactoryInterface = new CategoryPropertiesFactory(node) as unknown as CategoryPropertiesFactoryInterface;;
 
 
 
 
             //if statement needs to be on the same line and ternary does not work the same way.
-            return new StoreThemeCategory(this.transformInfoInterface, categoryPropertiesFactoryInterface, level) as CategoryInterface;
+            return new StoreThemeCategory(this.transformInfoInterface, categoryPropertiesFactoryInterface, level) as unknown as CategoryInterface;
 
         }
         catch (caught: any) {
@@ -370,13 +370,13 @@ export class StoreThemeCategoryFactory
     public getInstance$overload4(rootCategoryInterface: CategoryInterface, parentCategoryInterface: CategoryInterface, node: Node): CategoryInterface{
 
         try { 
-            let categoryPropertiesFactoryInterface: CategoryPropertiesFactoryInterface = new CategoryPropertiesFactory(node) as CategoryPropertiesFactoryInterface;;
+            let categoryPropertiesFactoryInterface: CategoryPropertiesFactoryInterface = new CategoryPropertiesFactory(node) as unknown as CategoryPropertiesFactoryInterface;;
 
 
 
 
             //if statement needs to be on the same line and ternary does not work the same way.
-            return new StoreThemeCategory(this.transformInfoInterface, rootCategoryInterface, parentCategoryInterface, categoryPropertiesFactoryInterface) as CategoryInterface;
+            return new StoreThemeCategory(this.transformInfoInterface, rootCategoryInterface, parentCategoryInterface, categoryPropertiesFactoryInterface) as unknown as CategoryInterface;
 
         }
         catch (caught: any) {
@@ -406,13 +406,13 @@ export class StoreThemeCategoryFactory
     public getInstance$overload5(categoryPropertiesHashMap: HashMap<any, any>, level: number): CategoryInterface{
 
         try { 
-            let categoryPropertiesFactoryInterface: CategoryPropertiesFactoryInterface = new CategoryPropertiesFactory(categoryPropertiesHashMap) as CategoryPropertiesFactoryInterface;;
+            let categoryPropertiesFactoryInterface: CategoryPropertiesFactoryInterface = new CategoryPropertiesFactory(categoryPropertiesHashMap) as unknown as CategoryPropertiesFactoryInterface;;
 
 
 
 
             //if statement needs to be on the same line and ternary does not work the same way.
-            return new StoreThemeCategory(this.transformInfoInterface, categoryPropertiesFactoryInterface, level) as CategoryInterface;
+            return new StoreThemeCategory(this.transformInfoInterface, categoryPropertiesFactoryInterface, level) as unknown as CategoryInterface;
 
         }
         catch (caught: any) {
@@ -442,13 +442,13 @@ export class StoreThemeCategoryFactory
     public getInstance$overload6(rootCategoryInterface: CategoryInterface, parentCategoryInterface: CategoryInterface, categoryPropertiesHashMap: HashMap<any, any>): CategoryInterface{
 
         try { 
-            let categoryPropertiesFactoryInterface: CategoryPropertiesFactoryInterface = new CategoryPropertiesFactory(categoryPropertiesHashMap) as CategoryPropertiesFactoryInterface;;
+            let categoryPropertiesFactoryInterface: CategoryPropertiesFactoryInterface = new CategoryPropertiesFactory(categoryPropertiesHashMap) as unknown as CategoryPropertiesFactoryInterface;;
 
 
 
 
             //if statement needs to be on the same line and ternary does not work the same way.
-            return new StoreThemeCategory(this.transformInfoInterface, rootCategoryInterface, parentCategoryInterface, categoryPropertiesFactoryInterface) as CategoryInterface;
+            return new StoreThemeCategory(this.transformInfoInterface, rootCategoryInterface, parentCategoryInterface, categoryPropertiesFactoryInterface) as unknown as CategoryInterface;
 
         }
         catch (caught: any) {

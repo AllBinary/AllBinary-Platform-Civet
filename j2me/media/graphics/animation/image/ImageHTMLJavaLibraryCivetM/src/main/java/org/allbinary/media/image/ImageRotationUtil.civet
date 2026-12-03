@@ -67,7 +67,7 @@ export class ImageRotationUtil
     extends Object {
 
 
-    private static readonly instance: ImageRotationUtil = new ImageRotationUtil();
+    static readonly instance: ImageRotationUtil = new ImageRotationUtil();
 
     public static getInstance(): ImageRotationUtil{
 
@@ -100,27 +100,27 @@ export class ImageRotationUtil
 
             if(originalImage!.isMutable()) {
 
-                let originalHTMLImage: PlaynMutableImage = originalImage as PlaynMutableImage;;
+                let originalHTMLImage: PlaynMutableImage = originalImage as unknown as PlaynMutableImage;;
 
-                originalPlayNImage= originalHTMLImage!.getImage() as playn.core.Image;
+                originalPlayNImage= originalHTMLImage!.getImage() as unknown as playn.core.Image;
 
 
             }
 
             else {
 
-                let originalHTMLImage: PlaynImmutableImage = originalImage as PlaynImmutableImage;;
+                let originalHTMLImage: PlaynImmutableImage = originalImage as unknown as PlaynImmutableImage;;
 
-                originalPlayNImage= originalHTMLImage!.getImage() as playn.core.Image;
+                originalPlayNImage= originalHTMLImage!.getImage() as unknown as playn.core.Image;
 
 
             }
 
 
-            let htmlImage: PlaynMutableImage = image as PlaynMutableImage;;
+            let htmlImage: PlaynMutableImage = image as unknown as PlaynMutableImage;;
 
 
-            let canvasImage: CanvasImage = htmlImage!.getImage() as CanvasImage;;
+            let canvasImage: CanvasImage = htmlImage!.getImage() as unknown as CanvasImage;;
 
 
             let canvasSurface: CanvasSurface = htmlImage!.getCanvasSurface(canvasImage)!;;

@@ -75,36 +75,36 @@ import { OrderItemInterface } from './OrderItemInterface.js';
 export class Item extends BasicItem implements OrderItemInterface {
 
 
-    private group: string;
+    group: string;
 
-    private tax: string;
+    tax: string;
 
-    private shippingType: string;
+    shippingType: string;
 
-    private shippingCost: string;
+    shippingCost: string;
 
-    private shippedDate: string;
+    shippedDate: string;
 
-    private shippingAddress: StreetAddress;
+    shippingAddress: StreetAddress;
 
-    private special: string;
+    special: string;
 
     public constructor(...args: any[]) {
         if(args.length === 1) {
             const itemHashMap = args[0];
             super(itemHashMap);
-            this.constructor$0(itemHashMap);
+            this.constructor$Item$0(itemHashMap);
 
         }
         else if(args.length === 0) {
             super();
-            this.constructor$1();
+            this.constructor$Item$1();
 
         }
 
     }
 
-    private constructor$0(itemHashMap: HashMap<any, any>): void {
+    private constructor$Item$0(itemHashMap: HashMap<any, any>): void {
 
 
         //For kotlin this is before the body of the constructor.
@@ -114,7 +114,7 @@ export class Item extends BasicItem implements OrderItemInterface {
 
     }
 
-    private constructor$1(): void {
+    private constructor$Item$1(): void {
 
         let EMPTY: string = StringUtil.getInstance()!.EMPTY_STRING;;
 

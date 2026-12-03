@@ -73,10 +73,32 @@ import { TransformHttpRequestDocument } from './TransformHttpRequestDocument.js'
 export class TransformStoreDocument extends TransformHttpRequestDocument {
 
 
-    readonly logUtil: LogUtil = LogUtil.getInstance()!;
+    logUtil: LogUtil = LogUtil.getInstance()!;
 
-    public constructor(pageContext: PageContext, weblisketSession: WeblisketSession){
-        super(pageContext, weblisketSession);
+    public constructor(...args: any[]) {
+        super(...((function superArguments$(args: any[]): any[] {
+                        if(args.length === 2) {
+                            const pageContext = args[0];
+                            const weblisketSession = args[1];
+                            return Array.of<any>(pageContext, weblisketSession);
+                        }
+                        else if(args.length === 1) {
+                            const searchRequest = args[0];
+                            return Array.of<any>(searchRequest);
+                        }
+
+                        return [];
+                })(args) as any[]));
+        if(args.length === 2) {
+            this.constructor$TransformStoreDocument$0(args[0], args[1]);
+        }
+        else if(args.length === 1) {
+            this.constructor$TransformStoreDocument$1(args[0]);
+        }
+
+    }
+
+    private constructor$TransformStoreDocument$0(pageContext: PageContext, weblisketSession: WeblisketSession): void {
 
 
         //For kotlin this is before the body of the constructor.
@@ -94,7 +116,7 @@ export class TransformStoreDocument extends TransformHttpRequestDocument {
 
             this.getBaseNode()!.appendChild(StoreFrontViewFactory.getInstance(storeName)!.toXmlNode(this.getDoc()));
 
-            this.getBaseNode()!.appendChild(new RequestParams(pageContext!.getRequest() as HttpServletRequest).toXmlNode(this.getDoc()));
+            this.getBaseNode()!.appendChild(new RequestParams(pageContext!.getRequest() as unknown as HttpServletRequest).toXmlNode(this.getDoc()));
 
         }
         catch (caught: any) {
@@ -117,11 +139,10 @@ export class TransformStoreDocument extends TransformHttpRequestDocument {
             }
         }
 
+
     }
 
-
-    public constructor(searchRequest: SearchRequest){
-        super(searchRequest);
+    private constructor$TransformStoreDocument$1(searchRequest: SearchRequest): void {
 
 
         //For kotlin this is before the body of the constructor.
@@ -153,8 +174,8 @@ export class TransformStoreDocument extends TransformHttpRequestDocument {
             }
         }
 
-    }
 
+    }
 
 }
 

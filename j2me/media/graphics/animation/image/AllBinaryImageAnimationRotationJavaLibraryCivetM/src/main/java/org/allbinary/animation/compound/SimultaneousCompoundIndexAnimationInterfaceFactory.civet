@@ -68,9 +68,9 @@ export class SimultaneousCompoundIndexAnimationInterfaceFactory
     implements AnimationInterfaceFactoryInterface {
 
 
-    private readonly basicAnimationInterfaceFactoryInterfaceArray: AnimationInterfaceFactoryInterface[];
+    readonly basicAnimationInterfaceFactoryInterfaceArray: AnimationInterfaceFactoryInterface[];
 
-    private readonly animationBehaviorFactory: AnimationBehaviorFactory;
+    readonly animationBehaviorFactory: AnimationBehaviorFactory;
 
     public constructor(basicAnimationInterfaceFactoryInterfaceArray: AnimationInterfaceFactoryInterface[], animationBehaviorFactory: AnimationBehaviorFactory){
 
@@ -97,7 +97,7 @@ export class SimultaneousCompoundIndexAnimationInterfaceFactory
 
         for (
             let index: number = 0;index < size; index++) {
-            animationInterfaceArray[index]= this.basicAnimationInterfaceFactoryInterfaceArray[index]!.getInstance(instanceId) as IndexedAnimation;
+            animationInterfaceArray[index]= this.basicAnimationInterfaceFactoryInterfaceArray[index]!.getInstance(instanceId) as unknown as IndexedAnimation;
 
         }
 

@@ -92,9 +92,9 @@ export class TouchButton extends Paintable {
 
     readonly commonStrings: CommonStrings = CommonStrings.getInstance()!;
 
-    private readonly touchButtonInput: TouchButtonInput;
+    readonly touchButtonInput: TouchButtonInput;
 
-    private readonly animationInterface: Animation;
+    readonly animationInterface: Animation;
 
     readonly rawRectangle: Rectangle;
 
@@ -115,7 +115,7 @@ export class TouchButton extends Paintable {
         super();
         this.touchButtonInput= touchButtonInput;
 
-        this.animationInterface= animationInterface as Animation;
+        this.animationInterface= animationInterface as unknown as Animation;
 
         this.rawRectangle= rawRectangle;
 

@@ -156,7 +156,7 @@ export class InventorySearchUtil
     extends Object {
 
 
-    private static readonly instance: InventorySearchUtil = new InventorySearchUtil();
+    static readonly instance: InventorySearchUtil = new InventorySearchUtil();
 
     public static getInstance(): InventorySearchUtil{
 
@@ -170,9 +170,9 @@ export class InventorySearchUtil
 
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
 
-    private readonly commonStrings: CommonStrings = CommonStrings.getInstance()!;
+    readonly commonStrings: CommonStrings = CommonStrings.getInstance()!;
 
-    private readonly commonPhoneStrings: CommonPhoneStrings = CommonPhoneStrings.getInstance()!;
+    readonly commonPhoneStrings: CommonPhoneStrings = CommonPhoneStrings.getInstance()!;
 
     readonly basicItemData: BasicItemData = BasicItemData.getInstance()!;
 
@@ -525,7 +525,7 @@ export class InventorySearchUtil
 
                         let success: string = XmlDocumentHelper.toString(tempDocument)!;;
 
-                        productListingPages[index]= new StoreTransformer(abeClientInformation, new TransformInfoHttpSearch(searchRequest) as TransformInfoInterface).translate(success);
+                        productListingPages[index]= new StoreTransformer(abeClientInformation, new TransformInfoHttpSearch(searchRequest) as unknown as TransformInfoInterface).translate(success);
 
 
                     }

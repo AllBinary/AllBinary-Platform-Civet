@@ -76,7 +76,7 @@ import { TimeDelayHelper } from '../../../../../../../../org/allbinary/time/Time
 export class HealthHudWidget extends BasicHud implements PaintableInterface, HealthListenerInterface {
 
 
-    private healthScale: number;
+    healthScale: number;
 
     animationInterface: Animation;
 
@@ -84,9 +84,9 @@ export class HealthHudWidget extends BasicHud implements PaintableInterface, Hea
 
     max: number= 0;
 
-    private xArray: number[];
+    xArray: number[];
 
-    private readonly gameTickTimeDelayHelper: GameTickTimeDelayHelper = GameTickTimeDelayHelperFactory.getInstance()!;
+    readonly gameTickTimeDelayHelper: GameTickTimeDelayHelper = GameTickTimeDelayHelperFactory.getInstance()!;
 
     public constructor(animationInterface: Animation, healthInterface: Health, location: number, direction: number){
         super(location, direction, 2, BasicColorFactory.getInstance()!.WHITE);
@@ -144,13 +144,13 @@ export class HealthHudWidget extends BasicHud implements PaintableInterface, Hea
     }
 
 
-    private timeDelayHelper: TimeDelayHelper = NoTimeDelayHelper.SINGLETON;
+    timeDelayHelper: TimeDelayHelper = NoTimeDelayHelper.SINGLETON;
 
-    private readonly slowBeatTimeDelayHelper: TimeDelayHelper = new TimeDelayHelper(1280);
+    readonly slowBeatTimeDelayHelper: TimeDelayHelper = new TimeDelayHelper(1280);
 
-    private readonly mediumBeatTimeDelayHelper: TimeDelayHelper = new TimeDelayHelper(640);
+    readonly mediumBeatTimeDelayHelper: TimeDelayHelper = new TimeDelayHelper(640);
 
-    private readonly fastBeatTimeDelayHelper: TimeDelayHelper = new TimeDelayHelper(320);
+    readonly fastBeatTimeDelayHelper: TimeDelayHelper = new TimeDelayHelper(320);
 
     public onHealthChange(){
         this.max= (this.healthInterface!.getHealth() / this.healthScale);

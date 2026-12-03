@@ -45,7 +45,7 @@ export class PlacedLayerFactory
     extends Object {
 
 
-    private static readonly instance: PlacedLayerFactory = new PlacedLayerFactory();
+    static readonly instance: PlacedLayerFactory = new PlacedLayerFactory();
 
     public static getInstance(): PlacedLayerFactory{
 
@@ -57,7 +57,7 @@ export class PlacedLayerFactory
     }
 
 
-    private readonly list: BasicArrayList = new BasicArrayListD();
+    readonly list: BasicArrayList = new BasicArrayListD();
 
     private constructor(){
 
@@ -81,14 +81,14 @@ export class PlacedLayerFactory
     }
 
 
-    private readonly basicArrayListUtil: BasicArrayListUtil = BasicArrayListUtil.getInstance()!;
+    readonly basicArrayListUtil: BasicArrayListUtil = BasicArrayListUtil.getInstance()!;
 
     public getRandomInstance(): AllBinaryLayerFactoryInterface{
 
 
 
         //if statement needs to be on the same line and ternary does not work the same way.
-        return this.basicArrayListUtil!.getRandom(this.list) as AllBinaryLayerFactoryInterface;
+        return this.basicArrayListUtil!.getRandom(this.list) as unknown as AllBinaryLayerFactoryInterface;
 
     }
 

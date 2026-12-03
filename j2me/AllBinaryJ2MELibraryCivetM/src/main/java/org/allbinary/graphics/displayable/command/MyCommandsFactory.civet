@@ -51,7 +51,7 @@ export class MyCommandsFactory
     extends Object {
 
 
-    private static readonly instance: MyCommandsFactory = new MyCommandsFactory();
+    static readonly instance: MyCommandsFactory = new MyCommandsFactory();
 
     public static getInstance(): MyCommandsFactory{
 
@@ -73,7 +73,7 @@ export class MyCommandsFactory
 
     public readonly RESUME_COMMAND: Command = new Command("Resume", StringUtil.getInstance()!.EMPTY_STRING, Command.SCREEN, 0);
 
-    protected constructor(){
+    public constructor(){
 
         super();
     }

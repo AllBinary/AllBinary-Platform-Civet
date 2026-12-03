@@ -67,21 +67,21 @@ import { Paintable } from './Paintable.js';
 export class SimpleTextPaintable extends Paintable implements UpdateMyFontInterface {
 
 
-    private readonly displayInfoSingleton: DisplayInfoSingleton = DisplayInfoSingleton.getInstance()!;
+    readonly displayInfoSingleton: DisplayInfoSingleton = DisplayInfoSingleton.getInstance()!;
 
-    private readonly updateMyFontProcessor: MyFontProcessor = new UpdateMyFontProcessor(this);
+    readonly updateMyFontProcessor: MyFontProcessor = new UpdateMyFontProcessor(this);
 
-    private myFontProcessor: MyFontProcessor = this.updateMyFontProcessor;
+    myFontProcessor: MyFontProcessor = this.updateMyFontProcessor;
 
-    private text: string;
+    text: string;
 
-    private basicColor: BasicColor;
+    basicColor: BasicColor;
 
-    private topScoresWidth: number = 0;
+    topScoresWidth: number = 0;
 
-    private fontHeight: number = 0;
+    fontHeight: number = 0;
 
-    private anchor: number = Anchor.TOP_LEFT;
+    anchor: number = Anchor.TOP_LEFT;
 
     public constructor(text: string, basicColor: BasicColor){
 

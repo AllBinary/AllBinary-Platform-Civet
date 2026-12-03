@@ -77,11 +77,11 @@ export class BasicGeographicMapCellPositionFactory
 
     readonly geographicMapCellPositionFactoryInterface: GeographicMapCellPositionFactoryInterface;
 
-    private readonly columns: number;
+    readonly columns: number;
 
-    private readonly rows: number;
+    readonly rows: number;
 
-    private readonly tiledLayer: AllBinaryTiledLayer;
+    readonly tiledLayer: AllBinaryTiledLayer;
 
     public constructor(geographicMapInterface: BasicGeographicMap){
 
@@ -236,7 +236,7 @@ export class BasicGeographicMapCellPositionFactory
         ) {
             cellPositionCanBeNull= this.geographicMapCellPositionFactoryInterface!.getInstance(this.geographicMapInterface, i_column, i_row, this.columns, this.rows, width, height);
 
-            this.geographicMapCellPositionArray[i_row]![i_column]= cellPositionCanBeNull as GeographicMapCellPosition;
+            this.geographicMapCellPositionArray[i_row]![i_column]= cellPositionCanBeNull as unknown as GeographicMapCellPosition;
 
 
         }
@@ -245,7 +245,7 @@ export class BasicGeographicMapCellPositionFactory
 
 
         //if statement needs to be on the same line and ternary does not work the same way.
-        return cellPositionCanBeNull as GeographicMapCellPosition;
+        return cellPositionCanBeNull as unknown as GeographicMapCellPosition;
 
     }
 

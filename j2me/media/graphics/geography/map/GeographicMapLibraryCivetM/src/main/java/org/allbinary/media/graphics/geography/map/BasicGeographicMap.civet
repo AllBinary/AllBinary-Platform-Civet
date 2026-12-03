@@ -82,13 +82,13 @@ export class BasicGeographicMap extends SimpleGeographicMap implements Geographi
 
     public static readonly NULL_BASIC_GEOGRAPHIC_MAP_ARRAY: BasicGeographicMap[] = [];
 
-    private readonly mathUtil: MathUtil = MathUtil.getInstance()!;
+    readonly mathUtil: MathUtil = MathUtil.getInstance()!;
 
-    private readonly geographicMapCellPositionFactory: BasicGeographicMapCellPositionFactory;
+    readonly geographicMapCellPositionFactory: BasicGeographicMapCellPositionFactory;
 
-    private readonly geographicMapCellPositionFactoryInterface: GeographicMapCellPositionFactoryInterface;
+    readonly geographicMapCellPositionFactoryInterface: GeographicMapCellPositionFactoryInterface;
 
-    private readonly geographicMapCellTypeFactory: GeographicMapCellTypeFactory;
+    readonly geographicMapCellTypeFactory: GeographicMapCellTypeFactory;
 
     public constructor(id: Integer, name: string, cellTypeIdToGeographicMapCellType: number[], tiledLayer: AllBinaryTiledLayer, foregroundBasicColor: BasicColor, backgroundBasicColor: BasicColor, geographicMapCellPositionFactoryInterface: GeographicMapCellPositionFactoryInterface, geographicMapCellPositionBaseFactory: GeographicMapCellPositionBaseFactory, geographicMapCellTypeFactory: GeographicMapCellTypeFactory){
         super(id, name, cellTypeIdToGeographicMapCellType, tiledLayer, foregroundBasicColor, backgroundBasicColor);

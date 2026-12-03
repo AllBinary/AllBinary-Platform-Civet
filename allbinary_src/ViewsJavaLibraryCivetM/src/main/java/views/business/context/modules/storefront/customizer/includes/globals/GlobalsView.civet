@@ -87,7 +87,7 @@ export class GlobalsView extends HttpStoreComponentView implements DomNodeInterf
 
 
     public addDomNodeInterfaces(){
-        this.addDomNodeInterface(this.globalsValidation as DomNodeInterface);
+        this.addDomNodeInterface(this.globalsValidation as unknown as DomNodeInterface);
 
     }
 
@@ -146,7 +146,7 @@ export class GlobalsView extends HttpStoreComponentView implements DomNodeInterf
 
 
                 if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.VIEWERROR)) {
-                    this.logUtil!.put(commonStrings!.EXCEPTION, this, "view()", e);
+                    this.logUtil!.put(this.commonStrings!.EXCEPTION, this, "view()", e);
 
 
                 }

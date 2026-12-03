@@ -59,7 +59,7 @@ export class DisposalUtil
     extends Object {
 
 
-    private static readonly instance: DisposalUtil = new DisposalUtil();
+    static readonly instance: DisposalUtil = new DisposalUtil();
 
     public static getInstance(): DisposalUtil{
 
@@ -71,7 +71,7 @@ export class DisposalUtil
     }
 
 
-    private readonly commonStrings: CommonStrings = CommonStrings.getInstance()!;
+    readonly commonStrings: CommonStrings = CommonStrings.getInstance()!;
 
     public disposeImage(image: Image){
 
@@ -90,9 +90,9 @@ export class DisposalUtil
 
         if(image.isMutable()) {
 
-            let mutableImage: SwtMutableImage = image as SwtMutableImage;;
+            let mutableImage: SwtMutableImage = image as unknown as SwtMutableImage;;
 
-            this.disposeResource(mutableImage!.getImage() as Resource);
+            this.disposeResource(mutableImage!.getImage() as unknown as Resource);
 
 
         }

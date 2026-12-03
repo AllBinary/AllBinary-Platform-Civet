@@ -96,7 +96,7 @@ export class QuoteRequestEntity extends AbSqlBean implements QuoteRequestEntityI
 
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
 
-    private readonly tableName: string = "quoterequest";
+    readonly tableName: string = "quoterequest";
 
     public constructor(){
         super(new UserDbInitInfo());
@@ -116,7 +116,7 @@ export class QuoteRequestEntity extends AbSqlBean implements QuoteRequestEntityI
 
 
             if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLLOGGING)) {
-                this.logUtil!.putF(this.commonStrings!.SUCCESS, this, INSERT);
+                this.logUtil!.putF(this.commonStrings!.SUCCESS, this, this.INSERT);
 
 
             }
@@ -128,7 +128,7 @@ export class QuoteRequestEntity extends AbSqlBean implements QuoteRequestEntityI
 
 
                 if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLLOGGING)) {
-                    this.logUtil!.put(this.commonStrings!.FAILURE, this, INSERT, e);
+                    this.logUtil!.put(this.commonStrings!.FAILURE, this, this.INSERT, e);
 
 
                 }

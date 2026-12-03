@@ -117,12 +117,12 @@ export class CollidableUnitBehavior extends CollidableRTSBehavior {
 
 
                     try { 
-                        let ownerLayer: CollidableCompositeLayer = anyType as CollidableCompositeLayer;;
+                        let ownerLayer: CollidableCompositeLayer = anyType as unknown as CollidableCompositeLayer;;
 
 
                         if(this.getList()!.size() > 0) {
 
-                            let allbinaryLayer: CollidableCompositeLayer = this.getList()!.get(0) as CollidableCompositeLayer;;
+                            let allbinaryLayer: CollidableCompositeLayer = this.getList()!.get(0) as unknown as CollidableCompositeLayer;;
 
 
                             let clear: boolean = outer$CollidableUnitBehavior.steer(ownerLayer, allbinaryLayer)!;;
@@ -179,7 +179,7 @@ export class CollidableUnitBehavior extends CollidableRTSBehavior {
 
 
             }; })();
-    private readonly layerPartialCellPositionsUtil: LayerPartialCellPositionsUtil = LayerPartialCellPositionsUtil.getInstance()!;
+    readonly layerPartialCellPositionsUtil: LayerPartialCellPositionsUtil = LayerPartialCellPositionsUtil.getInstance()!;
 
     public constructor(collidable: boolean){
         super(collidable);
@@ -196,11 +196,11 @@ export class CollidableUnitBehavior extends CollidableRTSBehavior {
         this.chase(ownerLayer, collidableInterfaceCompositeInterface);
 
 
-        let rtsLayer: AdvancedRTSGameLayer = collidableInterfaceCompositeInterface as AdvancedRTSGameLayer;;
+        let rtsLayer: AdvancedRTSGameLayer = collidableInterfaceCompositeInterface as unknown as AdvancedRTSGameLayer;;
 
 
         if(rtsLayer!.getType() == UnitLayer.getStaticType()) {
-            this.collideUnit(ownerLayer, rtsLayer as UnitLayer);
+            this.collideUnit(ownerLayer, rtsLayer as unknown as UnitLayer);
 
 
         }
@@ -208,16 +208,16 @@ export class CollidableUnitBehavior extends CollidableRTSBehavior {
     }
 
 
-    private readonly simpleSteeringVisitor = new this.SimpleSteeringVisitor();
+    readonly simpleSteeringVisitor = new this.SimpleSteeringVisitor();
 
     //@Throws(Exception.constructor)
 
     steer(ownerLayer: CollidableCompositeLayer, collidableInterfaceCompositeInterface: CollidableCompositeLayer): boolean{
 
-        let ownerUnitLayer: UnitLayer = ownerLayer as UnitLayer;;
+        let ownerUnitLayer: UnitLayer = ownerLayer as unknown as UnitLayer;;
 
 
-        let unitLayer: UnitLayer = collidableInterfaceCompositeInterface as UnitLayer;;
+        let unitLayer: UnitLayer = collidableInterfaceCompositeInterface as unknown as UnitLayer;;
 
 
         let angleInfo2: AngleInfo = unitLayer!.getRotationAnimationInterface()!.getAngleInfoP()!;;
@@ -263,7 +263,7 @@ export class CollidableUnitBehavior extends CollidableRTSBehavior {
 
     chase(ownerLayer: CollidableCompositeLayer, collidableInterfaceCompositeInterface: CollidableCompositeLayer){
 
-        let rtsLayer: AdvancedRTSGameLayer = collidableInterfaceCompositeInterface as AdvancedRTSGameLayer;;
+        let rtsLayer: AdvancedRTSGameLayer = collidableInterfaceCompositeInterface as unknown as AdvancedRTSGameLayer;;
 
 
         if(rtsLayer!.getType() == UnitLayer.getStaticType()) {
@@ -275,7 +275,7 @@ export class CollidableUnitBehavior extends CollidableRTSBehavior {
             }
 
 
-            let ownerUnitLayer: UnitLayer = ownerLayer as UnitLayer;;
+            let ownerUnitLayer: UnitLayer = ownerLayer as unknown as UnitLayer;;
 
 
             let list: BasicArrayList = ownerUnitLayer!.getUnitWaypointBehavior()!.getSteeringVisitorList()!;;
@@ -297,13 +297,13 @@ export class CollidableUnitBehavior extends CollidableRTSBehavior {
 
     collideUnit(ownerLayer: CollidableCompositeLayer, unitLayer: UnitLayer){
 
-        let ownerUnitLayer: UnitLayer = ownerLayer as UnitLayer;;
+        let ownerUnitLayer: UnitLayer = ownerLayer as unknown as UnitLayer;;
 
 
         let partialPositionList: BasicArrayList = UnitLayer.getPartialpositionlist()!;;
 
 
-        let geographicMapCompositeInterface: GeographicMapCompositeInterface = ownerUnitLayer!.allBinaryGameLayerManagerP as GeographicMapCompositeInterface;;
+        let geographicMapCompositeInterface: GeographicMapCompositeInterface = ownerUnitLayer!.allBinaryGameLayerManagerP as unknown as GeographicMapCompositeInterface;;
 
 
         let geographicMapInterface: BasicGeographicMap = geographicMapCompositeInterface!.getGeographicMapInterface()[0]!;;

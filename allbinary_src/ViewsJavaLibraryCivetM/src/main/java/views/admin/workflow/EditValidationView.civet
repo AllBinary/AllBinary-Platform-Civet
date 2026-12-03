@@ -82,7 +82,7 @@ export class EditValidationView extends WorkFlowView implements ValidationCompon
 
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
 
-    private workFlowName: string;
+    workFlowName: string;
 
     public constructor(transformInfoInterface: TransformInfoInterface){
         super(transformInfoInterface);
@@ -91,7 +91,7 @@ export class EditValidationView extends WorkFlowView implements ValidationCompon
         //For kotlin this is before the body of the constructor.
 
 
-        let httpTransformInfoInterface: TransformInfoHttpInterface = this.getTransformInfoInterface() as TransformInfoHttpInterface;;
+        let httpTransformInfoInterface: TransformInfoHttpInterface = this.getTransformInfoInterface() as unknown as TransformInfoHttpInterface;;
 
         this.workFlowName= httpTransformInfoInterface!.getPageContext()!.getRequest()!.getParameter(WorkFlowData.getInstance()!.NAME);
 

@@ -59,7 +59,7 @@ export class GameKeyFactory
     extends Object {
 
 
-    private static instance: any = NullUtil.getInstance()!.NULL_OBJECT;
+    static instance: any = NullUtil.getInstance()!.NULL_OBJECT;
 
     public static getInstance(): GameKeyFactory{
 
@@ -73,7 +73,7 @@ export class GameKeyFactory
 
 
         //if statement needs to be on the same line and ternary does not work the same way.
-        return GameKeyFactory.instance as GameKeyFactory;
+        return GameKeyFactory.instance as unknown as GameKeyFactory;
 
     }
 

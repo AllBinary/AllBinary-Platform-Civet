@@ -92,7 +92,7 @@ export class ZipFileUtil
     extends Object {
 
 
-    private static readonly instance: ZipFileUtil = new ZipFileUtil();
+    static readonly instance: ZipFileUtil = new ZipFileUtil();
 
     public static getInstance(): ZipFileUtil{
 
@@ -106,7 +106,7 @@ export class ZipFileUtil
 
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
 
-    private readonly commonStrings: CommonStrings = CommonStrings.getInstance()!;
+    readonly commonStrings: CommonStrings = CommonStrings.getInstance()!;
 
     public create(outFilename: string, fileBasicArrayList: BasicArrayList){
 
@@ -150,7 +150,7 @@ export class ZipFileUtil
             for (
                 let i: number = 0;i < size; i++) {
 
-                let file: AbFile = fileBasicArrayList!.get(i) as AbFile;;
+                let file: AbFile = fileBasicArrayList!.get(i) as unknown as AbFile;;
 
 
                 if(file.isDirectory()) {

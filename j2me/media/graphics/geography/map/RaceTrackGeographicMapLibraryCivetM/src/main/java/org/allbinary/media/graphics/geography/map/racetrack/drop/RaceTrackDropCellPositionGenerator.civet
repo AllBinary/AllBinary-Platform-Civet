@@ -106,15 +106,15 @@ export class RaceTrackDropCellPositionGenerator extends BaseDropCellPositionGene
 
     readonly list: BasicArrayList = new BasicArrayListD();
 
-    private readonly timeDelayHelper: TimeDelayHelper;
+    readonly timeDelayHelper: TimeDelayHelper;
 
-    private readonly STRAIGHTAWAY: number = 4;
+    readonly STRAIGHTAWAY: number = 4;
 
     raceTrackGeographicMap: RaceTrackGeographicMapInterface = NullRaceTrackGeographicMap.NULL_RACE_TRACK_GEOGRAPHIC_MAP;
 
     raceTrackGeographicMapCellTypeFactory: GeographicMapCellTypeFactory = GeographicMapCellTypeFactory.getInstance()!;
 
-    protected constructor(){
+    public constructor(){
 
         super();
         this.timeDelayHelper= new TimeDelayHelper(10000);
@@ -132,10 +132,10 @@ export class RaceTrackDropCellPositionGenerator extends BaseDropCellPositionGene
 
     public isDropAllowedAt(geographicMapCellPosition: GeographicMapCellPosition): boolean{
 
-        let raceTrackGeographicMapCellType: RaceTrackGeographicMapCellType = this.raceTrackGeographicMap!.getCellTypeAt(geographicMapCellPosition) as RaceTrackGeographicMapCellType;;
+        let raceTrackGeographicMapCellType: RaceTrackGeographicMapCellType = this.raceTrackGeographicMap!.getCellTypeAt(geographicMapCellPosition) as unknown as RaceTrackGeographicMapCellType;;
 
 
-        let raceTrackGeographicMapCellTypeFactory: RaceTrackGeographicMapCellTypeFactory = this.raceTrackGeographicMapCellTypeFactory as RaceTrackGeographicMapCellTypeFactory;;
+        let raceTrackGeographicMapCellTypeFactory: RaceTrackGeographicMapCellTypeFactory = this.raceTrackGeographicMapCellTypeFactory as unknown as RaceTrackGeographicMapCellTypeFactory;;
 
 
         if(raceTrackGeographicMapCellType == raceTrackGeographicMapCellTypeFactory!.HORIZONTAL_STRAIGHT_ROAD_CELL_TYPE || raceTrackGeographicMapCellType == raceTrackGeographicMapCellTypeFactory!.VERTICAL_STRAIGHT_ROAD_CELL_TYPE) {
@@ -163,11 +163,11 @@ export class RaceTrackDropCellPositionGenerator extends BaseDropCellPositionGene
         this.init();
 
 
-        let baseRaceTrackGeographicMap: BaseRaceTrackGeographicMap = geographicMapInterface as BaseRaceTrackGeographicMap;;
+        let baseRaceTrackGeographicMap: BaseRaceTrackGeographicMap = geographicMapInterface as unknown as BaseRaceTrackGeographicMap;;
 
         this.raceTrackGeographicMap= baseRaceTrackGeographicMap;
 
-        this.raceTrackGeographicMapCellTypeFactory= baseRaceTrackGeographicMap!.getGeographicMapCellTypeFactory() as RaceTrackGeographicMapCellTypeFactory;
+        this.raceTrackGeographicMapCellTypeFactory= baseRaceTrackGeographicMap!.getGeographicMapCellTypeFactory() as unknown as RaceTrackGeographicMapCellTypeFactory;
 
 
         let roadGeographicMapCellHistory: GeographicMapCellHistory = RaceTrackRoadsGeographicMapCellHistoryFactory.getInstance()!;;
@@ -193,14 +193,14 @@ export class RaceTrackDropCellPositionGenerator extends BaseDropCellPositionGene
 
         for (
             let index: number = lastIndex;index > 0; index--) {
-            geographicMapCellPosition= trackedList!.get(index) as GeographicMapCellPosition;
+            geographicMapCellPosition= trackedList!.get(index) as unknown as GeographicMapCellPosition;
 
             total= 0;
 
             ahead= index;
 
 
-            while(this.isDropAllowedAt(trackedList!.get(ahead) as GeographicMapCellPosition)) {
+            while(this.isDropAllowedAt(trackedList!.get(ahead) as unknown as GeographicMapCellPosition)) {
                 total++;
 
 
@@ -243,7 +243,7 @@ export class RaceTrackDropCellPositionGenerator extends BaseDropCellPositionGene
     }
 
 
-    private readonly basicArrayListUtil: BasicArrayListUtil = BasicArrayListUtil.getInstance()!;
+    readonly basicArrayListUtil: BasicArrayListUtil = BasicArrayListUtil.getInstance()!;
 
     //@Throws(Exception.constructor)
 

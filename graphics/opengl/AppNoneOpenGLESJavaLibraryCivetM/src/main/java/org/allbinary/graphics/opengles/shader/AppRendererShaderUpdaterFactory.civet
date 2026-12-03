@@ -47,7 +47,7 @@ import { ShaderOpenGLProcessor } from './ShaderOpenGLProcessor.js';
 export class AppRendererShaderUpdaterFactory extends ShaderUpdater {
 
 
-    private static readonly instanceC: AppRendererShaderUpdaterFactory = new AppRendererShaderUpdaterFactory();
+    static readonly instanceC: AppRendererShaderUpdaterFactory = new AppRendererShaderUpdaterFactory();
 
     public static getInstance(): AppRendererShaderUpdaterFactory{
 
@@ -59,11 +59,11 @@ export class AppRendererShaderUpdaterFactory extends ShaderUpdater {
     }
 
 
-    private readonly NULL_SHADER_COMPOSITE_ARRAY: ShaderComposite[] = [];
+    readonly NULL_SHADER_COMPOSITE_ARRAY: ShaderComposite[] = [];
 
     public readonly shaderCompositeArray: ShaderComposite[] = this.NULL_SHADER_COMPOSITE_ARRAY;
 
-    private readonly shaderOpenGLProcessorArray: ShaderOpenGLProcessor[] = [];
+    readonly shaderOpenGLProcessorArray: ShaderOpenGLProcessor[] = [];
 
     public getTestShaders(): ShaderOpenGLProcessor[]{
 

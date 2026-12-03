@@ -77,10 +77,10 @@ import { CountedPickedUpLayerInterfaceFactory } from './CountedPickedUpLayerInte
 export class RaceTrackPickupLayer extends PickupLayer {
 
 
-    private static readonly NAME: string = "RaceTrackPickupLayer";
+    static readonly NAME: string = "RaceTrackPickupLayer";
 
     public constructor(){
-        super(NAME, RemoteInfo.REMOTE_INFO, 0, CountedPickedUpLayerInterfaceFactory.NULL_COUNTED_PICKUP_LAYER_FACTORY, NullAnimationFactory.getFactoryInstance()!.getInstance(0), new Rectangle(PointFactory.getInstance()!.ZERO_ZERO, 0, 0), new TileLayerPositionIntoViewPosition());
+        super(RaceTrackPickupLayer.NAME, RemoteInfo.REMOTE_INFO, 0, CountedPickedUpLayerInterfaceFactory.NULL_COUNTED_PICKUP_LAYER_FACTORY, NullAnimationFactory.getFactoryInstance()!.getInstance(0), new Rectangle(PointFactory.getInstance()!.ZERO_ZERO, 0, 0), new TileLayerPositionIntoViewPosition());
 
 
         //For kotlin this is before the body of the constructor.
@@ -88,15 +88,15 @@ export class RaceTrackPickupLayer extends PickupLayer {
     }
 
 
-    private readonly viewPositionEventHandler: ViewPositionEventHandler = ViewPositionEventHandler.getInstance()!;
+    readonly viewPositionEventHandler: ViewPositionEventHandler = ViewPositionEventHandler.getInstance()!;
 
     public setTiledLayer(tiledLayer: AllBinaryTiledLayer){
 
-        let viewPosition: TileLayerPositionIntoViewPosition = this.getViewPosition() as TileLayerPositionIntoViewPosition;;
+        let viewPosition: TileLayerPositionIntoViewPosition = this.getViewPosition() as unknown as TileLayerPositionIntoViewPosition;;
 
         viewPosition!.setTiledLayer(tiledLayer);
 
-        this.viewPositionEventHandler!.addListener(this as AllBinaryLayer);
+        this.viewPositionEventHandler!.addListener(this as unknown as AllBinaryLayer);
 
     }
 

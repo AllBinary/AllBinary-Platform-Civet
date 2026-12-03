@@ -73,7 +73,7 @@ export class MediaUtil
     extends Object {
 
 
-    private static readonly instance: MediaUtil = new MediaUtil();
+    static readonly instance: MediaUtil = new MediaUtil();
 
     public static getInstance(): MediaUtil{
 
@@ -181,7 +181,7 @@ export class MediaUtil
         let newBufferedImage: BufferedImage = imageUtil!.createBufferedImageForSave(bufferedImage, newWidth, newHeight)!;;
 
 
-        let isWritten: boolean = ImageIOUtil.write(newBufferedImage as RenderedImage, mediaData!.getName(), imageFile)!;;
+        let isWritten: boolean = ImageIOUtil.write(newBufferedImage as unknown as RenderedImage, mediaData!.getName(), imageFile)!;;
 
 
         if(!isWritten) {

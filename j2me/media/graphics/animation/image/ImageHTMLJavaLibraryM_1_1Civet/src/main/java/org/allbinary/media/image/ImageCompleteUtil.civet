@@ -63,7 +63,7 @@ export class ImageCompleteUtil
     extends Object {
 
 
-    private static readonly instance: ImageCompleteUtil = new ImageCompleteUtil();
+    static readonly instance: ImageCompleteUtil = new ImageCompleteUtil();
 
     public static getInstance(): ImageCompleteUtil{
 
@@ -83,16 +83,16 @@ export class ImageCompleteUtil
     }
 
 
-    private readonly COMPLETE: string = "Image loading complete for: ";
+    readonly COMPLETE: string = "Image loading complete for: ";
 
     //@Throws(Exception.constructor)
 
     public isReady(image: Image, name: string, timeDelayHelper: TimeDelayHelper): boolean{
 
-        let playnImage: PlaynImage = image as PlaynImage;;
+        let playnImage: PlaynImage = image as unknown as PlaynImage;;
 
 
-        let playnCoreImage: playn.core.Image = playnImage!.getImage() as playn.core.Image;;
+        let playnCoreImage: playn.core.Image = playnImage!.getImage() as unknown as playn.core.Image;;
 
 
         if(!playnCoreImage!.isReady() || playnCoreImage!.width() + playnCoreImage!.height() <= 0) {

@@ -93,7 +93,7 @@ export class ComparisonImageInputOutput
     implements ImageIOInterface {
 
 
-    private static readonly ROOT_NAME: string = "_Changed_";
+    static readonly ROOT_NAME: string = "_Changed_";
 
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
 
@@ -120,7 +120,7 @@ export class ComparisonImageInputOutput
 
         if(frame > 0) {
 
-            let imageComparisonResultFrameCacheable: ImageComparisonResultFrameCacheable = (ImageComparisonResultCacheSingleton.getInstance() as AutomaticCacheInterface).get(frame) as ImageComparisonResultFrameCacheable;;
+            let imageComparisonResultFrameCacheable: ImageComparisonResultFrameCacheable = (ImageComparisonResultCacheSingleton.getInstance() as unknown as AutomaticCacheInterface).get(frame) as unknown as ImageComparisonResultFrameCacheable;;
 
 
             if(imageComparisonResultFrameCacheable != 

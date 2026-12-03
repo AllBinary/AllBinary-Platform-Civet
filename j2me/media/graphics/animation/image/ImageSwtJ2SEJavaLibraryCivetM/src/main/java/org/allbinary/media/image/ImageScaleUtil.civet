@@ -68,7 +68,7 @@ export class ImageScaleUtil
     extends Object {
 
 
-    private static readonly instance: ImageScaleUtil = new ImageScaleUtil();
+    static readonly instance: ImageScaleUtil = new ImageScaleUtil();
 
     public static getInstance(): ImageScaleUtil{
 
@@ -82,15 +82,15 @@ export class ImageScaleUtil
 
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
 
-    private readonly commonStrings: CommonStrings = CommonStrings.getInstance()!;
+    readonly commonStrings: CommonStrings = CommonStrings.getInstance()!;
 
-    private readonly imageCopyUtil: ImageCopyUtil = ImageCopyUtil.getInstance()!;
+    readonly imageCopyUtil: ImageCopyUtil = ImageCopyUtil.getInstance()!;
 
-    private readonly gameFeatureFactory: GameFeatureFactory = GameFeatureFactory.getInstance()!;
+    readonly gameFeatureFactory: GameFeatureFactory = GameFeatureFactory.getInstance()!;
 
-    private readonly features: Features = Features.getInstance()!;
+    readonly features: Features = Features.getInstance()!;
 
-    private readonly NO_COPY: string = "SWT should not copy images after initial loading as the alpha is not honored";
+    readonly NO_COPY: string = "SWT should not copy images after initial loading as the alpha is not honored";
 
     private constructor(){
 

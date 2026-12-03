@@ -90,17 +90,17 @@ export class InstallerInfo
     extends Object {
 
 
-    private static readonly instance: InstallerInfo = new InstallerInfo();
+    static readonly instance: InstallerInfo = new InstallerInfo();
 
-    private static readonly INITFILENAME: string = "installerdata.dat";
+    static readonly INITFILENAME: string = "installerdata.dat";
 
-    private static readonly PACKAGE: string = PATH_GLOBALS.getInstance()!.INIT_PATH;
+    static readonly PACKAGE: string = PATH_GLOBALS.getInstance()!.INIT_PATH;
 
-    private static userName: string = StringUtil.getInstance()!.EMPTY_STRING;
+    static userName: string = StringUtil.getInstance()!.EMPTY_STRING;
 
-    private static password: string = StringUtil.getInstance()!.EMPTY_STRING;
+    static password: string = StringUtil.getInstance()!.EMPTY_STRING;
 
-    private static hasRead: boolean = false;
+    static hasRead: boolean = false;
     //@Synchronized //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
 
     public static setHasRead(value: boolean){

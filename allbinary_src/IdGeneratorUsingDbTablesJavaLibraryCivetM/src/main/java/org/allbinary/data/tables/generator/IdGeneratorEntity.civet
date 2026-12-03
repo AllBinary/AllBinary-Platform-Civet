@@ -78,9 +78,9 @@ export class IdGeneratorEntity extends AbSqlBean implements IdGeneratorEntityInt
 
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
 
-    private readonly tableName: string = "idgenerator";
+    readonly tableName: string = "idgenerator";
 
-    private readonly tableData: string;
+    readonly tableData: string;
 
     readonly NAME: string = "NAME";
 
@@ -137,14 +137,14 @@ export class IdGeneratorEntity extends AbSqlBean implements IdGeneratorEntityInt
         try {
             super.insert(values);
 
-            this.logUtil!.putF(this.commonStrings!.SUCCESS, this, INSERT);
+            this.logUtil!.putF(this.commonStrings!.SUCCESS, this, this.INSERT);
 
         }
         catch (caught: any) {
             {
                 const e = caught;
 
-                this.logUtil!.put(this.commonStrings!.FAILURE, this, INSERT, e);
+                this.logUtil!.put(this.commonStrings!.FAILURE, this, this.INSERT, e);
 
 
             }

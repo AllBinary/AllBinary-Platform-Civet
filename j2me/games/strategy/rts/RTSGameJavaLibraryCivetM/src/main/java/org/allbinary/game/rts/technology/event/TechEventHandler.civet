@@ -53,7 +53,7 @@ import { TechEventListenerInterface } from './TechEventListenerInterface.js';
 export class TechEventHandler extends BasicEventHandler {
 
 
-    private static readonly eventHandler: TechEventHandler = new TechEventHandler();
+    static readonly eventHandler: TechEventHandler = new TechEventHandler();
 
     public static getInstance(): TechEventHandler{
 
@@ -75,7 +75,7 @@ export class TechEventHandler extends BasicEventHandler {
 
     process(eventObject: AllBinaryEventObject, eventListenerInterface: EventListenerInterface){
 
-        let techEventListenerInterface: TechEventListenerInterface = (eventListenerInterface as TechEventListenerInterface);;
+        let techEventListenerInterface: TechEventListenerInterface = (eventListenerInterface as unknown as TechEventListenerInterface);;
 
         techEventListenerInterface!.onTechEvent(eventObject);
 

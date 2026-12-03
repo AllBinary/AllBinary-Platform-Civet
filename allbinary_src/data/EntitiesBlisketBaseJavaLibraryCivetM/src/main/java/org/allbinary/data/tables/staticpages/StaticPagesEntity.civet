@@ -97,7 +97,7 @@ export class StaticPagesEntity extends AbSqlBean implements StaticPagesEntityInt
 
     readonly basicItemData: BasicItemData = BasicItemData.getInstance()!;
 
-    private readonly TABLENAME: string = "staticpages";
+    readonly TABLENAME: string = "staticpages";
 
     public constructor(){
         super(new StaticPagesDbInitInfo());
@@ -117,7 +117,7 @@ export class StaticPagesEntity extends AbSqlBean implements StaticPagesEntityInt
 
 
             if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLLOGGING)) {
-                this.logUtil!.putF(this.commonStrings!.SUCCESS, this, INSERT);
+                this.logUtil!.putF(this.commonStrings!.SUCCESS, this, this.INSERT);
 
 
             }
@@ -129,7 +129,7 @@ export class StaticPagesEntity extends AbSqlBean implements StaticPagesEntityInt
 
 
                 if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLLOGGING)) {
-                    this.logUtil!.put(this.commonStrings!.FAILURE, this, INSERT, e);
+                    this.logUtil!.put(this.commonStrings!.FAILURE, this, this.INSERT, e);
 
 
                 }

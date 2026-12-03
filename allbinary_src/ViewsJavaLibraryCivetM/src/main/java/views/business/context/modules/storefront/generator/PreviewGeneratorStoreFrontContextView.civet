@@ -87,7 +87,7 @@ export class PreviewGeneratorStoreFrontContextView extends GeneratorStoreFrontCo
     public view(): string{
 
         try { 
-            let httpTransformInfoInterface: TransformInfoHttpInterface = this.getTransformInfoInterface() as TransformInfoHttpInterface;;
+            let httpTransformInfoInterface: TransformInfoHttpInterface = this.getTransformInfoInterface() as unknown as TransformInfoHttpInterface;;
 
             httpTransformInfoInterface!.getPropertiesHashMap()!.put(TransformInfoData.getInstance()!.PARTIAL, CommonSeps.getInstance()!.SPACE + TransformInfosData.getInstance()!.PREVIEW);
 

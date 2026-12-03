@@ -83,25 +83,25 @@ import { RequestParams } from './RequestParams.js';
 export class MultipartRequestParams extends RequestParams {
 
 
-    readonly logUtil: LogUtil = LogUtil.getInstance()!;
+    logUtil: LogUtil = LogUtil.getInstance()!;
 
-    private special: boolean = false;
+    special: boolean = false;
 
     public constructor(...args: any[]) {
         super();if(args.length === 1 && args[0] instanceof HttpServletRequest) {
 
-            this.constructor$0(args[0]);
+            this.constructor$MultipartRequestParams$0(args[0]);
 
         }
         else if(args.length === 1) {
 
-            this.constructor$1(args[0]);
+            this.constructor$MultipartRequestParams$1(args[0]);
 
         }
 
     }
 
-    private constructor$0(request: HttpServletRequest): void {
+    private constructor$MultipartRequestParams$0(request: HttpServletRequest): void {
 
 
         //For kotlin this is before the body of the constructor.
@@ -111,12 +111,12 @@ export class MultipartRequestParams extends RequestParams {
 
     }
 
-    private constructor$1(pageContext: PageContext): void {
+    private constructor$MultipartRequestParams$1(pageContext: PageContext): void {
 
 
         //For kotlin this is before the body of the constructor.
 
-        this.processMultipartRequest(pageContext!.getRequest() as HttpServletRequest);
+        this.processMultipartRequest(pageContext!.getRequest() as unknown as HttpServletRequest);
 
 
     }
@@ -159,7 +159,7 @@ export class MultipartRequestParams extends RequestParams {
                 for (
                     let index: number = 0;index < size; index++) {
 
-                    let fileItem: FileItem = fileItemArray[index]! as FileItem;;
+                    let fileItem: FileItem = fileItemArray[index]! as unknown as FileItem;;
 
 
                     let name: string = fileItem!.getName()!;;
@@ -237,7 +237,7 @@ export class MultipartRequestParams extends RequestParams {
 
 
             //if statement needs to be on the same line and ternary does not work the same way.
-            return this.getMap() as HashMap<any, any>;
+            return this.getMap() as unknown as HashMap<any, any>;
 
 
         }

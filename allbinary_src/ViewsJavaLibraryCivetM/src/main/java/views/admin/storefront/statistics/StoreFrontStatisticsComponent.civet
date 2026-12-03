@@ -78,7 +78,7 @@ export class StoreFrontStatisticsComponent extends HttpStoreComponentView {
 
     newStoreFrontInterface: StoreFrontInterface;
 
-    private domNodeInterface: DomNodeInterface;
+    domNodeInterface: DomNodeInterface;
 
     public constructor(transformInfoInterface: TransformInfoInterface){
         super(transformInfoInterface);
@@ -86,7 +86,7 @@ export class StoreFrontStatisticsComponent extends HttpStoreComponentView {
 
         //For kotlin this is before the body of the constructor.
 
-        this.newStoreFrontInterface= StoreFrontFactory.getInstance(transformInfoInterface!.getStoreName()) as StoreFrontInterface;
+        this.newStoreFrontInterface= StoreFrontFactory.getInstance(transformInfoInterface!.getStoreName()) as unknown as StoreFrontInterface;
 
         this.domNodeInterface= new RealTimeStoreFrontStatisticsView(new RealTimeStoreFrontStatistics(this.newStoreFrontInterface), this.getWeblisketSession()!.getRole());
 
@@ -94,7 +94,7 @@ export class StoreFrontStatisticsComponent extends HttpStoreComponentView {
 
 
     public addDomNodeInterfaces(){
-        this.addDomNodeInterface(this.domNodeInterface as DomNodeInterface);
+        this.addDomNodeInterface(this.domNodeInterface as unknown as DomNodeInterface);
 
     }
 

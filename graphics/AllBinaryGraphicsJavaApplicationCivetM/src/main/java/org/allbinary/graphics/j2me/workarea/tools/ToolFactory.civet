@@ -61,7 +61,7 @@ export class ToolFactory
     extends Object {
 
 
-    private static readonly instance: ToolFactory = new ToolFactory();
+    static readonly instance: ToolFactory = new ToolFactory();
 
     public static getInstance(): ToolFactory{
 
@@ -75,15 +75,15 @@ export class ToolFactory
 
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
 
-    private readonly commonStrings: CommonStrings = CommonStrings.getInstance()!;
+    readonly commonStrings: CommonStrings = CommonStrings.getInstance()!;
 
-    private selectedTool: GraphicsItemInterfaceFactoryInterface = 
+    selectedTool: GraphicsItemInterfaceFactoryInterface = 
         null;
 
-    private tool: string = 
+    tool: string = 
         null;
 
-    private readonly SELECTED_LABEL: string = "Selected: ";
+    readonly SELECTED_LABEL: string = "Selected: ";
 
     public setSelectedTool(tool: string){
 

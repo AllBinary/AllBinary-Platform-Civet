@@ -122,9 +122,9 @@ export class ShippingMethodsView extends HttpStoreComponentView implements DomNo
 
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
 
-    private shippingMethods: ShippingMethods;
+    shippingMethods: ShippingMethods;
 
-    private storeFrontInterface: StoreFrontInterface;
+    storeFrontInterface: StoreFrontInterface;
 
     public constructor(transformInfoInterface: TransformInfoInterface){
         super(transformInfoInterface);
@@ -174,10 +174,10 @@ export class ShippingMethodsView extends HttpStoreComponentView implements DomNo
                 let shippingMethodNode: Node = document.createElement(ShippingMethodsData.SHIPPINGMETHODORDERSUMMARY)!;;
 
 
-                let shipping: ShippingInterface = shippingVector!.get(index) as ShippingInterface;;
+                let shipping: ShippingInterface = shippingVector!.get(index) as unknown as ShippingInterface;;
 
 
-                let shippingView: DomNodeInterface = shipping as DomNodeInterface;;
+                let shippingView: DomNodeInterface = shipping as unknown as DomNodeInterface;;
 
                 shippingMethodNode!.appendChild(shippingView!.toXmlNode(document));
 
@@ -253,7 +253,7 @@ export class ShippingMethodsView extends HttpStoreComponentView implements DomNo
 
 
     public addDomNodeInterfaces(){
-        this.addDomNodeInterface(this as DomNodeInterface);
+        this.addDomNodeInterface(this as unknown as DomNodeInterface);
 
     }
 

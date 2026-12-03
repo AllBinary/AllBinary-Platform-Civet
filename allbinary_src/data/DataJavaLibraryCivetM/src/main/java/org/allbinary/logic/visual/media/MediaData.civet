@@ -57,13 +57,13 @@ export class MediaData
     extends Object {
 
 
-    private static hashMap: HashMap<any, any> = StdUtil.getInstance()!.createHashMap()!;
+    static hashMap: HashMap<any, any> = StdUtil.getInstance()!.createHashMap()!;
 
     //@Throws(Exception.constructor)
 
     public static get(a_Name: string): MediaData{
 
-        let mediaData: MediaData = MediaData.hashMap!.get(a_Name) as MediaData;;
+        let mediaData: MediaData = MediaData.hashMap!.get(a_Name) as unknown as MediaData;;
 
 
         if(mediaData != 
@@ -110,13 +110,13 @@ export class MediaData
     }
 
 
-    private name: string;
+    name: string;
 
-    private type: string;
+    type: string;
 
-    private extension: string;
+    extension: string;
 
-    protected constructor(a_Name: string){
+    public constructor(a_Name: string){
 
         super();
         this.name= a_Name;

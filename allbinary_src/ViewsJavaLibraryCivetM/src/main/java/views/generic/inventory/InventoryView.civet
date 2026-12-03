@@ -145,7 +145,7 @@ export class InventoryView extends HttpStoreComponentView implements DomNodeInte
             for (
                 let index: number = 0;index < size; index++) {
 
-                let itemInterface: ItemInterface = itemVector!.get(index) as ItemInterface;;
+                let itemInterface: ItemInterface = itemVector!.get(index) as unknown as ItemInterface;;
 
 
                 if(itemInterface != 
@@ -198,7 +198,7 @@ export class InventoryView extends HttpStoreComponentView implements DomNodeInte
 
 
     public addDomNodeInterfaces(){
-        this.addDomNodeInterface(this as DomNodeInterface);
+        this.addDomNodeInterface(this as unknown as DomNodeInterface);
 
     }
 

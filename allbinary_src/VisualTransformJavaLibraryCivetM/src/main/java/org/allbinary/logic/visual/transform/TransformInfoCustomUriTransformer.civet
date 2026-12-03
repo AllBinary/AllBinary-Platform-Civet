@@ -73,9 +73,9 @@ export class TransformInfoCustomUriTransformer extends BasicTransformer {
         //For kotlin this is before the body of the constructor.
 
 
-        let transformInfoObjectConfigInterface: TransformInfoObjectConfigInterface = TransformInfoObjectConfigAndManipulatorFactory.getInstance()!.getInstance(abeClientInformation, transformInfoInterface) as TransformInfoObjectConfigInterface;;
+        let transformInfoObjectConfigInterface: TransformInfoObjectConfigInterface = TransformInfoObjectConfigAndManipulatorFactory.getInstance()!.getInstance(abeClientInformation, transformInfoInterface) as unknown as TransformInfoObjectConfigInterface;;
 
-        this.setURIResolver(new CustomUriResolver(transformInfoObjectConfigInterface!.getImportUriPath(), this.getURIResolver() as BasicUriResolver) as URIResolver);
+        this.setURIResolver(new CustomUriResolver(transformInfoObjectConfigInterface!.getImportUriPath(), this.getURIResolver() as unknown as BasicUriResolver) as unknown as URIResolver);
 
     }
 

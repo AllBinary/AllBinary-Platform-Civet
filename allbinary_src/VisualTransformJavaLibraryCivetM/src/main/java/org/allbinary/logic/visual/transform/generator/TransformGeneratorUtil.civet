@@ -80,7 +80,7 @@ export class TransformGeneratorUtil
     extends Object {
 
 
-    private static readonly instance: TransformGeneratorUtil = new TransformGeneratorUtil();
+    static readonly instance: TransformGeneratorUtil = new TransformGeneratorUtil();
 
     public static getInstance(): TransformGeneratorUtil{
 
@@ -130,7 +130,7 @@ export class TransformGeneratorUtil
             let result: string = componentInterface!.view()!;;
 
 
-            let httpTransformInfoInterface: TransformInfoHttpInterface = componentInterface!.getTransformInfoInterface() as TransformInfoHttpInterface;;
+            let httpTransformInfoInterface: TransformInfoHttpInterface = componentInterface!.getTransformInfoInterface() as unknown as TransformInfoHttpInterface;;
 
 
             let inputOutputTypeData: InputOutputTypeData = InputOutputTypeData.getInstance()!;;

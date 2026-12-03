@@ -97,13 +97,13 @@ export class GameScrollMenuPaintable extends BasicGameDemoPaintable implements C
 
     setColor(basicColor: BasicColor){
 
-        let mainGameDemoStatePaintable: MainGameDemoStatePaintable = this.getMainDemoStatePaintable() as MainGameDemoStatePaintable;;
+        let mainGameDemoStatePaintable: MainGameDemoStatePaintable = this.getMainDemoStatePaintable() as unknown as MainGameDemoStatePaintable;;
 
 
-        let formPaintable: FormPaintable = mainGameDemoStatePaintable!.getMenuPaintableInterface() as FormPaintable;;
+        let formPaintable: FormPaintable = mainGameDemoStatePaintable!.getMenuPaintableInterface() as unknown as FormPaintable;;
 
 
-        let scrollSelectionForm: ScrollSelectionForm = formPaintable!.getForm() as ScrollSelectionForm;;
+        let scrollSelectionForm: ScrollSelectionForm = formPaintable!.getForm() as unknown as ScrollSelectionForm;;
 
         mainGameDemoStatePaintable!.getOwnershipPaintableInterface()!.setBasicColorP(basicColor);
 
@@ -121,7 +121,7 @@ export class GameScrollMenuPaintable extends BasicGameDemoPaintable implements C
 
         for (
             let index: number = scrollSelectionForm!.size() - 1;index >= 0; index--) {
-            item= scrollSelectionForm!.get(index) as ABTextItem;
+            item= scrollSelectionForm!.get(index) as unknown as ABTextItem;
 
             stringComponent= item.getLabelStringComponent();
 

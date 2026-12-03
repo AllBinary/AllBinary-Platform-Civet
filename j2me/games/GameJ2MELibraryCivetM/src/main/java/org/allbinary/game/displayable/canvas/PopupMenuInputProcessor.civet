@@ -96,13 +96,13 @@ import { AllBinaryGameCanvas } from './AllBinaryGameCanvas.js';
 export class PopupMenuInputProcessor extends BasicMenuInputProcessor {
 
 
-    private readonly rectangleCollisionUtil: RectangleCollisionUtil = RectangleCollisionUtil.getInstance()!;
+    readonly rectangleCollisionUtil: RectangleCollisionUtil = RectangleCollisionUtil.getInstance()!;
 
-    private readonly CLICK_DELAY: number = 120;
+    readonly CLICK_DELAY: number = 120;
 
-    private readonly clickTimeHelper: TimeDelayHelper = new TimeDelayHelper(this.CLICK_DELAY);
+    readonly clickTimeHelper: TimeDelayHelper = new TimeDelayHelper(this.CLICK_DELAY);
 
-    private rectangle: Rectangle;
+    rectangle: Rectangle;
 
     public constructor(gameKeyEventList: BasicArrayList, playerInputId: number, gameCanvas: MyCanvas, rectangle: Rectangle){
         super(gameKeyEventList, playerInputId, gameCanvas);
@@ -127,7 +127,7 @@ export class PopupMenuInputProcessor extends BasicMenuInputProcessor {
 
         if(key == Canvas.KEY_STAR) {
 
-            let gameCanvas: AllBinaryGameCanvas = this.getCanvas() as AllBinaryGameCanvas;;
+            let gameCanvas: AllBinaryGameCanvas = this.getCanvas() as unknown as AllBinaryGameCanvas;;
 
             gameCanvas!.toggleMenu();
 
@@ -174,7 +174,7 @@ export class PopupMenuInputProcessor extends BasicMenuInputProcessor {
 
             for (
                 let index: number = 0;index < size; index++) {
-                gameKeyEvent= list.objectArray[index]! as GameKeyEvent;
+                gameKeyEvent= list.objectArray[index]! as unknown as GameKeyEvent;
 
 
                 if(gameKeyEvent != 
@@ -247,7 +247,7 @@ export class PopupMenuInputProcessor extends BasicMenuInputProcessor {
 
         if(lastIndex >= 0) {
 
-            let motionGestureEvent: MotionGestureEvent = this.motionGestureEventList!.objectArray[lastIndex]! as MotionGestureEvent;;
+            let motionGestureEvent: MotionGestureEvent = this.motionGestureEventList!.objectArray[lastIndex]! as unknown as MotionGestureEvent;;
 
             this.processMotionInput(motionGestureEvent);
 
@@ -302,7 +302,7 @@ export class PopupMenuInputProcessor extends BasicMenuInputProcessor {
 
                 if(this.clickTimeHelper!.isTimeTNT()) {
 
-                    let gameCanvas: AllBinaryGameCanvas = this.getCanvas() as AllBinaryGameCanvas;;
+                    let gameCanvas: AllBinaryGameCanvas = this.getCanvas() as unknown as AllBinaryGameCanvas;;
 
                     gameCanvas!.toggleMenu();
 

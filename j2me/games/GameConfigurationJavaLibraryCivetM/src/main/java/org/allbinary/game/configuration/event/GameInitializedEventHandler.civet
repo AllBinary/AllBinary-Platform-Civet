@@ -56,7 +56,7 @@ import { GameInitializedEvent } from './GameInitializedEvent.js';
 export class GameInitializedEventHandler extends BasicEventHandler {
 
 
-    private static readonly gameKeyEventHandler: GameInitializedEventHandler = new GameInitializedEventHandler();
+    static readonly gameKeyEventHandler: GameInitializedEventHandler = new GameInitializedEventHandler();
 
     public static getInstance(): GameInitializedEventHandler{
 
@@ -78,9 +78,9 @@ export class GameInitializedEventHandler extends BasicEventHandler {
 
     process(eventObject: AllBinaryEventObject, eventListenerInterface: EventListenerInterface){
 
-        let gameInitializedListenerInterface: GameInitializedListenerInterface = (eventListenerInterface as GameInitializedListenerInterface);;
+        let gameInitializedListenerInterface: GameInitializedListenerInterface = (eventListenerInterface as unknown as GameInitializedListenerInterface);;
 
-        gameInitializedListenerInterface!.onGameInitialized(eventObject as GameInitializedEvent);
+        gameInitializedListenerInterface!.onGameInitialized(eventObject as unknown as GameInitializedEvent);
 
     }
 

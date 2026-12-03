@@ -145,7 +145,7 @@ export class AndroidBasicTitleProgressBar extends ProgressCanvas implements Disp
 
     public static readonly RESOURCE: string = "ProgressImage";
 
-    private static background: number= 0;
+    static background: number= 0;
 
     public static setBackgroundResource(background: number){
         AndroidBasicTitleProgressBar.background= background;
@@ -153,23 +153,23 @@ export class AndroidBasicTitleProgressBar extends ProgressCanvas implements Disp
     }
 
 
-    private showTitleProgressBarRunnable: ARunnable = NullRunnable.getInstance()!;
+    showTitleProgressBarRunnable: ARunnable = NullRunnable.getInstance()!;
 
-    private dismissTitleProgressBarRunnable: ARunnable = NullRunnable.getInstance()!;
+    dismissTitleProgressBarRunnable: ARunnable = NullRunnable.getInstance()!;
 
-    private titleProgressDialogPortionSetProgressRunnable: ARunnable = NullRunnable.getInstance()!;
+    titleProgressDialogPortionSetProgressRunnable: ARunnable = NullRunnable.getInstance()!;
 
-    private titleProgressDialogSetProgressRunnable: ARunnable = NullRunnable.getInstance()!;
+    titleProgressDialogSetProgressRunnable: ARunnable = NullRunnable.getInstance()!;
 
-    private midletActivity: Activity = AndroidUtil.NULL_ACTIVITY;
+    midletActivity: Activity = AndroidUtil.NULL_ACTIVITY;
 
-    private portion: number = 0;
+    portion: number = 0;
 
-    private readonly IMAGE: Image[] = new Array(4);
+    readonly IMAGE: Image[] = new Array(4);
 
-    private image: Image = NullImage.NULL_IMAGE;
+    image: Image = NullImage.NULL_IMAGE;
 
-    private animation: Animation = NullAnimationFactory.getFactoryInstance()!.getInstance(0)!;
+    animation: Animation = NullAnimationFactory.getFactoryInstance()!.getInstance(0)!;
 
     constructor(title: string, backgroundBasicColor: BasicColor, foregroundBasicColor: BasicColor){
         super(title, backgroundBasicColor, foregroundBasicColor);

@@ -392,11 +392,11 @@ import { UnitWaypointBehavior } from './UnitWaypointBehavior.js';
 export class UnitLayer extends AdvancedRTSGameLayer implements BuildingEventListenerInterface, TrackingEventListenerInterface {
 
 
-    private static readonly partialPositionList: BasicArrayList = new BasicArrayListS(4);
+    static readonly partialPositionList: BasicArrayList = new BasicArrayListS(4);
 
-    private static readonly SENSOR_RANGE_MULTIPLIER: number = 6;
+    static readonly SENSOR_RANGE_MULTIPLIER: number = 6;
 
-    private static readonly MOVE: string = "Moving";
+    static readonly MOVE: string = "Moving";
 
     public static getStaticType(): number{
 
@@ -418,63 +418,63 @@ export class UnitLayer extends AdvancedRTSGameLayer implements BuildingEventList
     }
 
 
-    private readonly basicColorFactory: BasicColorFactory = BasicColorFactory.getInstance()!;
+    readonly basicColorFactory: BasicColorFactory = BasicColorFactory.getInstance()!;
 
-    private readonly groupCommonFactory: GroupCommonFactory = GroupCommonFactory.getInstance()!;
+    readonly groupCommonFactory: GroupCommonFactory = GroupCommonFactory.getInstance()!;
 
-    private readonly layerPartialCellPositionsUtil: LayerPartialCellPositionsUtil = LayerPartialCellPositionsUtil.getInstance()!;
+    readonly layerPartialCellPositionsUtil: LayerPartialCellPositionsUtil = LayerPartialCellPositionsUtil.getInstance()!;
 
-    private readonly layerDistanceUtil: LayerDistanceUtil = LayerDistanceUtil.getInstance()!;
+    readonly layerDistanceUtil: LayerDistanceUtil = LayerDistanceUtil.getInstance()!;
 
-    private readonly angleFactory: AngleFactory = AngleFactory.getInstance()!;
+    readonly angleFactory: AngleFactory = AngleFactory.getInstance()!;
 
-    private readonly cellPositionFactory: CellPositionFactory = CellPositionFactory.getInstance()!;
+    readonly cellPositionFactory: CellPositionFactory = CellPositionFactory.getInstance()!;
 
-    private readonly maxResourceLoad: number;
+    readonly maxResourceLoad: number;
 
-    private readonly vehicleProperties: VehicleProperties;
+    readonly vehicleProperties: VehicleProperties;
 
     accelerationBasicDecimal: BasicDecimal = new BasicDecimal(1600);
 
     decelerationBasicDecimal: BasicDecimal = new BasicDecimal( -1000);
 
-    private readonly trackingEvent: TrackingEvent;
+    readonly trackingEvent: TrackingEvent;
 
-    private readonly damageFloaters: DamageFloaters;
+    readonly damageFloaters: DamageFloaters;
 
-    private readonly damageFloatersPaintableInterface: Paintable;
+    readonly damageFloatersPaintableInterface: Paintable;
 
-    private readonly healthBar: Paintable;
+    readonly healthBar: Paintable;
 
-    private readonly moveSoundInterface: Sound;
+    readonly moveSoundInterface: Sound;
 
-    private readonly initResourceAnimation: RotationAnimation;
+    readonly initResourceAnimation: RotationAnimation;
 
-    private resourceAnimation: IndexedAnimation = NullIndexedAnimationFactory.getFactoryInstance()!.getInstance(0) as IndexedAnimation;
+    resourceAnimation: IndexedAnimation = NullIndexedAnimationFactory.getFactoryInstance()!.getInstance(0) as unknown as IndexedAnimation;
 
-    private readonly initPathAnimation: PathAnimation;
+    readonly initPathAnimation: PathAnimation;
 
-    private pathAnimation: Animation = NullAnimationFactory.getFactoryInstance()!.getInstance(0)!;
+    pathAnimation: Animation = NullAnimationFactory.getFactoryInstance()!.getInstance(0)!;
 
-    private readonly captionAnimationHelper: CaptionAnimationHelperBase = new CaptionAnimationHelper(FeaturedAnimationInterfaceFactoryInterfaceFactory.getInstance()!.get(LayerCaptionResources.getInstance()!.RESOURCE)!.getInstance(0),  -23,  -25, 6, 0);
+    readonly captionAnimationHelper: CaptionAnimationHelperBase = new CaptionAnimationHelper(FeaturedAnimationInterfaceFactoryInterfaceFactory.getInstance()!.get(LayerCaptionResources.getInstance()!.RESOURCE)!.getInstance(0),  -23,  -25, 6, 0);
 
-    private readonly decalAnimation: RotationAnimation;
+    readonly decalAnimation: RotationAnimation;
 
-    private readonly waypointLayerInterfaceFactoryInterface: LayerInterfaceFactoryInterface;
+    readonly waypointLayerInterfaceFactoryInterface: LayerInterfaceFactoryInterface;
 
-    private resourceLoad: number = 0;
+    resourceLoad: number = 0;
 
-    private weaponRange: number= 0;
+    weaponRange: number= 0;
 
     rtsLogHelper: RTSLayerLogHelper = RTSLayerLogHelper.getInstance()!;
 
     rotationAnimationInterfaceP: RotationAnimation;
 
-    private movementAngle: NamedAngle = this.angleFactory!.NOT_ANGLE;
+    movementAngle: NamedAngle = this.angleFactory!.NOT_ANGLE;
 
-    private steeringInsideGeographicMapCellPosition: GeographicMapCellPosition = SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION;
+    steeringInsideGeographicMapCellPosition: GeographicMapCellPosition = SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION;
 
-    protected constructor(remoteInfo: RemoteInfo, parentLayer: PathFindingLayerInterface, advancedRTSProperties: AdvancedRTSProperties, groupInterface: Group[], rootName: string, name: string, vehicleProperties: VehicleProperties, healthInterface: Health, maxResourceLoad: Integer, moveSoundInterface: Sound, waypointLayerInterfaceFactoryInterface: LayerInterfaceFactoryInterface, animationInterfaceFactoryInterface: AnimationInterfaceFactoryInterface, emptyAnimationInterfaceFactoryInterface: AnimationInterfaceFactoryInterface, baseAnimationInterfaceFactoryInterface: AnimationInterfaceFactoryInterface, buildAnimationInterfaceFactoryInterface: AnimationInterfaceFactoryInterface, verticleBuildAnimationInterfaceFactoryInterface: AnimationInterfaceFactoryInterface, decalAnimationInterfaceFactoryInterface: AnimationInterfaceFactoryInterface, resourceAnimationInterfaceFactoryInterface: AnimationInterfaceFactoryInterface, proceduralAnimationInterfaceFactoryInterface: ProceduralAnimationInterfaceFactoryInterface, rectangle: Rectangle, direction: Direction, x: number, y: number, z: number, viewPosition: ViewPositionBase){
+    public constructor(remoteInfo: RemoteInfo, parentLayer: PathFindingLayerInterface, advancedRTSProperties: AdvancedRTSProperties, groupInterface: Group[], rootName: string, name: string, vehicleProperties: VehicleProperties, healthInterface: Health, maxResourceLoad: Integer, moveSoundInterface: Sound, waypointLayerInterfaceFactoryInterface: LayerInterfaceFactoryInterface, animationInterfaceFactoryInterface: AnimationInterfaceFactoryInterface, emptyAnimationInterfaceFactoryInterface: AnimationInterfaceFactoryInterface, baseAnimationInterfaceFactoryInterface: AnimationInterfaceFactoryInterface, buildAnimationInterfaceFactoryInterface: AnimationInterfaceFactoryInterface, verticleBuildAnimationInterfaceFactoryInterface: AnimationInterfaceFactoryInterface, decalAnimationInterfaceFactoryInterface: AnimationInterfaceFactoryInterface, resourceAnimationInterfaceFactoryInterface: AnimationInterfaceFactoryInterface, proceduralAnimationInterfaceFactoryInterface: ProceduralAnimationInterfaceFactoryInterface, rectangle: Rectangle, direction: Direction, x: number, y: number, z: number, viewPosition: ViewPositionBase){
         super(remoteInfo, parentLayer, advancedRTSProperties, groupInterface, rootName, name, healthInterface, new WaypointRTSFormInput(groupInterface, true), animationInterfaceFactoryInterface, emptyAnimationInterfaceFactoryInterface, baseAnimationInterfaceFactoryInterface, buildAnimationInterfaceFactoryInterface, verticleBuildAnimationInterfaceFactoryInterface, proceduralAnimationInterfaceFactoryInterface, rectangle, x, y, viewPosition);
 
 
@@ -507,7 +507,7 @@ export class UnitLayer extends AdvancedRTSGameLayer implements BuildingEventList
 
 
         if(Features.getInstance()!.isFeature(GameFeatureFactory.getInstance()!.HEALTH_BARS)) {
-            this.healthBar= new HealthBar(this, this.getHealthInterface(), new HealthBarTwodAnimation(this as AllBinaryLayer, BasicHudFactory.getInstance()!.BOTTOMLEFT),  -1);
+            this.healthBar= new HealthBar(this, this.getHealthInterface(), new HealthBarTwodAnimation(this as unknown as AllBinaryLayer, BasicHudFactory.getInstance()!.BOTTOMLEFT),  -1);
 
 
         }
@@ -518,15 +518,15 @@ export class UnitLayer extends AdvancedRTSGameLayer implements BuildingEventList
 
         }
 
-        this.decalAnimation= decalAnimationInterfaceFactoryInterface!.getInstance(0) as RotationAnimation;
+        this.decalAnimation= decalAnimationInterfaceFactoryInterface!.getInstance(0) as unknown as RotationAnimation;
 
-        this.initResourceAnimation= resourceAnimationInterfaceFactoryInterface!.getInstance(0) as RotationAnimation;
+        this.initResourceAnimation= resourceAnimationInterfaceFactoryInterface!.getInstance(0) as unknown as RotationAnimation;
 
         this.initResourceAnimation!.setFrameByDirection(direction);
 
         this.decalAnimation!.setFrameByDirection(direction);
 
-        this.rotationAnimationInterfaceP= this.indexedButShouldBeRotationAnimationInterface as RotationAnimation;
+        this.rotationAnimationInterfaceP= this.indexedButShouldBeRotationAnimationInterface as unknown as RotationAnimation;
 
         this.rotationAnimationInterfaceP!.setFrameByDirection(direction);
 
@@ -563,7 +563,7 @@ export class UnitLayer extends AdvancedRTSGameLayer implements BuildingEventList
 
         hashtable.put(AllBinaryGameLayerManager.ID, this.allBinaryGameLayerManagerP);
 
-        this.setWaypointBehavior(new UnitWaypointBehavior2(this, this.waypointLayerInterfaceFactoryInterface!.getNextInstance(hashtable, this.x, this.y, this.z) as AdvancedRTSGameLayer));
+        this.setWaypointBehavior(new UnitWaypointBehavior2(this, this.waypointLayerInterfaceFactoryInterface!.getNextInstance(hashtable, this.x, this.y, this.z) as unknown as AdvancedRTSGameLayer));
 
 
         let features: Features = Features.getInstance()!;;
@@ -600,7 +600,7 @@ export class UnitLayer extends AdvancedRTSGameLayer implements BuildingEventList
     }
 
 
-    private readonly sensorGeographicMapCellPositionList: BasicArrayList = new BasicArrayListD();
+    readonly sensorGeographicMapCellPositionList: BasicArrayList = new BasicArrayListD();
 
     //@Throws(Exception.constructor)
 
@@ -618,7 +618,7 @@ export class UnitLayer extends AdvancedRTSGameLayer implements BuildingEventList
             let sensorRange: number = this.weaponRange * UnitLayer.SENSOR_RANGE_MULTIPLIER;;
 
 
-            let geographicMapCompositeInterface: GeographicMapCompositeInterface = this.allBinaryGameLayerManagerP as GeographicMapCompositeInterface;;
+            let geographicMapCompositeInterface: GeographicMapCompositeInterface = this.allBinaryGameLayerManagerP as unknown as GeographicMapCompositeInterface;;
 
 
             let geographicMapInterface: BasicGeographicMap = geographicMapCompositeInterface!.getGeographicMapInterface()[0]!;;
@@ -790,10 +790,10 @@ export class UnitLayer extends AdvancedRTSGameLayer implements BuildingEventList
         for (
             let index: number = pathsList!.size() - 1;index >= 0; index--) {
 
-            let geographicMapCellPositionBasicArrayList: BasicArrayList = pathsList!.get(index) as BasicArrayList;;
+            let geographicMapCellPositionBasicArrayList: BasicArrayList = pathsList!.get(index) as unknown as BasicArrayList;;
 
 
-            let geographicMapCellPosition: GeographicMapCellPosition = geographicMapCellPositionBasicArrayList!.get(geographicMapCellPositionBasicArrayList!.size() - 1) as GeographicMapCellPosition;;
+            let geographicMapCellPosition: GeographicMapCellPosition = geographicMapCellPositionBasicArrayList!.get(geographicMapCellPositionBasicArrayList!.size() - 1) as unknown as GeographicMapCellPosition;;
 
             currentDistance= this.layerDistanceUtil!.getDistanceAt(this, geographicMapCellPosition!.getMidPoint());
 
@@ -811,10 +811,10 @@ export class UnitLayer extends AdvancedRTSGameLayer implements BuildingEventList
 
         if(closestIndex >= 0) {
 
-            let geographicMapCellPositionBasicArrayList: BasicArrayList = pathsList!.get(closestIndex) as BasicArrayList;;
+            let geographicMapCellPositionBasicArrayList: BasicArrayList = pathsList!.get(closestIndex) as unknown as BasicArrayList;;
 
 
-            let geographicMapCellPosition: GeographicMapCellPosition = geographicMapCellPositionBasicArrayList!.get(0) as GeographicMapCellPosition;;
+            let geographicMapCellPosition: GeographicMapCellPosition = geographicMapCellPositionBasicArrayList!.get(0) as unknown as GeographicMapCellPosition;;
 
             this.teleportTo(geographicMapCellPosition);
 
@@ -835,7 +835,7 @@ export class UnitLayer extends AdvancedRTSGameLayer implements BuildingEventList
     public onMovement(trackingEvent: TrackingEvent){
 
         try { 
-            let layerInterface: AdvancedRTSGameLayer = trackingEvent!.getLayerInterface() as AdvancedRTSGameLayer;;
+            let layerInterface: AdvancedRTSGameLayer = trackingEvent!.getLayerInterface() as unknown as AdvancedRTSGameLayer;;
 
 
             if(layerInterface!.getGroupInterface()[0] != this.getGroupInterface()[0]) {
@@ -864,7 +864,7 @@ export class UnitLayer extends AdvancedRTSGameLayer implements BuildingEventList
 
     public onMovementFound(trackingEvent: TrackingEvent){
 
-        let layerInterface: AdvancedRTSGameLayer = trackingEvent!.getLayerInterface() as AdvancedRTSGameLayer;;
+        let layerInterface: AdvancedRTSGameLayer = trackingEvent!.getLayerInterface() as unknown as AdvancedRTSGameLayer;;
 
 
         if(layerInterface!.getGroupInterface()[0] != this.getGroupInterface()[0]) {
@@ -878,7 +878,7 @@ export class UnitLayer extends AdvancedRTSGameLayer implements BuildingEventList
 
     public initRangeHack(){
 
-        let basicWeaponPart: BasicWeaponPart = this.getPartInterfaceArray()[0]! as BasicWeaponPart;;
+        let basicWeaponPart: BasicWeaponPart = this.getPartInterfaceArray()[0]! as unknown as BasicWeaponPart;;
 
 
         let weaponProperties: WeaponProperties = basicWeaponPart!.getWeaponProperties()!;;
@@ -976,7 +976,7 @@ export class UnitLayer extends AdvancedRTSGameLayer implements BuildingEventList
 
     public getCurrentGeographicMapCellPosition(): GeographicMapCellPosition{
 
-        let geographicMapCompositeInterface: GeographicMapCompositeInterface = this.allBinaryGameLayerManagerP as GeographicMapCompositeInterface;;
+        let geographicMapCompositeInterface: GeographicMapCompositeInterface = this.allBinaryGameLayerManagerP as unknown as GeographicMapCompositeInterface;;
 
 
         let geographicMapInterface: BasicGeographicMap = geographicMapCompositeInterface!.getGeographicMapInterface()[0]!;;
@@ -985,7 +985,7 @@ export class UnitLayer extends AdvancedRTSGameLayer implements BuildingEventList
         let geographicMapCellPosition: GeographicMapCellPosition = geographicMapInterface!.getCellPositionAtXY(this.x + this.getHalfWidth(), this.y + this.getHalfHeight())!;;
 
 
-        let raceTrackGeographicMap: RaceTrackGeographicMap = geographicMapInterface as RaceTrackGeographicMap;;
+        let raceTrackGeographicMap: RaceTrackGeographicMap = geographicMapInterface as unknown as RaceTrackGeographicMap;;
 
 
         if(!raceTrackGeographicMap!.isValid(geographicMapCellPosition)) {
@@ -1147,7 +1147,7 @@ export class UnitLayer extends AdvancedRTSGameLayer implements BuildingEventList
         this.hashtable.put(SmallIntegerSingletonFactory.getInstance()!.getAt(1), SmallIntegerSingletonFactory.getInstance()!.getAt(globalThis.Math.trunc(AngleFactory.getInstance()!.getAt(angle)!.getValue())));
 
 
-        let salvoInterface: SalvoInterface = this.getPartInterfaceArray()[0]! as SalvoInterface;;
+        let salvoInterface: SalvoInterface = this.getPartInterfaceArray()[0]! as unknown as SalvoInterface;;
 
         salvoInterface!.process(layerManager, angle, 90);
 
@@ -1186,7 +1186,7 @@ export class UnitLayer extends AdvancedRTSGameLayer implements BuildingEventList
 
     public trackTo(reason: string){
 
-        let waypointBehaviorBase: WaypointBehaviorBase = this.waypointBehaviorBase as WaypointBehaviorBase;;
+        let waypointBehaviorBase: WaypointBehaviorBase = this.waypointBehaviorBase as unknown as WaypointBehaviorBase;;
 
 
         let nextUnvisitedPathGeographicMapCellPosition: GeographicMapCellPosition = waypointBehaviorBase!.getNextUnvisitedPathGeographicMapCellPosition()!;;
@@ -1222,7 +1222,7 @@ export class UnitLayer extends AdvancedRTSGameLayer implements BuildingEventList
 
     turnTo(dx: number, dy: number, targetAngle: number): boolean{
 
-        let waypointBehaviorBase: WaypointBehaviorBase = this.waypointBehaviorBase as WaypointBehaviorBase;;
+        let waypointBehaviorBase: WaypointBehaviorBase = this.waypointBehaviorBase as unknown as WaypointBehaviorBase;;
 
 
         let nextUnvisitedPathGeographicMapCellPosition: GeographicMapCellPosition = waypointBehaviorBase!.getNextUnvisitedPathGeographicMapCellPosition()!;;
@@ -1418,7 +1418,7 @@ export class UnitLayer extends AdvancedRTSGameLayer implements BuildingEventList
 
     handleDeltalX(dx: number, dy: number){
 
-        let waypointBehaviorBase: WaypointBehaviorBase = this.waypointBehaviorBase as WaypointBehaviorBase;;
+        let waypointBehaviorBase: WaypointBehaviorBase = this.waypointBehaviorBase as unknown as WaypointBehaviorBase;;
 
 
         let nextUnvisitedPathGeographicMapCellPosition: GeographicMapCellPosition = waypointBehaviorBase!.getNextUnvisitedPathGeographicMapCellPosition()!;;
@@ -1447,7 +1447,7 @@ export class UnitLayer extends AdvancedRTSGameLayer implements BuildingEventList
 
     handleDeltalY(dx: number, dy: number){
 
-        let waypointBehaviorBase: WaypointBehaviorBase = this.waypointBehaviorBase as WaypointBehaviorBase;;
+        let waypointBehaviorBase: WaypointBehaviorBase = this.waypointBehaviorBase as unknown as WaypointBehaviorBase;;
 
 
         let nextUnvisitedPathGeographicMapCellPosition: GeographicMapCellPosition = waypointBehaviorBase!.getNextUnvisitedPathGeographicMapCellPosition()!;;
@@ -1489,7 +1489,7 @@ export class UnitLayer extends AdvancedRTSGameLayer implements BuildingEventList
             for (
                 let index: number = list.size() - 1;index >= 0; index--) {
 
-                let steeringVisitor: SteeringVisitor = list.get(index) as SteeringVisitor;;
+                let steeringVisitor: SteeringVisitor = list.get(index) as unknown as SteeringVisitor;;
 
 
                 let anyType: any = steeringVisitor!.visit(this)!;;
@@ -1576,7 +1576,7 @@ export class UnitLayer extends AdvancedRTSGameLayer implements BuildingEventList
                 this.getUnitWaypointBehavior()!.setMoving(true);
 
 
-                let geographicMapCompositeInterface: GeographicMapCompositeInterface = this.allBinaryGameLayerManagerP as GeographicMapCompositeInterface;;
+                let geographicMapCompositeInterface: GeographicMapCompositeInterface = this.allBinaryGameLayerManagerP as unknown as GeographicMapCompositeInterface;;
 
 
                 let geographicMapInterface: BasicGeographicMap = geographicMapCompositeInterface!.getGeographicMapInterface()[0]!;;
@@ -1584,7 +1584,7 @@ export class UnitLayer extends AdvancedRTSGameLayer implements BuildingEventList
                 this.layerPartialCellPositionsUtil!.getAllDXY(geographicMapInterface, this, globalThis.Math.trunc(velocityXScaled), globalThis.Math.trunc(velocityYScaled), UnitLayer.getPartialpositionlist());
 
 
-                let cellPosition: GeographicMapCellPosition = DropCellPositionHistory.getInstance()!.getCellPositionWithDrop(UnitLayer.getPartialpositionlist()) as GeographicMapCellPosition;;
+                let cellPosition: GeographicMapCellPosition = DropCellPositionHistory.getInstance()!.getCellPositionWithDrop(UnitLayer.getPartialpositionlist()) as unknown as GeographicMapCellPosition;;
 
 
                 if(cellPosition == this.cellPositionFactory!.NONE) {
@@ -1708,7 +1708,7 @@ export class UnitLayer extends AdvancedRTSGameLayer implements BuildingEventList
 
     public onBuildingEvent(event: RTSLayerEvent){
 
-        let buildingLayer: BuildingLayer = event.getRtsLayer() as BuildingLayer;;
+        let buildingLayer: BuildingLayer = event.getRtsLayer() as unknown as BuildingLayer;;
 
         this.getUnitWaypointBehavior()!.moveAwayFromBuilding(buildingLayer);
 
@@ -1828,7 +1828,7 @@ export class UnitLayer extends AdvancedRTSGameLayer implements BuildingEventList
     //@Throws(Exception.constructor)
 
     public clearResourceAnimation(){
-        this.resourceAnimation= NullIndexedAnimationFactory.getFactoryInstance()!.getInstance(0) as IndexedAnimation;
+        this.resourceAnimation= NullIndexedAnimationFactory.getFactoryInstance()!.getInstance(0) as unknown as IndexedAnimation;
 
     }
 
@@ -1860,7 +1860,7 @@ export class UnitLayer extends AdvancedRTSGameLayer implements BuildingEventList
     }
 
 
-    private readonly CAPITAL_EVENT: CapitalEvent = new CapitalEvent(this);
+    readonly CAPITAL_EVENT: CapitalEvent = new CapitalEvent(this);
 
     //@Throws(Exception.constructor)
 
@@ -1924,7 +1924,7 @@ export class UnitLayer extends AdvancedRTSGameLayer implements BuildingEventList
 
 
         //if statement needs to be on the same line and ternary does not work the same way.
-        return this.getWaypointBehavior() as UnitWaypointBehavior;
+        return this.getWaypointBehavior() as unknown as UnitWaypointBehavior;
 
     }
 

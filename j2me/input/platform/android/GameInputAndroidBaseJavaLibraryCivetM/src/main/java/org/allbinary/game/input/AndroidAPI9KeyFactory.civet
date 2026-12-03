@@ -38,7 +38,7 @@ import { AndroidGameKey } from './AndroidGameKey.js';
 export class AndroidAPI9KeyFactory extends AndroidKeyFactory {
 
 
-    private static instance: any = NullUtil.getInstance()!.NULL_OBJECT;
+    static instance: any = NullUtil.getInstance()!.NULL_OBJECT;
 
     public static getInstance(): AndroidAPI9KeyFactory{
 
@@ -52,12 +52,12 @@ export class AndroidAPI9KeyFactory extends AndroidKeyFactory {
 
 
         //if statement needs to be on the same line and ternary does not work the same way.
-        return AndroidAPI9KeyFactory.instance as AndroidAPI9KeyFactory;
+        return AndroidAPI9KeyFactory.instance as unknown as AndroidAPI9KeyFactory;
 
     }
 
 
-    protected constructor(){
+    public constructor(){
 
         super();
         this.KEYCODE_BUTTON_L1= new AndroidGameKey(KeyEvent.KEYCODE_BUTTON_L1, "BUTTON L1");

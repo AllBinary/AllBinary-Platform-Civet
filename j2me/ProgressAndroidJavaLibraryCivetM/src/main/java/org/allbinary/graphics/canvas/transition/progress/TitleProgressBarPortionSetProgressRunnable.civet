@@ -74,7 +74,7 @@ export class TitleProgressBarPortionSetProgressRunnable extends ProgressRunnable
     public run(){
 
         try { 
-            let progressCanvas: AndroidBasicTitleProgressBar = this.progressCanvas as AndroidBasicTitleProgressBar;;
+            let progressCanvas: AndroidBasicTitleProgressBar = this.progressCanvas as unknown as AndroidBasicTitleProgressBar;;
 
             this.midletActivity!.onSetProgress(globalThis.Math.trunc((this.progressCanvas!.getValue() + this.progressCanvas!.getMaxValue() / progressCanvas!.getPortion())), this.progressCanvas!.getText());
 

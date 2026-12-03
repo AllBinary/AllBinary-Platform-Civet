@@ -93,7 +93,7 @@ export class CategoryView
 
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
 
-    private categoryInterface: CategoryInterface;
+    categoryInterface: CategoryInterface;
 
     public constructor(categoryInterface: CategoryInterface){
 
@@ -147,14 +147,14 @@ export class CategoryView
 
 
             if(InterfaceUtil.isImplemented("CategoryPropertiesInterface", anyType)) {
-                categoryPropertiesInterface= anyType as CategoryPropertiesInterface;
+                categoryPropertiesInterface= anyType as unknown as CategoryPropertiesInterface;
 
 
             }
 
             else  if(InterfaceUtil.isImplemented("CategoryInterface", anyType)) {
 
-                let categoryInterface: CategoryInterface = anyType as CategoryInterface;;
+                let categoryInterface: CategoryInterface = anyType as unknown as CategoryInterface;;
 
                 categoryPropertiesInterface= categoryInterface!.getProperties();
 

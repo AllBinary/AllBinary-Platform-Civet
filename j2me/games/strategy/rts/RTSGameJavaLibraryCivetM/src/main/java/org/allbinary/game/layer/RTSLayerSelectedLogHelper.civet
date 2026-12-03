@@ -85,7 +85,7 @@ import { PathFindingLayerInterface } from './PathFindingLayerInterface.js';
 export class RTSLayerSelectedLogHelper extends RTSLayerLogHelper {
 
 
-    private static readonly instanceC: RTSLayerSelectedLogHelper = new RTSLayerSelectedLogHelper();
+    static readonly instanceC: RTSLayerSelectedLogHelper = new RTSLayerSelectedLogHelper();
 
     public static getInstance(): RTSLayerSelectedLogHelper{
 
@@ -99,11 +99,11 @@ export class RTSLayerSelectedLogHelper extends RTSLayerLogHelper {
 
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
 
-    private readonly commonSeps: CommonSeps = CommonSeps.getInstance()!;
+    readonly commonSeps: CommonSeps = CommonSeps.getInstance()!;
 
-    private readonly positionStrings: PositionStrings = PositionStrings.getInstance()!;
+    readonly positionStrings: PositionStrings = PositionStrings.getInstance()!;
 
-    private readonly TRACKTO_TURNTO: string = "trackTo:turnTo";
+    readonly TRACKTO_TURNTO: string = "trackTo:turnTo";
 
     public setClosestGeographicMapCellHistory(associatedAdvancedRTSGameLayer: PathFindingLayerInterface, pathsList: BasicArrayList){
 

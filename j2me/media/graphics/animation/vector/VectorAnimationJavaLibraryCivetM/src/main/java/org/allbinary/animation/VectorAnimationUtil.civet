@@ -51,7 +51,7 @@ export class VectorAnimationUtil
     extends Object {
 
 
-    private static readonly instance: VectorAnimationUtil = new VectorAnimationUtil();
+    static readonly instance: VectorAnimationUtil = new VectorAnimationUtil();
 
     public static getInstance(): VectorAnimationUtil{
 
@@ -88,7 +88,7 @@ export class VectorAnimationUtil
 
         for (
             let index: number = 0;index < size; index++) {
-            nextBasicArrayList= vector.objectArray[index]! as BasicArrayList;
+            nextBasicArrayList= vector.objectArray[index]! as unknown as BasicArrayList;
 
             framePoints= this.toFrameArrayFromPointBasicArrayList(nextBasicArrayList);
 
@@ -134,7 +134,7 @@ export class VectorAnimationUtil
 
         for (
             let index: number = 0;index < size; index++) {
-            nextBasicArrayList= vector.objectArray[index]! as BasicArrayList;
+            nextBasicArrayList= vector.objectArray[index]! as unknown as BasicArrayList;
 
             framePoints= this.toFrameArrayFromPointBasicArrayList(nextBasicArrayList);
 
@@ -177,7 +177,7 @@ export class VectorAnimationUtil
         for (
             let index: number = 0;index < size; index++) {
 
-            let nextPoint: GPoint = list.objectArray[index]! as GPoint;;
+            let nextPoint: GPoint = list.objectArray[index]! as unknown as GPoint;;
 
             points[index]![0]= nextPoint!.getX();
 

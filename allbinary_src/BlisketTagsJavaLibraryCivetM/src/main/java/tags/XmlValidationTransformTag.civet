@@ -87,12 +87,12 @@ export class XmlValidationTransformTag extends TransformTag {
             let helperClass: Function = this.getHelper()!.constructor!;;
 
 
-            let method: Method = helperClass!.getMethod(commonStrings!.IS_VALID, 
+            let method: Method = helperClass!.getMethod(this.commonStrings!.IS_VALID, 
                 null)!;;
 
 
             let result: Boolean = method.invoke(this.getHelper(), 
-                null) as Boolean;;
+                null) as unknown as Boolean;;
 
 
 

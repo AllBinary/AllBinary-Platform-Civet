@@ -95,9 +95,9 @@ export class BasicUriResolver
 
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
 
-    private readonly uriResolverStrings: URIResolverStrings = URIResolverStrings.getInstance()!;
+    readonly uriResolverStrings: URIResolverStrings = URIResolverStrings.getInstance()!;
 
-    private extension: string;
+    extension: string;
 
     public constructor(extension: string){
 
@@ -131,7 +131,7 @@ export class BasicUriResolver
             stringBuffer!.append(href);
 
 
-            let abPath: AbPath = new AbFilePath(stringBuffer!.toString()) as AbPath;;
+            let abPath: AbPath = new AbFilePath(stringBuffer!.toString()) as unknown as AbPath;;
 
 
             if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.XMLLOGGING)) {

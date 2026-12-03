@@ -74,7 +74,7 @@ type NullUtil<T = any, U = any> = import('../../../logic/NullUtil.js').NullUtil;
 export class CollidableWeaponBehavior extends CollidableDestroyableDamageableBehavior {
 
 
-    private static NULL_COLLIDABLE_WEAPON_BEHAVIOR: any = NullUtil.getInstance()!.NULL_OBJECT;
+    static NULL_COLLIDABLE_WEAPON_BEHAVIOR: any = NullUtil.getInstance()!.NULL_OBJECT;
 
     public static getNullInstance(): CollidableWeaponBehavior{
 
@@ -88,12 +88,12 @@ export class CollidableWeaponBehavior extends CollidableDestroyableDamageableBeh
 
 
         //if statement needs to be on the same line and ternary does not work the same way.
-        return CollidableWeaponBehavior.NULL_COLLIDABLE_WEAPON_BEHAVIOR as CollidableWeaponBehavior;
+        return CollidableWeaponBehavior.NULL_COLLIDABLE_WEAPON_BEHAVIOR as unknown as CollidableWeaponBehavior;
 
     }
 
 
-    private collided: boolean= false;
+    collided: boolean= false;
 
     collisionHelper: CollisionHelper;
 
@@ -158,9 +158,9 @@ export class CollidableWeaponBehavior extends CollidableDestroyableDamageableBeh
 
     public isCollisionInterface(ownerLayer: CollidableCompositeLayer, collidableInterfaceCompositeInterface: CollidableInterfaceCompositeInterface): boolean{
 
-        if(this.collisionHelper!.isCollidable(collidableInterfaceCompositeInterface as CollidableCompositeLayer)) {
+        if(this.collisionHelper!.isCollidable(collidableInterfaceCompositeInterface as unknown as CollidableCompositeLayer)) {
 
-            let layerInterface: AllBinaryLayer = collidableInterfaceCompositeInterface as unknown as AllBinaryLayer;;
+            let layerInterface: AllBinaryLayer = collidableInterfaceCompositeInterface as unknown as unknown as AllBinaryLayer;;
 
 
             if(ownerLayer!.getGroupInterface()[0] != layerInterface!.getGroupInterface()[0]) {
@@ -194,10 +194,10 @@ export class CollidableWeaponBehavior extends CollidableDestroyableDamageableBeh
 
     public collideInterface(ownerLayer: CollidableCompositeLayer, collidableInterfaceCompositeInterface: CollidableInterfaceCompositeInterface){
 
-        let ownerDamageableInterface: DamageableInterface = ownerLayer as unknown as DamageableInterface;;
+        let ownerDamageableInterface: DamageableInterface = ownerLayer as unknown as unknown as DamageableInterface;;
 
 
-        let damageableInterface: DamageableInterface = collidableInterfaceCompositeInterface as unknown as DamageableInterface;;
+        let damageableInterface: DamageableInterface = collidableInterfaceCompositeInterface as unknown as unknown as DamageableInterface;;
 
         this.damageUtil!.process(ownerDamageableInterface, damageableInterface);
 

@@ -53,7 +53,7 @@ export class InputAutomationModuleServiceConsumer extends InputAutomationService
 
 
     public constructor(bundleContext: BundleContext){
-        super(InputAutomationModuleServiceInterface.toString()!, bundleContext, new InputAutomationModuleOSGIServiceVisitor());
+        super(('InputAutomationModuleServiceInterface' as unknown as Function).toString()!, bundleContext, new InputAutomationModuleOSGIServiceVisitor());
 
 
         //For kotlin this is before the body of the constructor.

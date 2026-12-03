@@ -83,11 +83,11 @@ import { AbTagData } from './AbTagData.js';
 export class MultipartRequestParamForwardTag extends CustomTagSupport {
 
 
-    private page: string;
+    page: string;
 
-    private command: string;
+    command: string;
 
-    private paramVector: BasicArrayList;
+    paramVector: BasicArrayList;
 
     public setPage(page: string){
         this.page= page;
@@ -112,7 +112,7 @@ export class MultipartRequestParamForwardTag extends CustomTagSupport {
     public doStartTag(): number{
 
         try { 
-            let parentTag: HelperTag = this.getParent() as HelperTag;;
+            let parentTag: HelperTag = this.getParent() as unknown as HelperTag;;
 
             ParentInventoryTagHelper.getInstance()!.isValid(this, parentTag);
 

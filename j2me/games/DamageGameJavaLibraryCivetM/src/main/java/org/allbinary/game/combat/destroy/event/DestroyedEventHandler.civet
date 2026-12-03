@@ -70,7 +70,7 @@ import { DestroyedEventListenerInterface } from './DestroyedEventListenerInterfa
 export class DestroyedEventHandler extends BasicEventHandler {
 
 
-    private static readonly instance: DestroyedEventHandler = new DestroyedEventHandler();
+    static readonly instance: DestroyedEventHandler = new DestroyedEventHandler();
     //@Synchronized //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
 
     public static getInstance(): DestroyedEventHandler{
@@ -83,7 +83,7 @@ export class DestroyedEventHandler extends BasicEventHandler {
     }
 
 
-    private readonly list: BasicArrayList = new BasicArrayListD();
+    readonly list: BasicArrayList = new BasicArrayListD();
 
     private constructor(){
 
@@ -131,9 +131,9 @@ export class DestroyedEventHandler extends BasicEventHandler {
             let index: number = this.list.size()!;--index >= 0; ) {
 
             try { 
-                let collidableDestroyableDamageableLayer: CollidableDestroyableDamageableLayer = this.list.objectArray[index]! as CollidableDestroyableDamageableLayer;;
+                let collidableDestroyableDamageableLayer: CollidableDestroyableDamageableLayer = this.list.objectArray[index]! as unknown as CollidableDestroyableDamageableLayer;;
 
-                collidableDestroyableDamageableLayer!.onDestroyed(eventObject as DestroyedEvent);
+                collidableDestroyableDamageableLayer!.onDestroyed(eventObject as unknown as DestroyedEvent);
 
             }
             catch (caught: any) {
@@ -157,9 +157,9 @@ export class DestroyedEventHandler extends BasicEventHandler {
 
     process(eventObject: AllBinaryEventObject, eventListenerInterface: EventListenerInterface){
 
-        let destroyedEventListenerInterface: DestroyedEventListenerInterface = eventListenerInterface as DestroyedEventListenerInterface;;
+        let destroyedEventListenerInterface: DestroyedEventListenerInterface = eventListenerInterface as unknown as DestroyedEventListenerInterface;;
 
-        destroyedEventListenerInterface!.onDestroyed(eventObject as DestroyedEvent);
+        destroyedEventListenerInterface!.onDestroyed(eventObject as unknown as DestroyedEvent);
 
     }
 

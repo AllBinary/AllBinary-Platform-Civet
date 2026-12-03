@@ -75,7 +75,7 @@ export class InputAutomationModuleOSGIServiceVisitor
 
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
 
-    private readonly commonStrings: CommonStrings = CommonStrings.getInstance()!;
+    readonly commonStrings: CommonStrings = CommonStrings.getInstance()!;
 
     public constructor(){
 
@@ -96,7 +96,7 @@ export class InputAutomationModuleOSGIServiceVisitor
 
 
         //if statement needs to be on the same line and ternary does not work the same way.
-        return this.visit(anyType as OSGIServiceInterface);;
+        return this.visit(anyType as unknown as OSGIServiceInterface);;
 
     }
 
@@ -104,7 +104,7 @@ export class InputAutomationModuleOSGIServiceVisitor
     public visit$overload2(osgiServiceInterface: OSGIServiceInterface): Boolean{
 
         try { 
-            let inputAutomationModuleService: InputAutomationModuleService = osgiServiceInterface as InputAutomationModuleService;;
+            let inputAutomationModuleService: InputAutomationModuleService = osgiServiceInterface as unknown as InputAutomationModuleService;;
 
 
             let inputAutomationModuleInterfaceArray: InputAutomationModuleFactoryInterface[] = inputAutomationModuleService!.getInputAutomationModuleInterfaceArray()!;;

@@ -76,9 +76,9 @@ export class AbSqlBean extends AbSqlRow {
 
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
 
-    private readonly METHOD_GET_FIELD: string = "getField";
+    readonly METHOD_GET_FIELD: string = "getField";
 
-    private readonly METHOD_IS_SUBSET_OF_ENTRY: string = "isSubsetOfEntry";
+    readonly METHOD_IS_SUBSET_OF_ENTRY: string = "isSubsetOfEntry";
 
     public constructor(databaseConnectionInfoInterface: DbConnectionInfo){
         super(databaseConnectionInfoInterface);
@@ -127,7 +127,7 @@ export class AbSqlBean extends AbSqlRow {
             let field: string = this.stringUtil!.EMPTY_STRING;;
 
 
-            let rset: ResultSet = executeSQLStatement(sqlStatement)!;;
+            let rset: ResultSet = this.executeSQLStatement(sqlStatement)!;;
 
 
             while(rset.next()) {
@@ -253,7 +253,7 @@ export class AbSqlBean extends AbSqlRow {
             let sqlStatement: string = stringBuffer!.toString()!;;
 
 
-            let rset: ResultSet = executeSQLStatement(sqlStatement)!;;
+            let rset: ResultSet = this.executeSQLStatement(sqlStatement)!;;
 
 
             while(rset.next()) {
@@ -365,7 +365,7 @@ export class AbSqlBean extends AbSqlRow {
             let sqlStatement: string = stringBuffer!.toString()!;;
 
 
-            let rset: ResultSet = executeSQLStatement(sqlStatement)!;;
+            let rset: ResultSet = this.executeSQLStatement(sqlStatement)!;;
 
 
             let columnName: string;;

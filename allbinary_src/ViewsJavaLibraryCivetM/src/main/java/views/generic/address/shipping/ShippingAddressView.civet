@@ -85,7 +85,7 @@ export class ShippingAddressView extends HttpStoreComponentView implements DomNo
 
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
 
-    private request: HttpServletRequest;
+    request: HttpServletRequest;
 
     streetAddress: StreetAddress;
 
@@ -96,9 +96,9 @@ export class ShippingAddressView extends HttpStoreComponentView implements DomNo
         //For kotlin this is before the body of the constructor.
 
 
-        let httpTransformInfoInterface: TransformInfoHttpInterface = this.getTransformInfoInterface() as TransformInfoHttpInterface;;
+        let httpTransformInfoInterface: TransformInfoHttpInterface = this.getTransformInfoInterface() as unknown as TransformInfoHttpInterface;;
 
-        this.request= httpTransformInfoInterface!.getPageContext()!.getRequest() as HttpServletRequest;
+        this.request= httpTransformInfoInterface!.getPageContext()!.getRequest() as unknown as HttpServletRequest;
 
     }
 
@@ -153,9 +153,9 @@ export class ShippingAddressView extends HttpStoreComponentView implements DomNo
 
 
     public addDomNodeInterfaces(){
-        this.addDomNodeInterface(this as DomNodeInterface);
+        this.addDomNodeInterface(this as unknown as DomNodeInterface);
 
-        this.addDomNodeInterface(new StatesView() as DomNodeInterface);
+        this.addDomNodeInterface(new StatesView() as unknown as DomNodeInterface);
 
     }
 

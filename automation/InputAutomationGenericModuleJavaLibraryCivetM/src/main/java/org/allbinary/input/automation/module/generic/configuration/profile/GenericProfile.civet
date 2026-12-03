@@ -86,29 +86,29 @@ export class GenericProfile
     extends Object {
 
 
-    readonly logUtil: LogUtil = LogUtil.getInstance()!;
+    logUtil: LogUtil = LogUtil.getInstance()!;
 
-    private name: string;
+    name: string;
 
-    private vector: BasicArrayList;
+    vector: BasicArrayList;
 
-    private genericProfileActions: GenericProfileActions;
+    genericProfileActions: GenericProfileActions;
 
     public constructor(...args: any[]) {
         super();if(args.length === 1 && args[0] instanceof Node) {
 
-            this.constructor$0(args[0]);
+            this.constructor$GenericProfile$0(args[0]);
 
         }
         else if(args.length === 1) {
 
-            this.constructor$1(args[0]);
+            this.constructor$GenericProfile$1(args[0]);
 
         }
 
     }
 
-    private constructor$0(node: Node): void {
+    private constructor$GenericProfile$0(node: Node): void {
         this.setName(DomNodeHelper.getTextNodeValue(node));
 
         this.vector= new BasicArrayListD();
@@ -144,7 +144,7 @@ export class GenericProfile
 
     }
 
-    private constructor$1(name: string): void {
+    private constructor$GenericProfile$1(name: string): void {
         this.setName(name);
 
         this.vector= new BasicArrayListD();
@@ -191,7 +191,7 @@ export class GenericProfile
         for (
             let index: number = 0;index < size; index++) {
 
-            let genericProfileDataWorkerType: GenericProfileDataWorkerType = this.vector.get(index) as GenericProfileDataWorkerType;;
+            let genericProfileDataWorkerType: GenericProfileDataWorkerType = this.vector.get(index) as unknown as GenericProfileDataWorkerType;;
 
             node.appendChild(genericProfileDataWorkerType!.toXmlNode(document));
 

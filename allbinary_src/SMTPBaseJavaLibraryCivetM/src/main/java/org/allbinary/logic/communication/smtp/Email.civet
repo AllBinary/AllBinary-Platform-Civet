@@ -127,45 +127,45 @@ export class Email
     implements EmailInterface {
 
 
-    private static readonly DEBUG: string = "mail.debug";
+    static readonly DEBUG: string = "mail.debug";
 
-    private static readonly SMTP_HOST: string = "mail.smtp.host";
+    static readonly SMTP_HOST: string = "mail.smtp.host";
 
-    private static readonly SMTP_PORT: string = "mail.smtp.port";
+    static readonly SMTP_PORT: string = "mail.smtp.port";
 
-    private static readonly SMTP_USER: string = "mail.smtp.user";
+    static readonly SMTP_USER: string = "mail.smtp.user";
 
-    private static readonly SMTP_RETURN_ADDRESS: string = "mail.from";
+    static readonly SMTP_RETURN_ADDRESS: string = "mail.from";
 
-    private static readonly SMTP_LOCAL_HOST: string = "mail.smtp.localhost";
+    static readonly SMTP_LOCAL_HOST: string = "mail.smtp.localhost";
 
-    readonly logUtil: LogUtil = LogUtil.getInstance()!;
+    logUtil: LogUtil = LogUtil.getInstance()!;
 
-    private commonStrings: CommonStrings = CommonStrings.getInstance()!;
+    commonStrings: CommonStrings = CommonStrings.getInstance()!;
 
-    private msg: MimeMessage;
+    msg: MimeMessage;
 
-    private properties: Properties;
+    properties: Properties;
 
-    private bs: ByteArrayOutputStream;
+    bs: ByteArrayOutputStream;
 
-    private isDebug: boolean;
+    isDebug: boolean;
 
     public constructor(...args: any[]) {
         super();if(args.length === 7) {
 
-            this.constructor$0(args[0], args[1], args[2], args[3], args[4], args[5], args[6]);
+            this.constructor$Email$0(args[0], args[1], args[2], args[3], args[4], args[5], args[6]);
 
         }
         else if(args.length === 8) {
 
-            this.constructor$1(args[0], args[1], args[2], args[3], args[4], args[5], args[6], args[7]);
+            this.constructor$Email$1(args[0], args[1], args[2], args[3], args[4], args[5], args[6], args[7]);
 
         }
 
     }
 
-    private constructor$0(from: string, to: string, subject: string, server: string, textBody: string, htmlAttachment: string, contentBase: string): void {
+    private constructor$Email$0(from: string, to: string, subject: string, server: string, textBody: string, htmlAttachment: string, contentBase: string): void {
         this.isDebug= false;
 
         this.init(from, to, subject, server, textBody, htmlAttachment, contentBase);
@@ -173,7 +173,7 @@ export class Email
 
     }
 
-    private constructor$1(from: string, to: string, subject: string, server: string, textBody: string, htmlAttachment: string, contentBase: string, isDebug: boolean): void {
+    private constructor$Email$1(from: string, to: string, subject: string, server: string, textBody: string, htmlAttachment: string, contentBase: string, isDebug: boolean): void {
         this.isDebug= isDebug;
 
         this.init(from, to, subject, server, textBody, htmlAttachment, contentBase);
@@ -224,7 +224,7 @@ export class Email
 
             }
 
-            this.init(server, null as Authenticator, [
+            this.init(server, null as unknown as Authenticator, [
                     new InternetAddress(from)
                 ], [
                     new InternetAddress(to)
@@ -490,7 +490,7 @@ export class Email
             hashMap!.put(EmailData.SUBJECT, this.msg.getSubject());
 
 
-            let mimeMultipart: MimeMultipart = this.msg.getContent() as MimeMultipart;;
+            let mimeMultipart: MimeMultipart = this.msg.getContent() as unknown as MimeMultipart;;
 
 
             if(mimeMultipart != 

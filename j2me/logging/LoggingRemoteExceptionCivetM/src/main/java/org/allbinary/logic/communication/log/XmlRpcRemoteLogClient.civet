@@ -87,7 +87,7 @@ type ABHashtable<T = any, U = any> = import('../../../util/ABHashtable.js').ABHa
 export class XmlRpcRemoteLogClient extends XmlRpcAbeClient {
 
 
-    private readonly noCrypt: NoCrypt = new NoCrypt();
+    readonly noCrypt: NoCrypt = new NoCrypt();
 
     public constructor(clientInfo: AbeClientInformationInterface){
         super(clientInfo, "SSLLogServ.logUtil");
@@ -106,7 +106,7 @@ export class XmlRpcRemoteLogClient extends XmlRpcAbeClient {
             let param: BasicArrayList = new BasicArrayListD();;
 
 
-            let serverUrl: string = getClientInfo()!.getLicenseServer(this.getServer())!;;
+            let serverUrl: string = this.getClientInfo()!.getLicenseServer(this.getServer())!;;
 
 
             let index: number = serverUrl!.lastIndexOf("/")!;;
@@ -121,7 +121,7 @@ export class XmlRpcRemoteLogClient extends XmlRpcAbeClient {
             xmlRpcClient!.setBasicAuthentication(StringUtil.getInstance()!.EMPTY_STRING, StringUtil.getInstance()!.EMPTY_STRING);
 
 
-            let hashtable: ABHashtable<any, any> = anyType as ABHashtable<any, any>;;
+            let hashtable: ABHashtable<any, any> = anyType as unknown as ABHashtable<any, any>;;
 
             param.add(hashtable);
 
@@ -144,7 +144,7 @@ export class XmlRpcRemoteLogClient extends XmlRpcAbeClient {
                 console.log("IOException Trying Other Servers");
 
 
-                if(!e.getMessage()!.startsWith(HOST_NOT_RESOLVED)) {
+                if(!e.getMessage()!.startsWith(this.HOST_NOT_RESOLVED)) {
 
 
 
@@ -158,7 +158,7 @@ export class XmlRpcRemoteLogClient extends XmlRpcAbeClient {
 
 
 
-                    throw new Exception(HOST_NOT_RESOLVED_MSG);
+                    throw new Exception(this.HOST_NOT_RESOLVED_MSG);
 
 
                 }

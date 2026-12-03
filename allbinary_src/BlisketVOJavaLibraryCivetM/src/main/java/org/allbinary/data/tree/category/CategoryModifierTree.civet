@@ -81,7 +81,7 @@ export class CategoryModifierTree extends CategoryPrivateTree implements Categor
 
     readonly commonStrings: CommonStrings = CommonStrings.getInstance()!;
 
-    private readonly directory: Directory = Directory.getInstance()!;
+    readonly directory: Directory = Directory.getInstance()!;
 
     public constructor(categoryFactoryInterface: CategoryFactoryInterface){
         super(categoryFactoryInterface);
@@ -161,7 +161,7 @@ export class CategoryModifierTree extends CategoryPrivateTree implements Categor
 
     //@Synchronized //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
 
-    public delete(parentCategoryInterface: CategoryInterface, existingChildCategoryInterface: CategoryInterface){
+    public delete(parentCategoryInterface: any, existingChildCategoryInterface?: any){
 
         try { 
             if(parentCategoryInterface!.isValid().valueOf()) {

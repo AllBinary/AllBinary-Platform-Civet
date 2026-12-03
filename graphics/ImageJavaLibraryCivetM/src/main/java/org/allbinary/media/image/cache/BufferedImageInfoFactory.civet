@@ -57,7 +57,7 @@ export class BufferedImageInfoFactory
     extends Object {
 
 
-    private static hashMap: HashMap<any, any> = StdUtil.getInstance()!.createHashMap()!;
+    static hashMap: HashMap<any, any> = StdUtil.getInstance()!.createHashMap()!;
 
     public static getInstance(width: number, height: number, type: number): BufferedImageInfo{
 
@@ -73,7 +73,7 @@ export class BufferedImageInfoFactory
         let key: string = stringbuffer.toString()!;;
 
 
-        let bufferedImageInfo: BufferedImageInfo = BufferedImageInfoFactory.hashMap!.get(key) as BufferedImageInfo;;
+        let bufferedImageInfo: BufferedImageInfo = BufferedImageInfoFactory.hashMap!.get(key) as unknown as BufferedImageInfo;;
 
 
         if(bufferedImageInfo == 

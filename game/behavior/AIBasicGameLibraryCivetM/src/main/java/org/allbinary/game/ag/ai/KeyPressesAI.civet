@@ -65,7 +65,7 @@ type ABHashtable<T = any, U = any> = import('../../../util/ABHashtable.js').ABHa
 export class KeyPressesAI extends BasicAI {
 
 
-    private on: boolean = true;
+    on: boolean = true;
 
     keys: Integer[];
 
@@ -89,7 +89,7 @@ export class KeyPressesAI extends BasicAI {
 
         for (
             let index: number = 0;index < size; index++) {
-            this.keys[index]= hashtable.get(objectArray[index]!) as Integer;
+            this.keys[index]= hashtable.get(objectArray[index]!) as unknown as Integer;
 
         }
 

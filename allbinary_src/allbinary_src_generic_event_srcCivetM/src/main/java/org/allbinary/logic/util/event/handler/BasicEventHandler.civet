@@ -86,7 +86,7 @@ export class BasicEventHandler
 
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
 
-    private eventListenerInterfaceList: BasicArrayList;
+    eventListenerInterfaceList: BasicArrayList;
 
     public constructor(){
 
@@ -117,7 +117,7 @@ export class BasicEventHandler
         while(index < this.eventListenerInterfaceList!.size()) {
 
             try {
-                eventListenerInterface= this.eventListenerInterfaceList!.objectArray[index]! as EventListenerInterface;
+                eventListenerInterface= this.eventListenerInterfaceList!.objectArray[index]! as unknown as EventListenerInterface;
 
                 stringBuffer!.append(LISTENER);
 
@@ -207,7 +207,7 @@ export class BasicEventHandler
         while(index < this.eventListenerInterfaceList!.size()) {
 
             try {
-                eventListenerInterface= this.eventListenerInterfaceList!.objectArray[index]! as EventListenerInterface;
+                eventListenerInterface= this.eventListenerInterfaceList!.objectArray[index]! as unknown as EventListenerInterface;
 
                 this.process(eventObject, eventListenerInterface);
 

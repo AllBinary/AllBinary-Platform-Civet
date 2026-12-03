@@ -42,7 +42,7 @@ export class PlatformKeyFactory
     extends Object {
 
 
-    private static instance: any = NullUtil.getInstance()!.NULL_OBJECT;
+    static instance: any = NullUtil.getInstance()!.NULL_OBJECT;
 
     public static getInstance(): PlatformKeyFactory{
 
@@ -56,12 +56,12 @@ export class PlatformKeyFactory
 
 
         //if statement needs to be on the same line and ternary does not work the same way.
-        return PlatformKeyFactory.instance as PlatformKeyFactory;
+        return PlatformKeyFactory.instance as unknown as PlatformKeyFactory;
 
     }
 
 
-    private readonly androidKeyFactory: AndroidKeyFactory = ActivityFractureControllerUtilFactory.getInstance()!;
+    readonly androidKeyFactory: AndroidKeyFactory = ActivityFractureControllerUtilFactory.getInstance()!;
 
     public getString(keyCode: number): string{
 

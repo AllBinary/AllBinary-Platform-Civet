@@ -60,7 +60,7 @@ export class HardwareFactory
     extends Object {
 
 
-    private static readonly instance: HardwareFactory = new HardwareFactory();
+    static readonly instance: HardwareFactory = new HardwareFactory();
     static getInstance(...args: any[]): any {
 
 
@@ -93,7 +93,7 @@ export class HardwareFactory
 
 
                 //if statement needs to be on the same line and ternary does not work the same way.
-                return new LinuxHardware() as HardwareInterface;
+                return new LinuxHardware() as unknown as HardwareInterface;
 
 
             }
@@ -103,7 +103,7 @@ export class HardwareFactory
 
 
                 //if statement needs to be on the same line and ternary does not work the same way.
-                return new WindowsHardware() as HardwareInterface;
+                return new WindowsHardware() as unknown as HardwareInterface;
 
 
             }

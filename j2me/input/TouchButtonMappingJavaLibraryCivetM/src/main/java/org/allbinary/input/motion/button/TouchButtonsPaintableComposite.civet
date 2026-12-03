@@ -108,13 +108,13 @@ export class TouchButtonsPaintableComposite extends ProcessPaintable implements 
 
     readonly commonStrings: CommonStrings = CommonStrings.getInstance()!;
 
-    private inputMappingInterface: InputMappingInterface;
+    inputMappingInterface: InputMappingInterface;
 
     touchButtonsPaintable: TouchButtonsMappingPaintable;
 
-    private timeHelper: TimeDelayHelper = new TimeDelayHelper(250);
+    timeHelper: TimeDelayHelper = new TimeDelayHelper(250);
 
-    private released: boolean = true;
+    released: boolean = true;
 
     public constructor(inputMappingInterface: InputMappingInterface, basicColor: BasicColor){
 
@@ -134,13 +134,13 @@ export class TouchButtonsPaintableComposite extends ProcessPaintable implements 
     }
 
 
-    private readonly METHOD_NAME: string = "onCompleteMotionGestureInputEvent";
+    readonly METHOD_NAME: string = "onCompleteMotionGestureInputEvent";
 
-    private readonly RELEASE: string = "Ignoring: MotionGestureInput Release";
+    readonly RELEASE: string = "Ignoring: MotionGestureInput Release";
 
-    private readonly FAST_REPEAT: string = "Ignoring: MotionGestureInput Repeated To Quickly";
+    readonly FAST_REPEAT: string = "Ignoring: MotionGestureInput Repeated To Quickly";
 
-    private readonly IGNORE: string = "Ignoring: Until Released";
+    readonly IGNORE: string = "Ignoring: Until Released";
 
     public onCompleteMotionGestureInputEvent(completeMotionGestureInputEvent: CompleteMotionGestureInputEvent){
 
@@ -151,7 +151,7 @@ export class TouchButtonsPaintableComposite extends ProcessPaintable implements 
             let touchMotionGestureFactory: TouchMotionGestureFactory = TouchMotionGestureFactory.getInstance()!;;
 
 
-            let gameKeyCompleteMotionGestureInputEvent: GameKeyCompleteMotionGestureInputEvent = completeMotionGestureInputEvent as GameKeyCompleteMotionGestureInputEvent;;
+            let gameKeyCompleteMotionGestureInputEvent: GameKeyCompleteMotionGestureInputEvent = completeMotionGestureInputEvent as unknown as GameKeyCompleteMotionGestureInputEvent;;
 
 
             let gameKey: GameKey = gameKeyCompleteMotionGestureInputEvent!.getGameKey()!;;

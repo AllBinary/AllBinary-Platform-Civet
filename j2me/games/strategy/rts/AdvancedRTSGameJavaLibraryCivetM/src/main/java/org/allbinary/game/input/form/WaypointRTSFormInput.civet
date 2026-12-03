@@ -163,7 +163,7 @@ import { PrimaryWaypointHelper } from './PrimaryWaypointHelper.js';
 export class WaypointRTSFormInput extends RTSFormInput {
 
 
-    private readonly WAYPOINT_EVENT: RTSLayerEvent = new RTSLayerEvent(NullRTSLayer.NULL_RTS_LAYER);
+    readonly WAYPOINT_EVENT: RTSLayerEvent = new RTSLayerEvent(NullRTSLayer.NULL_RTS_LAYER);
 
     readonly dragToSpotGameNotificationEvent: GameNotificationEvent;
 
@@ -177,9 +177,9 @@ export class WaypointRTSFormInput extends RTSFormInput {
 
     readonly noMoneyGameNotificationEvent: GameNotificationEvent;
 
-    private isPrimaryWaypointCreator: boolean;
+    isPrimaryWaypointCreator: boolean;
 
-    private stickyAssociatedRtsLayer: PathFindingLayerInterface = NullPathFindingLayer.NULL_PATH_FINDING_LAYER;
+    stickyAssociatedRtsLayer: PathFindingLayerInterface = NullPathFindingLayer.NULL_PATH_FINDING_LAYER;
 
     public constructor(groupInterface: Group[], isPrimaryWaypointCreator: boolean){
         super(groupInterface);
@@ -216,7 +216,7 @@ export class WaypointRTSFormInput extends RTSFormInput {
         super.setAllBinaryGameLayerManager(allBinaryGameLayerManager);
 
 
-        let geographicMapCompositeInterface: GeographicMapCompositeInterface = allBinaryGameLayerManager as GeographicMapCompositeInterface;;
+        let geographicMapCompositeInterface: GeographicMapCompositeInterface = allBinaryGameLayerManager as unknown as GeographicMapCompositeInterface;;
 
 
         let geographicMapInterface: BasicGeographicMap = geographicMapCompositeInterface!.getGeographicMapInterface()[0]!;;
@@ -246,7 +246,7 @@ export class WaypointRTSFormInput extends RTSFormInput {
 
             if(this.isStickyItemSelected() && associatedRtsLayer == CollidableDestroyableDamageableLayer.getNullInstance()) {
 
-                let geographicMapCompositeInterface: GeographicMapCompositeInterface = layerManager as GeographicMapCompositeInterface;;
+                let geographicMapCompositeInterface: GeographicMapCompositeInterface = layerManager as unknown as GeographicMapCompositeInterface;;
 
 
                 let geographicMapInterface: BasicGeographicMap = geographicMapCompositeInterface!.getGeographicMapInterface()[0]!;;
@@ -314,12 +314,12 @@ export class WaypointRTSFormInput extends RTSFormInput {
             let cellPoint: GPoint = geographicMapCellPosition!.getPoint()!;;
 
 
-            let rtsLayer: RTSLayer = this.newUnconstructedRTSLayerInterfaceArray[itemIndex]! as RTSLayer;;
+            let rtsLayer: RTSLayer = this.newUnconstructedRTSLayerInterfaceArray[itemIndex]! as unknown as RTSLayer;;
 
             rtsLayer!.setPosition(cellPoint!.getX(), cellPoint!.getY(), rtsLayer!.getZP());
 
 
-            let geographicMapCompositeInterface: GeographicMapCompositeInterface = rtsLayer!.allBinaryGameLayerManagerP as GeographicMapCompositeInterface;;
+            let geographicMapCompositeInterface: GeographicMapCompositeInterface = rtsLayer!.allBinaryGameLayerManagerP as unknown as GeographicMapCompositeInterface;;
 
 
             let geographicMapInterface: BasicGeographicMap = geographicMapCompositeInterface!.getGeographicMapInterface()[0]!;;
@@ -329,7 +329,7 @@ export class WaypointRTSFormInput extends RTSFormInput {
 
         }
 
-        this.attemptBuild(rtsPlayerLayerInterface, layerManager, this.newUnconstructedRTSLayerInterfaceArray[itemIndex]! as RTSLayer, itemIndex);
+        this.attemptBuild(rtsPlayerLayerInterface, layerManager, this.newUnconstructedRTSLayerInterfaceArray[itemIndex]! as unknown as RTSLayer, itemIndex);
 
     }
 
@@ -345,7 +345,7 @@ export class WaypointRTSFormInput extends RTSFormInput {
 
         this.setStickyItemSelected(true);
 
-        this.stickyAssociatedRtsLayer= associatedRtsLayer as RTSLayer;
+        this.stickyAssociatedRtsLayer= associatedRtsLayer as unknown as RTSLayer;
 
         this.getHashtable()!.put(Layer.ID, associatedRtsLayer);
 
@@ -399,13 +399,13 @@ export class WaypointRTSFormInput extends RTSFormInput {
         }
 
 
-        let geographicMapCompositeInterface: GeographicMapCompositeInterface = layerManager as GeographicMapCompositeInterface;;
+        let geographicMapCompositeInterface: GeographicMapCompositeInterface = layerManager as unknown as GeographicMapCompositeInterface;;
 
 
         let geographicMapInterface: BasicGeographicMap = geographicMapCompositeInterface!.getGeographicMapInterface()[0]!;;
 
 
-        let raceTrackGeographicMapCellTypeFactory: RaceTrackGeographicMapCellTypeFactory = geographicMapInterface!.getGeographicMapCellTypeFactory() as RaceTrackGeographicMapCellTypeFactory;;
+        let raceTrackGeographicMapCellTypeFactory: RaceTrackGeographicMapCellTypeFactory = geographicMapInterface!.getGeographicMapCellTypeFactory() as unknown as RaceTrackGeographicMapCellTypeFactory;;
 
 
         let geographicMapCellType: GeographicMapCellType;;
@@ -416,7 +416,7 @@ export class WaypointRTSFormInput extends RTSFormInput {
 
         for (
             let index: number = list.size()!;--index >= 0; ) {
-            geographicMapCellType= geographicMapInterface!.getCellTypeAt(list.get(index) as GeographicMapCellPosition);
+            geographicMapCellType= geographicMapInterface!.getCellTypeAt(list.get(index) as unknown as GeographicMapCellPosition);
 
 
             if(raceTrackGeographicMapCellTypeFactory!.isPath(geographicMapCellType)) {
@@ -477,24 +477,24 @@ export class WaypointRTSFormInput extends RTSFormInput {
             let geographicMapCellPosition: GeographicMapCellPosition = geographicMapInterface!.getCellPositionAtXY(layerInterface!.getXP(), layerInterface!.getYP())!;;
 
 
-            let waypointLayer: WaypointLayer = layerInterface as WaypointLayer;;
+            let waypointLayer: WaypointLayer = layerInterface as unknown as WaypointLayer;;
 
             this.addWayPoint(waypointLayer);
 
 
-            let rtsPlayerGameInput: RTSPlayerGameInput = rtsPlayerLayerInterface!.getPlayerGameInput() as RTSPlayerGameInput;;
+            let rtsPlayerGameInput: RTSPlayerGameInput = rtsPlayerLayerInterface!.getPlayerGameInput() as unknown as RTSPlayerGameInput;;
 
             rtsPlayerGameInput!.setSelectedRTSLayer(layerInterface, geographicMapCellPosition);
 
 
-            let advancedRTSPlayerLayerInterface: AdvancedRTSPlayerLayerInterface = rtsPlayerLayerInterface as AdvancedRTSPlayerLayerInterface;;
+            let advancedRTSPlayerLayerInterface: AdvancedRTSPlayerLayerInterface = rtsPlayerLayerInterface as unknown as AdvancedRTSPlayerLayerInterface;;
 
             advancedRTSPlayerLayerInterface!.getAdvancedPlayerOwnedRTSLayers()!.addWaypoint(layerInterface);
 
             layerManager!.append(layerInterface);
 
 
-            let waypointAvancedRTSGameLayer: AdvancedRTSGameLayer = waypointLayer as AdvancedRTSGameLayer;;
+            let waypointAvancedRTSGameLayer: AdvancedRTSGameLayer = waypointLayer as unknown as AdvancedRTSGameLayer;;
 
             rtsPlayerLayerInterface!.add(waypointAvancedRTSGameLayer!.getWaypointBehavior()!.getWaypoint()!.getSound());
 
@@ -540,7 +540,7 @@ export class WaypointRTSFormInput extends RTSFormInput {
 
     addWayPoint(layerInterface: WaypointLayer){
 
-        let stickyAssociatedAdvandedRtsLayer: AdvancedRTSGameLayer = this.stickyAssociatedRtsLayer as AdvancedRTSGameLayer;;
+        let stickyAssociatedAdvandedRtsLayer: AdvancedRTSGameLayer = this.stickyAssociatedRtsLayer as unknown as AdvancedRTSGameLayer;;
 
 
         let list: BasicArrayList = stickyAssociatedAdvandedRtsLayer!.getWaypointBehavior()!.getOwnedWaypointList()!;;

@@ -59,9 +59,9 @@ export class InputImageType
     extends Object {
 
 
-    private static hashMap: HashMap<any, any> = StdUtil.getInstance()!.createHashMap()!;
+    static hashMap: HashMap<any, any> = StdUtil.getInstance()!.createHashMap()!;
 
-    private static readonly TYPE_VECTOR: BasicArrayList = new BasicArrayListD();
+    static readonly TYPE_VECTOR: BasicArrayList = new BasicArrayListD();
 
     public static CAPTURE: InputImageType = new InputImageType("Capture", 0);
 
@@ -74,7 +74,7 @@ export class InputImageType
 
 
         //if statement needs to be on the same line and ternary does not work the same way.
-        return InputImageType.hashMap!.get(imageTypeString) as InputImageType;
+        return InputImageType.hashMap!.get(imageTypeString) as unknown as InputImageType;
 
     }
 
@@ -89,9 +89,9 @@ export class InputImageType
     }
 
 
-    private readonly name: string;
+    readonly name: string;
 
-    private readonly index: number;
+    readonly index: number;
 
     private constructor(name: string, index: number){
 

@@ -101,9 +101,9 @@ export class BasicItemView
 
     readonly basicItemData: BasicItemData = BasicItemData.getInstance()!;
 
-    private readonly itemInterface: ItemInterface;
+    readonly itemInterface: ItemInterface;
 
-    private readonly vector: BasicArrayList;
+    readonly vector: BasicArrayList;
 
     public constructor(itemInterface: ItemInterface, vector: BasicArrayList){
 
@@ -181,7 +181,7 @@ export class BasicItemView
         for (
             let index: number = 0;index < size; index++) {
 
-            let domNodeInterface: DomNodeInterface = this.vector.get(index) as DomNodeInterface;;
+            let domNodeInterface: DomNodeInterface = this.vector.get(index) as unknown as DomNodeInterface;;
 
 
             let customNode: Node = domNodeInterface!.toXmlNode(document)!;;

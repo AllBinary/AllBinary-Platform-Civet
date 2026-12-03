@@ -74,11 +74,11 @@ import { DownGameKeyEventListenerInterface } from './DownGameKeyEventListenerInt
 export class DownGameKeyEventHandlerBase extends BasicEventHandler {
 
 
-    private static readonly TOTAL_LISTENERS: string = " Total PlayerGameInput Listeners: ";
+    static readonly TOTAL_LISTENERS: string = " Total PlayerGameInput Listeners: ";
 
-    private static readonly LISTENER_LABEL: string = " PlayerGameInput Listener: ";
+    static readonly LISTENER_LABEL: string = " PlayerGameInput Listener: ";
 
-    private readonly list: BasicArrayList = new BasicArrayListD();
+    readonly list: BasicArrayList = new BasicArrayListD();
 
     constructor(){
 
@@ -133,9 +133,9 @@ export class DownGameKeyEventHandlerBase extends BasicEventHandler {
             let index: number = this.list.size()!;--index >= 0; ) {
 
             try { 
-                let playerGameInput: PlayerGameInput = this.list.objectArray[index]! as PlayerGameInput;;
+                let playerGameInput: PlayerGameInput = this.list.objectArray[index]! as unknown as PlayerGameInput;;
 
-                playerGameInput!.onDownGameKeyEvent(eventObject as GameKeyEvent);
+                playerGameInput!.onDownGameKeyEvent(eventObject as unknown as GameKeyEvent);
 
             }
             catch (caught: any) {
@@ -159,9 +159,9 @@ export class DownGameKeyEventHandlerBase extends BasicEventHandler {
 
     process(eventObject: AllBinaryEventObject, eventListenerInterface: EventListenerInterface){
 
-        let downGameKeyEventListenerInterface: DownGameKeyEventListenerInterface = eventListenerInterface as DownGameKeyEventListenerInterface;;
+        let downGameKeyEventListenerInterface: DownGameKeyEventListenerInterface = eventListenerInterface as unknown as DownGameKeyEventListenerInterface;;
 
-        downGameKeyEventListenerInterface!.onDownGameKeyEvent(eventObject as GameKeyEvent);
+        downGameKeyEventListenerInterface!.onDownGameKeyEvent(eventObject as unknown as GameKeyEvent);
 
     }
 
@@ -189,7 +189,7 @@ export class DownGameKeyEventHandlerBase extends BasicEventHandler {
         while(index < size) {
 
             try {
-                eventListenerInterface= this.list.get(index) as EventListenerInterface;
+                eventListenerInterface= this.list.get(index) as unknown as EventListenerInterface;
 
                 stringBuffer!.append(DownGameKeyEventHandlerBase.LISTENER_LABEL);
 

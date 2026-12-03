@@ -78,7 +78,7 @@ type BasicArrayList<T = any, U = any> = import('../../util/BasicArrayList.js').B
 export class AllBinaryGameLayerManager extends AllBinaryLayerManager {
 
 
-    private static NULL_ALLBINARY_LAYER_MANAGER: any = NullUtil.getInstance()!.NULL_OBJECT;
+    static NULL_ALLBINARY_LAYER_MANAGER: any = NullUtil.getInstance()!.NULL_OBJECT;
 
     public static getNullInstance(): AllBinaryGameLayerManager{
 
@@ -92,20 +92,20 @@ export class AllBinaryGameLayerManager extends AllBinaryLayerManager {
 
 
         //if statement needs to be on the same line and ternary does not work the same way.
-        return AllBinaryGameLayerManager.NULL_ALLBINARY_LAYER_MANAGER as AllBinaryGameLayerManager;
+        return AllBinaryGameLayerManager.NULL_ALLBINARY_LAYER_MANAGER as unknown as AllBinaryGameLayerManager;
 
     }
 
 
     public static readonly ID: Integer = SmallIntegerSingletonFactory.getInstance()!.getAt(22)!;
 
-    private backgroundBasicColor: BasicColor;
+    backgroundBasicColor: BasicColor;
 
-    private foregroundBasicColor: BasicColor;
+    foregroundBasicColor: BasicColor;
 
-    private gameInfo: GameInfo;
+    gameInfo: GameInfo;
 
-    private playerGameInputCompositeInterface: PlayerGameInputCompositeInterface = NullPlayerGameInputComposite.NULL_PLAYER_GAME_INPUT_COMPOSITE;
+    playerGameInputCompositeInterface: PlayerGameInputCompositeInterface = NullPlayerGameInputComposite.NULL_PLAYER_GAME_INPUT_COMPOSITE;
 
     public constructor(backgroundBasicColor: BasicColor, foregroundBasicColor: BasicColor, gameInfo: GameInfo){
 
@@ -205,7 +205,7 @@ export class AllBinaryGameLayerManager extends AllBinaryLayerManager {
 
         for (
             let index: number = 0;index < size; index++) {
-            layerProcessorInterfaceArray[index]= list.objectArray[index]! as LayerProcessor;
+            layerProcessorInterfaceArray[index]= list.objectArray[index]! as unknown as LayerProcessor;
 
         }
 

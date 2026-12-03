@@ -105,7 +105,7 @@ export class TransactionResultEntity extends AbSqlBean implements TransactionRes
 
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
 
-    private readonly tableName: string = "vresults";
+    readonly tableName: string = "vresults";
 
     public constructor(){
         super(new UserDbInitInfo());
@@ -234,7 +234,7 @@ export class TransactionResultEntity extends AbSqlBean implements TransactionRes
 
 
                 //if statement needs to be on the same line and ternary does not work the same way.
-                return transactionResult as TransactionResultInterface;
+                return transactionResult as unknown as TransactionResultInterface;
 
 
             }

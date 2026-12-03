@@ -124,17 +124,17 @@ export class EditThemeValidationView extends ThemeCustomizerView implements Vali
             let categoryLoaderInterface: CategoryLoaderInterface = CategoryLoaderFactory.getInstance(categoryFactoryInterface)!;;
 
 
-            let rootStoreThemeCategoryInterface: StoreThemeCategoryInterface = categoryFactoryInterface!.getRootInstance() as StoreThemeCategoryInterface;;
+            let rootStoreThemeCategoryInterface: StoreThemeCategoryInterface = categoryFactoryInterface!.getRootInstance() as unknown as StoreThemeCategoryInterface;;
 
 
-            let storeThemeCategoryInterface: StoreThemeCategoryInterface = categoryLoaderInterface!.getAll(rootStoreThemeCategoryInterface as CategoryInterface) as StoreThemeCategoryInterface;;
+            let storeThemeCategoryInterface: StoreThemeCategoryInterface = categoryLoaderInterface!.getAll(rootStoreThemeCategoryInterface as unknown as CategoryInterface) as unknown as StoreThemeCategoryInterface;;
 
-            this.validationInterface= new StoreThemeCategoryPathValidationView(storeThemeCategoryInterface as StoreThemeCategoryInterface);
+            this.validationInterface= new StoreThemeCategoryPathValidationView(storeThemeCategoryInterface as unknown as StoreThemeCategoryInterface);
 
             isValid= this.validationInterface!.isValid();
 
 
-            let domNodeInterface: DomNodeInterface = this.validationInterface as DomNodeInterface;;
+            let domNodeInterface: DomNodeInterface = this.validationInterface as unknown as DomNodeInterface;;
 
 
             let document: Document = DomDocumentHelper.create()!;;

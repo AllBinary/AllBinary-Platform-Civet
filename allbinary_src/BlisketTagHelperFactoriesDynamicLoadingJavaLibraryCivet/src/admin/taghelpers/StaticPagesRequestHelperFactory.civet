@@ -58,9 +58,9 @@ export class StaticPagesRequestHelperFactory
     implements TagHelperFactoryInterface {
 
 
-    private static readonly CLASSNAME: string = "admin.taghelpers.StaticPagesRequestHelper";
+    static readonly CLASSNAME: string = "admin.taghelpers.StaticPagesRequestHelper";
 
-    private static readonly FACTORYNAME: string = "StaticPagesRequestHelperFactory";
+    static readonly FACTORYNAME: string = "StaticPagesRequestHelperFactory";
 
     public constructor(){
 
@@ -75,7 +75,7 @@ export class StaticPagesRequestHelperFactory
 
 
         //if statement needs to be on the same line and ternary does not work the same way.
-        return HelperFactory.getInstance(FACTORYNAME, CLASSNAME, hashMap, pageContext);;
+        return HelperFactory.getInstance(StaticPagesRequestHelperFactory.FACTORYNAME, StaticPagesRequestHelperFactory.CLASSNAME, hashMap, pageContext);;
 
     }
 

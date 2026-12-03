@@ -82,7 +82,7 @@ export class ImageAnalysis
     extends Object {
 
 
-    private static readonly instance: ImageAnalysis = new ImageAnalysis();
+    static readonly instance: ImageAnalysis = new ImageAnalysis();
 
     public static getInstance(): ImageAnalysis{
 
@@ -131,7 +131,7 @@ export class ImageAnalysis
                 let keyInteger: Integer = Integer.valueOf(bufferedImage!.getRGB(indexX, indexY))!;;
 
 
-                let colorCacheable: ColorCacheable = ColorCacheFactory.getInstance()!.get(keyInteger) as ColorCacheable;;
+                let colorCacheable: ColorCacheable = ColorCacheFactory.getInstance()!.get(keyInteger) as unknown as ColorCacheable;;
 
 
                 let color: Color = colorCacheable!.getColor()!;;

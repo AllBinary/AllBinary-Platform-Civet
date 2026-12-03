@@ -65,14 +65,14 @@ export class DirectoryFileVisitor
 
 
         //if statement needs to be on the same line and ternary does not work the same way.
-        return (this.visit(arg0) as Boolean)..valueOf();;
+        return (this.visit(arg0) as unknown as Boolean)..valueOf();;
 
     }
 
 
     public visit(anyType: any): any{
 
-        let file: File = anyType as File;;
+        let file: File = anyType as unknown as File;;
 
 
         let index: number = 1;;

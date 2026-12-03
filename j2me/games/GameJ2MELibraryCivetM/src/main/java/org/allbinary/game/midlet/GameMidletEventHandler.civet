@@ -54,7 +54,7 @@ import { GameMidletEventListener } from './GameMidletEventListener.js';
 export class GameMidletEventHandler extends BasicEventHandler {
 
 
-    private static readonly gameKeyEventHandler: GameMidletEventHandler = new GameMidletEventHandler();
+    static readonly gameKeyEventHandler: GameMidletEventHandler = new GameMidletEventHandler();
 
     public static getInstance(): GameMidletEventHandler{
 
@@ -76,7 +76,7 @@ export class GameMidletEventHandler extends BasicEventHandler {
 
     process(eventObject: AllBinaryEventObject, eventListenerInterface: EventListenerInterface){
 
-        let gameMidletEventListener: GameMidletEventListener = eventListenerInterface as GameMidletEventListener;;
+        let gameMidletEventListener: GameMidletEventListener = eventListenerInterface as unknown as GameMidletEventListener;;
 
         gameMidletEventListener!.onGameEnd(eventObject);
 

@@ -67,7 +67,7 @@ export class ImageJ2MEScaleUtil
     extends Object {
 
 
-    private static readonly instance: ImageJ2MEScaleUtil = new ImageJ2MEScaleUtil();
+    static readonly instance: ImageJ2MEScaleUtil = new ImageJ2MEScaleUtil();
 
     public static getInstance(): ImageJ2MEScaleUtil{
 
@@ -123,18 +123,18 @@ export class ImageJ2MEScaleUtil
 
         if(image.isMutable()) {
 
-            let originalHTMLImage: PlaynMutableImage = image as PlaynMutableImage;;
+            let originalHTMLImage: PlaynMutableImage = image as unknown as PlaynMutableImage;;
 
-            originalPlayNImage= originalHTMLImage!.getImage() as playn.core.Image;
+            originalPlayNImage= originalHTMLImage!.getImage() as unknown as playn.core.Image;
 
 
         }
 
         else {
 
-            let originalHTMLImage: PlaynImmutableImage = image as PlaynImmutableImage;;
+            let originalHTMLImage: PlaynImmutableImage = image as unknown as PlaynImmutableImage;;
 
-            originalPlayNImage= originalHTMLImage!.getImage() as playn.core.Image;
+            originalPlayNImage= originalHTMLImage!.getImage() as unknown as playn.core.Image;
 
 
         }
@@ -143,10 +143,10 @@ export class ImageJ2MEScaleUtil
         let scaledImage: Image = Image.createImage(width, height)!;;
 
 
-        let htmlImage: PlaynMutableImage = scaledImage as PlaynMutableImage;;
+        let htmlImage: PlaynMutableImage = scaledImage as unknown as PlaynMutableImage;;
 
 
-        let canvasImage: CanvasImage = htmlImage!.getImage() as CanvasImage;;
+        let canvasImage: CanvasImage = htmlImage!.getImage() as unknown as CanvasImage;;
 
 
         let canvasSurface: CanvasSurface = htmlImage!.getCanvasSurface(canvasImage)!;;

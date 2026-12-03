@@ -116,7 +116,7 @@ export class OpenGLConfiguration
     extends Object {
 
 
-    private static instance: any = NullUtil.getInstance()!.NULL_OBJECT;
+    static instance: any = NullUtil.getInstance()!.NULL_OBJECT;
 
     public static getInstance(): OpenGLConfiguration{
 
@@ -130,28 +130,28 @@ export class OpenGLConfiguration
 
 
         //if statement needs to be on the same line and ternary does not work the same way.
-        return OpenGLConfiguration.instance as OpenGLConfiguration;
+        return OpenGLConfiguration.instance as unknown as OpenGLConfiguration;
 
     }
 
 
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
 
-    private readonly FILE: string = "OpenGLConfiguration.dat";
+    readonly FILE: string = "OpenGLConfiguration.dat";
 
-    private readonly commonStrings: CommonStrings = CommonStrings.getInstance()!;
+    readonly commonStrings: CommonStrings = CommonStrings.getInstance()!;
 
-    private readonly tsUtil: TsUtil = TsUtil.getInstance()!;
+    readonly tsUtil: TsUtil = TsUtil.getInstance()!;
 
-    private opengl: boolean = false;
+    opengl: boolean = false;
 
-    private type: OpenGLFeature = OpenGLFeatureFactory.getInstance()!.OPENGL_AS_GAME_THREAD;
+    type: OpenGLFeature = OpenGLFeatureFactory.getInstance()!.OPENGL_AS_GAME_THREAD;
 
-    private imageColor: OpenGLFeature = OpenGLFeatureFactory.getInstance()!.IMAGE_COLOR_DEPTH_4444;
+    imageColor: OpenGLFeature = OpenGLFeatureFactory.getInstance()!.IMAGE_COLOR_DEPTH_4444;
 
-    private color: OpenGLFeature = OpenGLFeatureFactory.getInstance()!.IMAGE_COLOR_DEPTH_4444;
+    color: OpenGLFeature = OpenGLFeatureFactory.getInstance()!.IMAGE_COLOR_DEPTH_4444;
 
-    private versionSelector: OpenGLFeature = OpenGLFeatureFactory.getInstance()!.OPENGL_AUTO_SELECT;
+    versionSelector: OpenGLFeature = OpenGLFeatureFactory.getInstance()!.OPENGL_AUTO_SELECT;
 
     private constructor(){
 
@@ -532,7 +532,7 @@ export class OpenGLConfiguration
             if(features.isFeature(gameFeature)) {
 
                 if(gameFeature != this.getType()) {
-                    this.setType(gameFeature as OpenGLFeature);
+                    this.setType(gameFeature as unknown as OpenGLFeature);
 
                     modified= true;
 
@@ -551,7 +551,7 @@ export class OpenGLConfiguration
             if(features.isFeature(gameFeature)) {
 
                 if(this.getImageColor() != gameFeature) {
-                    this.setImageColor(gameFeature as OpenGLFeature);
+                    this.setImageColor(gameFeature as unknown as OpenGLFeature);
 
 
                     if(colorLocked) {
@@ -594,7 +594,7 @@ export class OpenGLConfiguration
             if(features.isFeature(gameFeature)) {
 
                 if(this.getColor() != gameFeature) {
-                    this.setColor(gameFeature as OpenGLFeature);
+                    this.setColor(gameFeature as unknown as OpenGLFeature);
 
                     modified= true;
 
@@ -611,7 +611,7 @@ export class OpenGLConfiguration
         if(gameFeature == openGLFeatureFactory!.OPENGL_AUTO_SELECT || gameFeature == openGLFeatureFactory!.OPENGL_MINIMUM) {
 
             if(features.isFeature(gameFeature)) {
-                this.setVersionSelector(gameFeature as OpenGLFeature);
+                this.setVersionSelector(gameFeature as unknown as OpenGLFeature);
 
 
             }

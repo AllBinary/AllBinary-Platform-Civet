@@ -86,9 +86,9 @@ export class StoreFrontUsersStatistics
     implements StoreFrontUsersStatisticsInterface {
 
 
-    private totalNumberOfUsers: Long;
+    totalNumberOfUsers: Long;
 
-    private totalUsersByRoleHashMap: HashMap<any, any>;
+    totalUsersByRoleHashMap: HashMap<any, any>;
 
     public constructor(storeFrontInterface: StoreFrontInterface){
 
@@ -113,7 +113,7 @@ export class StoreFrontUsersStatistics
         for (
             let index: number = 0;index < size; index++) {
 
-            let userInterface: UserInterface = userVector!.get(index) as UserInterface;;
+            let userInterface: UserInterface = userVector!.get(index) as unknown as UserInterface;;
 
 
             let nextUserRole: UserRole = userInterface!.getRole()!;;
@@ -130,7 +130,7 @@ export class StoreFrontUsersStatistics
 
     getNewTotal(userRole: UserRole): Long{
 
-        let numberOfUsersForRoleLong: Long = this.totalUsersByRoleHashMap!.get(userRole) as Long;;
+        let numberOfUsersForRoleLong: Long = this.totalUsersByRoleHashMap!.get(userRole) as unknown as Long;;
 
 
         if(numberOfUsersForRoleLong == 
@@ -162,7 +162,7 @@ export class StoreFrontUsersStatistics
 
     public getNumberOfUsersByRole(role: string): Long{
 
-        let totalForRole: Long = this.totalUsersByRoleHashMap!.get(role) as Long;;
+        let totalForRole: Long = this.totalUsersByRoleHashMap!.get(role) as unknown as Long;;
 
 
 
@@ -197,10 +197,10 @@ export class StoreFrontUsersStatistics
 
         for (
             let index: number = 0;index < size; index++) {
-            nextUserRole= userRoleArray[index]! as UserRole;
+            nextUserRole= userRoleArray[index]! as unknown as UserRole;
 
 
-            let totalForRole: Long = this.totalUsersByRoleHashMap!.get(nextUserRole) as Long;;
+            let totalForRole: Long = this.totalUsersByRoleHashMap!.get(nextUserRole) as unknown as Long;;
 
             hashMap!.put(nextUserRole!.toString(), totalForRole!.toString());
 

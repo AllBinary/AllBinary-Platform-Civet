@@ -111,7 +111,7 @@ export class SelectionTool
     implements GraphicItemInterface {
 
 
-    private static readonly NAME: string = "Selection Tool";
+    static readonly NAME: string = "Selection Tool";
 
     public static getStaticName(): string{
 
@@ -125,11 +125,11 @@ export class SelectionTool
 
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
 
-    private readonly commonStrings: CommonStrings = CommonStrings.getInstance()!;
+    readonly commonStrings: CommonStrings = CommonStrings.getInstance()!;
 
-    private readonly canvasJPanel: CanvasJPanel;
+    readonly canvasJPanel: CanvasJPanel;
 
-    private active: boolean = true;
+    active: boolean = true;
 
     public constructor(canvasJPanel: CanvasJPanel){
 
@@ -231,7 +231,7 @@ export class SelectionTool
     }
 
 
-    private controlIdDown: boolean= false;
+    controlIdDown: boolean= false;
 
     makeSelection(){
 
@@ -262,7 +262,7 @@ export class SelectionTool
         for (
             let index: number = 0;index < size; index++) {
 
-            let item: GraphicItemInterface = hashMap!.get(graphicItemArray[index]!) as GraphicItemInterface;;
+            let item: GraphicItemInterface = hashMap!.get(graphicItemArray[index]!) as unknown as GraphicItemInterface;;
 
 
             if(item.getName() == LinesGraphicItem.getStaticName()) {
@@ -291,7 +291,7 @@ export class SelectionTool
     }
 
 
-    private readonly rectColor: Color = new Color(BasicColorFactory.getInstance()!.RED.intValue());
+    readonly rectColor: Color = new Color(BasicColorFactory.getInstance()!.RED.intValue());
 
     public getXRect(): number{
 
@@ -395,9 +395,9 @@ export class SelectionTool
     }
 
 
-    private startPoint: GPoint = PointFactory.getInstance()!.ZERO_ZERO;
+    startPoint: GPoint = PointFactory.getInstance()!.ZERO_ZERO;
 
-    private endPoint: GPoint = this.startPoint;
+    endPoint: GPoint = this.startPoint;
 
     public mouseClicked(mouseEvent: MouseEvent, xPixelsPerCell: number, yPixelsPerCell: number){
     }

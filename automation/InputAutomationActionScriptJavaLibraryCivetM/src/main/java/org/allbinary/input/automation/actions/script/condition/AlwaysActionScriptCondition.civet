@@ -82,16 +82,36 @@ import { AlwaysActionScriptConditionData } from './AlwaysActionScriptConditionDa
 export class AlwaysActionScriptCondition extends BasicProfileActionScriptCondition implements AlwaysActionScriptConditionInterface {
 
 
-    private static readonly NAME: string = "Always On/Off";
+    static readonly NAME: string = "Always On/Off";
 
-    readonly logUtil: LogUtil = LogUtil.getInstance()!;
+    logUtil: LogUtil = LogUtil.getInstance()!;
 
-    private alwaysActionScriptConditionJPanel: AlwaysActionScriptConditionJPanel;
+    alwaysActionScriptConditionJPanel: AlwaysActionScriptConditionJPanel;
 
-    private isOn: boolean= false;
+    isOn: boolean= false;
 
-    public constructor(node: Node){
-        super(AlwaysActionScriptCondition.NAME, node);
+    public constructor(...args: any[]) {
+        super(...((function superArguments$(args: any[]): any[] {
+                        if(args.length === 1) {
+                            const node = args[0];
+                            return Array.of<any>(AlwaysActionScriptCondition.NAME, node);
+                        }
+                        else if(args.length === 0) {
+                            return Array.of<any>(AlwaysActionScriptCondition.NAME);
+                        }
+
+                        return [];
+                })(args) as any[]));
+        if(args.length === 1) {
+            this.constructor$AlwaysActionScriptCondition$0(args[0]);
+        }
+        else if(args.length === 0) {
+            this.constructor$AlwaysActionScriptCondition$1();
+        }
+
+    }
+
+    private constructor$AlwaysActionScriptCondition$0(node: Node): void {
 
 
         //For kotlin this is before the body of the constructor.
@@ -150,19 +170,18 @@ export class AlwaysActionScriptCondition extends BasicProfileActionScriptConditi
 
         this.init();
 
+
     }
 
-
-    public constructor(){
-        super(AlwaysActionScriptCondition.NAME);
+    private constructor$AlwaysActionScriptCondition$1(): void {
 
 
         //For kotlin this is before the body of the constructor.
 
         this.init();
 
-    }
 
+    }
 
     init(){
         this.alwaysActionScriptConditionJPanel= new AlwaysActionScriptConditionJPanel(this);

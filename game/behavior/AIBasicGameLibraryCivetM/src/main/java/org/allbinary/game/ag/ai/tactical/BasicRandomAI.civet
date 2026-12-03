@@ -73,13 +73,13 @@ import { GameTickTimeDelayHelperFactory } from '../../../../../../org/allbinary/
 export class BasicRandomAI extends BasicAI {
 
 
-    private i_random: number = 0;
+    i_random: number = 0;
 
-    private readonly inputProbability: InputProbability;
+    readonly inputProbability: InputProbability;
 
-    private readonly visitor: Visitor;
+    readonly visitor: Visitor;
 
-    private readonly keyArray: number[] = [Canvas.UP,Canvas.DOWN,Canvas.LEFT,Canvas.RIGHT,Canvas.KEY_NUM1,Canvas.KEY_NUM7,Canvas.KEY_NUM9];
+    readonly keyArray: number[] = [Canvas.UP,Canvas.DOWN,Canvas.LEFT,Canvas.RIGHT,Canvas.KEY_NUM1,Canvas.KEY_NUM7,Canvas.KEY_NUM9];
 
     public constructor(ownerLayerInterface: AllBinaryLayer, gameInput: GameInput, inputProbability: InputProbability, visitor: Visitor){
         super(ownerLayerInterface, gameInput);
@@ -94,7 +94,7 @@ export class BasicRandomAI extends BasicAI {
     }
 
 
-    private readonly myRandomFactory: MyRandomFactory = MyRandomFactory.getInstance()!;
+    readonly myRandomFactory: MyRandomFactory = MyRandomFactory.getInstance()!;
 
     //@Throws(Exception.constructor)
 

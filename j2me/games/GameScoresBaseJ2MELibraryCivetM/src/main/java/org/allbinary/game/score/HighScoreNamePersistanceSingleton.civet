@@ -125,7 +125,7 @@ export class HighScoreNamePersistanceSingleton
     extends Object {
 
 
-    private static SINGLETON: HighScoreNamePersistanceSingleton = new HighScoreNamePersistanceSingleton();
+    static SINGLETON: HighScoreNamePersistanceSingleton = new HighScoreNamePersistanceSingleton();
 
     public static getInstance(): HighScoreNamePersistanceSingleton{
 
@@ -139,17 +139,17 @@ export class HighScoreNamePersistanceSingleton
 
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
 
-    private readonly tsUtil: TsUtil = TsUtil.getInstance()!;
+    readonly tsUtil: TsUtil = TsUtil.getInstance()!;
 
-    private readonly commonStrings: CommonStrings = CommonStrings.getInstance()!;
+    readonly commonStrings: CommonStrings = CommonStrings.getInstance()!;
 
-    private readonly platformRecordIdUtil: PlatformRecordIdUtil = PlatformRecordIdUtil.getInstance()!;
+    readonly platformRecordIdUtil: PlatformRecordIdUtil = PlatformRecordIdUtil.getInstance()!;
 
-    private readonly RECORD_ID: string = "_SN";
+    readonly RECORD_ID: string = "_SN";
 
-    private name: string = StringUtil.getInstance()!.EMPTY_STRING;
+    name: string = StringUtil.getInstance()!.EMPTY_STRING;
 
-    private nameBasicArrayList: BasicArrayList = new BasicArrayListD();
+    nameBasicArrayList: BasicArrayList = new BasicArrayListD();
 
     public clear(){
         this.name= StringUtil.getInstance()!.EMPTY_STRING;
@@ -170,7 +170,7 @@ export class HighScoreNamePersistanceSingleton
         for (
             let index: number = 0;index < size; index++) {
 
-            let integer: Integer = this.nameBasicArrayList!.objectArray[index]! as Integer;;
+            let integer: Integer = this.nameBasicArrayList!.objectArray[index]! as unknown as Integer;;
 
             this.delete(abeClientInformation, gameInfo, integer.intValue());
 

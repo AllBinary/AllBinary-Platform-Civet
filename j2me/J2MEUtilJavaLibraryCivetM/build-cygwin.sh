@@ -25,7 +25,8 @@ compiler="$(cygpath -u "$6")"
 read -r -a compiler_flags <<< "$7"
 artifact="$8"
 fail_on_error="${9:-true}"
-check_seconds="${compiler_flags[0]:-120}"
+# the flag plus 600 s for each of the Civet compile and tsc (Tier 3: a game module's tree is thousands of files)
+check_seconds="$(( ${compiler_flags[0]:-120} + 600 ))"
 checker="G:/mnt/bc/mydev/work/allbinary_src/JavaAsXmlToLanguageLibraryM/planned_language_build/civet/civetcheck.mjs"
 tsc="C:/node/node_modules/typescript/bin/tsc"
 
@@ -91,6 +92,9 @@ if [ -d "$dependency_dir/modules" ]; then
             }
             print "Civet duplicate file $relative: using $best (of @list)\n";
             system("cp", "$modules/$best/$relative", "$target/$relative");
+            # its compiled TypeScript goes with it (or none, so civetcheck.mjs compiles the chosen file)
+            (my $ts = $relative) =~ s/\.civet$/.ts/;
+            if (-f "$modules/$best/$ts") { system("cp", "$modules/$best/$ts", "$target/$ts"); } else { unlink("$target/$ts"); }
         }
     ' "$dependency_dir/modules" "$tree"
 fi
@@ -106,12 +110,21 @@ cp -R "$tree/." "$short_tree/"
 
 errors=0
 # Civet: every .civet file to TypeScript (exit 3 when a project file does not compile)
-compiled="$(timeout "$check_seconds" "$compiler" "$checker" "$(cygpath -m "$short_tree")" "$(cygpath -m "$short_tree/jown.txt")" < /dev/null 2>&1)"
+compiled="$(timeout "$check_seconds" "$compiler" --max-old-space-size=3072 "$checker" "$(cygpath -m "$short_tree")" "$(cygpath -m "$short_tree/jown.txt")" < /dev/null 2>&1)"
 civet_status=$?
 echo "$compiled" | head -40
 if [ "$civet_status" != "0" ]; then
     errors=$((errors + 1))
 fi
+# The TypeScript of this project's files goes into the jar beside the .civet files (src and modules/<artifactId>), so the
+# check of a dependent project reuses it instead of compiling every dependency file again
+while IFS= read -r own_file; do
+    own_ts="${own_file%.civet}.ts"
+    if [ -f "$short_tree/$own_ts" ]; then
+        cp "$short_tree/$own_ts" "$output_dir/src/$own_ts"
+        cp "$short_tree/$own_ts" "$output_dir/modules/$artifact/$own_ts"
+    fi
+done < "$short_tree/jown.txt"
 
 # tsc: the whole tree as one program; only diagnostics of this project's files count
 cat > "$short_tree/tsconfig.json" <<'EOF'
@@ -130,7 +143,8 @@ cat > "$short_tree/tsconfig.json" <<'EOF'
   "include": ["**/*.ts"]
 }
 EOF
-(cd "$short_tree" && timeout "$check_seconds" "$compiler" "$tsc" -p tsconfig.json --pretty false < /dev/null > jtsc.txt 2>&1)
+# TypeScript 7 tsc is a Go program: a soft heap limit keeps it under the 4 GB per process rule
+(cd "$short_tree" && GOMEMLIMIT=3GiB timeout "$check_seconds" "$compiler" "$tsc" -p tsconfig.json --pretty false < /dev/null > jtsc.txt 2>&1)
 tsc_status=$?
 sed 's|\.civet$|.ts|' "$short_tree/jown.txt" > "$short_tree/jownts.txt"
 # A diagnostic line starts with the file path relative to the tree: path(line,col): error TSnnnn: message

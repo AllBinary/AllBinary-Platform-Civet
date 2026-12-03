@@ -104,15 +104,15 @@ export class AndroidHardware
 
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
 
-    private readonly commonStrings: CommonStrings = CommonStrings.getInstance()!;
+    readonly commonStrings: CommonStrings = CommonStrings.getInstance()!;
 
-    private componentInterfaceVector: BasicArrayList = new BasicArrayListD();
+    componentInterfaceVector: BasicArrayList = new BasicArrayListD();
 
-    private readonly PROC_BUS_INPUT_DIRECTORY: string = "/proc/bus/input/";
+    readonly PROC_BUS_INPUT_DIRECTORY: string = "/proc/bus/input/";
 
-    private readonly DEVICES: string = this.PROC_BUS_INPUT_DIRECTORY + "devices/";
+    readonly DEVICES: string = this.PROC_BUS_INPUT_DIRECTORY + "devices/";
 
-    private readonly MINHARDWARE: number = 3;
+    readonly MINHARDWARE: number = 3;
 
     public constructor(){
 
@@ -213,7 +213,7 @@ export class AndroidHardware
 
 
         //if statement needs to be on the same line and ternary does not work the same way.
-        return this.componentInterfaceVector!.get(index) as HardwareComponentInterface;
+        return this.componentInterfaceVector!.get(index) as unknown as HardwareComponentInterface;
 
     }
 
@@ -232,7 +232,7 @@ export class AndroidHardware
         for (
             let index: number = 0;index < size; index++) {
 
-            let componentInterface: HardwareComponentInterface = this.componentInterfaceVector!.get(index) as HardwareComponentInterface;;
+            let componentInterface: HardwareComponentInterface = this.componentInterfaceVector!.get(index) as unknown as HardwareComponentInterface;;
 
             stringBuilder!.append(componentInterface!.toString());
 

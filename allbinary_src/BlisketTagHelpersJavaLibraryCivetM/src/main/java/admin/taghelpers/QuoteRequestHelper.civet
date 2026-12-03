@@ -92,17 +92,17 @@ export class QuoteRequestHelper extends ModifyTable {
 
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
 
-    private weblisketSession: WeblisketSession;
+    weblisketSession: WeblisketSession;
 
-    private storeFrontInterface: StoreFrontInterface;
+    storeFrontInterface: StoreFrontInterface;
 
-    private quoteRequest: QuoteRequest;
+    quoteRequest: QuoteRequest;
 
     public constructor(hashMap: HashMap<any, any>, pageContext: PageContext){
 
         super();
 
-        let request: HttpServletRequest = pageContext!.getRequest() as HttpServletRequest;;
+        let request: HttpServletRequest = pageContext!.getRequest() as unknown as HttpServletRequest;;
 
         this.weblisketSession= new WeblisketSession(hashMap, pageContext);
 
@@ -250,7 +250,7 @@ export class QuoteRequestHelper extends ModifyTable {
 
 
         //if statement needs to be on the same line and ternary does not work the same way.
-        return commonStrings!.NOT_IMPLEMENTED;
+        return this.commonStrings!.NOT_IMPLEMENTED;
 
     }
 

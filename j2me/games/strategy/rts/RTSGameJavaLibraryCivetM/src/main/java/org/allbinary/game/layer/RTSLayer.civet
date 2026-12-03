@@ -224,7 +224,7 @@ export class RTSLayer extends MultiPlayerGameLayer implements TickableInterface,
     }
 
 
-    private static readonly id: number = 0;
+    static readonly id: number = 0;
 
     static readonly MAIN_INDEX: number = 0;
 
@@ -285,9 +285,9 @@ export class RTSLayer extends MultiPlayerGameLayer implements TickableInterface,
 
     public waypointRunnableLogHelperP: WaypointRunnableLogHelper = WaypointRunnableLogHelper.getInstance()!;
 
-    private readonly rtsFormInput: RTSFormInput;
+    readonly rtsFormInput: RTSFormInput;
 
-    private verticleBuildAnimationInterface: IndexedAnimation;
+    verticleBuildAnimationInterface: IndexedAnimation;
 
     rangeAnimation: Animation;
 
@@ -299,11 +299,11 @@ export class RTSLayer extends MultiPlayerGameLayer implements TickableInterface,
 
     readonly baseAnimationInterface: Animation;
 
-    private readonly buildFrameTimeHelper: TimeDelayHelper = new TimeDelayHelper(50);
+    readonly buildFrameTimeHelper: TimeDelayHelper = new TimeDelayHelper(50);
 
-    private readonly buildAnimationInterface: Animation;
+    readonly buildAnimationInterface: Animation;
 
-    private animationInterface: Animation;
+    animationInterface: Animation;
 
     readonly initAnimationInterface: IndexedAnimation;
 
@@ -315,31 +315,31 @@ export class RTSLayer extends MultiPlayerGameLayer implements TickableInterface,
 
     readonly fireTimeHelper: TimeDelayHelper = new TimeDelayHelper(700);
 
-    private readonly rootName: string;
+    readonly rootName: string;
 
     readonly hashtable: ABHashtable<any, any> = StdUtil.getInstance()!.createHashtable()!;
 
-    private readonly BUILD_VALUE: number = 63;
+    readonly BUILD_VALUE: number = 63;
 
     public readonly geographicMapCellPositionAreaBase: GeographicMapCellPositionAreaBase;
 
-    private healthInterface: Health = Health.NULL_HEALTH;
+    healthInterface: Health = Health.NULL_HEALTH;
 
-    private level: number = 1;
+    level: number = 1;
 
-    private maxLevel: number = 1;
+    maxLevel: number = 1;
 
-    private hackVerticleBuild: number = this.BUILD_VALUE;
+    hackVerticleBuild: number = this.BUILD_VALUE;
 
     slightAngle: number = 0;
 
     percentCompleteP: number= 0;
 
-    private destroyed: boolean = false;
+    destroyed: boolean = false;
 
-    private selected: boolean = false;
+    selected: boolean = false;
 
-    protected constructor(remoteInfo: RemoteInfo, groupInterface: Group[], rootName: string, name: string, healthInterface: Health, rtsFormInput: RTSFormInput, animationInterfaceFactoryInterface: AnimationInterfaceFactoryInterface, emptyAnimationInterfaceFactoryInterface: AnimationInterfaceFactoryInterface, baseAnimationInterfaceFactoryInterface: AnimationInterfaceFactoryInterface, buildAnimationInterfaceFactoryInterface: AnimationInterfaceFactoryInterface, verticleBuildAnimationInterfaceFactoryInterface: AnimationInterfaceFactoryInterface, proceduralAnimationInterfaceFactoryInterface: ProceduralAnimationInterfaceFactoryInterface, rectangle: Rectangle, x: number, y: number, viewPosition: ViewPositionBase){
+    public constructor(remoteInfo: RemoteInfo, groupInterface: Group[], rootName: string, name: string, healthInterface: Health, rtsFormInput: RTSFormInput, animationInterfaceFactoryInterface: AnimationInterfaceFactoryInterface, emptyAnimationInterfaceFactoryInterface: AnimationInterfaceFactoryInterface, baseAnimationInterfaceFactoryInterface: AnimationInterfaceFactoryInterface, buildAnimationInterfaceFactoryInterface: AnimationInterfaceFactoryInterface, verticleBuildAnimationInterfaceFactoryInterface: AnimationInterfaceFactoryInterface, proceduralAnimationInterfaceFactoryInterface: ProceduralAnimationInterfaceFactoryInterface, rectangle: Rectangle, x: number, y: number, viewPosition: ViewPositionBase){
         super(remoteInfo, groupInterface, name, rectangle, viewPosition);
 
 
@@ -355,19 +355,19 @@ export class RTSLayer extends MultiPlayerGameLayer implements TickableInterface,
 
         this.setPosition(x, y, this.z);
 
-        this.verticleBuildAnimationInterface= verticleBuildAnimationInterfaceFactoryInterface!.getInstance(0) as IndexedAnimation;
+        this.verticleBuildAnimationInterface= verticleBuildAnimationInterfaceFactoryInterface!.getInstance(0) as unknown as IndexedAnimation;
 
         this.buildAnimationInterface= buildAnimationInterfaceFactoryInterface!.getInstance(0);
 
         this.baseAnimationInterface= baseAnimationInterfaceFactoryInterface!.getInstance(0);
 
-        this.emptyAnimationInterface= emptyAnimationInterfaceFactoryInterface!.getInstance(0) as IndexedAnimation;
+        this.emptyAnimationInterface= emptyAnimationInterfaceFactoryInterface!.getInstance(0) as unknown as IndexedAnimation;
 
-        this.indexedButShouldBeRotationAnimationInterface= animationInterfaceFactoryInterface!.getInstance(0) as IndexedAnimation;
+        this.indexedButShouldBeRotationAnimationInterface= animationInterfaceFactoryInterface!.getInstance(0) as unknown as IndexedAnimation;
 
         this.initAnimationInterface= this.indexedButShouldBeRotationAnimationInterface;
 
-        this.destroyAnimationInterface= proceduralAnimationInterfaceFactoryInterface!.getInstanceAnimation(this.indexedButShouldBeRotationAnimationInterface) as IndexedAnimation;
+        this.destroyAnimationInterface= proceduralAnimationInterfaceFactoryInterface!.getInstanceAnimation(this.indexedButShouldBeRotationAnimationInterface) as unknown as IndexedAnimation;
 
 
         let animation: Animation = NullAnimationFactory.getFactoryInstance()!.getInstance(0)!;;
@@ -393,7 +393,7 @@ export class RTSLayer extends MultiPlayerGameLayer implements TickableInterface,
         super.setAllBinaryGameLayerManager(allBinaryGameLayerManager);
 
 
-        let geographicMapCompositeInterface: GeographicMapCompositeInterface = this.allBinaryGameLayerManagerP as GeographicMapCompositeInterface;;
+        let geographicMapCompositeInterface: GeographicMapCompositeInterface = this.allBinaryGameLayerManagerP as unknown as GeographicMapCompositeInterface;;
 
 
         let geographicMapInterface: BasicGeographicMap = geographicMapCompositeInterface!.getGeographicMapInterface()[0]!;;
@@ -402,7 +402,7 @@ export class RTSLayer extends MultiPlayerGameLayer implements TickableInterface,
         let tiledLayer: AllBinaryTiledLayer = geographicMapInterface!.getAllBinaryTiledLayer()!;;
 
 
-        let viewPosition2: TileLayerPositionIntoViewPosition = this.getViewPosition() as TileLayerPositionIntoViewPosition;;
+        let viewPosition2: TileLayerPositionIntoViewPosition = this.getViewPosition() as unknown as TileLayerPositionIntoViewPosition;;
 
         viewPosition2!.setTiledLayer(tiledLayer);
 
@@ -422,7 +422,7 @@ export class RTSLayer extends MultiPlayerGameLayer implements TickableInterface,
     //@Throws(Exception.constructor)
 
     public construct(rtsPlayerLayerInterface: RTSPlayerLayerInterface){
-        ViewPositionEventHandler.getInstance()!.addListener(this as AllBinaryLayer);
+        ViewPositionEventHandler.getInstance()!.addListener(this as unknown as AllBinaryLayer);
 
         this.animationInterface= this.buildAnimationInterface;
 
@@ -586,7 +586,7 @@ export class RTSLayer extends MultiPlayerGameLayer implements TickableInterface,
     }
 
 
-    private readonly rtsLayerUtil: RTSLayerUtil = RTSLayerUtil.getInstance()!;
+    readonly rtsLayerUtil: RTSLayerUtil = RTSLayerUtil.getInstance()!;
 
     public downgrade(){
         this.rtsLayerUtil!.downgrade(this);
@@ -778,18 +778,18 @@ export class RTSLayer extends MultiPlayerGameLayer implements TickableInterface,
     }
 
 
-    private readonly layerDistanceUtil: LayerDistanceUtil = LayerDistanceUtil.getInstance()!;
+    readonly layerDistanceUtil: LayerDistanceUtil = LayerDistanceUtil.getInstance()!;
 
     //@Throws(Exception.constructor)
 
     public setTarget(targetGameLayer: PathFindingLayerInterface){
 
-        let anotherTargetDistance: number = this.layerDistanceUtil!.getDistance(this as AllBinaryLayer, targetGameLayer as AllBinaryLayer)!;;
+        let anotherTargetDistance: number = this.layerDistanceUtil!.getDistance(this as unknown as AllBinaryLayer, targetGameLayer as unknown as AllBinaryLayer)!;;
 
 
         let waypointBehaviorBase: WaypointBehaviorBase = this.getWaypointBehavior()!;;
 
-        waypointBehaviorBase!.setTargetWithDistance(targetGameLayer as PathFindingLayerInterface, anotherTargetDistance);
+        waypointBehaviorBase!.setTargetWithDistance(targetGameLayer as unknown as PathFindingLayerInterface, anotherTargetDistance);
 
     }
 
@@ -1152,7 +1152,7 @@ export class RTSLayer extends MultiPlayerGameLayer implements TickableInterface,
 
 
         //if statement needs to be on the same line and ternary does not work the same way.
-        return this.indexedButShouldBeRotationAnimationInterface as RotationAnimation;
+        return this.indexedButShouldBeRotationAnimationInterface as unknown as RotationAnimation;
 
     }
 

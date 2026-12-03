@@ -54,7 +54,7 @@ export class WeaponLayerArrayLayerCircularStaticPool
     extends Object {
 
 
-    private static readonly instance: WeaponLayerArrayLayerCircularStaticPool = new WeaponLayerArrayLayerCircularStaticPool();
+    static readonly instance: WeaponLayerArrayLayerCircularStaticPool = new WeaponLayerArrayLayerCircularStaticPool();
 
     public static getInstance(): WeaponLayerArrayLayerCircularStaticPool{
 
@@ -66,15 +66,15 @@ export class WeaponLayerArrayLayerCircularStaticPool
     }
 
 
-    private readonly MAX: number = 5;
+    readonly MAX: number = 5;
 
-    private circularIndexUtil: CircularIndexUtil = CircularIndexUtil.createInstance(this.MAX)!;
+    circularIndexUtil: CircularIndexUtil = CircularIndexUtil.createInstance(this.MAX)!;
 
-    private WEAPONLAYER_ARRAY: WeaponLayer[][] = new Array(this.MAX * 2);
+    WEAPONLAYER_ARRAY: WeaponLayer[][] = new Array(this.MAX * 2);
 
-    private TWO_WEAPONLAYER_ARRAY: WeaponLayer[][] = new Array(this.MAX);
+    TWO_WEAPONLAYER_ARRAY: WeaponLayer[][] = new Array(this.MAX);
 
-    private THREE_WEAPONLAYER_ARRAY: WeaponLayer[][] = new Array(this.MAX);
+    THREE_WEAPONLAYER_ARRAY: WeaponLayer[][] = new Array(this.MAX);
 
     public init(){
 

@@ -93,7 +93,7 @@ export class PreLogUtil /*actual*/
     }
 
 
-    private static readonly LOG_SUCCESS: string = "org.allbinary: ";
+    static readonly LOG_SUCCESS: string = "org.allbinary: ";
 
     /*actual*/ public static putOE(specialMessage: string, anyType: any, functionName: string, exception: any){
 
@@ -113,7 +113,7 @@ export class PreLogUtil /*actual*/
 
         let message: string = LogFormatUtil.getInstance()!.get(className, functionName, specialMessage, exception)!;;
 
-        PlayN.getInstance()!.log()!.error(PreLogUtil.LOG_SUCCESS + message, exception as Throwable);
+        PlayN.getInstance()!.log()!.error(PreLogUtil.LOG_SUCCESS + message, exception as unknown as Throwable);
 
     }
 
@@ -131,7 +131,7 @@ export class PreLogUtil /*actual*/
 
         let message: string = LogFormatUtil.getInstance()!.get(className, functionName, specialMessage, exception)!;;
 
-        PlayN.getInstance()!.log()!.error(PreLogUtil.LOG_SUCCESS + message, exception as Throwable);
+        PlayN.getInstance()!.log()!.error(PreLogUtil.LOG_SUCCESS + message, exception as unknown as Throwable);
 
     }
 

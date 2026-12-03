@@ -69,7 +69,7 @@ import { CompleteMotionGestureInputEventListenerInterface } from './CompleteMoti
 export class CompleteMotionGestureInputEventHandler extends BasicEventHandler {
 
 
-    private static readonly SINGLETON: CompleteMotionGestureInputEventHandler = new CompleteMotionGestureInputEventHandler();
+    static readonly SINGLETON: CompleteMotionGestureInputEventHandler = new CompleteMotionGestureInputEventHandler();
 
     public static getInstance(): CompleteMotionGestureInputEventHandler{
 
@@ -81,7 +81,7 @@ export class CompleteMotionGestureInputEventHandler extends BasicEventHandler {
     }
 
 
-    private readonly list: BasicArrayList = new BasicArrayListD();
+    readonly list: BasicArrayList = new BasicArrayListD();
 
     private constructor(){
 
@@ -127,9 +127,9 @@ export class CompleteMotionGestureInputEventHandler extends BasicEventHandler {
             let index: number = this.list.size()!;--index >= 0; ) {
 
             try { 
-                let completeMotionGestureInputEventListener: CompleteMotionGestureInputEventListener = this.list.objectArray[index]! as CompleteMotionGestureInputEventListener;;
+                let completeMotionGestureInputEventListener: CompleteMotionGestureInputEventListener = this.list.objectArray[index]! as unknown as CompleteMotionGestureInputEventListener;;
 
-                completeMotionGestureInputEventListener!.onCompleteMotionGestureInputEvent(eventObject as CompleteMotionGestureInputEvent);
+                completeMotionGestureInputEventListener!.onCompleteMotionGestureInputEvent(eventObject as unknown as CompleteMotionGestureInputEvent);
 
             }
             catch (caught: any) {
@@ -153,9 +153,9 @@ export class CompleteMotionGestureInputEventHandler extends BasicEventHandler {
 
     process(eventObject: AllBinaryEventObject, eventListenerInterface: EventListenerInterface){
 
-        let completeMotionGestureInputEventListenerInterface: CompleteMotionGestureInputEventListenerInterface = eventListenerInterface as CompleteMotionGestureInputEventListenerInterface;;
+        let completeMotionGestureInputEventListenerInterface: CompleteMotionGestureInputEventListenerInterface = eventListenerInterface as unknown as CompleteMotionGestureInputEventListenerInterface;;
 
-        completeMotionGestureInputEventListenerInterface!.onCompleteMotionGestureInputEvent(eventObject as CompleteMotionGestureInputEvent);
+        completeMotionGestureInputEventListenerInterface!.onCompleteMotionGestureInputEvent(eventObject as unknown as CompleteMotionGestureInputEvent);
 
     }
 

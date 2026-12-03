@@ -101,18 +101,38 @@ import { MouseInputAutomationProcessor } from './MouseInputAutomationProcessor.j
 export class MouseActionScriptInput extends BasicProfileActionScriptInput implements MouseActionScriptInputInterface {
 
 
-    private static readonly NAME: string = "Mouse";
+    static readonly NAME: string = "Mouse";
 
-    readonly logUtil: LogUtil = LogUtil.getInstance()!;
+    logUtil: LogUtil = LogUtil.getInstance()!;
 
-    private point: Point;
+    point: Point;
 
-    private buttons: number= 0;
+    buttons: number= 0;
 
-    private mouseActionScriptInputJPanel: MouseActionScriptInputJPanel;
+    mouseActionScriptInputJPanel: MouseActionScriptInputJPanel;
 
-    public constructor(node: Node){
-        super(NAME, node);
+    public constructor(...args: any[]) {
+        super(...((function superArguments$(args: any[]): any[] {
+                        if(args.length === 1) {
+                            const node = args[0];
+                            return Array.of<any>(MouseActionScriptInput.NAME, node);
+                        }
+                        else if(args.length === 0) {
+                            return Array.of<any>(MouseActionScriptInput.NAME);
+                        }
+
+                        return [];
+                })(args) as any[]));
+        if(args.length === 1) {
+            this.constructor$MouseActionScriptInput$0(args[0]);
+        }
+        else if(args.length === 0) {
+            this.constructor$MouseActionScriptInput$1();
+        }
+
+    }
+
+    private constructor$MouseActionScriptInput$0(node: Node): void {
 
 
         //For kotlin this is before the body of the constructor.
@@ -204,11 +224,10 @@ export class MouseActionScriptInput extends BasicProfileActionScriptInput implem
 
         this.mouseActionScriptInputJPanel= new MouseActionScriptInputJPanel(this);
 
+
     }
 
-
-    public constructor(){
-        super(NAME);
+    private constructor$MouseActionScriptInput$1(): void {
 
 
         //For kotlin this is before the body of the constructor.
@@ -219,8 +238,8 @@ export class MouseActionScriptInput extends BasicProfileActionScriptInput implem
 
         this.mouseActionScriptInputJPanel= new MouseActionScriptInputJPanel(this);
 
-    }
 
+    }
 
     public setPoint(point: Point){
         this.point= point;

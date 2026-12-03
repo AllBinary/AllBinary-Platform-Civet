@@ -71,7 +71,7 @@ import { MotionEventProcessor } from './MotionEventProcessor.js';
 export class TrackballGameInputMotionEventProcessor extends MotionEventProcessor {
 
 
-    private static PROCESSOR: TrackballGameInputMotionEventProcessor = new TrackballGameInputMotionEventProcessor();
+    static PROCESSOR: TrackballGameInputMotionEventProcessor = new TrackballGameInputMotionEventProcessor();
 
     public static getInstance(): TrackballGameInputMotionEventProcessor{
 
@@ -85,7 +85,7 @@ export class TrackballGameInputMotionEventProcessor extends MotionEventProcessor
 
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
 
-    private readonly listener: SingleKeyPressGameKeyFromMotionGestureEventListener = new SingleKeyPressGameKeyFromMotionGestureEventListener();
+    readonly listener: SingleKeyPressGameKeyFromMotionGestureEventListener = new SingleKeyPressGameKeyFromMotionGestureEventListener();
 
     private constructor(){
 
@@ -93,7 +93,7 @@ export class TrackballGameInputMotionEventProcessor extends MotionEventProcessor
     }
 
 
-    private readonly commonStrings: CommonStrings = CommonStrings.getInstance()!;
+    readonly commonStrings: CommonStrings = CommonStrings.getInstance()!;
 
     public process(motionEvent: MotionEvent){
 

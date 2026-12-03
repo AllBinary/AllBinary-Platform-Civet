@@ -86,7 +86,7 @@ export class GameFeatureItemCommandListener
 
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
 
-    private gameOptionsForm: GameOptionsForm;
+    gameOptionsForm: GameOptionsForm;
 
     public constructor(gameOptionsForm: GameOptionsForm){
 
@@ -105,7 +105,7 @@ export class GameFeatureItemCommandListener
 
 
             if(item instanceof GameConfigurationGauge) {
-                GameConfigurationUtil.getInstance()!.change(this.gameOptionsForm, item as GameConfigurationGauge);
+                GameConfigurationUtil.getInstance()!.change(this.gameOptionsForm, item as unknown as GameConfigurationGauge);
 
 
             }

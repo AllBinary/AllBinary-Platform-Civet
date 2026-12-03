@@ -83,7 +83,7 @@ export class WebCommandProcessor
     extends Object {
 
 
-    private static readonly instance: WebCommandProcessor = new WebCommandProcessor();
+    static readonly instance: WebCommandProcessor = new WebCommandProcessor();
 
     public static getInstance(): WebCommandProcessor{
 
@@ -97,16 +97,16 @@ export class WebCommandProcessor
 
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
 
-    private readonly aboutCommandProcessor: AboutCommandProcessor = AboutCommandProcessor.getInstance()!;
+    readonly aboutCommandProcessor: AboutCommandProcessor = AboutCommandProcessor.getInstance()!;
 
-    private readonly WEB_VIEW_ACTIVITY: string = "org.allbinary.android.activity.WebViewActivity";
+    readonly WEB_VIEW_ACTIVITY: string = "org.allbinary.android.activity.WebViewActivity";
 
     public readonly list: BasicArrayList = new BasicArrayListD();
 
     public process(midletCommandListener: CommandListener, command: Command, canvas: Canvas){
 
         try { 
-            let context: Context = this.aboutCommandProcessor!.getContext() as Context;;
+            let context: Context = this.aboutCommandProcessor!.getContext() as unknown as Context;;
 
 
             let intent: Intent = new Intent(context, TsUtil.getInstance()!.getClassClassLoader(this)!.loadClass(this.WEB_VIEW_ACTIVITY));;

@@ -82,7 +82,7 @@ export class BasicArrayListPool extends AbstractArrayListPool {
 
 
             //if statement needs to be on the same line and ternary does not work the same way.
-            return this.buffers.removeAt(size - 1) as CacheableInterface;
+            return this.buffers.removeAt(size - 1) as unknown as CacheableInterface;
 
 
         }
@@ -110,7 +110,7 @@ export class BasicArrayListPool extends AbstractArrayListPool {
         for (
             let index: number = usedList!.size()!;--index >= 0; ) {
 
-            let anyType: CacheableInterface = usedList!.objectArray[index]! as CacheableInterface;;
+            let anyType: CacheableInterface = usedList!.objectArray[index]! as unknown as CacheableInterface;;
 
             this.add(anyType);
 
@@ -131,7 +131,7 @@ export class BasicArrayListPool extends AbstractArrayListPool {
         for (
             let index: number = usedList!.size()!;--index >= 0; ) {
 
-            let list: BasicArrayListCacheable = usedList!.objectArray[index]! as BasicArrayListCacheable;;
+            let list: BasicArrayListCacheable = usedList!.objectArray[index]! as unknown as BasicArrayListCacheable;;
 
 
             if(list.size() == 0) {

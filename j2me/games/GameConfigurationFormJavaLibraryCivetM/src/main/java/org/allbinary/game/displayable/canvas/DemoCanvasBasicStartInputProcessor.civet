@@ -99,7 +99,7 @@ export class DemoCanvasBasicStartInputProcessor extends BasicMenuInputProcessor 
 
         for (
             let index: number = 0;index < size; index++) {
-            gameKeyEvent= list.objectArray[index]! as GameKeyEvent;
+            gameKeyEvent= list.objectArray[index]! as unknown as GameKeyEvent;
 
             this.logUtil!.putF(new StringMaker().append("Start GameKey: ")!.append(StringUtil.getInstance()!.toString(gameKeyEvent))!.toString(), this, GameInputStrings.getInstance()!.PROCESS_INPUT);
 

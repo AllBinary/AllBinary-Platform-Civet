@@ -123,7 +123,7 @@ export class PathParser
 
     public static parsePath(d: string, outX: number[], outY: number[], maxPoints: number): number{
 
-        let tokens: string[] = tokenize(d)!;;
+        let tokens: string[] = PathParser.tokenize(d)!;;
 
 
         let count: number[] = [0];;
@@ -293,7 +293,7 @@ export class PathParser
             }
 
 
-            while(idx < tokens.length && !isCommand(tokens[idx]!)) {
+            while(idx < tokens.length && !PathParser.isCommand(tokens[idx]!)) {
 
                 if(cmd == 'M' || cmd == 'm' || cmd == 'L' || cmd == 'l') {
 

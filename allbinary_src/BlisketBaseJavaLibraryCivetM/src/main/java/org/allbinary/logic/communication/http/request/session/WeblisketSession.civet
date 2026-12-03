@@ -107,25 +107,25 @@ export class WeblisketSession
     implements WeblisketSessionInterface {
 
 
-    private session: HttpSession;
+    session: HttpSession;
 
     public constructor(...args: any[]) {
         super();if(args.length === 2 && args[0] instanceof HashMap && args[1] instanceof PageContext) {
 
-            this.constructor$0(args[0], args[1]);
+            this.constructor$WeblisketSession$0(args[0], args[1]);
 
         }
         else if(args.length === 2) {
 
-            this.constructor$1(args[0], args[1]);
+            this.constructor$WeblisketSession$1(args[0], args[1]);
 
         }
 
     }
 
-    private constructor$0(hashMap: HashMap<any, any>, pageContext: PageContext): void {
+    private constructor$WeblisketSession$0(hashMap: HashMap<any, any>, pageContext: PageContext): void {
 
-        this.constructor$1(hashMap, pageContext!.getRequest() as HttpServletRequest);
+        this.constructor$WeblisketSession$1(hashMap, pageContext!.getRequest() as unknown as HttpServletRequest);
 
 
         //For kotlin this is before the body of the constructor.
@@ -133,7 +133,7 @@ export class WeblisketSession
 
     }
 
-    private constructor$1(hashMap: HashMap<any, any>, httpServletRequest: HttpServletRequest): void {
+    private constructor$WeblisketSession$1(hashMap: HashMap<any, any>, httpServletRequest: HttpServletRequest): void {
 
         let propertiesHashMap: HashMap<any, any> = hashMap;;
 
@@ -275,7 +275,7 @@ export class WeblisketSession
 
 
         //if statement needs to be on the same line and ternary does not work the same way.
-        return this.session.getAttribute(WeblisketSessionData.ATTEMPTS) as Integer;
+        return this.session.getAttribute(WeblisketSessionData.ATTEMPTS) as unknown as Integer;
 
     }
 
@@ -304,7 +304,7 @@ export class WeblisketSession
 
     public getRole(): UserRole{
 
-        let userRole: UserRole = this.session.getAttribute(UserRoleData.NAME.toString()) as UserRole;;
+        let userRole: UserRole = this.session.getAttribute(UserRoleData.NAME.toString()) as unknown as UserRole;;
 
 
         if(userRole != 
@@ -344,13 +344,13 @@ export class WeblisketSession
 
         if(!StringValidationUtil.getInstance()!.isEmpty(basketName)) {
 
-            let orderInterface: OrderInterface = this.session.getAttribute(basketName) as OrderInterface;;
+            let orderInterface: OrderInterface = this.session.getAttribute(basketName) as unknown as OrderInterface;;
 
 
             if(orderInterface == 
                 null
             ) {
-                orderInterface= new Order(new Basket()) as OrderInterface;
+                orderInterface= new Order(new Basket()) as unknown as OrderInterface;
 
 
             }

@@ -60,7 +60,7 @@ export class ImageArrayRotationAnimation extends ImageArrayBaseRotationAnimation
 
     static createAnimation(anyType: any, animationBehavior: AnimationBehavior): ImageArrayRotationAnimation{
 
-        let imageRotationAnimationInfo: ImageArrayRotationAnimationInfo = anyType as ImageArrayRotationAnimationInfo;;
+        let imageRotationAnimationInfo: ImageArrayRotationAnimationInfo = anyType as unknown as ImageArrayRotationAnimationInfo;;
 
 
 
@@ -71,7 +71,7 @@ export class ImageArrayRotationAnimation extends ImageArrayBaseRotationAnimation
     }
 
 
-    private expectedTotalFrames: number= 0;
+    expectedTotalFrames: number= 0;
 
     public constructor(imageArray: Image[], angleInfo: AngleInfo, totalAngle: number, animationBehavior: AnimationBehavior){
         super(imageArray, angleInfo, animationBehavior);

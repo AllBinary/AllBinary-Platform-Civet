@@ -75,7 +75,7 @@ import { GameInputMotionInfoAPI5 } from './GameInputMotionInfoAPI5.js';
 export class GameInputMotionEventProcessorAPI5 extends BaseGameInputMotionEventProcessor {
 
 
-    private static instance: any = NullUtil.getInstance()!.NULL_OBJECT;
+    static instance: any = NullUtil.getInstance()!.NULL_OBJECT;
 
     public static getInstance(): GameInputMotionEventProcessorAPI5{
 
@@ -89,18 +89,18 @@ export class GameInputMotionEventProcessorAPI5 extends BaseGameInputMotionEventP
 
 
         //if statement needs to be on the same line and ternary does not work the same way.
-        return GameInputMotionEventProcessorAPI5.instance as GameInputMotionEventProcessorAPI5;
+        return GameInputMotionEventProcessorAPI5.instance as unknown as GameInputMotionEventProcessorAPI5;
 
     }
 
 
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
 
-    private readonly displayInfo: DisplayInfoSingleton = DisplayInfoSingleton.getInstance()!;
+    readonly displayInfo: DisplayInfoSingleton = DisplayInfoSingleton.getInstance()!;
 
-    private readonly motionRecognizerArray: MotionRecognizer[];
+    readonly motionRecognizerArray: MotionRecognizer[];
 
-    private readonly TOTAL_MINUS_ONE: number;
+    readonly TOTAL_MINUS_ONE: number;
 
     private constructor(){
 

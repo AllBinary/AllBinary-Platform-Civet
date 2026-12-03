@@ -48,7 +48,7 @@ export class AngleIncrementInfoFactory
     extends Object {
 
 
-    private static readonly instance: AngleIncrementInfoFactory = new AngleIncrementInfoFactory();
+    static readonly instance: AngleIncrementInfoFactory = new AngleIncrementInfoFactory();
 
     public static getInstance(): AngleIncrementInfoFactory{
 
@@ -60,7 +60,7 @@ export class AngleIncrementInfoFactory
     }
 
 
-    private readonly angleIncrementInfo: AngleIncrementInfo[] = new Array(globalThis.Math.trunc(AngleFactory.getInstance()!.TOTAL_ANGLE));
+    readonly angleIncrementInfo: AngleIncrementInfo[] = new Array(globalThis.Math.trunc(AngleFactory.getInstance()!.TOTAL_ANGLE));
 
     public getAt(angleIncrement: number): AngleIncrementInfo{
 

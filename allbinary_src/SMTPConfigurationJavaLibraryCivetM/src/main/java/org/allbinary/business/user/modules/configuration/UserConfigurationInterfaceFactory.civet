@@ -85,7 +85,7 @@ export class UserConfigurationInterfaceFactory
     extends Object {
 
 
-    private static readonly configurationName: string = "DefaultUserConfiguration";
+    static readonly configurationName: string = "DefaultUserConfiguration";
     static getInstance(...args: any[]): any {
 
 
@@ -111,7 +111,7 @@ export class UserConfigurationInterfaceFactory
 
 
         //if statement needs to be on the same line and ternary does not work the same way.
-        return new UserConfigurationView(configurationNode).getUserConfigurationInterface() as UserConfigurationInterface;
+        return new UserConfigurationView(configurationNode).getUserConfigurationInterface() as unknown as UserConfigurationInterface;
 
     }
 

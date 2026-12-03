@@ -96,9 +96,9 @@ export class PathAnimation extends Animation {
 
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
 
-    private readonly linePathAnimation: LinePathAnimation;
+    readonly linePathAnimation: LinePathAnimation;
 
-    private readonly pathFindingLayer: PathFindingLayerInterface;
+    readonly pathFindingLayer: PathFindingLayerInterface;
 
     allBinaryGameLayerManagerP: AllBinaryGameLayerManager = AllBinaryGameLayerManager.getNullInstance()!;
 
@@ -126,11 +126,11 @@ export class PathAnimation extends Animation {
     }
 
 
-    private readonly startColor: BasicColor = BasicColorFactory.getInstance()!.RED;
+    readonly startColor: BasicColor = BasicColorFactory.getInstance()!.RED;
 
-    private readonly middleColor: BasicColor = BasicColorFactory.getInstance()!.BLUE;
+    readonly middleColor: BasicColor = BasicColorFactory.getInstance()!.BLUE;
 
-    private readonly endColor: BasicColor = BasicColorFactory.getInstance()!.GREEN;
+    readonly endColor: BasicColor = BasicColorFactory.getInstance()!.GREEN;
 
     public paintXY(graphics: Graphics, x: number, y: number){
 
@@ -153,7 +153,7 @@ export class PathAnimation extends Animation {
 
                 if(size > 0) {
 
-                    let geographicMapCompositeInterface: GeographicMapCompositeInterface = this.allBinaryGameLayerManagerP as GeographicMapCompositeInterface;;
+                    let geographicMapCompositeInterface: GeographicMapCompositeInterface = this.allBinaryGameLayerManagerP as unknown as GeographicMapCompositeInterface;;
 
 
                     let geographicMapInterface: BasicGeographicMap = geographicMapCompositeInterface!.getGeographicMapInterface()[0]!;;
@@ -204,11 +204,11 @@ export class PathAnimation extends Animation {
 
                         }
 
-                        geographicMapCellPosition= list.get(index) as GeographicMapCellPosition;
+                        geographicMapCellPosition= list.get(index) as unknown as GeographicMapCellPosition;
 
                         point= geographicMapCellPosition!.getMidPoint();
 
-                        geographicMapCellPosition= list.get(index + 1) as GeographicMapCellPosition;
+                        geographicMapCellPosition= list.get(index + 1) as unknown as GeographicMapCellPosition;
 
                         nextPoint= geographicMapCellPosition!.getMidPoint();
 

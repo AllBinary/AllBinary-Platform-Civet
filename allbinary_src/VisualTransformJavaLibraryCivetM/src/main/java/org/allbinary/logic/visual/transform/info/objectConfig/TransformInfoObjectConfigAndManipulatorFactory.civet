@@ -84,7 +84,7 @@ import { GenericStoreTransformInfoObjectConfig } from './GenericStoreTransformIn
 export class TransformInfoObjectConfigAndManipulatorFactory extends TransformInfoObjectConfigAndManipulatorFactoryBase {
 
 
-    private static readonly instance: TransformInfoObjectConfigAndManipulatorFactory = new TransformInfoObjectConfigAndManipulatorFactory();
+    static readonly instance: TransformInfoObjectConfigAndManipulatorFactory = new TransformInfoObjectConfigAndManipulatorFactory();
     static getInstance(...args: any[]): any {
 
 
@@ -144,7 +144,7 @@ export class TransformInfoObjectConfigAndManipulatorFactory extends TransformInf
 
 
                 if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.VIEWERROR)) {
-                    this.logUtil!.put("Could Not Load Object Config", getInstance(), this.commonStrings!.GET_INSTANCE, e);
+                    this.logUtil!.put("Could Not Load Object Config", this.getInstance(), this.commonStrings!.GET_INSTANCE, e);
 
 
                 }
@@ -176,7 +176,7 @@ export class TransformInfoObjectConfigAndManipulatorFactory extends TransformInf
 
 
                 //if statement needs to be on the same line and ternary does not work the same way.
-                return new GenericStoreTransformInfoObjectConfig(abeClientInformation, transformInfoInterface) as TransformInfoObjectConfigInterface;
+                return new GenericStoreTransformInfoObjectConfig(abeClientInformation, transformInfoInterface) as unknown as TransformInfoObjectConfigInterface;
 
 
             }
@@ -186,7 +186,7 @@ export class TransformInfoObjectConfigAndManipulatorFactory extends TransformInf
 
 
                 //if statement needs to be on the same line and ternary does not work the same way.
-                return new TransformInfoObjectConfig(transformInfoInterface) as TransformInfoObjectConfigInterface;
+                return new TransformInfoObjectConfig(transformInfoInterface) as unknown as TransformInfoObjectConfigInterface;
 
 
             }
@@ -210,7 +210,7 @@ export class TransformInfoObjectConfigAndManipulatorFactory extends TransformInf
 
 
                 if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.TAGHELPERFACTORYERROR)) {
-                    this.logUtil!.put(commonStrings!.EXCEPTION, getInstance(), commonStrings!.GET_INSTANCE, e);
+                    this.logUtil!.put(this.commonStrings!.EXCEPTION, this.getInstance(), this.commonStrings!.GET_INSTANCE, e);
 
 
                 }
@@ -242,7 +242,7 @@ export class TransformInfoObjectConfigAndManipulatorFactory extends TransformInf
 
 
                 //if statement needs to be on the same line and ternary does not work the same way.
-                return new GenericStoreTransformInfoObjectConfig(abeClientInformation, transformInfoInterface, document) as TransformInfoObjectConfigInterface;
+                return new GenericStoreTransformInfoObjectConfig(abeClientInformation, transformInfoInterface, document) as unknown as TransformInfoObjectConfigInterface;
 
 
             }
@@ -252,7 +252,7 @@ export class TransformInfoObjectConfigAndManipulatorFactory extends TransformInf
 
 
                 //if statement needs to be on the same line and ternary does not work the same way.
-                return new TransformInfoObjectConfig(transformInfoInterface, document) as TransformInfoObjectConfigInterface;
+                return new TransformInfoObjectConfig(transformInfoInterface, document) as unknown as TransformInfoObjectConfigInterface;
 
 
             }
@@ -276,7 +276,7 @@ export class TransformInfoObjectConfigAndManipulatorFactory extends TransformInf
 
 
                 if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.TAGHELPERFACTORYERROR)) {
-                    this.logUtil!.put(commonStrings!.EXCEPTION, getInstance(), "getInstance(document)", e);
+                    this.logUtil!.put(this.commonStrings!.EXCEPTION, this.getInstance(), "getInstance(document)", e);
 
 
                 }

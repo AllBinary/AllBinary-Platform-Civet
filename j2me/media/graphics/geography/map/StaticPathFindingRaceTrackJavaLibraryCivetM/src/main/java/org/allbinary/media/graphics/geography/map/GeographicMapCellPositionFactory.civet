@@ -72,7 +72,7 @@ import { BasicGeographicMap } from './BasicGeographicMap.js';
 export class GeographicMapCellPositionFactory extends GeographicMapCellPositionBaseFactory {
 
 
-    private static readonly hashtable: ABHashtable<any, any> = StdUtil.getInstance()!.createHashtable()!;
+    static readonly hashtable: ABHashtable<any, any> = StdUtil.getInstance()!.createHashtable()!;
 
     public static getHashtable(): ABHashtable<any, any>{
 
@@ -112,7 +112,7 @@ export class GeographicMapCellPositionFactory extends GeographicMapCellPositionB
 
 
             //if statement needs to be on the same line and ternary does not work the same way.
-            return geographicMapCellPositionFactoryCanBeNull as BasicGeographicMapCellPositionFactory;
+            return geographicMapCellPositionFactoryCanBeNull as unknown as BasicGeographicMapCellPositionFactory;
 
 
         }
@@ -124,7 +124,7 @@ export class GeographicMapCellPositionFactory extends GeographicMapCellPositionB
 
 
             //if statement needs to be on the same line and ternary does not work the same way.
-            return geographicMapCellPositionFactoryCanBeNull as BasicGeographicMapCellPositionFactory;
+            return geographicMapCellPositionFactoryCanBeNull as unknown as BasicGeographicMapCellPositionFactory;
 
 
         }

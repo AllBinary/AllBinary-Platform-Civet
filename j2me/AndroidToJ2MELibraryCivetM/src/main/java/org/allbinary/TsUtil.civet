@@ -77,7 +77,7 @@ export class TsUtil
     extends Object {
 
 
-    private static readonly instance: TsUtil = new TsUtil();
+    static readonly instance: TsUtil = new TsUtil();
 
     public static getInstance(): TsUtil{
 
@@ -134,7 +134,7 @@ export class TsUtil
 
     public getRecord(anyType: any, recordId: number): number[]{
 
-        let recordStore: RecordStore = anyType as RecordStore;;
+        let recordStore: RecordStore = anyType as unknown as RecordStore;;
 
 
         let data: number[];;

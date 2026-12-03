@@ -71,7 +71,7 @@ export class AbFileSystem
     extends Object {
 
 
-    private static readonly instance: AbFileSystem = new AbFileSystem();
+    static readonly instance: AbFileSystem = new AbFileSystem();
 
     public static getInstance(): AbFileSystem{
 
@@ -83,9 +83,9 @@ export class AbFileSystem
     }
 
 
-    private readonly logUtil: LogUtil = LogUtil.getInstance()!;
+    readonly logUtil: LogUtil = LogUtil.getInstance()!;
 
-    private readonly commonStrings: CommonStrings = CommonStrings.getInstance()!;
+    readonly commonStrings: CommonStrings = CommonStrings.getInstance()!;
 
     public isDirectoryOrFile(path: string): boolean{
 
@@ -213,7 +213,7 @@ export class AbFileSystem
                 null
             ) {
 
-                let inputStream: InputStream = (closeable as InputStream);;
+                let inputStream: InputStream = (closeable as unknown as InputStream);;
 
                 inputStream!.close();
 

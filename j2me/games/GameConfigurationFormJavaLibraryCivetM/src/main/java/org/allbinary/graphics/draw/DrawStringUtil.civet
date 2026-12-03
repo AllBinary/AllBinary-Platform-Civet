@@ -80,7 +80,7 @@ export class DrawStringUtil
     extends Object {
 
 
-    private static readonly instance: DrawStringUtil = new DrawStringUtil();
+    static readonly instance: DrawStringUtil = new DrawStringUtil();
 
     public static getInstance(): DrawStringUtil{
 
@@ -92,9 +92,9 @@ export class DrawStringUtil
     }
 
 
-    private readonly EMPTY_STRING: string = StringUtil.getInstance()!.EMPTY_STRING;
+    readonly EMPTY_STRING: string = StringUtil.getInstance()!.EMPTY_STRING;
 
-    private anchor: number = Anchor.TOP_LEFT;
+    anchor: number = Anchor.TOP_LEFT;
 
     public drawCenterString(graphics: Graphics, string: string, offset: number, length: number, x: number, y: number){
 

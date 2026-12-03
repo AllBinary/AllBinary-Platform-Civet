@@ -124,7 +124,7 @@ import { SpecialGameInputInterface } from './SpecialGameInputInterface.js';
 export class CollidableDestroyableDamageableLayer extends CollidableCompositeLayer implements DestroyableInterface, DamageableInterface, PickupCompositeInterface, SpecialGameInputInterface {
 
 
-    private static NULL_COLLIDABLE_DESTROYABLE_DAMAGE_LAYER: any = NullUtil.getInstance()!.NULL_OBJECT;
+    static NULL_COLLIDABLE_DESTROYABLE_DAMAGE_LAYER: any = NullUtil.getInstance()!.NULL_OBJECT;
 
     public static getNullInstance(): CollidableDestroyableDamageableLayer{
 
@@ -138,30 +138,30 @@ export class CollidableDestroyableDamageableLayer extends CollidableCompositeLay
 
 
         //if statement needs to be on the same line and ternary does not work the same way.
-        return CollidableDestroyableDamageableLayer.NULL_COLLIDABLE_DESTROYABLE_DAMAGE_LAYER as CollidableDestroyableDamageableLayer;
+        return CollidableDestroyableDamageableLayer.NULL_COLLIDABLE_DESTROYABLE_DAMAGE_LAYER as unknown as CollidableDestroyableDamageableLayer;
 
     }
 
 
-    private static readonly READYFOREXPLOSION: string = "ReadyForExplosion: ";
+    static readonly READYFOREXPLOSION: string = "ReadyForExplosion: ";
 
-    private groupInterface: Group[];
+    groupInterface: Group[];
 
-    private readyForExplosion: boolean= false;
+    readyForExplosion: boolean= false;
 
-    private initWidth: number;
+    initWidth: number;
 
-    private initHeight: number;
+    initHeight: number;
 
-    private initX: number= 0;
+    initX: number= 0;
 
-    private initY: number= 0;
+    initY: number= 0;
 
-    private initZ: number= 0;
+    initZ: number= 0;
 
     partInterfaceArrayP: PartInterface[] = PartInterfaceUtil.getZeroArray()!;
 
-    private pickupBehavior: PickupBehavior;
+    pickupBehavior: PickupBehavior;
 
     public allBinaryGameLayerManagerP: AllBinaryGameLayerManager = AllBinaryGameLayerManager.getNullInstance()!;
 

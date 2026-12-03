@@ -72,7 +72,7 @@ export class AllBinarySensorManager
     extends Object {
 
 
-    private static instance: any = NullUtil.getInstance()!.NULL_OBJECT;
+    static instance: any = NullUtil.getInstance()!.NULL_OBJECT;
 
     public static getInstance(): AllBinarySensorManager{
 
@@ -86,14 +86,14 @@ export class AllBinarySensorManager
 
 
         //if statement needs to be on the same line and ternary does not work the same way.
-        return AllBinarySensorManager.instance as AllBinarySensorManager;
+        return AllBinarySensorManager.instance as unknown as AllBinarySensorManager;
 
     }
 
 
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
 
-    private readonly commonStrings: CommonStrings = CommonStrings.getInstance()!;
+    readonly commonStrings: CommonStrings = CommonStrings.getInstance()!;
 
     public readonly ORIENTATION_SENSOR_INPUT: string = "Orientation Sensor Input";
 
@@ -126,7 +126,7 @@ export class AllBinarySensorManager
     }
 
 
-    private readonly list: BasicArrayList = new BasicArrayListD();
+    readonly list: BasicArrayList = new BasicArrayListD();
 
     public getSensorNamesList(): BasicArrayList{
 

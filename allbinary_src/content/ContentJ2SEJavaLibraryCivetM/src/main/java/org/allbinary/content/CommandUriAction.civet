@@ -67,7 +67,7 @@ export class CommandUriAction
     extends Object {
 
 
-    private static readonly instance: CommandUriAction = new CommandUriAction();
+    static readonly instance: CommandUriAction = new CommandUriAction();
 
     public static getInstance(): CommandUriAction{
 
@@ -83,7 +83,7 @@ export class CommandUriAction
 
     readonly commonStrings: CommonStrings = CommonStrings.getInstance()!;
 
-    private hashtable: ABHashtable<any, any> = StdUtil.getInstance()!.createHashtable()!;
+    hashtable: ABHashtable<any, any> = StdUtil.getInstance()!.createHashtable()!;
 
     public add(command: Command, url: string){
         this.hashtable.put(command, url);

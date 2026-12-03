@@ -83,25 +83,25 @@ import { InitInfo } from './InitInfo.js';
 export class InitInfoEntity extends InitSql {
 
 
-    private readonly NAME: string = "InitInfoEntity";
+    readonly NAME: string = "InitInfoEntity";
 
-    private readonly NOTHING: string = "NOTHING";
+    readonly NOTHING: string = "NOTHING";
 
-    private readonly tableName: string = "initdata";
+    readonly tableName: string = "initdata";
 
-    private readonly tableData: string;
+    readonly tableData: string;
 
-    private readonly NOT_IN_DB: string = "Not In DB";
+    readonly NOT_IN_DB: string = "Not In DB";
 
-    private readonly METHOD_GET: string = "get()";
+    readonly METHOD_GET: string = "get()";
 
-    private readonly METHOD_IS: string = "is()";
+    readonly METHOD_IS: string = "is()";
 
-    private readonly METHOD_ADD: string = "add()";
+    readonly METHOD_ADD: string = "add()";
 
-    private readonly CREATED_SUCCESS: string = " Created Successfully";
+    readonly CREATED_SUCCESS: string = " Created Successfully";
 
-    private readonly FAILED_TO_CREATE: string = "Failed to create ";
+    readonly FAILED_TO_CREATE: string = "Failed to create ";
 
     public constructor(){
         super(new UserDbInitInfo());
@@ -155,7 +155,7 @@ export class InitInfoEntity extends InitSql {
             keyAndValue!.put(this.NOTHING, this.NOTHING);
 
 
-            let hashMap: HashMap<any, any> = getRow(keyAndValue)!;;
+            let hashMap: HashMap<any, any> = this.getRow(keyAndValue)!;;
 
 
             if(hashMap != 
@@ -222,7 +222,7 @@ export class InitInfoEntity extends InitSql {
             keyAndValue!.put(this.NOTHING, this.NOTHING);
 
 
-            let hashMap: HashMap<any, any> = getRow(keyAndValue)!;;
+            let hashMap: HashMap<any, any> = this.getRow(keyAndValue)!;;
 
 
             if(hashMap != 
@@ -280,7 +280,7 @@ export class InitInfoEntity extends InitSql {
 
 
     public update(){
-        updateWhere(this.NOTHING, this.NOTHING, InitInfo.getInstance()!.toHashMap());
+        this.updateWhere(this.NOTHING, this.NOTHING, InitInfo.getInstance()!.toHashMap());
 
     }
 
@@ -298,7 +298,7 @@ export class InitInfoEntity extends InitSql {
 
             values.add(InitInfo.getInstance()!.getMainPath());
 
-            insert(values);
+            this.insert(values);
 
         }
         catch (caught: any) {

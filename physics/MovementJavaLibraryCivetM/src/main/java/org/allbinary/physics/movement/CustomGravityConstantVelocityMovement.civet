@@ -57,7 +57,7 @@ import { BasicConstantVelocityMovement } from './BasicConstantVelocityMovement.j
 export class CustomGravityConstantVelocityMovement extends BasicConstantVelocityMovement {
 
 
-    private customGravity: number;
+    customGravity: number;
 
     public constructor(speedBasicDecimal: BasicDecimal, customGravity: number){
         super(speedBasicDecimal, new VelocityProperties(globalThis.Math.trunc(speedBasicDecimal!.getUnscaled()), globalThis.Math.trunc(speedBasicDecimal!.getUnscaled())));
@@ -70,7 +70,7 @@ export class CustomGravityConstantVelocityMovement extends BasicConstantVelocity
     }
 
 
-    private readonly gravityUtil: GravityUtil = GravityUtil.getInstance()!;
+    readonly gravityUtil: GravityUtil = GravityUtil.getInstance()!;
 
     //@Throws(Exception.constructor)
 
@@ -80,7 +80,7 @@ export class CustomGravityConstantVelocityMovement extends BasicConstantVelocity
         this.gravityUtil!.process(this.getVelocityProperties(), this.customGravity);
 
 
-        let velocityProperties: VelocityProperties = this.getVelocityProperties() as VelocityProperties;;
+        let velocityProperties: VelocityProperties = this.getVelocityProperties() as unknown as VelocityProperties;;
 
         velocityProperties!.limitMaxYForwardVelocity();
 

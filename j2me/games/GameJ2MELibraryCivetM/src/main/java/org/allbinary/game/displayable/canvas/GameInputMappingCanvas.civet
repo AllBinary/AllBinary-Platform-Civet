@@ -121,21 +121,21 @@ export class GameInputMappingCanvas extends GameCommandCanvas implements InputMa
 
     public static readonly DEFAULT: Command = new Command("Default", StringUtil.getInstance()!.EMPTY_STRING, Command.SCREEN, 2);
 
-    private readonly paintable: ProcessPaintable;
+    readonly paintable: ProcessPaintable;
 
-    private readonly helpPaintable: InputMappingHelpPaintable;
+    readonly helpPaintable: InputMappingHelpPaintable;
 
     readonly colorFillPaintable: ColorFillBasePaintable;
 
-    private readonly inputMapping: PersistentInputMapping;
+    readonly inputMapping: PersistentInputMapping;
 
-    private readonly NONE: GameKey = GameKeyFactory.getInstance()!.NONE;
+    readonly NONE: GameKey = GameKeyFactory.getInstance()!.NONE;
 
-    private readonly abeClientInformation: AbeClientInformationInterface;
+    readonly abeClientInformation: AbeClientInformationInterface;
 
-    private selectedGameKey: GameKey = this.NONE;
+    selectedGameKey: GameKey = this.NONE;
 
-    private selectedInput: Input = this.NONE;
+    selectedInput: Input = this.NONE;
 
     public constructor(abeClientInformation: AbeClientInformationInterface, commandListener: CommandListener, allBinaryGameLayerManager: AllBinaryGameLayerManager, helpPaintable: HelpPaintable){
         super(commandListener, GameInputMappingCanvas.NAME, allBinaryGameLayerManager!.getBackgroundBasicColor(), allBinaryGameLayerManager!.getForegroundBasicColor());
@@ -159,7 +159,7 @@ export class GameInputMappingCanvas extends GameCommandCanvas implements InputMa
 
         this.abeClientInformation= abeClientInformation;
 
-        this.helpPaintable= helpPaintable as InputMappingHelpPaintable;
+        this.helpPaintable= helpPaintable as unknown as InputMappingHelpPaintable;
 
         this.inputMapping= PlatformInputMappingFactory.getInstance()!.getPersistentInputMappingInstance();
 
@@ -224,7 +224,7 @@ export class GameInputMappingCanvas extends GameCommandCanvas implements InputMa
     }
 
 
-    private readonly inputFactory: InputFactory = InputFactory.getInstance()!;
+    readonly inputFactory: InputFactory = InputFactory.getInstance()!;
 
     addGameKey(keyCode: number, repeated: boolean){
 

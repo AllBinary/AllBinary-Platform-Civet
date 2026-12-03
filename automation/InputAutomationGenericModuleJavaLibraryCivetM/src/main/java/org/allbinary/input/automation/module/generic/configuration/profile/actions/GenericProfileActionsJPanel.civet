@@ -106,11 +106,11 @@ export class GenericProfileActionsJPanel extends JPanel {
 
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
 
-    private readonly commonStrings: CommonStrings = CommonStrings.getInstance()!;
+    readonly commonStrings: CommonStrings = CommonStrings.getInstance()!;
 
-    private genericProfileActions: GenericProfileActions;
+    genericProfileActions: GenericProfileActions;
 
-    private genericProfileActionJPanel: GenericProfileActionJPanel;
+    genericProfileActionJPanel: GenericProfileActionJPanel;
 
     public constructor(){
 
@@ -151,14 +151,14 @@ export class GenericProfileActionsJPanel extends JPanel {
 
         this.okNewProfileActionJButton!.setText("Ok");
 
-        this.okNewProfileActionJButton!.addActionListener(new class extends ActionListener {
+        this.okNewProfileActionJButton!.addActionListener(((outer$GenericProfileActionsJPanel: GenericProfileActionsJPanel) => new class extends ActionListener {
 
-                public actionPerformed(evt: ActionEvent){
-                    okNewProfileActionJButtonActionPerformed(evt);
+                    public actionPerformed(evt: ActionEvent){
+                        outer$GenericProfileActionsJPanel.okNewProfileActionJButtonActionPerformed(evt);
 
-                }
+                    }
 
-            }());
+                }())(this));
 
 
         let newProfileActionJDialogLayout: GroupLayout = new GroupLayout(this.newProfileActionJDialog!.getContentPane());;
@@ -171,49 +171,49 @@ export class GenericProfileActionsJPanel extends JPanel {
 
         this.genericProfileActionsJPanel!.setPreferredSize(new Dimension(10000, 10000));
 
-        this.genericProfileActionsJList!.addListSelectionListener(new class extends ListSelectionListener {
+        this.genericProfileActionsJList!.addListSelectionListener(((outer$GenericProfileActionsJPanel: GenericProfileActionsJPanel) => new class extends ListSelectionListener {
 
-                public valueChanged(evt: ListSelectionEvent){
-                    genericProfileActionsJListValueChanged(evt);
+                    public valueChanged(evt: ListSelectionEvent){
+                        outer$GenericProfileActionsJPanel.genericProfileActionsJListValueChanged(evt);
 
-                }
+                    }
 
-            }());
+                }())(this));
 
         this.genericProfileActionsJScrollPane!.setViewportView(this.genericProfileActionsJList);
 
         this.newActionJButton!.setText("New");
 
-        this.newActionJButton!.addActionListener(new class extends ActionListener {
+        this.newActionJButton!.addActionListener(((outer$GenericProfileActionsJPanel: GenericProfileActionsJPanel) => new class extends ActionListener {
 
-                public actionPerformed(evt: ActionEvent){
-                    newActionJButtonActionPerformed(evt);
+                    public actionPerformed(evt: ActionEvent){
+                        outer$GenericProfileActionsJPanel.newActionJButtonActionPerformed(evt);
 
-                }
+                    }
 
-            }());
+                }())(this));
 
         this.deleteActionJButton!.setText("Delete");
 
-        this.deleteActionJButton!.addActionListener(new class extends ActionListener {
+        this.deleteActionJButton!.addActionListener(((outer$GenericProfileActionsJPanel: GenericProfileActionsJPanel) => new class extends ActionListener {
 
-                public actionPerformed(evt: ActionEvent){
-                    deleteActionJButtonActionPerformed(evt);
+                    public actionPerformed(evt: ActionEvent){
+                        outer$GenericProfileActionsJPanel.deleteActionJButtonActionPerformed(evt);
 
-                }
+                    }
 
-            }());
+                }())(this));
 
         this.saveJButton!.setText("Save");
 
-        this.saveJButton!.addActionListener(new class extends ActionListener {
+        this.saveJButton!.addActionListener(((outer$GenericProfileActionsJPanel: GenericProfileActionsJPanel) => new class extends ActionListener {
 
-                public actionPerformed(evt: ActionEvent){
-                    saveJButtonActionPerformed(evt);
+                    public actionPerformed(evt: ActionEvent){
+                        outer$GenericProfileActionsJPanel.saveJButtonActionPerformed(evt);
 
-                }
+                    }
 
-            }());
+                }())(this));
 
         this.blankGenericProfileActionJPanel!.setMinimumSize(new Dimension(500, 300));
 
@@ -297,7 +297,7 @@ export class GenericProfileActionsJPanel extends JPanel {
             this.getGenericProfileActionJPanel()!.updateProfileActionUI();
 
 
-            let layout: GroupLayout = this.blankGenericProfileActionJPanel!.getLayout() as GroupLayout;;
+            let layout: GroupLayout = this.blankGenericProfileActionJPanel!.getLayout() as unknown as GroupLayout;;
 
             layout.setHorizontalGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING)!.addGap(0, 395, Short.MAX_VALUE)!.addComponent(this.getGenericProfileActionJPanel(), GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE));
 
@@ -458,27 +458,27 @@ export class GenericProfileActionsJPanel extends JPanel {
     }
 
 
-    private blankGenericProfileActionJPanel: JPanel;
+    blankGenericProfileActionJPanel: JPanel;
 
-    private deleteActionJButton: JButton;
+    deleteActionJButton: JButton;
 
-    private genericProfileActionsJList: JList;
+    genericProfileActionsJList: JList;
 
-    private genericProfileActionsJPanel: JPanel;
+    genericProfileActionsJPanel: JPanel;
 
-    private genericProfileActionsJScrollPane: JScrollPane;
+    genericProfileActionsJScrollPane: JScrollPane;
 
-    private newActionJButton: JButton;
+    newActionJButton: JButton;
 
-    private newProfileActionJDialog: JDialog;
+    newProfileActionJDialog: JDialog;
 
-    private newProfileActionJLabel: JLabel;
+    newProfileActionJLabel: JLabel;
 
-    private newProfileActionJTextField: JTextField;
+    newProfileActionJTextField: JTextField;
 
-    private okNewProfileActionJButton: JButton;
+    okNewProfileActionJButton: JButton;
 
-    private saveJButton: JButton;
+    saveJButton: JButton;
 
 }
 

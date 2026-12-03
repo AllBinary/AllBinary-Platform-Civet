@@ -113,11 +113,11 @@ export class RunnableCanvas extends MyCanvas implements RunnableInterface {
 
     readonly tsUtil: TsUtil = TsUtil.getInstance()!;
 
-    private thread: Thread = NullThread.NULL_THREAD;
+    thread: Thread = NullThread.NULL_THREAD;
 
-    private currentThread: Thread = NullThread.NULL_THREAD;
+    currentThread: Thread = NullThread.NULL_THREAD;
 
-    private running: boolean= false;
+    running: boolean= false;
 
     readonly loopTimeHelper: TimeDelayHelper = new TimeDelayHelper(NullWaitGameRunnable.getInstance()!.WAIT);
 
@@ -129,19 +129,19 @@ export class RunnableCanvas extends MyCanvas implements RunnableInterface {
 
     readonly SET_RUNNING: string = "setRunning";
 
-    private readonly IS_RUNNING: string = "isRunning";
+    readonly IS_RUNNING: string = "isRunning";
 
-    private readonly THREAD: string = "Thread: ";
+    readonly THREAD: string = "Thread: ";
 
-    private readonly NOT_EQUAL: string = " != ";
+    readonly NOT_EQUAL: string = " != ";
 
-    private readonly PAUSE_SLEEP: string = "pause sleep";
+    readonly PAUSE_SLEEP: string = "pause sleep";
 
-    private readonly START_PAUSE: string = "start pause - game thread sleep at: ";
+    readonly START_PAUSE: string = "start pause - game thread sleep at: ";
 
-    private readonly END_PAUSE: string = "end pause - game thread sleep at: ";
+    readonly END_PAUSE: string = "end pause - game thread sleep at: ";
 
-    private readonly PROCESS_LOOP_SLEEP: string = "processLoopSleep";
+    readonly PROCESS_LOOP_SLEEP: string = "processLoopSleep";
 
     public constructor(commandListener: CommandListener, childNameList: BasicArrayList, hasParam: boolean){
         super(CommonStrings.getInstance()!.UNKNOWN, childNameList);
@@ -299,7 +299,7 @@ export class RunnableCanvas extends MyCanvas implements RunnableInterface {
     }
 
 
-    private pauseWait: number = 0;
+    pauseWait: number = 0;
 
     setWait(wait: number){
         this.loopTimeHelper!.delay= wait;
@@ -352,7 +352,7 @@ export class RunnableCanvas extends MyCanvas implements RunnableInterface {
     }
 
 
-    private notified: boolean = false;
+    notified: boolean = false;
 
     //@Throws(Exception.constructor)
 
@@ -378,7 +378,7 @@ export class RunnableCanvas extends MyCanvas implements RunnableInterface {
     //@Throws(Exception.constructor)
     //@Synchronized //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
 
-    public waitOnNotify(wait: number){
+    public waitOnNotify(wait: any){
 
         if(!this.notified) {
 

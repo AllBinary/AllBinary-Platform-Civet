@@ -113,35 +113,35 @@ export class WindowsHardware
     implements HardwareInterface {
 
 
-    private componentInterfaceVector: BasicArrayList;
+    componentInterfaceVector: BasicArrayList;
 
-    private videoInterfaceVector: BasicArrayList;
+    videoInterfaceVector: BasicArrayList;
 
-    private hardDriveControllerInterfaceVector: BasicArrayList;
+    hardDriveControllerInterfaceVector: BasicArrayList;
 
-    private cpuInterfaceVector: BasicArrayList;
+    cpuInterfaceVector: BasicArrayList;
 
-    private usbInterfaceVector: BasicArrayList;
+    usbInterfaceVector: BasicArrayList;
 
-    private ethernetInterfaceVector: BasicArrayList;
+    ethernetInterfaceVector: BasicArrayList;
 
-    private multimediaInterfaceVector: BasicArrayList;
+    multimediaInterfaceVector: BasicArrayList;
 
-    private fireWireInterfaceVector: BasicArrayList;
+    fireWireInterfaceVector: BasicArrayList;
 
-    private bridgeInterfaceVector: BasicArrayList;
+    bridgeInterfaceVector: BasicArrayList;
 
-    private hardDriveInterfaceVector: BasicArrayList;
+    hardDriveInterfaceVector: BasicArrayList;
 
-    private macInterfaceVector: BasicArrayList;
+    macInterfaceVector: BasicArrayList;
 
-    private monitorInterfaceVector: BasicArrayList;
+    monitorInterfaceVector: BasicArrayList;
 
-    private readonly NAME: string = "Windows Hardware Profile";
+    readonly NAME: string = "Windows Hardware Profile";
 
-    private readonly MINHARDWARE: number = 0;
+    readonly MINHARDWARE: number = 0;
 
-    private readonly componentFactory: ComponentFactory = ComponentFactory.getInstance()!;
+    readonly componentFactory: ComponentFactory = ComponentFactory.getInstance()!;
 
     public constructor(){
 
@@ -284,7 +284,7 @@ export class WindowsHardware
 
 
         //if statement needs to be on the same line and ternary does not work the same way.
-        return this.multimediaInterfaceVector!.get(index) as MediaInterface;
+        return this.multimediaInterfaceVector!.get(index) as unknown as MediaInterface;
 
     }
 
@@ -294,7 +294,7 @@ export class WindowsHardware
 
 
         //if statement needs to be on the same line and ternary does not work the same way.
-        return this.bridgeInterfaceVector!.get(index) as BridgeInterface;
+        return this.bridgeInterfaceVector!.get(index) as unknown as BridgeInterface;
 
     }
 
@@ -304,7 +304,7 @@ export class WindowsHardware
 
 
         //if statement needs to be on the same line and ternary does not work the same way.
-        return this.cpuInterfaceVector!.get(index) as CpuInterface;
+        return this.cpuInterfaceVector!.get(index) as unknown as CpuInterface;
 
     }
 
@@ -314,7 +314,7 @@ export class WindowsHardware
 
 
         //if statement needs to be on the same line and ternary does not work the same way.
-        return this.ethernetInterfaceVector!.get(index) as EthernetInterface;
+        return this.ethernetInterfaceVector!.get(index) as unknown as EthernetInterface;
 
     }
 
@@ -324,7 +324,7 @@ export class WindowsHardware
 
 
         //if statement needs to be on the same line and ternary does not work the same way.
-        return this.fireWireInterfaceVector!.get(index) as FireWireInterface;
+        return this.fireWireInterfaceVector!.get(index) as unknown as FireWireInterface;
 
     }
 
@@ -334,7 +334,7 @@ export class WindowsHardware
 
 
         //if statement needs to be on the same line and ternary does not work the same way.
-        return this.hardDriveControllerInterfaceVector!.get(index) as HardDriveControllerInterface;
+        return this.hardDriveControllerInterfaceVector!.get(index) as unknown as HardDriveControllerInterface;
 
     }
 
@@ -344,7 +344,7 @@ export class WindowsHardware
 
 
         //if statement needs to be on the same line and ternary does not work the same way.
-        return this.hardDriveInterfaceVector!.get(index) as HardDriveInterface;
+        return this.hardDriveInterfaceVector!.get(index) as unknown as HardDriveInterface;
 
     }
 
@@ -354,7 +354,7 @@ export class WindowsHardware
 
 
         //if statement needs to be on the same line and ternary does not work the same way.
-        return this.macInterfaceVector!.get(index) as MachineAccessControlAddressInterface;
+        return this.macInterfaceVector!.get(index) as unknown as MachineAccessControlAddressInterface;
 
     }
 
@@ -364,7 +364,7 @@ export class WindowsHardware
 
 
         //if statement needs to be on the same line and ternary does not work the same way.
-        return this.monitorInterfaceVector!.get(index) as MonitorInterface;
+        return this.monitorInterfaceVector!.get(index) as unknown as MonitorInterface;
 
     }
 
@@ -374,7 +374,7 @@ export class WindowsHardware
 
 
         //if statement needs to be on the same line and ternary does not work the same way.
-        return this.usbInterfaceVector!.get(index) as UsbInterface;
+        return this.usbInterfaceVector!.get(index) as unknown as UsbInterface;
 
     }
 
@@ -384,7 +384,7 @@ export class WindowsHardware
 
 
         //if statement needs to be on the same line and ternary does not work the same way.
-        return this.videoInterfaceVector!.get(index) as VideoInterface;
+        return this.videoInterfaceVector!.get(index) as unknown as VideoInterface;
 
     }
 
@@ -394,7 +394,7 @@ export class WindowsHardware
 
 
         //if statement needs to be on the same line and ternary does not work the same way.
-        return this.componentInterfaceVector!.get(index) as HardwareComponentInterface;
+        return this.componentInterfaceVector!.get(index) as unknown as HardwareComponentInterface;
 
     }
 
@@ -413,7 +413,7 @@ export class WindowsHardware
         for (
             let index: number = 0;index < size; index++) {
 
-            let componentInterface: HardwareComponentInterface = this.componentInterfaceVector!.get(index) as HardwareComponentInterface;;
+            let componentInterface: HardwareComponentInterface = this.componentInterfaceVector!.get(index) as unknown as HardwareComponentInterface;;
 
             hardwareBuffer!.append(componentInterface!.toString());
 

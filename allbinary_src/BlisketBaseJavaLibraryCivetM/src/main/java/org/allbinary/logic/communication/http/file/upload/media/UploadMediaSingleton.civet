@@ -81,7 +81,7 @@ export class UploadMediaSingleton
     extends Object {
 
 
-    private static uploadMedia: UploadMediaSingleton;
+    static uploadMedia: UploadMediaSingleton;
     //@Synchronized //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
 
     public static getInstance(): UploadMediaSingleton{
@@ -107,9 +107,9 @@ export class UploadMediaSingleton
 
     readonly commonStrings: CommonStrings = CommonStrings.getInstance()!;
 
-    private readerFileTypesHashMap: HashMap<any, any>;
+    readerFileTypesHashMap: HashMap<any, any>;
 
-    private writerFileTypesHashMap: HashMap<any, any>;
+    writerFileTypesHashMap: HashMap<any, any>;
 
     private constructor(){
 
@@ -140,7 +140,7 @@ export class UploadMediaSingleton
             let mediaDataName: string = mediaDataNameArray[index]! as string;;
 
 
-            let mediaData: MediaData = hashMap!.get(mediaDataName) as MediaData;;
+            let mediaData: MediaData = hashMap!.get(mediaDataName) as unknown as MediaData;;
 
             this.readerFileTypesHashMap!.put(mediaData!.getName(), mediaData!.getType());
 

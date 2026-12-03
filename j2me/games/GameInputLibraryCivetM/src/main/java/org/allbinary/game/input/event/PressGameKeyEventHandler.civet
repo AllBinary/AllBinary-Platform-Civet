@@ -74,7 +74,7 @@ import { PressGameKeyEventListenerInterface } from './PressGameKeyEventListenerI
 export class PressGameKeyEventHandler extends BasicEventHandler {
 
 
-    private static readonly instance: PressGameKeyEventHandler = new PressGameKeyEventHandler();
+    static readonly instance: PressGameKeyEventHandler = new PressGameKeyEventHandler();
 
     public static getInstance(): PressGameKeyEventHandler{
 
@@ -86,7 +86,7 @@ export class PressGameKeyEventHandler extends BasicEventHandler {
     }
 
 
-    private readonly list: BasicArrayList = new BasicArrayListD();
+    readonly list: BasicArrayList = new BasicArrayListD();
 
     private constructor(){
 
@@ -132,9 +132,9 @@ export class PressGameKeyEventHandler extends BasicEventHandler {
             let index: number = this.list.size()!;--index >= 0; ) {
 
             try { 
-                let playerGameInput: PlayerGameInput = this.list.objectArray[index]! as PlayerGameInput;;
+                let playerGameInput: PlayerGameInput = this.list.objectArray[index]! as unknown as PlayerGameInput;;
 
-                playerGameInput!.onPressGameKeyEvent(eventObject as GameKeyEvent);
+                playerGameInput!.onPressGameKeyEvent(eventObject as unknown as GameKeyEvent);
 
             }
             catch (caught: any) {
@@ -158,9 +158,9 @@ export class PressGameKeyEventHandler extends BasicEventHandler {
 
     process(eventObject: AllBinaryEventObject, eventListenerInterface: EventListenerInterface){
 
-        let pressGameKeyEventListenerInterface: PressGameKeyEventListenerInterface = (eventListenerInterface as PressGameKeyEventListenerInterface);;
+        let pressGameKeyEventListenerInterface: PressGameKeyEventListenerInterface = (eventListenerInterface as unknown as PressGameKeyEventListenerInterface);;
 
-        pressGameKeyEventListenerInterface!.onPressGameKeyEvent(eventObject as GameKeyEvent);
+        pressGameKeyEventListenerInterface!.onPressGameKeyEvent(eventObject as unknown as GameKeyEvent);
 
     }
 

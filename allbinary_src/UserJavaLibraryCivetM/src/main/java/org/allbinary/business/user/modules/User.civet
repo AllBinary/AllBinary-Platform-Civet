@@ -146,74 +146,74 @@ export class User
     implements UserInterface {
 
 
-    readonly logUtil: LogUtil = LogUtil.getInstance()!;
+    logUtil: LogUtil = LogUtil.getInstance()!;
 
-    private userName: string;
+    userName: string;
 
-    private prefixName: string;
+    prefixName: string;
 
-    private firstName: string;
+    firstName: string;
 
-    private lastName: string;
+    lastName: string;
 
-    private middleName: string;
+    middleName: string;
 
-    private suffixName: string;
+    suffixName: string;
 
-    private company: string;
+    company: string;
 
-    private positionAtCompany: string;
+    positionAtCompany: string;
 
-    private mainEmail: string;
+    mainEmail: string;
 
-    private secondaryEmail: string;
+    secondaryEmail: string;
 
-    private homePhone: string;
+    homePhone: string;
 
-    private cellPhone: string;
+    cellPhone: string;
 
-    private workPhone: string;
+    workPhone: string;
 
-    private otherContact: string;
+    otherContact: string;
 
-    private electronicDevice: string;
+    electronicDevice: string;
 
-    private fax: string;
+    fax: string;
 
-    private role: UserRole;
+    role: UserRole;
 
-    private encryption: string;
+    encryption: string;
 
-    private secret: string;
+    secret: string;
 
-    private password: Password;
+    password: Password;
 
-    private enable: string;
+    enable: string;
 
-    private permissions: string;
+    permissions: string;
 
-    private userConfigurationInterface: UserConfigurationInterface;
+    userConfigurationInterface: UserConfigurationInterface;
 
     public constructor(...args: any[]) {
         super();if(args.length === 0) {
 
-            this.constructor$0();
+            this.constructor$User$0();
 
         }
         else if(args.length === 1 && args[0] instanceof HttpServletRequest) {
 
-            this.constructor$1(args[0]);
+            this.constructor$User$1(args[0]);
 
         }
         else if(args.length === 1) {
 
-            this.constructor$2(args[0]);
+            this.constructor$User$2(args[0]);
 
         }
 
     }
 
-    private constructor$0(): void {
+    private constructor$User$0(): void {
         this.userConfigurationInterface= UserConfigurationInterfaceFactory.getInstance();
 
         this.password= new Password(StringUtil.getInstance()!.EMPTY_STRING);
@@ -221,7 +221,7 @@ export class User
 
     }
 
-    private constructor$1(request: HttpServletRequest): void {
+    private constructor$User$1(request: HttpServletRequest): void {
         this.getFormData(new RequestParams(request).toHashMap());
 
         this.userConfigurationInterface= UserConfigurationInterfaceFactory.getInstance(this.getRole());
@@ -229,7 +229,7 @@ export class User
 
     }
 
-    private constructor$2(userHashMap: HashMap<any, any>): void {
+    private constructor$User$2(userHashMap: HashMap<any, any>): void {
         this.getFormData(userHashMap);
 
         this.userConfigurationInterface= UserConfigurationInterfaceFactory.getInstance(this.getRole());

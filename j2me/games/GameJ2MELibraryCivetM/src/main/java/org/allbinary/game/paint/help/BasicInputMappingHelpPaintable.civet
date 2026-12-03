@@ -79,11 +79,11 @@ import { HelpPaintable } from './HelpPaintable.js';
 export class BasicInputMappingHelpPaintable extends HelpPaintable {
 
 
-    private gameInputMappingArray: GameInputMapping[];
+    gameInputMappingArray: GameInputMapping[];
 
-    private readonly NONE: GameKey = GameKeyFactory.getInstance()!.NONE;
+    readonly NONE: GameKey = GameKeyFactory.getInstance()!.NONE;
 
-    protected constructor(gameInputMappingArray: GameInputMapping[], basicColor: BasicColor){
+    public constructor(gameInputMappingArray: GameInputMapping[], basicColor: BasicColor){
         super("Help Screen", BasicColorFactory.getInstance()!.BLACK, basicColor);
 
 
@@ -166,7 +166,7 @@ export class BasicInputMappingHelpPaintable extends HelpPaintable {
 
         for (
             let index: number = 0;index < size; index++) {
-            key= keyList!.objectArray[index]! as Input;
+            key= keyList!.objectArray[index]! as unknown as Input;
 
             stringBuffer!.append(key.getName());
 

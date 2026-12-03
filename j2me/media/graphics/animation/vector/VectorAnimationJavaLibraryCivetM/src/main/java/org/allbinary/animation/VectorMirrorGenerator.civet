@@ -74,7 +74,7 @@ export class VectorMirrorGenerator
     extends Object {
 
 
-    private static readonly instance: VectorMirrorGenerator = new VectorMirrorGenerator();
+    static readonly instance: VectorMirrorGenerator = new VectorMirrorGenerator();
     static getInstance(...args: any[]): any {
 
 
@@ -94,7 +94,7 @@ export class VectorMirrorGenerator
 
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
 
-    private readonly vectorAnimationUtil: VectorAnimationUtil = VectorAnimationUtil.getInstance()!;
+    readonly vectorAnimationUtil: VectorAnimationUtil = VectorAnimationUtil.getInstance()!;
 
     private constructor(){
 
@@ -166,7 +166,7 @@ export class VectorMirrorGenerator
 
             for (
                 let index: number = 0;index < points.length; index++) {
-                pointsBasicArrayList!.add(this.getInstance(pointsBasicArrayList!.objectArray[index]! as BasicArrayList, width));
+                pointsBasicArrayList!.add(this.getInstance(pointsBasicArrayList!.objectArray[index]! as unknown as BasicArrayList, width));
 
             }
 

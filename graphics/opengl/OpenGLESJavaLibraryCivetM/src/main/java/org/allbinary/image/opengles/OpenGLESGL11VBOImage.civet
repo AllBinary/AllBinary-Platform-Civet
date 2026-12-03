@@ -76,9 +76,9 @@ import { OpenGLESImage } from './OpenGLESImage.js';
 export class OpenGLESGL11VBOImage extends OpenGLESImage {
 
 
-    private readonly glUtil: GLUtil = GLUtil.getInstance()!;
+    readonly glUtil: GLUtil = GLUtil.getInstance()!;
 
-    private textureVertexFloatBuffer: FloatBuffer = ByteBuffer.allocateDirect(4 * 4 * 2)!.order(ByteOrder.nativeOrder())!.asFloatBuffer()!;
+    textureVertexFloatBuffer: FloatBuffer = ByteBuffer.allocateDirect(4 * 4 * 2)!.order(ByteOrder.nativeOrder())!.asFloatBuffer()!;
 
     public constructor(image: Image, bitmapFactory: PlatformBitmapBaseFactory, textureFactory: PlatformTextureBaseFactory){
         super(image, bitmapFactory, textureFactory);
@@ -119,7 +119,7 @@ export class OpenGLESGL11VBOImage extends OpenGLESImage {
 
     public set(gl: GL){
 
-        let gl10: GL10 = gl as GL10;;
+        let gl10: GL10 = gl as unknown as GL10;;
 
 
         if(super.initTexture(gl10)) {
@@ -163,9 +163,9 @@ export class OpenGLESGL11VBOImage extends OpenGLESImage {
 
     regionRectangleVertexFloatBuffer: FloatBuffer = ByteBuffer.allocateDirect(4 * 4 * 3)!.order(ByteOrder.nativeOrder())!.asFloatBuffer()!;
 
-    private readonly regionTextureRectangleFloatArray: number[] = new Array(8).fill(0);
+    readonly regionTextureRectangleFloatArray: number[] = new Array(8).fill(0);
 
-    private regionTextureVertexFloatBuffer: FloatBuffer = ByteBuffer.allocateDirect(4 * 4 * 2)!.order(ByteOrder.nativeOrder())!.asFloatBuffer()!;
+    regionTextureVertexFloatBuffer: FloatBuffer = ByteBuffer.allocateDirect(4 * 4 * 2)!.order(ByteOrder.nativeOrder())!.asFloatBuffer()!;
 
     public drawRegion(gl: GL10, viewHeight: number, x_src: number, y_src: number, width: number, height: number, x: number, y: number, z: number){
         this.regionRectangleFloatArray[0]= x;

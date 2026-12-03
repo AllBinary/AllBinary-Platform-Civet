@@ -124,21 +124,21 @@ export class UserEntity extends AbSqlBean implements UserEntityInterface {
 
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
 
-    private readonly tableName: string = "user";
+    readonly tableName: string = "user";
 
-    private readonly COMMAND_SUCCESS_FOR_USER: string = "Command Success for user: ";
+    readonly COMMAND_SUCCESS_FOR_USER: string = "Command Success for user: ";
 
-    private readonly PASSWORD_LABEL: string = " Password: ";
+    readonly PASSWORD_LABEL: string = " Password: ";
 
-    private readonly EQUALS: string = "==";
+    readonly EQUALS: string = "==";
 
-    private readonly COMMAND_SUCCESS_BUT_LOGIN_FAILED: string = "Command Success but login failed for user: ";
+    readonly COMMAND_SUCCESS_BUT_LOGIN_FAILED: string = "Command Success but login failed for user: ";
 
-    private readonly INVALID_PASSWORD_LABEL: string = " Password: \n\"";
+    readonly INVALID_PASSWORD_LABEL: string = " Password: \n\"";
 
-    private readonly NOT_EQUAL: string = "\"!=\"";
+    readonly NOT_EQUAL: string = "\"!=\"";
 
-    private readonly END_QUOTES: string = CommonSeps.getInstance()!.QUOTE;
+    readonly END_QUOTES: string = CommonSeps.getInstance()!.QUOTE;
 
     public constructor(){
         super(new UserDbInitInfo());
@@ -158,7 +158,7 @@ export class UserEntity extends AbSqlBean implements UserEntityInterface {
 
 
             if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLLOGGING)) {
-                this.logUtil!.putF(this.commonStrings!.SUCCESS, this, INSERT);
+                this.logUtil!.putF(this.commonStrings!.SUCCESS, this, this.INSERT);
 
 
             }
@@ -170,7 +170,7 @@ export class UserEntity extends AbSqlBean implements UserEntityInterface {
 
 
                 if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLLOGGING)) {
-                    this.logUtil!.put(this.commonStrings!.FAILURE, this, INSERT, e);
+                    this.logUtil!.put(this.commonStrings!.FAILURE, this, this.INSERT, e);
 
 
                 }
@@ -220,7 +220,7 @@ export class UserEntity extends AbSqlBean implements UserEntityInterface {
         for (
             let i: number = 0;i < size; i++) {
 
-            let userHashMap: HashMap<any, any> = usersHashMapVector!.get(i) as HashMap<any, any>;;
+            let userHashMap: HashMap<any, any> = usersHashMapVector!.get(i) as unknown as HashMap<any, any>;;
 
 
             if(userHashMap != 
@@ -274,7 +274,7 @@ export class UserEntity extends AbSqlBean implements UserEntityInterface {
         for (
             let index: number = 0;index < size; index++) {
 
-            let userHashMap: HashMap<any, any> = usersHashMapVector!.get(index) as HashMap<any, any>;;
+            let userHashMap: HashMap<any, any> = usersHashMapVector!.get(index) as unknown as HashMap<any, any>;;
 
 
             if(userHashMap != 
@@ -316,7 +316,7 @@ export class UserEntity extends AbSqlBean implements UserEntityInterface {
         for (
             let index: number = 0;index < size; index++) {
 
-            let userHashMap: HashMap<any, any> = usersHashMapVector!.get(index) as HashMap<any, any>;;
+            let userHashMap: HashMap<any, any> = usersHashMapVector!.get(index) as unknown as HashMap<any, any>;;
 
 
             if(userHashMap != 

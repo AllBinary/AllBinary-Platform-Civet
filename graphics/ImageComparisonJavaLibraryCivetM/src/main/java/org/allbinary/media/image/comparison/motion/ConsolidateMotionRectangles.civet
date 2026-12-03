@@ -68,12 +68,12 @@ import { Rectangle } from './Rectangle.js';
 export class ConsolidateMotionRectangles extends MotionRectangles {
 
 
-    private static readonly NAME: string = "consolidatedMotionRectangles_";
+    static readonly NAME: string = "consolidatedMotionRectangles_";
 
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
 
     public constructor(motionRectangles: MotionRectangles){
-        super(NAME, motionRectangles!.getImageComparisonResult());
+        super(ConsolidateMotionRectangles.NAME, motionRectangles!.getImageComparisonResult());
 
 
         //For kotlin this is before the body of the constructor.
@@ -91,7 +91,7 @@ export class ConsolidateMotionRectangles extends MotionRectangles {
         for (
             let index: number = 0;index < size; index++) {
 
-            let motionRectangle: MotionRectangle = vector.get(index) as MotionRectangle;;
+            let motionRectangle: MotionRectangle = vector.get(index) as unknown as MotionRectangle;;
 
             vector.add(motionRectangle!.clone());
 
@@ -121,7 +121,7 @@ export class ConsolidateMotionRectangles extends MotionRectangles {
         for (
             let index: number = 0;index < size; index++) {
 
-            let motionRectangle: MotionRectangle = vector.get(index) as MotionRectangle;;
+            let motionRectangle: MotionRectangle = vector.get(index) as unknown as MotionRectangle;;
 
 
 
@@ -130,7 +130,7 @@ export class ConsolidateMotionRectangles extends MotionRectangles {
             for (
                 let i: number = index + 1;i < vector.size(); i++) {
 
-                let motionRectangle2: MotionRectangle = vector.get(i) as MotionRectangle;;
+                let motionRectangle2: MotionRectangle = vector.get(i) as unknown as MotionRectangle;;
 
 
                 let rectangle: Rectangle = motionRectangle!.getRectangle()!;;

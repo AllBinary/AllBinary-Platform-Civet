@@ -65,9 +65,9 @@ export class VectorExplosionAnimationFactory
     implements ProceduralAnimationInterfaceFactoryInterface {
 
 
-    private readonly vectorExplosionGenerator: VectorExplosionGenerator = VectorExplosionGenerator.getInstance()!;
+    readonly vectorExplosionGenerator: VectorExplosionGenerator = VectorExplosionGenerator.getInstance()!;
 
-    private basicColor: BasicColor = BasicColorFactory.getInstance()!.WHITE;
+    basicColor: BasicColor = BasicColorFactory.getInstance()!.WHITE;
 
     readonly animationBehaviorFactory: AnimationBehaviorFactory;
 
@@ -85,7 +85,7 @@ export class VectorExplosionAnimationFactory
 
     public getInstanceAnimation(animationInterface: Animation): Animation{
 
-        let vectorRotationAnimationInterface: VectorAnimationInterface = animationInterface as unknown as VectorAnimationInterface;;
+        let vectorRotationAnimationInterface: VectorAnimationInterface = animationInterface as unknown as unknown as VectorAnimationInterface;;
 
 
         let frame: number = vectorRotationAnimationInterface!.getFrame()!;;

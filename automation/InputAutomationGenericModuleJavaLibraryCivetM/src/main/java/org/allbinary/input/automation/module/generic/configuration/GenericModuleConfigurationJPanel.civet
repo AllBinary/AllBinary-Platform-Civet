@@ -147,13 +147,13 @@ export class GenericModuleConfigurationJPanel extends JPanel implements GenericM
 
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
 
-    private readonly stringUtil: StringUtil = StringUtil.getInstance()!;
+    readonly stringUtil: StringUtil = StringUtil.getInstance()!;
 
-    private readonly commonStrings: CommonStrings = CommonStrings.getInstance()!;
+    readonly commonStrings: CommonStrings = CommonStrings.getInstance()!;
 
-    private genericProfiles: GenericProfiles;
+    genericProfiles: GenericProfiles;
 
-    private selectedGenericProfile: GenericProfile;
+    selectedGenericProfile: GenericProfile;
 
     public constructor(){
 
@@ -214,14 +214,14 @@ export class GenericModuleConfigurationJPanel extends JPanel implements GenericM
 
         this.okNewProfileJButton!.setText("Ok");
 
-        this.okNewProfileJButton!.addActionListener(new class extends ActionListener {
+        this.okNewProfileJButton!.addActionListener(((outer$GenericModuleConfigurationJPanel: GenericModuleConfigurationJPanel) => new class extends ActionListener {
 
-                public actionPerformed(evt: ActionEvent){
-                    okNewProfileJButtonActionPerformed(evt);
+                    public actionPerformed(evt: ActionEvent){
+                        outer$GenericModuleConfigurationJPanel.okNewProfileJButtonActionPerformed(evt);
 
-                }
+                    }
 
-            }());
+                }())(this));
 
         this.newProfileNameJLabel!.setText("New Profile Name");
 
@@ -248,14 +248,14 @@ export class GenericModuleConfigurationJPanel extends JPanel implements GenericM
 
         this.genericProfilesJPanel!.setPreferredSize(new Dimension(0, 0));
 
-        this.genericProfilesJList!.addListSelectionListener(new class extends ListSelectionListener {
+        this.genericProfilesJList!.addListSelectionListener(((outer$GenericModuleConfigurationJPanel: GenericModuleConfigurationJPanel) => new class extends ListSelectionListener {
 
-                public valueChanged(evt: ListSelectionEvent){
-                    genericProfilesJListValueChanged(evt);
+                    public valueChanged(evt: ListSelectionEvent){
+                        outer$GenericModuleConfigurationJPanel.genericProfilesJListValueChanged(evt);
 
-                }
+                    }
 
-            }());
+                }())(this));
 
         this.genericProfilesJScrollPane!.setViewportView(this.genericProfilesJList);
 
@@ -263,27 +263,27 @@ export class GenericModuleConfigurationJPanel extends JPanel implements GenericM
 
         this.newProfileJButton!.setToolTipText("Creates a new profile");
 
-        this.newProfileJButton!.addActionListener(new class extends ActionListener {
+        this.newProfileJButton!.addActionListener(((outer$GenericModuleConfigurationJPanel: GenericModuleConfigurationJPanel) => new class extends ActionListener {
 
-                public actionPerformed(evt: ActionEvent){
-                    newProfileJButtonActionPerformed(evt);
+                    public actionPerformed(evt: ActionEvent){
+                        outer$GenericModuleConfigurationJPanel.newProfileJButtonActionPerformed(evt);
 
-                }
+                    }
 
-            }());
+                }())(this));
 
         this.deleteProfileJButton!.setText("Delete");
 
         this.deleteProfileJButton!.setToolTipText("Deletes the selected profile");
 
-        this.deleteProfileJButton!.addActionListener(new class extends ActionListener {
+        this.deleteProfileJButton!.addActionListener(((outer$GenericModuleConfigurationJPanel: GenericModuleConfigurationJPanel) => new class extends ActionListener {
 
-                public actionPerformed(evt: ActionEvent){
-                    deleteProfileJButtonActionPerformed(evt);
+                    public actionPerformed(evt: ActionEvent){
+                        outer$GenericModuleConfigurationJPanel.deleteProfileJButtonActionPerformed(evt);
 
-                }
+                    }
 
-            }());
+                }())(this));
 
         this.jPanel1!.setPreferredSize(new Dimension(1000, 100));
 
@@ -295,14 +295,14 @@ export class GenericModuleConfigurationJPanel extends JPanel implements GenericM
 
         this.screenCaptureJRadioButton!.setMargin(new Insets(0, 0, 0, 0));
 
-        this.screenCaptureJRadioButton!.addActionListener(new class extends ActionListener {
+        this.screenCaptureJRadioButton!.addActionListener(((outer$GenericModuleConfigurationJPanel: GenericModuleConfigurationJPanel) => new class extends ActionListener {
 
-                public actionPerformed(evt: ActionEvent){
-                    screenCaptureJRadioButtonActionPerformed(evt);
+                    public actionPerformed(evt: ActionEvent){
+                        outer$GenericModuleConfigurationJPanel.screenCaptureJRadioButtonActionPerformed(evt);
 
-                }
+                    }
 
-            }());
+                }())(this));
 
         this.jLabel1!.setText("Profile Options");
 
@@ -316,14 +316,14 @@ export class GenericModuleConfigurationJPanel extends JPanel implements GenericM
 
         this.savedCaptureJRadioButton!.setMargin(new Insets(0, 0, 0, 0));
 
-        this.savedCaptureJRadioButton!.addActionListener(new class extends ActionListener {
+        this.savedCaptureJRadioButton!.addActionListener(((outer$GenericModuleConfigurationJPanel: GenericModuleConfigurationJPanel) => new class extends ActionListener {
 
-                public actionPerformed(evt: ActionEvent){
-                    savedCaptureJRadioButtonActionPerformed(evt);
+                    public actionPerformed(evt: ActionEvent){
+                        outer$GenericModuleConfigurationJPanel.savedCaptureJRadioButtonActionPerformed(evt);
 
-                }
+                    }
 
-            }());
+                }())(this));
 
         this.captureMotionAnalysisJCheckBox!.setText("Motion Analysis");
 
@@ -333,14 +333,14 @@ export class GenericModuleConfigurationJPanel extends JPanel implements GenericM
 
         this.captureMotionAnalysisJCheckBox!.setMargin(new Insets(0, 0, 0, 0));
 
-        this.captureMotionAnalysisJCheckBox!.addActionListener(new class extends ActionListener {
+        this.captureMotionAnalysisJCheckBox!.addActionListener(((outer$GenericModuleConfigurationJPanel: GenericModuleConfigurationJPanel) => new class extends ActionListener {
 
-                public actionPerformed(evt: ActionEvent){
-                    captureMotionAnalysisJCheckBoxActionPerformed(evt);
+                    public actionPerformed(evt: ActionEvent){
+                        outer$GenericModuleConfigurationJPanel.captureMotionAnalysisJCheckBoxActionPerformed(evt);
 
-                }
+                    }
 
-            }());
+                }())(this));
 
         this.captureComparisonJCheckBox!.setText("Comparison");
 
@@ -350,14 +350,14 @@ export class GenericModuleConfigurationJPanel extends JPanel implements GenericM
 
         this.captureComparisonJCheckBox!.setMargin(new Insets(0, 0, 0, 0));
 
-        this.captureComparisonJCheckBox!.addActionListener(new class extends ActionListener {
+        this.captureComparisonJCheckBox!.addActionListener(((outer$GenericModuleConfigurationJPanel: GenericModuleConfigurationJPanel) => new class extends ActionListener {
 
-                public actionPerformed(evt: ActionEvent){
-                    captureComparisonJCheckBoxActionPerformed(evt);
+                    public actionPerformed(evt: ActionEvent){
+                        outer$GenericModuleConfigurationJPanel.captureComparisonJCheckBoxActionPerformed(evt);
 
-                }
+                    }
 
-            }());
+                }())(this));
 
         this.jLabel3!.setText("Image Processing:");
 
@@ -544,7 +544,7 @@ export class GenericModuleConfigurationJPanel extends JPanel implements GenericM
             genericProfileActionsJPanel!.selectFirstElement();
 
 
-            let layout: GroupLayout = this.getBlankGenericProfileActionsJPanel()!.getLayout() as GroupLayout;;
+            let layout: GroupLayout = this.getBlankGenericProfileActionsJPanel()!.getLayout() as unknown as GroupLayout;;
 
             layout.setHorizontalGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING)!.addGap(0, 395, Short.MAX_VALUE)!.addComponent(genericProfileActionsJPanel, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE));
 
@@ -612,7 +612,7 @@ export class GenericModuleConfigurationJPanel extends JPanel implements GenericM
         for (
             let index: number = 0;index < size; index++) {
 
-            let genericProfileDataWorkerType: GenericProfileDataWorkerType = vector.get(index) as GenericProfileDataWorkerType;;
+            let genericProfileDataWorkerType: GenericProfileDataWorkerType = vector.get(index) as unknown as GenericProfileDataWorkerType;;
 
             this.logUtil!.putF(genericProfile!.getName() + " has GenericProfileDataWorkerType: " + genericProfileDataWorkerType!.toString(), this, "updateProfileOptions");
 
@@ -803,45 +803,45 @@ export class GenericModuleConfigurationJPanel extends JPanel implements GenericM
     }
 
 
-    private blankGenericProfileActionsJPanel: JPanel;
+    blankGenericProfileActionsJPanel: JPanel;
 
-    private buttonGroup2: ButtonGroup;
+    buttonGroup2: ButtonGroup;
 
-    private captureComparisonJCheckBox: JCheckBox;
+    captureComparisonJCheckBox: JCheckBox;
 
-    private captureMotionAnalysisJCheckBox: JCheckBox;
+    captureMotionAnalysisJCheckBox: JCheckBox;
 
-    private deleteProfileJButton: JButton;
+    deleteProfileJButton: JButton;
 
-    private genericJTabbedPane: JTabbedPane;
+    genericJTabbedPane: JTabbedPane;
 
-    private genericProfilesJList: JList;
+    genericProfilesJList: JList;
 
-    private genericProfilesJPanel: JPanel;
+    genericProfilesJPanel: JPanel;
 
-    private genericProfilesJScrollPane: JScrollPane;
+    genericProfilesJScrollPane: JScrollPane;
 
-    private jLabel1: JLabel;
+    jLabel1: JLabel;
 
-    private jLabel2: JLabel;
+    jLabel2: JLabel;
 
-    private jLabel3: JLabel;
+    jLabel3: JLabel;
 
-    private jPanel1: JPanel;
+    jPanel1: JPanel;
 
-    private newProfileJButton: JButton;
+    newProfileJButton: JButton;
 
-    private newProfileJDialog: JDialog;
+    newProfileJDialog: JDialog;
 
-    private newProfileNameJLabel: JLabel;
+    newProfileNameJLabel: JLabel;
 
-    private newProfileNameJTextField: JTextField;
+    newProfileNameJTextField: JTextField;
 
-    private okNewProfileJButton: JButton;
+    okNewProfileJButton: JButton;
 
-    private savedCaptureJRadioButton: JRadioButton;
+    savedCaptureJRadioButton: JRadioButton;
 
-    private screenCaptureJRadioButton: JRadioButton;
+    screenCaptureJRadioButton: JRadioButton;
 
 }
 

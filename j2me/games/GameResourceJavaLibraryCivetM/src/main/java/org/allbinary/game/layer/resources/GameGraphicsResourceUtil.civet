@@ -81,7 +81,7 @@ export class GameGraphicsResourceUtil
     extends Object {
 
 
-    private static instance: any = NullUtil.getInstance()!.NULL_OBJECT;
+    static instance: any = NullUtil.getInstance()!.NULL_OBJECT;
 
     public static getInstance(): GameGraphicsResourceUtil{
 
@@ -95,7 +95,7 @@ export class GameGraphicsResourceUtil
 
 
         //if statement needs to be on the same line and ternary does not work the same way.
-        return GameGraphicsResourceUtil.instance as GameGraphicsResourceUtil;
+        return GameGraphicsResourceUtil.instance as unknown as GameGraphicsResourceUtil;
 
     }
 
@@ -106,7 +106,7 @@ export class GameGraphicsResourceUtil
 
     public readonly QUARTER: string = "_quarter";
 
-    private name: string = StringUtil.getInstance()!.EMPTY_STRING;
+    name: string = StringUtil.getInstance()!.EMPTY_STRING;
 
     public constructor(){
 

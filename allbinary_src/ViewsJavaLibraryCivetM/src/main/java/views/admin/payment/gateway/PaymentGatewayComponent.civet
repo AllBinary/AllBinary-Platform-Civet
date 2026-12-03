@@ -76,7 +76,7 @@ export class PaymentGatewayComponent extends HttpStoreComponentView {
 
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
 
-    private paymentGatewayInterface: PaymentGatewayInterface;
+    paymentGatewayInterface: PaymentGatewayInterface;
 
     public constructor(transformInfoInterface: TransformInfoInterface, paymentGatewayInterface: PaymentGatewayInterface){
         super(transformInfoInterface);
@@ -99,7 +99,7 @@ export class PaymentGatewayComponent extends HttpStoreComponentView {
         let paymentGatewayDomNodeFactoryInterface: PaymentGatewayDomNodeFactoryInterface = paymentType!.getPaymentGatewayDomNodeFactoryInterface()!;;
 
 
-        let domNodeInterface: DomNodeInterface = paymentGatewayDomNodeFactoryInterface!.getInstance(this.paymentGatewayInterface) as DomNodeInterface;;
+        let domNodeInterface: DomNodeInterface = paymentGatewayDomNodeFactoryInterface!.getInstance(this.paymentGatewayInterface) as unknown as DomNodeInterface;;
 
         this.addDomNodeInterface(domNodeInterface);
 

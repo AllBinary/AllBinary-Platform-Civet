@@ -117,7 +117,7 @@ export class PaymentEntity extends AbSqlBean implements PaymentEntityInterface {
 
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
 
-    private readonly tableName: string = "payment";
+    readonly tableName: string = "payment";
 
     public constructor(){
         super(new UserDbInitInfo());
@@ -221,7 +221,7 @@ export class PaymentEntity extends AbSqlBean implements PaymentEntityInterface {
             for (
                 let index: number = 0;index < size; index++) {
 
-                let paymentHashMap: HashMap<any, any> = paymentList!.get(index) as HashMap<any, any>;;
+                let paymentHashMap: HashMap<any, any> = paymentList!.get(index) as unknown as HashMap<any, any>;;
 
 
                 let payment: Payment = new Payment(paymentHashMap);;
@@ -300,7 +300,7 @@ export class PaymentEntity extends AbSqlBean implements PaymentEntityInterface {
 
 
                 //if statement needs to be on the same line and ternary does not work the same way.
-                return payment as PaymentInterface;
+                return payment as unknown as PaymentInterface;
 
 
             }

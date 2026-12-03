@@ -56,9 +56,9 @@ export class UserEmailEventNameData
     extends Object {
 
 
-    private static userNameEvenNameHashMap: HashMap<any, any> = StdUtil.getInstance()!.createHashMap()!;
+    static userNameEvenNameHashMap: HashMap<any, any> = StdUtil.getInstance()!.createHashMap()!;
 
-    private static nextId: number = 0;
+    static nextId: number = 0;
 
     public static readonly INSTALLER: UserEmailEventNameData = new UserEmailEventNameData("Installer");
 
@@ -113,7 +113,7 @@ export class UserEmailEventNameData
 
     public static getInstance(userEmailEventNameString: string): UserEmailEventNameData{
 
-        let userEmailEventNameData: UserEmailEventNameData = UserEmailEventNameData.userNameEvenNameHashMap!.get(userEmailEventNameString) as UserEmailEventNameData;;
+        let userEmailEventNameData: UserEmailEventNameData = UserEmailEventNameData.userNameEvenNameHashMap!.get(userEmailEventNameString) as unknown as UserEmailEventNameData;;
 
 
         if(userEmailEventNameData == 
@@ -140,9 +140,9 @@ export class UserEmailEventNameData
     }
 
 
-    private eventNameId: number= 0;
+    eventNameId: number= 0;
 
-    private eventHandlerName: string;
+    eventHandlerName: string;
 
     public constructor(eventHandlerName: string){
 

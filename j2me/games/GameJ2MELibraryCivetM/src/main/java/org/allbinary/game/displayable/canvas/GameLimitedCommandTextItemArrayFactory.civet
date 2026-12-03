@@ -50,7 +50,7 @@ export class GameLimitedCommandTextItemArrayFactory
     extends Object {
 
 
-    private static readonly instance: GameLimitedCommandTextItemArrayFactory = new GameLimitedCommandTextItemArrayFactory();
+    static readonly instance: GameLimitedCommandTextItemArrayFactory = new GameLimitedCommandTextItemArrayFactory();
 
     public static getInstance(): GameLimitedCommandTextItemArrayFactory{
 
@@ -62,7 +62,7 @@ export class GameLimitedCommandTextItemArrayFactory
     }
 
 
-    private readonly commandTextItemArrayFactory: CommandTextItemArrayFactory = new CommandTextItemArrayFactory(new LimitCommandsVisitor());
+    readonly commandTextItemArrayFactory: CommandTextItemArrayFactory = new CommandTextItemArrayFactory(new LimitCommandsVisitor());
 
     public getCommandTextItemArrayFactory(): CommandTextItemArrayFactory{
 

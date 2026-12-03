@@ -96,17 +96,17 @@ export class GameCanvasInputProcessor extends InputProcessor {
 
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
 
-    private readonly allBinaryGameCanvas: AllBinaryGameCanvas;
+    readonly allBinaryGameCanvas: AllBinaryGameCanvas;
 
-    private readonly downGameKeyEventHandler: DownGameKeyEventHandler = DownGameKeyEventHandler.getInstance()!;
+    readonly downGameKeyEventHandler: DownGameKeyEventHandler = DownGameKeyEventHandler.getInstance()!;
 
-    private readonly upGameKeyEventHandler: UpGameKeyEventHandler = UpGameKeyEventHandler.getInstance()!;
+    readonly upGameKeyEventHandler: UpGameKeyEventHandler = UpGameKeyEventHandler.getInstance()!;
 
-    private readonly downKeyEventHandler: DownKeyEventHandler = DownKeyEventHandler.getInstance()!;
+    readonly downKeyEventHandler: DownKeyEventHandler = DownKeyEventHandler.getInstance()!;
 
-    private readonly smallIntegerSingletonFactory: SmallIntegerSingletonFactory = SmallIntegerSingletonFactory.getInstance()!;
+    readonly smallIntegerSingletonFactory: SmallIntegerSingletonFactory = SmallIntegerSingletonFactory.getInstance()!;
 
-    private readonly inputToGameKeyMapping: InputToGameKeyMapping = PlatformInputMappingFactory.getInstance()!.getPersistentInputMappingInstance()!.getInputMapping()!;
+    readonly inputToGameKeyMapping: InputToGameKeyMapping = PlatformInputMappingFactory.getInstance()!.getPersistentInputMappingInstance()!.getInputMapping()!;
 
     public constructor(allBinaryGameCanvas: AllBinaryGameCanvas){
 
@@ -118,9 +118,9 @@ export class GameCanvasInputProcessor extends InputProcessor {
     }
 
 
-    private readonly NONE: GameKey = GameKeyFactory.getInstance()!.NONE;
+    readonly NONE: GameKey = GameKeyFactory.getInstance()!.NONE;
 
-    private readonly gameKeyEventFactory: GameKeyEventFactory = GameKeyEventFactory.getInstance()!;
+    readonly gameKeyEventFactory: GameKeyEventFactory = GameKeyEventFactory.getInstance()!;
 
     public keyPressedByDevice(keyCode: number, deviceId: number){
 
@@ -180,7 +180,7 @@ export class GameCanvasInputProcessor extends InputProcessor {
 
             if(gameKey != this.NONE) {
 
-                let gameKeyEventSourceInterface: GameKeyEventSourceInterface = canvas as unknown as GameKeyEventSourceInterface;;
+                let gameKeyEventSourceInterface: GameKeyEventSourceInterface = canvas as unknown as unknown as GameKeyEventSourceInterface;;
 
 
                 let gameKeyEvent: GameKeyEvent = this.gameKeyEventFactory!.getInstanceForInput(gameKeyEventSourceInterface, gameKey)!;;

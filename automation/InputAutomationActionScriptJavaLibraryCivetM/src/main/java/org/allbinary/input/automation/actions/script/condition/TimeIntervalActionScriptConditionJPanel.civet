@@ -89,7 +89,7 @@ export class TimeIntervalActionScriptConditionJPanel extends JPanel {
 
     readonly commonStrings: CommonStrings = CommonStrings.getInstance()!;
 
-    private timeIntervalActionScriptConditionInterface: TimeIntervalActionScriptConditionInterface;
+    timeIntervalActionScriptConditionInterface: TimeIntervalActionScriptConditionInterface;
 
     public constructor(timeIntervalActionScriptConditionInterface: TimeIntervalActionScriptConditionInterface){
 
@@ -174,14 +174,14 @@ export class TimeIntervalActionScriptConditionJPanel extends JPanel {
 
         this.okJButton!.setText("OK");
 
-        this.okJButton!.addActionListener(new class extends ActionListener {
+        this.okJButton!.addActionListener(((outer$TimeIntervalActionScriptConditionJPanel: TimeIntervalActionScriptConditionJPanel) => new class extends ActionListener {
 
-                public actionPerformed(evt: ActionEvent){
-                    okJButtonActionPerformed(evt);
+                    public actionPerformed(evt: ActionEvent){
+                        outer$TimeIntervalActionScriptConditionJPanel.okJButtonActionPerformed(evt);
 
-                }
+                    }
 
-            }());
+                }())(this));
 
         this.jLabel2!.setText("Time (ms):");
 
@@ -198,14 +198,14 @@ export class TimeIntervalActionScriptConditionJPanel extends JPanel {
 
         this.timeIntervalActionJButton!.setText("Edit");
 
-        this.timeIntervalActionJButton!.addActionListener(new class extends ActionListener {
+        this.timeIntervalActionJButton!.addActionListener(((outer$TimeIntervalActionScriptConditionJPanel: TimeIntervalActionScriptConditionJPanel) => new class extends ActionListener {
 
-                public actionPerformed(evt: ActionEvent){
-                    timeIntervalActionJButtonActionPerformed(evt);
+                    public actionPerformed(evt: ActionEvent){
+                        outer$TimeIntervalActionScriptConditionJPanel.timeIntervalActionJButtonActionPerformed(evt);
 
-                }
+                    }
 
-            }());
+                }())(this));
 
         this.jLabel1!.setText("Time Interval:");
 
@@ -235,19 +235,19 @@ export class TimeIntervalActionScriptConditionJPanel extends JPanel {
     }
 
 
-    private jLabel1: JLabel;
+    jLabel1: JLabel;
 
-    private jLabel2: JLabel;
+    jLabel2: JLabel;
 
-    private okJButton: JButton;
+    okJButton: JButton;
 
-    private timeIntervalActionJButton: JButton;
+    timeIntervalActionJButton: JButton;
 
-    private timeIntervalActionJDialog: JDialog;
+    timeIntervalActionJDialog: JDialog;
 
-    private timeIntervalJTextField: JTextField;
+    timeIntervalJTextField: JTextField;
 
-    private titleJLabel: JLabel;
+    titleJLabel: JLabel;
 
 }
 

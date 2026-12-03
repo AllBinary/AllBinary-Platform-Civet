@@ -71,7 +71,7 @@ export class OSGIServiceUtil
     extends Object {
 
 
-    private static readonly instance: OSGIServiceUtil = new OSGIServiceUtil();
+    static readonly instance: OSGIServiceUtil = new OSGIServiceUtil();
 
     public static getInstance(): OSGIServiceUtil{
 
@@ -120,7 +120,7 @@ export class OSGIServiceUtil
                     null
                 ) {
 
-                    let osgiServiceInterface: OSGIServiceInterface = bundleContext!.getService(serviceReference) as OSGIServiceInterface;;
+                    let osgiServiceInterface: OSGIServiceInterface = bundleContext!.getService(serviceReference) as unknown as OSGIServiceInterface;;
 
 
                     if(osgiServiceInterface == 

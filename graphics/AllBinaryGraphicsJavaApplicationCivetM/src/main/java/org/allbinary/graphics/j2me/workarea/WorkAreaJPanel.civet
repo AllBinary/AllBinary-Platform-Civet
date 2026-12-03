@@ -142,7 +142,7 @@ import { GridBagLayout } from './GridBagLayout.js';
 export class WorkAreaJPanel extends JPanel implements WorkAreaJPanelInterface, MyCanvasEventListener, EventListener, Runnable {
 
 
-    private static document: Document;
+    static document: Document;
 
     public static getDocument(): Document{
 
@@ -154,37 +154,37 @@ export class WorkAreaJPanel extends JPanel implements WorkAreaJPanelInterface, M
     }
 
 
-    readonly logUtil: LogUtil = LogUtil.getInstance()!;
+    logUtil: LogUtil = LogUtil.getInstance()!;
 
-    private canvasJPanelList: LinkedList;
+    canvasJPanelList: LinkedList;
 
-    private canvasHolderJPanel: JPanel;
+    canvasHolderJPanel: JPanel;
 
-    private name: string;
+    name: string;
 
-    private selectedFrame: number= 0;
+    selectedFrame: number= 0;
 
-    private propertiesJPanel: PropertiesJPanel;
+    propertiesJPanel: PropertiesJPanel;
 
-    private workAreaJTreeJPanel: WorkAreaJTreeJPanel;
+    workAreaJTreeJPanel: WorkAreaJTreeJPanel;
 
-    private isPlaying: boolean = false;
+    isPlaying: boolean = false;
 
     public constructor(...args: any[]) {
         super();if(args.length === 4) {
 
-            this.constructor$0(args[0], args[1], args[2], args[3]);
+            this.constructor$WorkAreaJPanel$0(args[0], args[1], args[2], args[3]);
 
         }
         else if(args.length === 2) {
 
-            this.constructor$1(args[0], args[1]);
+            this.constructor$WorkAreaJPanel$1(args[0], args[1]);
 
         }
 
     }
 
-    private constructor$0(name: string, dimension: Dimension, x: number, y: number): void {
+    private constructor$WorkAreaJPanel$0(name: string, dimension: Dimension, x: number, y: number): void {
 
         try {
             this.initComponents();
@@ -204,7 +204,7 @@ export class WorkAreaJPanel extends JPanel implements WorkAreaJPanelInterface, M
 
             this.propertiesJPanel!.set(this.workAreaJTreeJPanel);
 
-            this.canvasHolderJPanel!.add(canvasJPanel as Component);
+            this.canvasHolderJPanel!.add(canvasJPanel as unknown as Component);
 
         }
         catch (caught: any) {
@@ -223,7 +223,7 @@ export class WorkAreaJPanel extends JPanel implements WorkAreaJPanelInterface, M
 
     }
 
-    private constructor$1(workAreaDom: WorkAreaDom, dimension: Dimension): void {
+    private constructor$WorkAreaJPanel$1(workAreaDom: WorkAreaDom, dimension: Dimension): void {
 
         try {
             this.initComponents();
@@ -245,7 +245,7 @@ export class WorkAreaJPanel extends JPanel implements WorkAreaJPanelInterface, M
             for (
                 let index: number = 0;index < numberOfFrames; index++) {
 
-                let node: Node = canvasNodeList!.get(index) as Node;;
+                let node: Node = canvasNodeList!.get(index) as unknown as Node;;
 
 
                 let canvasJPanel: CanvasJPanel = new CanvasJPanel(this.workAreaJTreeJPanel, this.getSize(), new CanvasDom(node));;
@@ -256,7 +256,7 @@ export class WorkAreaJPanel extends JPanel implements WorkAreaJPanelInterface, M
 
             this.selectedFrame= 0;
 
-            this.canvasHolderJPanel!.add(this.getCurrentFrame() as Component);
+            this.canvasHolderJPanel!.add(this.getCurrentFrame() as unknown as Component);
 
             this.propertiesJPanel!.set(this.workAreaJTreeJPanel);
 
@@ -362,7 +362,7 @@ export class WorkAreaJPanel extends JPanel implements WorkAreaJPanelInterface, M
 
         this.innerJPanel!.add(this.propertiesJPanel);
 
-        MyCanvasEventService.addListener(this as MyCanvasEventListener);
+        MyCanvasEventService.addListener(this as unknown as MyCanvasEventListener);
 
     }
 
@@ -381,7 +381,7 @@ export class WorkAreaJPanel extends JPanel implements WorkAreaJPanelInterface, M
         for (
             let index: number = 0;index < size; index++) {
 
-            let canvasJPanel: CanvasJPanel = this.canvasJPanelList!.get(index) as CanvasJPanel;;
+            let canvasJPanel: CanvasJPanel = this.canvasJPanelList!.get(index) as unknown as CanvasJPanel;;
 
             canvasJPanelHashMap!.put(canvasJPanel!.getTreeNode(), new Integer(index));
 
@@ -444,7 +444,7 @@ export class WorkAreaJPanel extends JPanel implements WorkAreaJPanelInterface, M
 
 
     public enableCanvas(){
-        this.canvasHolderJPanel!.add(this.getCurrentFrame() as Component);
+        this.canvasHolderJPanel!.add(this.getCurrentFrame() as unknown as Component);
 
     }
 
@@ -505,7 +505,7 @@ export class WorkAreaJPanel extends JPanel implements WorkAreaJPanelInterface, M
         for (
             let index: number = 0;index < size; index++) {
 
-            let canvasJPanel: CanvasJPanel = this.canvasJPanelList!.get(index) as CanvasJPanel;;
+            let canvasJPanel: CanvasJPanel = this.canvasJPanelList!.get(index) as unknown as CanvasJPanel;;
 
             canvasJPanel!.getGrid()!.setZoom(canvasJPanel!.getGrid()!.getZoom() + factor);
 
@@ -519,7 +519,7 @@ export class WorkAreaJPanel extends JPanel implements WorkAreaJPanelInterface, M
 
 
         //if statement needs to be on the same line and ternary does not work the same way.
-        return this.canvasJPanelList!.get(this.selectedFrame) as CanvasJPanel;
+        return this.canvasJPanelList!.get(this.selectedFrame) as unknown as CanvasJPanel;
 
     }
 
@@ -560,10 +560,10 @@ export class WorkAreaJPanel extends JPanel implements WorkAreaJPanelInterface, M
 
         if(canvasJPanelHashMap!.containsKey(treeNode)) {
 
-            let frameInteger: Integer = canvasJPanelHashMap!.get(treeNode) as Integer;;
+            let frameInteger: Integer = canvasJPanelHashMap!.get(treeNode) as unknown as Integer;;
 
 
-            let canvasJPanel: CanvasJPanel = this.canvasJPanelList!.get(frameInteger!.intValue()) as CanvasJPanel;;
+            let canvasJPanel: CanvasJPanel = this.canvasJPanelList!.get(frameInteger!.intValue()) as unknown as CanvasJPanel;;
 
             this.initDuplicate(canvasJPanel!.duplicate());
 
@@ -586,7 +586,7 @@ export class WorkAreaJPanel extends JPanel implements WorkAreaJPanelInterface, M
         for (
             let index: number = 1;index < increments; index++) {
 
-            let canvasJPanel: CanvasJPanel = this.getCurrentFrame() as CanvasJPanel;;
+            let canvasJPanel: CanvasJPanel = this.getCurrentFrame() as unknown as CanvasJPanel;;
 
 
             let newCanvasJPanel: CanvasJPanel = canvasJPanel!.duplicate()!;;
@@ -602,7 +602,7 @@ export class WorkAreaJPanel extends JPanel implements WorkAreaJPanelInterface, M
 
     public explodeAll(){
 
-        let canvasJPanel: CanvasJPanel = this.getCurrentFrame() as CanvasJPanel;;
+        let canvasJPanel: CanvasJPanel = this.getCurrentFrame() as unknown as CanvasJPanel;;
 
         canvasJPanel!.explodeAll();
 
@@ -627,7 +627,7 @@ export class WorkAreaJPanel extends JPanel implements WorkAreaJPanelInterface, M
         for (
             let index: number = 1;index < numberOfFrames; index++) {
 
-            let canvasJPanel: CanvasJPanel = this.getCurrentFrame() as CanvasJPanel;;
+            let canvasJPanel: CanvasJPanel = this.getCurrentFrame() as unknown as CanvasJPanel;;
 
 
             let newCanvasJPanel: CanvasJPanel = canvasJPanel!.duplicate()!;;
@@ -645,7 +645,7 @@ export class WorkAreaJPanel extends JPanel implements WorkAreaJPanelInterface, M
 
     public autoMirror(){
 
-        let canvasJPanel: CanvasJPanel = this.getCurrentFrame() as CanvasJPanel;;
+        let canvasJPanel: CanvasJPanel = this.getCurrentFrame() as unknown as CanvasJPanel;;
 
 
         let newCanvasJPanel: CanvasJPanel = canvasJPanel!.duplicate()!;;
@@ -662,7 +662,7 @@ export class WorkAreaJPanel extends JPanel implements WorkAreaJPanelInterface, M
 
         if(index < this.canvasJPanelList!.size()) {
 
-            let canvasJPanel: CanvasJPanel = this.canvasJPanelList!.get(index) as CanvasJPanel;;
+            let canvasJPanel: CanvasJPanel = this.canvasJPanelList!.get(index) as unknown as CanvasJPanel;;
 
 
             if(canvasJPanel != 
@@ -694,7 +694,7 @@ export class WorkAreaJPanel extends JPanel implements WorkAreaJPanelInterface, M
         let canvasJPanelHashMap: HashMap<any, any> = this.getCanvasHashMap()!;;
 
 
-        let frameInteger: Integer = canvasJPanelHashMap!.get(treeNode) as Integer;;
+        let frameInteger: Integer = canvasJPanelHashMap!.get(treeNode) as unknown as Integer;;
 
 
         if(frameInteger != 
@@ -737,7 +737,7 @@ export class WorkAreaJPanel extends JPanel implements WorkAreaJPanelInterface, M
         for (
             let index: number = 0;index < size; index++) {
 
-            let canvasJPanel: CanvasJPanel = this.canvasJPanelList!.get(index) as CanvasJPanel;;
+            let canvasJPanel: CanvasJPanel = this.canvasJPanelList!.get(index) as unknown as CanvasJPanel;;
 
             framesNode!.appendChild(canvasJPanel!.toDom());
 
@@ -753,7 +753,7 @@ export class WorkAreaJPanel extends JPanel implements WorkAreaJPanelInterface, M
 
 
         //if statement needs to be on the same line and ternary does not work the same way.
-        return document;
+        return WorkAreaJPanel.document;
 
     }
 
@@ -763,24 +763,24 @@ export class WorkAreaJPanel extends JPanel implements WorkAreaJPanelInterface, M
 
         setLayout(new GridLayout(1, 1));
 
-        this.innerJPanel!.addKeyListener(new class extends KeyAdapter {
+        this.innerJPanel!.addKeyListener(((outer$WorkAreaJPanel: WorkAreaJPanel) => new class extends KeyAdapter {
 
-                public keyTyped(evt: KeyEvent){
-                    innerJPanelKeyTyped(evt);
+                    public keyTyped(evt: KeyEvent){
+                        outer$WorkAreaJPanel.innerJPanelKeyTyped(evt);
 
-                }
+                    }
 
-                public keyPressed(evt: KeyEvent){
-                    innerJPanelKeyPressed(evt);
+                    public keyPressed(evt: KeyEvent){
+                        outer$WorkAreaJPanel.innerJPanelKeyPressed(evt);
 
-                }
+                    }
 
-                public keyReleased(evt: KeyEvent){
-                    innerJPanelKeyReleased(evt);
+                    public keyReleased(evt: KeyEvent){
+                        outer$WorkAreaJPanel.innerJPanelKeyReleased(evt);
 
-                }
+                    }
 
-            }());
+                }())(this));
 
         add(this.innerJPanel);
 
@@ -828,7 +828,7 @@ export class WorkAreaJPanel extends JPanel implements WorkAreaJPanelInterface, M
             this.canvasHolderJPanel!.removeAll();
 
 
-            let frameInt: Integer = canvasJPanelHashMap!.get(evt.getTreeNode()) as Integer;;
+            let frameInt: Integer = canvasJPanelHashMap!.get(evt.getTreeNode()) as unknown as Integer;;
 
             this.canvasJPanelList!.remove(frameInt!.intValue());
 
@@ -864,10 +864,10 @@ export class WorkAreaJPanel extends JPanel implements WorkAreaJPanelInterface, M
         let treeNode: MutableTreeNode = evt.getTreeNode()!;;
 
 
-        let frameInt: Integer = canvasJPanelHashMap!.get(evt.getTreeNode()) as Integer;;
+        let frameInt: Integer = canvasJPanelHashMap!.get(evt.getTreeNode()) as unknown as Integer;;
 
 
-        let canvasJPanel: CanvasJPanel = this.canvasJPanelList!.get(frameInt!.intValue()) as CanvasJPanel;;
+        let canvasJPanel: CanvasJPanel = this.canvasJPanelList!.get(frameInt!.intValue()) as unknown as CanvasJPanel;;
 
 
         if(canvasJPanel != 
@@ -911,7 +911,7 @@ export class WorkAreaJPanel extends JPanel implements WorkAreaJPanelInterface, M
 
     public center$overload1(){
 
-        let canvasJPanel: CanvasJPanel = this.getCurrentFrame() as CanvasJPanel;;
+        let canvasJPanel: CanvasJPanel = this.getCurrentFrame() as unknown as CanvasJPanel;;
 
         canvasJPanel!.center();
 
@@ -980,7 +980,7 @@ export class WorkAreaJPanel extends JPanel implements WorkAreaJPanelInterface, M
     }
 
 
-    private innerJPanel: JPanel;
+    innerJPanel: JPanel;
 
 }
 

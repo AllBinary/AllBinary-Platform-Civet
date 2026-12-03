@@ -107,11 +107,11 @@ export class GenericInputAutomationWorker extends AbstractInputAutomationWorker 
 
     readonly PROCESS_DATA_WORKER_RESULTS: string = "processDataWorkerResults";
 
-    private lastFrame: Long = new Long( -1);
+    lastFrame: Long = new Long( -1);
 
-    private frame: Long;
+    frame: Long;
 
-    private genericProfile: GenericProfile;
+    genericProfile: GenericProfile;
 
     public constructor(inputAutomationActionInterface: InputAutomationActionInterface, genericProfile: GenericProfile, motionRectangleConstraintsInterface: MotionRectangleConstraintsInterface, imageComparatorConstraintsInterface: ImageComparatorConstraintsInterface){
         super(inputAutomationActionInterface);
@@ -144,7 +144,7 @@ export class GenericInputAutomationWorker extends AbstractInputAutomationWorker 
         for (
             let index: number = 0;index < size; index++) {
 
-            let genericProfileDataWorkerType: GenericProfileDataWorkerType = vector.get(index) as GenericProfileDataWorkerType;;
+            let genericProfileDataWorkerType: GenericProfileDataWorkerType = vector.get(index) as unknown as GenericProfileDataWorkerType;;
 
             this.logUtil!.putF("Adding Listener: " + genericProfileDataWorkerType, this, this.commonStrings!.CONSTRUCTOR);
 
@@ -174,7 +174,7 @@ export class GenericInputAutomationWorker extends AbstractInputAutomationWorker 
         this.waitForDataWorkers();
 
 
-        let cacheInterface: J2SECacheInterface = CapturedBufferedImagesCacheSingleton.getInstance() as J2SECacheInterface;;
+        let cacheInterface: J2SECacheInterface = CapturedBufferedImagesCacheSingleton.getInstance() as unknown as J2SECacheInterface;;
 
 
         let keyArray: any[] = cacheInterface!.keySet()!.toArray()!;;
@@ -183,11 +183,11 @@ export class GenericInputAutomationWorker extends AbstractInputAutomationWorker 
         if(keyArray!.length > 0) {
             this.logUtil!.putF("Image Available", this, this.PROCESS_DATA_WORKER_RESULTS);
 
-            this.setFrame(keyArray[keyArray!.length - 1]! as Long);
+            this.setFrame(keyArray[keyArray!.length - 1]! as unknown as Long);
 
 
-            if(getFrame() > this.lastFrame) {
-                this.logUtil!.putF("Processing new frame: " + getFrame(), this, this.PROCESS_DATA_WORKER_RESULTS);
+            if(this.getFrame() > this.lastFrame) {
+                this.logUtil!.putF("Processing new frame: " + this.getFrame(), this, this.PROCESS_DATA_WORKER_RESULTS);
 
 
                 let hashMap: HashMap<any, any> = this.getGenericProfile()!.getGenericProfileActions()!.getHashMap()!;;
@@ -215,7 +215,7 @@ export class GenericInputAutomationWorker extends AbstractInputAutomationWorker 
                     this.logUtil!.putF("Processing Action: " + actionNameString, this, this.PROCESS_DATA_WORKER_RESULTS);
 
 
-                    let genericProfileAction: GenericProfileAction = hashMap!.get(actionNameString) as GenericProfileAction;;
+                    let genericProfileAction: GenericProfileAction = hashMap!.get(actionNameString) as unknown as GenericProfileAction;;
 
 
                     let genericProfileActionScript: GenericProfileActionScript = genericProfileAction!.getGenericProfileActionScript()!;;
@@ -223,7 +223,7 @@ export class GenericInputAutomationWorker extends AbstractInputAutomationWorker 
 
                     let vector: BasicArrayList = genericProfileActionScript!.getProfileActionConditionInterfaceVector()!;;
 
-                    CaptureWorkerUtil.processProfileActionConditions(vector, getFrame());
+                    CaptureWorkerUtil.processProfileActionConditions(vector, this.getFrame());
 
                 }
 

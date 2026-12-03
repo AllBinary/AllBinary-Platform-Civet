@@ -108,15 +108,15 @@ export class AbeClientLicense
     }
 
 
-    private hashtable: ABHashtable<any, any>;
+    hashtable: ABHashtable<any, any>;
 
-    private id: string;
+    id: string;
 
-    private servers: BasicArrayList;
+    servers: BasicArrayList;
 
-    private special: string;
+    special: string;
 
-    private licenseType: LicenseType;
+    licenseType: LicenseType;
 
     public constructor(hashtable: ABHashtable<any, any>){
 
@@ -146,7 +146,7 @@ export class AbeClientLicense
         this.id= hashtable.get(abeClientInformationData!.LICENSEID) as string;
 
 
-        let vector: BasicArrayList = hashtable.get(abeClientInformationData!.LICENSESERVERS) as BasicArrayList;;
+        let vector: BasicArrayList = hashtable.get(abeClientInformationData!.LICENSESERVERS) as unknown as BasicArrayList;;
 
         this.servers= new BasicArrayListD();
 

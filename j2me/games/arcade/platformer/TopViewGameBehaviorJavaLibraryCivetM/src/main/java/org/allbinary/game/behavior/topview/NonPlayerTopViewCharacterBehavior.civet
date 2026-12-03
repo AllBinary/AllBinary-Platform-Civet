@@ -87,13 +87,13 @@ import { TopViewCharacterBehavior } from './TopViewCharacterBehavior.js';
 export class NonPlayerTopViewCharacterBehavior extends TopViewCharacterBehavior {
 
 
-    private readonly geographicMapBehavior: MultiGeographicMapBehavior = new MultiGeographicMapBehavior();
+    readonly geographicMapBehavior: MultiGeographicMapBehavior = new MultiGeographicMapBehavior();
 
-    private readonly CLIFF: BasicTerrainInfo = new BasicTerrainInfo(AngleFactory.getInstance()!.DOWN);
+    readonly CLIFF: BasicTerrainInfo = new BasicTerrainInfo(AngleFactory.getInstance()!.DOWN);
 
     //@Throws(Exception.constructor)
 
-    public terrainEvent(layer: AllBinaryLayer, direction: Direction, x: number, y: number, geographicMapInterfaceArray: BasicGeographicMap[], geographicMapCellTypeArray: GeographicMapCellType[], geographicMapCellPosition: GeographicMapCellPosition){
+    public terrainEvent(layer: any, direction: any, x: any, y: any, geographicMapInterfaceArray: any, geographicMapCellTypeArray: any, geographicMapCellPosition?: any){
 
         let maxColumns: number = geographicMapInterfaceArray[0]!.getAllBinaryTiledLayer()!.getColumns()!;;
 

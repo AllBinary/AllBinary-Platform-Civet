@@ -101,17 +101,17 @@ export class AllBinaryLayer extends Layer implements LayerInterface {
 
     public static readonly NULL_ALLBINARY_LAYER: AllBinaryLayer = new AllBinaryLayer(StringUtil.getInstance()!.EMPTY_STRING, RectangleFactory.SINGLETON, ViewPositionBase.NULL_VIEW_POSITION);
 
-    private static readonly TYPE: string = "Type: ";
+    static readonly TYPE: string = "Type: ";
 
     readonly viewPositionEvent: ViewPositionEvent = new ViewPositionEvent(this);
 
-    private halfWidth: number= 0;
+    halfWidth: number= 0;
 
-    private halfHeight: number= 0;
+    halfHeight: number= 0;
 
-    private readonly name: string;
+    readonly name: string;
 
-    private viewPosition: ViewPositionBase = ViewPositionBase.NULL_VIEW_POSITION;
+    viewPosition: ViewPositionBase = ViewPositionBase.NULL_VIEW_POSITION;
 
     public constructor(name: string, rectangle: Rectangle, viewPosition: ViewPositionBase){
         super(rectangle.getWidth(), rectangle.getHeight());

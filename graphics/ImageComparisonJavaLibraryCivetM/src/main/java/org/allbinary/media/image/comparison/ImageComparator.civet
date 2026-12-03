@@ -86,7 +86,7 @@ export class ImageComparator
     extends Object {
 
 
-    private readonly imageComparatorConstraintsInterface: ImageComparatorConstraintsInterface;
+    readonly imageComparatorConstraintsInterface: ImageComparatorConstraintsInterface;
 
     public constructor(imageComparatorConstraintsInterface: ImageComparatorConstraintsInterface){
 
@@ -117,7 +117,7 @@ export class ImageComparator
             let colorInteger: Integer = Integer.valueOf(rgb1)!;;
 
 
-            let colorCacheable: ColorCacheable = automaticCacheInterface!.get(colorInteger) as ColorCacheable;;
+            let colorCacheable: ColorCacheable = automaticCacheInterface!.get(colorInteger) as unknown as ColorCacheable;;
 
 
             let color: Color = colorCacheable!.getColor()!;;
@@ -126,7 +126,7 @@ export class ImageComparator
             let colorInteger2: Integer = Integer.valueOf(rgb2)!;;
 
 
-            let colorCacheable2: ColorCacheable = automaticCacheInterface!.get(colorInteger) as ColorCacheable;;
+            let colorCacheable2: ColorCacheable = automaticCacheInterface!.get(colorInteger) as unknown as ColorCacheable;;
 
 
             let color2: Color = colorCacheable!.getColor()!;;

@@ -76,23 +76,23 @@ export class EmailServerConfigurationView
     implements DomNodeInterface {
 
 
-    private emailServerConfigurationInterface: EmailServerConfigurationInterface;
+    emailServerConfigurationInterface: EmailServerConfigurationInterface;
 
     public constructor(...args: any[]) {
         super();if(args.length === 1 && args[0] instanceof Node) {
 
-            this.constructor$0(args[0]);
+            this.constructor$EmailServerConfigurationView$0(args[0]);
 
         }
         else if(args.length === 1) {
 
-            this.constructor$1(args[0]);
+            this.constructor$EmailServerConfigurationView$1(args[0]);
 
         }
 
     }
 
-    private constructor$0(node: Node): void {
+    private constructor$EmailServerConfigurationView$0(node: Node): void {
 
         let childNodeList: NodeList = node.getChildNodes()!;;
 
@@ -105,12 +105,12 @@ export class EmailServerConfigurationView
 
         let password: string = DomNodeHelper.getTextNodeValue(EmailServerConfigurationData.PASSWORD, childNodeList)!;;
 
-        this.emailServerConfigurationInterface= new EmailServerConfiguration(accountName, password, server) as EmailServerConfigurationInterface;
+        this.emailServerConfigurationInterface= new EmailServerConfiguration(accountName, password, server) as unknown as EmailServerConfigurationInterface;
 
 
     }
 
-    private constructor$1(emailServerConfigurationInterface: EmailServerConfigurationInterface): void {
+    private constructor$EmailServerConfigurationView$1(emailServerConfigurationInterface: EmailServerConfigurationInterface): void {
         this.emailServerConfigurationInterface= emailServerConfigurationInterface;
 
 

@@ -91,7 +91,7 @@ import { InventoryItemView } from './InventoryItemView.js';
 export class EditValidationView extends InventoryItemView implements ValidationComponentInterface {
 
 
-    private id: string;
+    id: string;
 
     public constructor(transformInfoInterface: TransformInfoInterface){
         super(transformInfoInterface, StringUtil.getInstance()!.EMPTY_STRING);
@@ -108,7 +108,7 @@ export class EditValidationView extends InventoryItemView implements ValidationC
 
     public getFormData(){
 
-        let hashMap: HashMap<any, any> = new RequestParams(request).toHashMap()!;;
+        let hashMap: HashMap<any, any> = new RequestParams(this.request).toHashMap()!;;
 
 
         if(hashMap == 
@@ -117,7 +117,7 @@ export class EditValidationView extends InventoryItemView implements ValidationC
 
             throw new Exception("No Request Params Found");
 
-        this.id= hashMap!.get(basicItemData!.ID) as string;
+        this.id= hashMap!.get(this.basicItemData!.ID) as string;
 
     }
 

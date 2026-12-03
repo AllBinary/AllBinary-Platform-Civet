@@ -92,7 +92,7 @@ export class VisibleCellPositionsSingleton
     implements BuildingEventListenerInterface, ScrollMapEventListenerInterface {
 
 
-    private static readonly instance: VisibleCellPositionsSingleton = new VisibleCellPositionsSingleton();
+    static readonly instance: VisibleCellPositionsSingleton = new VisibleCellPositionsSingleton();
 
     public static getInstance(): VisibleCellPositionsSingleton{
 
@@ -104,19 +104,19 @@ export class VisibleCellPositionsSingleton
     }
 
 
-    private stationaryVisibleCellPositions: number[][] = NullUtil.getInstance()!.NULL_SHORT_ARRAY_ARRAY;
+    stationaryVisibleCellPositions: number[][] = NullUtil.getInstance()!.NULL_SHORT_ARRAY_ARRAY;
 
-    private visibleCellPositions: number[][] = NullUtil.getInstance()!.NULL_SHORT_ARRAY_ARRAY;
+    visibleCellPositions: number[][] = NullUtil.getInstance()!.NULL_SHORT_ARRAY_ARRAY;
 
-    private currentlyVisibleCellPositions: number[][] = NullUtil.getInstance()!.NULL_SHORT_ARRAY_ARRAY;
+    currentlyVisibleCellPositions: number[][] = NullUtil.getInstance()!.NULL_SHORT_ARRAY_ARRAY;
 
     public readonly ALL_VISIBLE_TILEDLAYER: SimpleTiledLayer = new SimpleTiledLayer(0, 0, 0, 0);
 
-    private simpleTiledLayer: SimpleTiledLayer = this.ALL_VISIBLE_TILEDLAYER;
+    simpleTiledLayer: SimpleTiledLayer = this.ALL_VISIBLE_TILEDLAYER;
 
-    private paintSimpleTiledLayer: SimpleTiledLayer = this.ALL_VISIBLE_TILEDLAYER;
+    paintSimpleTiledLayer: SimpleTiledLayer = this.ALL_VISIBLE_TILEDLAYER;
 
-    private currentIndex: number= 0;
+    currentIndex: number= 0;
 
     private constructor(){
 
@@ -180,7 +180,7 @@ export class VisibleCellPositionsSingleton
         for (
             let index: number = list.size() - 1;index >= 0; index--) {
 
-            let cellPosition: CellPosition = list.get(index) as CellPosition;;
+            let cellPosition: CellPosition = list.get(index) as unknown as CellPosition;;
 
             this.stationaryVisibleCellPositions[cellPosition!.getRow()]![cellPosition!.getColumn()]++;
 
@@ -197,7 +197,7 @@ export class VisibleCellPositionsSingleton
         for (
             let index: number = list.size() - 1;index >= 0; index--) {
 
-            let cellPosition: CellPosition = list.get(index) as CellPosition;;
+            let cellPosition: CellPosition = list.get(index) as unknown as CellPosition;;
 
             this.stationaryVisibleCellPositions[cellPosition!.getRow()]![cellPosition!.getColumn()]--;
 
@@ -282,7 +282,7 @@ export class VisibleCellPositionsSingleton
         for (
             let index: number = list.size() - 1;index >= 0; index--) {
 
-            let cellPosition: CellPosition = list.get(index) as CellPosition;;
+            let cellPosition: CellPosition = list.get(index) as unknown as CellPosition;;
 
             this.visibleCellPositions[cellPosition!.getRow()]![cellPosition!.getColumn()]++;
 

@@ -100,7 +100,7 @@ import { DownloadableInventoryItemView } from './DownloadableInventoryItemView.j
 export class DeleteFileValidationView extends DownloadableInventoryItemView implements ValidationComponentInterface {
 
 
-    private downloadItemId: string;
+    downloadItemId: string;
 
     public constructor(transformInfoInterface: TransformInfoInterface){
         super(transformInfoInterface, StringUtil.getInstance()!.EMPTY_STRING);
@@ -117,7 +117,7 @@ export class DeleteFileValidationView extends DownloadableInventoryItemView impl
 
     public getFormData(){
 
-        let hashMap: HashMap<any, any> = new RequestParams(request).toHashMap()!;;
+        let hashMap: HashMap<any, any> = new RequestParams(this.request).toHashMap()!;;
 
 
         if(hashMap == 
@@ -131,7 +131,7 @@ export class DeleteFileValidationView extends DownloadableInventoryItemView impl
 
         }
 
-        this.id= hashMap!.get(basicItemData!.ID) as string;
+        this.id= hashMap!.get(this.basicItemData!.ID) as string;
 
         this.downloadItemId= hashMap!.get(DownloadItemData.ID) as string;
 
@@ -141,7 +141,7 @@ export class DeleteFileValidationView extends DownloadableInventoryItemView impl
     public isValid(): Boolean{
 
         try { 
-            if(id == 
+            if(this.id == 
                 null
                 || !StringValidationUtil.getInstance()!.isNumber(this.id)) {
 

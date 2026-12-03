@@ -86,9 +86,9 @@ export class ShippingMethods
 
     readonly commonStrings: CommonStrings = CommonStrings.getInstance()!;
 
-    private shippingVector: BasicArrayList;
+    shippingVector: BasicArrayList;
 
-    private defaultShippingMethodInterface: ShippingInterface;
+    defaultShippingMethodInterface: ShippingInterface;
 
     public constructor(abeClientInformation: AbeClientInformationInterface, storeFrontInterface: StoreFrontInterface){
 
@@ -125,7 +125,7 @@ export class ShippingMethods
 
         for (
             let index: number = 0;index < size; index++) {
-            shipping= this.shippingVector!.get(index) as ShippingInterface;
+            shipping= this.shippingVector!.get(index) as unknown as ShippingInterface;
 
 
             if(name.compareTo(shipping.getName()) == 0)

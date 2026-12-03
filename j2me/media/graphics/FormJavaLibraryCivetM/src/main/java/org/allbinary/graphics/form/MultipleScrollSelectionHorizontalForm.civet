@@ -91,7 +91,7 @@ export class MultipleScrollSelectionHorizontalForm extends ScrollSelectionForm i
 
     //@Throws(Exception.constructor)
 
-    public static createForm(title: string, items: ABCustomItem[], rectangle: Rectangle, formType: FormType, border: number, backgroundBasicColor: BasicColor, foregroundBasicColor: BasicColor): ScrollSelectionForm{
+    public static createForm(title: any, items: any, rectangle: any, formType: any, border: any, backgroundBasicColor: any, foregroundBasicColor?: any): ScrollSelectionForm{
 
         let scrollSelectionForm: ScrollSelectionForm = new MultipleScrollSelectionHorizontalForm(title, items, ItemPaintableFactory.getInstance(), border, backgroundBasicColor, foregroundBasicColor);;
 
@@ -106,17 +106,17 @@ export class MultipleScrollSelectionHorizontalForm extends ScrollSelectionForm i
     }
 
 
-    private rectPaintable: Paintable = NullPaintable.getInstance()!;
+    rectPaintable: Paintable = NullPaintable.getInstance()!;
 
-    private multipleScrollSelectionHorizontalFormTypeItemIndexPaintable: ItemIndexPaintable = ItemIndexPaintable.getInstance()!;
+    multipleScrollSelectionHorizontalFormTypeItemIndexPaintable: ItemIndexPaintable = ItemIndexPaintable.getInstance()!;
 
-    private readonly backgroundColor: number = BasicColorFactory.getInstance()!.TRANSPARENT_GREY.intValue()!;
+    readonly backgroundColor: number = BasicColorFactory.getInstance()!.TRANSPARENT_GREY.intValue()!;
 
-    private myFontProcessor: MyFontProcessor = new UpdateMyFontProcessor(this);
+    myFontProcessor: MyFontProcessor = new UpdateMyFontProcessor(this);
 
-    private logged: boolean = false;
+    logged: boolean = false;
 
-    private fontHeight: number = 0;
+    fontHeight: number = 0;
 
     public constructor(title: string, items: ABCustomItem[], formPaintableFactory: ItemPaintableFactory, border: number, backgroundBasicColor: BasicColor, foregroundBasicColor: BasicColor){
         super(title, items, formPaintableFactory, border, 3, backgroundBasicColor, foregroundBasicColor);

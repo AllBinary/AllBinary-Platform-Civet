@@ -110,7 +110,7 @@ type ABHashtable<T = any, U = any> = import('../util/ABHashtable.js').ABHashtabl
 export class AllBinaryMidlet extends MIDlet implements CommandListener {
 
 
-    private static NULL_ALLBINARY_MIDLET: any = NullUtil.getInstance()!.NULL_OBJECT;
+    static NULL_ALLBINARY_MIDLET: any = NullUtil.getInstance()!.NULL_OBJECT;
 
     public static getNullInstance(): AllBinaryMidlet{
 
@@ -124,7 +124,7 @@ export class AllBinaryMidlet extends MIDlet implements CommandListener {
 
 
         //if statement needs to be on the same line and ternary does not work the same way.
-        return AllBinaryMidlet.NULL_ALLBINARY_MIDLET as AllBinaryMidlet;
+        return AllBinaryMidlet.NULL_ALLBINARY_MIDLET as unknown as AllBinaryMidlet;
 
     }
 
@@ -133,17 +133,17 @@ export class AllBinaryMidlet extends MIDlet implements CommandListener {
 
     readonly commonStrings: CommonStrings = CommonStrings.getInstance()!;
 
-    private readonly SET_DISPLAY: string = "setDisplay";
+    readonly SET_DISPLAY: string = "setDisplay";
 
-    private readonly SETTING_: string = "Setting: ";
+    readonly SETTING_: string = "Setting: ";
 
-    private readonly _DISPLAY_: string = " Display: ";
+    readonly _DISPLAY_: string = " Display: ";
 
-    private readonly SETTING_NO_TITLE: string = "Setting: No Title, Display: ";
+    readonly SETTING_NO_TITLE: string = "Setting: No Title, Display: ";
 
-    private hashtable: ABHashtable<any, any> = StdUtil.getInstance()!.createHashtable()!;
+    hashtable: ABHashtable<any, any> = StdUtil.getInstance()!.createHashtable()!;
 
-    private midletDestroyed: boolean= false;
+    midletDestroyed: boolean= false;
 
     public constructor(){
 

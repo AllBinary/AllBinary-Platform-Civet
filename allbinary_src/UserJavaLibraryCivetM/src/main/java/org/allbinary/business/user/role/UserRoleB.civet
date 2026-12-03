@@ -90,7 +90,7 @@ export class UserRoleB extends UserRole {
             for (
                 let index: number = 0;index < size; index++) {
 
-                let userRole: UserRole = roleVector!.get(index) as UserRole;;
+                let userRole: UserRole = roleVector!.get(index) as unknown as UserRole;;
 
 
                 if(role.compareTo(userRole!.toString()) == 0) {
@@ -128,7 +128,7 @@ export class UserRoleB extends UserRole {
     }
 
 
-    protected constructor(aBasicUserRole: BasicUserRole, aUserFactoryInterface: UserFactoryInterface){
+    public constructor(aBasicUserRole: BasicUserRole, aUserFactoryInterface: UserFactoryInterface){
         super(aBasicUserRole, aUserFactoryInterface);
 
 

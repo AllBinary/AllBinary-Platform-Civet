@@ -69,7 +69,7 @@ type CommonStrings<T = any, U = any> = import('../../../../string/CommonStrings.
 export class ReleaseTouchInputToGameKeyEventAction extends GameKeyCompleteMotionGestureInputEvent {
 
 
-    private static instance: any = NullUtil.getInstance()!.NULL_OBJECT;
+    static instance: any = NullUtil.getInstance()!.NULL_OBJECT;
 
     public static getInstance(): GameKeyCompleteMotionGestureInputEvent{
 
@@ -83,12 +83,12 @@ export class ReleaseTouchInputToGameKeyEventAction extends GameKeyCompleteMotion
 
 
         //if statement needs to be on the same line and ternary does not work the same way.
-        return ReleaseTouchInputToGameKeyEventAction.instance as GameKeyCompleteMotionGestureInputEvent;
+        return ReleaseTouchInputToGameKeyEventAction.instance as unknown as GameKeyCompleteMotionGestureInputEvent;
 
     }
 
 
-    private readonly NONE: GameKey = GameKeyFactory.getInstance()!.NONE;
+    readonly NONE: GameKey = GameKeyFactory.getInstance()!.NONE;
 
     private constructor(){
         super("Release Action", TouchMotionGestureFactory.getInstance()!.RELEASED, PlatformInputMappingFactory.getInstance()!.getPersistentInputMappingInstance()!.getInputMapping());

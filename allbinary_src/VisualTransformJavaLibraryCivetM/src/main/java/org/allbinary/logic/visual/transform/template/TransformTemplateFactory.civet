@@ -79,7 +79,7 @@ export class TransformTemplateFactory
     extends Object {
 
 
-    private static readonly instance: TransformTemplateFactory = new TransformTemplateFactory();
+    static readonly instance: TransformTemplateFactory = new TransformTemplateFactory();
     static getInstance(...args: any[]): any {
 
 
@@ -125,7 +125,7 @@ export class TransformTemplateFactory
 
 
             //if statement needs to be on the same line and ternary does not work the same way.
-            return TransformInfoObjectFactory.getInstance()!.getInstance(abeClientInformation, transformInfoInterface) as TransformTemplateInterface;
+            return TransformInfoObjectFactory.getInstance()!.getInstance(abeClientInformation, transformInfoInterface) as unknown as TransformTemplateInterface;
 
         }
         catch (caught: any) {

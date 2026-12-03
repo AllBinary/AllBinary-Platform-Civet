@@ -153,27 +153,27 @@ import { RTSFormInput } from './RTSFormInput.js';
 export class BuildingRTSFormInput extends RTSFormInput {
 
 
-    private isUnitProducer: boolean;
+    isUnitProducer: boolean;
 
-    private readonly buildOnPathGameNotificationEvent: GameNotificationEvent;
+    readonly buildOnPathGameNotificationEvent: GameNotificationEvent;
 
-    private readonly spotTakenGameNotificationEvent: GameNotificationEvent;
+    readonly spotTakenGameNotificationEvent: GameNotificationEvent;
 
-    private readonly selectBuildSpotGameNotificationEvent: GameNotificationEvent;
+    readonly selectBuildSpotGameNotificationEvent: GameNotificationEvent;
 
-    private readonly roadCollisionGameNotificationEvent: GameNotificationEvent;
+    readonly roadCollisionGameNotificationEvent: GameNotificationEvent;
 
-    private readonly noMoneyGameNotificationEvent: GameNotificationEvent;
+    readonly noMoneyGameNotificationEvent: GameNotificationEvent;
 
-    private readonly buildingCollisionGameNotificationEvent: GameNotificationEvent;
+    readonly buildingCollisionGameNotificationEvent: GameNotificationEvent;
 
-    private readonly structureToCloseCollisionGameNotificationEvent: GameNotificationEvent;
+    readonly structureToCloseCollisionGameNotificationEvent: GameNotificationEvent;
 
-    private readonly buildingGameNotificationEvent: GameNotificationEvent;
+    readonly buildingGameNotificationEvent: GameNotificationEvent;
 
-    private readonly mapEdgeGameNotificationEvent: GameNotificationEvent;
+    readonly mapEdgeGameNotificationEvent: GameNotificationEvent;
 
-    private readonly dropCellPositionHistory: DropCellPositionHistory = DropCellPositionHistory.getInstance()!;
+    readonly dropCellPositionHistory: DropCellPositionHistory = DropCellPositionHistory.getInstance()!;
 
     public constructor(groupInterface: Group[], isUnitProducer: boolean){
         super(groupInterface);
@@ -216,7 +216,7 @@ export class BuildingRTSFormInput extends RTSFormInput {
         super.setAllBinaryGameLayerManager(allBinaryGameLayerManager);
 
 
-        let geographicMapCompositeInterface: GeographicMapCompositeInterface = allBinaryGameLayerManager as GeographicMapCompositeInterface;;
+        let geographicMapCompositeInterface: GeographicMapCompositeInterface = allBinaryGameLayerManager as unknown as GeographicMapCompositeInterface;;
 
 
         let geographicMapInterface: BasicGeographicMap = geographicMapCompositeInterface!.getGeographicMapInterface()[0]!;;
@@ -264,10 +264,10 @@ export class BuildingRTSFormInput extends RTSFormInput {
 
     isDemoLocked(item: ABCustomItem): boolean{
 
-        let factoryItem: LayerInterfaceFactoryImageItem = item as LayerInterfaceFactoryImageItem;;
+        let factoryItem: LayerInterfaceFactoryImageItem = item as unknown as LayerInterfaceFactoryImageItem;;
 
 
-        let layerInterfaceFactoryInterface: DemoLockedWithCostLayerInterfaceFactoryInterface = factoryItem!.getLayerInterfaceFactoryInterface() as DemoLockedWithCostLayerInterfaceFactoryInterface;;
+        let layerInterfaceFactoryInterface: DemoLockedWithCostLayerInterfaceFactoryInterface = factoryItem!.getLayerInterfaceFactoryInterface() as unknown as DemoLockedWithCostLayerInterfaceFactoryInterface;;
 
 
         if(LockedUtil.getInstance()!.isLocked() && layerInterfaceFactoryInterface!.isDemoLocked()) {
@@ -314,7 +314,7 @@ export class BuildingRTSFormInput extends RTSFormInput {
         }
 
 
-        let geographicMapCompositeInterface: GeographicMapCompositeInterface = layerManager as GeographicMapCompositeInterface;;
+        let geographicMapCompositeInterface: GeographicMapCompositeInterface = layerManager as unknown as GeographicMapCompositeInterface;;
 
 
         let geographicMapInterface: BasicGeographicMap = geographicMapCompositeInterface!.getGeographicMapInterface()[0]!;;
@@ -345,7 +345,7 @@ export class BuildingRTSFormInput extends RTSFormInput {
                 let geographicMapCellType: GeographicMapCellType = geographicMapInterface!.getCellTypeAt(geographicMapCellPosition)!;;
 
 
-                let raceTrackGeographicMapCellTypeFactory: RaceTrackGeographicMapCellTypeFactory = geographicMapInterface!.getGeographicMapCellTypeFactory() as RaceTrackGeographicMapCellTypeFactory;;
+                let raceTrackGeographicMapCellTypeFactory: RaceTrackGeographicMapCellTypeFactory = geographicMapInterface!.getGeographicMapCellTypeFactory() as unknown as RaceTrackGeographicMapCellTypeFactory;;
 
 
                 if(!raceTrackGeographicMapCellTypeFactory!.isPath(geographicMapCellType)) {
@@ -358,7 +358,7 @@ export class BuildingRTSFormInput extends RTSFormInput {
 
                     else {
 
-                        let positionedLayer: RTSLayer = this.newUnconstructedRTSLayerInterfaceArray[itemIndex]! as RTSLayer;;
+                        let positionedLayer: RTSLayer = this.newUnconstructedRTSLayerInterfaceArray[itemIndex]! as unknown as RTSLayer;;
 
 
                         let cellPoint: GPoint = geographicMapCellPosition!.getPoint()!;;
@@ -371,7 +371,7 @@ export class BuildingRTSFormInput extends RTSFormInput {
                     }
 
 
-                    let rtsLayer: RTSLayer = this.newUnconstructedRTSLayerInterfaceArray[itemIndex]! as RTSLayer;;
+                    let rtsLayer: RTSLayer = this.newUnconstructedRTSLayerInterfaceArray[itemIndex]! as unknown as RTSLayer;;
 
                     this.attemptBuild(rtsPlayerLayerInterface, layerManager, rtsLayer, itemIndex);
 
@@ -458,15 +458,15 @@ export class BuildingRTSFormInput extends RTSFormInput {
         for (
             let index: number = occupyList!.size() - 1;index >= 0; index--) {
 
-            let geographicMapCompositeInterface: GeographicMapCompositeInterface = layerManager as GeographicMapCompositeInterface;;
+            let geographicMapCompositeInterface: GeographicMapCompositeInterface = layerManager as unknown as GeographicMapCompositeInterface;;
 
 
             let geographicMapInterface: BasicGeographicMap = geographicMapCompositeInterface!.getGeographicMapInterface()[0]!;;
 
-            geographicMapCellType= geographicMapInterface!.getCellTypeAt(occupyList!.get(index) as GeographicMapCellPosition);
+            geographicMapCellType= geographicMapInterface!.getCellTypeAt(occupyList!.get(index) as unknown as GeographicMapCellPosition);
 
 
-            let raceTrackGeographicMapCellTypeFactory: RaceTrackGeographicMapCellTypeFactory = geographicMapInterface!.getGeographicMapCellTypeFactory() as RaceTrackGeographicMapCellTypeFactory;;
+            let raceTrackGeographicMapCellTypeFactory: RaceTrackGeographicMapCellTypeFactory = geographicMapInterface!.getGeographicMapCellTypeFactory() as unknown as RaceTrackGeographicMapCellTypeFactory;;
 
 
             if(raceTrackGeographicMapCellTypeFactory!.isPath(geographicMapCellType)) {
@@ -648,7 +648,7 @@ export class BuildingRTSFormInput extends RTSFormInput {
         this.dropCellPositionHistory!.addAll(occupyList, layerInterface);
 
 
-        let rtsPlayerGameInput: RTSPlayerGameInput = rtsPlayerLayerInterface!.getPlayerGameInput() as RTSPlayerGameInput;;
+        let rtsPlayerGameInput: RTSPlayerGameInput = rtsPlayerLayerInterface!.getPlayerGameInput() as unknown as RTSPlayerGameInput;;
 
         rtsPlayerGameInput!.setSelectedRTSLayer(layerInterface, this.getSelectedGeographicCellPosition());
 

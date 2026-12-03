@@ -105,9 +105,9 @@ export class TitleAnimation extends SpecialAnimation {
 
     readonly y: number;
 
-    private lastFrameStartTime: number;
+    lastFrameStartTime: number;
 
-    private readonly displayInfoSingleton: DisplayInfoSingleton = DisplayInfoSingleton.getInstance()!;
+    readonly displayInfoSingleton: DisplayInfoSingleton = DisplayInfoSingleton.getInstance()!;
 
     public constructor(animationInterfaceArray: IndexedAnimation[], basicColorArray: BasicColor[], dxArray: number[], dyArray: number[], y: number, width: number, animationBehavior: AnimationBehavior){
         super(animationBehavior);
@@ -144,7 +144,7 @@ export class TitleAnimation extends SpecialAnimation {
         let totalTimeElapsed: number = currentTime - this.lastFrameStartTime;;
 
 
-        let indexedAnimationBehavior: IndexedAnimationBehavior = this.getAnimationBehavior() as IndexedAnimationBehavior;;
+        let indexedAnimationBehavior: IndexedAnimationBehavior = this.getAnimationBehavior() as unknown as IndexedAnimationBehavior;;
 
 
         if(totalTimeElapsed > indexedAnimationBehavior!.frameDelayTime) {
@@ -167,7 +167,7 @@ export class TitleAnimation extends SpecialAnimation {
 
     public isComplete(): boolean{
 
-        let indexedAnimationBehavior: IndexedAnimationBehavior = this.getAnimationBehavior() as IndexedAnimationBehavior;;
+        let indexedAnimationBehavior: IndexedAnimationBehavior = this.getAnimationBehavior() as unknown as IndexedAnimationBehavior;;
 
 
         if(indexedAnimationBehavior!.loopTotal ==  -1 || indexedAnimationBehavior!.loopIndex < indexedAnimationBehavior!.loopTotal || this.getFrame() != 0) {
@@ -251,7 +251,7 @@ export class TitleAnimation extends SpecialAnimation {
         this.setLastFrame();
 
 
-        let indexedAnimationBehavior: IndexedAnimationBehavior = (this.getAnimationBehavior() as IndexedAnimationBehavior);;
+        let indexedAnimationBehavior: IndexedAnimationBehavior = (this.getAnimationBehavior() as unknown as IndexedAnimationBehavior);;
 
         indexedAnimationBehavior!.reset();
 

@@ -66,7 +66,7 @@ export class ImagesRatioUtil
     extends Object {
 
 
-    private static readonly instance: ImagesRatioUtil = new ImagesRatioUtil();
+    static readonly instance: ImagesRatioUtil = new ImagesRatioUtil();
 
     public static getInstance(): ImagesRatioUtil{
 
@@ -86,7 +86,7 @@ export class ImagesRatioUtil
     }
 
 
-    private readonly imageUtil: ImageUtil = ImageUtil.getInstance()!;
+    readonly imageUtil: ImageUtil = ImageUtil.getInstance()!;
 
     public isEqual(bufferedImageArray: BufferedImage[], totalImages: number): boolean{
 
@@ -290,7 +290,7 @@ export class ImagesRatioUtil
 
         for (
             let index: number = 0;index < end; index++) {
-            fudgedBufferedImageArray[index]= fudge(bufferedImageArray[index]!, ratio);
+            fudgedBufferedImageArray[index]= this.fudge(bufferedImageArray[index]!, ratio);
 
         }
 

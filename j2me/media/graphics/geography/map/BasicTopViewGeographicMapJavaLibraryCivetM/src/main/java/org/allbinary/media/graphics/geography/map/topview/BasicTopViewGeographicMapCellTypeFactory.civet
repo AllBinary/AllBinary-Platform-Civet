@@ -88,7 +88,7 @@ export class BasicTopViewGeographicMapCellTypeFactory extends GeographicMapCellT
 
     public readonly OTHER_CELL_TYPE: BasicTopViewGeographicMapCellType;
 
-    private readonly maxTileId: number;
+    readonly maxTileId: number;
 
     public constructor(tileTypeToTileIdsMap: ABHashtable<any, any>, maxTileId: number){
 
@@ -169,7 +169,7 @@ export class BasicTopViewGeographicMapCellTypeFactory extends GeographicMapCellT
             let index: number = 0;index < size; index++) {
             key= keyArray[index]! as string;
 
-            idsWithTypeList= tileTypeToTileIdsMap!.get(key) as BasicArrayList;
+            idsWithTypeList= tileTypeToTileIdsMap!.get(key) as unknown as BasicArrayList;
 
 
             if((key === basicTopViewGeographicMapStrings!.WALL)) {

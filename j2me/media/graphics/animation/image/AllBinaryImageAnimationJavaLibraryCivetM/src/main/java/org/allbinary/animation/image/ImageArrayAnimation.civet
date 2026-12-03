@@ -68,9 +68,9 @@ type CircularIndexUtil<T = any, U = any> = import('../../util/CircularIndexUtil.
 export class ImageArrayAnimation extends IndexedAnimation {
 
 
-    private imageArray: Image[] = NullImage.NULL_IMAGE_ARRAY;
+    imageArray: Image[] = NullImage.NULL_IMAGE_ARRAY;
 
-    private totalFrames: number= 0;
+    totalFrames: number= 0;
 
     circularIndexUtil: CircularIndexUtil = CircularIndexUtil.NULL_CIRCULAR_INDEX_UTIL;
 
@@ -179,7 +179,7 @@ export class ImageArrayAnimation extends IndexedAnimation {
     }
 
 
-    private anchor: number = Anchor.TOP_LEFT;
+    anchor: number = Anchor.TOP_LEFT;
 
     public paintXY(graphics: Graphics, x: number, y: number){
         graphics.drawImage(this.imageArray[this.circularIndexUtil!.getIndex()]!, x, y, this.anchor);

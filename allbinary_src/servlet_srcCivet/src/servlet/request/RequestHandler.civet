@@ -113,7 +113,7 @@ export class RequestHandler extends HttpServlet {
             let out: PrintWriter = response.getWriter()!;;
 
 
-            let workflowInterface: WorkFlowInterface = RequestWorkFlowFactory.getInstance(request as ServletRequest, response as ServletResponse, this.getServletConfig(), this.getServletContext())!;;
+            let workflowInterface: WorkFlowInterface = RequestWorkFlowFactory.getInstance(request as unknown as ServletRequest, response as unknown as ServletResponse, this.getServletConfig(), this.getServletContext())!;;
 
 
             if(workflowInterface != 

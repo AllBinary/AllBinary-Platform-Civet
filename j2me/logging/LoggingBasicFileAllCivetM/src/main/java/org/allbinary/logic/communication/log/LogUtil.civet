@@ -64,7 +64,7 @@ export class LogUtil /*actual*/
     extends Object {
 
 
-    private static readonly instance: LogUtil = new LogUtil();
+    static readonly instance: LogUtil = new LogUtil();
 
     /*actual*/ public static getInstance(): LogUtil{
 
@@ -113,7 +113,7 @@ export class LogUtil /*actual*/
 
 
     /*actual*/ public put(specialMessage: string, anyType: any, functionName: string, exception: any){
-        FileLog.put(specialMessage, anyType, functionName, exception as Throwable);
+        FileLog.put(specialMessage, anyType, functionName, exception as unknown as Throwable);
 
     }
 

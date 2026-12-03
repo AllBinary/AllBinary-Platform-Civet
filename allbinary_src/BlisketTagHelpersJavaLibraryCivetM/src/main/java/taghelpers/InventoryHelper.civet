@@ -112,24 +112,24 @@ export class InventoryHelper extends TagHelper {
 
     readonly basicItemData: BasicItemData = BasicItemData.getInstance()!;
 
-    private weblisketSession: WeblisketSession;
+    weblisketSession: WeblisketSession;
 
-    private response: HttpServletResponse;
+    response: HttpServletResponse;
 
-    private request: HttpServletRequest;
+    request: HttpServletRequest;
 
-    private streetAddress: StreetAddress;
+    streetAddress: StreetAddress;
 
-    private id: string;
+    id: string;
 
-    private searchRequest: SearchRequest;
+    searchRequest: SearchRequest;
 
     public constructor(propertiesHashMap: HashMap<any, any>, pageContext: PageContext){
 
         super();
-        this.response= pageContext!.getResponse() as HttpServletResponse;
+        this.response= pageContext!.getResponse() as unknown as HttpServletResponse;
 
-        this.request= pageContext!.getRequest() as HttpServletRequest;
+        this.request= pageContext!.getRequest() as unknown as HttpServletRequest;
 
 
         let storeName: string = propertiesHashMap!.get(StoreFrontData.getInstance()!.NAME) as string;;

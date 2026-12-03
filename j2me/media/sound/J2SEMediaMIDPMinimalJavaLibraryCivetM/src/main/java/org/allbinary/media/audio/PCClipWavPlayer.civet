@@ -45,6 +45,7 @@ import { MediaException } from '../../../../javax/microedition/media/MediaExcept
 
 import { PlayerListenerI } from '../../../../javax/microedition/media/PlayerListener.js';
 const PlayerListener = PlayerListenerI;
+type PlayerListener = import('../../../../javax/microedition/media/PlayerListener.js').PlayerListener;
 //not GWT import const PlayerListener
 
 import { AudioInputStream } from '../../../../javax/sound/sampled/AudioInputStream.js';
@@ -116,9 +117,9 @@ export class PCClipWavPlayer extends BasicPlayer implements LineListener {
 
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
 
-    private readonly audioInputStream: AudioInputStream;
+    readonly audioInputStream: AudioInputStream;
 
-    private readonly clip: Clip;
+    readonly clip: Clip;
 
     public constructor(inputStream: InputStream){
 
@@ -168,27 +169,27 @@ export class PCClipWavPlayer extends BasicPlayer implements LineListener {
 
 
     public close(){
-        MusicThreadPool.getInstance()!.runTask(new class extends ARunnable {
+        MusicThreadPool.getInstance()!.runTask(((outer$PCClipWavPlayer: PCClipWavPlayer) => new class extends ARunnable {
 
-                public run(){
+                    public run(){
 
-                    try {
-                        close2();
-
-                    }
-                    catch (caught: any) {
-                        {
-                            const e = caught;
-
-                            PreLogUtil.putOE(commonStrings!.EXCEPTION, this, commonStrings!.PROCESS, e);
-
+                        try {
+                            outer$PCClipWavPlayer.close2();
 
                         }
+                        catch (caught: any) {
+                            {
+                                const e = caught;
+
+                                PreLogUtil.putOE(outer$PCClipWavPlayer.commonStrings!.EXCEPTION, this, outer$PCClipWavPlayer.commonStrings!.PROCESS, e);
+
+
+                            }
+                        }
+
                     }
 
-                }
-
-            }());
+                }())(this));
 
     }
 
@@ -219,27 +220,27 @@ export class PCClipWavPlayer extends BasicPlayer implements LineListener {
     //@Synchronized //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
 
     public start(){
-        MusicThreadPool.getInstance()!.runTask(new class extends ARunnable {
+        MusicThreadPool.getInstance()!.runTask(((outer$PCClipWavPlayer: PCClipWavPlayer) => new class extends ARunnable {
 
-                public run(){
+                    public run(){
 
-                    try {
-                        start2();
-
-                    }
-                    catch (caught: any) {
-                        {
-                            const e = caught;
-
-                            PreLogUtil.putOE(commonStrings!.EXCEPTION, this, commonStrings!.PROCESS, e);
-
+                        try {
+                            outer$PCClipWavPlayer.start2();
 
                         }
+                        catch (caught: any) {
+                            {
+                                const e = caught;
+
+                                PreLogUtil.putOE(outer$PCClipWavPlayer.commonStrings!.EXCEPTION, this, outer$PCClipWavPlayer.commonStrings!.PROCESS, e);
+
+
+                            }
+                        }
+
                     }
 
-                }
-
-            }());
+                }())(this));
 
     }
 
@@ -281,27 +282,27 @@ export class PCClipWavPlayer extends BasicPlayer implements LineListener {
     //@Synchronized //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
 
     public stop(){
-        MusicThreadPool.getInstance()!.runTask(new class extends ARunnable {
+        MusicThreadPool.getInstance()!.runTask(((outer$PCClipWavPlayer: PCClipWavPlayer) => new class extends ARunnable {
 
-                public run(){
+                    public run(){
 
-                    try {
-                        stop2();
-
-                    }
-                    catch (caught: any) {
-                        {
-                            const e = caught;
-
-                            PreLogUtil.putOE(commonStrings!.EXCEPTION, this, commonStrings!.PROCESS, e);
-
+                        try {
+                            outer$PCClipWavPlayer.stop2();
 
                         }
+                        catch (caught: any) {
+                            {
+                                const e = caught;
+
+                                PreLogUtil.putOE(outer$PCClipWavPlayer.commonStrings!.EXCEPTION, this, outer$PCClipWavPlayer.commonStrings!.PROCESS, e);
+
+
+                            }
+                        }
+
                     }
 
-                }
-
-            }());
+                }())(this));
 
     }
 
@@ -344,7 +345,7 @@ export class PCClipWavPlayer extends BasicPlayer implements LineListener {
 
     getVolume(): number{
 
-        let masterGainFloatControl: FloatControl = this.clip.getControl(FloatControl.Type.MASTER_GAIN) as FloatControl;;
+        let masterGainFloatControl: FloatControl = this.clip.getControl(FloatControl.Type.MASTER_GAIN) as unknown as FloatControl;;
 
 
 
@@ -367,7 +368,7 @@ export class PCClipWavPlayer extends BasicPlayer implements LineListener {
         }
 
 
-        let masterGainFloatControl: FloatControl = this.clip.getControl(FloatControl.Type.MASTER_GAIN) as FloatControl;;
+        let masterGainFloatControl: FloatControl = this.clip.getControl(FloatControl.Type.MASTER_GAIN) as unknown as FloatControl;;
 
         masterGainFloatControl!.setValue(20 * Math.log10(volume));
 
@@ -397,7 +398,7 @@ export class PCClipWavPlayer extends BasicPlayer implements LineListener {
             for (
                 let index: number = 0;index < size; index++) {
 
-                let listener: PlayerListener = this.listenersList!.get(size) as PlayerListener;;
+                let listener: PlayerListener = this.listenersList!.get(size) as unknown as PlayerListener;;
 
                 listener.playerUpdate(this, PlayerListener.END_OF_MEDIA, 
                     null);

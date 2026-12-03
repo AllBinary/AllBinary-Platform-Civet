@@ -59,7 +59,7 @@ export class ImageJ2SERotationUtil
     extends Object {
 
 
-    private static readonly instance: ImageJ2SERotationUtil = new ImageJ2SERotationUtil();
+    static readonly instance: ImageJ2SERotationUtil = new ImageJ2SERotationUtil();
 
     public static getInstance(): ImageJ2SERotationUtil{
 
@@ -71,9 +71,9 @@ export class ImageJ2SERotationUtil
     }
 
 
-    private readonly imageUtil: ImageUtil = ImageUtil.getInstance()!;
+    readonly imageUtil: ImageUtil = ImageUtil.getInstance()!;
 
-    private readonly imageJ2SEUtil: ImageJ2SEUtil = ImageJ2SEUtil.getInstance()!;
+    readonly imageJ2SEUtil: ImageJ2SEUtil = ImageJ2SEUtil.getInstance()!;
 
     private constructor(){
 
@@ -127,7 +127,7 @@ export class ImageJ2SERotationUtil
     }
 
 
-    private readonly TWO_PIE: number = 2 * Math.PI;
+    readonly TWO_PIE: number = 2 * Math.PI;
 
     public rotateImage(bufferedImage: Image, newBufferedImage: BufferedImage, totalAngle: number): BufferedImage{
 

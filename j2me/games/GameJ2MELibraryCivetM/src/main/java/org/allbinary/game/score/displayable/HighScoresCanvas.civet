@@ -131,25 +131,25 @@ export class HighScoresCanvas extends GameCommandCanvas implements HighScoresRes
 
     public static readonly NAME: string = "HighScoresCanvas";
 
-    private paintable: Paintable = NullPaintable.getInstance()!;
+    paintable: Paintable = NullPaintable.getInstance()!;
 
-    private readonly highScoreCommandsFactory: HighScoreCommandsFactory = HighScoreCommandsFactory.getInstance()!;
+    readonly highScoreCommandsFactory: HighScoreCommandsFactory = HighScoreCommandsFactory.getInstance()!;
 
-    private readonly waitPaintable: SimpleTextPaintable = new SimpleTextPaintable(this.commonStrings!.PLEASE_WAIT_FOR_SERVER, BasicColorFactory.getInstance()!.WHITE);
+    readonly waitPaintable: SimpleTextPaintable = new SimpleTextPaintable(this.commonStrings!.PLEASE_WAIT_FOR_SERVER, BasicColorFactory.getInstance()!.WHITE);
 
-    private readonly highScoresPaintable: HighScoresPaintable;
+    readonly highScoresPaintable: HighScoresPaintable;
 
-    private readonly highScoresFactoryInterface: HighScoresFactoryInterface;
+    readonly highScoresFactoryInterface: HighScoresFactoryInterface;
 
     colorFillPaintable: ColorFillBasePaintable;
 
-    private readonly highScoresHelper: HighScoresHelperBase = new HighScoresHelperBase();
+    readonly highScoresHelper: HighScoresHelperBase = new HighScoresHelperBase();
 
-    private readonly gameInfo: GameInfo;
+    readonly gameInfo: GameInfo;
 
-    private readonly highScoresCanvasInputProcessor: HighScoresCanvasInputProcessor;
+    readonly highScoresCanvasInputProcessor: HighScoresCanvasInputProcessor;
 
-    private currentCommand: Command = this.highScoreCommandsFactory!.HIGH_SCORE_COMMANDS[0]!;
+    currentCommand: Command = this.highScoreCommandsFactory!.HIGH_SCORE_COMMANDS[0]!;
 
     hasPainted: boolean = false;
 

@@ -116,7 +116,7 @@ export class PreGameSelectionGameInputProcessor extends Processor implements Gam
             const outer$PreGameSelectionGameInputProcessor = this; return class extends ABRunnable {
 
 
-                private readonly inputProcessor: PreGameSelectionGameInputProcessor;
+                readonly inputProcessor: PreGameSelectionGameInputProcessor;
 
                 constructor(inputProcessor: PreGameSelectionGameInputProcessor){
 
@@ -164,19 +164,19 @@ export class PreGameSelectionGameInputProcessor extends Processor implements Gam
             }; })();
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
 
-    private readonly gameCanvas: AllBinaryGameCanvas;
+    readonly gameCanvas: AllBinaryGameCanvas;
 
-    private readonly preGameSelectorPaintable: PreGameSelectorPaintable;
+    readonly preGameSelectorPaintable: PreGameSelectorPaintable;
 
-    private readonly inputTimeHelper: TimeDelayHelper = new TimeDelayHelper(650);
+    readonly inputTimeHelper: TimeDelayHelper = new TimeDelayHelper(650);
 
-    private readonly nextGameState: GameState;
+    readonly nextGameState: GameState;
 
-    private readonly playerGameInput: PlayerGameInput;
+    readonly playerGameInput: PlayerGameInput;
 
-    private readonly lockedIndex: number;
+    readonly lockedIndex: number;
 
-    private readonly abRunnable: ABRunnable = new this.PreGameSelectionRunnable(this);
+    readonly abRunnable: ABRunnable = new this.PreGameSelectionRunnable(this);
 
     public constructor(gameCanvas: AllBinaryGameCanvas, preGameSelectorPaintable: PreGameSelectorPaintable, nextGameState: GameState, lockedIndex: number){
 

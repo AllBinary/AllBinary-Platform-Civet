@@ -76,34 +76,59 @@ import { TitleData } from './TitleData.js';
 export class TitleNotRequiredValidation extends TitleView implements ValidationInterface {
 
 
-    readonly logUtil: LogUtil = LogUtil.getInstance()!;
+    logUtil: LogUtil = LogUtil.getInstance()!;
 
-    public constructor(){
-        super();
+    public constructor(...args: any[]) {
+        super(...((function superArguments$(args: any[]): any[] {
+                        if(args.length === 0) {
+                            return Array.of<any>();
+                        }
+                        else if(args.length === 1 && args[0] instanceof Node) {
+                            const node = args[0];
+                            return Array.of<any>(node);
+                        }
+                        else if(args.length === 1) {
+                            const hashMap = args[0];
+                            return Array.of<any>(hashMap);
+                        }
+
+                        return [];
+                })(args) as any[]));
+        if(args.length === 0) {
+            this.constructor$TitleNotRequiredValidation$0();
+        }
+        else if(args.length === 1 && args[0] instanceof Node) {
+            this.constructor$TitleNotRequiredValidation$1(args[0]);
+        }
+        else if(args.length === 1) {
+            this.constructor$TitleNotRequiredValidation$2(args[0]);
+        }
+
+    }
+
+    private constructor$TitleNotRequiredValidation$0(): void {
 
 
         //For kotlin this is before the body of the constructor.
 
+
     }
 
-
-    public constructor(node: Node){
-        super(node);
+    private constructor$TitleNotRequiredValidation$1(node: Node): void {
 
 
         //For kotlin this is before the body of the constructor.
 
+
     }
 
-
-    public constructor(hashMap: HashMap<any, any>){
-        super(hashMap);
+    private constructor$TitleNotRequiredValidation$2(hashMap: HashMap<any, any>): void {
 
 
         //For kotlin this is before the body of the constructor.
 
-    }
 
+    }
 
     public isValid(): Boolean{
 

@@ -102,9 +102,9 @@ export class CssElementsValidationFactory
 
         for (
             let index: number = 0;index < size; index++) {
-            cssElementStyleNode= cssElementStyleNodeList!.get(index) as Node;
+            cssElementStyleNode= cssElementStyleNodeList!.get(index) as unknown as Node;
 
-            cssValidationInterface= CssElementValidationFactory.getInstance(cssElementStyleNode) as ValidationInterface;
+            cssValidationInterface= CssElementValidationFactory.getInstance(cssElementStyleNode) as unknown as ValidationInterface;
 
             styles.add(cssValidationInterface);
 

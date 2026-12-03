@@ -52,7 +52,7 @@ import { PickedUpLayerInterfaceFactoryInterface } from './PickedUpLayerInterface
 export class PickupLayerCircularStaticPool extends AllBinaryLayerCircularPool {
 
 
-    private static SINGLETON: PickupLayerCircularStaticPool = new PickupLayerCircularStaticPool();
+    static SINGLETON: PickupLayerCircularStaticPool = new PickupLayerCircularStaticPool();
 
     public static getInstance(): PickupLayerCircularStaticPool{
 
@@ -74,7 +74,7 @@ export class PickupLayerCircularStaticPool extends AllBinaryLayerCircularPool {
 
     public getInstanceXYZ(pickedUpLayerInterfaceFactoryInterface: PickedUpLayerInterfaceFactoryInterface, x: number, y: number, z: number): PickedUpLayerInterface{
 
-        let pickupLayer: PickupLayer = this.getNextInstance() as PickupLayer;;
+        let pickupLayer: PickupLayer = this.getNextInstance() as unknown as PickupLayer;;
 
         pickupLayer!.initXYZ(x, y, z);
 

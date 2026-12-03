@@ -68,11 +68,11 @@ import { RaceTrackGeographicMap } from './RaceTrackGeographicMap.js';
 export class CustomMapGenerator extends CustomMapGeneratorBase {
 
 
-    private readonly customMapArray: number[][];
+    readonly customMapArray: number[][];
 
-    private readonly raceTrackGeographicMap: RaceTrackGeographicMap;
+    readonly raceTrackGeographicMap: RaceTrackGeographicMap;
 
-    private readonly geographicMapCellTypeFactory: GeographicMapCellTypeFactory;
+    readonly geographicMapCellTypeFactory: GeographicMapCellTypeFactory;
 
     public constructor(raceTrackGeographicMap: RaceTrackGeographicMap){
 
@@ -132,7 +132,7 @@ export class CustomMapGenerator extends CustomMapGeneratorBase {
     }
 
 
-    private readonly dropCellPositionHistory: DropCellPositionHistory = DropCellPositionHistory.getInstance()!;
+    readonly dropCellPositionHistory: DropCellPositionHistory = DropCellPositionHistory.getInstance()!;
 
     //@Throws(Exception.constructor)
 
@@ -163,7 +163,7 @@ export class CustomMapGenerator extends CustomMapGeneratorBase {
             }
 
 
-            let rtsLayer: AdvancedRTSGameLayer = layer as AdvancedRTSGameLayer;;
+            let rtsLayer: AdvancedRTSGameLayer = layer as unknown as AdvancedRTSGameLayer;;
 
 
             if(!(rtsLayer!.getType() == WaypointLayer.getStaticType())) {

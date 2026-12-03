@@ -107,7 +107,7 @@ export class CapturedImageInputOutput
         let commonStrings: CommonStrings = CommonStrings.getInstance()!;;
 
 
-        let capturedBufferedImageCacheable: BufferedImageFrameCacheable = ((CapturedBufferedImagesCacheSingleton.getInstance() as AutomaticCacheInterface).get(frame) as BufferedImageFrameCacheable);;
+        let capturedBufferedImageCacheable: BufferedImageFrameCacheable = ((CapturedBufferedImagesCacheSingleton.getInstance() as unknown as AutomaticCacheInterface).get(frame) as unknown as BufferedImageFrameCacheable);;
 
         this.logUtil!.putF(("Saving: " + capturedBufferedImageCacheable!.toString()), this, commonStrings!.SAVE);
 

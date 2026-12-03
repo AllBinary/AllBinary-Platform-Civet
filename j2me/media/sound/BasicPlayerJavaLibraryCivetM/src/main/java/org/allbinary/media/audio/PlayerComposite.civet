@@ -36,6 +36,7 @@ import { Player, PlayerI } from '../../../../javax/microedition/media/Player.js'
 
 import { PlayerListenerI } from '../../../../javax/microedition/media/PlayerListener.js';
 const PlayerListener = PlayerListenerI;
+type PlayerListener = import('../../../../javax/microedition/media/PlayerListener.js').PlayerListener;
 //not GWT import const PlayerListener
 
 //not plain js import { LogUtil } 
@@ -83,11 +84,11 @@ export class PlayerComposite
 
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
 
-    private readonly commonStrings: CommonStrings = CommonStrings.getInstance()!;
+    readonly commonStrings: CommonStrings = CommonStrings.getInstance()!;
 
-    private readonly player: Player;
+    readonly player: Player;
 
-    private readonly timeElapsedHelper: TimeDelayHelper = new TimeDelayHelper(0);
+    readonly timeElapsedHelper: TimeDelayHelper = new TimeDelayHelper(0);
 
     public constructor(player: Player, repeatTime: number){
 
@@ -236,7 +237,7 @@ export class PlayerComposite
     }
 
 
-    private readonly gameTickTimeDelayHelper: GameTickTimeDelayHelper = GameTickTimeDelayHelperFactory.getInstance()!;
+    readonly gameTickTimeDelayHelper: GameTickTimeDelayHelper = GameTickTimeDelayHelperFactory.getInstance()!;
 
     public start(){
 
@@ -301,7 +302,7 @@ export class PlayerComposite
 
     public setVolume(leftVolume: number, rightVolume: number){
 
-        let controllable2: Controllable2 = (this.player as unknown as Controllable2);;
+        let controllable2: Controllable2 = (this.player as unknown as unknown as Controllable2);;
 
         controllable2.setVolume(leftVolume, rightVolume);
 

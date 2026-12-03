@@ -131,9 +131,9 @@ export class MouseActionScriptInputJPanel extends JPanel {
 
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
 
-    private readonly commonStrings: CommonStrings = CommonStrings.getInstance()!;
+    readonly commonStrings: CommonStrings = CommonStrings.getInstance()!;
 
-    private mouseActionScriptInputInterface: MouseActionScriptInputInterface;
+    mouseActionScriptInputInterface: MouseActionScriptInputInterface;
 
     public constructor(mouseActionScriptInputInterface: MouseActionScriptInputInterface){
 
@@ -367,14 +367,14 @@ export class MouseActionScriptInputJPanel extends JPanel {
 
         this.okJButton!.setText("OK");
 
-        this.okJButton!.addActionListener(new class extends ActionListener {
+        this.okJButton!.addActionListener(((outer$MouseActionScriptInputJPanel: MouseActionScriptInputJPanel) => new class extends ActionListener {
 
-                public actionPerformed(evt: ActionEvent){
-                    okJButtonActionPerformed(evt);
+                    public actionPerformed(evt: ActionEvent){
+                        outer$MouseActionScriptInputJPanel.okJButtonActionPerformed(evt);
 
-                }
+                    }
 
-            }());
+                }())(this));
 
         this.jLabel2!.setText("Buttons:");
 
@@ -392,14 +392,14 @@ export class MouseActionScriptInputJPanel extends JPanel {
 
         this.button2JCheckBox!.setMargin(new Insets(0, 0, 0, 0));
 
-        this.button2JCheckBox!.addActionListener(new class extends ActionListener {
+        this.button2JCheckBox!.addActionListener(((outer$MouseActionScriptInputJPanel: MouseActionScriptInputJPanel) => new class extends ActionListener {
 
-                public actionPerformed(evt: ActionEvent){
-                    button2JCheckBoxActionPerformed(evt);
+                    public actionPerformed(evt: ActionEvent){
+                        outer$MouseActionScriptInputJPanel.button2JCheckBoxActionPerformed(evt);
 
-                }
+                    }
 
-            }());
+                }())(this));
 
         this.jLabel4!.setText("x:");
 
@@ -428,14 +428,14 @@ export class MouseActionScriptInputJPanel extends JPanel {
 
         this.mouseActionJButton!.setText("Edit");
 
-        this.mouseActionJButton!.addActionListener(new class extends ActionListener {
+        this.mouseActionJButton!.addActionListener(((outer$MouseActionScriptInputJPanel: MouseActionScriptInputJPanel) => new class extends ActionListener {
 
-                public actionPerformed(evt: ActionEvent){
-                    mouseActionJButtonActionPerformed(evt);
+                    public actionPerformed(evt: ActionEvent){
+                        outer$MouseActionScriptInputJPanel.mouseActionJButtonActionPerformed(evt);
 
-                }
+                    }
 
-            }());
+                }())(this));
 
         this.jLabel1!.setText("Mouse:");
 
@@ -482,39 +482,39 @@ export class MouseActionScriptInputJPanel extends JPanel {
     }
 
 
-    private button1JCheckBox: JCheckBox;
+    button1JCheckBox: JCheckBox;
 
-    private button2JCheckBox: JCheckBox;
+    button2JCheckBox: JCheckBox;
 
-    private inputAutomationTypeJComboBox: JComboBox;
+    inputAutomationTypeJComboBox: JComboBox;
 
-    private inputTypeJLabel: JLabel;
+    inputTypeJLabel: JLabel;
 
-    private jLabel1: JLabel;
+    jLabel1: JLabel;
 
-    private jLabel2: JLabel;
+    jLabel2: JLabel;
 
-    private jLabel3: JLabel;
+    jLabel3: JLabel;
 
-    private jLabel4: JLabel;
+    jLabel4: JLabel;
 
-    private jLabel5: JLabel;
+    jLabel5: JLabel;
 
-    private jLabel6: JLabel;
+    jLabel6: JLabel;
 
-    private mouseActionJButton: JButton;
+    mouseActionJButton: JButton;
 
-    private mouseActionJDialog: JDialog;
+    mouseActionJDialog: JDialog;
 
-    private mouseDelayJTextField: JTextField;
+    mouseDelayJTextField: JTextField;
 
-    private mouseXJTextField: JTextField;
+    mouseXJTextField: JTextField;
 
-    private mouseYJTextField: JTextField;
+    mouseYJTextField: JTextField;
 
-    private okJButton: JButton;
+    okJButton: JButton;
 
-    private titleJLabel: JLabel;
+    titleJLabel: JLabel;
 
 }
 

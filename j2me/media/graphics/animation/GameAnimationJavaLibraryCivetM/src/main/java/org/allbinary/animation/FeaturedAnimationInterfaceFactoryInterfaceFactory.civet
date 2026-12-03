@@ -89,7 +89,7 @@ import { NullAnimationFactory } from './NullAnimationFactory.js';
 export class FeaturedAnimationInterfaceFactoryInterfaceFactory extends FeaturedResourceFactory {
 
 
-    private static INSTANCE: FeaturedAnimationInterfaceFactoryInterfaceFactory = new FeaturedAnimationInterfaceFactoryInterfaceFactory();
+    static INSTANCE: FeaturedAnimationInterfaceFactoryInterfaceFactory = new FeaturedAnimationInterfaceFactoryInterfaceFactory();
 
     public static getInstance(): FeaturedAnimationInterfaceFactoryInterfaceFactory{
 
@@ -141,7 +141,7 @@ export class FeaturedAnimationInterfaceFactoryInterfaceFactory extends FeaturedR
         for (
             let index: number = 0;index < size; index++) {
 
-            let featureInterface: FeatureResourceAnimationInterfaceFactoryInterface = list.objectArray[index]! as FeatureResourceAnimationInterfaceFactoryInterface;;
+            let featureInterface: FeatureResourceAnimationInterfaceFactoryInterface = list.objectArray[index]! as unknown as FeatureResourceAnimationInterfaceFactoryInterface;;
 
 
             if(featureInterface!.isFeature()) {
@@ -179,7 +179,7 @@ export class FeaturedAnimationInterfaceFactoryInterfaceFactory extends FeaturedR
 
 
         //if statement needs to be on the same line and ternary does not work the same way.
-        return this.getBasicAnimationInterfaceFactoryInstance(resource) as ProceduralAnimationInterfaceFactoryInterface;
+        return this.getBasicAnimationInterfaceFactoryInstance(resource) as unknown as ProceduralAnimationInterfaceFactoryInterface;
 
     }
 
@@ -191,7 +191,7 @@ export class FeaturedAnimationInterfaceFactoryInterfaceFactory extends FeaturedR
 
 
         //if statement needs to be on the same line and ternary does not work the same way.
-        return this.getBasicAnimationInterfaceFactoryInstance(resource) as AnimationInterfaceFactoryInterface;
+        return this.getBasicAnimationInterfaceFactoryInstance(resource) as unknown as AnimationInterfaceFactoryInterface;
 
     }
 
@@ -220,7 +220,7 @@ export class FeaturedAnimationInterfaceFactoryInterfaceFactory extends FeaturedR
 
         for (
             let index: number = 0;index < size; index++) {
-            featureInterface= list.objectArray[index]! as FeatureResourceAnimationInterfaceFactoryInterface;
+            featureInterface= list.objectArray[index]! as unknown as FeatureResourceAnimationInterfaceFactoryInterface;
 
 
             if(featureInterface!.isFeature()) {
@@ -301,7 +301,7 @@ export class FeaturedAnimationInterfaceFactoryInterfaceFactory extends FeaturedR
                 let index: number = 0;index < size; index++) {
                 stringBuffer!.append(CommonSeps.getInstance()!.NEW_LINE);
 
-                featureInterface= list.objectArray[index]! as FeatureResourceAnimationInterfaceFactoryInterface;
+                featureInterface= list.objectArray[index]! as unknown as FeatureResourceAnimationInterfaceFactoryInterface;
 
 
                 if(featureInterface!.isFeature()) {
@@ -336,7 +336,7 @@ export class FeaturedAnimationInterfaceFactoryInterfaceFactory extends FeaturedR
 
             for (
                 let index: number = 0;index < size; index++) {
-                featureInterface= list.objectArray[index]! as FeatureResourceAnimationInterfaceFactoryInterface;
+                featureInterface= list.objectArray[index]! as unknown as FeatureResourceAnimationInterfaceFactoryInterface;
 
                 stringBuffer!.append(featureInterface!.toString());
 

@@ -61,7 +61,7 @@ import { GeographicMapCellPosition } from '../../../../../../../org/allbinary/me
 export class GeographicMapCellPositionEvent extends AllBinaryEventObject {
 
 
-    private geographicMapCellPosition: CellPosition = CellPositionFactory.getInstance()!.NONE;
+    geographicMapCellPosition: CellPosition = CellPositionFactory.getInstance()!.NONE;
 
     public constructor(anyType: any, geographicMapCellPosition: CellPosition){
         super(anyType);
@@ -91,7 +91,7 @@ export class GeographicMapCellPositionEvent extends AllBinaryEventObject {
 
 
         //if statement needs to be on the same line and ternary does not work the same way.
-        return this.geographicMapCellPosition as GeographicMapCellPosition;
+        return this.geographicMapCellPosition as unknown as GeographicMapCellPosition;
 
     }
 

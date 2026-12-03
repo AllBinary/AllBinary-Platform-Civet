@@ -55,7 +55,7 @@ export class TerrainEventCircularStaticPool
     extends Object {
 
 
-    private static readonly instance: TerrainEventCircularStaticPool = new TerrainEventCircularStaticPool();
+    static readonly instance: TerrainEventCircularStaticPool = new TerrainEventCircularStaticPool();
 
     public static getInstance(): TerrainEventCircularStaticPool{
 
@@ -67,7 +67,7 @@ export class TerrainEventCircularStaticPool
     }
 
 
-    private EVENT_POOL: AllBinaryEventCircularPool = new AllBinaryEventCircularPool(20);
+    EVENT_POOL: AllBinaryEventCircularPool = new AllBinaryEventCircularPool(20);
 
     public init(){
         this.EVENT_POOL.initAllBinaryEventCircularPool(new TerrainEventFactory());
@@ -80,7 +80,7 @@ export class TerrainEventCircularStaticPool
 
     public getNext(basicTerrainInfo: BasicTerrainInfo): TerrainEvent{
 
-        let trackingEvent: TerrainEvent = this.EVENT_POOL.getNextInstance() as TerrainEvent;;
+        let trackingEvent: TerrainEvent = this.EVENT_POOL.getNextInstance() as unknown as TerrainEvent;;
 
         trackingEvent!.setBasicTerrainInfoForCircularStaticPool(basicTerrainInfo);
 

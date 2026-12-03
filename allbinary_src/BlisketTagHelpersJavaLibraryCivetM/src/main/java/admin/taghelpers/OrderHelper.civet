@@ -117,15 +117,15 @@ export class OrderHelper extends TagHelper {
 
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
 
-    private weblisketSession: WeblisketSession;
+    weblisketSession: WeblisketSession;
 
-    private storeFrontInterface: StoreFrontInterface;
+    storeFrontInterface: StoreFrontInterface;
 
-    private propertiesHashMap: HashMap<any, any>;
+    propertiesHashMap: HashMap<any, any>;
 
-    private pageContext: PageContext;
+    pageContext: PageContext;
 
-    private request: HttpServletRequest;
+    request: HttpServletRequest;
 
     public constructor(propertiesHashMap: HashMap<any, any>, pageContext: PageContext){
 
@@ -134,7 +134,7 @@ export class OrderHelper extends TagHelper {
 
         this.pageContext= pageContext;
 
-        this.request= pageContext!.getRequest() as HttpServletRequest;
+        this.request= pageContext!.getRequest() as unknown as HttpServletRequest;
 
 
         let storeName: string = propertiesHashMap!.get(StoreFrontData.getInstance()!.NAME) as string;;
@@ -174,7 +174,7 @@ export class OrderHelper extends TagHelper {
             }
 
 
-            let paymentGatewayEntityInterface: PaymentGatewayEntity = PaymentGatewayEntityFactory.getInstance() as PaymentGatewayEntity;;
+            let paymentGatewayEntityInterface: PaymentGatewayEntity = PaymentGatewayEntityFactory.getInstance() as unknown as PaymentGatewayEntity;;
 
 
             let paymentTypeVector: BasicArrayList = paymentGatewayEntityInterface!.findPaymentTypeVectorByStore(this.weblisketSession!.getStoreName())!;;
@@ -182,10 +182,10 @@ export class OrderHelper extends TagHelper {
 
             if(paymentTypeVector!.size() == 1) {
 
-                let paymentType: BasicPaymentType = paymentTypeVector!.get(0) as BasicPaymentType;;
+                let paymentType: BasicPaymentType = paymentTypeVector!.get(0) as unknown as BasicPaymentType;;
 
 
-                let paymentGatewayInterface: PaymentGatewayInterface = paymentGatewayEntityInterface!.getPaymentGatewayInterface(this.weblisketSession!.getStoreName(), paymentType) as PaymentGatewayInterface;;
+                let paymentGatewayInterface: PaymentGatewayInterface = paymentGatewayEntityInterface!.getPaymentGatewayInterface(this.weblisketSession!.getStoreName(), paymentType) as unknown as PaymentGatewayInterface;;
 
 
                 let paymentGateway: string = paymentGatewayInterface!.getName()!;;
@@ -289,7 +289,7 @@ export class OrderHelper extends TagHelper {
             order.setStoreName(this.storeFrontInterface!.getName());
 
 
-            let result: string = OrderProcessorUtil.getInstance()!.process(this.weblisketSession!.getUserName(), order as Order)!;;
+            let result: string = OrderProcessorUtil.getInstance()!.process(this.weblisketSession!.getUserName(), order as unknown as Order)!;;
 
 
             if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLTAGS)) {

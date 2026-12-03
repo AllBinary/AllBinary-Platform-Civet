@@ -67,7 +67,7 @@ export class StoreThemeCategoryPathView extends CategoryView implements DomNodeI
 
 
     public constructor(categoryInterface: StoreThemeCategoryInterface){
-        super(categoryInterface as StoreThemeCategoryInterface);
+        super(categoryInterface as unknown as StoreThemeCategoryInterface);
 
 
         //For kotlin this is before the body of the constructor.
@@ -82,7 +82,7 @@ export class StoreThemeCategoryPathView extends CategoryView implements DomNodeI
         let node: Node = super.toXmlNode(document)!;;
 
 
-        let storeThemeCategoryInterface: StoreThemeCategoryInterface = this.getCategoryInterface() as StoreThemeCategoryInterface;;
+        let storeThemeCategoryInterface: StoreThemeCategoryInterface = this.getCategoryInterface() as unknown as StoreThemeCategoryInterface;;
 
 
         let themeArray: any[] = storeThemeCategoryInterface!.getThemes()!.toArray()!;;
@@ -97,10 +97,10 @@ export class StoreThemeCategoryPathView extends CategoryView implements DomNodeI
         for (
             let i: number = 0;i < size; i++) {
 
-            let themeValidation: ThemeValidation = themeArray[i]! as ThemeValidation;;
+            let themeValidation: ThemeValidation = themeArray[i]! as unknown as ThemeValidation;;
 
 
-            let domNodeInterface: DomNodeInterface = new ThemePropertiesView(themeValidation as ThemeInterface) as DomNodeInterface;;
+            let domNodeInterface: DomNodeInterface = new ThemePropertiesView(themeValidation as unknown as ThemeInterface) as unknown as DomNodeInterface;;
 
             node.appendChild(domNodeInterface!.toXmlNode(document));
 

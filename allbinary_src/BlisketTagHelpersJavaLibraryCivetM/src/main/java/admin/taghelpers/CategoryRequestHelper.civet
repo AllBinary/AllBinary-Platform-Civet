@@ -129,30 +129,30 @@ import { ModifyTable } from './ModifyTable.js';
 export class CategoryRequestHelper extends ModifyTable {
 
 
-    private static readonly categoryRequest: string = new StringMaker().append("<")!.append(CategoryData.getInstance()!.REQUEST)!.append(">")!.toString()!;
+    static readonly categoryRequest: string = new StringMaker().append("<")!.append(CategoryData.getInstance()!.REQUEST)!.append(">")!.toString()!;
 
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
 
-    private pageContext: PageContext;
+    pageContext: PageContext;
 
-    private hashMap: HashMap<any, any>;
+    hashMap: HashMap<any, any>;
 
-    private request: HttpServletRequest;
+    request: HttpServletRequest;
 
-    private categoryLoaderInterface: CategoryLoaderInterface;
+    categoryLoaderInterface: CategoryLoaderInterface;
 
-    private categoryInterface: CategoryInterface;
+    categoryInterface: CategoryInterface;
 
-    private childCategoryInterface: CategoryInterface;
+    childCategoryInterface: CategoryInterface;
 
-    private transformInfoInterface: TransformInfoInterface;
+    transformInfoInterface: TransformInfoInterface;
 
     public constructor(hashMap: HashMap<any, any>, pageContext: PageContext){
 
         super();
 
         try {
-            this.request= pageContext!.getRequest() as HttpServletRequest;
+            this.request= pageContext!.getRequest() as unknown as HttpServletRequest;
 
             this.pageContext= pageContext;
 
@@ -246,7 +246,7 @@ export class CategoryRequestHelper extends ModifyTable {
 
                 let categoryNode: Node = DomSearchHelper.getNode(categoryData!.NAME, parentCategoryNode!.getChildNodes())!;;
 
-                this.categoryInterface= new StoreCategoryFactory(this.transformInfoInterface).getRootInstanceFromNode(categoryNode) as CategoryInterface;
+                this.categoryInterface= new StoreCategoryFactory(this.transformInfoInterface).getRootInstanceFromNode(categoryNode) as unknown as CategoryInterface;
 
                 this.categoryInterface= this.categoryLoaderInterface!.get(this.categoryInterface);
 
@@ -273,7 +273,7 @@ export class CategoryRequestHelper extends ModifyTable {
 
                     }
 
-                    this.childCategoryInterface= new StoreCategoryFactory(this.transformInfoInterface).getInstance(childCategoryNode) as CategoryInterface;
+                    this.childCategoryInterface= new StoreCategoryFactory(this.transformInfoInterface).getInstance(childCategoryNode) as unknown as CategoryInterface;
 
 
                     if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.TAGHELPER)) {
@@ -303,7 +303,7 @@ export class CategoryRequestHelper extends ModifyTable {
 
 
                 if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.TAGHELPERERROR)) {
-                    this.logUtil!.put(commonStrings!.EXCEPTION, this, "getXmlData()", e);
+                    this.logUtil!.put(this.commonStrings!.EXCEPTION, this, "getXmlData()", e);
 
 
                 }
@@ -335,7 +335,7 @@ export class CategoryRequestHelper extends ModifyTable {
 
                 let storeFrontInterface: StoreFrontInterface = StoreFrontFactory.getInstance(storeName)!;;
 
-                this.transformInfoInterface= new TransformInfoBasic(storeFrontInterface, this.hashMap, this.pageContext) as TransformInfoInterface;
+                this.transformInfoInterface= new TransformInfoBasic(storeFrontInterface, this.hashMap, this.pageContext) as unknown as TransformInfoInterface;
 
 
                 if(this.transformInfoInterface == 

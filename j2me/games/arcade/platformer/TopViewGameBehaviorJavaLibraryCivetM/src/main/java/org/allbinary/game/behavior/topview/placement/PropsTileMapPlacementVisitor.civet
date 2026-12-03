@@ -63,14 +63,14 @@ export class PropsTileMapPlacementVisitor extends TileMapPlacementVisitor {
 
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
 
-    private readonly randomFactory: MyRandomFactory = MyRandomFactory.getInstance()!;
+    readonly randomFactory: MyRandomFactory = MyRandomFactory.getInstance()!;
 
     public visit(lastMap: TiledMap, mapData: number[][]){
 
         let layerIndex: number = 0;;
 
 
-        let tileLayer: TileLayer = (lastMap!.getLayer(layerIndex) as TileLayer);;
+        let tileLayer: TileLayer = (lastMap!.getLayer(layerIndex) as unknown as TileLayer);;
 
 
         let mapArray: number[][] = tileLayer!.getMapArray()!;;

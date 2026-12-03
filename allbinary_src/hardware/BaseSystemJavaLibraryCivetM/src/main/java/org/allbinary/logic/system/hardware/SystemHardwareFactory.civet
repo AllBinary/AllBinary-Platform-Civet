@@ -71,7 +71,7 @@ export class SystemHardwareFactory
     extends Object {
 
 
-    private static readonly instance: SystemHardwareFactory = new SystemHardwareFactory();
+    static readonly instance: SystemHardwareFactory = new SystemHardwareFactory();
     static getInstance(...args: any[]): any {
 
 
@@ -124,9 +124,9 @@ export class SystemHardwareFactory
 
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
 
-    private readonly commonStrings: CommonStrings = CommonStrings.getInstance()!;
+    readonly commonStrings: CommonStrings = CommonStrings.getInstance()!;
 
-    private hardwareInterface: HardwareInterface = NoHardware.getInstance()!;
+    hardwareInterface: HardwareInterface = NoHardware.getInstance()!;
 
     private constructor(){
 

@@ -85,9 +85,9 @@ export class StoreFrontInventoryStatistics
     implements StoreFrontInventoryStatisticsInterface {
 
 
-    private totalNumberOfItems: number= 0;
+    totalNumberOfItems: number= 0;
 
-    private totalInventorySaleValueMoney: Money;
+    totalInventorySaleValueMoney: Money;
 
     public constructor(storeFrontInterface: StoreFrontInterface){
 
@@ -110,7 +110,7 @@ export class StoreFrontInventoryStatistics
         for (
             let index: number = 0;index < size; index++) {
 
-            let itemInterface: ItemInterface = itemVector!.get(index) as ItemInterface;;
+            let itemInterface: ItemInterface = itemVector!.get(index) as unknown as ItemInterface;;
 
 
             let numberInStock: number = Integer.valueOf(itemInterface!.getNumber())!.intValue()!;;

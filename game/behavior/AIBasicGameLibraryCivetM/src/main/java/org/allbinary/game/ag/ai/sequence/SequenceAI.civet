@@ -72,9 +72,9 @@ type StringUtil<T = any, U = any> = import('../../../../logic/string/StringUtil.
 export class SequenceAI extends ArrayAI {
 
 
-    private static readonly SEQUENCE_AI: string = "Sequence AI";
+    static readonly SEQUENCE_AI: string = "Sequence AI";
 
-    private index: number= 0;
+    index: number= 0;
 
     public constructor(artificialIntelligenceInterfaceArray: ArtificialIntelligenceInterface[], ownerLayerInterface: AllBinaryLayer, gameInput: GameInput){
         super(artificialIntelligenceInterfaceArray, ownerLayerInterface, gameInput);
@@ -102,7 +102,7 @@ export class SequenceAI extends ArrayAI {
 
         if(artificialIntelligenceInterface!.getId() == ArtificialIntelligence.AI_ID) {
 
-            let artificialIntelligenceTransitionInterface: ArtificialIntelligenceTransitionInterface = artificialIntelligenceInterface as unknown as ArtificialIntelligenceTransitionInterface;;
+            let artificialIntelligenceTransitionInterface: ArtificialIntelligenceTransitionInterface = artificialIntelligenceInterface as unknown as unknown as ArtificialIntelligenceTransitionInterface;;
 
             artificialIntelligenceTransitionInterface!.transition();
 

@@ -58,7 +58,7 @@ export class BasicColorCacheFactory
     extends Object {
 
 
-    private static readonly instance: BasicColorCacheFactory = new BasicColorCacheFactory();
+    static readonly instance: BasicColorCacheFactory = new BasicColorCacheFactory();
 
     public static getInstance(): BasicColorCacheFactory{
 
@@ -70,7 +70,7 @@ export class BasicColorCacheFactory
     }
 
 
-    private readonly hashtable: ABHashtable<any, any> = StdUtil.getInstance()!.createHashtable()!;
+    readonly hashtable: ABHashtable<any, any> = StdUtil.getInstance()!.createHashtable()!;
 
     private constructor(){
 
@@ -87,7 +87,7 @@ export class BasicColorCacheFactory
 
     public getAndOrCreate(integer: Integer): BasicColor{
 
-        let basicColor: BasicColor = this.hashtable.get(integer) as BasicColor;;
+        let basicColor: BasicColor = this.hashtable.get(integer) as unknown as BasicColor;;
 
 
         if(basicColor == 

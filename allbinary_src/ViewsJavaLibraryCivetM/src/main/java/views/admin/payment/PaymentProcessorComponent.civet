@@ -91,11 +91,11 @@ export class PaymentProcessorComponent extends HttpStoreComponentView {
         paymentProcessorInterface!.process();
 
 
-        let httpTransformInfoInterface: TransformInfoHttpInterface = this.getTransformInfoInterface() as TransformInfoHttpInterface;;
+        let httpTransformInfoInterface: TransformInfoHttpInterface = this.getTransformInfoInterface() as unknown as TransformInfoHttpInterface;;
 
         httpTransformInfoInterface!.getWeblisketSession()!.removeBasket();
 
-        this.addDomNodeInterface(paymentProcessorInterface as DomNodeInterface);
+        this.addDomNodeInterface(paymentProcessorInterface as unknown as DomNodeInterface);
 
     }
 

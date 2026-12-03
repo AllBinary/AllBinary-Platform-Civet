@@ -86,33 +86,33 @@ export class UserEmailEventsConfiguration
     implements UserEmailEventsConfigurationInterface {
 
 
-    readonly logUtil: LogUtil = LogUtil.getInstance()!;
+    logUtil: LogUtil = LogUtil.getInstance()!;
 
-    readonly commonStrings: CommonStrings = CommonStrings.getInstance()!;
+    commonStrings: CommonStrings = CommonStrings.getInstance()!;
 
-    private emailEventHashMap: HashMap<any, any>;
+    emailEventHashMap: HashMap<any, any>;
 
     public constructor(...args: any[]) {
         super();if(args.length === 0) {
 
-            this.constructor$0();
+            this.constructor$UserEmailEventsConfiguration$0();
 
         }
         else if(args.length === 1) {
 
-            this.constructor$1(args[0]);
+            this.constructor$UserEmailEventsConfiguration$1(args[0]);
 
         }
 
     }
 
-    private constructor$0(): void {
+    private constructor$UserEmailEventsConfiguration$0(): void {
         this.init();
 
 
     }
 
-    private constructor$1(hashMap: HashMap<any, any>): void {
+    private constructor$UserEmailEventsConfiguration$1(hashMap: HashMap<any, any>): void {
         this.init();
 
 
@@ -158,7 +158,7 @@ export class UserEmailEventsConfiguration
 
     public getEventListener(abeClientInformation: AbeClientInformationInterface, userEmailEventNameData: UserEmailEventNameData, userInterface: UserInterface): UserEmailEventListenerInterface{
 
-        let userEmailEventConfigurationInterface: UserEmailEventConfigurationInterface = this.emailEventHashMap!.get(userEmailEventNameData!.toString()) as UserEmailEventConfigurationInterface;;
+        let userEmailEventConfigurationInterface: UserEmailEventConfigurationInterface = this.emailEventHashMap!.get(userEmailEventNameData!.toString()) as unknown as UserEmailEventConfigurationInterface;;
 
 
 

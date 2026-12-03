@@ -118,15 +118,15 @@ export class MiniMapLayer extends AllBinaryLayer implements GeographicMapCellPos
 
     readonly allBinaryTiledLayer: AllBinaryTiledLayer;
 
-    private readonly geographicMapCellPositionFactory: BasicGeographicMapCellPositionFactory;
+    readonly geographicMapCellPositionFactory: BasicGeographicMapCellPositionFactory;
 
-    private readonly list: BasicArrayList;
+    readonly list: BasicArrayList;
 
-    private readonly basicColorList: BasicArrayList;
+    readonly basicColorList: BasicArrayList;
 
-    private readonly positionList: BasicArrayList;
+    readonly positionList: BasicArrayList;
 
-    private animationInterface: CircleFilledAnimation;
+    animationInterface: CircleFilledAnimation;
 
     public constructor(geographicMapInterface: BasicGeographicMap, viewPosition: ViewPositionBase){
         super(StringUtil.getInstance()!.EMPTY_STRING, new Rectangle(PointFactory.getInstance()!.createXY(0, viewPosition!.getY()), geographicMapInterface!.getAllBinaryTiledLayer()!.getWidth(), geographicMapInterface!.getAllBinaryTiledLayer()!.getHeight()), viewPosition);
@@ -172,7 +172,7 @@ export class MiniMapLayer extends AllBinaryLayer implements GeographicMapCellPos
 
     public onRemoveGeographicMapCellPositionEvent(geographicMapCellPositionEvent: GeographicMapCellPositionEvent){
 
-        let colorCompositeInterface: ColorCompositeInterface = geographicMapCellPositionEvent!.getSource() as ColorCompositeInterface;;
+        let colorCompositeInterface: ColorCompositeInterface = geographicMapCellPositionEvent!.getSource() as unknown as ColorCompositeInterface;;
 
 
         let index: number = this.list.indexOf(colorCompositeInterface)!;;
@@ -196,7 +196,7 @@ export class MiniMapLayer extends AllBinaryLayer implements GeographicMapCellPos
 
     public onGeographicMapCellPositionEvent(geographicMapCellPositionEvent: GeographicMapCellPositionEvent){
 
-        let colorCompositeInterface: ColorCompositeInterface = geographicMapCellPositionEvent!.getSource() as ColorCompositeInterface;;
+        let colorCompositeInterface: ColorCompositeInterface = geographicMapCellPositionEvent!.getSource() as unknown as ColorCompositeInterface;;
 
 
         let layerIndex: number =  -1;;
@@ -213,7 +213,7 @@ export class MiniMapLayer extends AllBinaryLayer implements GeographicMapCellPos
 
         for (
             let index: number = 0;index < size; index++) {
-            nextColorCompositeInterface= this.list.get(index) as ColorCompositeInterface;
+            nextColorCompositeInterface= this.list.get(index) as unknown as ColorCompositeInterface;
 
 
             if(nextColorCompositeInterface == colorCompositeInterface) {
@@ -280,9 +280,9 @@ export class MiniMapLayer extends AllBinaryLayer implements GeographicMapCellPos
 
         for (
             let index: number = length;--index >= 0; ) {
-            point= localPositionList!.get(index) as GPoint;
+            point= localPositionList!.get(index) as unknown as GPoint;
 
-            basicColor= localBasicColorList!.get(index) as BasicColor;
+            basicColor= localBasicColorList!.get(index) as unknown as BasicColor;
 
             graphics.setColor(basicColor!.intValue());
 

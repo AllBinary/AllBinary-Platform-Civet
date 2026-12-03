@@ -83,15 +83,15 @@ export class StoreFrontOrdersHistoryStatistics
     implements StoreFrontOrdersHistoryStatisticsInterface {
 
 
-    private numberOfOrdersLong: Long;
+    numberOfOrdersLong: Long;
 
-    private subTotalMoney: Money;
+    subTotalMoney: Money;
 
-    private shippingCostMoney: Money;
+    shippingCostMoney: Money;
 
-    private taxesMoney: Money;
+    taxesMoney: Money;
 
-    private totalMoney: Money;
+    totalMoney: Money;
 
     public constructor(storeFrontInterface: StoreFrontInterface){
 
@@ -125,7 +125,7 @@ export class StoreFrontOrdersHistoryStatistics
 
         for (
             let index: number = 0;index < size; index++) {
-            orderHistoryInterface= orderHistoryInterfaceVector!.get(index) as OrderHistoryInterface;
+            orderHistoryInterface= orderHistoryInterfaceVector!.get(index) as unknown as OrderHistoryInterface;
 
             numberOfOrders= numberOfOrders + 1;
 

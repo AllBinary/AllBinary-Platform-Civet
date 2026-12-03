@@ -59,7 +59,7 @@ export class FileItemUtil
     extends Object {
 
 
-    private static readonly instance: FileItemUtil = new FileItemUtil();
+    static readonly instance: FileItemUtil = new FileItemUtil();
 
     public static getInstance(): FileItemUtil{
 
@@ -151,7 +151,7 @@ export class FileItemUtil
 
             }
 
-            outputStream= streamUtil!.get(inputStream, outputStream, new Array(16384).fill(0)) as ByteArrayOutputStream;
+            outputStream= streamUtil!.get(inputStream, outputStream, new Array(16384).fill(0)) as unknown as ByteArrayOutputStream;
 
 
 

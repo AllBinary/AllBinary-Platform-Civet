@@ -67,9 +67,9 @@ import { CompoundAnimationInterface } from './CompoundAnimationInterface.js';
 export class CompoundIndexedAnimation extends IndexedAnimation implements CompoundAnimationInterface {
 
 
-    private circularIndexUtil: CircularIndexUtil;
+    circularIndexUtil: CircularIndexUtil;
 
-    private animationInterfaceArray: Animation[];
+    animationInterfaceArray: Animation[];
 
     public constructor(animationInterfaceArray: Animation[], animationBehavior: AnimationBehavior){
         super(animationBehavior);
@@ -86,7 +86,7 @@ export class CompoundIndexedAnimation extends IndexedAnimation implements Compou
 
     public setFrame(index: number){
 
-        let indexedAnimation: IndexedAnimation = this.animationInterfaceArray[this.circularIndexUtil!.getIndex()]! as IndexedAnimation;;
+        let indexedAnimation: IndexedAnimation = this.animationInterfaceArray[this.circularIndexUtil!.getIndex()]! as unknown as IndexedAnimation;;
 
         indexedAnimation!.setFrame(index);
 
@@ -95,7 +95,7 @@ export class CompoundIndexedAnimation extends IndexedAnimation implements Compou
 
     public getFrame(): number{
 
-        let indexedAnimation: IndexedAnimation = this.animationInterfaceArray[this.circularIndexUtil!.getIndex()]! as IndexedAnimation;;
+        let indexedAnimation: IndexedAnimation = this.animationInterfaceArray[this.circularIndexUtil!.getIndex()]! as unknown as IndexedAnimation;;
 
 
 
@@ -108,7 +108,7 @@ export class CompoundIndexedAnimation extends IndexedAnimation implements Compou
 
     public getSize(): number{
 
-        let indexedAnimation: IndexedAnimation = this.animationInterfaceArray[this.circularIndexUtil!.getIndex()]! as IndexedAnimation;;
+        let indexedAnimation: IndexedAnimation = this.animationInterfaceArray[this.circularIndexUtil!.getIndex()]! as unknown as IndexedAnimation;;
 
 
 
@@ -121,7 +121,7 @@ export class CompoundIndexedAnimation extends IndexedAnimation implements Compou
 
     public previousFrame(){
 
-        let indexedAnimation: IndexedAnimation = this.animationInterfaceArray[this.circularIndexUtil!.getIndex()]! as IndexedAnimation;;
+        let indexedAnimation: IndexedAnimation = this.animationInterfaceArray[this.circularIndexUtil!.getIndex()]! as unknown as IndexedAnimation;;
 
         indexedAnimation!.previousFrame();
 
@@ -167,7 +167,7 @@ export class CompoundIndexedAnimation extends IndexedAnimation implements Compou
 
 
         //if statement needs to be on the same line and ternary does not work the same way.
-        return this.animationInterfaceArray[this.circularIndexUtil!.getIndex()]! as IndexedAnimation;
+        return this.animationInterfaceArray[this.circularIndexUtil!.getIndex()]! as unknown as IndexedAnimation;
 
     }
 

@@ -78,9 +78,9 @@ export class BasicWeblisketSession
     extends Object {
 
 
-    private session: HttpSession;
+    session: HttpSession;
 
-    private pageContext: PageContext;
+    pageContext: PageContext;
 
     public constructor(pageContext: PageContext){
 
@@ -88,7 +88,7 @@ export class BasicWeblisketSession
         this.pageContext= pageContext;
 
 
-        let request: HttpServletRequest = pageContext!.getRequest() as HttpServletRequest;;
+        let request: HttpServletRequest = pageContext!.getRequest() as unknown as HttpServletRequest;;
 
         this.session= request.getSession(true);
 
@@ -106,7 +106,7 @@ export class BasicWeblisketSession
 
 
         //if statement needs to be on the same line and ternary does not work the same way.
-        return this.session.getAttribute(BasicUserRoleData.NAME.toString()) as BasicUserRole;
+        return this.session.getAttribute(BasicUserRoleData.NAME.toString()) as unknown as BasicUserRole;
 
     }
 
@@ -216,7 +216,7 @@ export class BasicWeblisketSession
 
 
         //if statement needs to be on the same line and ternary does not work the same way.
-        return this.session.getAttribute(WeblisketSessionData.ATTEMPTS) as Integer;
+        return this.session.getAttribute(WeblisketSessionData.ATTEMPTS) as unknown as Integer;
 
     }
 

@@ -105,7 +105,7 @@ export class InventoryEntity extends AbSqlBean implements InventoryEntityInterfa
 
     readonly basicItemData: BasicItemData = BasicItemData.getInstance()!;
 
-    private readonly tableName: string = "basicinventory";
+    readonly tableName: string = "basicinventory";
 
     public constructor(){
         super(new InventoryDbInitInfo());
@@ -125,7 +125,7 @@ export class InventoryEntity extends AbSqlBean implements InventoryEntityInterfa
 
 
             if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLLOGGING)) {
-                this.logUtil!.putF(this.commonStrings!.SUCCESS, this, INSERT);
+                this.logUtil!.putF(this.commonStrings!.SUCCESS, this, this.INSERT);
 
 
             }
@@ -137,7 +137,7 @@ export class InventoryEntity extends AbSqlBean implements InventoryEntityInterfa
 
 
                 if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLLOGGING)) {
-                    this.logUtil!.put(this.commonStrings!.FAILURE, this, INSERT, e);
+                    this.logUtil!.put(this.commonStrings!.FAILURE, this, this.INSERT, e);
 
 
                 }
@@ -209,7 +209,7 @@ export class InventoryEntity extends AbSqlBean implements InventoryEntityInterfa
         for (
             let i: number = 0;i < size; i++) {
 
-            let itemHashMap: HashMap<any, any> = itemHashMapVector!.get(i) as HashMap<any, any>;;
+            let itemHashMap: HashMap<any, any> = itemHashMapVector!.get(i) as unknown as HashMap<any, any>;;
 
 
             if(itemHashMap != 

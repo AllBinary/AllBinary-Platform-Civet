@@ -61,9 +61,9 @@ export class AuthenticationHelperFactory
     implements TagHelperFactoryInterface {
 
 
-    private static readonly CLASSNAME: string = "admin.taghelpers.AuthenticationHelper";
+    static readonly CLASSNAME: string = "admin.taghelpers.AuthenticationHelper";
 
-    private static readonly FACTORYNAME: string = "AuthenticationHelperFactory";
+    static readonly FACTORYNAME: string = "AuthenticationHelperFactory";
 
     public constructor(){
 
@@ -86,7 +86,7 @@ export class AuthenticationHelperFactory
 
 
         //if statement needs to be on the same line and ternary does not work the same way.
-        return HelperFactory.getInstance(FACTORYNAME, CLASSNAME, hashMap, pageContext);;
+        return HelperFactory.getInstance(AuthenticationHelperFactory.FACTORYNAME, AuthenticationHelperFactory.CLASSNAME, hashMap, pageContext);;
 
     }
 
@@ -98,7 +98,7 @@ export class AuthenticationHelperFactory
 
 
         //if statement needs to be on the same line and ternary does not work the same way.
-        return HelperFactory.getInstance(FACTORYNAME, CLASSNAME, hashMap, httpServletRequest);;
+        return HelperFactory.getInstance(AuthenticationHelperFactory.FACTORYNAME, AuthenticationHelperFactory.CLASSNAME, hashMap, httpServletRequest);;
 
     }
 

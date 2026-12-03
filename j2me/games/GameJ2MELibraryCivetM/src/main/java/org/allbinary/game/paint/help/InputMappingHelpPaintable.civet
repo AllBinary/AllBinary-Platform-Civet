@@ -110,11 +110,11 @@ import { UpdateMyFontProperties } from './UpdateMyFontProperties.js';
 export class InputMappingHelpPaintable extends HelpPaintable {
 
 
-    private static readonly AND: string = " and ";
+    static readonly AND: string = " and ";
 
-    private static readonly SEP: string = ", ";
+    static readonly SEP: string = ", ";
 
-    private static readonly MORE_THAN_TWO_IN_LIST_AND: string = ", and ";
+    static readonly MORE_THAN_TWO_IN_LIST_AND: string = ", and ";
 
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
 
@@ -124,25 +124,25 @@ export class InputMappingHelpPaintable extends HelpPaintable {
 
     readonly stringUtil: StringUtil = StringUtil.getInstance()!;
 
-    private readonly basicColorFactory: BasicColorFactory = BasicColorFactory.getInstance()!;
+    readonly basicColorFactory: BasicColorFactory = BasicColorFactory.getInstance()!;
 
-    private readonly NONE: GameKey = GameKeyFactory.getInstance()!.NONE;
+    readonly NONE: GameKey = GameKeyFactory.getInstance()!.NONE;
 
-    private readonly EMPTY_STRING: string = StringUtil.getInstance()!.EMPTY_STRING;
+    readonly EMPTY_STRING: string = StringUtil.getInstance()!.EMPTY_STRING;
 
-    private gameInputMappingArray: GameInputMapping[];
+    gameInputMappingArray: GameInputMapping[];
 
-    private keyMappingArray: BasicArrayList[] = [];
+    keyMappingArray: BasicArrayList[] = [];
 
-    private actionBasicColor: BasicColor[] = BasicColorUtil.getInstance()!.ZERO_ARRAY;
+    actionBasicColor: BasicColor[] = BasicColorUtil.getInstance()!.ZERO_ARRAY;
 
-    private inputBasicColorArray: BasicColor[][] = new Array(0).fill(null).map(() => new Array(0).fill(null));
+    inputBasicColorArray: BasicColor[][] = new Array(0).fill(null).map(() => new Array(0).fill(null));
 
-    private selectedBasicColor: BasicColor;
+    selectedBasicColor: BasicColor;
 
-    private updateMyFontProperties: UpdateMyFontProperties = new UpdateMyFontProperties();
+    updateMyFontProperties: UpdateMyFontProperties = new UpdateMyFontProperties();
 
-    protected constructor(gameInputMappingArray: GameInputMapping[], backgroundBasicColor: BasicColor, basicColor: BasicColor){
+    public constructor(gameInputMappingArray: GameInputMapping[], backgroundBasicColor: BasicColor, basicColor: BasicColor){
         super("Input Mapping", backgroundBasicColor, basicColor);
 
 
@@ -249,7 +249,7 @@ export class InputMappingHelpPaintable extends HelpPaintable {
 
             for (
                 let index2: number = 0;index2 < size2; index2++) {
-                input= list.objectArray[index2]! as Input;
+                input= list.objectArray[index2]! as unknown as Input;
 
                 updateMyFontProperties!.inputDeltaXArray[index]![index2]= font.stringWidth(input.getName());
 
@@ -428,7 +428,7 @@ export class InputMappingHelpPaintable extends HelpPaintable {
 
         for (
             let index: number = 0;index < size; index++) {
-            key= keyList!.objectArray[index]! as Input;
+            key= keyList!.objectArray[index]! as unknown as Input;
 
             stringBuffer!.append(key.getName());
 
@@ -542,7 +542,7 @@ export class InputMappingHelpPaintable extends HelpPaintable {
 
             for (
                 let index2: number = 0;index2 < size2; index2++) {
-                input= list.objectArray[index2]! as Input;
+                input= list.objectArray[index2]! as unknown as Input;
 
                 graphics.setColor(this.inputBasicColorArray[index]![index2]!.intValue());
 

@@ -74,7 +74,7 @@ import { ImageAnimation } from './ImageAnimation.js';
 export class AllBinaryScreenRelationalImageAnimationInterfaceFactory extends BaseImageAnimationFactory {
 
 
-    private lastImage: Image = NullImage.NULL_IMAGE;
+    lastImage: Image = NullImage.NULL_IMAGE;
 
     public constructor(image: Image, animationBehaviorFactory: AnimationBehaviorFactory){
         super(image, PrimitiveIntUtil.getArrayInstance(), 0, 0, 0, 0, animationBehaviorFactory);
@@ -85,7 +85,7 @@ export class AllBinaryScreenRelationalImageAnimationInterfaceFactory extends Bas
 
         if(this.lastImage != NullImage.NULL_IMAGE) {
 
-            let androidImageInterface: AndroidImageInterface = this.lastImage as AndroidImageInterface;;
+            let androidImageInterface: AndroidImageInterface = this.lastImage as unknown as AndroidImageInterface;;
 
             androidImageInterface!.getBitmap()!.recycle();
 

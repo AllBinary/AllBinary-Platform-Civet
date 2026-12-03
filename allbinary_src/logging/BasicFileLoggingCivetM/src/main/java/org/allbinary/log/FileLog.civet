@@ -84,39 +84,39 @@ export class FileLog
     extends Object {
 
 
-    private static readonly stringUtil: StringUtil = StringUtil.getInstance()!;
+    static readonly stringUtil: StringUtil = StringUtil.getInstance()!;
 
-    private static readonly logLength: number = 33000000;
+    static readonly logLength: number = 33000000;
 
-    private static readonly logPath: string = "g:\\log\\";
+    static readonly logPath: string = "g:\\log\\";
 
-    private static readonly extension: string = "dat";
+    static readonly extension: string = "dat";
 
-    private static readonly fileName: string = .toCharArray();
+    static readonly fileName: string = .toCharArray();
 
-    private static readonly backupFileName: string = FileLog.fileName!.concat(".bak")!;
+    static readonly backupFileName: string = FileLog.fileName!.concat(".bak")!;
 
-    private static readonly ORG_ALLBINARY: string = "org.allbinary: ";
+    static readonly ORG_ALLBINARY: string = "org.allbinary: ";
 
-    private static firstTime: boolean = true;
+    static firstTime: boolean = true;
 
-    private static logFile: File = new File(FileLog.logPath, FileLog.fileName);
+    static logFile: File = new File(FileLog.logPath, FileLog.fileName);
 
-    private static logFileBak: File;
+    static logFileBak: File;
 
-    private static fileOut: BufferedWriter;
+    static fileOut: BufferedWriter;
 
-    private static backupIndex: number= 0;
+    static backupIndex: number= 0;
     //@Synchronized //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
 
     public static createLogFile(): boolean{
 
         try {
-            FileLog.logFile= new File(logPath, fileName);
+            FileLog.logFile= new File(FileLog.logPath, FileLog.fileName);
 
 
             if(!FileLog.firstTime) {
-                FileLog.fileOut= new BufferedWriter(new FileWriter(logFile));
+                FileLog.fileOut= new BufferedWriter(new FileWriter(FileLog.logFile));
 
 
             }
@@ -125,7 +125,7 @@ export class FileLog
                 FileLog.firstTime= false;
 
 
-                let raFile: RandomAccessFile = new RandomAccessFile(logFile, "rw");;
+                let raFile: RandomAccessFile = new RandomAccessFile(FileLog.logFile, "rw");;
 
                 raFile!.seek(raFile!.length());
 
@@ -169,7 +169,7 @@ export class FileLog
         try { 
             let stringMaker: StringMaker = new StringMaker();;
 
-            FileLog.logFileBak= new File(logPath, stringMaker!.append(backupFileName)!.append(CommonSeps.getInstance()!.PERIOD)!.appendint(backupIndex)!.toString());
+            FileLog.logFileBak= new File(FileLog.logPath, stringMaker!.append(FileLog.backupFileName)!.append(CommonSeps.getInstance()!.PERIOD)!.appendint(FileLog.backupIndex)!.toString());
 
 
             while(FileLog.logFileBak!.isFile()) {
@@ -177,7 +177,7 @@ export class FileLog
 
                 stringMaker!.delete(0, stringMaker!.length());
 
-                FileLog.logFileBak= new File(logPath, stringMaker!.append(backupFileName)!.append(CommonSeps.getInstance()!.PERIOD)!.appendint(backupIndex)!.toString());
+                FileLog.logFileBak= new File(FileLog.logPath, stringMaker!.append(FileLog.backupFileName)!.append(CommonSeps.getInstance()!.PERIOD)!.appendint(FileLog.backupIndex)!.toString());
 
             }
 
@@ -185,10 +185,10 @@ export class FileLog
             let line: string = .toCharArray();;
 
 
-            let tmpOut: BufferedWriter = new BufferedWriter(new FileWriter(logFileBak));;
+            let tmpOut: BufferedWriter = new BufferedWriter(new FileWriter(FileLog.logFileBak));;
 
 
-            let tmpIn: BufferedReader = new BufferedReader(new FileReader(logFile));;
+            let tmpIn: BufferedReader = new BufferedReader(new FileReader(FileLog.logFile));;
 
 
             while(tmpIn!.ready()) {
@@ -266,7 +266,7 @@ export class FileLog
                 FileLog.createLogFileBackup();
 
 
-                if(createLogFile() == false) {
+                if(FileLog.createLogFile() == false) {
 
 
 
@@ -285,7 +285,7 @@ export class FileLog
 
             if(length > FileLog.logLength) {
 
-                if(!(createLogFileBackup()) || createLogFile() == false) {
+                if(!(FileLog.createLogFileBackup()) || FileLog.createLogFile() == false) {
 
 
 
@@ -369,7 +369,7 @@ export class FileLog
                 FileLog.createLogFileBackup();
 
 
-                if(createLogFile() == false) {
+                if(FileLog.createLogFile() == false) {
 
 
 
@@ -388,7 +388,7 @@ export class FileLog
 
             if(length > FileLog.logLength) {
 
-                if(!(createLogFileBackup()) || createLogFile() == false) {
+                if(!(FileLog.createLogFileBackup()) || FileLog.createLogFile() == false) {
 
 
 

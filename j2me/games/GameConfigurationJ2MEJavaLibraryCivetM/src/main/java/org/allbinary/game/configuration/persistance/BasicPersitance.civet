@@ -91,15 +91,15 @@ export class BasicPersitance
 
     readonly persistanceStrings: PersistanceStrings = PersistanceStrings.getInstance()!;
 
-    private readonly platformRecordIdUtil: PlatformRecordIdUtil = PlatformRecordIdUtil.getInstance()!;
+    readonly platformRecordIdUtil: PlatformRecordIdUtil = PlatformRecordIdUtil.getInstance()!;
 
-    private readonly recordId: string;
+    readonly recordId: string;
 
     readonly valueList: BasicArrayList = new BasicArrayListD();
 
     readonly idList: BasicArrayList = new BasicArrayListD();
 
-    protected constructor(recordId: string){
+    public constructor(recordId: string){
 
         super();
         this.recordId= recordId;
@@ -128,7 +128,7 @@ export class BasicPersitance
         for (
             let index: number = 0;index < size; index++) {
 
-            let integer: Integer = this.idList!.objectArray[index]! as Integer;;
+            let integer: Integer = this.idList!.objectArray[index]! as unknown as Integer;;
 
             this.delete(abeClientInformation, integer.intValue());
 

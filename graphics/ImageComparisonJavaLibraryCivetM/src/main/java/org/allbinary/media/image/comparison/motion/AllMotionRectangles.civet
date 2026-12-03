@@ -66,10 +66,10 @@ import { Rectangle } from './Rectangle.js';
 export class AllMotionRectangles extends MotionRectangles {
 
 
-    private static readonly NAME: string = "allMotionRectangles_";
+    static readonly NAME: string = "allMotionRectangles_";
 
     public constructor(imageComparisonResult: ImageComparisonResult){
-        super(NAME, imageComparisonResult);
+        super(AllMotionRectangles.NAME, imageComparisonResult);
 
 
         //For kotlin this is before the body of the constructor.
@@ -95,7 +95,7 @@ export class AllMotionRectangles extends MotionRectangles {
         for (
             let index: number = 0;index < size; index++) {
 
-            let pixelDelta: PixelDelta = vector.get(index) as PixelDelta;;
+            let pixelDelta: PixelDelta = vector.get(index) as unknown as PixelDelta;;
 
             this.addPixelDeltaToAMotionRectangle(pixelDelta);
 
@@ -120,10 +120,10 @@ export class AllMotionRectangles extends MotionRectangles {
         for (
             let index: number = 0;index < size; index++) {
 
-            let motionRectangle: MotionRectangle = vector.get(index) as MotionRectangle;;
+            let motionRectangle: MotionRectangle = vector.get(index) as unknown as MotionRectangle;;
 
 
-            if(shouldPixelDeltaPartOfMotionRectangle(motionRectangle, pixelDelta)) {
+            if(this.shouldPixelDeltaPartOfMotionRectangle(motionRectangle, pixelDelta)) {
 
                 let newWidth: number = pixelDelta!.getPoint()!.getX() - motionRectangle!.getRectangle()!.x;;
 
@@ -170,7 +170,7 @@ export class AllMotionRectangles extends MotionRectangles {
 
     addPixelDeltaToAMotionRectangle(pixelDelta: PixelDelta){
 
-        if(!addPixelDeltaToExistingMotionRectangle(pixelDelta)) {
+        if(!this.addPixelDeltaToExistingMotionRectangle(pixelDelta)) {
 
             let newRectangle: Rectangle = new Rectangle(pixelDelta!.getPoint()!.getX(), pixelDelta!.getPoint()!.getY(), 1, 1);;
 

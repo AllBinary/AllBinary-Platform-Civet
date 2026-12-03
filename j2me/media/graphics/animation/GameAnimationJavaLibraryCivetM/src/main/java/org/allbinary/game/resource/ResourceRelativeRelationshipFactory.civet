@@ -72,11 +72,11 @@ export class ResourceRelativeRelationshipFactory
     implements ResourceRelativeRelationshipFactoryInterface {
 
 
-    private readonly basicArrayListUtil: BasicArrayListUtil = BasicArrayListUtil.getInstance()!;
+    readonly basicArrayListUtil: BasicArrayListUtil = BasicArrayListUtil.getInstance()!;
 
-    private readonly hashtable: ABHashtable<any, any> = StdUtil.getInstance()!.createHashtable()!;
+    readonly hashtable: ABHashtable<any, any> = StdUtil.getInstance()!.createHashtable()!;
 
-    private initialized: boolean= false;
+    initialized: boolean= false;
 
     //@Throws(Exception.constructor)
 
@@ -109,7 +109,7 @@ export class ResourceRelativeRelationshipFactory
 
 
         //if statement needs to be on the same line and ternary does not work the same way.
-        return listCanBeNull as BasicArrayList;
+        return listCanBeNull as unknown as BasicArrayList;
 
     }
 

@@ -69,13 +69,13 @@ import { ThreadPool } from './ThreadPool.js';
 export class PooledThread extends Thread {
 
 
-    private readonly logUtil: LogUtil = LogUtil.getInstance()!;
+    readonly logUtil: LogUtil = LogUtil.getInstance()!;
 
-    private readonly commonStrings: CommonStrings = CommonStrings.getInstance()!;
+    readonly commonStrings: CommonStrings = CommonStrings.getInstance()!;
 
-    private readonly threadObjectUtil: ThreadObjectUtil = ThreadObjectUtil.getInstance()!;
+    readonly threadObjectUtil: ThreadObjectUtil = ThreadObjectUtil.getInstance()!;
 
-    private readonly threadPool: ThreadPool;
+    readonly threadPool: ThreadPool;
 
     public constructor(threadPool: ThreadPool){
         super(threadPool!.createName());
@@ -90,7 +90,7 @@ export class PooledThread extends Thread {
     }
 
 
-    private readonly INTERRUPT_EXCEPTION: string = "Exit InterruptedException";
+    readonly INTERRUPT_EXCEPTION: string = "Exit InterruptedException";
 
     public run(){
         this.threadPool!.threadStarted();

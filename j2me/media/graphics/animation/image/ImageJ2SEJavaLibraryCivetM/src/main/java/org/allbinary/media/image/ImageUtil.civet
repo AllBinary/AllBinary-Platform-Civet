@@ -92,7 +92,7 @@ export class ImageUtil
     extends Object {
 
 
-    private static readonly instance: ImageUtil = new ImageUtil();
+    static readonly instance: ImageUtil = new ImageUtil();
 
     public static getInstance(): ImageUtil{
 
@@ -104,13 +104,13 @@ export class ImageUtil
     }
 
 
-    private readonly commonStrings: CommonStrings = CommonStrings.getInstance()!;
+    readonly commonStrings: CommonStrings = CommonStrings.getInstance()!;
 
-    private readonly commonSeps: CommonSeps = CommonSeps.getInstance()!;
+    readonly commonSeps: CommonSeps = CommonSeps.getInstance()!;
 
-    private IIOIMAGE_POOL_NAME: string = "IIOIMAGE_POOL_NAME";
+    IIOIMAGE_POOL_NAME: string = "IIOIMAGE_POOL_NAME";
 
-    private readonly CREATE_BUFFERED_IMAGE: string = "createBufferedImage";
+    readonly CREATE_BUFFERED_IMAGE: string = "createBufferedImage";
 
     private constructor(){
 
@@ -446,18 +446,18 @@ export class ImageUtil
 
         if(image.isMutable()) {
 
-            let j2seImage: J2SEMutableImage = image as J2SEMutableImage;;
+            let j2seImage: J2SEMutableImage = image as unknown as J2SEMutableImage;;
 
-            bufferedImage= j2seImage!.getImage() as BufferedImage;
+            bufferedImage= j2seImage!.getImage() as unknown as BufferedImage;
 
 
         }
 
         else {
 
-            let j2seImage: J2SEImmutableImage = image as J2SEImmutableImage;;
+            let j2seImage: J2SEImmutableImage = image as unknown as J2SEImmutableImage;;
 
-            bufferedImage= j2seImage!.getImage() as BufferedImage;
+            bufferedImage= j2seImage!.getImage() as unknown as BufferedImage;
 
 
         }

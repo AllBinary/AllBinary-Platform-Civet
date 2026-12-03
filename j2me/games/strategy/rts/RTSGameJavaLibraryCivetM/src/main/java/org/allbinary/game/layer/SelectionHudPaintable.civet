@@ -89,33 +89,33 @@ export class SelectionHudPaintable extends InitUpdatePaintable implements Update
 
     readonly y: number = CommonButtons.getInstance()!.STANDARD_BUTTON_SIZE + 17;
 
-    private readonly primitiveLongUtil: PrimitiveLongUtil;
+    readonly primitiveLongUtil: PrimitiveLongUtil;
 
     readonly updateMyFontProcessor: MyFontProcessor = new UpdateMyFontProcessor(this);
 
     myFontProcessor: MyFontProcessor = this.updateMyFontProcessor;
 
-    private x: number= 0;
+    x: number= 0;
 
     textX: number= 0;
 
     imageX: number= 0;
 
-    private basicColor: BasicColor = BasicColorFactory.getInstance()!.BLACK;
+    basicColor: BasicColor = BasicColorFactory.getInstance()!.BLACK;
 
-    private color: number= 0;
+    color: number= 0;
 
-    private width: number= 0;
+    width: number= 0;
 
-    private height: number= 0;
+    height: number= 0;
 
-    private name: string = StringUtil.getInstance()!.EMPTY_STRING;
+    name: string = StringUtil.getInstance()!.EMPTY_STRING;
 
-    private animationInterface: Animation = NullAnimationFactory.getFactoryInstance()!.getInstance(0)!;
+    animationInterface: Animation = NullAnimationFactory.getFactoryInstance()!.getInstance(0)!;
 
-    private readonly backgroundColor: number = BasicColorFactory.getInstance()!.GREY.intValue()!;
+    readonly backgroundColor: number = BasicColorFactory.getInstance()!.GREY.intValue()!;
 
-    protected constructor(){
+    public constructor(){
 
         super();
         this.update();

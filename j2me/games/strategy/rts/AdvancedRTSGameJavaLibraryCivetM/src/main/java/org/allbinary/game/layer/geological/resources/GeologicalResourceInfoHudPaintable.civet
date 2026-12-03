@@ -62,11 +62,11 @@ import { GeologicalGeographicMapCellPosition } from './GeologicalGeographicMapCe
 export class GeologicalResourceInfoHudPaintable extends WaypointInfoHudPaintable {
 
 
-    private static readonly RESOURCES: string = "Resources: ";
+    static readonly RESOURCES: string = "Resources: ";
 
-    private readonly keyvalueDrawString: KeyValueDrawCharArray;
+    readonly keyvalueDrawString: KeyValueDrawCharArray;
 
-    private fontHeight: number = 0;
+    fontHeight: number = 0;
 
     public constructor(){
 
@@ -91,7 +91,7 @@ export class GeologicalResourceInfoHudPaintable extends WaypointInfoHudPaintable
         super.updateSelectionInfo();
 
 
-        let rtsLayer: RTSLayer = this.rtsLayerP as RTSLayer;;
+        let rtsLayer: RTSLayer = this.rtsLayerP as unknown as RTSLayer;;
 
 
         let list: BasicArrayList = rtsLayer!.geographicMapCellPositionAreaBase!.getOccupyingGeographicMapCellPositionList()!;;
@@ -106,7 +106,7 @@ export class GeologicalResourceInfoHudPaintable extends WaypointInfoHudPaintable
         for (
             let index: number = list.size()!;--index >= 0; ) {
 
-            let geographicMapCellPosition: GeologicalGeographicMapCellPosition = list.get(index) as GeologicalGeographicMapCellPosition;;
+            let geographicMapCellPosition: GeologicalGeographicMapCellPosition = list.get(index) as unknown as GeologicalGeographicMapCellPosition;;
 
             total += geographicMapCellPosition!.getGeologicalResource()!.getTotal();
 

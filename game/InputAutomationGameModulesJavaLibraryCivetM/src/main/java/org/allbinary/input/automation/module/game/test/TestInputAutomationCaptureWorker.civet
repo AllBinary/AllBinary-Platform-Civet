@@ -90,15 +90,15 @@ export class TestInputAutomationCaptureWorker extends AbstractInputAutomationWor
 
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
 
-    private genericProfileActions: GenericProfileActions;
+    genericProfileActions: GenericProfileActions;
 
-    private readonly MESSAGE: string = "GenericInputAutomationCaptureWorker";
+    readonly MESSAGE: string = "GenericInputAutomationCaptureWorker";
 
-    private readonly PROCESS_DATA_WORKER_RESULTS: string = "processDataWorkerResults";
+    readonly PROCESS_DATA_WORKER_RESULTS: string = "processDataWorkerResults";
 
-    private readonly IMAGE_AVAILABLE_SO_PROCESSING: string = "Image Available so processing";
+    readonly IMAGE_AVAILABLE_SO_PROCESSING: string = "Image Available so processing";
 
-    private readonly IMAGE_NOT_AVAILABLE: string = "Image Not Available";
+    readonly IMAGE_NOT_AVAILABLE: string = "Image Not Available";
 
     public constructor(inputAutomationActionInterface: InputAutomationActionInterface, genericProfileActions: GenericProfileActions, imageComparatorConstraintsInterface: ImageComparatorConstraintsInterface, motionRectangleConstraintsInterface: MotionRectangleConstraintsInterface){
         super(inputAutomationActionInterface);
@@ -117,7 +117,7 @@ export class TestInputAutomationCaptureWorker extends AbstractInputAutomationWor
 
     public processDataWorkerResults(){
 
-        let cacheInterface: J2SECacheInterface = CapturedBufferedImagesCacheSingleton.getInstance() as J2SECacheInterface;;
+        let cacheInterface: J2SECacheInterface = CapturedBufferedImagesCacheSingleton.getInstance() as unknown as J2SECacheInterface;;
 
 
         if(cacheInterface!.keySet()!.size() > 0) {
@@ -148,7 +148,7 @@ export class TestInputAutomationCaptureWorker extends AbstractInputAutomationWor
                 let actionNameString: string = actionNameArray[index]! as string;;
 
 
-                let genericProfileAction: GenericProfileAction = hashMap!.get(actionNameString) as GenericProfileAction;;
+                let genericProfileAction: GenericProfileAction = hashMap!.get(actionNameString) as unknown as GenericProfileAction;;
 
 
                 let genericProfileActionScript: GenericProfileActionScript = genericProfileAction!.getGenericProfileActionScript()!;;

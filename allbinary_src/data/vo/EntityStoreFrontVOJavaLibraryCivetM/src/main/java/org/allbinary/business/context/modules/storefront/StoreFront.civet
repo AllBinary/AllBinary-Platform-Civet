@@ -175,110 +175,110 @@ export class StoreFront
     implements StoreFrontInterface {
 
 
-    private static readonly RESOURCES: string = " Resources" + AbPathData.getInstance()!.SEPARATOR;
+    static readonly RESOURCES: string = " Resources" + AbPathData.getInstance()!.SEPARATOR;
 
-    readonly logUtil: LogUtil = LogUtil.getInstance()!;
+    logUtil: LogUtil = LogUtil.getInstance()!;
 
-    readonly commonStrings: CommonStrings = CommonStrings.getInstance()!;
+    commonStrings: CommonStrings = CommonStrings.getInstance()!;
 
-    private directory: Directory = Directory.getInstance()!;
+    directory: Directory = Directory.getInstance()!;
 
-    private stringUtil: StringUtil = StringUtil.getInstance()!;
+    stringUtil: StringUtil = StringUtil.getInstance()!;
 
-    private abPathUtil: AbPathUtil = AbPathUtil.getInstance()!;
+    abPathUtil: AbPathUtil = AbPathUtil.getInstance()!;
 
-    private name: string = this.stringUtil!.EMPTY_STRING;
+    name: string = this.stringUtil!.EMPTY_STRING;
 
-    private basketName: string = this.stringUtil!.EMPTY_STRING;
+    basketName: string = this.stringUtil!.EMPTY_STRING;
 
-    private homeHostName: string = this.stringUtil!.EMPTY_STRING;
+    homeHostName: string = this.stringUtil!.EMPTY_STRING;
 
-    private homeHostNamePath: AbPath = this.abPathUtil!.NO_ABPATH;
+    homeHostNamePath: AbPath = this.abPathUtil!.NO_ABPATH;
 
-    private hostName: string = this.stringUtil!.EMPTY_STRING;
+    hostName: string = this.stringUtil!.EMPTY_STRING;
 
-    private hostNamePath: AbPath = this.abPathUtil!.NO_ABPATH;
+    hostNamePath: AbPath = this.abPathUtil!.NO_ABPATH;
 
-    private testHomeHostName: string = this.stringUtil!.EMPTY_STRING;
+    testHomeHostName: string = this.stringUtil!.EMPTY_STRING;
 
-    private testHomeHostNamePath: AbPath = this.abPathUtil!.NO_ABPATH;
+    testHomeHostNamePath: AbPath = this.abPathUtil!.NO_ABPATH;
 
-    private testHostName: string = this.stringUtil!.EMPTY_STRING;
+    testHostName: string = this.stringUtil!.EMPTY_STRING;
 
-    private testHostNamePath: AbPath = this.abPathUtil!.NO_ABPATH;
+    testHostNamePath: AbPath = this.abPathUtil!.NO_ABPATH;
 
-    private imagePath: AbPath = this.abPathUtil!.NO_ABPATH;
+    imagePath: AbPath = this.abPathUtil!.NO_ABPATH;
 
-    private staticPath: AbPath = this.abPathUtil!.NO_ABPATH;
+    staticPath: AbPath = this.abPathUtil!.NO_ABPATH;
 
-    private categoryPath: AbPath = this.abPathUtil!.NO_ABPATH;
+    categoryPath: AbPath = this.abPathUtil!.NO_ABPATH;
 
-    private inventoryControl: string = this.stringUtil!.EMPTY_STRING;
+    inventoryControl: string = this.stringUtil!.EMPTY_STRING;
 
-    private contextConfigurationInterface: ContextConfigurationInterface;
+    contextConfigurationInterface: ContextConfigurationInterface;
 
-    private subStores: string = this.stringUtil!.EMPTY_STRING;
+    subStores: string = this.stringUtil!.EMPTY_STRING;
 
-    private tagLocation: string = this.stringUtil!.EMPTY_STRING;
+    tagLocation: string = this.stringUtil!.EMPTY_STRING;
 
-    private packageLocation: string = this.stringUtil!.EMPTY_STRING;
+    packageLocation: string = this.stringUtil!.EMPTY_STRING;
 
-    private ftp: string = this.stringUtil!.EMPTY_STRING;
+    ftp: string = this.stringUtil!.EMPTY_STRING;
 
-    private ftpPath: AbPath = this.abPathUtil!.NO_ABPATH;
+    ftpPath: AbPath = this.abPathUtil!.NO_ABPATH;
 
-    private ftpUserName: string = this.stringUtil!.EMPTY_STRING;
+    ftpUserName: string = this.stringUtil!.EMPTY_STRING;
 
-    private ftpPassword: string = this.stringUtil!.EMPTY_STRING;
+    ftpPassword: string = this.stringUtil!.EMPTY_STRING;
 
-    private testFtp: string = this.stringUtil!.EMPTY_STRING;
+    testFtp: string = this.stringUtil!.EMPTY_STRING;
 
-    private testFtpPath: AbPath = this.abPathUtil!.NO_ABPATH;
+    testFtpPath: AbPath = this.abPathUtil!.NO_ABPATH;
 
-    private testFtpUserName: string = this.stringUtil!.EMPTY_STRING;
+    testFtpUserName: string = this.stringUtil!.EMPTY_STRING;
 
-    private testFtpPassword: string = this.stringUtil!.EMPTY_STRING;
+    testFtpPassword: string = this.stringUtil!.EMPTY_STRING;
 
-    private timeCreated: string = this.stringUtil!.EMPTY_STRING;
+    timeCreated: string = this.stringUtil!.EMPTY_STRING;
 
-    private lastModified: string = this.stringUtil!.EMPTY_STRING;
+    lastModified: string = this.stringUtil!.EMPTY_STRING;
 
-    private MINCHAR: number = 0;
+    MINCHAR: number = 0;
 
-    private MINSTORENAMELENGTH: number = 1;
+    MINSTORENAMELENGTH: number = 1;
 
-    private MAXCHAR: number = 255;
+    MAXCHAR: number = 255;
 
-    private EMPTY_STRING: string = StringUtil.getInstance()!.EMPTY_STRING;
+    EMPTY_STRING: string = StringUtil.getInstance()!.EMPTY_STRING;
 
-    private ONE_EMPTY_STRING_ARRAY: string[] = StringUtil.getInstance()!.ONE_EMPTY_STRING_ARRAY;
+    ONE_EMPTY_STRING_ARRAY: string[] = StringUtil.getInstance()!.ONE_EMPTY_STRING_ARRAY;
 
     public constructor(...args: any[]) {
         super();if(args.length === 0) {
 
-            this.constructor$0();
+            this.constructor$StoreFront$0();
 
         }
         else if(args.length === 1 && args[0] instanceof HttpServletRequest) {
 
-            this.constructor$1(args[0]);
+            this.constructor$StoreFront$1(args[0]);
 
         }
         else if(args.length === 1) {
 
-            this.constructor$2(args[0]);
+            this.constructor$StoreFront$2(args[0]);
 
         }
 
     }
 
-    private constructor$0(): void {
+    private constructor$StoreFront$0(): void {
         this.contextConfigurationInterface= new ContextConfiguration();
 
 
     }
 
-    private constructor$1(request: HttpServletRequest): void {
+    private constructor$StoreFront$1(request: HttpServletRequest): void {
         this.getFormData(new RequestParams(request).toHashMap());
 
 
@@ -293,7 +293,7 @@ export class StoreFront
 
     }
 
-    private constructor$2(hashMap: HashMap<any, any>): void {
+    private constructor$StoreFront$2(hashMap: HashMap<any, any>): void {
         this.getFormData(hashMap);
 
 

@@ -93,19 +93,19 @@ export class HorizontalScreenPatrolAI extends BasicAI {
 
     keyDirection: number = Canvas.LEFT;
 
-    private readonly displayInfoSingleton: DisplayInfoSingleton = DisplayInfoSingleton.getInstance()!;
+    readonly displayInfoSingleton: DisplayInfoSingleton = DisplayInfoSingleton.getInstance()!;
 
-    private firingX: number = this.displayInfoSingleton!.getLastHalfWidth()!;
+    firingX: number = this.displayInfoSingleton!.getLastHalfWidth()!;
 
-    private firedIndex: number = 0;
+    firedIndex: number = 0;
 
-    private readonly MAX_FIRE: number = 28;
+    readonly MAX_FIRE: number = 28;
 
-    private readonly timeDelayHelper: TimeDelayHelper = new TimeDelayHelper(240);
+    readonly timeDelayHelper: TimeDelayHelper = new TimeDelayHelper(240);
 
-    private readonly secondaryPlayerQueue: PlayerQueue = SecondaryPlayerQueueFactory.getInstance()!;
+    readonly secondaryPlayerQueue: PlayerQueue = SecondaryPlayerQueueFactory.getInstance()!;
 
-    private readonly sound: Sound;
+    readonly sound: Sound;
 
     public constructor(hashtable: ABHashtable<any, any>, ownerLayerInterface: AllBinaryLayer, gameInput: GameInput){
         super(ownerLayerInterface, gameInput);
@@ -113,7 +113,7 @@ export class HorizontalScreenPatrolAI extends BasicAI {
 
         //For kotlin this is before the body of the constructor.
 
-        this.sound= hashtable.get(HorizontalScreenPatrolAI.SOUND) as Sound;
+        this.sound= hashtable.get(HorizontalScreenPatrolAI.SOUND) as unknown as Sound;
 
 
         if(this.sound == 
@@ -164,7 +164,7 @@ export class HorizontalScreenPatrolAI extends BasicAI {
                 super.processKeyAI(Canvas.KEY_NUM1);
 
 
-                let gameLayerManager: AllBinaryGameLayerManager = allBinaryLayerManager as AllBinaryGameLayerManager;;
+                let gameLayerManager: AllBinaryGameLayerManager = allBinaryLayerManager as unknown as AllBinaryGameLayerManager;;
 
 
                 let FIRE: number = (gameLayerManager!.getGameInfo()!.getCurrentLevel() + 12)>>2;;

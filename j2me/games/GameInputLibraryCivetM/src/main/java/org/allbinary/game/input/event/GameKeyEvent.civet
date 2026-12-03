@@ -64,15 +64,15 @@ export class GameKeyEvent extends AllBinaryEventObject {
 
     public static readonly NONE: GameKeyEvent = new GameKeyEvent(NullUtil.getInstance()!.NULL_OBJECT,  -1,  -1,  -1,  -1, false);
 
-    private readonly sourceId: number;
+    readonly sourceId: number;
 
-    private repeated: boolean= false;
+    repeated: boolean= false;
 
-    private key: number;
+    key: number;
 
-    private gameActionKey: number= 0;
+    gameActionKey: number= 0;
 
-    private originalKey: number= 0;
+    originalKey: number= 0;
 
     public constructor(anyType: any, sourceId: number, originalKey: number, gameActionKey: number, key: number, repeated: boolean){
         super(anyType);

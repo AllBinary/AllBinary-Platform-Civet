@@ -116,7 +116,7 @@ import { RTSFormInput } from './RTSFormInput.js';
 export class TechRTSFormInput extends RTSFormInput {
 
 
-    private readonly EVENT: AllBinaryEventObject = new AllBinaryEventObject(this);
+    readonly EVENT: AllBinaryEventObject = new AllBinaryEventObject(this);
 
     readonly noMoneyGameNotificationEvent: GameNotificationEvent;
 
@@ -140,7 +140,7 @@ export class TechRTSFormInput extends RTSFormInput {
         super.setAllBinaryGameLayerManager(allBinaryGameLayerManager);
 
 
-        let geographicMapCompositeInterface: GeographicMapCompositeInterface = allBinaryGameLayerManager as GeographicMapCompositeInterface;;
+        let geographicMapCompositeInterface: GeographicMapCompositeInterface = allBinaryGameLayerManager as unknown as GeographicMapCompositeInterface;;
 
 
         let geographicMapInterface: BasicGeographicMap = geographicMapCompositeInterface!.getGeographicMapInterface()[0]!;;
@@ -162,7 +162,7 @@ export class TechRTSFormInput extends RTSFormInput {
         let stringMaker: StringMaker = new StringMaker();;
 
 
-        let technologyRTSInterfaceImageItem: TechnologyRTSInterfaceImageItem = item as TechnologyRTSInterfaceImageItem;;
+        let technologyRTSInterfaceImageItem: TechnologyRTSInterfaceImageItem = item as unknown as TechnologyRTSInterfaceImageItem;;
 
 
         let rtsInterface: RTSInterface = technologyRTSInterfaceImageItem!.getRtsInterface()!;;

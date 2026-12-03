@@ -76,15 +76,15 @@ export class BasicAIProcessor
     extends Object {
 
 
-    private name: string;
+    name: string;
 
-    private geographicMapCellHistory: GeographicMapCellHistory;
+    geographicMapCellHistory: GeographicMapCellHistory;
 
-    private geographicMapCellPositionBasicArrayList: BasicArrayList;
+    geographicMapCellPositionBasicArrayList: BasicArrayList;
 
-    private geographicMapCellPathHistoryInfo: GeographicMapCellPathHistoryInfo;
+    geographicMapCellPathHistoryInfo: GeographicMapCellPathHistoryInfo;
 
-    private basicAI: BasicDirectionAIHelper;
+    basicAI: BasicDirectionAIHelper;
 
     public constructor(name: string, geographicMapCellHistory: GeographicMapCellHistory, geographicMapCellPathHistoryInfo: GeographicMapCellPathHistoryInfo, chosenPathList: BasicArrayList, angleInfo: AngleInfo, seed: number){
 
@@ -119,16 +119,16 @@ export class BasicAIProcessor
     public init(){
         this.geographicMapCellPathHistoryInfo= new GeographicMapCellPathHistoryInfo();
 
-        this.geographicMapCellPathHistoryInfo!.setPreviousOnPathGeographicMapCellPosition(this.geographicMapCellPositionBasicArrayList!.get(this.geographicMapCellPositionBasicArrayList!.size() - 1) as GeographicMapCellPosition);
+        this.geographicMapCellPathHistoryInfo!.setPreviousOnPathGeographicMapCellPosition(this.geographicMapCellPositionBasicArrayList!.get(this.geographicMapCellPositionBasicArrayList!.size() - 1) as unknown as GeographicMapCellPosition);
 
-        this.geographicMapCellPathHistoryInfo!.setNextOnPathGeographicMapCellPosition(this.geographicMapCellPositionBasicArrayList!.get(this.geographicMapCellPositionBasicArrayList!.size() - 1) as GeographicMapCellPosition);
+        this.geographicMapCellPathHistoryInfo!.setNextOnPathGeographicMapCellPosition(this.geographicMapCellPositionBasicArrayList!.get(this.geographicMapCellPositionBasicArrayList!.size() - 1) as unknown as GeographicMapCellPosition);
 
         this.update();
 
     }
 
 
-    private readonly geographicMapDirectionUtil: GeographicMapDirectionUtil = GeographicMapDirectionUtil.getInstance()!;
+    readonly geographicMapDirectionUtil: GeographicMapDirectionUtil = GeographicMapDirectionUtil.getInstance()!;
 
     //@Throws(Exception.constructor)
 

@@ -96,9 +96,9 @@ export class CollidableVehicleBehavior extends CollidableDestroyableDamageableBe
 
         if(collisionType == collisionTypeFactory!.PICKUP) {
 
-            let collidableDestroyableDamageableLayer: CollidableDestroyableDamageableLayer = (ownerLayer as CollidableDestroyableDamageableLayer);;
+            let collidableDestroyableDamageableLayer: CollidableDestroyableDamageableLayer = (ownerLayer as unknown as CollidableDestroyableDamageableLayer);;
 
-            collidableDestroyableDamageableLayer!.getPickupBehavior()!.doPickupLayer(collidableInterfaceCompositeInterface as PickedUpLayerInterface);
+            collidableDestroyableDamageableLayer!.getPickupBehavior()!.doPickupLayer(collidableInterfaceCompositeInterface as unknown as PickedUpLayerInterface);
 
 
         }
@@ -110,7 +110,7 @@ export class CollidableVehicleBehavior extends CollidableDestroyableDamageableBe
         }
 
         else {
-            this.collideVehicle(ownerLayer, collidableInterfaceCompositeInterface as VehiclePropertiesCompositeInterface);
+            this.collideVehicle(ownerLayer, collidableInterfaceCompositeInterface as unknown as VehiclePropertiesCompositeInterface);
 
 
         }
@@ -124,13 +124,13 @@ export class CollidableVehicleBehavior extends CollidableDestroyableDamageableBe
     }
 
 
-    private halfImpactVelocityX: number= 0;
+    halfImpactVelocityX: number= 0;
 
-    private halfImpactVelocityY: number= 0;
+    halfImpactVelocityY: number= 0;
 
     collideVehicle(ownerLayer: CollidableCompositeLayer, vehiclePropertiesCompositeInterface: VehiclePropertiesCompositeInterface){
 
-        let ownerVehicleLayerInterface: VehiclePropertiesCompositeInterface = (ownerLayer as VehiclePropertiesCompositeInterface);;
+        let ownerVehicleLayerInterface: VehiclePropertiesCompositeInterface = (ownerLayer as unknown as VehiclePropertiesCompositeInterface);;
 
 
         let ownerVehicleProperties: VehicleProperties = ownerVehicleLayerInterface!.getVehicleProperties()!;;

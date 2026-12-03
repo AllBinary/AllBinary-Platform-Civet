@@ -94,15 +94,15 @@ type CircularIndexUtil<T = any, U = any> = import('../../../util/CircularIndexUt
 export class HorizontaRotationManeuverAI extends BasicAI implements ArtificialIntelligenceTransitionInterface {
 
 
-    private readonly circularIndexUtil: CircularIndexUtil = CircularIndexUtil.createInstanceAt(10, Integer.MAX_VALUE)!;
+    readonly circularIndexUtil: CircularIndexUtil = CircularIndexUtil.createInstanceAt(10, Integer.MAX_VALUE)!;
 
-    private currentSpeedDivisor: number = 5;
+    currentSpeedDivisor: number = 5;
 
-    private readonly rotationAnimationInterface: IndexedAnimation;
+    readonly rotationAnimationInterface: IndexedAnimation;
 
-    private readonly baseVelocityInterface: BasicVelocityProperties;
+    readonly baseVelocityInterface: BasicVelocityProperties;
 
-    private readonly velocityInterface: VelocityInterface;
+    readonly velocityInterface: VelocityInterface;
 
     public constructor(ownerLayerInterface: AllBinaryLayer, gameInput: GameInput){
         super(ownerLayerInterface, gameInput);
@@ -111,19 +111,19 @@ export class HorizontaRotationManeuverAI extends BasicAI implements ArtificialIn
         //For kotlin this is before the body of the constructor.
 
 
-        let rotationAnimationInterfaceCompositeInterface: RotationAnimationInterfaceCompositeInterface = this.getOwnerLayerInterface() as unknown as RotationAnimationInterfaceCompositeInterface;;
+        let rotationAnimationInterfaceCompositeInterface: RotationAnimationInterfaceCompositeInterface = this.getOwnerLayerInterface() as unknown as unknown as RotationAnimationInterfaceCompositeInterface;;
 
         this.rotationAnimationInterface= rotationAnimationInterfaceCompositeInterface!.getRotationAnimationInterface();
 
 
-        let velocityInterfaceCompositeInterface: VelocityInterfaceCompositeInterface = this.getOwnerLayerInterface() as unknown as VelocityInterfaceCompositeInterface;;
+        let velocityInterfaceCompositeInterface: VelocityInterfaceCompositeInterface = this.getOwnerLayerInterface() as unknown as unknown as VelocityInterfaceCompositeInterface;;
 
         this.baseVelocityInterface= velocityInterfaceCompositeInterface!.getVelocityProperties();
 
-        this.velocityInterface= this.baseVelocityInterface as unknown as VelocityInterface;
+        this.velocityInterface= this.baseVelocityInterface as unknown as unknown as VelocityInterface;
 
 
-        let rotationAnimationInterface: RotationAnimationInterface = this.rotationAnimationInterface as unknown as RotationAnimationInterface;;
+        let rotationAnimationInterface: RotationAnimationInterface = this.rotationAnimationInterface as unknown as unknown as RotationAnimationInterface;;
 
 
         let angleIncrementInfo: AngleIncrementInfo = rotationAnimationInterface!.getAngleInfoP()!.getAngleIncrementInfo()!;;
@@ -135,13 +135,13 @@ export class HorizontaRotationManeuverAI extends BasicAI implements ArtificialIn
 
     public transition(){
 
-        let rotationAnimationInterface: RotationAnimationInterface = this.rotationAnimationInterface as unknown as RotationAnimationInterface;;
+        let rotationAnimationInterface: RotationAnimationInterface = this.rotationAnimationInterface as unknown as unknown as RotationAnimationInterface;;
 
 
         let angleIncrementInfo: AngleIncrementInfo = rotationAnimationInterface!.getAngleInfoP()!.getAngleIncrementInfo()!;;
 
 
-        let rotationAnimationInterfaceCompositeInterface: RotationAnimationInterfaceCompositeInterface = this.getOwnerLayerInterface() as unknown as RotationAnimationInterfaceCompositeInterface;;
+        let rotationAnimationInterfaceCompositeInterface: RotationAnimationInterfaceCompositeInterface = this.getOwnerLayerInterface() as unknown as unknown as RotationAnimationInterfaceCompositeInterface;;
 
         rotationAnimationInterfaceCompositeInterface!.setFrame(angleIncrementInfo!.RIGHT_FRAME.intValue());
 
@@ -157,7 +157,7 @@ export class HorizontaRotationManeuverAI extends BasicAI implements ArtificialIn
 
     public processAI(allBinaryLayerManager: AllBinaryLayerManager){
 
-        let rotationAnimationInterface: RotationAnimationInterface = (this.rotationAnimationInterface as unknown as RotationAnimationInterface);;
+        let rotationAnimationInterface: RotationAnimationInterface = (this.rotationAnimationInterface as unknown as unknown as RotationAnimationInterface);;
 
 
         let angleIncrementInfo: AngleIncrementInfo = rotationAnimationInterface!.getAngleInfoP()!.getAngleIncrementInfo()!;;
@@ -223,7 +223,7 @@ export class HorizontaRotationManeuverAI extends BasicAI implements ArtificialIn
 
     reverse(){
 
-        let rotationAnimationInterface: RotationAnimationInterface = this.rotationAnimationInterface as unknown as RotationAnimationInterface;;
+        let rotationAnimationInterface: RotationAnimationInterface = this.rotationAnimationInterface as unknown as unknown as RotationAnimationInterface;;
 
 
         let angleIncrementInfo: AngleIncrementInfo = rotationAnimationInterface!.getAngleInfoP()!.getAngleIncrementInfo()!;;
@@ -234,7 +234,7 @@ export class HorizontaRotationManeuverAI extends BasicAI implements ArtificialIn
 
         if(frame == angleIncrementInfo!.LEFT_FRAME.intValue()) {
 
-            let rotationAnimationInterfaceCompositeInterface: RotationAnimationInterfaceCompositeInterface = this.getOwnerLayerInterface() as unknown as RotationAnimationInterfaceCompositeInterface;;
+            let rotationAnimationInterfaceCompositeInterface: RotationAnimationInterfaceCompositeInterface = this.getOwnerLayerInterface() as unknown as unknown as RotationAnimationInterfaceCompositeInterface;;
 
             rotationAnimationInterfaceCompositeInterface!.setFrame(angleIncrementInfo!.RIGHT_FRAME.intValue());
 
@@ -245,7 +245,7 @@ export class HorizontaRotationManeuverAI extends BasicAI implements ArtificialIn
 
         else  if(frame == angleIncrementInfo!.RIGHT_FRAME.intValue()) {
 
-            let rotationAnimationInterfaceCompositeInterface: RotationAnimationInterfaceCompositeInterface = this.getOwnerLayerInterface() as unknown as RotationAnimationInterfaceCompositeInterface;;
+            let rotationAnimationInterfaceCompositeInterface: RotationAnimationInterfaceCompositeInterface = this.getOwnerLayerInterface() as unknown as unknown as RotationAnimationInterfaceCompositeInterface;;
 
             rotationAnimationInterfaceCompositeInterface!.setFrame(angleIncrementInfo!.LEFT_FRAME.intValue());
 

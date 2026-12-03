@@ -137,20 +137,20 @@ export class InitDbCrypted extends AbDatabaseManagement {
 
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
 
-    private userDbInitInfo: UserDbInitInfo;
+    userDbInitInfo: UserDbInitInfo;
 
-    private inventoryDbInitInfo: InventoryDbInitInfo;
+    inventoryDbInitInfo: InventoryDbInitInfo;
 
-    private historyDbInitInfo: HistoryDbInitInfo;
+    historyDbInitInfo: HistoryDbInitInfo;
 
-    private staticpagesDbInitInfo: StaticPagesDbInitInfo;
+    staticpagesDbInitInfo: StaticPagesDbInitInfo;
 
-    private logDbInitInfo: LogDbInitInfo;
+    logDbInitInfo: LogDbInitInfo;
 
-    private readonly SQL_FILE: string = "initWeblisket.sql";
+    readonly SQL_FILE: string = "initWeblisket.sql";
 
     public constructor(databaseConnectionInfoInterface: DatabaseConnectionInfoInterface){
-        super(databaseConnectionInfoInterface as DbConnectionInfo);
+        super(databaseConnectionInfoInterface as unknown as DbConnectionInfo);
 
 
         //For kotlin this is before the body of the constructor.
@@ -481,7 +481,7 @@ export class InitDbCrypted extends AbDatabaseManagement {
 
             stringBuffer!.append(TransformInfoEntityBuilder.getInstance()!.createTable());
 
-            this.logUtil!.putF(ADD_TABLES_RESULTS_LABEL + stringBuffer!.toString(), this, this.METHOD_ADD_TABLES);
+            this.logUtil!.putF(this.ADD_TABLES_RESULTS_LABEL + stringBuffer!.toString(), this, this.METHOD_ADD_TABLES);
 
 
 

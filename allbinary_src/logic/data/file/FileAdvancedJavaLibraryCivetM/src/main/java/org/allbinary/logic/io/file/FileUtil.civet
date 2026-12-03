@@ -132,7 +132,7 @@ export class FileUtil
     extends Object {
 
 
-    private static readonly instance: FileUtil = new FileUtil();
+    static readonly instance: FileUtil = new FileUtil();
 
     public static getInstance(): FileUtil{
 
@@ -181,13 +181,13 @@ export class FileUtil
 
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
 
-    private readonly directory: Directory = Directory.getInstance()!;
+    readonly directory: Directory = Directory.getInstance()!;
 
-    private readonly logConfigTypeFactory: LogConfigTypeFactory = LogConfigTypeFactory.getInstance()!;
+    readonly logConfigTypeFactory: LogConfigTypeFactory = LogConfigTypeFactory.getInstance()!;
 
-    private readonly commonStrings: CommonStrings = CommonStrings.getInstance()!;
+    readonly commonStrings: CommonStrings = CommonStrings.getInstance()!;
 
-    private readonly streamUtil: StreamUtil = StreamUtil.getInstance()!;
+    readonly streamUtil: StreamUtil = StreamUtil.getInstance()!;
 
     private constructor(){
 
@@ -227,7 +227,7 @@ export class FileUtil
     public write$overload2(inputStream: InputStream, dataOutputStream: AbDataOutputStream){
 
         try {
-            dataOutputStream= StreamUtil.getInstance()!.get(inputStream, dataOutputStream, new Array(16384).fill(0)) as AbDataOutputStream;
+            dataOutputStream= StreamUtil.getInstance()!.get(inputStream, dataOutputStream, new Array(16384).fill(0)) as unknown as AbDataOutputStream;
 
             dataOutputStream!.flush();
 
@@ -244,7 +244,7 @@ export class FileUtil
     public write$overload3(inputStream: InputStream, dataOutputStream: AbDataOutputStream, buffer: number[]){
 
         try {
-            dataOutputStream= StreamUtil.getInstance()!.get(inputStream, dataOutputStream, buffer) as AbDataOutputStream;
+            dataOutputStream= StreamUtil.getInstance()!.get(inputStream, dataOutputStream, buffer) as unknown as AbDataOutputStream;
 
             dataOutputStream!.flush();
 
@@ -277,7 +277,7 @@ export class FileUtil
     copy$overload1(dataInputStream: AbFileInputStream, dataOutputStream: AbDataOutputStream){
 
         try {
-            dataOutputStream= StreamUtil.getInstance()!.get(dataInputStream, dataOutputStream, new Array(16384).fill(0)) as AbDataOutputStream;
+            dataOutputStream= StreamUtil.getInstance()!.get(dataInputStream, dataOutputStream, new Array(16384).fill(0)) as unknown as AbDataOutputStream;
 
             dataOutputStream!.flush();
 
@@ -391,7 +391,7 @@ export class FileUtil
 
                     stringBuffer!.append(" to cloud.");
 
-                    this.logUtil!.putF(stringBuffer!.toString(), getInstance(), "copyToCloud");
+                    this.logUtil!.putF(stringBuffer!.toString(), FileUtil.getInstance(), "copyToCloud");
 
 
                 }
@@ -423,7 +423,7 @@ export class FileUtil
 
                     stringBuffer!.append(" to cloud.");
 
-                    this.logUtil!.put(stringBuffer!.toString(), getInstance(), "copyToCloud", e);
+                    this.logUtil!.put(stringBuffer!.toString(), FileUtil.getInstance(), "copyToCloud", e);
 
 
                 }
@@ -481,7 +481,7 @@ export class FileUtil
 
                     stringBuffer!.append(" to cloud.");
 
-                    this.logUtil!.putF(stringBuffer!.toString(), getInstance(), "copyToCloud");
+                    this.logUtil!.putF(stringBuffer!.toString(), FileUtil.getInstance(), "copyToCloud");
 
 
                 }
@@ -513,7 +513,7 @@ export class FileUtil
 
                     stringBuffer!.append(" to cloud.");
 
-                    this.logUtil!.put(stringBuffer!.toString(), getInstance(), "copyToCloud", e);
+                    this.logUtil!.put(stringBuffer!.toString(), FileUtil.getInstance(), "copyToCloud", e);
 
 
                 }
@@ -548,7 +548,7 @@ export class FileUtil
 
                     stringBuffer!.append(toFile!.getPath());
 
-                    this.logUtil!.putF(stringBuffer!.toString(), getInstance(), "copyFile");
+                    this.logUtil!.putF(stringBuffer!.toString(), FileUtil.getInstance(), "copyFile");
 
 
                 }
@@ -575,7 +575,7 @@ export class FileUtil
 
                     stringBuffer!.append(toFile!.getPath());
 
-                    this.logUtil!.putF(stringBuffer!.toString(), getInstance(), "copyFile");
+                    this.logUtil!.putF(stringBuffer!.toString(), FileUtil.getInstance(), "copyFile");
 
 
                 }
@@ -611,7 +611,7 @@ export class FileUtil
 
                     stringBuffer!.append(toFile!.getPath());
 
-                    this.logUtil!.putF(stringBuffer!.toString(), getInstance(), "copyFile");
+                    this.logUtil!.putF(stringBuffer!.toString(), FileUtil.getInstance(), "copyFile");
 
 
                 }
@@ -680,7 +680,7 @@ export class FileUtil
 
                 stringBuffer!.append(toFile!.getPath());
 
-                this.logUtil!.putF(stringBuffer!.toString(), getInstance(), "copyFile");
+                this.logUtil!.putF(stringBuffer!.toString(), FileUtil.getInstance(), "copyFile");
 
 
             }
@@ -722,7 +722,7 @@ export class FileUtil
 
                     stringBuffer!.append(toFile!.toString());
 
-                    this.logUtil!.put(stringBuffer!.toString(), getInstance(), "copyFile", e);
+                    this.logUtil!.put(stringBuffer!.toString(), FileUtil.getInstance(), "copyFile", e);
 
 
                 }
@@ -798,7 +798,7 @@ export class FileUtil
 
 
         if(LogConfigTypes.LOGGING.contains(this.logConfigTypeFactory!.FILE)) {
-            this.logUtil!.putF(stringBuffer!.toString(), getInstance(), "copySomeFilesToDirectory()");
+            this.logUtil!.putF(stringBuffer!.toString(), FileUtil.getInstance(), "copySomeFilesToDirectory()");
 
 
         }
@@ -812,7 +812,7 @@ export class FileUtil
 
         for (
             let index: number = start;index < end; index++) {
-            nextFile= fileList!.get(index) as AbFile;
+            nextFile= fileList!.get(index) as unknown as AbFile;
 
 
             if(nextFile!.isDirectory()) {
@@ -866,7 +866,7 @@ export class FileUtil
 
                 stringBuffer!.append(to.getPath());
 
-                this.logUtil!.putF(stringBuffer!.toString(), getInstance(), "copyDirectory");
+                this.logUtil!.putF(stringBuffer!.toString(), FileUtil.getInstance(), "copyDirectory");
 
 
             }
@@ -910,7 +910,7 @@ export class FileUtil
 
                 stringBuffer!.append(to.getPath());
 
-                this.logUtil!.putF(stringBuffer!.toString(), getInstance(), "copyDirectory");
+                this.logUtil!.putF(stringBuffer!.toString(), FileUtil.getInstance(), "copyDirectory");
 
 
             }
@@ -968,7 +968,7 @@ export class FileUtil
 
                     stringBuffer!.append(to.toString());
 
-                    this.logUtil!.put(stringBuffer!.toString(), getInstance(), "copyDirectory", e);
+                    this.logUtil!.put(stringBuffer!.toString(), FileUtil.getInstance(), "copyDirectory", e);
 
 
                 }
@@ -1006,7 +1006,7 @@ export class FileUtil
 
                 stringBuffer!.append(to.toString());
 
-                this.logUtil!.putF(stringBuffer!.toString(), getInstance(), COPY);
+                this.logUtil!.putF(stringBuffer!.toString(), FileUtil.getInstance(), COPY);
 
 
             }
@@ -1067,7 +1067,7 @@ export class FileUtil
 
                         stringBuffer!.append(toLocationFile!.getPath());
 
-                        this.logUtil!.putF(stringBuffer!.toString(), getInstance(), COPY);
+                        this.logUtil!.putF(stringBuffer!.toString(), FileUtil.getInstance(), COPY);
 
 
                     }
@@ -1093,7 +1093,7 @@ export class FileUtil
 
                         stringBuffer!.append(toLocationFile!.getPath());
 
-                        this.logUtil!.putF(stringBuffer!.toString(), getInstance(), COPY);
+                        this.logUtil!.putF(stringBuffer!.toString(), FileUtil.getInstance(), COPY);
 
 
                     }
@@ -1109,7 +1109,7 @@ export class FileUtil
                 if(fromAbPath!.toFileSystemString()[fromAbPath!.toFileSystemString()!.length() - 1] == File.separatorChar) {
 
                     if(LogConfigTypes.LOGGING.contains(this.logConfigTypeFactory!.FILE)) {
-                        this.logUtil!.putF("Copying subdirectories", getInstance(), COPY);
+                        this.logUtil!.putF("Copying subdirectories", FileUtil.getInstance(), COPY);
 
 
                     }
@@ -1155,7 +1155,7 @@ export class FileUtil
 
 
                     if(LogConfigTypes.LOGGING.contains(this.logConfigTypeFactory!.FILE)) {
-                        this.logUtil!.putF("Copied subdirectories", getInstance(), COPY);
+                        this.logUtil!.putF("Copied subdirectories", FileUtil.getInstance(), COPY);
 
 
                     }
@@ -1166,7 +1166,7 @@ export class FileUtil
                 else {
 
                     if(LogConfigTypes.LOGGING.contains(this.logConfigTypeFactory!.FILE)) {
-                        this.logUtil!.putF("Copyinhg directory", getInstance(), COPY);
+                        this.logUtil!.putF("Copyinhg directory", FileUtil.getInstance(), COPY);
 
 
                     }
@@ -1175,7 +1175,7 @@ export class FileUtil
 
 
                     if(LogConfigTypes.LOGGING.contains(this.logConfigTypeFactory!.FILE)) {
-                        this.logUtil!.putF("Copied directory", getInstance(), COPY);
+                        this.logUtil!.putF("Copied directory", FileUtil.getInstance(), COPY);
 
 
                     }
@@ -1210,7 +1210,7 @@ export class FileUtil
 
                     stringBuffer!.append(to.toString());
 
-                    this.logUtil!.put(stringBuffer!.toString(), getInstance(), COPY, e);
+                    this.logUtil!.put(stringBuffer!.toString(), FileUtil.getInstance(), COPY, e);
 
 
                 }
@@ -1264,11 +1264,11 @@ export class FileUtil
     }
 
 
-    private readonly WRITE_LABEL: string = "Write file: ";
+    readonly WRITE_LABEL: string = "Write file: ";
 
-    private readonly DATA_LABEL: string = " data: ";
+    readonly DATA_LABEL: string = " data: ";
 
-    private readonly WRITE_METHOD: string = "write";
+    readonly WRITE_METHOD: string = "write";
 
     //@Throws(Exception.constructor)
 

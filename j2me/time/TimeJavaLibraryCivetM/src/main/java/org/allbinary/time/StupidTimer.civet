@@ -70,11 +70,11 @@ export class StupidTimer
 
     readonly nullUtil: NullUtil = NullUtil.getInstance()!;
 
-    private readonly threadObjectUtil: ThreadObjectUtil = ThreadObjectUtil.getInstance()!;
+    readonly threadObjectUtil: ThreadObjectUtil = ThreadObjectUtil.getInstance()!;
 
     visitBool(visitorInterface: Visitor): boolean{
 
-        let result: Boolean = visitorInterface!.visit(this.nullUtil!.NULL_OBJECT) as Boolean;;
+        let result: Boolean = visitorInterface!.visit(this.nullUtil!.NULL_OBJECT) as unknown as Boolean;;
 
 
         let result2: boolean = result.valueOf()!;;

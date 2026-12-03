@@ -161,44 +161,44 @@ export class ThemeValidation
     implements ThemeInterface, ValidationInterface, DomNodeInterface, CompositeTransformInfoInterface {
 
 
-    readonly logUtil: LogUtil = LogUtil.getInstance()!;
+    logUtil: LogUtil = LogUtil.getInstance()!;
 
-    readonly commonStrings: CommonStrings = CommonStrings.getInstance()!;
+    commonStrings: CommonStrings = CommonStrings.getInstance()!;
 
-    private transformInfoInterface: TransformInfoInterface;
+    transformInfoInterface: TransformInfoInterface;
 
-    private styleValidationInterface: ValidationInterface;
+    styleValidationInterface: ValidationInterface;
 
-    private themeName: string;
+    themeName: string;
 
-    private themePreviewImageName: string;
+    themePreviewImageName: string;
 
-    private webAppAbPath: AbPath;
+    webAppAbPath: AbPath;
 
-    private categoryAbPath: AbPath;
+    categoryAbPath: AbPath;
 
-    private fileAbPath: AbPath;
+    fileAbPath: AbPath;
 
     public constructor(...args: any[]) {
         super();if(args.length === 3) {
 
-            this.constructor$0(args[0], args[1], args[2]);
+            this.constructor$ThemeValidation$0(args[0], args[1], args[2]);
 
         }
-        else if(args.length === 2 && args[0] instanceof TransformInfoInterface && args[1] instanceof HashMap) {
+        else if(args.length === 2 && (args[0] != null && typeof args[0].log === 'function') && args[1] instanceof HashMap) {
 
-            this.constructor$1(args[0], args[1]);
+            this.constructor$ThemeValidation$1(args[0], args[1]);
 
         }
         else if(args.length === 2) {
 
-            this.constructor$2(args[0], args[1]);
+            this.constructor$ThemeValidation$2(args[0], args[1]);
 
         }
 
     }
 
-    private constructor$0(transformInfoInterface: TransformInfoInterface, cssStyleValidation: CssStyleValidation, categoryThemePath: string): void {
+    private constructor$ThemeValidation$0(transformInfoInterface: TransformInfoInterface, cssStyleValidation: CssStyleValidation, categoryThemePath: string): void {
         this.transformInfoInterface= transformInfoInterface;
 
 
@@ -218,7 +218,7 @@ export class ThemeValidation
 
     }
 
-    private constructor$1(transformInfoInterface: TransformInfoInterface, hashMap: HashMap<any, any>): void {
+    private constructor$ThemeValidation$1(transformInfoInterface: TransformInfoInterface, hashMap: HashMap<any, any>): void {
         this.transformInfoInterface= transformInfoInterface;
 
 
@@ -261,7 +261,7 @@ export class ThemeValidation
 
     }
 
-    private constructor$2(storeThemeCategoryInterface: StoreThemeCategoryInterface, node: Node): void {
+    private constructor$ThemeValidation$2(storeThemeCategoryInterface: StoreThemeCategoryInterface, node: Node): void {
         this.transformInfoInterface= storeThemeCategoryInterface!.getTransformInfoInterface();
 
         this.categoryAbPath= storeThemeCategoryInterface!.getPath();
@@ -307,7 +307,7 @@ export class ThemeValidation
         let categoryLoaderInterface: CategoryLoaderInterface = CategoryLoaderFactory.getInstance(categoryFactoryInterface)!;;
 
 
-        let rootStoreThemeCategoryInterface: StoreThemeCategoryInterface = categoryFactoryInterface!.getRootInstance() as StoreThemeCategoryInterface;;
+        let rootStoreThemeCategoryInterface: StoreThemeCategoryInterface = categoryFactoryInterface!.getRootInstance() as unknown as StoreThemeCategoryInterface;;
 
         this.init(rootStoreThemeCategoryInterface);
 
@@ -401,7 +401,7 @@ export class ThemeValidation
 
 
         //if statement needs to be on the same line and ternary does not work the same way.
-        return this.styleValidationInterface as CssStyleValidation;
+        return this.styleValidationInterface as unknown as CssStyleValidation;
 
     }
 
@@ -597,7 +597,7 @@ export class ThemeValidation
         let node: Node = ModDomHelper.createNameValueNodes(document, ThemeData.getInstance()!.NAME, this.toHashMap())!;;
 
 
-        let domNodeInterface: DomNodeInterface = this.getCssStyleValidation() as DomNodeInterface;;
+        let domNodeInterface: DomNodeInterface = this.getCssStyleValidation() as unknown as DomNodeInterface;;
 
         node.appendChild(domNodeInterface!.toXmlNode(document));
 

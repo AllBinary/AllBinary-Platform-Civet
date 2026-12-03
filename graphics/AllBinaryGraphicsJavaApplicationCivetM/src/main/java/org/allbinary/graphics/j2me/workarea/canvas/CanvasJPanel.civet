@@ -196,50 +196,50 @@ import { Graphics } from './Graphics.js';
 export class CanvasJPanel extends JPanel implements MouseListener, MouseMotionListener, KeyListener, MyGraphicItemEventListener {
 
 
-    private static frame: number = 0;
+    static frame: number = 0;
 
-    private static readonly gridColor: Color = new Color(BasicColorFactory.getInstance()!.WHITE.intValue());
+    static readonly gridColor: Color = new Color(BasicColorFactory.getInstance()!.WHITE.intValue());
 
-    private static readonly backgroundColor: Color = new Color(BasicColorFactory.getInstance()!.CLEAR_COLOR.intValue());
+    static readonly backgroundColor: Color = new Color(BasicColorFactory.getInstance()!.CLEAR_COLOR.intValue());
 
-    readonly logUtil: LogUtil = LogUtil.getInstance()!;
+    logUtil: LogUtil = LogUtil.getInstance()!;
 
-    private guiLog: GuiLog = GuiLog.getInstance()!;
+    guiLog: GuiLog = GuiLog.getInstance()!;
 
-    private gameInputStrings: GameInputStrings = GameInputStrings.getInstance()!;
+    gameInputStrings: GameInputStrings = GameInputStrings.getInstance()!;
 
-    private selectedTool: GraphicItemInterface = 
+    selectedTool: GraphicItemInterface = 
         null;
 
-    private graphicItemHashMap: HashMap<any, any>;
+    graphicItemHashMap: HashMap<any, any>;
 
-    private canvasDimension: IntegerDimension;
+    canvasDimension: IntegerDimension;
 
-    private angle: number = 0;
+    angle: number = 0;
 
-    private canvasTreeNode: DefaultMutableTreeNode;
+    canvasTreeNode: DefaultMutableTreeNode;
 
-    private frameLabel: CanvasTreeLabel;
+    frameLabel: CanvasTreeLabel;
 
-    private workAreaJTreeJPanel: WorkAreaJTreeJPanel;
+    workAreaJTreeJPanel: WorkAreaJTreeJPanel;
 
-    private grid: Grid;
+    grid: Grid;
 
     public constructor(...args: any[]) {
         super();if(args.length === 4) {
 
-            this.constructor$0(args[0], args[1], args[2], args[3]);
+            this.constructor$CanvasJPanel$0(args[0], args[1], args[2], args[3]);
 
         }
         else if(args.length === 3) {
 
-            this.constructor$1(args[0], args[1], args[2]);
+            this.constructor$CanvasJPanel$1(args[0], args[1], args[2]);
 
         }
 
     }
 
-    private constructor$0(workAreaJTreeJPanel: WorkAreaJTreeJPanel, dimension: Dimension, x: number, y: number): void {
+    private constructor$CanvasJPanel$0(workAreaJTreeJPanel: WorkAreaJTreeJPanel, dimension: Dimension, x: number, y: number): void {
         this.grid= new Grid();
 
 
@@ -273,7 +273,7 @@ export class CanvasJPanel extends JPanel implements MouseListener, MouseMotionLi
 
     }
 
-    private constructor$1(workAreaJTreeJPanel: WorkAreaJTreeJPanel, dimension: Dimension, canvasDom: CanvasDom): void {
+    private constructor$CanvasJPanel$1(workAreaJTreeJPanel: WorkAreaJTreeJPanel, dimension: Dimension, canvasDom: CanvasDom): void {
         this.grid= new Grid(canvasDom!.getGrid());
 
 
@@ -303,7 +303,7 @@ export class CanvasJPanel extends JPanel implements MouseListener, MouseMotionLi
             for (
                 let index: number = 0;index < size; index++) {
 
-                let graphicItemTreeNode: MutableTreeNode = graphicItemArray[index]! as MutableTreeNode;;
+                let graphicItemTreeNode: MutableTreeNode = graphicItemArray[index]! as unknown as MutableTreeNode;;
 
                 this.canvasTreeNode!.add(graphicItemTreeNode);
 
@@ -452,21 +452,21 @@ export class CanvasJPanel extends JPanel implements MouseListener, MouseMotionLi
     public setGrid$overload2(xSize: number, ySize: number){
 
         try { 
-            if(xSize >= getCanvasDimension()!.getWidth() / 2 || xSize < 1) {
+            if(xSize >= this.getCanvasDimension()!.getWidth() / 2 || xSize < 1) {
 
 
 
-                throw new GraphicsException("X Size Error: " + xSize + " WorkArea X: " + getCanvasDimension()!.getWidth(), this, "setGrid");
+                throw new GraphicsException("X Size Error: " + xSize + " WorkArea X: " + this.getCanvasDimension()!.getWidth(), this, "setGrid");
 
 
             }
 
 
-            if(ySize >= getCanvasDimension()!.getHeight() / 2 || ySize < 1) {
+            if(ySize >= this.getCanvasDimension()!.getHeight() / 2 || ySize < 1) {
 
 
 
-                throw new GraphicsException("Y Size Error" + ySize + " WorkArea Y: " + getCanvasDimension()!.getHeight(), this, "setGrid");
+                throw new GraphicsException("Y Size Error" + ySize + " WorkArea Y: " + this.getCanvasDimension()!.getHeight(), this, "setGrid");
 
 
             }
@@ -542,10 +542,10 @@ export class CanvasJPanel extends JPanel implements MouseListener, MouseMotionLi
         for (
             let index: number = 0;index < size; index++) {
 
-            let graphicItemNode: MutableTreeNode = graphicItemArray[index]! as MutableTreeNode;;
+            let graphicItemNode: MutableTreeNode = graphicItemArray[index]! as unknown as MutableTreeNode;;
 
 
-            let graphicItem: GraphicItemInterface = this.getGraphicItemHashMap()!.get(graphicItemNode) as GraphicItemInterface;;
+            let graphicItem: GraphicItemInterface = this.getGraphicItemHashMap()!.get(graphicItemNode) as unknown as GraphicItemInterface;;
 
 
             if(graphicItem!.getName() == LinesGraphicItem.getStaticName()) {
@@ -592,7 +592,7 @@ export class CanvasJPanel extends JPanel implements MouseListener, MouseMotionLi
         for (
             let index: number = 0;index < size2; index++) {
 
-            let newGraphicItem: GraphicItemInterface = newPoints!.get(index) as GraphicItemInterface;;
+            let newGraphicItem: GraphicItemInterface = newPoints!.get(index) as unknown as GraphicItemInterface;;
 
             this.canvasTreeNode!.add(newGraphicItem!.getTreeNode());
 
@@ -625,7 +625,7 @@ export class CanvasJPanel extends JPanel implements MouseListener, MouseMotionLi
         for (
             let index: number = 0;index < size; index++) {
 
-            let item: GraphicItemInterface = this.getGraphicItemHashMap()!.get(graphicItemArray[index]!) as GraphicItemInterface;;
+            let item: GraphicItemInterface = this.getGraphicItemHashMap()!.get(graphicItemArray[index]!) as unknown as GraphicItemInterface;;
 
 
             let basicArrayList: BasicArrayList = VectorExplosionGenerator.getInstance()!.createList(item.getPointsInterface()!.getPoints(), howMuch, VectorExplosionGenerator.getInstance()!.RANDOM)!;;
@@ -668,7 +668,7 @@ export class CanvasJPanel extends JPanel implements MouseListener, MouseMotionLi
         for (
             let index: number = 0;index < size; index++) {
 
-            let item: GraphicItemInterface = this.getGraphicItemHashMap()!.get(graphicItemArray[index]!) as GraphicItemInterface;;
+            let item: GraphicItemInterface = this.getGraphicItemHashMap()!.get(graphicItemArray[index]!) as unknown as GraphicItemInterface;;
 
 
             let basicArrayList: BasicArrayList = VectorMirrorGenerator.getInstance()!.getInstance(item.getPointsInterface()!.getPoints(), width)!;;
@@ -764,10 +764,10 @@ export class CanvasJPanel extends JPanel implements MouseListener, MouseMotionLi
         for (
             let index: number = 0;index < size; index++) {
 
-            let treeNode: MutableTreeNode = mutableTreeNodeArray[index]! as MutableTreeNode;;
+            let treeNode: MutableTreeNode = mutableTreeNodeArray[index]! as unknown as MutableTreeNode;;
 
 
-            let graphicItem: GraphicItemInterface = hashMap!.get(treeNode) as GraphicItemInterface;;
+            let graphicItem: GraphicItemInterface = hashMap!.get(treeNode) as unknown as GraphicItemInterface;;
 
             this.duplicateGraphicItem(graphicItem);
 
@@ -869,7 +869,7 @@ export class CanvasJPanel extends JPanel implements MouseListener, MouseMotionLi
         for (
             let index: number = 0;index < size; index++) {
 
-            let item: GraphicItemInterface = this.getGraphicItemHashMap()!.get(graphicItemArray[index]!) as GraphicItemInterface;;
+            let item: GraphicItemInterface = this.getGraphicItemHashMap()!.get(graphicItemArray[index]!) as unknown as GraphicItemInterface;;
 
             item.paint(graphics, angleDouble, this.getCanvasDimension(), this.getXPixelsPerWorkAreaPixel(), this.getYPixelsPerWorkAreaPixel());
 
@@ -1187,7 +1187,7 @@ export class CanvasJPanel extends JPanel implements MouseListener, MouseMotionLi
             for (
                 let index: number = 0;index < size; index++) {
 
-                let graphicItemInterface: GraphicItemInterface = this.graphicItemHashMap!.get(graphicItemArray[index]!) as GraphicItemInterface;;
+                let graphicItemInterface: GraphicItemInterface = this.graphicItemHashMap!.get(graphicItemArray[index]!) as unknown as GraphicItemInterface;;
 
 
                 let keyCode: number = keyEvent!.getKeyCode()!;;
@@ -1287,7 +1287,7 @@ export class CanvasJPanel extends JPanel implements MouseListener, MouseMotionLi
 
     public deselect(evt: MyGraphicItemEvent){
 
-        let graphicItemInterface: GraphicItemInterface = this.getGraphicItemHashMap()!.get(evt.getTreeNode()) as GraphicItemInterface;;
+        let graphicItemInterface: GraphicItemInterface = this.getGraphicItemHashMap()!.get(evt.getTreeNode()) as unknown as GraphicItemInterface;;
 
 
         if(graphicItemInterface != 
@@ -1307,7 +1307,7 @@ export class CanvasJPanel extends JPanel implements MouseListener, MouseMotionLi
 
     public highlight(evt: MyGraphicItemEvent){
 
-        let graphicItemInterface: GraphicItemInterface = this.getGraphicItemHashMap()!.get(evt.getTreeNode()) as GraphicItemInterface;;
+        let graphicItemInterface: GraphicItemInterface = this.getGraphicItemHashMap()!.get(evt.getTreeNode()) as unknown as GraphicItemInterface;;
 
 
         if(graphicItemInterface != 
@@ -1367,7 +1367,7 @@ export class CanvasJPanel extends JPanel implements MouseListener, MouseMotionLi
         let treeNode: MutableTreeNode = event.getTreeNode()!;;
 
 
-        let graphicItem: GraphicItemInterface = this.getGraphicItemHashMap()!.get(treeNode) as GraphicItemInterface;;
+        let graphicItem: GraphicItemInterface = this.getGraphicItemHashMap()!.get(treeNode) as unknown as GraphicItemInterface;;
 
 
         if(graphicItem != 
@@ -1392,7 +1392,7 @@ export class CanvasJPanel extends JPanel implements MouseListener, MouseMotionLi
         let treeNode: MutableTreeNode = event.getTreeNode()!;;
 
 
-        let graphicItem: GraphicItemInterface = this.getGraphicItemHashMap()!.get(treeNode) as GraphicItemInterface;;
+        let graphicItem: GraphicItemInterface = this.getGraphicItemHashMap()!.get(treeNode) as unknown as GraphicItemInterface;;
 
 
         if(graphicItem != 

@@ -59,7 +59,7 @@ import { ScaleBaseProcessor } from './ScaleBaseProcessor.js';
 export class ScaleProcessor extends ScaleBaseProcessor {
 
 
-    private static readonly instanceC: ScaleProcessor = new ScaleProcessor();
+    static readonly instanceC: ScaleProcessor = new ScaleProcessor();
 
     public static getInstance(): ScaleBaseProcessor{
 
@@ -75,7 +75,7 @@ export class ScaleProcessor extends ScaleBaseProcessor {
 
     readonly commonStrings: CommonStrings = CommonStrings.getInstance()!;
 
-    private readonly imageScaleUtil: ImageScaleUtil = ImageScaleUtil.getInstance()!;
+    readonly imageScaleUtil: ImageScaleUtil = ImageScaleUtil.getInstance()!;
 
     public update(originalImage: Image, originalImageArray: Image[], ximageToShowArray: Image[], unused: number, scaleX: number, scaleY: number, maxScaleX: number, maxScaleY: number){
 

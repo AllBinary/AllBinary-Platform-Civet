@@ -87,9 +87,9 @@ export class CollidableCharacterBehavior extends CollidableDestroyableDamageable
 
         if(collisionType == collisionTypeFactory!.PICKUP) {
 
-            let collidableDestroyableDamageableLayer: CollidableDestroyableDamageableLayer = ownerLayer as CollidableDestroyableDamageableLayer;;
+            let collidableDestroyableDamageableLayer: CollidableDestroyableDamageableLayer = ownerLayer as unknown as CollidableDestroyableDamageableLayer;;
 
-            collidableDestroyableDamageableLayer!.getPickupBehavior()!.doPickupLayer(collidableInterfaceCompositeInterface as PickedUpLayerInterface);
+            collidableDestroyableDamageableLayer!.getPickupBehavior()!.doPickupLayer(collidableInterfaceCompositeInterface as unknown as PickedUpLayerInterface);
 
 
         }
