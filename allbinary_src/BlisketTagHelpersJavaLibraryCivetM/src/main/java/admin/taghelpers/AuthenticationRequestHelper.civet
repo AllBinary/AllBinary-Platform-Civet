@@ -162,10 +162,8 @@ export class AuthenticationRequestHelper extends TagHelper {
 
     generateNewPassword(): string{
 
-        if(this.weblisketSession != 
-            null
-            && this.weblisketSession!.getId() != 
-            null
+        if(this.weblisketSession != null
+            && this.weblisketSession!.getId() != null
         ) {
 
             let startIndex: number = this.weblisketSession!.getId()!.length!;;
@@ -229,8 +227,7 @@ export class AuthenticationRequestHelper extends TagHelper {
 
             if(jr$scmp(userInterface!.getMainEmail(), email) != 0) {
 
-                if(userInterface!.getSecondaryEmail() != 
-                    null
+                if(userInterface!.getSecondaryEmail() != null
                     && jr$scmp(userInterface!.getSecondaryEmail(), email) != 0) {
 
                     if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.TAGHELPER)) {
@@ -446,8 +443,7 @@ export class AuthenticationRequestHelper extends TagHelper {
             let userInterface: UserInterface = userEntityInterface!.getUser(userName)!;;
 
 
-            if(userInterface!.getRole() == 
-                null
+            if(userInterface!.getRole() == null
             ) {
 
                 if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.TAGHELPER)) {

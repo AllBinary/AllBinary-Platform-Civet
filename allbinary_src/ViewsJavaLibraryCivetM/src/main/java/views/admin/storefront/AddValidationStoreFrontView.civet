@@ -119,8 +119,7 @@ export class AddValidationStoreFrontView extends HttpContextView implements Vali
         this.newStoreFrontInterface= new StoreFront(this.getPageContext()!.getRequest() as unknown as HttpServletRequest) as unknown as StoreFrontInterface;
 
 
-        if(this.newStoreFrontInterface!.getName() == 
-            null
+        if(this.newStoreFrontInterface!.getName() == null
         )
             this.newStoreFrontInterface!.setName(this.getWeblisketSession()!.getStoreName());
     }
@@ -139,8 +138,7 @@ export class AddValidationStoreFrontView extends HttpContextView implements Vali
             }
 
 
-            if(StoreFrontFactory.getInstance(this.newStoreFrontInterface!.getName()) != 
-                null
+            if(StoreFrontFactory.getInstance(this.newStoreFrontInterface!.getName()) != null
             ) {
                 valid= false;
 
@@ -219,8 +217,7 @@ export class AddValidationStoreFrontView extends HttpContextView implements Vali
             }
 
 
-            if(StoreFrontFactory.getInstance(this.newStoreFrontInterface!.getName()) != 
-                null
+            if(StoreFrontFactory.getInstance(this.newStoreFrontInterface!.getName()) != null
             ) {
                 stringBuffer!.append("Store name already used<br/>");
 

@@ -100,8 +100,7 @@ export class DeleteFileValidationView extends InventoryItemView implements Valid
         let hashMap: HashMap<any, any> = new RequestParams(this.request).toHashMap()!;;
 
 
-        if(hashMap == 
-            null
+        if(hashMap == null
         )
 
             throw new Exception("No Request Params Found");
@@ -114,8 +113,7 @@ export class DeleteFileValidationView extends InventoryItemView implements Valid
     public isValid(): Boolean{
 
         try { 
-            if(this.id == 
-                null
+            if(this.id == null
                 ||  !StringValidationUtil.getInstance()!.isNumber(this.id)) {
 
 
@@ -129,8 +127,7 @@ export class DeleteFileValidationView extends InventoryItemView implements Valid
             this.itemInterface= InventoryEntityFactory.getInstance()!.getInventoryEntityInstance()!.getItem(this.id);
 
 
-            if(this.itemInterface == 
-                null
+            if(this.itemInterface == null
             )
 
 
@@ -188,8 +185,7 @@ export class DeleteFileValidationView extends InventoryItemView implements Valid
             let stringBuffer: StringMaker = new StringMaker();;
 
 
-            if(this.id == 
-                null
+            if(this.id == null
                 ||  !StringValidationUtil.getInstance()!.isNumber(this.id)) {
                 stringBuffer!.append("Id is not valid.<br />");
 
@@ -197,8 +193,7 @@ export class DeleteFileValidationView extends InventoryItemView implements Valid
             }
 
 
-            if(InventoryEntityFactory.getInstance()!.getInventoryEntityInstance()!.getItem(this.id) == 
-                null
+            if(InventoryEntityFactory.getInstance()!.getInventoryEntityInstance()!.getItem(this.id) == null
             ) {
                 stringBuffer!.append("Item does not exist.<br />");
 

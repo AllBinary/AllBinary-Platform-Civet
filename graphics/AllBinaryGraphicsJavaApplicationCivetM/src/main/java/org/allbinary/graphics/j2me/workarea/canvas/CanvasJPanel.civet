@@ -216,8 +216,7 @@ export class CanvasJPanel extends JPanel implements MouseListener, MouseMotionLi
 
     gameInputStrings: GameInputStrings = GameInputStrings.getInstance()!;
 
-    selectedTool: GraphicItemInterface = 
-        null;
+    selectedTool: GraphicItemInterface = null;
 
     graphicItemHashMap: HashMap<any, any>;
 
@@ -363,8 +362,7 @@ export class CanvasJPanel extends JPanel implements MouseListener, MouseMotionLi
 
         this.setCanvasDimension(new IntegerDimension(0, 0));
 
-        this.selectedTool= 
-            null;
+        this.selectedTool= null;
 
         this.addKeyListener(this);
 
@@ -569,10 +567,8 @@ export class CanvasJPanel extends JPanel implements MouseListener, MouseMotionLi
                     let pointTwo: GPoint = GPoint.getInstance(graphicItem!.removePoint())!;;
 
 
-                    if(pointOne != 
-                        null
-                        && pointTwo != 
-                        null
+                    if(pointOne != null
+                        && pointTwo != null
                     ) {
                         newGraphicItem!.addPoint(pointOne);
 
@@ -720,8 +716,7 @@ export class CanvasJPanel extends JPanel implements MouseListener, MouseMotionLi
             this.canvasTreeNode!.add(newNode);
 
 
-            if(this.getSelectedTool() == 
-                null
+            if(this.getSelectedTool() == null
             ) {
 
 
@@ -970,8 +965,7 @@ export class CanvasJPanel extends JPanel implements MouseListener, MouseMotionLi
 
     public repaint(){
 
-        if(this.grid != 
-            null
+        if(this.grid != null
         ) {
             this.grid.isChanged= true;
 
@@ -1005,8 +999,7 @@ export class CanvasJPanel extends JPanel implements MouseListener, MouseMotionLi
         StatusFactory.getInstance()!.setStatusNoLog(MouseStrings.getInstance()!.MOUSE_CLICKED_LABEL + this.logMouseEvent(mouseEvent));
 
 
-        if(this.getSelectedTool() != 
-            null
+        if(this.getSelectedTool() != null
             && this.getSelectedTool()!.isActive()) {
 
             let graphicItem: GraphicItemInterface = this.getSelectedTool()!;;
@@ -1023,8 +1016,7 @@ export class CanvasJPanel extends JPanel implements MouseListener, MouseMotionLi
             let graphicItem: GraphicItemInterface = this.getSelectedTool()!;;
 
 
-            if(graphicItem != 
-                null
+            if(graphicItem != null
             ) {
                 graphicItem!.mouseClicked(mouseEvent, this.getXPixelsPerWorkAreaPixel(), this.getYPixelsPerWorkAreaPixel());
 
@@ -1063,8 +1055,7 @@ export class CanvasJPanel extends JPanel implements MouseListener, MouseMotionLi
         StatusFactory.getInstance()!.setStatusNoLog(MouseStrings.getInstance()!.MOUSE_PRESSED_LABEL + this.logMouseEvent(mouseEvent));
 
 
-        if(this.getSelectedTool() != 
-            null
+        if(this.getSelectedTool() != null
         ) {
 
             let graphicItem: GraphicItemInterface = this.getSelectedTool()!;;
@@ -1090,8 +1081,7 @@ export class CanvasJPanel extends JPanel implements MouseListener, MouseMotionLi
         let graphicItem: GraphicItemInterface = this.getSelectedTool()!;;
 
 
-        if(graphicItem != 
-            null
+        if(graphicItem != null
         ) {
             graphicItem!.mouseReleased(mouseEvent, this.getXPixelsPerWorkAreaPixel(), this.getYPixelsPerWorkAreaPixel());
 
@@ -1114,8 +1104,7 @@ export class CanvasJPanel extends JPanel implements MouseListener, MouseMotionLi
         let graphicItem: GraphicItemInterface = this.getSelectedTool()!;;
 
 
-        if(graphicItem != 
-            null
+        if(graphicItem != null
         ) {
             graphicItem!.mouseDragged(mouseEvent, this.getXPixelsPerWorkAreaPixel(), this.getYPixelsPerWorkAreaPixel());
 
@@ -1135,8 +1124,7 @@ export class CanvasJPanel extends JPanel implements MouseListener, MouseMotionLi
         StatusFactory.getInstance()!.setStatusNoLog(MouseStrings.getInstance()!.MOUSE_MOVED_LABEL + this.logMouseEvent(mouseEvent));
 
 
-        if(this.getSelectedTool() != 
-            null
+        if(this.getSelectedTool() != null
             && this.getSelectedTool()!.isActive()) {
 
             let graphicItem: GraphicItemInterface = this.getSelectedTool()!;;
@@ -1247,8 +1235,7 @@ export class CanvasJPanel extends JPanel implements MouseListener, MouseMotionLi
         }
 
 
-        if(this.getSelectedTool() != 
-            null
+        if(this.getSelectedTool() != null
             && this.getSelectedTool()!.isActive()) {
             StatusFactory.getInstance()!.setStatus("Key Pressed for Tool");
 
@@ -1298,8 +1285,7 @@ export class CanvasJPanel extends JPanel implements MouseListener, MouseMotionLi
         let graphicItemInterface: GraphicItemInterface = this.getGraphicItemHashMap()!.get(evt.getTreeNode()) as unknown as GraphicItemInterface;;
 
 
-        if(graphicItemInterface != 
-            null
+        if(graphicItemInterface != null
         ) {
             graphicItemInterface!.setColor(Color.WHITE);
 
@@ -1318,8 +1304,7 @@ export class CanvasJPanel extends JPanel implements MouseListener, MouseMotionLi
         let graphicItemInterface: GraphicItemInterface = this.getGraphicItemHashMap()!.get(evt.getTreeNode()) as unknown as GraphicItemInterface;;
 
 
-        if(graphicItemInterface != 
-            null
+        if(graphicItemInterface != null
         ) {
             graphicItemInterface!.setColor(Color.YELLOW);
 
@@ -1378,8 +1363,7 @@ export class CanvasJPanel extends JPanel implements MouseListener, MouseMotionLi
         let graphicItem: GraphicItemInterface = this.getGraphicItemHashMap()!.get(treeNode) as unknown as GraphicItemInterface;;
 
 
-        if(graphicItem != 
-            null
+        if(graphicItem != null
         ) {
             this.duplicateGraphicItem(graphicItem);
 
@@ -1403,8 +1387,7 @@ export class CanvasJPanel extends JPanel implements MouseListener, MouseMotionLi
         let graphicItem: GraphicItemInterface = this.getGraphicItemHashMap()!.get(treeNode) as unknown as GraphicItemInterface;;
 
 
-        if(graphicItem != 
-            null
+        if(graphicItem != null
         ) {
             graphicItem!.addAngle(event.getAngle());
 

@@ -216,8 +216,7 @@ export class LinuxHardware
         let cpu: Cpu = new Cpu();;
 
 
-        if(cpu != 
-            null
+        if(cpu != null
         ) {
             this.cpuInterfaceVector!.add(cpu);
 
@@ -248,8 +247,7 @@ export class LinuxHardware
 
     init$overload1(filePath: string){
 
-        let lineNumberReader: LineNumberReader = 
-            null;;
+        let lineNumberReader: LineNumberReader = null;;
 
 
         try {
@@ -314,8 +312,7 @@ export class LinuxHardware
             lineNumberReader= new LineNumberReader(pciFile);
 
 
-            if(lineNumberReader == 
-                null
+            if(lineNumberReader == null
             ) {
 
                 let fileVector: BasicArrayList = SubDirectory.getInstance()!.search(filePath, AbFile.createAbFile(FilePathData.getInstance()!.PATH_START))!;;
@@ -331,8 +328,7 @@ export class LinuxHardware
                 }
 
 
-                if(lineNumberReader == 
-                    null
+                if(lineNumberReader == null
                 ) {
 
 
@@ -346,8 +342,7 @@ export class LinuxHardware
             }
 
 
-            if(lineNumberReader != 
-                null
+            if(lineNumberReader != null
             ) {
 
                 if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.OS)) {
@@ -360,8 +355,7 @@ export class LinuxHardware
                 let nextLine: string = lineNumberReader!.readLine()!;;
 
 
-                while(nextLine != 
-                    null
+                while(nextLine != null
                 ) {
 
                     if(this.isNextHardware(nextLine)) {
@@ -405,8 +399,7 @@ export class LinuxHardware
                         nextLine= lineNumberReader!.readLine();
 
 
-                        if(nextLine == 
-                            null
+                        if(nextLine == null
                             || this.isNextHardware(nextLine)) {
                             break;
 
@@ -420,8 +413,7 @@ export class LinuxHardware
                     let componentInterface: HardwareComponentInterface = PCComponentFactory.getInstance()!.getInstance(componentType, componentData!.toString())!;;
 
 
-                    if(componentInterface != 
-                        null
+                    if(componentInterface != null
                     ) {
                         this.componentInterfaceVector!.add(componentInterface);
 
@@ -448,8 +440,7 @@ export class LinuxHardware
 
         }
         finally { 
-            if(lineNumberReader != 
-                null
+            if(lineNumberReader != null
             )
                 lineNumberReader!.close();
         }
@@ -635,8 +626,7 @@ export class LinuxHardware
 
     public isNextHardware(nextLine: string): boolean{
 
-        if(nextLine != 
-            null
+        if(nextLine != null
         ) {
 
             let index: number = nextLine!.indexOf("Bus")!;;

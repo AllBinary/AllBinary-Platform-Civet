@@ -70,28 +70,24 @@ export class ProfileActionScriptConditionFactory
 
     public static getInstance(node: Node): ProfileActionScriptConditionInterface{
 
-        let profileActionScriptConditionInterface: ProfileActionScriptConditionInterface = 
-            null;;
+        let profileActionScriptConditionInterface: ProfileActionScriptConditionInterface = null;;
 
 
-        if(DomSearchHelper.getNodeNoThrow(ColorAtActionScriptConditionData.NAME, node.getChildNodes()) != 
-            null
+        if(DomSearchHelper.getNodeNoThrow(ColorAtActionScriptConditionData.NAME, node.getChildNodes()) != null
         ) {
             profileActionScriptConditionInterface= new ColorAtActionScriptCondition(node);
 
 
         }
 
-        else  if(DomSearchHelper.getNodeNoThrow(TimeIntervalActionScriptConditionData.NAME, node.getChildNodes()) != 
-            null
+        else  if(DomSearchHelper.getNodeNoThrow(TimeIntervalActionScriptConditionData.NAME, node.getChildNodes()) != null
         ) {
             profileActionScriptConditionInterface= new TimeIntervalActionScriptCondition(node);
 
 
         }
 
-        else  if(DomSearchHelper.getNodeNoThrow(AlwaysActionScriptConditionData.NAME, node.getChildNodes()) != 
-            null
+        else  if(DomSearchHelper.getNodeNoThrow(AlwaysActionScriptConditionData.NAME, node.getChildNodes()) != null
         ) {
             profileActionScriptConditionInterface= new AlwaysActionScriptCondition(node);
 

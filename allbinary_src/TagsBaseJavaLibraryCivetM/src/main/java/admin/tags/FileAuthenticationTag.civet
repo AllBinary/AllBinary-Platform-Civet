@@ -219,8 +219,7 @@ export class FileAuthenticationTag extends CustomTagSupport {
 
     public nextAttempt(){
 
-        if(this.attemptsInteger != 
-            null
+        if(this.attemptsInteger != null
             && jr$int(this.attemptsInteger) > 0) {
             this.weblisketSession!.setAttempts(new Integer((jr$int(this.attemptsInteger) + 1 | 0)));
 
@@ -367,8 +366,7 @@ export class FileAuthenticationTag extends CustomTagSupport {
     isSessionOld(): boolean{
 
         try { 
-            if(this.role != 
-                null
+            if(this.role != null
             ) {
 
                 let timeCreated: number = this.weblisketSession!.getCreationTime()!;;
@@ -462,8 +460,7 @@ export class FileAuthenticationTag extends CustomTagSupport {
 
     isRarelyUsedSession(): Boolean{
 
-        if(this.role != 
-            null
+        if(this.role != null
         ) {
 
             let timeCreated: number = this.weblisketSession!.getCreationTime()!;;
@@ -673,8 +670,7 @@ export class FileAuthenticationTag extends CustomTagSupport {
                     let mustBeOfRole: BasicUserRole = this.roles.get(index) as unknown as BasicUserRole;;
 
 
-                    if(this.sessionUserName != 
-                        null
+                    if(this.sessionUserName != null
                         && jr$eq(this.role, mustBeOfRole)) {
 
 
@@ -739,10 +735,8 @@ export class FileAuthenticationTag extends CustomTagSupport {
             }
 
 
-            if(this.userName != 
-                null
-                && jr$scmp(this.userName, StringUtil.getInstance()!.EMPTY_STRING) != 0 && this.password != 
-                null
+            if(this.userName != null
+                && jr$scmp(this.userName, StringUtil.getInstance()!.EMPTY_STRING) != 0 && this.password != null
                 && jr$scmp(this.password, StringUtil.getInstance()!.EMPTY_STRING) != 0) {
 
                 let login: string;;
@@ -897,8 +891,7 @@ export class FileAuthenticationTag extends CustomTagSupport {
             }
 
 
-            if(this.command != 
-                null
+            if(this.command != null
             ) {
 
                 if(jr$scmp(this.command, GLOBALS2.CHANGEPASSWORD) == 0) {
@@ -1028,12 +1021,9 @@ export class FileAuthenticationTag extends CustomTagSupport {
                     }
 
 
-                    if((this.userName == 
-                            null
-                            || jr$scmp(this.userName, stringUtil!.EMPTY_STRING) == 0) && (this.password == 
-                            null
-                            || jr$scmp(this.password, stringUtil!.EMPTY_STRING) == 0) && this.roles != 
-                        null
+                    if((this.userName == null
+                            || jr$scmp(this.userName, stringUtil!.EMPTY_STRING) == 0) && (this.password == null
+                            || jr$scmp(this.password, stringUtil!.EMPTY_STRING) == 0) && this.roles != null
                         && this.isAuthenticationSessionValid()) {
 
                         if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.JSPTAG)) {
@@ -1067,10 +1057,8 @@ export class FileAuthenticationTag extends CustomTagSupport {
                     }
 
 
-                    if(this.userName != 
-                        null
-                        && this.password != 
-                        null
+                    if(this.userName != null
+                        && this.password != null
                         && this.processIfNewLogin()) {
 
                         if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.JSPTAG)) {
@@ -1160,10 +1148,8 @@ export class FileAuthenticationTag extends CustomTagSupport {
                         }
 
 
-                        if(this.userName != 
-                            null
-                            && jr$scmp(this.userName, StringUtil.getInstance()!.EMPTY_STRING) != 0 && this.password != 
-                            null
+                        if(this.userName != null
+                            && jr$scmp(this.userName, StringUtil.getInstance()!.EMPTY_STRING) != 0 && this.password != null
                             && jr$scmp(this.password, StringUtil.getInstance()!.EMPTY_STRING) != 0) {
                             pageContext!.getOut()!.print("Sorry your username and/or password is invalid.<p>");
 

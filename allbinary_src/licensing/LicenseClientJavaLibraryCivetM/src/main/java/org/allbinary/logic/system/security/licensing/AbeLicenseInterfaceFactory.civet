@@ -100,8 +100,7 @@ export class AbeLicenseInterfaceFactory
 
     checkPeriod: number = 36000000;
 
-    abeLicenseInterface: AbeLicenseInterface = 
-        null;
+    abeLicenseInterface: AbeLicenseInterface = null;
 
     private constructor(){
 
@@ -151,8 +150,7 @@ export class AbeLicenseInterfaceFactory
             this.abeLicenseInterface= licenseClient!.get(abeClientInformation);
 
 
-            if(this.abeLicenseInterface != 
-                null
+            if(this.abeLicenseInterface != null
             ) {
                 this.logUtil!.putF("Default Key: " + this.abeLicenseInterface!.getKey(AbeClientInformationData.getInstance()!.KEY), this, this.commonStrings!.GET);
 
@@ -204,11 +202,9 @@ export class AbeLicenseInterfaceFactory
         let currentTime: number = calendar.getTimeInMillis()!;;
 
 
-        if(this.abeLicenseInterface == 
-            null
+        if(this.abeLicenseInterface == null
             || this.abeLicenseInterface == AbeNoLicense.getInstance() ||  !this.abeLicenseInterface!.hasKey() || this.isCheck() || jr$lsub(currentTime, this.checkPeriod) > this.time) {
-            this.abeLicenseInterface= 
-                null;
+            this.abeLicenseInterface= null;
 
             this.time= currentTime;
 

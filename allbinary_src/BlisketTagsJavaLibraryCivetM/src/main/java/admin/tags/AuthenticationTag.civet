@@ -424,8 +424,7 @@ export class AuthenticationTag extends CustomTagSupport {
             let addressHelperClass: Function = anyType!.constructor!;;
 
 
-            let methodParams: Function[] = 
-                [
+            let methodParams: Function[] = [
                 this.userName!.constructor, this.password.constructor, this.roles.constructor
             ];;
 
@@ -433,8 +432,7 @@ export class AuthenticationTag extends CustomTagSupport {
             let method: Method = addressHelperClass!.getMethod("isRoleValid", methodParams)!;;
 
 
-            let methodArgs: any[] = 
-                [
+            let methodArgs: any[] = [
                 this.userName,this.password,this.roles
             ];;
 
@@ -617,8 +615,7 @@ export class AuthenticationTag extends CustomTagSupport {
             let addressHelperClass: Function = anyType!.constructor!;;
 
 
-            let methodParams: Function[] = 
-                [
+            let methodParams: Function[] = [
                 this.roles.constructor
             ];;
 
@@ -626,8 +623,7 @@ export class AuthenticationTag extends CustomTagSupport {
             let method: Method = addressHelperClass!.getMethod("isAuthenticationSessionValid", methodParams)!;;
 
 
-            let methodArgs: any[] = 
-                [
+            let methodArgs: any[] = [
                 this.roles
             ];;
 
@@ -686,8 +682,7 @@ export class AuthenticationTag extends CustomTagSupport {
             let helperClass: Function = anyType!.constructor!;;
 
 
-            let methodParams: Function[] = 
-                [
+            let methodParams: Function[] = [
                 this.userName!.constructor, this.password.constructor
             ];;
 
@@ -695,8 +690,7 @@ export class AuthenticationTag extends CustomTagSupport {
             let method: Method = helperClass!.getMethod("processIfNewLogin", methodParams)!;;
 
 
-            let methodArgs: any[] = 
-                [
+            let methodArgs: any[] = [
                 this.userName,this.password
             ];;
 
@@ -828,8 +822,7 @@ export class AuthenticationTag extends CustomTagSupport {
             }
 
 
-            if(this.command != 
-                null
+            if(this.command != null
             ) {
                 this.propertiesHashMap= StdUtil.getInstance()!.createHashMap();
 
@@ -997,12 +990,9 @@ export class AuthenticationTag extends CustomTagSupport {
                     }
 
 
-                    if((this.userName == 
-                            null
-                            || jr$scmp(this.userName, stringUtil!.EMPTY_STRING) == 0) && (this.password == 
-                            null
-                            || jr$scmp(this.password, stringUtil!.EMPTY_STRING) == 0) && this.roles != 
-                        null
+                    if((this.userName == null
+                            || jr$scmp(this.userName, stringUtil!.EMPTY_STRING) == 0) && (this.password == null
+                            || jr$scmp(this.password, stringUtil!.EMPTY_STRING) == 0) && this.roles != null
                         && this.isAuthenticationSessionValid()) {
 
                         if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.JSPTAG)) {
@@ -1036,10 +1026,8 @@ export class AuthenticationTag extends CustomTagSupport {
                     }
 
 
-                    if(this.userName != 
-                        null
-                        && this.password != 
-                        null
+                    if(this.userName != null
+                        && this.password != null
                         && this.processIfNewLogin()) {
 
                         if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.JSPTAG)) {
@@ -1129,10 +1117,8 @@ export class AuthenticationTag extends CustomTagSupport {
                         }
 
 
-                        if(this.userName != 
-                            null
-                            && jr$scmp(this.userName, stringUtil!.EMPTY_STRING) != 0 && this.password != 
-                            null
+                        if(this.userName != null
+                            && jr$scmp(this.userName, stringUtil!.EMPTY_STRING) != 0 && this.password != null
                             && jr$scmp(this.password, stringUtil!.EMPTY_STRING) != 0) {
                             pageContext!.getOut()!.print("Sorry your username and/or password is invalid.<p/>");
 

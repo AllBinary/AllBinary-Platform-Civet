@@ -124,8 +124,7 @@ export class BasketRequestHelper extends TagHelper {
         let storeName: string = propertiesHashMap!.get(StoreFrontData.getInstance()!.NAME) as string;;
 
 
-        if(storeName != 
-            null
+        if(storeName != null
         ) {
             this.storeFrontInterface= StoreFrontFactory.getInstance(storeName);
 
@@ -156,17 +155,14 @@ export class BasketRequestHelper extends TagHelper {
     public addItemToBasket(): Boolean{
 
         try { 
-            if(this.id != 
-                null
-                && this.num != 
-                null
+            if(this.id != null
+                && this.num != null
             ) {
 
                 let basket: BasketInterface = this.weblisketSession!.getOrder()!.getBasket()!;;
 
 
-                if(InventoryEntityFactory.getInstance()!.getInventoryEntityInstance()!.getItem(this.id) == 
-                    null
+                if(InventoryEntityFactory.getInstance()!.getInventoryEntityInstance()!.getItem(this.id) == null
                 ) {
 
 
@@ -223,8 +219,7 @@ export class BasketRequestHelper extends TagHelper {
     public removeItemFromBasket(): Boolean{
 
         try { 
-            if(this.id != 
-                null
+            if(this.id != null
             ) {
 
                 let basket: BasketInterface = this.weblisketSession!.getOrder()!.getBasket()!;;
@@ -278,10 +273,8 @@ export class BasketRequestHelper extends TagHelper {
             let basket: BasketInterface = this.weblisketSession!.getOrder()!.getBasket()!;;
 
 
-            if(this.id != 
-                null
-                && this.num != 
-                null
+            if(this.id != null
+                && this.num != null
             )
                 basket.adjustItem(this.id, this.num);
 

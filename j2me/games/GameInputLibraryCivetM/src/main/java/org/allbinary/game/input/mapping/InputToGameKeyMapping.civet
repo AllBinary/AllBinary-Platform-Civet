@@ -115,8 +115,7 @@ export class InputToGameKeyMapping extends InputMapping {
 
     readonly gameKeyFactory: GameKeyFactory = GameKeyFactory.getInstance()!;
 
-    readonly mappedGameKeys: GameKey[] = 
-        [
+    readonly mappedGameKeys: GameKey[] = [
         this.gameKeyFactory!.UP,this.gameKeyFactory!.DOWN,this.gameKeyFactory!.LEFT,this.gameKeyFactory!.RIGHT
     ];
 
@@ -256,8 +255,7 @@ export class InputToGameKeyMapping extends InputMapping {
                 let input: Input = inputFactory!.getInstanceById(index)!;;
 
 
-                if(input != 
-                    null
+                if(input != null
                 ) {
                     list.add(input);
 
@@ -325,8 +323,7 @@ export class InputToGameKeyMapping extends InputMapping {
 
 
         for (
-            let index: number = this.mappedGameKeys!.length
-            ;--index >= 0; ) {
+            let index: number = this.mappedGameKeys!.length;--index >= 0; ) {
             nextKey= canvas.getKeyCode(this.mappedGameKeys[index]!.getId());
 
 
@@ -373,8 +370,7 @@ export class InputToGameKeyMapping extends InputMapping {
 
 
                 for (
-                    let index: number = negativePlatformToGameKeyMapping!.length
-                    ;--index >= 0; ) {
+                    let index: number = negativePlatformToGameKeyMapping!.length;--index >= 0; ) {
                     negativePlatformToGameKeyMapping[index]= this.gameKeyFactory!.NONE;
 
                 }
@@ -389,8 +385,7 @@ export class InputToGameKeyMapping extends InputMapping {
 
 
             for (
-                let index: number = this.mappedGameKeys!.length
-                ;--index >= 0; ) {
+                let index: number = this.mappedGameKeys!.length;--index >= 0; ) {
                 this.initGameKey(canvas, this.mappedGameKeys[index]!);
 
             }

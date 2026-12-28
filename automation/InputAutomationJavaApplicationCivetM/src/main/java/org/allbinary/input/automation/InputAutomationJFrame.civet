@@ -267,8 +267,7 @@ export class InputAutomationJFrame extends JFrame implements InputAutomationConf
                         InputRobotFactory.getInstance()!.addListener(InputAutomationJFrame.getInstance());
 
 
-                        if(inputAutomationBundleActivatorListenerInterface != 
-                            null
+                        if(inputAutomationBundleActivatorListenerInterface != null
                         ) {
                             inputAutomationBundleActivatorListenerInterface!.registerAsService();
 
@@ -372,8 +371,7 @@ export class InputAutomationJFrame extends JFrame implements InputAutomationConf
         let inputAutomationModuleConfigurationList: List<InputAutomationModuleConfiguration> = inputAutomationConfigurationFactory!.inputAutomationConfiguration!.getInputAutomationModuleConfigurationList()!;;
 
 
-        if(inputAutomationModuleConfigurationList == 
-            null
+        if(inputAutomationModuleConfigurationList == null
         ) {
 
         }
@@ -759,8 +757,7 @@ export class InputAutomationJFrame extends JFrame implements InputAutomationConf
             this.logUtil!.putF("Stopping", this, "focusGained");
 
 
-            if(this.runnableInterface != 
-                null
+            if(this.runnableInterface != null
             ) {
                 this.runnableInterface!.setRunning(false);
 
@@ -787,8 +784,7 @@ export class InputAutomationJFrame extends JFrame implements InputAutomationConf
             let gameAutomationRobotModuleNameString: string = this.inputAutomationModuleJList!.getSelectedValue() as string;;
 
 
-            if(gameAutomationRobotModuleNameString != 
-                null
+            if(gameAutomationRobotModuleNameString != null
             ) {
                 this.inputAutomationModuleInterface= this.inputAutomationModuleFactory!.getInstance(gameAutomationRobotModuleNameString);
 
@@ -832,8 +828,7 @@ export class InputAutomationJFrame extends JFrame implements InputAutomationConf
 
     stopJMenuItemActionPerformed(evt: ActionEvent){
 
-        if(this.runnableInterface != 
-            null
+        if(this.runnableInterface != null
         ) {
             this.runnableInterface!.setRunning(false);
 
@@ -857,14 +852,12 @@ export class InputAutomationJFrame extends JFrame implements InputAutomationConf
             this.logUtil!.putF("Starting", this, "startJMenuItemActionPerformed");
 
 
-            if(this.inputAutomationModuleInterface != 
-                null
+            if(this.inputAutomationModuleInterface != null
             ) {
                 this.runnableInterface= this.inputAutomationModuleInterface!.getInstance();
 
 
-                if(this.runnableInterface != 
-                    null
+                if(this.runnableInterface != null
                 ) {
                     this.thread= new Thread(this.runnableInterface);
 
@@ -1021,8 +1014,7 @@ export class InputAutomationJFrame extends JFrame implements InputAutomationConf
             let inputAutomationModuleConfigurationList: List<InputAutomationModuleConfiguration> = inputAutomationConfiguration!.getInputAutomationModuleConfigurationList()!;;
 
 
-            if(inputAutomationModuleConfigurationList == 
-                null
+            if(inputAutomationModuleConfigurationList == null
             ) {
 
                 let logUtil: LogUtil = LogUtil.getInstance()!;;

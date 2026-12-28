@@ -237,8 +237,7 @@ export class AuthenticationHelper extends TagHelper {
 
     public isSessionOld(): Boolean{
 
-        if(this.role != 
-            null
+        if(this.role != null
         ) {
 
             let timeCreated: number = this.weblisketSession!.getCreationTime()!;;
@@ -310,8 +309,7 @@ export class AuthenticationHelper extends TagHelper {
 
     isRarelyUsedSession(): Boolean{
 
-        if(this.role != 
-            null
+        if(this.role != null
         ) {
 
             let timeCreated: number = this.weblisketSession!.getCreationTime()!;;
@@ -490,14 +488,12 @@ export class AuthenticationHelper extends TagHelper {
     public isAuthenticationSessionValid(roles: BasicArrayList): Boolean{
 
         try { 
-            if(this.role != 
-                null
+            if(this.role != null
             ) {
 
                 if(this.isAuthenticated()) {
 
-                    if(this.sessionUserName != 
-                        null
+                    if(this.sessionUserName != null
                     ) {
 
                         let basicUserRole: BasicUserRole = this.role.getBasicUserRole()!;;
@@ -611,8 +607,7 @@ export class AuthenticationHelper extends TagHelper {
 
     public nextAttempt(){
 
-        if(this.attemptsInteger != 
-            null
+        if(this.attemptsInteger != null
             && jr$int(this.attemptsInteger) > 0) {
             this.weblisketSession!.setAttempts(new Integer((jr$int(this.attemptsInteger) + 1 | 0)));
 
@@ -638,10 +633,8 @@ export class AuthenticationHelper extends TagHelper {
             }
 
 
-            if(userName != 
-                null
-                && jr$scmp(userName, StringUtil.getInstance()!.EMPTY_STRING) != 0 && password != 
-                null
+            if(userName != null
+                && jr$scmp(userName, StringUtil.getInstance()!.EMPTY_STRING) != 0 && password != null
                 && jr$scmp(password, StringUtil.getInstance()!.EMPTY_STRING) != 0) {
 
                 let login: string;;
@@ -787,8 +780,7 @@ export class AuthenticationHelper extends TagHelper {
             stringBuffer!.append("Time Since Last Access: " + (jr$lsub(calendar.getTimeInMillis(), lastAccess)) + "<br/>\n");
 
 
-            if(this.role != 
-                null
+            if(this.role != null
             ) {
                 stringBuffer!.append("Auth: ");
 

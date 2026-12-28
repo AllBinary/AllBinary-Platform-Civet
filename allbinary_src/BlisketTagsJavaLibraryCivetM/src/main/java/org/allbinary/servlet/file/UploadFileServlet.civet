@@ -140,8 +140,7 @@ export class UploadFileServlet extends HttpServlet {
         let isError: boolean = false;;
 
 
-        let inputStream: InputStream = 
-            null;;
+        let inputStream: InputStream = null;;
 
 
         try {
@@ -153,8 +152,7 @@ export class UploadFileServlet extends HttpServlet {
             let filePath: string = this.requestHashMap!.get(FileUploadData.getInstance()!.UPLOAD_TO_FILE_PATH) as string;;
 
 
-            if(filePath == 
-                null
+            if(filePath == null
             ) {
                 isError= true;
 
@@ -246,16 +244,14 @@ export class UploadFileServlet extends HttpServlet {
 
     saveFile(filePath: string){
 
-        let fileOutputStream: AbFileOutputStream = 
-            null;;
+        let fileOutputStream: AbFileOutputStream = null;;
 
 
         try { 
             let fileItem: FileItem = this.requestHashMap!.get(FileUploadData.getInstance()!.FILE_DATA) as unknown as FileItem;;
 
 
-            if(fileItem != 
-                null
+            if(fileItem != null
                 && fileItem!.getSize() > 1) {
                 this.fileName= HttpRequestUtil.getInstance()!.generateFileName(fileItem!.getName());
 
@@ -310,8 +306,7 @@ export class UploadFileServlet extends HttpServlet {
 
         }
         finally { 
-            if(fileOutputStream != 
-                null
+            if(fileOutputStream != null
             ) {
                 fileOutputStream!.close();
 

@@ -143,8 +143,7 @@ export class WeblisketSession
         this.session= request.getSession(true);
 
 
-        if(this.getStoreName() == 
-            null
+        if(this.getStoreName() == null
         ) {
             this.setStoreName(propertiesHashMap!.get(StoreFrontData.getInstance()!.NAME) as string);
 
@@ -307,8 +306,7 @@ export class WeblisketSession
         let userRole: UserRole = this.session.getAttribute(UserRoleData.NAME.toString()) as unknown as UserRole;;
 
 
-        if(userRole != 
-            null
+        if(userRole != null
         ) {
 
 
@@ -347,8 +345,7 @@ export class WeblisketSession
             let orderInterface: OrderInterface = this.session.getAttribute(basketName) as unknown as OrderInterface;;
 
 
-            if(orderInterface == 
-                null
+            if(orderInterface == null
             ) {
                 orderInterface= new Order(new Basket()) as unknown as OrderInterface;
 

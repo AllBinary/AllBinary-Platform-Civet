@@ -225,15 +225,13 @@ export class OpenGLCapabilities
             let GL_SHADING_LANGUAGE_VERSION: number = 0x8b8c;;
 
 
-            let fixedES: boolean = this.glVersionString != 
-                null
+            let fixedES: boolean = this.glVersionString != null
                 && (this.glVersionString!.startsWith("OpenGL ES-CM 1.") || this.glVersionString!.startsWith("OpenGL ES-CL 1.") || this.glVersionString!.startsWith("OpenGL ES 1."));;
 
             this.glShaderVersionString= (fixedES ? null : gl.glGetString(GL_SHADING_LANGUAGE_VERSION));
 
 
-            if(this.glShaderVersionString == 
-                null
+            if(this.glShaderVersionString == null
             ) {
                 this.glShaderVersionString= this.stringUtil!.EMPTY_STRING;
 
@@ -242,8 +240,7 @@ export class OpenGLCapabilities
 
 
             try { 
-                if(this.glShaderVersionString != 
-                    null
+                if(this.glShaderVersionString != null
                     && this.glShaderVersionString!.indexOf('.') >= 0) {
 
                     let startIndex: number = this.glShaderVersionString!.lastIndexOf(' ')!;;
@@ -307,8 +304,7 @@ export class OpenGLCapabilities
             }
 
 
-            if(this.glRenderer == 
-                null
+            if(this.glRenderer == null
             ) {
                 this.glRenderer= this.stringUtil!.EMPTY_STRING;
 
@@ -334,8 +330,7 @@ export class OpenGLCapabilities
             this.glExtensionDrawTexture= false;
 
 
-            if(this.glVersionString == 
-                null
+            if(this.glVersionString == null
             ) {
                 this.glVersionString= this.stringUtil!.EMPTY_STRING;
 
@@ -400,8 +395,7 @@ export class OpenGLCapabilities
             }
 
 
-            if(this.glVendor == 
-                null
+            if(this.glVendor == null
             ) {
                 this.glVendor= this.stringUtil!.EMPTY_STRING;
 
@@ -409,8 +403,7 @@ export class OpenGLCapabilities
             }
 
 
-            if(this.glExtensions == 
-                null
+            if(this.glExtensions == null
             ) {
                 this.glExtensions= this.stringUtil!.EMPTY_STRING;
 

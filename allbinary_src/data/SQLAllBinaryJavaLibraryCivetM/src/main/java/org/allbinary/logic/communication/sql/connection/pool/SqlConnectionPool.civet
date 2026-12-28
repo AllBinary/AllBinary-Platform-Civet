@@ -100,8 +100,7 @@ export class SqlConnectionPool
 
     readonly stdUtil: StdUtil = StdUtil.getInstance()!;
 
-    connectionHashMap: HashMap<any, any> = 
-        null;
+    connectionHashMap: HashMap<any, any> = null;
 
     readonly FIRST_NEW_CONNECTION_CREATED: string = "First New Connection Created: ";
 
@@ -140,8 +139,7 @@ export class SqlConnectionPool
         //mutex.withLock
 
 
-        if(this.connectionHashMap == 
-            null
+        if(this.connectionHashMap == null
         ) {
             this.connectionHashMap= this.stdUtil!.createHashMap();
 
@@ -166,8 +164,7 @@ export class SqlConnectionPool
             let connectionVector: BasicArrayList = this.connectionHashMap!.get(url) as unknown as BasicArrayList;;
 
 
-            if(connectionVector == 
-                null
+            if(connectionVector == null
             ) {
                 connectionVector= new BasicArrayListD();
 
@@ -316,8 +313,7 @@ export class SqlConnectionPool
             let connectionVector: BasicArrayList;;
 
 
-            if(this.connectionHashMap == 
-                null
+            if(this.connectionHashMap == null
             ) {
                 this.connectionHashMap= this.stdUtil!.createHashMap();
 
@@ -332,8 +328,7 @@ export class SqlConnectionPool
                 connectionVector= this.connectionHashMap!.get(url) as unknown as BasicArrayList;
 
 
-                if(connectionVector == 
-                    null
+                if(connectionVector == null
                 ) {
                     connectionVector= new BasicArrayListD();
 

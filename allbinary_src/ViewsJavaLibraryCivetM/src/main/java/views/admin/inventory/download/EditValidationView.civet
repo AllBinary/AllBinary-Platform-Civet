@@ -125,8 +125,7 @@ export class EditValidationView extends DownloadableInventoryItemView implements
         let hashMap: HashMap<any, any> = new RequestParams(this.request).toHashMap()!;;
 
 
-        if(hashMap == 
-            null
+        if(hashMap == null
         ) {
 
 
@@ -147,8 +146,7 @@ export class EditValidationView extends DownloadableInventoryItemView implements
 
     public isValid(): Boolean{
 
-        if(this.id == 
-            null
+        if(this.id == null
             ||  !StringValidationUtil.getInstance()!.isNumber(this.id)) {
 
 
@@ -162,8 +160,7 @@ export class EditValidationView extends DownloadableInventoryItemView implements
         this.itemInterface= InventoryEntityFactory.getInstance()!.getInventoryEntityInstance()!.getItem(this.id);
 
 
-        if(this.itemInterface == 
-            null
+        if(this.itemInterface == null
         ) {
 
 
@@ -247,8 +244,7 @@ export class EditValidationView extends DownloadableInventoryItemView implements
         let stringBuffer: StringMaker = new StringMaker();;
 
 
-        if(this.id == 
-            null
+        if(this.id == null
             ||  !StringValidationUtil.getInstance()!.isNumber(this.id)) {
             stringBuffer!.append("Id is not valid.<br />");
 
@@ -256,8 +252,7 @@ export class EditValidationView extends DownloadableInventoryItemView implements
         }
 
 
-        if(InventoryEntityFactory.getInstance()!.getInventoryEntityInstance()!.getItem(this.id) == 
-            null
+        if(InventoryEntityFactory.getInstance()!.getInventoryEntityInstance()!.getItem(this.id) == null
         ) {
             stringBuffer!.append("Item does not exist.<br />");
 
@@ -270,8 +265,7 @@ export class EditValidationView extends DownloadableInventoryItemView implements
 
         if(downloadable != 0) {
 
-            if(this.downloadableItem == 
-                null
+            if(this.downloadableItem == null
             ) {
                 stringBuffer!.append("DownloadableItem does not exist for item.<br />");
 

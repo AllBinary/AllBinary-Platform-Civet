@@ -225,8 +225,7 @@ export class InputAutomationNewBundleRunnable
             bundle= this.install(list.get(index) as unknown as URL);
 
 
-            if(bundle != 
-                null
+            if(bundle != null
             ) {
                 bundle.start(InputAutomationNewBundleRunnable.MODULES_START_LEVEL);
 
@@ -277,8 +276,7 @@ export class InputAutomationNewBundleRunnable
                 let manifest: Manifest = jarInputStream!.getManifest()!;;
 
 
-                if(manifest == 
-                    null
+                if(manifest == null
                 ) {
 
                 }
@@ -288,8 +286,7 @@ export class InputAutomationNewBundleRunnable
                     let symbolicName: string = manifest.getMainAttributes()!.getValue(Constants.BUNDLE_SYMBOLICNAME)!;;
 
 
-                    if(symbolicName != 
-                        null
+                    if(symbolicName != null
                     )
                         hashMap!.put(symbolicName, new URL(InputAutomationNewBundleRunnable.FILE + file.getAbsolutePath()));
 
@@ -359,8 +356,7 @@ export class InputAutomationNewBundleRunnable
         let bundleArray: Bundle[] = bundleContext!.getBundles()!;;
 
 
-        if(bundleArray != 
-            null
+        if(bundleArray != null
         ) {
             this.logUtil!.putF("bundleArray: " + bundleArray!.length, this, "getInputAutomationModuleServices");
 

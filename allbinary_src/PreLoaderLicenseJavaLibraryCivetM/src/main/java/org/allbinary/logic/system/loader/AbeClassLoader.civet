@@ -190,8 +190,7 @@ export class AbeClassLoader extends ClassLoader {
             let myClass: Function = this.findLoadedClass1(name)!;;
 
 
-            if(myClass == 
-                null
+            if(myClass == null
             ) {
 
                 try {
@@ -201,8 +200,7 @@ export class AbeClassLoader extends ClassLoader {
                     let normalClass: Function = super.loadClass(name, resolve)!;;
 
 
-                    if(normalClass != 
-                        null
+                    if(normalClass != null
                     ) {
 
 
@@ -242,8 +240,7 @@ export class AbeClassLoader extends ClassLoader {
                 let classBytes: number[] = this.loadClassBytesFromFile(name)!;;
 
 
-                if(classBytes == 
-                    null
+                if(classBytes == null
                 ) {
 
 
@@ -256,8 +253,7 @@ export class AbeClassLoader extends ClassLoader {
                 myClass= this.defineClass(name, classBytes, 0, classBytes!.length);
 
 
-                if(myClass == 
-                    null
+                if(myClass == null
                 ) {
 
 
@@ -317,8 +313,7 @@ export class AbeClassLoader extends ClassLoader {
 
     loadClassBytesFromFile(name: string): number[]{
 
-        let in: FileInputStream = 
-            null;;
+        let in$: FileInputStream = null;;
 
 
         let cname: string = StringUtil.getInstance()!.EMPTY_STRING;;
@@ -327,10 +322,10 @@ export class AbeClassLoader extends ClassLoader {
         try {
             cname= (AbeClassLoader.PATH ?? null) + jr$srep(name, '.', AbPathData.getInstance()!.SEPARATORCHAR) + this.ENCRYPTED_EXTENSION;
 
-            in= new FileInputStream(cname);
+            in$= new FileInputStream(cname);
 
 
-            let decrypted: number[] = this.abCryptUtil!.decrypt(in, this.key)!;;
+            let decrypted: number[] = this.abCryptUtil!.decrypt(in$, this.key)!;;
 
 
 
@@ -350,7 +345,7 @@ export class AbeClassLoader extends ClassLoader {
 
                 }
 
-                StreamUtil.getInstance()!.close(in);
+                StreamUtil.getInstance()!.close(in$);
 
 
             }
@@ -413,8 +408,7 @@ export class AbeClassLoader extends ClassLoader {
             let myClass: Function = this.findLoadedClass1(name)!;;
 
 
-            if(myClass == 
-                null
+            if(myClass == null
             ) {
 
                 try {
@@ -424,8 +418,7 @@ export class AbeClassLoader extends ClassLoader {
                     let normalClass: Function = super.loadClass(name, resolve)!;;
 
 
-                    if(normalClass != 
-                        null
+                    if(normalClass != null
                     ) {
 
 
@@ -482,8 +475,7 @@ export class AbeClassLoader extends ClassLoader {
                 let classBytes: number[] = this.loadClassBytesFromFile(name)!;;
 
 
-                if(classBytes == 
-                    null
+                if(classBytes == null
                 ) {
 
 
@@ -496,8 +488,7 @@ export class AbeClassLoader extends ClassLoader {
                 myClass= this.defineClass(name, classBytes, 0, classBytes!.length);
 
 
-                if(myClass == 
-                    null
+                if(myClass == null
                 ) {
 
 

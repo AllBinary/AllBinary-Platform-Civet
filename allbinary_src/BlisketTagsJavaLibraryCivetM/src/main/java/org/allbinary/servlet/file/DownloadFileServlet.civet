@@ -130,8 +130,7 @@ export class DownloadFileServlet extends HttpServlet {
 
     processRequest(request: HttpServletRequest, response: HttpServletResponse){
 
-        let inputStream: InputStream = 
-            null;;
+        let inputStream: InputStream = null;;
 
 
         try {
@@ -141,8 +140,7 @@ export class DownloadFileServlet extends HttpServlet {
             let requestPath: string = request.getRequestURI()!;;
 
 
-            if(requestPath == 
-                null
+            if(requestPath == null
             ) {
                 response.sendError(HttpServletResponse.SC_NOT_FOUND);
 
@@ -206,8 +204,7 @@ export class DownloadFileServlet extends HttpServlet {
                     let contentType: string = getServletContext()!.getMimeType(file.getName())!;;
 
 
-                    if(contentType == 
-                        null
+                    if(contentType == null
                     ) {
                         contentType= "application/octet-stream";
 

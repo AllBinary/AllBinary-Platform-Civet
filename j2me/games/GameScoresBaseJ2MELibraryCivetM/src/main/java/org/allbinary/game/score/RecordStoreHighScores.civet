@@ -152,8 +152,7 @@ export class RecordStoreHighScores extends HighScores {
         let highScoresCanBeNull: any = RecordStoreHighScores.hashTable!.get(highScoreName);;
 
 
-        if(highScoresCanBeNull == 
-            null
+        if(highScoresCanBeNull == null
         ) {
 
             let highScores: HighScores = new RecordStoreHighScores(abeClientInformation, gameInfo, highScoreName, heading, columnTwoHeading, recordComparatorInterface);;
@@ -287,8 +286,7 @@ export class RecordStoreHighScores extends HighScores {
         }
         finally { 
             try { 
-                if(recordStore != 
-                    null
+                if(recordStore != null
                 ) {
                     PreLogUtil.put("Closing RecordStore", this, this.commonStrings!.ADD);
 
@@ -348,8 +346,7 @@ export class RecordStoreHighScores extends HighScores {
                 recordAsBytes= this.tsUtil!.getRecord(recordStore, id);
 
 
-                if(recordAsBytes != 
-                    null
+                if(recordAsBytes != null
                 ) {
                     byteArrayInputStream= new ByteArrayInputStream(recordAsBytes);
 
@@ -404,8 +401,7 @@ export class RecordStoreHighScores extends HighScores {
         }
         finally { 
             try { 
-                if(recordStore != 
-                    null
+                if(recordStore != null
                 ) {
                     PreLogUtil.put("Closing RecordStore", this, "removeLowestHighScore");
 
@@ -459,8 +455,7 @@ export class RecordStoreHighScores extends HighScores {
                 recordAsBytes= this.tsUtil!.getRecord(recordStore, id);
 
 
-                if(recordAsBytes != 
-                    null
+                if(recordAsBytes != null
                 ) {
                     byteArrayInputStream= new ByteArrayInputStream(recordAsBytes);
 
@@ -562,8 +557,7 @@ export class RecordStoreHighScores extends HighScores {
         }
         finally { 
             try { 
-                if(recordStore != 
-                    null
+                if(recordStore != null
                 ) {
                     PreLogUtil.put("Closing RecordStore", this, this.commonStrings!.LOAD);
 
@@ -589,8 +583,7 @@ export class RecordStoreHighScores extends HighScores {
 
     isTooManyHighScores(): boolean{
 
-        if(this.getList() != 
-            null
+        if(this.getList() != null
             && this.getList()!.size() < this.MAXHIGHSCORES) {
 
 

@@ -66,20 +66,17 @@ export class ProfileActionScriptInputFactory
 
     public static getInstance(node: Node): ProfileActionScriptInputInterface{
 
-        let profileActionScriptInputInterface: ProfileActionScriptInputInterface = 
-            null;;
+        let profileActionScriptInputInterface: ProfileActionScriptInputInterface = null;;
 
 
-        if(DomSearchHelper.getNodeNoThrow(KeyboardActionScriptInputData.NAME, node.getChildNodes()) != 
-            null
+        if(DomSearchHelper.getNodeNoThrow(KeyboardActionScriptInputData.NAME, node.getChildNodes()) != null
         ) {
             profileActionScriptInputInterface= new KeyboardActionScriptInput(node);
 
 
         }
 
-        else  if(DomSearchHelper.getNodeNoThrow(MouseActionScriptInputData.NAME, node.getChildNodes()) != 
-            null
+        else  if(DomSearchHelper.getNodeNoThrow(MouseActionScriptInputData.NAME, node.getChildNodes()) != null
         ) {
             profileActionScriptInputInterface= new MouseActionScriptInput(node);
 

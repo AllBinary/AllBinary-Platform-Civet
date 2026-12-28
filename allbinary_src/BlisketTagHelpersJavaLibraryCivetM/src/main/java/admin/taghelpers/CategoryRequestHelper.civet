@@ -263,8 +263,7 @@ export class CategoryRequestHelper extends ModifyTable {
                 let childCategoryNode: Node = DomSearchHelper.getNodeNoThrow(categoryData!.NAME, requestNode!.getChildNodes())!;;
 
 
-                if(childCategoryNode != 
-                    null
+                if(childCategoryNode != null
                 ) {
 
                     if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.TAGHELPER)) {
@@ -322,15 +321,13 @@ export class CategoryRequestHelper extends ModifyTable {
         let storeNameNode: Node = DomSearchHelper.getNode(StoreFrontData.getInstance()!.NAME, requestNode!.getChildNodes())!;;
 
 
-        if(storeNameNode != 
-            null
+        if(storeNameNode != null
         ) {
 
             let storeName: string = DomNodeHelper.getTextNodeValue(storeNameNode)!;;
 
 
-            if(storeName != 
-                null
+            if(storeName != null
             ) {
 
                 let storeFrontInterface: StoreFrontInterface = StoreFrontFactory.getInstance(storeName)!;;
@@ -338,8 +335,7 @@ export class CategoryRequestHelper extends ModifyTable {
                 this.transformInfoInterface= new TransformInfoBasic(storeFrontInterface, this.hashMap, this.pageContext) as unknown as TransformInfoInterface;
 
 
-                if(this.transformInfoInterface == 
-                    null
+                if(this.transformInfoInterface == null
                 ) {
 
 
