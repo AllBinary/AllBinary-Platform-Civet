@@ -135,7 +135,7 @@ export class PacePatrolAI extends BasePatrolAI implements TrackingEventListenerI
 
         if(direction == directionFactory!.LEFT) {
 
-            if(this.lastKeyDirection != this.keyDirection || !this.isFollowLimitedByTerrain) {
+            if(this.lastKeyDirection != this.keyDirection ||  !this.isFollowLimitedByTerrain) {
                 super.processKeyAI(Canvas.LEFT);
 
 
@@ -154,7 +154,7 @@ export class PacePatrolAI extends BasePatrolAI implements TrackingEventListenerI
 
         else  if(direction == directionFactory!.RIGHT) {
 
-            if(this.lastKeyDirection != this.keyDirection || !this.isFollowLimitedByTerrain) {
+            if(this.lastKeyDirection != this.keyDirection ||  !this.isFollowLimitedByTerrain) {
                 super.processKeyAI(Canvas.RIGHT);
 
 
@@ -219,21 +219,21 @@ export class PacePatrolAI extends BasePatrolAI implements TrackingEventListenerI
             let y: number = lastTrackingLayerInterface!.getYP()!;;
 
 
-            let yDistance: number = ownerLayerInterface!.getYP() - y - ownerLayerInterface!.getHeight();;
+            let yDistance: number = ownerLayerInterface!.getYP() - y - ownerLayerInterface!.getHeight() | 0;;
 
 
-            let xDistance: number = ownerLayerInterface!.getXP() - x - ownerLayerInterface!.getWidth();;
+            let xDistance: number = ownerLayerInterface!.getXP() - x - ownerLayerInterface!.getWidth() | 0;;
 
 
-            let absXDistance: number = Math.abs(xDistance)!;;
+            let absXDistance: number = Math.abs(xDistance) | 0;;
 
 
-            let absYDistance: number = Math.abs(yDistance)!;;
+            let absYDistance: number = Math.abs(yDistance) | 0;;
 
 
             if(absYDistance <= 100) {
 
-                if(absXDistance < this.getFiringDistance() / 2) {
+                if(absXDistance < (this.getFiringDistance() / 2 | 0)) {
                     directionCompositeInterface= this.getOwnerLayerInterface() as unknown as DirectionCompositeInterface;
 
 

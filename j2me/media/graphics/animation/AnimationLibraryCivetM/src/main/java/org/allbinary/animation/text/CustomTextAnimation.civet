@@ -62,6 +62,9 @@ import { TextInterface } from './TextInterface.js';
 import { TextChangeListener } from './TextChangeListener.js';
 //sameFolderImports - not GWT import - same folder const TextChangeListener
 
+function jr$d2i(a: number): number { return a > -2147483649 && a < 2147483648 ? a | 0 : a !== a ? 0 : a > 0 ? 2147483647 : -2147483648; }
+const jr$fround = globalThis.Math.fround;
+
 export class CustomTextAnimation extends TextAnimation implements TextInterface {
 
 
@@ -116,7 +119,7 @@ export class CustomTextAnimation extends TextAnimation implements TextInterface 
 
         this.hasChanged= true;
 
-        this.font= Font.getFont(Font.FACE_SYSTEM, Font.STYLE_PLAIN, globalThis.Math.trunc((this.fontSize * scaleX)));
+        this.font= Font.getFont(Font.FACE_SYSTEM, Font.STYLE_PLAIN, jr$d2i(jr$fround(jr$fround(this.fontSize) * scaleX)));
 
     }
 

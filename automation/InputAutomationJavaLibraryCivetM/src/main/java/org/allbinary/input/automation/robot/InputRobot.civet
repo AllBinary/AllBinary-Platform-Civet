@@ -82,6 +82,9 @@ import { Rectangle } from './Rectangle.js';
 import { Color } from './Color.js';
 //sameFolderImports - not GWT import - same folder const Color
 
+function jr$int(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.intValue(); }
+function jr$null(): never { throw new TypeError('null'); }
+
 export class InputRobot
     extends Object
     implements InputRobotInterface {
@@ -148,7 +151,7 @@ export class InputRobot
 
         let point: Point = PointHelper.getCenterPoint(rectangle)!;;
 
-        this.robot.mouseMove(point.x + x, point.y + y);
+        this.robot.mouseMove((point.x + jr$int(x) | 0), (point.y + jr$int(y) | 0));
 
 
         let message: string = new StringMaker().append("Moved Mouse To: x: ")!.appendint(point.x)!.append(" y: ")!.appendint(point.y)!.append(" in the middle of: ")!.append(StringUtil.getInstance()!.toString(rectangle))!.toString()!;;
@@ -160,9 +163,9 @@ export class InputRobot
     mouseMove(...args: any[]): any {
 
 
-        if (args.length === 1) return this.mouseMove$overload1(args[0]);
-
         if (args.length === 2 && typeof args[0] === 'number' && typeof args[1] === 'number') return this.mouseMove$overload2(args[0], args[1]);
+
+        if (args.length === 1) return this.mouseMove$overload1(args[0]);
 
         if (args.length === 2) return this.mouseMove$overload3(args[0], args[1]);
 
@@ -204,7 +207,7 @@ export class InputRobot
 
 
     public delay(ms: Integer){
-        this.robot.delay(ms);
+        this.robot.delay(jr$int(ms));
 
     }
 
@@ -224,7 +227,7 @@ export class InputRobot
 
 
         //if statement needs to be on the same line and ternary does not work the same way.
-        return this.robot.getPixelColor(x, y);;
+        return this.robot.getPixelColor(jr$int(x), jr$int(y));;
 
     }
 
@@ -240,43 +243,43 @@ export class InputRobot
 
 
     public keyPress(keycode: Integer){
-        this.robot.keyPress(keycode);
+        this.robot.keyPress(jr$int(keycode));
 
     }
 
 
     public keyRelease(keycode: Integer){
-        this.robot.keyRelease(keycode);
+        this.robot.keyRelease(jr$int(keycode));
 
     }
 
 
     public mouseMove$overload3(x: Integer, y: Integer){
-        this.robot.mouseMove(x, y);
+        this.robot.mouseMove(jr$int(x), jr$int(y));
 
     }
 
 
     public mousePress(buttons: Integer){
-        this.robot.mousePress(buttons);
+        this.robot.mousePress(jr$int(buttons));
 
     }
 
 
     public mouseRelease(buttons: Integer){
-        this.robot.mouseRelease(buttons);
+        this.robot.mouseRelease(jr$int(buttons));
 
     }
 
 
     public mouseWheel(wheelAmt: Integer){
-        this.robot.mouseWheel(wheelAmt);
+        this.robot.mouseWheel(jr$int(wheelAmt));
 
     }
 
 
     public setAutoDelay(ms: Integer){
-        this.robot.setAutoDelay(ms);
+        this.robot.setAutoDelay(jr$int(ms));
 
     }
 

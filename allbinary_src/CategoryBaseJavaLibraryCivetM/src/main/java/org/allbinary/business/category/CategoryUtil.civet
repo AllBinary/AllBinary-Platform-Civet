@@ -38,6 +38,9 @@ type AbPathData<T = any, U = any> = import('../../logic/io/path/AbPathData.js').
 const StringUtil: typeof import('../../logic/string/StringUtil.js').StringUtil = globalThis.org.allbinary.logic.string.StringUtil;
 type StringUtil<T = any, U = any> = import('../../logic/string/StringUtil.js').StringUtil;
 
+import { SynchObject } from '../../../../org/allbinary/thread/SynchObject.js';
+//not GWT import const SynchObject
+
 import { StringUtils } from '../../../../org/apache/commons/lang3/StringUtils.js';
 //not GWT import const StringUtils
 
@@ -74,9 +77,17 @@ import { CategoryData } from './CategoryData.js';
 export class CategoryUtil
     extends Object {
 
-    //@Synchronized //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
+
+    static readonly CLASS_LOCK_OBJECT: SynchObject = new SynchObject();
 
     public static getPathLevel(categoryPath: AbPath): number{
+
+
+        //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
+        //synchronized(CategoryUtil.CLASS_LOCK_OBJECT) 
+
+        //mutex.withLock
+
 
         let count: number = StringUtils.countMatches(categoryPath!.toString(), AbPathData.getInstance()!.SEPARATOR)!;;
 
@@ -86,11 +97,19 @@ export class CategoryUtil
         //if statement needs to be on the same line and ternary does not work the same way.
         return count;
 
+
+
     }
 
-    //@Synchronized //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
 
     public static getNameFromNode(node: Node): string{
+
+
+        //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
+        //synchronized(CategoryUtil.CLASS_LOCK_OBJECT) 
+
+        //mutex.withLock
+
 
         let attributes: NamedNodeMap = node.getAttributes()!;;
 
@@ -135,6 +154,8 @@ export class CategoryUtil
 
         //if statement needs to be on the same line and ternary does not work the same way.
         return StringUtil.getInstance()!.EMPTY_STRING;
+
+
 
     }
 

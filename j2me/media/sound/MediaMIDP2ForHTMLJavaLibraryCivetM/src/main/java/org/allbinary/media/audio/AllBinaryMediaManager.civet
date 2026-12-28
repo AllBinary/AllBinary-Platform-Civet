@@ -52,6 +52,9 @@ type LogUtil<T = any, U = any> = import('../../logic/communication/log/LogUtil.j
 const CommonStrings: typeof import('../../string/CommonStrings.js').CommonStrings = globalThis.org.allbinary.string.CommonStrings;
 type CommonStrings<T = any, U = any> = import('../../string/CommonStrings.js').CommonStrings;
 
+import { SynchObject } from '../../../../org/allbinary/thread/SynchObject.js';
+//not GWT import const SynchObject
+
 
 
 
@@ -80,6 +83,8 @@ import { NoPlayer } from './NoPlayer.js';
 export class AllBinaryMediaManager
     extends Object {
 
+
+    static readonly CLASS_LOCK_OBJECT: SynchObject = new SynchObject();
 
     static readonly THIS: string = "AllBinaryMediaManagerHTML5";
 
@@ -158,7 +163,7 @@ export class AllBinaryMediaManager
 
 
                 //if statement needs to be on the same line and ternary does not work the same way.
-                return Manager.createPlayer(resource.substring(0, resource.length - 4));;
+                return Manager.createPlayer(resource.substring(0, (resource.length - 4 | 0)));;
 
 
             }
@@ -180,15 +185,23 @@ export class AllBinaryMediaManager
 
 
     //@Throws(MediaException.constructor)
-    //@Synchronized //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
 
     public static playTone(frequency: number, time: number, volume: number){
+
+
+        //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
+        //synchronized(AllBinaryMediaManager.CLASS_LOCK_OBJECT) 
+
+        //mutex.withLock
+
 
         if(Features.getInstance()!.isFeature(GameFeatureFactory.getInstance()!.SOUND)) {
             Manager.playTone(frequency, time, volume);
 
 
         }
+
+
 
     }
 

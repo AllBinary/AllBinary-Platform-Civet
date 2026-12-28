@@ -52,9 +52,9 @@ import { RectangleFilledAnimation } from './RectangleFilledAnimation.js';
 export class RectangleFilledAdjustedAnimation extends RectangleFilledAnimation implements ColorCompositeInterface {
 
 
-    offsetX: number;
+    offsetX: number= 0;
 
-    offsetY: number;
+    offsetY: number= 0;
 
     public constructor(width: number, height: number, offsetX: number, offsetY: number, basicColor: BasicColor){
         super(width, height, basicColor);
@@ -78,7 +78,7 @@ export class RectangleFilledAdjustedAnimation extends RectangleFilledAnimation i
     public paintXY(graphics: Graphics, x: number, y: number){
         this.basicSetColorUtil!.setBasicColorP3(graphics, this.getBasicColorP(), this.getColor());
 
-        super.paintXY(graphics, x + this.offsetX, y + this.offsetY);
+        super.paintXY(graphics, (x + this.offsetX | 0), (y + this.offsetY | 0));
 
     }
 

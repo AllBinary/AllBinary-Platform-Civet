@@ -166,9 +166,9 @@ import { GameInputProcessorUtil } from './GameInputProcessorUtil.js';
 export class RTSPlayerGameInput extends PlayerGameInput {
 
 
-    readonly inputProcessorArray: GameInputProcessor[] = new Array(InputFactory.getInstance()!.MAX);
+    readonly inputProcessorArray: GameInputProcessor[] = new Array(InputFactory.getInstance()!.MAX).fill(null);
 
-    readonly removeInputProcessorArray: GameInputProcessor[] = new Array(InputFactory.getInstance()!.MAX);
+    readonly removeInputProcessorArray: GameInputProcessor[] = new Array(InputFactory.getInstance()!.MAX).fill(null);
 
     readonly inputList: BasicArrayList;
 
@@ -393,10 +393,10 @@ export class RTSPlayerGameInput extends PlayerGameInput {
         let allBinaryTiledLayer: AllBinaryTiledLayer = geographicMapInterface!.getAllBinaryTiledLayer()!;;
 
 
-        let x: number = point.getX() + allBinaryTiledLayer!.getXP();;
+        let x: number = point.getX() + allBinaryTiledLayer!.getXP() | 0;;
 
 
-        let y: number = point.getY() + allBinaryTiledLayer!.getYP();;
+        let y: number = point.getY() + allBinaryTiledLayer!.getYP() | 0;;
 
 
         let geographicMapCellPosition: GeographicMapCellPosition = geographicMapInterface!.getCellPositionAtXYNoThrow(x, y)!;;
@@ -480,7 +480,7 @@ export class RTSPlayerGameInput extends PlayerGameInput {
 
 
             for (
-                let index: number = list.size() - 1;index >= 0; index--) {
+                let index: number = list.size() - 1 | 0;index >= 0; index--) {
 
                 let rtsLayer: RTSLayer = list.get(index) as unknown as RTSLayer;;
 
@@ -488,7 +488,7 @@ export class RTSPlayerGameInput extends PlayerGameInput {
 
                 height= rtsLayer!.getHeight();
 
-                graphics.drawRect(rtsLayer!.getXP() - allBinaryTiledLayer!.getXP(), rtsLayer!.getYP() - allBinaryTiledLayer!.getYP(), width, height);
+                graphics.drawRect((rtsLayer!.getXP() - allBinaryTiledLayer!.getXP() | 0), (rtsLayer!.getYP() - allBinaryTiledLayer!.getYP() | 0), width, height);
 
             }
 
@@ -503,7 +503,7 @@ export class RTSPlayerGameInput extends PlayerGameInput {
 
             height= allBinaryTiledLayer!.getCellHeight();
 
-            graphics.drawRect(point.getX() - allBinaryTiledLayer!.getXP(), point.getY() - allBinaryTiledLayer!.getYP(), width, height);
+            graphics.drawRect((point.getX() - allBinaryTiledLayer!.getXP() | 0), (point.getY() - allBinaryTiledLayer!.getYP() | 0), width, height);
 
 
         }

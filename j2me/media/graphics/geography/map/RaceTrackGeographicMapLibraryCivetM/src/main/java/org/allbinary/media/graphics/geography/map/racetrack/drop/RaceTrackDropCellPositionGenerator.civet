@@ -179,7 +179,7 @@ export class RaceTrackDropCellPositionGenerator extends BaseDropCellPositionGene
         let geographicMapCellPosition: GeographicMapCellPosition;;
 
 
-        let lastIndex: number = trackedList!.size() - 1;;
+        let lastIndex: number = trackedList!.size() - 1 | 0;;
 
 
         let total: number= 0;;
@@ -201,7 +201,7 @@ export class RaceTrackDropCellPositionGenerator extends BaseDropCellPositionGene
 
 
             while(this.isDropAllowedAt(trackedList!.get(ahead) as unknown as GeographicMapCellPosition)) {
-                total++;
+                total= total + 1 | 0;
 
 
                 if(total > this.STRAIGHTAWAY) {
@@ -213,7 +213,7 @@ export class RaceTrackDropCellPositionGenerator extends BaseDropCellPositionGene
 
                 }
 
-                ahead++;
+                ahead= ahead + 1 | 0;
 
 
                 if(ahead > lastIndex) {
@@ -235,7 +235,7 @@ export class RaceTrackDropCellPositionGenerator extends BaseDropCellPositionGene
 
 
         for (
-            let index: number = size - 1;index >= 0; index--) {
+            let index: number = size - 1 | 0;index >= 0; index--) {
             this.drop(allBinaryGameLayerManager, index);
 
         }

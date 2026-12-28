@@ -74,6 +74,8 @@ type CoreImage<T = any, U = any> = import('../../../../playn/core/CoreImage.js')
 import { ImageCompleteUtil } from './ImageCompleteUtil.js';
 //sameFolderImports - not GWT import - same folder const ImageCompleteUtil
 
+const jr$fround = globalThis.Math.fround;
+
 export class ImageWaitCompleteUtil extends ImageCompleteUtil {
 
 
@@ -125,7 +127,7 @@ export class ImageWaitCompleteUtil extends ImageCompleteUtil {
         let playnCoreImage: CoreImage = playnImage!.getImage() as unknown as CoreImage;;
 
 
-        while(!playnCoreImage!.isReady() || playnCoreImage!.width() + playnCoreImage!.height() <= 0) {
+        while(!playnCoreImage!.isReady() || jr$fround(playnCoreImage!.width() + playnCoreImage!.height()) <= 0) {
 
             if(timeDelayHelper!.isTimeTNT()) {
 

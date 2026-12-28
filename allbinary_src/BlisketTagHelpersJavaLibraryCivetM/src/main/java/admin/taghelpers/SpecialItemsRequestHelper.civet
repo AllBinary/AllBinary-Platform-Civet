@@ -21,8 +21,6 @@
 
 import { Exception } from '../../java/lang/Exception.js';
 
-import { Long } from '../../java/lang/Long.js';
-
 import { Calendar } from '../../java/util/Calendar.js';
 //not GWT import const Calendar
 
@@ -97,6 +95,10 @@ import { LogConfigTypes } from '../../org/allbinary/logic/communication/log/conf
 //Current folder imports from return types, extended types, and scope (deduplicated)
 import { ModifyTable } from './ModifyTable.js';
 //sameFolderImports - not GWT import - same folder const ModifyTable
+
+function jr$btext(a: any, unbox: any, text: any): string { return a == null ? 'null' : text ? text(unbox(a)) : String(unbox(a)); }
+function jr$null(): never { throw new TypeError('null'); }
+function jr$num(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.doubleValue ? a.doubleValue() : a.longValue ? a.longValue() : a.valueOf(); }
 
 export class SpecialItemsRequestHelper extends ModifyTable {
 
@@ -173,7 +175,7 @@ export class SpecialItemsRequestHelper extends ModifyTable {
         let calendar: Calendar = Calendar.getInstance()!;;
 
 
-        let time: string = new Long(calendar.getTimeInMillis()).toString();;
+        let time: string = (jr$btext(jr$num((calendar.getTimeInMillis())), jr$num, null));;
 
         values.put(EntryData.getInstance()!.LASTMODIFIED, time);
 
@@ -192,7 +194,7 @@ export class SpecialItemsRequestHelper extends ModifyTable {
             let calendar: Calendar = Calendar.getInstance()!;;
 
 
-            let time: string = new Long(calendar.getTimeInMillis()).toString();;
+            let time: string = (jr$btext(jr$num((calendar.getTimeInMillis())), jr$num, null));;
 
 
             let values: BasicArrayList = new BasicArrayListD();;
@@ -216,7 +218,7 @@ export class SpecialItemsRequestHelper extends ModifyTable {
             SpecialItemsEntityFactory.getInstance()!.getSpecialItemsEntityInstance()!.insert(values);
 
 
-            let success: string = "Successfully inserted " + this.id + " into items table";;
+            let success: string = "Successfully inserted " + (this.id ?? null) + " into items table";;
 
 
             if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLTAGS)) {
@@ -237,7 +239,7 @@ export class SpecialItemsRequestHelper extends ModifyTable {
                 const e = caught;
 
 
-                let error: string = "Failed to insert " + this.id + " into items table";;
+                let error: string = "Failed to insert " + (this.id ?? null) + " into items table";;
 
 
                 if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLTAGSERROR)) {
@@ -337,7 +339,7 @@ export class SpecialItemsRequestHelper extends ModifyTable {
                 const e = caught;
 
 
-                let error: string = "Failed to update: " + this.id;;
+                let error: string = "Failed to update: " + (this.id ?? null);;
 
 
                 if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLTAGSERROR)) {

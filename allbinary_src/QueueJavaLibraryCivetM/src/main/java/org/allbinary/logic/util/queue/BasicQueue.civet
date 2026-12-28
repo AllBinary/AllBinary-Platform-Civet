@@ -54,6 +54,8 @@ export class BasicQueue
     extends Object {
 
 
+    readonly lockObject: any = {};
+
     readonly queueVector: BasicArrayList = new BasicArrayListD();
 
     public constructor(){
@@ -63,9 +65,15 @@ export class BasicQueue
 
 
     //@Throws(Exception.constructor)
-    //@Synchronized //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
 
     offer(anyType: any): boolean{
+
+
+        //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
+        //synchronized(this.lockObject) 
+
+        //mutex.withLock
+
         this.queueVector!.add(anyType);
 
 
@@ -74,20 +82,36 @@ export class BasicQueue
         //if statement needs to be on the same line and ternary does not work the same way.
         return true;
 
+
+
     }
 
-    //@Synchronized //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
 
     remove(anyType: any){
+
+
+        //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
+        //synchronized(this.lockObject) 
+
+        //mutex.withLock
+
         this.queueVector!.remove(anyType);
+
+
 
     }
 
-    //@Synchronized //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
 
     removeLast(): any{
 
-        let anyType: any = this.queueVector!.get(this.queueVector!.size() - 1)!;;
+
+        //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
+        //synchronized(this.lockObject) 
+
+        //mutex.withLock
+
+
+        let anyType: any = this.queueVector!.get((this.queueVector!.size() - 1 | 0))!;;
 
         this.queueVector!.remove(anyType);
 
@@ -96,6 +120,8 @@ export class BasicQueue
 
         //if statement needs to be on the same line and ternary does not work the same way.
         return anyType;
+
+
 
     }
 

@@ -48,6 +48,9 @@ import { GameFeatureImageCacheFactory } from '../../../../org/allbinary/image/Ga
 
 //Current folder imports from return types, extended types, and scope (deduplicated)
 
+function jr$d2i(a: number): number { return a > -2147483649 && a < 2147483648 ? a | 0 : a !== a ? 0 : a > 0 ? 2147483647 : -2147483648; }
+const jr$fround = globalThis.Math.fround;
+
 export class ImageCreationUtil
     extends Object {
 
@@ -89,7 +92,7 @@ export class ImageCreationUtil
 
     public createImage(width: number, height: number, maxScaleX: number, maxScaleY: number): Image{
 
-        let image: Image = GameFeatureImageCacheFactory.getInstance()!.get(this.constructor.name.toString()!, globalThis.Math.trunc((width * maxScaleX)) + 1, globalThis.Math.trunc((height * maxScaleY)) + 1)!;;
+        let image: Image = GameFeatureImageCacheFactory.getInstance()!.get(this.constructor.name.toString()!, (jr$d2i(jr$fround(jr$fround(width) * maxScaleX)) + 1 | 0), (jr$d2i(jr$fround(jr$fround(height) * maxScaleY)) + 1 | 0))!;;
 
 
 

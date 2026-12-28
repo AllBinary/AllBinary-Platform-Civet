@@ -118,6 +118,11 @@ import { GameKeyMappingFactory } from './GameKeyMappingFactory.js';
 //sameFolderImports - not GWT import - same folder const GameKeyMappingFactory
 import { InputFactory } from './InputFactory.js';
 //sameFolderImports - not GWT import - same folder const InputFactory
+
+function jr$btext(a: any, unbox: any, text: any): string { return a == null ? 'null' : text ? text(unbox(a)) : String(unbox(a)); }
+function jr$int(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.intValue(); }
+function jr$l2i(a: any): number { return typeof a === 'number' ? a | 0 : Number((globalThis as any).BigInt.asIntN(32, a)); }
+function jr$null(): never { throw new TypeError('null'); }
 //GameInputPersistanceLibrary
 export class InputPersistance extends BasicPersitance {
 
@@ -226,9 +231,9 @@ export class InputPersistance extends BasicPersitance {
 
                         inputId= value;
 
-                        gameActionInput= gameKeyFactory!.getGameKey(globalThis.Math.trunc(gameActionInputId));
+                        gameActionInput= gameKeyFactory!.getGameKey(jr$l2i(gameActionInputId));
 
-                        input= inputFactory!.getInstanceById(globalThis.Math.trunc(inputId));
+                        input= inputFactory!.getInstanceById(jr$l2i(inputId));
 
 
                         if(input == inputFactory!.NO_INPUT || gameActionInput == 
@@ -383,7 +388,7 @@ export class InputPersistance extends BasicPersitance {
                 for (
                     let index2: number = 0;index2 < list.size(); index2++) {
 
-                    let gameActionInputIdAsString: string = smallIntegerSingletonFactory!.getAt(gameActionInput!.getId())!.toString()!;;
+                    let gameActionInputIdAsString: string = jr$btext(jr$int(smallIntegerSingletonFactory!.getAt(gameActionInput!.getId())), jr$int, null);;
 
                     outputStream!.writeUTF(gameActionInputIdAsString);
 
@@ -392,7 +397,7 @@ export class InputPersistance extends BasicPersitance {
                     input= list.objectArray[index2]! as unknown as Input;
 
 
-                    let inputIdAsString: string = smallIntegerSingletonFactory!.getAt(input.getId())!.toString()!;;
+                    let inputIdAsString: string = jr$btext(jr$int(smallIntegerSingletonFactory!.getAt(input.getId())), jr$int, null);;
 
                     outputStream!.writeUTF(inputIdAsString);
 

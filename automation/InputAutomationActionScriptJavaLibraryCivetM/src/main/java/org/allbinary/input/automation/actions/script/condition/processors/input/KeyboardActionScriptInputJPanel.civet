@@ -19,11 +19,11 @@
 
 
 
+import { Object } from '../../../../../../../../../java/lang/Object.js';
+
 import { Exception } from '../../../../../../../../../java/lang/Exception.js';
 
 import { Integer } from '../../../../../../../../../java/lang/Integer.js';
-
-const Short = (globalThis.java?.lang?.Short ?? class {}) as typeof globalThis.java.lang.Short;
 
 import { swing } from '../../../../../../../../../javax/swing.js';
 //not GWT import const swing
@@ -128,6 +128,10 @@ import { KeyCharDefaultComboBoxModelFactory } from './KeyCharDefaultComboBoxMode
 //sameFolderImports - not GWT import - same folder const KeyCharDefaultComboBoxModelFactory
 import { ComboBoxModel } from './ComboBoxModel.js';
 //sameFolderImports - not GWT import - same folder const ComboBoxModel
+
+function jr$btext(a: any, unbox: any, text: any): string { return a == null ? 'null' : text ? text(unbox(a)) : String(unbox(a)); }
+function jr$int(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.intValue(); }
+function jr$null(): never { throw new TypeError('null'); }
 
 export class KeyboardActionScriptInputJPanel extends JPanel {
 
@@ -275,7 +279,7 @@ export class KeyboardActionScriptInputJPanel extends JPanel {
 
         this.updateKeys();
 
-        this.keyActionScriptInputInterface!.setTime(Integer.valueOf(this.timeJTextField!.getText())!.intValue());
+        this.keyActionScriptInputInterface!.setTime(jr$int(new Integer(this.timeJTextField!.getText())));
 
         this.keyActionScriptInputInterface!.log();
 
@@ -351,10 +355,10 @@ export class KeyboardActionScriptInputJPanel extends JPanel {
 
         this.addKeyJLabel!.setText("Add Key:");
 
-        this.keyNameJComboBox!.addActionListener(((outer$KeyboardActionScriptInputJPanel: KeyboardActionScriptInputJPanel) => new class extends ActionListener {
+        this.keyNameJComboBox!.addActionListener(((outer$KeyboardActionScriptInputJPanel: any) => new class extends Object  {
 
                     public actionPerformed(evt: ActionEvent){
-                        outer$KeyboardActionScriptInputJPanel.keyNameJComboBoxActionPerformed(evt);
+                        outer$KeyboardActionScriptInputJPanel!.keyNameJComboBoxActionPerformed(evt);
 
                     }
 
@@ -380,10 +384,10 @@ export class KeyboardActionScriptInputJPanel extends JPanel {
 
         this.pressJRadioButton!.setMargin(new Insets(0, 0, 0, 0));
 
-        this.pressJRadioButton!.addActionListener(((outer$KeyboardActionScriptInputJPanel: KeyboardActionScriptInputJPanel) => new class extends ActionListener {
+        this.pressJRadioButton!.addActionListener(((outer$KeyboardActionScriptInputJPanel: any) => new class extends Object  {
 
                     public actionPerformed(evt: ActionEvent){
-                        outer$KeyboardActionScriptInputJPanel.pressJRadioButtonActionPerformed(evt);
+                        outer$KeyboardActionScriptInputJPanel!.pressJRadioButtonActionPerformed(evt);
 
                     }
 
@@ -395,10 +399,10 @@ export class KeyboardActionScriptInputJPanel extends JPanel {
 
         this.releaseJRadioButton!.setMargin(new Insets(0, 0, 0, 0));
 
-        this.releaseJRadioButton!.addActionListener(((outer$KeyboardActionScriptInputJPanel: KeyboardActionScriptInputJPanel) => new class extends ActionListener {
+        this.releaseJRadioButton!.addActionListener(((outer$KeyboardActionScriptInputJPanel: any) => new class extends Object  {
 
                     public actionPerformed(evt: ActionEvent){
-                        outer$KeyboardActionScriptInputJPanel.releaseJRadioButtonActionPerformed(evt);
+                        outer$KeyboardActionScriptInputJPanel!.releaseJRadioButtonActionPerformed(evt);
 
                     }
 
@@ -412,10 +416,10 @@ export class KeyboardActionScriptInputJPanel extends JPanel {
 
         this.normalJRadioButton!.setMargin(new Insets(0, 0, 0, 0));
 
-        this.normalJRadioButton!.addActionListener(((outer$KeyboardActionScriptInputJPanel: KeyboardActionScriptInputJPanel) => new class extends ActionListener {
+        this.normalJRadioButton!.addActionListener(((outer$KeyboardActionScriptInputJPanel: any) => new class extends Object  {
 
                     public actionPerformed(evt: ActionEvent){
-                        outer$KeyboardActionScriptInputJPanel.normalJRadioButtonActionPerformed(evt);
+                        outer$KeyboardActionScriptInputJPanel!.normalJRadioButtonActionPerformed(evt);
 
                     }
 
@@ -429,10 +433,10 @@ export class KeyboardActionScriptInputJPanel extends JPanel {
 
         this.simultaneousJRadioButton!.setMargin(new Insets(0, 0, 0, 0));
 
-        this.simultaneousJRadioButton!.addActionListener(((outer$KeyboardActionScriptInputJPanel: KeyboardActionScriptInputJPanel) => new class extends ActionListener {
+        this.simultaneousJRadioButton!.addActionListener(((outer$KeyboardActionScriptInputJPanel: any) => new class extends Object  {
 
                     public actionPerformed(evt: ActionEvent){
-                        outer$KeyboardActionScriptInputJPanel.simultaneousJRadioButtonActionPerformed(evt);
+                        outer$KeyboardActionScriptInputJPanel!.simultaneousJRadioButtonActionPerformed(evt);
 
                     }
 
@@ -444,10 +448,10 @@ export class KeyboardActionScriptInputJPanel extends JPanel {
 
         this.sequenceJRadioButton!.setMargin(new Insets(0, 0, 0, 0));
 
-        this.sequenceJRadioButton!.addActionListener(((outer$KeyboardActionScriptInputJPanel: KeyboardActionScriptInputJPanel) => new class extends ActionListener {
+        this.sequenceJRadioButton!.addActionListener(((outer$KeyboardActionScriptInputJPanel: any) => new class extends Object  {
 
                     public actionPerformed(evt: ActionEvent){
-                        outer$KeyboardActionScriptInputJPanel.sequenceJRadioButtonActionPerformed(evt);
+                        outer$KeyboardActionScriptInputJPanel!.sequenceJRadioButtonActionPerformed(evt);
 
                     }
 
@@ -457,10 +461,10 @@ export class KeyboardActionScriptInputJPanel extends JPanel {
 
         this.okJButton!.setHorizontalTextPosition(SwingConstants.CENTER);
 
-        this.okJButton!.addActionListener(((outer$KeyboardActionScriptInputJPanel: KeyboardActionScriptInputJPanel) => new class extends ActionListener {
+        this.okJButton!.addActionListener(((outer$KeyboardActionScriptInputJPanel: any) => new class extends Object  {
 
                     public actionPerformed(evt: ActionEvent){
-                        outer$KeyboardActionScriptInputJPanel.okJButtonActionPerformed(evt);
+                        outer$KeyboardActionScriptInputJPanel!.okJButtonActionPerformed(evt);
 
                     }
 
@@ -468,10 +472,10 @@ export class KeyboardActionScriptInputJPanel extends JPanel {
 
         this.jPanel1!.add(this.okJButton);
 
-        this.keyIntegerJComboBox!.addActionListener(((outer$KeyboardActionScriptInputJPanel: KeyboardActionScriptInputJPanel) => new class extends ActionListener {
+        this.keyIntegerJComboBox!.addActionListener(((outer$KeyboardActionScriptInputJPanel: any) => new class extends Object  {
 
                     public actionPerformed(evt: ActionEvent){
-                        outer$KeyboardActionScriptInputJPanel.keyIntegerJComboBoxActionPerformed(evt);
+                        outer$KeyboardActionScriptInputJPanel!.keyIntegerJComboBoxActionPerformed(evt);
 
                     }
 
@@ -482,7 +486,7 @@ export class KeyboardActionScriptInputJPanel extends JPanel {
 
         this.keyActionJDialog!.getContentPane()!.setLayout(keyActionJDialogLayout);
 
-        keyActionJDialogLayout!.setHorizontalGroup(keyActionJDialogLayout!.createParallelGroup(GroupLayout.Alignment.LEADING)!.addGroup(keyActionJDialogLayout!.createSequentialGroup()!.addContainerGap()!.addGroup(keyActionJDialogLayout!.createParallelGroup(GroupLayout.Alignment.LEADING)!.addGroup(keyActionJDialogLayout!.createSequentialGroup()!.addGroup(keyActionJDialogLayout!.createParallelGroup(GroupLayout.Alignment.LEADING, false)!.addComponent(this.addKeyJLabel, GroupLayout.DEFAULT_SIZE, GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)!.addComponent(this.inputTypeJLabel, GroupLayout.DEFAULT_SIZE, GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))!.addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)!.addGroup(keyActionJDialogLayout!.createParallelGroup(GroupLayout.Alignment.TRAILING)!.addComponent(this.inputAutomationTypeJComboBox, 0, 148, Short.MAX_VALUE)!.addComponent(this.textJTextField, GroupLayout.Alignment.LEADING, GroupLayout.DEFAULT_SIZE, 148, Short.MAX_VALUE)!.addGroup(keyActionJDialogLayout!.createSequentialGroup()!.addComponent(this.keyNameJComboBox, 0, 101, Short.MAX_VALUE)!.addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)!.addComponent(this.keyIntegerJComboBox, GroupLayout.PREFERRED_SIZE, 41, GroupLayout.PREFERRED_SIZE))))!.addComponent(this.testJLabel, GroupLayout.PREFERRED_SIZE, 60, GroupLayout.PREFERRED_SIZE)!.addGroup(keyActionJDialogLayout!.createSequentialGroup()!.addComponent(this.normalJRadioButton)!.addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)!.addComponent(this.pressJRadioButton)!.addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)!.addComponent(this.releaseJRadioButton)!.addPreferredGap(LayoutStyle.ComponentPlacement.RELATED, 48, GroupLayout.PREFERRED_SIZE))!.addGroup(GroupLayout.Alignment.TRAILING, keyActionJDialogLayout!.createSequentialGroup()!.addComponent(this.holdTimeJLabel)!.addGap(22, 22, 22)!.addComponent(this.timeJTextField, GroupLayout.DEFAULT_SIZE, 113, Short.MAX_VALUE))!.addGroup(keyActionJDialogLayout!.createSequentialGroup()!.addComponent(this.delayBetweenJLabel)!.addPreferredGap(LayoutStyle.ComponentPlacement.RELATED, 15, Short.MAX_VALUE)!.addComponent(this.delayJTextField, GroupLayout.PREFERRED_SIZE, 68, GroupLayout.PREFERRED_SIZE))!.addGroup(keyActionJDialogLayout!.createSequentialGroup()!.addComponent(this.simultaneousJRadioButton)!.addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)!.addComponent(this.sequenceJRadioButton)))!.addContainerGap())!.addComponent(this.titleJLabel, GroupLayout.Alignment.TRAILING, GroupLayout.DEFAULT_SIZE, 229, Short.MAX_VALUE)!.addComponent(this.jPanel1, GroupLayout.DEFAULT_SIZE, 229, Short.MAX_VALUE));
+        keyActionJDialogLayout!.setHorizontalGroup(keyActionJDialogLayout!.createParallelGroup(GroupLayout.Alignment.LEADING)!.addGroup(keyActionJDialogLayout!.createSequentialGroup()!.addContainerGap()!.addGroup(keyActionJDialogLayout!.createParallelGroup(GroupLayout.Alignment.LEADING)!.addGroup(keyActionJDialogLayout!.createSequentialGroup()!.addGroup(keyActionJDialogLayout!.createParallelGroup(GroupLayout.Alignment.LEADING, false)!.addComponent(this.addKeyJLabel, GroupLayout.DEFAULT_SIZE, GroupLayout.DEFAULT_SIZE, 32767)!.addComponent(this.inputTypeJLabel, GroupLayout.DEFAULT_SIZE, GroupLayout.DEFAULT_SIZE, 32767))!.addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)!.addGroup(keyActionJDialogLayout!.createParallelGroup(GroupLayout.Alignment.TRAILING)!.addComponent(this.inputAutomationTypeJComboBox, 0, 148, 32767)!.addComponent(this.textJTextField, GroupLayout.Alignment.LEADING, GroupLayout.DEFAULT_SIZE, 148, 32767)!.addGroup(keyActionJDialogLayout!.createSequentialGroup()!.addComponent(this.keyNameJComboBox, 0, 101, 32767)!.addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)!.addComponent(this.keyIntegerJComboBox, GroupLayout.PREFERRED_SIZE, 41, GroupLayout.PREFERRED_SIZE))))!.addComponent(this.testJLabel, GroupLayout.PREFERRED_SIZE, 60, GroupLayout.PREFERRED_SIZE)!.addGroup(keyActionJDialogLayout!.createSequentialGroup()!.addComponent(this.normalJRadioButton)!.addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)!.addComponent(this.pressJRadioButton)!.addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)!.addComponent(this.releaseJRadioButton)!.addPreferredGap(LayoutStyle.ComponentPlacement.RELATED, 48, GroupLayout.PREFERRED_SIZE))!.addGroup(GroupLayout.Alignment.TRAILING, keyActionJDialogLayout!.createSequentialGroup()!.addComponent(this.holdTimeJLabel)!.addGap(22, 22, 22)!.addComponent(this.timeJTextField, GroupLayout.DEFAULT_SIZE, 113, 32767))!.addGroup(keyActionJDialogLayout!.createSequentialGroup()!.addComponent(this.delayBetweenJLabel)!.addPreferredGap(LayoutStyle.ComponentPlacement.RELATED, 15, 32767)!.addComponent(this.delayJTextField, GroupLayout.PREFERRED_SIZE, 68, GroupLayout.PREFERRED_SIZE))!.addGroup(keyActionJDialogLayout!.createSequentialGroup()!.addComponent(this.simultaneousJRadioButton)!.addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)!.addComponent(this.sequenceJRadioButton)))!.addContainerGap())!.addComponent(this.titleJLabel, GroupLayout.Alignment.TRAILING, GroupLayout.DEFAULT_SIZE, 229, 32767)!.addComponent(this.jPanel1, GroupLayout.DEFAULT_SIZE, 229, 32767));
 
         keyActionJDialogLayout!.setVerticalGroup(keyActionJDialogLayout!.createParallelGroup(GroupLayout.Alignment.LEADING)!.addGroup(keyActionJDialogLayout!.createSequentialGroup()!.addComponent(this.titleJLabel)!.addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)!.addGroup(keyActionJDialogLayout!.createParallelGroup(GroupLayout.Alignment.BASELINE)!.addComponent(this.inputTypeJLabel)!.addComponent(this.inputAutomationTypeJComboBox, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE))!.addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)!.addGroup(keyActionJDialogLayout!.createParallelGroup(GroupLayout.Alignment.BASELINE)!.addComponent(this.addKeyJLabel)!.addComponent(this.keyIntegerJComboBox, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)!.addComponent(this.keyNameJComboBox, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE))!.addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)!.addGroup(keyActionJDialogLayout!.createParallelGroup(GroupLayout.Alignment.BASELINE)!.addComponent(this.testJLabel)!.addComponent(this.textJTextField, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE))!.addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)!.addGroup(keyActionJDialogLayout!.createParallelGroup(GroupLayout.Alignment.BASELINE)!.addComponent(this.pressJRadioButton)!.addComponent(this.normalJRadioButton)!.addComponent(this.releaseJRadioButton))!.addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)!.addGroup(keyActionJDialogLayout!.createParallelGroup(GroupLayout.Alignment.BASELINE)!.addComponent(this.holdTimeJLabel)!.addComponent(this.timeJTextField, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE))!.addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)!.addGroup(keyActionJDialogLayout!.createParallelGroup(GroupLayout.Alignment.BASELINE)!.addComponent(this.delayBetweenJLabel)!.addComponent(this.delayJTextField, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE))!.addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)!.addGroup(keyActionJDialogLayout!.createParallelGroup(GroupLayout.Alignment.BASELINE)!.addComponent(this.simultaneousJRadioButton)!.addComponent(this.sequenceJRadioButton))!.addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)!.addComponent(this.jPanel1, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)!.addContainerGap()));
 
@@ -490,10 +494,10 @@ export class KeyboardActionScriptInputJPanel extends JPanel {
 
         this.keyActionJButton!.setText("Edit");
 
-        this.keyActionJButton!.addActionListener(((outer$KeyboardActionScriptInputJPanel: KeyboardActionScriptInputJPanel) => new class extends ActionListener {
+        this.keyActionJButton!.addActionListener(((outer$KeyboardActionScriptInputJPanel: any) => new class extends Object  {
 
                     public actionPerformed(evt: ActionEvent){
-                        outer$KeyboardActionScriptInputJPanel.keyActionJButtonActionPerformed(evt);
+                        outer$KeyboardActionScriptInputJPanel!.keyActionJButtonActionPerformed(evt);
 
                     }
 
@@ -506,7 +510,7 @@ export class KeyboardActionScriptInputJPanel extends JPanel {
 
         this.setLayout(layout);
 
-        layout.setHorizontalGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING)!.addGroup(layout.createSequentialGroup()!.addComponent(this.jLabel1)!.addPreferredGap(LayoutStyle.ComponentPlacement.RELATED, 49, Short.MAX_VALUE)!.addComponent(this.keyActionJButton)));
+        layout.setHorizontalGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING)!.addGroup(layout.createSequentialGroup()!.addComponent(this.jLabel1)!.addPreferredGap(LayoutStyle.ComponentPlacement.RELATED, 49, 32767)!.addComponent(this.keyActionJButton)));
 
         layout.setVerticalGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING)!.addGroup(layout.createParallelGroup(GroupLayout.Alignment.BASELINE)!.addComponent(this.jLabel1)!.addComponent(this.keyActionJButton)));
 
@@ -519,7 +523,7 @@ export class KeyboardActionScriptInputJPanel extends JPanel {
             null
         ) {
 
-            let newKey: string = "&#" + integer.toString() + ";";;
+            let newKey: string = "&#" + jr$btext(jr$int(integer), jr$int, null) + ";";;
 
             this.textJTextField!.setText(newKey + this.textJTextField!.getText());
 

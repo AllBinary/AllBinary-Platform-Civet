@@ -23,8 +23,6 @@ import { Object } from '../../../../../java/lang/Object.js';
 
 import { Exception } from '../../../../../java/lang/Exception.js';
 
-import { Long } from '../../../../../java/lang/Long.js';
-
 import { Calendar } from '../../../../../java/util/Calendar.js';
 //not GWT import const Calendar
 
@@ -140,6 +138,12 @@ import { LogConfigTypes } from '../../../../../org/allbinary/logic/communication
 
 
 //Current folder imports from return types, extended types, and scope (deduplicated)
+
+function jr$bool(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.booleanValue ? a.booleanValue() : a.valueOf(); }
+function jr$btext(a: any, unbox: any, text: any): string { return a == null ? 'null' : text ? text(unbox(a)) : String(unbox(a)); }
+function jr$null(): never { throw new TypeError('null'); }
+function jr$num(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.doubleValue ? a.doubleValue() : a.longValue ? a.longValue() : a.valueOf(); }
+function jr$scmp(a: any, b: any): number { const size = globalThis.Math.min(a.length, b.length); for (let i = 0; i < size; i++) { const c = a.charCodeAt(i) - b.charCodeAt(i); if (c !== 0) return c; }; return a.length - b.length; }
 
 export class User
     extends Object
@@ -303,7 +307,7 @@ export class User
         this.permissions= stringUtil!.getNonNull(userHashMap!.get(UserData.PERMISSIONS) as string);
 
 
-        if(!stringValidationUtil!.isEmpty(this.permissions) && this.permissions.compareTo(StoreFrontData.getInstance()!.NAME) == 0)
+        if(!stringValidationUtil!.isEmpty(this.permissions) && jr$scmp(this.permissions, StoreFrontData.getInstance()!.NAME) == 0)
             this.permissions= stringUtil!.getNonNull(userHashMap!.get(StoreFrontData.getInstance()!.NAME) as string)
         else  if(this.permissions == 
             null
@@ -321,17 +325,17 @@ export class User
     public isValid(): Boolean{
 
         try { 
-            let valid: Boolean = Boolean.TRUE;;
+            let valid: Boolean = true;;
 
 
-            if(!UserName.getInstance()!.isValid(this.userName).valueOf()) {
+            if(!jr$bool(UserName.getInstance()!.isValid(this.userName))) {
                 valid= false;
 
 
             }
 
 
-            if(!this.password.isValid().valueOf()) {
+            if(!jr$bool(this.password.isValid())) {
                 valid= false;
 
 
@@ -355,7 +359,7 @@ export class User
             }
 
 
-            if(!stringValidationUtil!.isValidRequired(this.mainEmail, 1, UserData.MAXLEN) || this.mainEmail!.indexOf("@") ==  -1) {
+            if(!stringValidationUtil!.isValidRequired(this.mainEmail, 1, UserData.MAXLEN) || this.mainEmail!.indexOf("@") ==   -1) {
                 valid= false;
 
 
@@ -422,7 +426,7 @@ export class User
             }
 
 
-            if(!stringValidationUtil!.isValidRequired(this.mainEmail, 1, UserData.MAXLEN) || this.mainEmail!.indexOf("@") ==  -1) {
+            if(!stringValidationUtil!.isValidRequired(this.mainEmail, 1, UserData.MAXLEN) || this.mainEmail!.indexOf("@") ==   -1) {
                 stringBuffer!.append("Please enter a valid email address.<br />");
 
 
@@ -868,7 +872,7 @@ export class User
         let calendar: Calendar = Calendar.getInstance()!;;
 
 
-        let time: string = new Long(calendar.getTimeInMillis()).toString();;
+        let time: string = (jr$btext(jr$num((calendar.getTimeInMillis())), jr$num, null));;
 
         values.add(time);
 
@@ -945,7 +949,7 @@ export class User
         let calendar: Calendar = Calendar.getInstance()!;;
 
 
-        let time: string = new Long(calendar.getTimeInMillis()).toString();;
+        let time: string = (jr$btext(jr$num((calendar.getTimeInMillis())), jr$num, null));;
 
         values.put(EntryData.getInstance()!.LASTMODIFIED, time);
 

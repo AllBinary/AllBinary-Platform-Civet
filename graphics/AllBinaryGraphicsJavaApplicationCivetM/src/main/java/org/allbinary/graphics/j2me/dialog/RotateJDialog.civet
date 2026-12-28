@@ -19,13 +19,13 @@
 
 
 
+import { Object } from '../../../../../java/lang/Object.js';
+
 import { Exception } from '../../../../../java/lang/Exception.js';
 
 import { System } from '../../../../../java/lang/System.js';
 
 import { Integer } from '../../../../../java/lang/Integer.js';
-
-const Short = (globalThis.java?.lang?.Short ?? class {}) as typeof globalThis.java.lang.Short;
 
 //not plain js import { ARunnable } 
 const ARunnable: typeof import('../../../thread/ARunnable.js').ARunnable = globalThis.org.allbinary.thread.ARunnable;
@@ -181,10 +181,10 @@ export class RotateJDialog extends JDialog {
 
         this.jButton1!.setText("OK");
 
-        this.jButton1!.addActionListener(((outer$RotateJDialog: RotateJDialog) => new class extends ActionListener {
+        this.jButton1!.addActionListener(((outer$RotateJDialog: any) => new class extends Object  {
 
                     public actionPerformed(evt: ActionEvent){
-                        outer$RotateJDialog.jButton1ActionPerformed(evt);
+                        outer$RotateJDialog!.jButton1ActionPerformed(evt);
 
                     }
 
@@ -195,7 +195,7 @@ export class RotateJDialog extends JDialog {
 
         this.jPanel1!.setLayout(jPanel1Layout);
 
-        jPanel1Layout!.setHorizontalGroup(jPanel1Layout!.createParallelGroup(GroupLayout.Alignment.LEADING)!.addGroup(jPanel1Layout!.createSequentialGroup()!.addGap(62, 62, 62)!.addComponent(this.jButton1)!.addContainerGap(62, Short.MAX_VALUE)));
+        jPanel1Layout!.setHorizontalGroup(jPanel1Layout!.createParallelGroup(GroupLayout.Alignment.LEADING)!.addGroup(jPanel1Layout!.createSequentialGroup()!.addGap(62, 62, 62)!.addComponent(this.jButton1)!.addContainerGap(62, 32767)));
 
         jPanel1Layout!.setVerticalGroup(jPanel1Layout!.createParallelGroup(GroupLayout.Alignment.LEADING)!.addComponent(this.jButton1));
 
@@ -204,9 +204,9 @@ export class RotateJDialog extends JDialog {
 
         getContentPane()!.setLayout(layout);
 
-        layout.setHorizontalGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING)!.addGroup(layout.createSequentialGroup()!.addContainerGap()!.addGroup(layout.createParallelGroup(GroupLayout.Alignment.TRAILING)!.addComponent(this.jLabel1)!.addComponent(this.jLabel2))!.addPreferredGap(LayoutStyle.ComponentPlacement.UNRELATED)!.addGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING)!.addComponent(this.totalRotationJTextField, GroupLayout.Alignment.TRAILING, GroupLayout.DEFAULT_SIZE, 31, Short.MAX_VALUE)!.addComponent(this.angleIncrementJTextField, GroupLayout.Alignment.TRAILING, GroupLayout.PREFERRED_SIZE, 31, GroupLayout.PREFERRED_SIZE))!.addContainerGap())!.addComponent(this.jPanel1, GroupLayout.Alignment.TRAILING, GroupLayout.DEFAULT_SIZE, GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE));
+        layout.setHorizontalGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING)!.addGroup(layout.createSequentialGroup()!.addContainerGap()!.addGroup(layout.createParallelGroup(GroupLayout.Alignment.TRAILING)!.addComponent(this.jLabel1)!.addComponent(this.jLabel2))!.addPreferredGap(LayoutStyle.ComponentPlacement.UNRELATED)!.addGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING)!.addComponent(this.totalRotationJTextField, GroupLayout.Alignment.TRAILING, GroupLayout.DEFAULT_SIZE, 31, 32767)!.addComponent(this.angleIncrementJTextField, GroupLayout.Alignment.TRAILING, GroupLayout.PREFERRED_SIZE, 31, GroupLayout.PREFERRED_SIZE))!.addContainerGap())!.addComponent(this.jPanel1, GroupLayout.Alignment.TRAILING, GroupLayout.DEFAULT_SIZE, GroupLayout.DEFAULT_SIZE, 32767));
 
-        layout.setVerticalGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING)!.addGroup(layout.createSequentialGroup()!.addContainerGap()!.addGroup(layout.createParallelGroup(GroupLayout.Alignment.BASELINE)!.addComponent(this.angleIncrementJTextField, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)!.addComponent(this.jLabel1))!.addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)!.addGroup(layout.createParallelGroup(GroupLayout.Alignment.BASELINE)!.addComponent(this.totalRotationJTextField, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)!.addComponent(this.jLabel2))!.addPreferredGap(LayoutStyle.ComponentPlacement.RELATED, 16, Short.MAX_VALUE)!.addComponent(this.jPanel1, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)!.addContainerGap()));
+        layout.setVerticalGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING)!.addGroup(layout.createSequentialGroup()!.addContainerGap()!.addGroup(layout.createParallelGroup(GroupLayout.Alignment.BASELINE)!.addComponent(this.angleIncrementJTextField, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)!.addComponent(this.jLabel1))!.addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)!.addGroup(layout.createParallelGroup(GroupLayout.Alignment.BASELINE)!.addComponent(this.totalRotationJTextField, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)!.addComponent(this.jLabel2))!.addPreferredGap(LayoutStyle.ComponentPlacement.RELATED, 16, 32767)!.addComponent(this.jPanel1, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)!.addContainerGap()));
 
         pack();
 
@@ -216,9 +216,9 @@ export class RotateJDialog extends JDialog {
     jButton1ActionPerformed(evt: ActionEvent){
 
         try {
-            this.hashMap!.put(Integer.valueOf(0)Integer.valueOf(this.angleIncrementJTextField!.getText()));
+            this.hashMap!.put(new Integer(0), new Integer(this.angleIncrementJTextField!.getText()));
 
-            this.hashMap!.put(Integer.valueOf(1)Integer.valueOf(this.totalRotationJTextField!.getText()));
+            this.hashMap!.put(new Integer(1), new Integer(this.totalRotationJTextField!.getText()));
 
             (this.getParent() as unknown as HashMapJDialogListenerInterface).onHashMap(this.hashMap);
 

@@ -86,6 +86,9 @@ import { LogConfigTypes } from '../../../../../../../../org/allbinary/logic/comm
 import { GenericBodyCustomizerView } from './GenericBodyCustomizerView.js';
 //sameFolderImports - not GWT import - same folder const GenericBodyCustomizerView
 
+function jr$bool(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.booleanValue ? a.booleanValue() : a.valueOf(); }
+function jr$null(): never { throw new TypeError('null'); }
+
 export class InsertGenericBodyValidationView extends GenericBodyCustomizerView implements ValidationComponentInterface {
 
 
@@ -130,7 +133,7 @@ export class InsertGenericBodyValidationView extends GenericBodyCustomizerView i
             let isValid: Boolean = this.body.isValid()!;;
 
 
-            if(isValid == true) {
+            if(jr$bool(isValid) == true) {
                 CustomizerUtil.getInstance()!.insert(this.getTransformInfoInterface(), this.body as unknown as DomNodeInterface);
 
 

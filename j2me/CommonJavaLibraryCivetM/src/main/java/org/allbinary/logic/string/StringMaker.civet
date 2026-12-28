@@ -37,6 +37,9 @@ import { Float } from '../../../../java/lang/Float.js';
 
 //Current folder imports from return types, extended types, and scope (deduplicated)
 
+function jr$cstr(a: any[], b: number = 0, c: number = a.length): string { return a.slice(b, b + c).join(''); }
+function jr$getc(a: any, start: number, end: number, to: any[], at: number): void { for (let i = start; i < end; i++) to[at++] = a.charAt(i); }
+
 export class StringMaker
     extends Object {
 
@@ -48,7 +51,7 @@ export class StringMaker
     public constructor(){
 
         super();
-        this.charArray= new Array(20);
+        this.charArray= new Array(20).fill('\0');
 
     }
 
@@ -57,17 +60,11 @@ export class StringMaker
 
         let stringLength: number = string.length!;;
 
-        this.ensureCapacity(this.currentLength + stringLength);
+        this.ensureCapacity((this.currentLength + stringLength | 0));
 
+        jr$getc(string, 0, stringLength, this.charArray, this.currentLength);
 
-
-
-        for (let i = 0; i < stringLength; i++) {
-            this.charArray[this.currentLength + i - 0] = 
-                string.charAt(i);
-        };
-
-        this.currentLength += stringLength;
+        this.currentLength= this.currentLength + stringLength | 0;
 
 
 
@@ -79,7 +76,7 @@ export class StringMaker
 
 
     public appendchar(c: string): StringMaker{
-        this.ensureCapacity(this.currentLength + 1);
+        this.ensureCapacity((this.currentLength + 1 | 0));
 
         this.charArray[this.currentLength++]= c;
 
@@ -93,7 +90,7 @@ export class StringMaker
 
 
     public appendCharArray(charArray: string[], start: number, end: number): StringMaker{
-        this.ensureCapacity(this.currentLength + (end - start));
+        this.ensureCapacity((this.currentLength + (end - start) | 0));
 
 
 
@@ -177,7 +174,7 @@ export class StringMaker
     public appendboolean(bool: boolean): StringMaker{
 
         if(bool) {
-            this.ensureCapacity(this.currentLength + 4);
+            this.ensureCapacity((this.currentLength + 4 | 0));
 
             this.charArray[this.currentLength++]= 't';
 
@@ -191,7 +188,7 @@ export class StringMaker
         }
 
         else {
-            this.ensureCapacity(this.currentLength + 5);
+            this.ensureCapacity((this.currentLength + 5 | 0));
 
             this.charArray[this.currentLength++]= 'f';
 
@@ -222,7 +219,7 @@ export class StringMaker
 
         if(minSize > oldCapacity) {
 
-            let newCapacity: number = oldCapacity * 3;;
+            let newCapacity: number = oldCapacity * 3 | 0;;
 
 
             if(newCapacity < minSize)
@@ -230,7 +227,7 @@ export class StringMaker
 
             let copy: string[] = 
 
-                new Array(newCapacity);;
+                new Array(newCapacity).fill('\0');;
 
 
             let min: number = this.min(this.charArray!.length, newCapacity)!;;
@@ -256,7 +253,7 @@ export class StringMaker
 
 
     public delete(start: number, end: number): StringMaker{
-        this.currentLength -= (end - start);
+        this.currentLength= this.currentLength - (end - start) | 0;
 
 
 
@@ -282,7 +279,7 @@ export class StringMaker
 
 
         //if statement needs to be on the same line and ternary does not work the same way.
-        return ((data: any[], offset: number, count: number) => data.slice(offset, offset + count).map(value => typeof value === 'number' ? String.fromCharCode(value & 255) : value).join(''))(this.charArray, 0, this.currentLength);
+        return jr$cstr(this.charArray, 0, this.currentLength);;
 
     }
 

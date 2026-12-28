@@ -88,7 +88,7 @@ export class UpDownVectorAI extends BasicAI {
 
     public processAI(allBinaryLayerManager: AllBinaryLayerManager){
 
-        let y: number = this.getOwnerLayerInterface()!.getHeight() * 270;;
+        let y: number = this.getOwnerLayerInterface()!.getHeight() * 270 | 0;;
 
 
         if(this.index < 5) {
@@ -99,7 +99,7 @@ export class UpDownVectorAI extends BasicAI {
 
             basicDecimal!.addint(y);
 
-            this.index++;
+            this.index= this.index + 1 | 0;
 
 
         }
@@ -112,7 +112,7 @@ export class UpDownVectorAI extends BasicAI {
 
             basicDecimal!.subtractint(y);
 
-            this.index++;
+            this.index= this.index + 1 | 0;
 
 
         }

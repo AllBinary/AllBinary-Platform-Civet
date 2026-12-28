@@ -100,6 +100,8 @@ type BasicArrayListUtil<T = any, U = any> = import('../../../util/BasicArrayList
 //Current folder imports from return types, extended types, and scope (deduplicated)
 //import { MusicManagerPlayerListener } from './MusicManagerPlayerListener.js';
 //sameFolderImports - not GWT import - same folder const MusicManagerPlayerListener
+
+function jr$l2i(a: any): number { return typeof a === 'number' ? a | 0 : Number((globalThis as any).BigInt.asIntN(32, a)); }
 type MusicManagerPlayerListener = InstanceType<MusicManager['MusicManagerPlayerListener']>;
 
 export class MusicManager
@@ -246,7 +248,7 @@ export class MusicManager
             }
 
 
-            if((this.timeDelayHelper!.isTime(this.gameTickTimeDelayHelper!.startTime) && !this.noDuration) || this.reset) {
+            if((this.timeDelayHelper!.isTime(this.gameTickTimeDelayHelper!.startTime) &&  !this.noDuration) || this.reset) {
                 this.reset= false;
 
                 this.noDuration= false;
@@ -276,9 +278,9 @@ export class MusicManager
                 let startingCurrentSongSound: Sound = this.currentSongSound;;
 
 
-                let duration: number = this.currentSongSound!.getDuration();;
+                let duration: number = this.currentSongSound!.getDuration()!;;
 
-                this.timeDelayHelper!.delay= globalThis.Math.trunc(duration);
+                this.timeDelayHelper!.delay= jr$l2i(duration);
 
 
                 if(duration <= 0) {
@@ -428,8 +430,8 @@ export class MusicManager
                 let resource: string = StringUtil.getInstance()!.EMPTY_STRING;;
 
 
-                if(currentSongSound != NoSound.getInstance()) {
-                    resource= currentSongSound!.getResource();
+                if(this.currentSongSound != NoSound.getInstance()) {
+                    resource= this.currentSongSound!.getResource();
 
 
                 }

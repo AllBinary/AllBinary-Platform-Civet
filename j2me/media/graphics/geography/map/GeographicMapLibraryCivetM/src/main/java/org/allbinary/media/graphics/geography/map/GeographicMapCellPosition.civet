@@ -47,6 +47,8 @@ import { PointFactory } from '../../../../../../org/allbinary/graphics/PointFact
 
 //Current folder imports from return types, extended types, and scope (deduplicated)
 
+const jr$imul = globalThis.Math.imul;
+
 export class GeographicMapCellPosition extends CellPosition {
 
 
@@ -61,17 +63,17 @@ export class GeographicMapCellPosition extends CellPosition {
         //For kotlin this is before the body of the constructor.
 
 
-        let x: number = this.getColumn() * width;;
+        let x: number = jr$imul(this.getColumn(), width);;
 
 
-        let y: number = this.getRow() * height;;
+        let y: number = jr$imul(this.getRow(), height);;
 
 
         let pointFactory: PointFactory = PointFactory.getInstance()!;;
 
         this.point= pointFactory!.createXY(x, y);
 
-        this.midPoint= pointFactory!.createXY(x + (width>>1), y + (height>>1));
+        this.midPoint= pointFactory!.createXY((x + (width>>1) | 0), (y + (height>>1) | 0));
 
     }
 

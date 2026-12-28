@@ -111,7 +111,7 @@ export class AbSqlBasic
 
     databaseConnectionInfoInterface: DbConnectionInfo;
 
-    connectAttemptCounter: number;
+    connectAttemptCounter: number= 0;
 
     conn: Connection;
 
@@ -294,7 +294,7 @@ export class AbSqlBasic
 
 
                     if(this.connectAttemptCounter < 10) {
-                        this.connectAttemptCounter++;
+                        this.connectAttemptCounter= this.connectAttemptCounter + 1 | 0;
 
                         this.initialize();
 

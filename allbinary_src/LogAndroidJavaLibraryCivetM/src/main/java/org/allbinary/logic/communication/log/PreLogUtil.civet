@@ -19,8 +19,6 @@
 
 
 
-import hilog from '@ohos.hilog';
-
 import { Object } from '../../../../../java/lang/Object.js';
 
 //not plain js import { NullUtil } 
@@ -30,6 +28,9 @@ type NullUtil<T = any, U = any> = import('../../NullUtil.js').NullUtil;
 //not plain js import { LogFormatUtil } 
 const LogFormatUtil: typeof import('./LogFormatUtil.js').LogFormatUtil = globalThis.org.allbinary.logic.communication.log.LogFormatUtil;
 type LogFormatUtil<T = any, U = any> = import('./LogFormatUtil.js').LogFormatUtil;
+
+import { Log } from '../../../../../android/util/Log.js';
+//not GWT import const Log
 
 
 
@@ -49,15 +50,9 @@ type LogFormatUtil<T = any, U = any> = import('./LogFormatUtil.js').LogFormatUti
 
 
 //Current folder imports from return types, extended types, and scope (deduplicated)
-//not plain js - same folder import { Log } 
-const Log: typeof import('./Log.js').Log = globalThis.org.allbinary.logic.communication.log.Log;
-type Log<T = any, U = any> = import('./Log.js').Log;
 //ActualPlatform
 export class PreLogUtil /*actual*/
     extends Object {
-
-
-    static readonly PUBLIC: string = '%{public}s';
 
 
     /*actual*/ public static put(specialMessage: string, anyType: any, functionName: string){
@@ -87,7 +82,7 @@ export class PreLogUtil /*actual*/
 
         let message: string = LogFormatUtil.getInstance()!.get(className, functionName, specialMessage, exception)!;;
 
-        hilog.info(0x0000, className, PreLogUtil.PUBLIC, message);
+        Log.i(PreLogUtil.LABEL, message);
 
     }
 
@@ -102,7 +97,7 @@ export class PreLogUtil /*actual*/
 
         let message: string = LogFormatUtil.getInstance()!.get(className, functionName, specialMessage, exception)!;;
 
-        hilog.info(0x0000, className, PreLogUtil.PUBLIC, message);
+        Log.i(className, message);
 
     }
 

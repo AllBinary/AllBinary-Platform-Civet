@@ -60,6 +60,9 @@ import { AllBinaryLayerManager } from '../../../../../org/allbinary/layer/AllBin
 
 //Current folder imports from return types, extended types, and scope (deduplicated)
 
+function jr$int(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.intValue(); }
+function jr$null(): never { throw new TypeError('null'); }
+
 export class NumberOnOwnGroupSequenceAI extends SequenceAI {
 
 
@@ -91,7 +94,7 @@ export class NumberOnOwnGroupSequenceAI extends SequenceAI {
             let size: number = GroupLayerManagerListener.getInstance()!.getGroupSizeFromInterface(layerInterface)!;;
 
 
-            if(this.numberOnSameTeam[index]!.intValue() > size) {
+            if(jr$int(this.numberOnSameTeam[index]) > size) {
                 this.next();
 
 

@@ -85,6 +85,8 @@ import { ProcessBuilder } from './ProcessBuilder.js';
 //sameFolderImports - not GWT import - same folder const ProcessBuilder
 import { Process } from './Process.js';
 //sameFolderImports - not GWT import - same folder const Process
+
+function jr$bstr(a: any, b: number = 0, c: number = a.length, d: string = 'utf-8'): string { return new TextDecoder(d, { ignoreBOM: true }).decode(Uint8Array.from(a.slice(b, b + c))); }
 //Do not use this instead just skip target, build, Application paths.
 export class GitProcessHelper
     extends Object {
@@ -123,9 +125,9 @@ export class GitProcessHelper
     trackedFiles(...args: any[]): any {
 
 
-        if (args.length === 2 && typeof args[0] === 'string' && typeof args[1] === 'string') return this.trackedFiles$overload1(args[0], args[1]);
-
         if (args.length === 3 && typeof args[0] === 'string' && typeof args[1] === 'string' && typeof args[2] === 'string') return this.trackedFiles$overload2(args[0], args[1], args[2]);
+
+        if (args.length === 2 && typeof args[0] === 'string' && typeof args[1] === 'string') return this.trackedFiles$overload1(args[0], args[1]);
 
         throw new TypeError('No matching overload: trackedFiles'); }
 
@@ -180,7 +182,7 @@ export class GitProcessHelper
             let index: number = 0;index < output.length; index++) {
 
             if(output[index] == 0) {
-                relativePath= String.fromCharCode(...output);
+                relativePath= jr$bstr(output, start, (index - start | 0));
 
 
                 if(relativePath!.endsWith(suffix)) {
@@ -189,7 +191,7 @@ export class GitProcessHelper
 
                 }
 
-                start= index + 1;
+                start= index + 1 | 0;
 
 
             }

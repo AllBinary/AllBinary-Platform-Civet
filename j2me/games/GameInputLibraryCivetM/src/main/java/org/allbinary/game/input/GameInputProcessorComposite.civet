@@ -79,9 +79,15 @@ export class GameInputProcessorComposite extends PlayerGameInput {
 
     }
 
-    //@Synchronized //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
 
     public update(){
+
+
+        //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
+        //synchronized(this.lockObject) 
+
+        //mutex.withLock
+
 
         try { 
             let list: BasicArrayList = this.getGameKeyEventList()!;;
@@ -98,6 +104,8 @@ export class GameInputProcessorComposite extends PlayerGameInput {
 
             }
         }
+
+
 
     }
 

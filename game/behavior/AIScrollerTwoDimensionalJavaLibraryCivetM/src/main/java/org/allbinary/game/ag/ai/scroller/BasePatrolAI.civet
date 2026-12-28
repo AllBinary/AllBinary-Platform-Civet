@@ -71,6 +71,9 @@ type ABHashtable<T = any, U = any> = import('../../../../util/ABHashtable.js').A
 
 //Current folder imports from return types, extended types, and scope (deduplicated)
 
+function jr$int(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.intValue(); }
+function jr$null(): never { throw new TypeError('null'); }
+
 export class BasePatrolAI extends BasicAI {
 
 
@@ -84,7 +87,7 @@ export class BasePatrolAI extends BasicAI {
 
     maxDistance: Integer;
 
-    currentDistance: number;
+    currentDistance: number= 0;
 
     xTotalDistance: number= 0;
 
@@ -100,7 +103,7 @@ export class BasePatrolAI extends BasicAI {
 
         this.maxDistance= hashtable.get(BasePatrolAI.MAX_DISTANCE) as unknown as Integer;
 
-        this.currentDistance= this.maxDistance!.intValue();
+        this.currentDistance= jr$int(this.maxDistance);
 
     }
 
@@ -120,7 +123,7 @@ export class BasePatrolAI extends BasicAI {
 
         let velocityProperties: BasicVelocityProperties = velocityInterfaceCompositeInterface!.getVelocityProperties()!;;
 
-        this.xTotalDistance += velocityProperties!.getVelocityXBasicDecimalP()!.getScaled();
+        this.xTotalDistance= this.xTotalDistance + velocityProperties!.getVelocityXBasicDecimalP()!.getScaled() | 0;
 
     }
 

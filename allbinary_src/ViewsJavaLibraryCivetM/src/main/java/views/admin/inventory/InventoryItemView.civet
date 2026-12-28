@@ -132,6 +132,8 @@ import { LogConfigTypes } from '../../../org/allbinary/logic/communication/log/c
 import { InventoryUploadMediaUtil } from './InventoryUploadMediaUtil.js';
 //sameFolderImports - not GWT import - same folder const InventoryUploadMediaUtil
 
+function jr$scmp(a: any, b: any): number { const size = globalThis.Math.min(a.length, b.length); for (let i = 0; i < size; i++) { const c = a.charCodeAt(i) - b.charCodeAt(i); if (c !== 0) return c; }; return a.length - b.length; }
+
 export class InventoryItemView extends HttpStoreComponentView implements RequestMapInterface {
 
 
@@ -362,7 +364,7 @@ export class InventoryItemView extends HttpStoreComponentView implements Request
             let fieldName: string = fieldNameArray[index]! as string;;
 
 
-            if(fieldName!.compareTo(this.basicItemData!.IMAGE) == 0) {
+            if(jr$scmp(fieldName, this.basicItemData!.IMAGE) == 0) {
 
                 let storeFrontInterface: StoreFrontInterface = StoreFrontFactory.getInstance(this.getWeblisketSession()!.getStoreName())!;;
 

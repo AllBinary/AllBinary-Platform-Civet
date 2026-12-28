@@ -138,6 +138,9 @@ import { LogConfigTypes } from '../../org/allbinary/logic/communication/log/conf
 import { BasicTable } from './BasicTable.js';
 //sameFolderImports - not GWT import - same folder const BasicTable
 
+function jr$int(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.intValue(); }
+function jr$null(): never { throw new TypeError('null'); }
+
 export class QuoteHelper extends BasicTable {
 
 
@@ -295,7 +298,7 @@ export class QuoteHelper extends BasicTable {
             for (
                 let index: number = 0;index < size; index++) {
 
-                let nextId: number = (vector.get(index) as unknown as Integer).intValue()!;;
+                let nextId: number = jr$int(vector.get(index) as unknown as Integer);;
 
 
                 if(id < nextId) {

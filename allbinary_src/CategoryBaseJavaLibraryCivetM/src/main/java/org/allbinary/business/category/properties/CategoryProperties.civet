@@ -151,7 +151,7 @@ export class CategoryProperties
     }
 
     private constructor$CategoryProperties$2(categoryPropertiesHashMap: HashMap<any, any>): void {
-        this.category= .toCharArray();
+        this.category= (categoryPropertiesHashMap!.get(CategoryData.getInstance()!.NAME) as string);
 
 
     }
@@ -253,7 +253,7 @@ export class CategoryProperties
 
                 nextParentCategoryInterface= nextParentCategoryInterface!.getHierarchy()!.getParent();
 
-                depthIndex++;
+                depthIndex= depthIndex + 1 | 0;
 
 
                 if(depthIndex > CategoryProperties.MAXDEPTH) {
@@ -334,7 +334,7 @@ export class CategoryProperties
 
     public isValid(): Boolean{
 
-        let returnBoolean: Boolean = Boolean.FALSE;;
+        let returnBoolean: Boolean = false;;
 
 
         if(StringValidationUtil.getInstance()!.isValidRequired(this.category, 1, AbSqlData.MAXSTRING)) {

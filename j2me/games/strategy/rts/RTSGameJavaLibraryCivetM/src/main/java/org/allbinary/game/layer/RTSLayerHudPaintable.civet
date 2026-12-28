@@ -64,6 +64,8 @@ import { SelectionHudPaintable } from './SelectionHudPaintable.js';
 import { RTSLayer } from './RTSLayer.js';
 //sameFolderImports - not GWT import - same folder const RTSLayer
 
+const jr$imul = globalThis.Math.imul;
+
 export class RTSLayerHudPaintable extends SelectionHudPaintable implements UpdateMyFontInterface {
 
 
@@ -103,7 +105,7 @@ export class RTSLayerHudPaintable extends SelectionHudPaintable implements Updat
 
         this.fontHeight= font.getHeight();
 
-        this.costY1= (this.y + ((this.weaponProperties!.length + 1) * this.fontHeight));
+        this.costY1= (this.y + (jr$imul((this.weaponProperties!.length + 1), this.fontHeight))) | 0;
 
 
         if(!AndroidUtil.isAndroid()) {
@@ -113,7 +115,7 @@ export class RTSLayerHudPaintable extends SelectionHudPaintable implements Updat
         }
 
         else {
-            this.costY= (this.y + ((this.weaponProperties!.length + 2) * this.fontHeight));
+            this.costY= (this.y + (jr$imul((this.weaponProperties!.length + 2), this.fontHeight))) | 0;
 
 
         }
@@ -146,7 +148,7 @@ export class RTSLayerHudPaintable extends SelectionHudPaintable implements Updat
 
         for (
             let index: number = 0;index < size; index++) {
-            graphics.drawString(this.weaponProperties[index]!, this.textX, this.y + ((index + 1) * this.fontHeight), 0);
+            graphics.drawString(this.weaponProperties[index]!, this.textX, (this.y + (jr$imul((index + 1), this.fontHeight)) | 0), 0);
 
         }
 

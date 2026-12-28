@@ -54,9 +54,9 @@ export class TimeTypeUtil
     isNight(...args: any[]): any {
 
 
-        if (args.length === 0) return this.isNight$overload1();
-
         if (args.length === 1 && typeof args[0] === 'number') return this.isNight$overload2(args[0]);
+
+        if (args.length === 0) return this.isNight$overload1();
 
         throw new TypeError('No matching overload: isNight'); }
 
@@ -75,9 +75,9 @@ export class TimeTypeUtil
     getHourOfDay(...args: any[]): any {
 
 
-        if (args.length === 0) return this.getHourOfDay$overload1();
-
         if (args.length === 1 && typeof args[0] === 'number') return this.getHourOfDay$overload2(args[0]);
+
+        if (args.length === 0) return this.getHourOfDay$overload1();
 
         throw new TypeError('No matching overload: getHourOfDay'); }
 
@@ -96,9 +96,9 @@ export class TimeTypeUtil
     getNightOrDay(...args: any[]): any {
 
 
-        if (args.length === 0) return this.getNightOrDay$overload1();
-
         if (args.length === 1 && typeof args[0] === 'number') return this.getNightOrDay$overload2(args[0]);
+
+        if (args.length === 0) return this.getNightOrDay$overload1();
 
         throw new TypeError('No matching overload: getNightOrDay'); }
 
@@ -116,7 +116,7 @@ export class TimeTypeUtil
 
         let calendar: Calendar = Calendar.getInstance()!;;
 
-        calendar.setTimeInMillis(timeInMillis);
+        calendar.setTimeInMillis(Number(timeInMillis));
 
 
 

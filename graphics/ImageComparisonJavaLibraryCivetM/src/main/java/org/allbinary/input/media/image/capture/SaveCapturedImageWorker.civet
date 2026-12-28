@@ -98,21 +98,37 @@ export class SaveCapturedImageWorker extends BasicEventHandler implements Captur
         super();
     }
 
-    //@Synchronized //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
 
     public isRunning(): boolean{
+
+
+        //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
+        //synchronized(this.lockObject) 
+
+        //mutex.withLock
+
 
 
 
         //if statement needs to be on the same line and ternary does not work the same way.
         return this.running;
 
+
+
     }
 
-    //@Synchronized //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
 
     public setRunning(running: boolean){
+
+
+        //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
+        //synchronized(this.lockObject) 
+
+        //mutex.withLock
+
         this.running= running;
+
+
 
     }
 

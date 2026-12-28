@@ -21,10 +21,6 @@
 
 import { Object } from '../../../java/lang/Object.js';
 
-//not plain js import { Character }
-const Character = (globalThis.java?.lang?.Character ?? class {}) as typeof globalThis.java.lang.Character;
-type Character<T = any, U = any> = typeof Character extends abstract new (...args: any[]) => infer Instance ? Instance : typeof Character;
-
 
 
 
@@ -53,7 +49,7 @@ export class ABCharacter
 
 
         //if statement needs to be on the same line and ternary does not work the same way.
-        return Character.toString(ch);;
+        return (ch);
 
     }
 

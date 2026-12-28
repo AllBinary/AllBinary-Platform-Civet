@@ -81,7 +81,7 @@ export class KeylessBasicArrayListCache extends IndexedBasicArrayListCache {
             }
 
 
-            let list: BasicArrayList = this.getAt(this.index++) as unknown as BasicArrayList;;
+            let list: BasicArrayList = this.getAt(((this.index= this.index + 1 | 0) - 1 | 0)) as unknown as BasicArrayList;;
 
 
 
@@ -120,7 +120,7 @@ export class KeylessBasicArrayListCache extends IndexedBasicArrayListCache {
 
 
         for (
-            let index: number = this.list.size() - 1;index >= 0; index--) {
+            let index: number = this.list.size() - 1 | 0;index >= 0; index--) {
             basicArrayList= (this.list.objectArray[index]! as unknown as BasicArrayList);
 
             basicArrayList!.clear();
@@ -149,7 +149,7 @@ export class KeylessBasicArrayListCache extends IndexedBasicArrayListCache {
 
 
         for (
-            let index: number = this.list.size() - 1;index >= 0; index--) {
+            let index: number = this.list.size() - 1 | 0;index >= 0; index--) {
             stringBuffer!.append(S_LABEL);
 
             basicArrayList= (this.list.objectArray[index]! as unknown as BasicArrayList);

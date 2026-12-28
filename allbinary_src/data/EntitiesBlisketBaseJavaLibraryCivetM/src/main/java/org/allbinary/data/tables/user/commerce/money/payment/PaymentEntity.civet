@@ -23,8 +23,6 @@ import { Exception } from '../../../../../../../../java/lang/Exception.js';
 
 import { Integer } from '../../../../../../../../java/lang/Integer.js';
 
-import { Long } from '../../../../../../../../java/lang/Long.js';
-
 import { Calendar } from '../../../../../../../../java/util/Calendar.js';
 //not GWT import const Calendar
 
@@ -112,6 +110,11 @@ import { LogConfigTypes } from '../../../../../../../../org/allbinary/logic/comm
 import { PaymentEntityInterface } from './PaymentEntityInterface.js';
 //sameFolderImports - not GWT import - same folder const PaymentEntityInterface
 
+function jr$btext(a: any, unbox: any, text: any): string { return a == null ? 'null' : text ? text(unbox(a)) : String(unbox(a)); }
+function jr$int(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.intValue(); }
+function jr$null(): never { throw new TypeError('null'); }
+function jr$num(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.doubleValue ? a.doubleValue() : a.longValue ? a.longValue() : a.valueOf(); }
+
 export class PaymentEntity extends AbSqlBean implements PaymentEntityInterface {
 
 
@@ -168,7 +171,7 @@ export class PaymentEntity extends AbSqlBean implements PaymentEntityInterface {
 
             updateKeyAndValue!.put(EntryData.getInstance()!.DEFAULT, EntryData.getInstance()!.DEFAULT);
 
-            whereKeyAndValue!.put(PaymentData.ID, index.toString());
+            whereKeyAndValue!.put(PaymentData.ID, jr$btext(jr$int(index), jr$int, null));
 
             super.updateWhere(whereKeyAndValue, updateKeyAndValue);
 
@@ -347,7 +350,7 @@ export class PaymentEntity extends AbSqlBean implements PaymentEntityInterface {
 
             whereHashMap!.put(UserData.USERNAME, userName);
 
-            whereHashMap!.put(PaymentData.ID, index.toString() as string);
+            whereHashMap!.put(PaymentData.ID, jr$btext(jr$int(index), jr$int, null) as string);
 
             super.deleteWhere(whereHashMap);
 
@@ -399,13 +402,13 @@ export class PaymentEntity extends AbSqlBean implements PaymentEntityInterface {
 
             vector.add(new SuperCrypt(random).encrypt(paymentInterface!.getNumber()));
 
-            vector.add(new Integer(random).toString());
+            vector.add(jr$btext(jr$int(new Integer(random)), jr$int, null));
 
 
             let calendar: Calendar = Calendar.getInstance()!;;
 
 
-            let time: string = new Long(calendar.getTimeInMillis()).toString();;
+            let time: string = (jr$btext(jr$num((calendar.getTimeInMillis())), jr$num, null));;
 
             vector.add(time);
 

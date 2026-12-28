@@ -268,7 +268,7 @@ export class VectorAnimation extends IndexedAnimation implements VectorAnimation
             let size: number = currentPointsFrame!.length;;
 
 
-            let index: number = size - 2;;
+            let index: number = size - 2 | 0;;
 
 
             while(--index >= 0) {
@@ -282,13 +282,13 @@ export class VectorAnimation extends IndexedAnimation implements VectorAnimation
 
 
                 if(nextPointX != 1000) {
-                    graphics.drawLine(point[0] + x, point[1] + y, nextPointX + x, nextPointY + y);
+                    graphics.drawLine((point[0] + x | 0), (point[1] + y | 0), (nextPointX + x | 0), (nextPointY + y | 0));
 
 
                 }
 
                 else {
-                    index--;
+                    index= index - 1 | 0;
 
 
                 }

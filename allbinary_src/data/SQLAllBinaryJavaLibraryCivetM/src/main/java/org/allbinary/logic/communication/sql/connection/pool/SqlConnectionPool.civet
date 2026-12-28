@@ -94,6 +94,8 @@ export class SqlConnectionPool
     }
 
 
+    readonly lockObject: any = {};
+
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
 
     readonly stdUtil: StdUtil = StdUtil.getInstance()!;
@@ -128,9 +130,15 @@ export class SqlConnectionPool
 
 
     //@Throws(SQLException.constructor)
-    //@Synchronized //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
 
     public get(url: string): Connection{
+
+
+        //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
+        //synchronized(this.lockObject) 
+
+        //mutex.withLock
+
 
         if(this.connectionHashMap == 
             null
@@ -287,13 +295,21 @@ export class SqlConnectionPool
         //if statement needs to be on the same line and ternary does not work the same way.
         return DriverManager.getConnection(url);;
 
+
+
     }
 
 
     //@Throws(SQLException.constructor)
-    //@Synchronized //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
 
     public add(url: string, sqlConnection: Connection){
+
+
+        //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
+        //synchronized(this.lockObject) 
+
+        //mutex.withLock
+
 
         if(!sqlConnection!.isClosed()) {
 
@@ -360,6 +376,8 @@ export class SqlConnectionPool
 
 
         }
+
+
 
     }
 

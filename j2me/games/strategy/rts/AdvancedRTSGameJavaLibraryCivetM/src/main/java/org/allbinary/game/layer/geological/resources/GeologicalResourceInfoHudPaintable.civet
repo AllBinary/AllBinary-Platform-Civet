@@ -82,7 +82,7 @@ export class GeologicalResourceInfoHudPaintable extends WaypointInfoHudPaintable
 
         let font: Font = graphics.getFont()!;;
 
-        this.fontHeight= (2 * font.getHeight());
+        this.fontHeight= (2 * font.getHeight()) | 0;
 
     }
 
@@ -108,7 +108,7 @@ export class GeologicalResourceInfoHudPaintable extends WaypointInfoHudPaintable
 
             let geographicMapCellPosition: GeologicalGeographicMapCellPosition = list.get(index) as unknown as GeologicalGeographicMapCellPosition;;
 
-            total += geographicMapCellPosition!.getGeologicalResource()!.getTotal();
+            total= total + geographicMapCellPosition!.getGeologicalResource()!.getTotal() | 0;
 
         }
 
@@ -120,7 +120,7 @@ export class GeologicalResourceInfoHudPaintable extends WaypointInfoHudPaintable
     public paint(graphics: Graphics){
         super.paint(graphics);
 
-        this.keyvalueDrawString!.paint(graphics, (this.y + this.fontHeight));
+        this.keyvalueDrawString!.paint(graphics, (this.y + this.fontHeight | 0));
 
     }
 

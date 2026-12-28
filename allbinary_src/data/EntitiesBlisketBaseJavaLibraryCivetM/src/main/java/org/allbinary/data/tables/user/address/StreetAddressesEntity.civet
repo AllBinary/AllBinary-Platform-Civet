@@ -23,8 +23,6 @@ import { Exception } from '../../../../../../java/lang/Exception.js';
 
 import { Integer } from '../../../../../../java/lang/Integer.js';
 
-import { Long } from '../../../../../../java/lang/Long.js';
-
 import { Calendar } from '../../../../../../java/util/Calendar.js';
 //not GWT import const Calendar
 
@@ -103,6 +101,11 @@ import { LogConfigTypes } from '../../../../../../org/allbinary/logic/communicat
 import { StreetAddressesEntityInterface } from './StreetAddressesEntityInterface.js';
 //sameFolderImports - not GWT import - same folder const StreetAddressesEntityInterface
 
+function jr$btext(a: any, unbox: any, text: any): string { return a == null ? 'null' : text ? text(unbox(a)) : String(unbox(a)); }
+function jr$int(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.intValue(); }
+function jr$null(): never { throw new TypeError('null'); }
+function jr$num(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.doubleValue ? a.doubleValue() : a.longValue ? a.longValue() : a.valueOf(); }
+
 export class StreetAddressesEntity extends AbSqlBean implements StreetAddressesEntityInterface {
 
 
@@ -156,7 +159,7 @@ export class StreetAddressesEntity extends AbSqlBean implements StreetAddressesE
 
             whereHashMap!.put(UserData.USERNAME, this.userName);
 
-            whereHashMap!.put(StreetAddressData.ID, index.toString() as string);
+            whereHashMap!.put(StreetAddressData.ID, jr$btext(jr$int(index), jr$int, null) as string);
 
             super.deleteWhere(whereHashMap);
 
@@ -188,9 +191,9 @@ export class StreetAddressesEntity extends AbSqlBean implements StreetAddressesE
     add(...args: any[]): any {
 
 
-        if (args.length === 1) return this.add$overload1(args[0]);
-
         if (args.length === 2 && typeof args[1] === 'string') return this.add$overload2(args[0], args[1]);
+
+        if (args.length === 1) return this.add$overload1(args[0]);
 
         throw new TypeError('No matching overload: add'); }
 
@@ -227,7 +230,7 @@ export class StreetAddressesEntity extends AbSqlBean implements StreetAddressesE
             let calendar: Calendar = Calendar.getInstance()!;;
 
 
-            let time: string = new Long(calendar.getTimeInMillis()).toString();;
+            let time: string = (jr$btext(jr$num((calendar.getTimeInMillis())), jr$num, null));;
 
             values.add(time);
 
@@ -398,7 +401,7 @@ export class StreetAddressesEntity extends AbSqlBean implements StreetAddressesE
 
             keyAndValue!.put(UserData.USERNAME, this.userName);
 
-            keyAndValue!.put(StreetAddressData.ID, index.toString());
+            keyAndValue!.put(StreetAddressData.ID, jr$btext(jr$int(index), jr$int, null));
 
 
             let addressHashMap: HashMap<any, any> = super.getRow(keyAndValue)!;;

@@ -137,6 +137,7 @@ export class LazyImageRotationAnimation extends RotationAnimation {
 
         this.NULL_INDEX_ANIMATION= NullRotationAnimationFactory.getFactoryInstance()!.getInstance(0) as unknown as IndexedAnimation;
 
+        var outer$LazyImageRotationAnimation: any = this;
 
         //inner=true member= isStatic=
         class ActualRotationAnimation extends RotationAnimation {
@@ -221,10 +222,7 @@ export class LazyImageRotationAnimation extends RotationAnimation {
             }
 
 
-        }
-
-        //Otherwise - statement - EmptyStmt
-
+        };
         this.animation= new ActualRotationAnimation(this);
 
     }

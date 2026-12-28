@@ -108,7 +108,7 @@ export class GameInputMotionEventProcessorAPI5 extends BaseGameInputMotionEventP
 
         let size: number = GameInputMotionInfoAPI5.getInstance()!.MAX_POINTERS;;
 
-        this.motionRecognizerArray= new Array(size);
+        this.motionRecognizerArray= new Array(size).fill(null);
 
         this.TOTAL_MINUS_ONE= size;
 
@@ -180,7 +180,7 @@ export class GameInputMotionEventProcessorAPI5 extends BaseGameInputMotionEventP
             }
 
 
-            let totalMinusOne: number = total - 1;;
+            let totalMinusOne: number = total - 1 | 0;;
 
 
             if(action == MotionEvent.ACTION_DOWN) {

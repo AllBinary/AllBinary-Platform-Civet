@@ -111,12 +111,20 @@ export class DownKeyEventHandlerBase extends BasicEventHandler {
 
     }
 
-    //@Synchronized //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
 
     public removeListener(eventListenerInterface: EventListenerInterface){
+
+
+        //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
+        //synchronized(this.lockObject) 
+
+        //mutex.withLock
+
         this.list.remove(eventListenerInterface);
 
         super.removeListener(eventListenerInterface);
+
+
 
     }
 
@@ -174,7 +182,7 @@ export class DownKeyEventHandlerBase extends BasicEventHandler {
                 }
             }
 
-            index++;
+            index= index + 1 | 0;
 
         }
 
@@ -237,7 +245,7 @@ export class DownKeyEventHandlerBase extends BasicEventHandler {
                 }
             }
 
-            index++;
+            index= index + 1 | 0;
 
         }
 

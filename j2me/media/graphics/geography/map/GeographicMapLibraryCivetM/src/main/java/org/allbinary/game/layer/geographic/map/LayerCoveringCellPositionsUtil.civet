@@ -58,6 +58,9 @@ import { GeographicMapCellPosition } from '../../../../../../org/allbinary/media
 
 //Current folder imports from return types, extended types, and scope (deduplicated)
 
+function jr$div(a: number, b: number): number { if (b === 0) jr$zero(); return a / b | 0; }
+function jr$zero(): never { const type: any = (globalThis as any).java?.lang?.ArithmeticException; if (type) throw new type("/ by zero"); const e: any = new Error("/ by zero"); e.name = "java.lang.ArithmeticException"; throw e; }
+
 export class LayerCoveringCellPositionsUtil
     extends Object {
 
@@ -97,10 +100,10 @@ export class LayerCoveringCellPositionsUtil
         reusableList!.clear();
 
 
-        let columns: number = layerInterface!.getWidth() / geographicMapInterface!.getAllBinaryTiledLayer()!.getCellWidth();;
+        let columns: number = jr$div(layerInterface!.getWidth(), geographicMapInterface!.getAllBinaryTiledLayer()!.getCellWidth());;
 
 
-        let rows: number = layerInterface!.getHeight() / geographicMapInterface!.getAllBinaryTiledLayer()!.getCellHeight();;
+        let rows: number = jr$div(layerInterface!.getHeight(), geographicMapInterface!.getAllBinaryTiledLayer()!.getCellHeight());;
 
 
         if(columns == 0)

@@ -108,6 +108,12 @@ import { KeyboardActionScriptInputData } from './KeyboardActionScriptInputData.j
 import { KeyboardInputAutomationProcessor } from './KeyboardInputAutomationProcessor.js';
 //sameFolderImports - not GWT import - same folder const KeyboardInputAutomationProcessor
 
+function jr$bool(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.booleanValue ? a.booleanValue() : a.valueOf(); }
+function jr$btext(a: any, unbox: any, text: any): string { return a == null ? 'null' : text ? text(unbox(a)) : String(unbox(a)); }
+function jr$int(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.intValue(); }
+function jr$null(): never { throw new TypeError('null'); }
+function jr$scmp(a: any, b: any): number { const size = globalThis.Math.min(a.length, b.length); for (let i = 0; i < size; i++) { const c = a.charCodeAt(i) - b.charCodeAt(i); if (c !== 0) return c; }; return a.length - b.length; }
+
 export class KeyboardActionScriptInput extends BasicProfileActionScriptInput implements KeyboardActionScriptInputInterface {
 
 
@@ -132,19 +138,19 @@ export class KeyboardActionScriptInput extends BasicProfileActionScriptInput imp
             let nextInteger: Integer = integerArray[index]!;;
 
 
-            if(KeyUtil.isNormallyDisplayed(nextInteger)) {
-                stringBuffer!.append(KeyEvent.getKeyText(nextInteger));
+            if(KeyUtil.isNormallyDisplayed(jr$int(nextInteger))) {
+                stringBuffer!.append(KeyEvent.getKeyText(jr$int(nextInteger)));
 
 
             }
 
             else {
-                stringBuffer!.append("&#" + nextInteger + ";");
+                stringBuffer!.append("&#" + jr$btext(nextInteger, jr$int, null) + ";");
 
 
             }
 
-            index++;
+            index= index + 1 | 0;
 
         }
 
@@ -227,34 +233,34 @@ export class KeyboardActionScriptInput extends BasicProfileActionScriptInput imp
 
                     let keyString: string = DomNodeHelper.getTextNodeValue(childNode)!;;
 
-                    vector.add(keyString.valueOf());
+                    vector.add(new Integer(keyString));
 
 
                 }
 
-                else  if(childNode!.getNodeName()!.compareTo(KeyboardActionScriptInputData.DELAY_BETWEEN_KEYS) == 0) {
+                else  if(jr$scmp(childNode!.getNodeName(), KeyboardActionScriptInputData.DELAY_BETWEEN_KEYS) == 0) {
 
                     let time: string = DomNodeHelper.getTextNodeValue(childNode)!;;
 
-                    this.setDelayBetweenKeys(Integer.valueOf(time)!.intValue());
+                    this.setDelayBetweenKeys(jr$int(new Integer(time)));
 
 
                 }
 
-                else  if(childNode!.getNodeName()!.compareTo(KeyboardActionScriptInputData.PRESS) == 0) {
+                else  if(jr$scmp(childNode!.getNodeName(), KeyboardActionScriptInputData.PRESS) == 0) {
 
                     let value: string = DomNodeHelper.getTextNodeValue(childNode)!;;
 
-                    this.setPress(value.slice(, ).join(''));
+                    this.setPress(jr$bool(('true' === String(value).toLowerCase())));
 
 
                 }
 
-                else  if(childNode!.getNodeName()!.compareTo(KeyboardActionScriptInputData.RELEASE) == 0) {
+                else  if(jr$scmp(childNode!.getNodeName(), KeyboardActionScriptInputData.RELEASE) == 0) {
 
                     let value: string = DomNodeHelper.getTextNodeValue(childNode)!;;
 
-                    this.setRelease(value.slice(, ).join(''));
+                    this.setRelease(jr$bool(('true' === String(value).toLowerCase())));
 
 
                 }
@@ -270,7 +276,7 @@ export class KeyboardActionScriptInput extends BasicProfileActionScriptInput imp
 
             }
 
-            this.setKeyArray(vector.toArrayType(new Array(vector.size())) as Integer[]);
+            this.setKeyArray(vector.toArrayType(new Array(vector.size()).fill(null)) as Integer[]);
 
 
         }
@@ -287,7 +293,7 @@ export class KeyboardActionScriptInput extends BasicProfileActionScriptInput imp
         this.setAllowsChildren(false);
 
 
-        if(!this.isPress() && !this.isRelease()) {
+        if(!this.isPress() &&  !this.isRelease()) {
             this.setNormal();
 
 
@@ -304,7 +310,7 @@ export class KeyboardActionScriptInput extends BasicProfileActionScriptInput imp
         //For kotlin this is before the body of the constructor.
 
 
-        if(!this.isPress() && !this.isRelease()) {
+        if(!this.isPress() &&  !this.isRelease()) {
             this.setNormal();
 
 
@@ -400,7 +406,7 @@ export class KeyboardActionScriptInput extends BasicProfileActionScriptInput imp
         if(keyArray != 
             null
         )
-            this.logUtil!.putF(CommonLabels.getInstance()!.START + keyArray!.length, this, "setKeyArray")
+            this.logUtil!.putF(CommonLabels.getInstance()!.START + keyArray!.length, this, "setKeyArray");
         this.keyArray= keyArray;
 
     }
@@ -423,7 +429,7 @@ export class KeyboardActionScriptInput extends BasicProfileActionScriptInput imp
 
 
         //if statement needs to be on the same line and ternary does not work the same way.
-        return this.getText(this.getKeyArray());;
+        return KeyboardActionScriptInput.getText(this.getKeyArray());;
 
     }
 
@@ -456,20 +462,20 @@ export class KeyboardActionScriptInput extends BasicProfileActionScriptInput imp
 
             if(aChar == '&') {
 
-                if(text[index + 1] == '#') {
+                if(text[(index + 1 | 0)] == '#') {
 
-                    let endIndex: number = text.indexOf(';', index + 1)!;;
+                    let endIndex: number = text.indexOf(';', (index + 1 | 0))!;;
 
 
-                    if(endIndex !=  -1) {
+                    if(endIndex !=   -1) {
 
-                        let nextCharString: string = text.substring(index + 2, endIndex)!;;
+                        let nextCharString: string = text.substring((index + 2 | 0), endIndex)!;;
 
                         this.logUtil!.putF(CommonLabels.getInstance()!.NEXT + " Char String: " + nextCharString, this, "integerArrayValue");
 
-                        vector.add(substring.valueOf());
+                        vector.add(new Integer(nextCharString!.substring(index, nextCharString!.length)));
 
-                        index= index + nextCharString!.length + 3;
+                        index= index + nextCharString!.length + 3 | 0;
 
 
 
@@ -483,14 +489,14 @@ export class KeyboardActionScriptInput extends BasicProfileActionScriptInput imp
 
             }
 
-            vector.add(KeySingletonFactory.getHashtable()!.get(aChar.slice(, ).join('')));
+            vector.add(KeySingletonFactory.getHashtable()!.get((aChar)));
 
-            index++;
+            index= index + 1 | 0;
 
         }
 
 
-        let integerArray: Integer[] = vector.toArrayType(new Array(vector.size())) as Integer[];;
+        let integerArray: Integer[] = vector.toArrayType(new Array(vector.size()).fill(null)) as Integer[];;
 
 
 
@@ -511,15 +517,15 @@ export class KeyboardActionScriptInput extends BasicProfileActionScriptInput imp
 
         for (
             let index: number = 0;index < this.getKeyArray()!.length; index++) {
-            hashMap!.put(KeyboardActionScriptInputData.KEY + index, Integer.toString(this.getKeyArray()[index]!));
+            hashMap!.put(KeyboardActionScriptInputData.KEY + index, Integer.toString(jr$int(this.getKeyArray()[index])));
 
         }
 
         hashMap!.put(KeyboardActionScriptInputData.DELAY_BETWEEN_KEYS, Integer.toString(this.getDelayBetweenKeys()));
 
-        hashMap!.put(KeyboardActionScriptInputData.PRESS, Boolean.toString(this.isPress()));
+        hashMap!.put(KeyboardActionScriptInputData.PRESS, String(this.isPress()));
 
-        hashMap!.put(KeyboardActionScriptInputData.RELEASE, Boolean.toString(this.isRelease()));
+        hashMap!.put(KeyboardActionScriptInputData.RELEASE, String(this.isRelease()));
 
         this.logUtil!.putF("HashMap: " + hashMap!.toString(), this, "toHashMap()");
 

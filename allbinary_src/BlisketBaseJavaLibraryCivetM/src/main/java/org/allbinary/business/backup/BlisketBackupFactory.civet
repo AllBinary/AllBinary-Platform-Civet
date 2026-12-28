@@ -141,9 +141,9 @@ export class BlisketBackupFactory
     backup(...args: any[]): any {
 
 
-        if (args.length === 0) return this.backup$overload1();
-
         if (args.length === 2 && typeof args[1] === 'string') return this.backup$overload2(args[0], args[1]);
+
+        if (args.length === 0) return this.backup$overload1();
 
         throw new TypeError('No matching overload: backup'); }
 

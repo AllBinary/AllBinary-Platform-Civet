@@ -55,14 +55,14 @@ export class GPointCircularPool extends BaseCircularPool {
         super();
         this.circularIndexUtil= CircularIndexUtil.createInstance(size);
 
-        this.OBJECT_ARRAY= new Array(size);
+        this.OBJECT_ARRAY= new Array(size).fill(null);
 
 
 
 
 
         for (
-            let index: number = size - 1;index >= 0; index--) {
+            let index: number = size - 1 | 0;index >= 0; index--) {
             this.OBJECT_ARRAY[index]= CustomGPoint.getInstance3(0, 0);
 
         }

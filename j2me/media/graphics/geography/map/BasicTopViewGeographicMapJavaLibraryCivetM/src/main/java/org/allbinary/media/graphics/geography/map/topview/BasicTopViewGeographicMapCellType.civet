@@ -71,6 +71,9 @@ type BasicArrayListS<T = any, U = any> = import('../../../../../util/BasicArrayL
 
 //Current folder imports from return types, extended types, and scope (deduplicated)
 
+function jr$int(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.intValue(); }
+function jr$null(): never { throw new TypeError('null'); }
+
 export class BasicTopViewGeographicMapCellType
     extends Object {
 
@@ -121,7 +124,7 @@ export class BasicTopViewGeographicMapCellType
             let index: number = 0;index < size; index++) {
             typeAsInteger= (types.get(index) as unknown as Integer);
 
-            type= typeAsInteger!.intValue();
+            type= jr$int(typeAsInteger);
 
 
             if(GeographicMapCellTypeFactory.getInstance()!.getGeographicMapCellTypeArray()[type] == 

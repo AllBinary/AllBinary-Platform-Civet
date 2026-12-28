@@ -107,6 +107,8 @@ import { HelpPaintable } from './HelpPaintable.js';
 import { UpdateMyFontProperties } from './UpdateMyFontProperties.js';
 //sameFolderImports - not GWT import - same folder const UpdateMyFontProperties
 
+const jr$imul = globalThis.Math.imul;
+
 export class InputMappingHelpPaintable extends HelpPaintable {
 
 
@@ -186,7 +188,7 @@ export class InputMappingHelpPaintable extends HelpPaintable {
 
         let size: number = inputInfo!.length;;
 
-        updateMyFontProperties!.actionStringArray= new Array(size);
+        updateMyFontProperties!.actionStringArray= new Array(size).fill(null);
 
         updateMyFontProperties!.keymappingBeginWidthArray= new Array(size).fill(0);
 
@@ -239,7 +241,7 @@ export class InputMappingHelpPaintable extends HelpPaintable {
 
             updateMyFontProperties!.inputDeltaXArray[index]= new Array(size2).fill(0);
 
-            updateMyFontProperties!.sepArray[index]= new Array(size2);
+            updateMyFontProperties!.sepArray[index]= new Array(size2).fill(null);
 
             updateMyFontProperties!.sepWidthArray[index]= new Array(size2).fill(0);
 
@@ -256,7 +258,7 @@ export class InputMappingHelpPaintable extends HelpPaintable {
                 updateMyFontProperties!.sepArray[index]![index2]= this.EMPTY_STRING;
 
 
-                if(index2 + 1 < list.size()) {
+                if((index2 + 1 | 0) < list.size()) {
 
                     if(list.size() == 2) {
                         updateMyFontProperties!.sepArray[index]![index2]= InputMappingHelpPaintable.AND;
@@ -266,7 +268,7 @@ export class InputMappingHelpPaintable extends HelpPaintable {
 
                     else {
 
-                        if(index2 + 2 == list.size()) {
+                        if((index2 + 2 | 0) == list.size()) {
                             updateMyFontProperties!.sepArray[index]![index2]= InputMappingHelpPaintable.MORE_THAN_TWO_IN_LIST_AND;
 
 
@@ -315,16 +317,16 @@ export class InputMappingHelpPaintable extends HelpPaintable {
         let size: number = this.gameInputMappingArray!.length;;
 
 
-        let keyInfo: string[] = new Array(size);;
+        let keyInfo: string[] = new Array(size).fill(null);;
 
 
-        let keyMappingArray: BasicArrayList[] = new Array(size);;
+        let keyMappingArray: BasicArrayList[] = new Array(size).fill(null);;
 
 
-        let actionBasicColor: BasicColor[] = new Array(size);;
+        let actionBasicColor: BasicColor[] = new Array(size).fill(null);;
 
 
-        let inputBasicColorArray: BasicColor[][] = new Array(size);;
+        let inputBasicColorArray: BasicColor[][] = new Array(size).fill(null);;
 
 
         let gameInputMapping: GameInputMapping;;
@@ -350,7 +352,7 @@ export class InputMappingHelpPaintable extends HelpPaintable {
 
             let size2: number = list.size()!;;
 
-            inputBasicColorArray[index]= new Array(size2);
+            inputBasicColorArray[index]= new Array(size2).fill(null);
 
 
 
@@ -433,7 +435,7 @@ export class InputMappingHelpPaintable extends HelpPaintable {
             stringBuffer!.append(key.getName());
 
 
-            if(index + 1 < keyList!.size()) {
+            if((index + 1 | 0) < keyList!.size()) {
 
                 if(keyList!.size() == 2) {
                     stringBuffer!.append(InputMappingHelpPaintable.AND);
@@ -443,7 +445,7 @@ export class InputMappingHelpPaintable extends HelpPaintable {
 
                 else {
 
-                    if(index + 2 == keyList!.size()) {
+                    if((index + 2 | 0) == keyList!.size()) {
                         stringBuffer!.append(InputMappingHelpPaintable.MORE_THAN_TWO_IN_LIST_AND);
 
 
@@ -480,7 +482,7 @@ export class InputMappingHelpPaintable extends HelpPaintable {
 
         graphics.setColor(this.basicColor!.intValue());
 
-        graphics.drawString(this.title, halfWidth - this.titleBeginWidth, this.updateMyFontProperties!.charHeight, this.anchor);
+        graphics.drawString(this.title, (halfWidth - this.titleBeginWidth | 0), this.updateMyFontProperties!.charHeight, this.anchor);
 
 
         let inputInfo: string[] = this.inputInfo;;
@@ -518,7 +520,7 @@ export class InputMappingHelpPaintable extends HelpPaintable {
 
         for (
             let index: number = 0;index < size; index++) {
-            y= (index + 3) * this.updateMyFontProperties!.charHeight;
+            y= jr$imul((index + 3), this.updateMyFontProperties!.charHeight);
 
             deltaX= 0;
 
@@ -532,9 +534,9 @@ export class InputMappingHelpPaintable extends HelpPaintable {
 
             actionString= this.updateMyFontProperties!.actionStringArray[index]!;
 
-            graphics.drawString(actionString, halfWidth - beginWidth + deltaX, y, this.anchor);
+            graphics.drawString(actionString, (halfWidth - beginWidth + deltaX | 0), y, this.anchor);
 
-            deltaX += this.updateMyFontProperties!.actionStringDeltaXArray[index]!;
+            deltaX= deltaX + this.updateMyFontProperties!.actionStringDeltaXArray[index] | 0;
 
 
 
@@ -546,17 +548,17 @@ export class InputMappingHelpPaintable extends HelpPaintable {
 
                 graphics.setColor(this.inputBasicColorArray[index]![index2]!.intValue());
 
-                graphics.drawString(input.getName(), halfWidth - beginWidth + deltaX, y, this.anchor);
+                graphics.drawString(input.getName(), (halfWidth - beginWidth + deltaX | 0), y, this.anchor);
 
-                deltaX += this.updateMyFontProperties!.inputDeltaXArray[index]![index2]!;
+                deltaX= deltaX + this.updateMyFontProperties!.inputDeltaXArray[index]![index2] | 0;
 
                 sep= this.updateMyFontProperties!.sepArray[index]![index2]!;
 
                 graphics.setColor(this.basicColor!.intValue());
 
-                graphics.drawString(sep, halfWidth - beginWidth + deltaX, y, this.anchor);
+                graphics.drawString(sep, (halfWidth - beginWidth + deltaX | 0), y, this.anchor);
 
-                deltaX += this.updateMyFontProperties!.sepWidthArray[index]![index2]!;
+                deltaX= deltaX + this.updateMyFontProperties!.sepWidthArray[index]![index2] | 0;
 
             }
 

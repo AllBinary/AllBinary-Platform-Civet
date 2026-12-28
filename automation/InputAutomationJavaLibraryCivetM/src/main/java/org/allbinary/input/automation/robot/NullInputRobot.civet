@@ -69,6 +69,10 @@ import { Rectangle } from './Rectangle.js';
 import { Color } from './Color.js';
 //sameFolderImports - not GWT import - same folder const Color
 
+function jr$btext(a: any, unbox: any, text: any): string { return a == null ? 'null' : text ? text(unbox(a)) : String(unbox(a)); }
+function jr$int(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.intValue(); }
+function jr$null(): never { throw new TypeError('null'); }
+
 export class NullInputRobot extends AbstractInputRobot implements InputRobotInterface {
 
 
@@ -119,13 +123,13 @@ export class NullInputRobot extends AbstractInputRobot implements InputRobotInte
 
 
     public keyPress(keycode: Integer){
-        this.logUtil!.putF("KeyCode: " + keycode, this, "keyPress");
+        this.logUtil!.putF("KeyCode: " + jr$btext(keycode, jr$int, null), this, "keyPress");
 
     }
 
 
     public keyRelease(keycode: Integer){
-        this.logUtil!.putF("KeyCode: " + keycode, this, "keyRelease");
+        this.logUtil!.putF("KeyCode: " + jr$btext(keycode, jr$int, null), this, "keyRelease");
 
     }
 
@@ -139,19 +143,19 @@ export class NullInputRobot extends AbstractInputRobot implements InputRobotInte
         throw new TypeError('No matching overload: mouseMove'); }
 
     public mouseMove$overload1(x: Integer, y: Integer){
-        this.logUtil!.putF("X: " + x + " Y: " + y, this, "mouseMove");
+        this.logUtil!.putF("X: " + jr$btext(x, jr$int, null) + " Y: " + jr$btext(y, jr$int, null), this, "mouseMove");
 
     }
 
 
     public mousePress(buttons: Integer){
-        this.logUtil!.putF("Buttons: " + buttons, this, "mousePress");
+        this.logUtil!.putF("Buttons: " + jr$btext(buttons, jr$int, null), this, "mousePress");
 
     }
 
 
     public mouseRelease(buttons: Integer){
-        this.logUtil!.putF("Buttons: " + buttons, this, "mouseRelease");
+        this.logUtil!.putF("Buttons: " + jr$btext(buttons, jr$int, null), this, "mouseRelease");
 
     }
 

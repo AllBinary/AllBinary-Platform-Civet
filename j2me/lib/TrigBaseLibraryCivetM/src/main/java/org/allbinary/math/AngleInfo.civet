@@ -93,9 +93,9 @@ export class AngleInfo
 
     public adjustAngle(frame: number){
 
-        let newAngle: number = this.angleIncrementInfo!.getAngleIncrement() * frame - 90;;
+        let newAngle: number = this.angleIncrementInfo!.getAngleIncrement() * frame - 90 | 0;;
 
-        this.setAngle(this.frameUtil!.adjustAngleToFrameAngle(newAngle));
+        this.setAngle((this.frameUtil!.adjustAngleToFrameAngle(newAngle) << 16 >> 16));
 
     }
 

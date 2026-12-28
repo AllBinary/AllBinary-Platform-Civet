@@ -81,6 +81,9 @@ type BasicArrayList<T = any, U = any> = import('../../util/BasicArrayList.js').B
 
 //Current folder imports from return types, extended types, and scope (deduplicated)
 
+function jr$int(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.intValue(); }
+function jr$null(): never { throw new TypeError('null'); }
+
 export class GameDifficultyOptions extends CommandForm {
 
 
@@ -242,7 +245,7 @@ export class GameDifficultyOptions extends CommandForm {
         let choiceGroup: ChoiceGroup = this.get(0) as unknown as ChoiceGroup;;
 
 
-        let value: number = Integer.valueOf(choiceGroup!.getString(choiceGroup!.getSelectedIndex()))!.intValue()!;;
+        let value: number = jr$int(new Integer(choiceGroup!.getString(choiceGroup!.getSelectedIndex())));;
 
 
 

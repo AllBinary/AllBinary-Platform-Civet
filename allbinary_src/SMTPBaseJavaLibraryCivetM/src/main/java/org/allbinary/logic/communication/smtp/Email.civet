@@ -149,7 +149,7 @@ export class Email
 
     bs: ByteArrayOutputStream;
 
-    isDebug: boolean;
+    isDebug: boolean= false;
 
     public constructor(...args: any[]) {
         super();if(args.length === 7) {
@@ -197,9 +197,7 @@ export class Email
             let stringValidationUtil: StringValidationUtil = StringValidationUtil.getInstance()!;;
 
 
-            let mimeBodyParts: MimeBodyPart[] = new Array(
-                //Otherwise - levels - level - dimension - ConditionalExpr
-            );;
+            let mimeBodyParts: MimeBodyPart[] = new Array((!stringValidationUtil!.isEmpty(htmlAttachment) ? 2 : 1)).fill(null);;
 
             mimeBodyParts[0]= new MimeBodyPart();
 
@@ -371,7 +369,7 @@ export class Email
 
 
             //if statement needs to be on the same line and ternary does not work the same way.
-            return "More Logging Before This To Standard Out: " + this.bs.toString();
+            return "More Logging Before This To Standard Out: " + (this.bs.toString());
 
 
         }

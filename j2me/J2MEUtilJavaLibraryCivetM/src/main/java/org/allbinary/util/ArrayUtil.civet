@@ -50,6 +50,8 @@ type CommonSeps<T = any, U = any> = import('../string/CommonSeps.js').CommonSeps
 
 //Current folder imports from return types, extended types, and scope (deduplicated)
 
+const jr$imul = globalThis.Math.imul;
+
 export class ArrayUtil
     extends Object {
 
@@ -80,7 +82,7 @@ export class ArrayUtil
 
     public copyOfType(original: any[], newLength: number, newType: Function): any[]{
 
-        let copy: any[] = new Array(newLength);;
+        let copy: any[] = new Array(newLength).fill(null);;
 
         System.arraycopy(original, 0, copy, 0, this.mathUtil!.min(original.length, newLength));
 
@@ -157,7 +159,7 @@ export class ArrayUtil
 
         let copy: string[] = 
 
-            new Array(newLength);;
+            new Array(newLength).fill('\0');;
 
         System.arraycopy(original, 0, copy, 0, this.mathUtil!.min(original.length, newLength));
 
@@ -223,14 +225,14 @@ export class ArrayUtil
         let temp: number= 0;;
 
 
-        let size: number = globalThis.Math.trunc(length / 2);;
+        let size: number = (length / 2 | 0);;
 
 
 
 
 
         for (
-            let index: number = 0;index <= size; index++) {
+            let index: number = 0;index <= size; index= index + 1 | 0) {
             temp= intArray[index]!;
 
             intArray[index]= intArray[length - index]!;
@@ -244,7 +246,7 @@ export class ArrayUtil
 
     public flip(intArray: number[], width: number, height: number){
 
-        let length: number = height - 1;;
+        let length: number = height - 1 | 0;;
 
 
         let temp: number= 0;;
@@ -260,16 +262,16 @@ export class ArrayUtil
 
 
         for (
-            let y: number = 0;y <= globalThis.Math.trunc(length / 2); y++) {
+            let y: number = 0;y <= (length / 2 | 0); y++) {
 
 
 
 
             for (
                 let x: number = 0;x < width; x++) {
-                rowIndex= ((length - y) * width);
+                rowIndex= (jr$imul((length - y), width));
 
-                index= x + (y * width);
+                index= x + (jr$imul(y, width)) | 0;
 
                 temp= intArray[index]!;
 

@@ -64,11 +64,11 @@ export class TextFieldItemValidator extends ValidatorBase {
 
     readonly textFieldItem: ABTextFieldItem;
 
-    min: number;
+    min: number= 0;
 
-    max: number;
+    max: number= 0;
 
-    allowOnEmpty: boolean;
+    allowOnEmpty: boolean= false;
 
     public constructor(textFieldItem: ABTextFieldItem, min: number, max: number, allowOnEmpty: boolean){
 
@@ -148,7 +148,7 @@ export class TextFieldItemValidator extends ValidatorBase {
             let label: string = this.textFieldItem!.getLabel()!;;
 
 
-            let name: string = label.substring(0, label.length - 2)!;;
+            let name: string = label.substring(0, (label.length - 2 | 0))!;;
 
 
             if(textLength < this.min) {

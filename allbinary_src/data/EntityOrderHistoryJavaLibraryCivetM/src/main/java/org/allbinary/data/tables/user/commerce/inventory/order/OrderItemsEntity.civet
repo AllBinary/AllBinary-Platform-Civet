@@ -138,6 +138,11 @@ import { LogConfigTypes } from '../../../../../../../../org/allbinary/logic/comm
 import { OrderItemsEntityInterface } from './OrderItemsEntityInterface.js';
 //sameFolderImports - not GWT import - same folder const OrderItemsEntityInterface
 
+function jr$btext(a: any, unbox: any, text: any): string { return a == null ? 'null' : text ? text(unbox(a)) : String(unbox(a)); }
+function jr$int(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.intValue(); }
+function jr$null(): never { throw new TypeError('null'); }
+function jr$scmp(a: any, b: any): number { const size = globalThis.Math.min(a.length, b.length); for (let i = 0; i < size; i++) { const c = a.charCodeAt(i) - b.charCodeAt(i); if (c !== 0) return c; }; return a.length - b.length; }
+
 export class OrderItemsEntity extends AbSqlBean implements OrderItemsEntityInterface {
 
 
@@ -218,7 +223,7 @@ export class OrderItemsEntity extends AbSqlBean implements OrderItemsEntityInter
 
                 vector.add(itemInterface!.getId());
 
-                vector.add(basket.getNumberOf(item)!.toString());
+                vector.add(jr$btext(jr$int(basket.getNumberOf(item)), jr$int, null));
 
                 vector.add(itemInterface!.getNewOrUsed());
 
@@ -375,7 +380,7 @@ export class OrderItemsEntity extends AbSqlBean implements OrderItemsEntityInter
                 let status: string = itemStatusVector!.get(index) as string;;
 
 
-                if(status.compareTo(OrderHistoryData.SHIPPED) != 0) {
+                if(jr$scmp(status, OrderHistoryData.SHIPPED) != 0) {
 
 
 

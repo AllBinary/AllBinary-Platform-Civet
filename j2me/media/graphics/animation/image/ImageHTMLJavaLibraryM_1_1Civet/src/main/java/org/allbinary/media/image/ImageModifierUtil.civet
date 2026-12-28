@@ -55,9 +55,9 @@ import { PlaynImage } from '../../../../org/microemu/device/playn/PlaynImage.js'
 import { ResourceCallbackStrings } from '../../../../org/microemu/device/ResourceCallbackStrings.js';
 //not GWT import const ResourceCallbackStrings
 
-//not plain js import { Canvas } 
-const Canvas: typeof import('../../../../playn/core/Canvas.js').Canvas = globalThis.playn.core.Canvas;
-type Canvas<T = any, U = any> = import('../../../../playn/core/Canvas.js').Canvas;
+//not plain js import { CoreCanvas } 
+const CoreCanvas: typeof import('../../../../playn/core/CoreCanvas.js').CoreCanvas = globalThis.playn.core.CoreCanvas;
+type CoreCanvas<T = any, U = any> = import('../../../../playn/core/CoreCanvas.js').CoreCanvas;
 
 //not plain js import { CanvasImage } 
 const CanvasImage: typeof import('../../../../playn/core/CanvasImage.js').CanvasImage = globalThis.playn.core.CanvasImage;
@@ -66,6 +66,10 @@ type CanvasImage<T = any, U = any> = import('../../../../playn/core/CanvasImage.
 //not plain js import { Callback } 
 const Callback: typeof import('../../../../playn/core/util/Callback.js').Callback = globalThis.playn.core.util.Callback;
 type Callback<T = any, U = any> = import('../../../../playn/core/util/Callback.js').Callback;
+
+//not plain js import { CoreImage } 
+const CoreImage: typeof import('../../../../playn/core/CoreImage.js').CoreImage = globalThis.playn.core.CoreImage;
+type CoreImage<T = any, U = any> = import('../../../../playn/core/CoreImage.js').CoreImage;
 
 
 
@@ -85,6 +89,8 @@ type Callback<T = any, U = any> = import('../../../../playn/core/util/Callback.j
 
 
 //Current folder imports from return types, extended types, and scope (deduplicated)
+
+const jr$fround = globalThis.Math.fround;
 
 export class ImageModifierUtil
     extends Object {
@@ -118,10 +124,10 @@ export class ImageModifierUtil
 
     public setAlpha(originalImage: Image, image: Image, imageIndex: number, alpha: number){
 
-        let alphaF: number = alpha;;
+        let alphaF: number = jr$fround(alpha);;
 
 
-        let alphaFloat: number = alphaF / 255;;
+        let alphaFloat: number = jr$fround(alphaF / 255);;
 
         this.setAlphaF(originalImage, image, imageIndex, alphaFloat);
 
@@ -149,10 +155,10 @@ export class ImageModifierUtil
         let canvasImage: CanvasImage = htmlImage!.getImage() as unknown as CanvasImage;;
 
 
-        let originalPlaynImage: playn.core.Image = (originalImage as unknown as PlaynImage).getImage() as unknown as playn.core.Image;;
+        let originalPlaynImage: CoreImage = (originalImage as unknown as PlaynImage).getImage() as unknown as CoreImage;;
 
 
-        let canvas: Canvas = canvasImage!.canvas()!;;
+        let canvas: CoreCanvas = canvasImage!.canvas()!;;
 
         canvas.clear();
 
@@ -168,7 +174,7 @@ export class ImageModifierUtil
         let alphaF: number = alpha;;
 
 
-        let alphaFloat: number = alphaF / 255;;
+        let alphaFloat: number = jr$fround(alphaF / 255);;
 
 
         let htmlImage: PlaynImage = image as unknown as PlaynImage;;
@@ -177,7 +183,7 @@ export class ImageModifierUtil
         let canvasImage: CanvasImage = htmlImage!.getImage() as unknown as CanvasImage;;
 
 
-        let canvas: Canvas = canvasImage!.canvas()!;;
+        let canvas: CoreCanvas = canvasImage!.canvas()!;;
 
         canvas.setAlpha(alphaFloat);
 
@@ -191,7 +197,7 @@ export class ImageModifierUtil
         this.alphaArray= new Array(size).fill(false);
 
 
-        let imageArray: Image[] = new Array(size);;
+        let imageArray: Image[] = new Array(size).fill(null);;
 
 
 
@@ -216,14 +222,14 @@ export class ImageModifierUtil
 
     public handleImage(imageArray: Image[], index: number, image: Image){
 
-        let image3: playn.core.Image = (image as unknown as PlaynImage).getImage() as unknown as playn.core.Image;;
+        let image3: CoreImage = (image as unknown as PlaynImage).getImage() as unknown as CoreImage;;
 
 
         if(image3 != 
             null
         ) {
 
-            if(image3.isReady() || image3.width() + image3.height() <= 0 || image.getName() == this.resourceCallbackStrings!.FROM_DATA) {
+            if(image3.isReady() || jr$fround(image3.width() + image3.height()) <= 0 || image.getName() == this.resourceCallbackStrings!.FROM_DATA) {
                 this.copy(imageArray, index, image, image3);
 
 
@@ -231,15 +237,15 @@ export class ImageModifierUtil
 
             else {
 
-                let callback: Callback = ((outer$ImageModifierUtil: ImageModifierUtil) => new class extends Callback {
+                let callback: Callback = ((outer$ImageModifierUtil: any) => new class extends Callback {
 
                         public onSuccess(resource: any){
 
                             let logUtil: LogUtil = LogUtil.getInstance()!;;
 
-                            logUtil!.putF(outer$ImageModifierUtil.resourceCallbackStrings!.DONE + image.getName(), this, outer$ImageModifierUtil.resourceCallbackStrings!.HANDLE_IMAGE);
+                            logUtil!.putF(outer$ImageModifierUtil!.resourceCallbackStrings!.DONE + image.getName(), this, outer$ImageModifierUtil!.resourceCallbackStrings!.HANDLE_IMAGE);
 
-                            outer$ImageModifierUtil.copy(imageArray, index, image, image3);
+                            outer$ImageModifierUtil!.copy(imageArray, index, image, image3);
 
                         }
 
@@ -247,7 +253,7 @@ export class ImageModifierUtil
 
                             let logUtil: LogUtil = LogUtil.getInstance()!;;
 
-                            logUtil!.putF(new StringMaker().append(outer$ImageModifierUtil.commonStrings!.EXCEPTION_LABEL)!.append(outer$ImageModifierUtil.resourceCallbackStrings!.ERROR)!.append(image.getName())!.toString(), this, outer$ImageModifierUtil.resourceCallbackStrings!.HANDLE_IMAGE);
+                            logUtil!.putF(new StringMaker().append(outer$ImageModifierUtil!.commonStrings!.EXCEPTION_LABEL)!.append(outer$ImageModifierUtil!.resourceCallbackStrings!.ERROR)!.append(image.getName())!.toString(), this, outer$ImageModifierUtil!.resourceCallbackStrings!.HANDLE_IMAGE);
 
                         }
 
@@ -270,7 +276,7 @@ export class ImageModifierUtil
     }
 
 
-    public copy(imageArray: Image[], index: number, image: Image, image3: playn.core.Image){
+    public copy(imageArray: Image[], index: number, image: Image, image3: CoreImage){
 
         try { 
             let image2: Image = Image.createImage(image3.width(), image3.height())!;;

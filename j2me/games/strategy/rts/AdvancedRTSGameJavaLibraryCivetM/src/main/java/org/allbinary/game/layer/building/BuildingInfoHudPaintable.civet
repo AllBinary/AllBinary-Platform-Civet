@@ -86,6 +86,8 @@ type MathUtil<T = any, U = any> = import('../../../logic/math/MathUtil.js').Math
 import { BuildingLayer } from './BuildingLayer.js';
 //sameFolderImports - not GWT import - same folder const BuildingLayer
 
+const jr$imul = globalThis.Math.imul;
+
 export class BuildingInfoHudPaintable extends SelectionHudPaintable {
 
 
@@ -135,9 +137,9 @@ export class BuildingInfoHudPaintable extends SelectionHudPaintable {
 
             let font: Font = graphics.getFont()!;;
 
-            this.updateMaxWidth= this.baseTextX + this.prefixLength * font.getHeight();
+            this.updateMaxWidth= this.baseTextX + jr$imul(this.prefixLength, font.getHeight()) | 0;
 
-            this.updateMaxHeight= this.baseY + this.row * font.getHeight();
+            this.updateMaxHeight= this.baseY + jr$imul(this.row, font.getHeight()) | 0;
 
 
             if(this.positionBeforeMeasurement) {
@@ -209,13 +211,13 @@ export class BuildingInfoHudPaintable extends SelectionHudPaintable {
 
             let y: number = this.y;;
 
-            productivityHud= new this.BuildingNumberHud("Productivity:", 999, basicHudFactory, basicColor, textX, y, 1, 0, true);
+            productivityHud= new BuildingInfoHudPaintable.BuildingNumberHud("Productivity:", 999, basicHudFactory, basicColor, textX, y, 1, 0, true);
 
-            efficiencyHud= new this.BuildingNumberHud("Efficiency:", 999, basicHudFactory, basicColor, textX, y, 2, 0, false);
+            efficiencyHud= new BuildingInfoHudPaintable.BuildingNumberHud("Efficiency:", 999, basicHudFactory, basicColor, textX, y, 2, 0, false);
 
-            healthHud= new this.BuildingNumberHud(this.HEALTH, 99999, basicHudFactory, basicColor, textX, y, 3, 0, true);
+            healthHud= new BuildingInfoHudPaintable.BuildingNumberHud(this.HEALTH, 99999, basicHudFactory, basicColor, textX, y, 3, 0, true);
 
-            maxHealthHud= new this.BuildingNumberHud("/ ", 99999, basicHudFactory, basicColor, textX, y, 3, this.HEALTH.length + 1, false);
+            maxHealthHud= new BuildingInfoHudPaintable.BuildingNumberHud("/ ", 99999, basicHudFactory, basicColor, textX, y, 3, (this.HEALTH.length + 1 | 0), false);
 
         }
         catch (caught: any) {
@@ -247,9 +249,9 @@ export class BuildingInfoHudPaintable extends SelectionHudPaintable {
         let font: Font = graphics.getFont()!;;
 
 
-        let totalLength: number = this.HEALTH.length + MathUtil.getInstance()!.getTotalDigits(this.currentHealth);;
+        let totalLength: number = this.HEALTH.length + MathUtil.getInstance()!.getTotalDigits(this.currentHealth) | 0;;
 
-        this.maxHealthHud!.setX(this.textX + MyFontProcessor.defaultStringWidth(font, totalLength));
+        this.maxHealthHud!.setX((this.textX + MyFontProcessor.defaultStringWidth(font, totalLength) | 0));
 
         this.myFontProcessor= MyFontProcessor.getInstance();
 
@@ -298,7 +300,7 @@ export class BuildingInfoHudPaintable extends SelectionHudPaintable {
 
         this.productivityHud!.set(buildingLayer!.getProductivity());
 
-        this.efficiencyHud!.set(buildingLayer!.getEfficiency() / 100);
+        this.efficiencyHud!.set((buildingLayer!.getEfficiency() / 100 | 0));
 
         this.currentHealth= buildingLayer!.getHealthInterface()!.getHealth();
 

@@ -72,16 +72,20 @@ import { LogConfigTypeData } from './LogConfigTypeData.js';
 import { LogConfigType } from './LogConfigType.js';
 //sameFolderImports - not GWT import - same folder const LogConfigType
 
+function jr$scmp(a: any, b: any): number { const size = globalThis.Math.min(a.length, b.length); for (let i = 0; i < size; i++) { const c = a.charCodeAt(i) - b.charCodeAt(i); if (c !== 0) return c; }; return a.length - b.length; }
+
 export class LogConfigTypes
     extends Object {
 
+
+    static readonly CLASS_LOCK_OBJECT: any = {};
 
     public static readonly JSP_ERROR_NO_FUNCTION: string = "in JSP Not In Function";
 
     public static LOGGING: BasicArrayList = new BasicArrayListD();
 
-    static initResult: number = LogConfigTypes.init();
-    private static init(): number { 
+    static initResult$0: number = LogConfigTypes.init$0();
+    private static init$0(): number { 
 
         LogConfigTypes.init();
 
@@ -89,9 +93,15 @@ export class LogConfigTypes
 
         return 0;
     }
-    //@Synchronized //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
 
     public static init(){
+
+
+        //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
+        //synchronized(LogConfigTypes.CLASS_LOCK_OBJECT) 
+
+        //mutex.withLock
+
 
         try {
             PreLogUtil.put("Initialize LogconfigTypes", "LogConfigTypes", "init()");
@@ -102,7 +112,7 @@ export class LogConfigTypes
             let loggingInitInfo: LoggingInitInfo = new LoggingInitInfo();;
 
 
-            let logConfigTypeVector: BasicArrayList = loggingInitInfo!.getTypeList()!;;
+            let logConfigTypeVector: BasicArrayList = LoggingInitInfo.getTypeList()!;;
 
             PreLogUtil.put("Number Of Log Configs: " + loggingInitInfo!.getNumberOfLogConfigs(), "LogConfigTypes", "init()");
 
@@ -122,6 +132,8 @@ export class LogConfigTypes
 
             }
         }
+
+
 
     }
 
@@ -166,7 +178,7 @@ export class LogConfigTypes
             logConfigType= availableLogConfigTypes!.get(index) as unknown as LogConfigType;
 
 
-            if(logConfigType!.getName()!.compareTo(name) == 0) {
+            if(jr$scmp(logConfigType!.getName(), name) == 0) {
 
 
 

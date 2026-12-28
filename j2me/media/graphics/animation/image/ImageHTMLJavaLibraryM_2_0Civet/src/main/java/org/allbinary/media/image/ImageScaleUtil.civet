@@ -35,9 +35,9 @@ import { PlaynImmutableImage } from '../../../../org/microemu/device/playn/Playn
 import { PlaynMutableImage } from '../../../../org/microemu/device/playn/PlaynMutableImage.js';
 //not GWT import const PlaynMutableImage
 
-//not plain js import { Canvas } 
-const Canvas: typeof import('../../../../playn/core/Canvas.js').Canvas = globalThis.playn.core.Canvas;
-type Canvas<T = any, U = any> = import('../../../../playn/core/Canvas.js').Canvas;
+//not plain js import { CoreCanvas } 
+const CoreCanvas: typeof import('../../../../playn/core/CoreCanvas.js').CoreCanvas = globalThis.playn.core.CoreCanvas;
+type CoreCanvas<T = any, U = any> = import('../../../../playn/core/CoreCanvas.js').CoreCanvas;
 
 //not plain js import { CoreImage } 
 const CoreImage: typeof import('../../../../playn/core/CoreImage.js').CoreImage = globalThis.playn.core.CoreImage;
@@ -71,6 +71,9 @@ type HTMLPlaynUtil<T = any, U = any> = import('../../../../playn/html/HTMLPlaynU
 //Current folder imports from return types, extended types, and scope (deduplicated)
 import { ImageCreationUtil } from './ImageCreationUtil.js';
 //sameFolderImports - not GWT import - same folder const ImageCreationUtil
+
+function jr$d2i(a: number): number { return a > -2147483649 && a < 2147483648 ? a | 0 : a !== a ? 0 : a > 0 ? 2147483647 : -2147483648; }
+const jr$fround = globalThis.Math.fround;
 
 export class ImageScaleUtil
     extends Object {
@@ -112,10 +115,10 @@ export class ImageScaleUtil
 
     public createImage3(imageCache: ImageCache, originalImage: Image, scaleNominatorX: number, scaleDenominatorX: number, scaleNominatorY: number, scaleDenominatorY: number, cached: boolean, mutable: boolean): Image{
 
-        let scaleX: number = scaleNominatorX / scaleDenominatorX;;
+        let scaleX: number = jr$fround(scaleNominatorX / scaleDenominatorX);;
 
 
-        let scaleY: number = scaleNominatorY / scaleDenominatorY;;
+        let scaleY: number = jr$fround(scaleNominatorY / scaleDenominatorY);;
 
 
 
@@ -142,7 +145,7 @@ export class ImageScaleUtil
 
     public createImageInternal(originalImage: Image, scaleX: number, scaleY: number): Image{
 
-        let image: Image = ImageCreationUtil.getInstance()!.createImageWH(globalThis.Math.trunc((originalImage!.getWidth() * scaleX)), globalThis.Math.trunc((originalImage!.getHeight() * scaleY)))!;;
+        let image: Image = ImageCreationUtil.getInstance()!.createImageWH(jr$d2i(jr$fround(jr$fround(originalImage!.getWidth()) * scaleX)), jr$d2i(jr$fround(jr$fround(originalImage!.getHeight()) * scaleY)))!;;
 
 
         if(image.isMutable()) {
@@ -176,9 +179,9 @@ export class ImageScaleUtil
             let canvasImage: ImageImpl = htmlImage!.getImage() as unknown as ImageImpl;;
 
 
-            let canvas: Canvas = this.playnUtil!.getCanvas(canvasImage)!;;
+            let canvas: CoreCanvas = this.playnUtil!.getCanvas(canvasImage)!;;
 
-            canvas.drawScale(originalPlayNImage, 0, 0, image.getWidth(), image.getHeight(), 0, 0, originalImage!.getWidth(), originalImage!.getHeight());
+            canvas.drawScale(originalPlayNImage, 0, 0, jr$fround(image.getWidth()), jr$fround(image.getHeight()), 0, 0, jr$fround(originalImage!.getWidth()), jr$fround(originalImage!.getHeight()));
 
 
 

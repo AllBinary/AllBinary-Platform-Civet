@@ -65,6 +65,10 @@ import { LogConfigTypes } from '../../../../../../../../../org/allbinary/logic/c
 import { FontFamilyView } from './FontFamilyView.js';
 //sameFolderImports - not GWT import - same folder const FontFamilyView
 
+function jr$bool(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.booleanValue ? a.booleanValue() : a.valueOf(); }
+function jr$btext(a: any, unbox: any, text: any): string { return a == null ? 'null' : text ? text(unbox(a)) : String(unbox(a)); }
+function jr$null(): never { throw new TypeError('null'); }
+
 export class FontFamilyValidation extends FontFamilyView implements ValidationInterface {
 
 
@@ -112,7 +116,7 @@ export class FontFamilyValidation extends FontFamilyView implements ValidationIn
     public isValid(): Boolean{
 
         try { 
-            let valid: Boolean = Boolean.TRUE;;
+            let valid: Boolean = true;;
 
 
             if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.VIEW)) {
@@ -123,7 +127,7 @@ export class FontFamilyValidation extends FontFamilyView implements ValidationIn
 
 
             if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.VIEW)) {
-                this.logUtil!.putF("CssValidation: " + valid, this, this.commonStrings!.IS_VALID);
+                this.logUtil!.putF("CssValidation: " + jr$btext(valid, jr$bool, null), this, this.commonStrings!.IS_VALID);
 
 
             }

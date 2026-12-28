@@ -82,6 +82,8 @@ export class PlayerComposite
     implements Controllable, Player {
 
 
+    readonly lockObject: any = {};
+
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
 
     readonly commonStrings: CommonStrings = CommonStrings.getInstance()!;
@@ -99,10 +101,18 @@ export class PlayerComposite
 
     }
 
-    //@Synchronized //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
 
     public addPlayerListener(playerListener: PlayerListener){
+
+
+        //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
+        //synchronized(this.lockObject) 
+
+        //mutex.withLock
+
         this.player.addPlayerListener(playerListener);
+
+
 
     }
 

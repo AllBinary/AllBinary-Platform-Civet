@@ -71,6 +71,8 @@ type CommonStrings<T = any, U = any> = import('../../../../string/CommonStrings.
 import { SolarisOS } from './SolarisOS.js';
 //sameFolderImports - not GWT import - same folder const SolarisOS
 
+function jr$scmp(a: any, b: any): number { const size = globalThis.Math.min(a.length, b.length); for (let i = 0; i < size; i++) { const c = a.charCodeAt(i) - b.charCodeAt(i); if (c !== 0) return c; }; return a.length - b.length; }
+
 export class SolarisOperatingSystemFactory
     extends Object {
 
@@ -107,7 +109,7 @@ export class SolarisOperatingSystemFactory
             let operatingSystemInterface: GenericOperatingSystem;;
 
 
-            if(osName!.compareTo(operatingSystems!.SOLARIS) == 0) {
+            if(jr$scmp(osName, operatingSystems!.SOLARIS) == 0) {
                 operatingSystemInterface= new SolarisOS();
 
 

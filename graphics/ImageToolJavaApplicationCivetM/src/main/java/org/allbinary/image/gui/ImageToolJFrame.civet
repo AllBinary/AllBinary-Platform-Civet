@@ -19,11 +19,11 @@
 
 
 
+import { Object } from '../../../../java/lang/Object.js';
+
 import { Exception } from '../../../../java/lang/Exception.js';
 
 import { Integer } from '../../../../java/lang/Integer.js';
-
-const Short = (globalThis.java?.lang?.Short ?? class {}) as typeof globalThis.java.lang.Short;
 
 import { BufferedImage } from '../../../../java/awt/image/BufferedImage.js';
 //not GWT import const BufferedImage
@@ -118,6 +118,12 @@ import { JTextField } from '../../../../javax/swing/JTextField.js';
 import { WindowConstants } from '../../../../javax/swing/WindowConstants.js';
 //not GWT import const WindowConstants
 
+import { GroupLayout } from '../../../../org/jdesktop/layout/GroupLayout.js';
+//not GWT import const GroupLayout
+
+import { LayoutStyle } from '../../../../org/jdesktop/layout/LayoutStyle.js';
+//not GWT import const LayoutStyle
+
 
 
 
@@ -136,8 +142,6 @@ import { WindowConstants } from '../../../../javax/swing/WindowConstants.js';
 
 
 //Current folder imports from return types, extended types, and scope (deduplicated)
-import { GroupLayout } from './GroupLayout.js';
-//sameFolderImports - not GWT import - same folder const GroupLayout
 import { ImageUnifierJPanel } from './ImageUnifierJPanel.js';
 //sameFolderImports - not GWT import - same folder const ImageUnifierJPanel
 import { ImageAnalysisResultsJPanel } from './ImageAnalysisResultsJPanel.js';
@@ -158,6 +162,9 @@ import { MirrorSpriteImageJPanel } from './MirrorSpriteImageJPanel.js';
 //sameFolderImports - not GWT import - same folder const MirrorSpriteImageJPanel
 import { MirrorImageJPanel } from './MirrorImageJPanel.js';
 //sameFolderImports - not GWT import - same folder const MirrorImageJPanel
+
+function jr$int(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.intValue(); }
+function jr$null(): never { throw new TypeError('null'); }
 
 export class ImageToolJFrame extends JFrame implements FileJDialogListenerInterface {
 
@@ -280,23 +287,23 @@ export class ImageToolJFrame extends JFrame implements FileJDialogListenerInterf
 
         this.okJButton!.setText("OK");
 
-        this.okJButton!.addActionListener(((outer$ImageToolJFrame: ImageToolJFrame) => new class extends ActionListener {
+        this.okJButton!.addActionListener(((outer$ImageToolJFrame: any) => new class extends Object  {
 
                     public actionPerformed(evt: ActionEvent){
-                        outer$ImageToolJFrame.okJButtonActionPerformed(evt);
+                        outer$ImageToolJFrame!.okJButtonActionPerformed(evt);
 
                     }
 
                 }())(this));
 
 
-        let analysisActionJDialogLayout: org.jdesktop.layout.GroupLayout = new org.jdesktop.layout.GroupLayout(this.analysisActionJDialog!.getContentPane());;
+        let analysisActionJDialogLayout: GroupLayout = new GroupLayout(this.analysisActionJDialog!.getContentPane());;
 
         this.analysisActionJDialog!.getContentPane()!.setLayout(analysisActionJDialogLayout);
 
-        analysisActionJDialogLayout!.setHorizontalGroup(analysisActionJDialogLayout!.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING)!.add(analysisActionJDialogLayout!.createSequentialGroup()!.addContainerGap()!.add(analysisActionJDialogLayout!.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING)!.add(analysisActionJDialogLayout!.createSequentialGroup()!.add(analysisActionJDialogLayout!.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING)!.add(this.blueJLabel)!.add(this.greenJLabel)!.add(this.redJLabel)!.add(this.colorRangeJLabel))!.add(29, 29, 29)!.add(analysisActionJDialogLayout!.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING)!.add(org.jdesktop.layout.GroupLayout.TRAILING, this.minJLabel, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, 58, Short.MAX_VALUE)!.add(analysisActionJDialogLayout!.createParallelGroup(org.jdesktop.layout.GroupLayout.TRAILING, false)!.add(org.jdesktop.layout.GroupLayout.LEADING, this.minBlueJTextField)!.add(org.jdesktop.layout.GroupLayout.LEADING, this.minGreenJTextField)!.add(org.jdesktop.layout.GroupLayout.LEADING, this.minRedJTextField, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, 42, Short.MAX_VALUE)!.add(org.jdesktop.layout.GroupLayout.LEADING, this.okJButton)))!.addPreferredGap(org.jdesktop.layout.LayoutStyle.RELATED)!.add(analysisActionJDialogLayout!.createParallelGroup(org.jdesktop.layout.GroupLayout.TRAILING)!.add(org.jdesktop.layout.GroupLayout.LEADING, analysisActionJDialogLayout!.createSequentialGroup()!.add(analysisActionJDialogLayout!.createParallelGroup(org.jdesktop.layout.GroupLayout.TRAILING, false)!.add(org.jdesktop.layout.GroupLayout.LEADING, this.maxRedJTextField)!.add(org.jdesktop.layout.GroupLayout.LEADING, analysisActionJDialogLayout!.createSequentialGroup()!.add(1, 1, 1)!.add(analysisActionJDialogLayout!.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING)!.add(this.maxBlueJTextField)!.add(this.maxGreenJTextField, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE, 43, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE))))!.addPreferredGap(org.jdesktop.layout.LayoutStyle.RELATED, 17, Short.MAX_VALUE))!.add(org.jdesktop.layout.GroupLayout.LEADING, this.maxJLabel, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, 61, Short.MAX_VALUE))!.addContainerGap())!.add(org.jdesktop.layout.GroupLayout.TRAILING, analysisActionJDialogLayout!.createSequentialGroup()!.add(this.titleJLabel)!.add(25, 25, 25)))));
+        analysisActionJDialogLayout!.setHorizontalGroup(analysisActionJDialogLayout!.createParallelGroup(GroupLayout.LEADING)!.add(analysisActionJDialogLayout!.createSequentialGroup()!.addContainerGap()!.add(analysisActionJDialogLayout!.createParallelGroup(GroupLayout.LEADING)!.add(analysisActionJDialogLayout!.createSequentialGroup()!.add(analysisActionJDialogLayout!.createParallelGroup(GroupLayout.LEADING)!.add(this.blueJLabel)!.add(this.greenJLabel)!.add(this.redJLabel)!.add(this.colorRangeJLabel))!.add(29, 29, 29)!.add(analysisActionJDialogLayout!.createParallelGroup(GroupLayout.LEADING)!.add(GroupLayout.TRAILING, this.minJLabel, GroupLayout.DEFAULT_SIZE, 58, 32767)!.add(analysisActionJDialogLayout!.createParallelGroup(GroupLayout.TRAILING, false)!.add(GroupLayout.LEADING, this.minBlueJTextField)!.add(GroupLayout.LEADING, this.minGreenJTextField)!.add(GroupLayout.LEADING, this.minRedJTextField, GroupLayout.DEFAULT_SIZE, 42, 32767)!.add(GroupLayout.LEADING, this.okJButton)))!.addPreferredGap(LayoutStyle.RELATED)!.add(analysisActionJDialogLayout!.createParallelGroup(GroupLayout.TRAILING)!.add(GroupLayout.LEADING, analysisActionJDialogLayout!.createSequentialGroup()!.add(analysisActionJDialogLayout!.createParallelGroup(GroupLayout.TRAILING, false)!.add(GroupLayout.LEADING, this.maxRedJTextField)!.add(GroupLayout.LEADING, analysisActionJDialogLayout!.createSequentialGroup()!.add(1, 1, 1)!.add(analysisActionJDialogLayout!.createParallelGroup(GroupLayout.LEADING)!.add(this.maxBlueJTextField)!.add(this.maxGreenJTextField, GroupLayout.PREFERRED_SIZE, 43, GroupLayout.PREFERRED_SIZE))))!.addPreferredGap(LayoutStyle.RELATED, 17, 32767))!.add(GroupLayout.LEADING, this.maxJLabel, GroupLayout.DEFAULT_SIZE, 61, 32767))!.addContainerGap())!.add(GroupLayout.TRAILING, analysisActionJDialogLayout!.createSequentialGroup()!.add(this.titleJLabel)!.add(25, 25, 25)))));
 
-        analysisActionJDialogLayout!.setVerticalGroup(analysisActionJDialogLayout!.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING)!.add(analysisActionJDialogLayout!.createSequentialGroup()!.add(this.titleJLabel)!.addPreferredGap(org.jdesktop.layout.LayoutStyle.RELATED)!.add(analysisActionJDialogLayout!.createParallelGroup(org.jdesktop.layout.GroupLayout.BASELINE)!.add(this.minJLabel)!.add(this.colorRangeJLabel)!.add(this.maxJLabel))!.addPreferredGap(org.jdesktop.layout.LayoutStyle.RELATED)!.add(analysisActionJDialogLayout!.createParallelGroup(org.jdesktop.layout.GroupLayout.TRAILING)!.add(this.redJLabel)!.add(analysisActionJDialogLayout!.createParallelGroup(org.jdesktop.layout.GroupLayout.BASELINE)!.add(this.minRedJTextField, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE)!.add(this.maxRedJTextField, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE)))!.addPreferredGap(org.jdesktop.layout.LayoutStyle.RELATED)!.add(analysisActionJDialogLayout!.createParallelGroup(org.jdesktop.layout.GroupLayout.TRAILING)!.add(this.greenJLabel)!.add(analysisActionJDialogLayout!.createParallelGroup(org.jdesktop.layout.GroupLayout.BASELINE)!.add(this.minGreenJTextField, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE)!.add(this.maxGreenJTextField, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE)))!.addPreferredGap(org.jdesktop.layout.LayoutStyle.RELATED)!.add(analysisActionJDialogLayout!.createParallelGroup(org.jdesktop.layout.GroupLayout.TRAILING)!.add(this.blueJLabel)!.add(analysisActionJDialogLayout!.createParallelGroup(org.jdesktop.layout.GroupLayout.BASELINE)!.add(this.minBlueJTextField, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE)!.add(this.maxBlueJTextField, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE)))!.add(16, 16, 16)!.add(this.okJButton)!.addContainerGap(org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)));
+        analysisActionJDialogLayout!.setVerticalGroup(analysisActionJDialogLayout!.createParallelGroup(GroupLayout.LEADING)!.add(analysisActionJDialogLayout!.createSequentialGroup()!.add(this.titleJLabel)!.addPreferredGap(LayoutStyle.RELATED)!.add(analysisActionJDialogLayout!.createParallelGroup(GroupLayout.BASELINE)!.add(this.minJLabel)!.add(this.colorRangeJLabel)!.add(this.maxJLabel))!.addPreferredGap(LayoutStyle.RELATED)!.add(analysisActionJDialogLayout!.createParallelGroup(GroupLayout.TRAILING)!.add(this.redJLabel)!.add(analysisActionJDialogLayout!.createParallelGroup(GroupLayout.BASELINE)!.add(this.minRedJTextField, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)!.add(this.maxRedJTextField, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)))!.addPreferredGap(LayoutStyle.RELATED)!.add(analysisActionJDialogLayout!.createParallelGroup(GroupLayout.TRAILING)!.add(this.greenJLabel)!.add(analysisActionJDialogLayout!.createParallelGroup(GroupLayout.BASELINE)!.add(this.minGreenJTextField, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)!.add(this.maxGreenJTextField, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)))!.addPreferredGap(LayoutStyle.RELATED)!.add(analysisActionJDialogLayout!.createParallelGroup(GroupLayout.TRAILING)!.add(this.blueJLabel)!.add(analysisActionJDialogLayout!.createParallelGroup(GroupLayout.BASELINE)!.add(this.minBlueJTextField, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)!.add(this.maxBlueJTextField, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)))!.add(16, 16, 16)!.add(this.okJButton)!.addContainerGap(GroupLayout.DEFAULT_SIZE, 32767)));
 
         setDefaultCloseOperation(WindowConstants.EXIT_ON_CLOSE);
 
@@ -308,10 +315,10 @@ export class ImageToolJFrame extends JFrame implements FileJDialogListenerInterf
 
         this.fileJMenu!.setText("File");
 
-        this.fileJMenu!.addActionListener(((outer$ImageToolJFrame: ImageToolJFrame) => new class extends ActionListener {
+        this.fileJMenu!.addActionListener(((outer$ImageToolJFrame: any) => new class extends Object  {
 
                     public actionPerformed(evt: ActionEvent){
-                        outer$ImageToolJFrame.fileJMenuActionPerformed(evt);
+                        outer$ImageToolJFrame!.fileJMenuActionPerformed(evt);
 
                     }
 
@@ -319,10 +326,10 @@ export class ImageToolJFrame extends JFrame implements FileJDialogListenerInterf
 
         this.openImageJMenuItem!.setText("Open");
 
-        this.openImageJMenuItem!.addActionListener(((outer$ImageToolJFrame: ImageToolJFrame) => new class extends ActionListener {
+        this.openImageJMenuItem!.addActionListener(((outer$ImageToolJFrame: any) => new class extends Object  {
 
                     public actionPerformed(evt: ActionEvent){
-                        outer$ImageToolJFrame.openImageJMenuItemActionPerformed(evt);
+                        outer$ImageToolJFrame!.openImageJMenuItemActionPerformed(evt);
 
                     }
 
@@ -334,10 +341,10 @@ export class ImageToolJFrame extends JFrame implements FileJDialogListenerInterf
 
         this.processingJMenu!.setText("Processing");
 
-        this.processingJMenu!.addActionListener(((outer$ImageToolJFrame: ImageToolJFrame) => new class extends ActionListener {
+        this.processingJMenu!.addActionListener(((outer$ImageToolJFrame: any) => new class extends Object  {
 
                     public actionPerformed(evt: ActionEvent){
-                        outer$ImageToolJFrame.processingJMenuActionPerformed(evt);
+                        outer$ImageToolJFrame!.processingJMenuActionPerformed(evt);
 
                     }
 
@@ -345,10 +352,10 @@ export class ImageToolJFrame extends JFrame implements FileJDialogListenerInterf
 
         this.analyzeJMenuItem!.setText("Image Analyze");
 
-        this.analyzeJMenuItem!.addActionListener(((outer$ImageToolJFrame: ImageToolJFrame) => new class extends ActionListener {
+        this.analyzeJMenuItem!.addActionListener(((outer$ImageToolJFrame: any) => new class extends Object  {
 
                     public actionPerformed(evt: ActionEvent){
-                        outer$ImageToolJFrame.analyzeJMenuItemActionPerformed(evt);
+                        outer$ImageToolJFrame!.analyzeJMenuItemActionPerformed(evt);
 
                     }
 
@@ -358,10 +365,10 @@ export class ImageToolJFrame extends JFrame implements FileJDialogListenerInterf
 
         this.generateMirrorSpriteMenuItem!.setText("Mirror Sprite Generator");
 
-        this.generateMirrorSpriteMenuItem!.addActionListener(((outer$ImageToolJFrame: ImageToolJFrame) => new class extends ActionListener {
+        this.generateMirrorSpriteMenuItem!.addActionListener(((outer$ImageToolJFrame: any) => new class extends Object  {
 
                     public actionPerformed(evt: ActionEvent){
-                        outer$ImageToolJFrame.generateMirrorSpriteMenuItemActionPerformed(evt);
+                        outer$ImageToolJFrame!.generateMirrorSpriteMenuItemActionPerformed(evt);
 
                     }
 
@@ -371,10 +378,10 @@ export class ImageToolJFrame extends JFrame implements FileJDialogListenerInterf
 
         this.generateRotationSpriteJMenuItem!.setText("Rotation Sprite Generator");
 
-        this.generateRotationSpriteJMenuItem!.addActionListener(((outer$ImageToolJFrame: ImageToolJFrame) => new class extends ActionListener {
+        this.generateRotationSpriteJMenuItem!.addActionListener(((outer$ImageToolJFrame: any) => new class extends Object  {
 
                     public actionPerformed(evt: ActionEvent){
-                        outer$ImageToolJFrame.generateRotationSpriteJMenuItemActionPerformed(evt);
+                        outer$ImageToolJFrame!.generateRotationSpriteJMenuItemActionPerformed(evt);
 
                     }
 
@@ -384,10 +391,10 @@ export class ImageToolJFrame extends JFrame implements FileJDialogListenerInterf
 
         this.generateSpriteSplitterMenuItem!.setText("Sprite Splitter Generator");
 
-        this.generateSpriteSplitterMenuItem!.addActionListener(((outer$ImageToolJFrame: ImageToolJFrame) => new class extends ActionListener {
+        this.generateSpriteSplitterMenuItem!.addActionListener(((outer$ImageToolJFrame: any) => new class extends Object  {
 
                     public actionPerformed(evt: ActionEvent){
-                        outer$ImageToolJFrame.generateSpriteSplitterMenuItemActionPerformed(evt);
+                        outer$ImageToolJFrame!.generateSpriteSplitterMenuItemActionPerformed(evt);
 
                     }
 
@@ -397,10 +404,10 @@ export class ImageToolJFrame extends JFrame implements FileJDialogListenerInterf
 
         this.generateRotationMenuItem!.setText("Rotate Image Generator");
 
-        this.generateRotationMenuItem!.addActionListener(((outer$ImageToolJFrame: ImageToolJFrame) => new class extends ActionListener {
+        this.generateRotationMenuItem!.addActionListener(((outer$ImageToolJFrame: any) => new class extends Object  {
 
                     public actionPerformed(evt: ActionEvent){
-                        outer$ImageToolJFrame.generateRotationMenuItemActionPerformed(evt);
+                        outer$ImageToolJFrame!.generateRotationMenuItemActionPerformed(evt);
 
                     }
 
@@ -410,10 +417,10 @@ export class ImageToolJFrame extends JFrame implements FileJDialogListenerInterf
 
         this.createStripImageJMenuItem!.setText("Multi Image Unifier");
 
-        this.createStripImageJMenuItem!.addActionListener(((outer$ImageToolJFrame: ImageToolJFrame) => new class extends ActionListener {
+        this.createStripImageJMenuItem!.addActionListener(((outer$ImageToolJFrame: any) => new class extends Object  {
 
                     public actionPerformed(evt: ActionEvent){
-                        outer$ImageToolJFrame.createStripImageJMenuItemActionPerformed(evt);
+                        outer$ImageToolJFrame!.createStripImageJMenuItemActionPerformed(evt);
 
                     }
 
@@ -423,10 +430,10 @@ export class ImageToolJFrame extends JFrame implements FileJDialogListenerInterf
 
         this.mirrorJMenuItem!.setText("Mirror Image(s)");
 
-        this.mirrorJMenuItem!.addActionListener(((outer$ImageToolJFrame: ImageToolJFrame) => new class extends ActionListener {
+        this.mirrorJMenuItem!.addActionListener(((outer$ImageToolJFrame: any) => new class extends Object  {
 
                     public actionPerformed(evt: ActionEvent){
-                        outer$ImageToolJFrame.mirrorJMenuItemActionPerformed(evt);
+                        outer$ImageToolJFrame!.mirrorJMenuItemActionPerformed(evt);
 
                     }
 
@@ -436,10 +443,10 @@ export class ImageToolJFrame extends JFrame implements FileJDialogListenerInterf
 
         this.scaleImagesJMenuItem!.setText("Scale Image(s)");
 
-        this.scaleImagesJMenuItem!.addActionListener(((outer$ImageToolJFrame: ImageToolJFrame) => new class extends ActionListener {
+        this.scaleImagesJMenuItem!.addActionListener(((outer$ImageToolJFrame: any) => new class extends Object  {
 
                     public actionPerformed(evt: ActionEvent){
-                        outer$ImageToolJFrame.scaleImagesJMenuItemActionPerformed(evt);
+                        outer$ImageToolJFrame!.scaleImagesJMenuItemActionPerformed(evt);
 
                     }
 
@@ -449,10 +456,10 @@ export class ImageToolJFrame extends JFrame implements FileJDialogListenerInterf
 
         this.canvasImagesJMenuItem!.setText("Canvas Image(s)");
 
-        this.canvasImagesJMenuItem!.addActionListener(((outer$ImageToolJFrame: ImageToolJFrame) => new class extends ActionListener {
+        this.canvasImagesJMenuItem!.addActionListener(((outer$ImageToolJFrame: any) => new class extends Object  {
 
                     public actionPerformed(evt: ActionEvent){
-                        outer$ImageToolJFrame.canvasImagesJMenuItemActionPerformed(evt);
+                        outer$ImageToolJFrame!.canvasImagesJMenuItemActionPerformed(evt);
 
                     }
 
@@ -462,10 +469,10 @@ export class ImageToolJFrame extends JFrame implements FileJDialogListenerInterf
 
         this.createIconImagesJMenuItem!.setText("Create Icon Image(s)");
 
-        this.createIconImagesJMenuItem!.addActionListener(((outer$ImageToolJFrame: ImageToolJFrame) => new class extends ActionListener {
+        this.createIconImagesJMenuItem!.addActionListener(((outer$ImageToolJFrame: any) => new class extends Object  {
 
                     public actionPerformed(evt: ActionEvent){
-                        outer$ImageToolJFrame.createIconsJMenuItemActionPerformed(evt);
+                        outer$ImageToolJFrame!.createIconsJMenuItemActionPerformed(evt);
 
                     }
 
@@ -572,7 +579,7 @@ export class ImageToolJFrame extends JFrame implements FileJDialogListenerInterf
         try {
             this.logUtil!.putF("Reading " + files.length + " files.", this, "onFiles");
 
-            Arrays.sort(files, new class extends Comparator<File> {
+            Arrays.sort(files, new class extends Object  {
 
                     public compare(file1: File, file2: File): number{
 
@@ -585,7 +592,7 @@ export class ImageToolJFrame extends JFrame implements FileJDialogListenerInterf
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return fileNameIndexValue1 - fileNameIndexValue2;
+                        return fileNameIndexValue1 - fileNameIndexValue2 | 0;
 
                     }
 
@@ -595,7 +602,7 @@ export class ImageToolJFrame extends JFrame implements FileJDialogListenerInterf
 
 
                         try { 
-                            let start: number = name.lastIndexOf('_') + 1;;
+                            let start: number = name.lastIndexOf('_') + 1 | 0;;
 
 
                             let end: number = name.lastIndexOf('.')!;;
@@ -627,7 +634,7 @@ export class ImageToolJFrame extends JFrame implements FileJDialogListenerInterf
                 }());
 
 
-            let bufferedImageArray: BufferedImage[] = new Array(files.length);;
+            let bufferedImageArray: BufferedImage[] = new Array(files.length).fill(null);;
 
 
 
@@ -947,17 +954,17 @@ export class ImageToolJFrame extends JFrame implements FileJDialogListenerInterf
 
         let colorRangeInterface: ColorRangeInterface = new ColorRange() as unknown as ColorRangeInterface;;
 
-        colorRangeInterface!.setMinRed(new Integer(this.getMinRedJTextField()!.getText()).intValue());
+        colorRangeInterface!.setMinRed(jr$int(new Integer(this.getMinRedJTextField()!.getText())));
 
-        colorRangeInterface!.setMaxRed(new Integer(this.getMaxRedJTextField()!.getText()).intValue());
+        colorRangeInterface!.setMaxRed(jr$int(new Integer(this.getMaxRedJTextField()!.getText())));
 
-        colorRangeInterface!.setMinGreen(new Integer(this.getMinGreenJTextField()!.getText()).intValue());
+        colorRangeInterface!.setMinGreen(jr$int(new Integer(this.getMinGreenJTextField()!.getText())));
 
-        colorRangeInterface!.setMaxGreen(new Integer(this.getMaxGreenJTextField()!.getText()).intValue());
+        colorRangeInterface!.setMaxGreen(jr$int(new Integer(this.getMaxGreenJTextField()!.getText())));
 
-        colorRangeInterface!.setMinBlue(new Integer(this.getMinBlueJTextField()!.getText()).intValue());
+        colorRangeInterface!.setMinBlue(jr$int(new Integer(this.getMinBlueJTextField()!.getText())));
 
-        colorRangeInterface!.setMaxBlue(new Integer(this.getMaxBlueJTextField()!.getText()).intValue());
+        colorRangeInterface!.setMaxBlue(jr$int(new Integer(this.getMaxBlueJTextField()!.getText())));
 
 
 

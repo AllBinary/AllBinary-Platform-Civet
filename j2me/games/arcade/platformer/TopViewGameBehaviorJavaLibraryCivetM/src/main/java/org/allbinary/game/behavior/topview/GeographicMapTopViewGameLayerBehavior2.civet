@@ -132,10 +132,10 @@ export class GeographicMapTopViewGameLayerBehavior2 extends GeographicMapTopView
 
     getPositionTopLeft(geographicMapInterfaceArray: BasicGeographicMap[], layer: AllBinaryLayer, x: number, y: number): GeographicMapCellPosition{
 
-        let xCellPosition: number = layer.getXP() + -x;;
+        let xCellPosition: number = layer.getXP() +  -x | 0;;
 
 
-        let yCellPosition: number = layer.getYP() + -y;;
+        let yCellPosition: number = layer.getYP() +  -y | 0;;
 
 
 
@@ -150,10 +150,10 @@ export class GeographicMapTopViewGameLayerBehavior2 extends GeographicMapTopView
 
     getPositionTopRight(geographicMapInterfaceArray: BasicGeographicMap[], layer: AllBinaryLayer, x: number, y: number): GeographicMapCellPosition{
 
-        let xCellPosition: number = layer.getXP() + -x + layer.getWidth();;
+        let xCellPosition: number = layer.getXP() +  -x + layer.getWidth() | 0;;
 
 
-        let yCellPosition: number = layer.getYP() + -y;;
+        let yCellPosition: number = layer.getYP() +  -y | 0;;
 
 
 
@@ -168,10 +168,10 @@ export class GeographicMapTopViewGameLayerBehavior2 extends GeographicMapTopView
 
     getPositionBottomLeft(geographicMapInterfaceArray: BasicGeographicMap[], layer: AllBinaryLayer, x: number, y: number): GeographicMapCellPosition{
 
-        let xCellPosition: number = layer.getXP() + -x;;
+        let xCellPosition: number = layer.getXP() +  -x | 0;;
 
 
-        let yCellPosition: number = layer.getYP() + -y + layer.getHeight();;
+        let yCellPosition: number = layer.getYP() +  -y + layer.getHeight() | 0;;
 
 
 
@@ -186,10 +186,10 @@ export class GeographicMapTopViewGameLayerBehavior2 extends GeographicMapTopView
 
     getPositionBottomRight(geographicMapInterfaceArray: BasicGeographicMap[], layer: AllBinaryLayer, x: number, y: number): GeographicMapCellPosition{
 
-        let xCellPosition: number = layer.getXP() + -x + layer.getWidth();;
+        let xCellPosition: number = layer.getXP() +  -x + layer.getWidth() | 0;;
 
 
-        let yCellPosition: number = layer.getYP() + -y + layer.getHeight();;
+        let yCellPosition: number = layer.getYP() +  -y + layer.getHeight() | 0;;
 
 
 
@@ -207,7 +207,7 @@ export class GeographicMapTopViewGameLayerBehavior2 extends GeographicMapTopView
         let xCellPosition: number = layer.getXP()!;;
 
 
-        let yCellPosition: number = layer.getYP() + layer.getHeight();;
+        let yCellPosition: number = layer.getYP() + layer.getHeight() | 0;;
 
 
 
@@ -222,10 +222,10 @@ export class GeographicMapTopViewGameLayerBehavior2 extends GeographicMapTopView
 
     getRightPosition(geographicMapInterfaceArray: BasicGeographicMap[], layer: AllBinaryLayer): GeographicMapCellPosition{
 
-        let xCellPosition: number = layer.getXP() + layer.getWidth();;
+        let xCellPosition: number = layer.getXP() + layer.getWidth() | 0;;
 
 
-        let yCellPosition: number = layer.getYP() + layer.getHeight();;
+        let yCellPosition: number = layer.getYP() + layer.getHeight() | 0;;
 
 
 
@@ -441,7 +441,7 @@ export class GeographicMapTopViewGameLayerBehavior2 extends GeographicMapTopView
 
         if(geographicMapCellPosition != SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION) {
 
-            let possibleStepGeographicMapCellPosition: GeographicMapCellPosition = geographicMapInterfaceArray[0]!.getGeographicMapCellPositionFactory()!.getAt(geographicMapCellPosition!.getColumn(), geographicMapCellPosition!.getRow() - 1)!;;
+            let possibleStepGeographicMapCellPosition: GeographicMapCellPosition = geographicMapInterfaceArray[0]!.getGeographicMapCellPositionFactory()!.getAt(geographicMapCellPosition!.getColumn(), (geographicMapCellPosition!.getRow() - 1 | 0))!;;
 
             this.geographicMapBehavior!.getCellTypeAt(geographicMapInterfaceArray, geographicMapCellTypeArray, possibleStepGeographicMapCellPosition);
 
@@ -493,7 +493,7 @@ export class GeographicMapTopViewGameLayerBehavior2 extends GeographicMapTopView
 
         if(geographicMapCellPosition != SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION) {
 
-            let possibleStepGeographicMapCellPosition: GeographicMapCellPosition = geographicMapInterfaceArray[0]!.getGeographicMapCellPositionFactory()!.getAt(geographicMapCellPosition!.getColumn(), geographicMapCellPosition!.getRow() - 1)!;;
+            let possibleStepGeographicMapCellPosition: GeographicMapCellPosition = geographicMapInterfaceArray[0]!.getGeographicMapCellPositionFactory()!.getAt(geographicMapCellPosition!.getColumn(), (geographicMapCellPosition!.getRow() - 1 | 0))!;;
 
             this.geographicMapBehavior!.getCellTypeAt(geographicMapInterfaceArray, geographicMapCellTypeArray, possibleStepGeographicMapCellPosition);
 

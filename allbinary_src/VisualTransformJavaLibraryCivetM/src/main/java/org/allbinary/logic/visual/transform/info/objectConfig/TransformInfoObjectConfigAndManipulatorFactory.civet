@@ -112,15 +112,11 @@ export class TransformInfoObjectConfigAndManipulatorFactory extends TransformInf
     getInstance(...args: any[]): any {
 
 
-        if (args.length === 3 && args[2] instanceof AbPath) return this.getInstance$overload2(args[0], args[1], args[2]);
-
-        if (args.length === 3 && args[2] == null) return this.getInstance$overload2(args[0], args[1], args[2]);
+        if (args.length === 3) return this.getInstance$overload2(args[0], args[1], args[2]);
 
         if (args.length === 2) return this.getInstance$overload3(args[0], args[1]);
 
         if (args.length === 3) return this.getInstance$overload4(args[0], args[1], args[2]);
-
-        if (args.length === 3) return this.getInstance$overload2(args[0], args[1], args[2]);
 
         throw new TypeError('No matching overload: getInstance'); }
 
@@ -144,7 +140,7 @@ export class TransformInfoObjectConfigAndManipulatorFactory extends TransformInf
 
 
                 if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.VIEWERROR)) {
-                    this.logUtil!.put("Could Not Load Object Config", this.getInstance(), this.commonStrings!.GET_INSTANCE, e);
+                    this.logUtil!.put("Could Not Load Object Config", TransformInfoObjectConfigAndManipulatorFactory.getInstance(), this.commonStrings!.GET_INSTANCE, e);
 
 
                 }
@@ -171,7 +167,7 @@ export class TransformInfoObjectConfigAndManipulatorFactory extends TransformInf
 
             if(transformInfoInterface != 
                 null
-                && !stringValidationUtil!.isEmpty(transformInfoInterface!.getStoreName())) {
+                &&  !stringValidationUtil!.isEmpty(transformInfoInterface!.getStoreName())) {
 
 
 
@@ -210,7 +206,7 @@ export class TransformInfoObjectConfigAndManipulatorFactory extends TransformInf
 
 
                 if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.TAGHELPERFACTORYERROR)) {
-                    this.logUtil!.put(this.commonStrings!.EXCEPTION, this.getInstance(), this.commonStrings!.GET_INSTANCE, e);
+                    this.logUtil!.put(this.commonStrings!.EXCEPTION, TransformInfoObjectConfigAndManipulatorFactory.getInstance(), this.commonStrings!.GET_INSTANCE, e);
 
 
                 }
@@ -237,7 +233,7 @@ export class TransformInfoObjectConfigAndManipulatorFactory extends TransformInf
 
             if(transformInfoInterface != 
                 null
-                && !stringValidationUtil!.isEmpty(transformInfoInterface!.getStoreName())) {
+                &&  !stringValidationUtil!.isEmpty(transformInfoInterface!.getStoreName())) {
 
 
 
@@ -276,7 +272,7 @@ export class TransformInfoObjectConfigAndManipulatorFactory extends TransformInf
 
 
                 if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.TAGHELPERFACTORYERROR)) {
-                    this.logUtil!.put(this.commonStrings!.EXCEPTION, this.getInstance(), "getInstance(document)", e);
+                    this.logUtil!.put(this.commonStrings!.EXCEPTION, TransformInfoObjectConfigAndManipulatorFactory.getInstance(), "getInstance(document)", e);
 
 
                 }

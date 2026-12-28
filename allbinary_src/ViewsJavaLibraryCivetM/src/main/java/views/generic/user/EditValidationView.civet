@@ -74,6 +74,9 @@ import { LogConfigTypes } from '../../../org/allbinary/logic/communication/log/c
 import { UserView } from './UserView.js';
 //sameFolderImports - not GWT import - same folder const UserView
 
+function jr$bool(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.booleanValue ? a.booleanValue() : a.valueOf(); }
+function jr$null(): never { throw new TypeError('null'); }
+
 export class EditValidationView extends UserView implements ValidationComponentInterface {
 
 
@@ -91,7 +94,7 @@ export class EditValidationView extends UserView implements ValidationComponentI
     public isValid(): Boolean{
 
         try { 
-            if(UserName.getInstance()!.isValid(this.getWeblisketSession()!.getUserName()) == false) {
+            if(jr$bool(UserName.getInstance()!.isValid(this.getWeblisketSession()!.getUserName())) == false) {
 
                 if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.VIEW)) {
                     this.logUtil!.putF("Failed to validate username", this, this.commonStrings!.IS_VALID);
@@ -131,7 +134,7 @@ export class EditValidationView extends UserView implements ValidationComponentI
             }
 
 
-            if(this.user.isValid() == false) {
+            if(jr$bool(this.user.isValid()) == false) {
 
                 if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.VIEW)) {
                     this.logUtil!.putF("User exists but is invalid - Probably manually modified", this, this.commonStrings!.IS_VALID);
@@ -185,7 +188,7 @@ export class EditValidationView extends UserView implements ValidationComponentI
             let stringBuffer: StringMaker = new StringMaker();;
 
 
-            if(UserName.getInstance()!.isValid(this.getWeblisketSession()!.getUserName()) == false) {
+            if(jr$bool(UserName.getInstance()!.isValid(this.getWeblisketSession()!.getUserName())) == false) {
 
                 if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.VIEW)) {
                     this.logUtil!.putF("Failed to validate username", this, "validationInfo()");
@@ -215,7 +218,7 @@ export class EditValidationView extends UserView implements ValidationComponentI
             }
 
 
-            if(this.user.isValid() == false) {
+            if(jr$bool(this.user.isValid()) == false) {
 
                 if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.VIEW)) {
                     this.logUtil!.putF("User exists but is invalid - Probably manually modified", this, this.commonStrings!.IS_VALID);

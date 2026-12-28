@@ -58,6 +58,8 @@ import { AbSqlBasic } from './AbSqlBasic.js';
 export class AbSqlTable extends AbSqlBasic {
 
 
+    readonly lockObject: any = {};
+
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
 
     tableName: string;
@@ -94,16 +96,22 @@ export class AbSqlTable extends AbSqlBasic {
 
     }
 
-    //@Synchronized //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
 
     public createTable(data: string): string{
+
+
+        //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
+        //synchronized(this.lockObject) 
+
+        //mutex.withLock
+
 
         try {
             this.executeSQLStatement(data);
 
 
             if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLLOGGING)) {
-                this.logUtil!.putF(this.TABLE_CREATION_SUCCESS + this.tableName + " with statement: " + data, this, this.METHOD_CREATED_TABLE);
+                this.logUtil!.putF(this.TABLE_CREATION_SUCCESS + (this.tableName ?? null) + " with statement: " + data, this, this.METHOD_CREATED_TABLE);
 
 
             }
@@ -112,7 +120,7 @@ export class AbSqlTable extends AbSqlBasic {
 
 
             //if statement needs to be on the same line and ternary does not work the same way.
-            return this.tableName + this.sqlStrings!.CREATE_RETURN;
+            return (this.tableName ?? null) + this.sqlStrings!.CREATE_RETURN;
 
         }
         catch (caught: any) {
@@ -121,7 +129,7 @@ export class AbSqlTable extends AbSqlBasic {
 
 
                 if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLLOGGINGERROR)) {
-                    this.logUtil!.put("Table Creation Failed: " + this.tableName + " with statement: " + data, this, this.METHOD_CREATED_TABLE, e);
+                    this.logUtil!.put("Table Creation Failed: " + (this.tableName ?? null) + " with statement: " + data, this, this.METHOD_CREATED_TABLE, e);
 
 
                 }
@@ -130,19 +138,27 @@ export class AbSqlTable extends AbSqlBasic {
 
 
                 //if statement needs to be on the same line and ternary does not work the same way.
-                return "Failed to Create " + this.tableName + " table.";
+                return "Failed to Create " + (this.tableName ?? null) + " table.";
 
 
             }
         }
 
+
+
     }
 
-    //@Synchronized //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
 
     public dropTable(): string{
 
-        let sqlStatement: string = this.sqlStrings!.DROP_TABLE + this.tableName;;
+
+        //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
+        //synchronized(this.lockObject) 
+
+        //mutex.withLock
+
+
+        let sqlStatement: string = this.sqlStrings!.DROP_TABLE + (this.tableName ?? null);;
 
 
         try {
@@ -159,7 +175,7 @@ export class AbSqlTable extends AbSqlBasic {
 
 
             //if statement needs to be on the same line and ternary does not work the same way.
-            return this.tableName + this.DROPPED_SUCCESS;
+            return (this.tableName ?? null) + this.DROPPED_SUCCESS;
 
         }
         catch (caught: any) {
@@ -177,11 +193,13 @@ export class AbSqlTable extends AbSqlBasic {
 
 
                 //if statement needs to be on the same line and ternary does not work the same way.
-                return "Failed to Drop " + this.tableName + " table.";
+                return "Failed to Drop " + (this.tableName ?? null) + " table.";
 
 
             }
         }
+
+
 
     }
 

@@ -103,9 +103,9 @@ export class ImageCacheBase
 
     readonly heights: number[] = new Array(this.SIZE).fill(0);
 
-    readonly listOfList: BasicArrayList[] = new Array(this.SIZE);
+    readonly listOfList: BasicArrayList[] = new Array(this.SIZE).fill(null);
 
-    readonly availableListOfList: BasicArrayList[] = new Array(this.SIZE);
+    readonly availableListOfList: BasicArrayList[] = new Array(this.SIZE).fill(null);
 
     volume: number = 0;
 
@@ -220,7 +220,7 @@ export class ImageCacheBase
 
     getFromAvailable(foundIndex: number, width: number, height: number): Image{
 
-        if(foundIndex !=  -1) {
+        if(foundIndex !=   -1) {
 
             if(this.availableListOfList[foundIndex]!.size() > 0) {
 
@@ -230,7 +230,7 @@ export class ImageCacheBase
 
 
                 //if statement needs to be on the same line and ternary does not work the same way.
-                return list.removeAt(list.size() - 1) as unknown as Image;
+                return list.removeAt((list.size() - 1 | 0)) as unknown as Image;
 
 
             }
@@ -302,7 +302,7 @@ export class ImageCacheBase
 
 
         for (
-            let index: number = this.nextIndex - 1;index >= 0; index--) {
+            let index: number = this.nextIndex - 1 | 0;index >= 0; index--) {
 
             let width: number = this.widths[index]!;;
 

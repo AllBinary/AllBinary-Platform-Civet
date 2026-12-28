@@ -44,15 +44,25 @@ import { BasicEventHandler } from '../../../../org/allbinary/logic/util/event/ha
 export class ColorChangeEventHandler extends BasicEventHandler {
 
 
+    static readonly CLASS_LOCK_OBJECT: any = {};
+
     static readonly eventHandler: ColorChangeEventHandler = new ColorChangeEventHandler();
-    //@Synchronized //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
 
     public static getInstance(): ColorChangeEventHandler{
+
+
+        //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
+        //synchronized(ColorChangeEventHandler.CLASS_LOCK_OBJECT) 
+
+        //mutex.withLock
+
 
 
 
         //if statement needs to be on the same line and ternary does not work the same way.
         return ColorChangeEventHandler.eventHandler;
+
+
 
     }
 

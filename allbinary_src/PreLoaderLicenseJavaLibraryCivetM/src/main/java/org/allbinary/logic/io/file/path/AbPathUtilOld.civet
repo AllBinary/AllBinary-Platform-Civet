@@ -54,6 +54,9 @@ import { LogConfigTypeFactory } from '../../../../../../org/allbinary/logic/comm
 import { LogConfigTypes } from '../../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypes.js';
 //not GWT import const LogConfigTypes
 
+import { SynchObject } from '../../../../../../org/allbinary/thread/SynchObject.js';
+//not GWT import const SynchObject
+
 
 
 
@@ -72,6 +75,8 @@ import { LogConfigTypes } from '../../../../../../org/allbinary/logic/communicat
 
 
 //Current folder imports from return types, extended types, and scope (deduplicated)
+
+function jr$srep(a: any, b: any, c: any): string { const d = String(b); const e = String(c); return d === '' ? e + a.split('').join(e) + (a === '' ? '' : e) : a.split(d).join(e); }
 //Used to correct user input for paths
 export class AbPathUtilOld
     extends Object {
@@ -91,6 +96,8 @@ export class AbPathUtilOld
 
     static readonly MIN: number = 4;
 
+    readonly lockObject: SynchObject = new SynchObject();
+
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
 
     readonly abPathData: AbPathData = AbPathData.getInstance()!;
@@ -104,14 +111,6 @@ export class AbPathUtilOld
 
     getExtension(...args: any[]): any {
 
-
-        if (args.length === 1 && args[0] instanceof AbFilePath) return this.getExtension$overload1(args[0]);
-
-        if (args.length === 1 && args[0] instanceof AbPath) return this.getExtension$overload2(args[0]);
-
-        if (args.length === 1 && args[0] == null) return this.getExtension$overload1(args[0]);
-
-        if (args.length === 1 && args[0] == null) return this.getExtension$overload2(args[0]);
 
         if (args.length === 1 && typeof args[0] === 'string') return this.getExtension$overload3(args[0]);
 
@@ -159,10 +158,10 @@ export class AbPathUtilOld
         }
 
 
-        let beginIndex: number = filePath!.length - AbPathUtilOld.MIN;;
+        let beginIndex: number = filePath!.length - AbPathUtilOld.MIN | 0;;
 
 
-        let extension: string = filePath!.substring(beginIndex + 1)!;;
+        let extension: string = filePath!.substring((beginIndex + 1 | 0))!;;
 
 
         if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.VIEW)) {
@@ -181,14 +180,6 @@ export class AbPathUtilOld
 
     getWithoutExtension(...args: any[]): any {
 
-
-        if (args.length === 1 && args[0] instanceof AbFilePath) return this.getWithoutExtension$overload1(args[0]);
-
-        if (args.length === 1 && args[0] instanceof AbPath) return this.getWithoutExtension$overload2(args[0]);
-
-        if (args.length === 1 && args[0] == null) return this.getWithoutExtension$overload1(args[0]);
-
-        if (args.length === 1 && args[0] == null) return this.getWithoutExtension$overload2(args[0]);
 
         if (args.length === 1 && typeof args[0] === 'string') return this.getWithoutExtension$overload3(args[0]);
 
@@ -236,7 +227,7 @@ export class AbPathUtilOld
         }
 
 
-        let endIndex: number = filePath!.length - AbPathUtilOld.MIN;;
+        let endIndex: number = filePath!.length - AbPathUtilOld.MIN | 0;;
 
 
         let pathWithoutExtension: string = filePath!.substring(0, endIndex)!;;
@@ -321,7 +312,7 @@ export class AbPathUtilOld
         }
 
 
-        if(path[path.length - 1] == this.abPathData!.SEPARATORCHAR) {
+        if(path[(path.length - 1 | 0)] == this.abPathData!.SEPARATORCHAR) {
 
 
 
@@ -392,7 +383,7 @@ export class AbPathUtilOld
 
 
         if(path.indexOf("\\") >= 0) {
-            path= path.replace('\\', this.abPathData!.SEPARATORCHAR);
+            path= jr$srep(path, '\\', this.abPathData!.SEPARATORCHAR);
 
 
         }
@@ -405,9 +396,15 @@ export class AbPathUtilOld
 
     }
 
-    //@Synchronized //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
 
     public getNameFromPath(categoryPath: string): string{
+
+
+        //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
+        //synchronized(this.lockObject) 
+
+        //mutex.withLock
+
 
         let endIndex: number = categoryPath!.lastIndexOf(this.abPathData!.SEPARATOR)!;;
 
@@ -427,7 +424,7 @@ export class AbPathUtilOld
             return categoryPath;
 
 
-        if(categoryPath!.length == endIndex + 1) {
+        if(categoryPath!.length == (endIndex + 1 | 0)) {
 
             let categoryName: string = categoryPath!.substring(0, endIndex)!;;
 
@@ -442,7 +439,7 @@ export class AbPathUtilOld
 
         else {
 
-            let categoryName: string = categoryPath!.substring(endIndex + 1)!;;
+            let categoryName: string = categoryPath!.substring((endIndex + 1 | 0))!;;
 
 
 
@@ -453,13 +450,21 @@ export class AbPathUtilOld
 
         }
 
+
+
     }
 
 
     //@Throws(Exception.constructor)
-    //@Synchronized //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
 
     public removeNameFromPath(categoryPath: string): AbPath{
+
+
+        //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
+        //synchronized(this.lockObject) 
+
+        //mutex.withLock
+
 
         let endIndex: number = categoryPath!.lastIndexOf(this.abPathData!.SEPARATOR)!;;
 
@@ -482,12 +487,12 @@ export class AbPathUtilOld
         }
 
 
-        if(categoryPath!.length == endIndex + 1) {
+        if(categoryPath!.length == (endIndex + 1 | 0)) {
 
 
 
             //if statement needs to be on the same line and ternary does not work the same way.
-            return this.removeNameFromPath(categoryPath!.substring(0, endIndex - 1));;
+            return this.removeNameFromPath(categoryPath!.substring(0, (endIndex - 1 | 0)));;
 
 
         }
@@ -504,6 +509,8 @@ export class AbPathUtilOld
 
 
         }
+
+
 
     }
 

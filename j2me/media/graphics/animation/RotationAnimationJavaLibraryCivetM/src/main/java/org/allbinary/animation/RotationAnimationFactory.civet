@@ -64,6 +64,9 @@ import { AnimationBehavior } from './AnimationBehavior.js';
 import { Animation } from './Animation.js';
 //sameFolderImports - not GWT import - same folder const Animation
 
+function jr$div(a: number, b: number): number { if (b === 0) jr$zero(); return a / b | 0; }
+function jr$zero(): never { const type: any = (globalThis as any).java?.lang?.ArithmeticException; if (type) throw new type("/ by zero"); const e: any = new Error("/ by zero"); e.name = "java.lang.ArithmeticException"; throw e; }
+
 export class RotationAnimationFactory
     extends Object
     implements AnimationInterfaceFactoryInterface, ProceduralAnimationInterfaceFactoryInterface {
@@ -77,14 +80,14 @@ export class RotationAnimationFactory
 
 
         //if statement needs to be on the same line and ternary does not work the same way.
-        return new RotationAnimationFactory(totalAngle, (totalAngle / GameConfigurationCentral.getInstance()!.getGameControlFidelity()));
+        return new RotationAnimationFactory(totalAngle, ((jr$div(totalAngle, GameConfigurationCentral.getInstance()!.getGameControlFidelity())) << 16 >> 16));
 
     }
 
 
-    totalAngle: number;
+    totalAngle: number= 0;
 
-    angleIncrement: number;
+    angleIncrement: number= 0;
 
     public constructor(totalAngle: number, angleIncrement: number){
 

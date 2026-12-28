@@ -111,7 +111,7 @@ export class StartIntermissionPaintable extends InitUpdatePaintable implements U
 
     basicColor: BasicColor = BasicColorFactory.getInstance()!.BLACK;
 
-    color: number;
+    color: number= 0;
 
     lineYOffsetArray: number[] = NullUtil.getInstance()!.NULL_INT_ARRAY;
 
@@ -183,7 +183,7 @@ export class StartIntermissionPaintable extends InitUpdatePaintable implements U
 
             beginWidth= this.lastWidth[index]!;
 
-            graphics.drawString(this.stringArray[index]!, displayInfo!.getLastHalfWidth() - beginWidth, displayInfo!.getLastHalfHeight() - this.lineYOffsetArray[index], this.anchor);
+            graphics.drawString(this.stringArray[index]!, (displayInfo!.getLastHalfWidth() - beginWidth | 0), (displayInfo!.getLastHalfHeight() - this.lineYOffsetArray[index] | 0), this.anchor);
 
         }
 

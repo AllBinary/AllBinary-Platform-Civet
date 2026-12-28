@@ -64,6 +64,8 @@ import { TouchButtonInput } from './TouchButtonInput.js';
 import { TouchButtonResource } from './TouchButtonResource.js';
 //sameFolderImports - not GWT import - same folder const TouchButtonResource
 
+const jr$imul = globalThis.Math.imul;
+
 export class FullTouchButton extends TouchButton {
 
 
@@ -94,19 +96,19 @@ export class FullTouchButton extends TouchButton {
             let pointFactory: PointFactory = PointFactory.getInstance()!;;
 
 
-            let x: number = this.rawRectangle!.getWidth() * this.cellPositionP!.getColumn();;
+            let x: number = jr$imul(this.rawRectangle!.getWidth(), this.cellPositionP!.getColumn());;
 
 
-            let y: number = this.rawRectangle!.getHeight() * this.cellPositionP!.getRow();;
+            let y: number = jr$imul(this.rawRectangle!.getHeight(), this.cellPositionP!.getRow());;
 
-            this.rectangleP= new Rectangle(pointFactory!.createXY(x, y), this.rawRectangle!.getWidth() + (2 * this.xBorder), this.rawRectangle!.getHeight() + (2 * this.yBorder));
+            this.rectangleP= new Rectangle(pointFactory!.createXY(x, y), (this.rawRectangle!.getWidth() + (2 * this.xBorder) | 0), (this.rawRectangle!.getHeight() + (2 * this.yBorder) | 0));
 
 
             let point: GPoint = this.rectangleP!.getPoint()!;;
 
-            this.animationX= point.getX() + this.xBorder;
+            this.animationX= point.getX() + this.xBorder | 0;
 
-            this.animationY= point.getY() + this.yBorder;
+            this.animationY= point.getY() + this.yBorder | 0;
 
             this.hintAnimationY= this.animationY - this.rectangleP!.getHeight()>>1;
 

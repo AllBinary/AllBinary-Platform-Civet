@@ -21,8 +21,6 @@
 
 import { Object } from '../../../../../java/lang/Object.js';
 
-import { Long } from '../../../../../java/lang/Long.js';
-
 
 
 
@@ -42,11 +40,16 @@ import { Long } from '../../../../../java/lang/Long.js';
 
 //Current folder imports from return types, extended types, and scope (deduplicated)
 
+function jr$btext(a: any, unbox: any, text: any): string { return a == null ? 'null' : text ? text(unbox(a)) : String(unbox(a)); }
+function jr$lit(a: string): any { return (globalThis as any).BigInt(a); }
+function jr$null(): never { throw new TypeError('null'); }
+function jr$num(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.doubleValue ? a.doubleValue() : a.longValue ? a.longValue() : a.valueOf(); }
+
 export class LongData
     extends Object {
 
 
-    public static MAX_LONG_LENGTH: number = new Long(Long.MAX_VALUE).toString()!.length()!;
+    public static MAX_LONG_LENGTH: number = jr$btext(jr$num((jr$lit('9223372036854775807'))), jr$num, null).length!;
 
     private constructor(){
 

@@ -83,6 +83,13 @@ import { TimeUtil } from '../../../../../../../../org/allbinary/time/TimeUtil.js
 import { DownloadItemData } from './DownloadItemData.js';
 //sameFolderImports - not GWT import - same folder const DownloadItemData
 
+function jr$big(a: any): any { return (globalThis as any).BigInt(a); }
+function jr$btext(a: any, unbox: any, text: any): string { return a == null ? 'null' : text ? text(unbox(a)) : String(unbox(a)); }
+function jr$long(a: any): any { const b = (globalThis as any).BigInt.asIntN(64, a); return b >= -9007199254740991 && b <= 9007199254740991 ? Number(b) : b; }
+function jr$lparse(a: string): any { return /^[+-]?\d+$/.test(a) ? jr$long(jr$big(a.charAt(0) === '+' ? a.substring(1) : a)) : Number(a); }
+function jr$null(): never { throw new TypeError('null'); }
+function jr$num(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.doubleValue ? a.doubleValue() : a.longValue ? a.longValue() : a.valueOf(); }
+
 export class DownloadableItem
     extends Object {
 
@@ -151,9 +158,9 @@ export class DownloadableItem
 
         this.file= EMPTY_STRING;
 
-        this.size= Number(0);
+        this.size= (0);
 
-        this.validTime= Number(0);
+        this.validTime= (0);
 
         this.retries= EMPTY_STRING;
 
@@ -186,13 +193,13 @@ export class DownloadableItem
 
 
         if(!StringValidationUtil.getInstance()!.isEmpty(value)) {
-            this.size= Number(value);
+            this.size= jr$lparse(value);
 
 
         }
 
         else {
-            this.size= new Long(0);
+            this.size= (0);
 
 
         }
@@ -202,7 +209,7 @@ export class DownloadableItem
 
 
         if(!StringValidationUtil.getInstance()!.isEmpty(validTime)) {
-            this.validTime= Number(validTime);
+            this.validTime= jr$lparse(validTime);
 
 
         }
@@ -229,7 +236,7 @@ export class DownloadableItem
 
             let totalTime: number = TimeUtil.getInstance()!.getTotalTime(totalYears, totalMonths, totalDays, totalHours, totalMinutes, totalSeconds)!;;
 
-            this.validTime= new Long(totalTime);
+            this.validTime= (totalTime);
 
 
         }
@@ -244,7 +251,7 @@ export class DownloadableItem
         let calendar: Calendar = Calendar.getInstance()!;;
 
 
-        let time: string = new Long(calendar.getTimeInMillis()).toString()!;;
+        let time: string = jr$btext(jr$num((calendar.getTimeInMillis())), jr$num, null);;
 
 
         let values: BasicArrayList = new BasicArrayListD();;
@@ -269,9 +276,9 @@ export class DownloadableItem
 
         values.add(this.getFile());
 
-        values.add(this.getSize()!.toString());
+        values.add(jr$btext(jr$num(this.getSize()), jr$num, null));
 
-        values.add(this.getValidTime()!.toString());
+        values.add(jr$btext(jr$num(this.getValidTime()), jr$num, null));
 
         values.add(this.getRetries());
 
@@ -312,9 +319,9 @@ export class DownloadableItem
 
         values.put(DownloadItemData.FILE, this.getFile());
 
-        values.put(DownloadItemData.SIZE, this.getSize()!.toString());
+        values.put(DownloadItemData.SIZE, jr$btext(jr$num(this.getSize()), jr$num, null));
 
-        values.put(DownloadItemData.VALID_TIME, this.getValidTime()!.toString());
+        values.put(DownloadItemData.VALID_TIME, jr$btext(jr$num(this.getValidTime()), jr$num, null));
 
         values.put(DownloadItemData.RETRIES, this.getRetries());
 
@@ -322,7 +329,7 @@ export class DownloadableItem
         let calendar: Calendar = Calendar.getInstance()!;;
 
 
-        let time: string = new Long(calendar.getTimeInMillis()).toString();;
+        let time: string = (jr$btext(jr$num((calendar.getTimeInMillis())), jr$num, null));;
 
         values.put(EntryData.getInstance()!.LASTMODIFIED, time);
 

@@ -127,6 +127,15 @@ import { FileWrapperUtil } from './FileWrapperUtil.js';
 //sameFolderImports - not GWT import - same folder const FileWrapperUtil
 import { FileUtil2 } from './FileUtil2.js';
 //sameFolderImports - not GWT import - same folder const FileUtil2
+
+function jr$big(a: any): any { return (globalThis as any).BigInt(a); }
+function jr$div(a: number, b: number): number { if (b === 0) jr$zero(); return a / b | 0; }
+const jr$imul = globalThis.Math.imul;
+function jr$long(a: any): any { const b = (globalThis as any).BigInt.asIntN(64, a); return b >= -9007199254740991 && b <= 9007199254740991 ? Number(b) : b; }
+function jr$lsub(a: any, b: any): any { if (typeof a === 'number' && typeof b === 'number') { const c = a - b; if (jr$safe(c)) return c; }; return jr$long(jr$big(a) - jr$big(b)); }
+function jr$safe(a: number): boolean { return a >= -9007199254740991 && a <= 9007199254740991; }
+function jr$scmp(a: any, b: any): number { const size = globalThis.Math.min(a.length, b.length); for (let i = 0; i < size; i++) { const c = a.charCodeAt(i) - b.charCodeAt(i); if (c !== 0) return c; }; return a.length - b.length; }
+function jr$zero(): never { const type: any = (globalThis as any).java?.lang?.ArithmeticException; if (type) throw new type("/ by zero"); const e: any = new Error("/ by zero"); e.name = "java.lang.ArithmeticException"; throw e; }
 //data/init/views/TestStore/template/type/genericTemplateObjectConfig.xml
 export class FileUtil
     extends Object {
@@ -163,7 +172,7 @@ export class FileUtil
 
 
         if(lastIndex >= newDirectory!.length) {
-            newDirectory= newDirectory!.substring(0, newDirectory!.length - 1);
+            newDirectory= newDirectory!.substring(0, (newDirectory!.length - 1 | 0));
 
             lastIndex= newDirectory!.lastIndexOf(separatorChar);
 
@@ -178,6 +187,8 @@ export class FileUtil
 
     }
 
+
+    readonly lockObject: any = {};
 
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
 
@@ -197,17 +208,13 @@ export class FileUtil
     write(...args: any[]): any {
 
 
-        if (args.length === 2 && args[1] instanceof AbDataOutputStream) return this.write$overload2(args[0], args[1]);
+        if (args.length === 2 && typeof args[0] === 'string' && typeof args[1] === 'string') return this.write$overload4(args[0], args[1]);
 
         if (args.length === 2) return this.write$overload1(args[0], args[1]);
 
-        if (args.length === 2 && args[1] == null) return this.write$overload2(args[0], args[1]);
+        if (args.length === 2) return this.write$overload2(args[0], args[1]);
 
         if (args.length === 3) return this.write$overload3(args[0], args[1], args[2]);
-
-        if (args.length === 2 && typeof args[0] === 'string' && typeof args[1] === 'string') return this.write$overload4(args[0], args[1]);
-
-        if (args.length === 2) return this.write$overload2(args[0], args[1]);
 
         throw new TypeError('No matching overload: write'); }
 
@@ -258,14 +265,6 @@ export class FileUtil
     copy(...args: any[]): any {
 
 
-        if (args.length === 2 && args[0] instanceof AbFileInputStream && args[1] instanceof AbDataOutputStream) return this.copy$overload1(args[0], args[1]);
-
-        if (args.length === 2 && args[0] instanceof AbPath && args[1] instanceof AbPath) return this.copy$overload2(args[0], args[1]);
-
-        if (args.length === 2 && args[0] == null && args[1] == null) return this.copy$overload1(args[0], args[1]);
-
-        if (args.length === 2 && args[0] == null && args[1] == null) return this.copy$overload2(args[0], args[1]);
-
         if (args.length === 2) return this.copy$overload1(args[0], args[1]);
 
         if (args.length === 2) return this.copy$overload2(args[0], args[1]);
@@ -295,7 +294,7 @@ export class FileUtil
 
     fixPath(file: AbFile, path: AbPath, realPath: AbPath, cloud: string): AbPath{
 
-        let beginIndex: number = file.getPath()!.indexOf(cloud) + cloud.length;;
+        let beginIndex: number = file.getPath()!.indexOf(cloud) + cloud.length | 0;;
 
 
         let endIndex: number = file.getPath()!.indexOf(file.getName())!;;
@@ -332,17 +331,13 @@ export class FileUtil
     copyToCloud(...args: any[]): any {
 
 
-        if (args.length === 4 && typeof args[3] === 'string' && args[1] instanceof AbPath) return this.copyToCloud$overload1(args[0], args[1], args[2], args[3]);
-
-        if (args.length === 4 && typeof args[3] === 'string' && args[1] == null) return this.copyToCloud$overload1(args[0], args[1], args[2], args[3]);
-
         if (args.length === 6 && typeof args[3] === 'string' && typeof args[4] === 'boolean' && typeof args[5] === 'boolean') return this.copyToCloud$overload2(args[0], args[1], args[2], args[3], args[4], args[5]);
-
-        if (args.length === 2) return this.copyToCloud$overload3(args[0], args[1]);
 
         if (args.length === 4 && typeof args[2] === 'boolean' && typeof args[3] === 'boolean') return this.copyToCloud$overload4(args[0], args[1], args[2], args[3]);
 
         if (args.length === 4 && typeof args[3] === 'string') return this.copyToCloud$overload1(args[0], args[1], args[2], args[3]);
+
+        if (args.length === 2) return this.copyToCloud$overload3(args[0], args[1]);
 
         throw new TypeError('No matching overload: copyToCloud'); }
 
@@ -567,7 +562,7 @@ export class FileUtil
 
                     stringBuffer!.append("Newer by: ");
 
-                    stringBuffer!.appendlong(fromFile!.lastModified() - toFile!.lastModified());
+                    stringBuffer!.appendlong(jr$lsub(fromFile!.lastModified(), toFile!.lastModified()));
 
                     stringBuffer!.append("ms ");
 
@@ -645,9 +640,9 @@ export class FileUtil
     copyFile(...args: any[]): any {
 
 
-        if (args.length === 2) return this.copyFile$overload1(args[0], args[1]);
-
         if (args.length === 4 && typeof args[2] === 'boolean' && typeof args[3] === 'boolean') return this.copyFile$overload2(args[0], args[1], args[2], args[3]);
+
+        if (args.length === 2) return this.copyFile$overload1(args[0], args[1]);
 
         throw new TypeError('No matching overload: copyFile'); }
 
@@ -773,13 +768,13 @@ export class FileUtil
         stringBuffer!.appendint(size);
 
 
-        let portion: number = globalThis.Math.trunc(size / total) + 1;;
+        let portion: number = jr$div(size, total) + 1 | 0;;
 
 
-        let start: number = portion * current;;
+        let start: number = jr$imul(portion, current);;
 
 
-        let end: number = start + portion;;
+        let end: number = start + portion | 0;;
 
 
         if(end > size) {
@@ -824,11 +819,11 @@ export class FileUtil
                 let path: string = new AbPath(nextFile!.getPath(), StringUtil.getInstance()!.EMPTY_STRING).getPath()!;;
 
 
-                let beginIndex: number = fromDirectoryAbPath!.getPath()!.length()!;;
+                let beginIndex: number = fromDirectoryAbPath!.getPath()!.length!;;
 
 
                 if(path.indexOf(URLGLOBALS.getWebappPath()) < 0) {
-                    beginIndex -= new AbPath(URLGLOBALS.getWebappPath(), StringUtil.getInstance()!.EMPTY_STRING).getPath()!.length();
+                    beginIndex= beginIndex - new AbPath(URLGLOBALS.getWebappPath(), StringUtil.getInstance()!.EMPTY_STRING).getPath()!.length | 0;
 
 
                 }
@@ -986,9 +981,15 @@ export class FileUtil
 
 
     //@Throws(Exception.constructor)
-    //@Synchronized //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
 
     public copy$overload2(fromAbPath: AbPath, to: AbPath): boolean{
+
+
+        //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
+        //synchronized(this.lockObject) 
+
+        //mutex.withLock
+
 
         let COPY: string = "copy";;
 
@@ -1106,7 +1107,7 @@ export class FileUtil
 
             else  if(fromLocationFile!.isDirectory() && toLocationFile!.isDirectory()) {
 
-                if(fromAbPath!.toFileSystemString()[fromAbPath!.toFileSystemString()!.length() - 1] == File.separatorChar) {
+                if(fromAbPath!.toFileSystemString()[(fromAbPath!.toFileSystemString()!.length - 1 | 0)] == File.separatorChar) {
 
                     if(LogConfigTypes.LOGGING.contains(this.logConfigTypeFactory!.FILE)) {
                         this.logUtil!.putF("Copying subdirectories", FileUtil.getInstance(), COPY);
@@ -1224,6 +1225,8 @@ export class FileUtil
             }
         }
 
+
+
     }
 
 
@@ -1243,7 +1246,7 @@ export class FileUtil
             skipFile= skipFiles[index]!;
 
 
-            if(file.getPath()!.compareTo(skipFile) == 0) {
+            if(jr$scmp(file.getPath(), skipFile) == 0) {
 
 
 

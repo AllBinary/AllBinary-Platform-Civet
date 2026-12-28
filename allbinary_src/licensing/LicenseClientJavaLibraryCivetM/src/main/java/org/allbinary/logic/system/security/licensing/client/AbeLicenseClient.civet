@@ -49,6 +49,9 @@ import { AbeLicenseInterface } from '../../../../../../../org/allbinary/logic/sy
 const CommonStrings: typeof import('../../../../../string/CommonStrings.js').CommonStrings = globalThis.org.allbinary.string.CommonStrings;
 type CommonStrings<T = any, U = any> = import('../../../../../string/CommonStrings.js').CommonStrings;
 
+import { SynchObject } from '../../../../../../../org/allbinary/thread/SynchObject.js';
+//not GWT import const SynchObject
+
 //not plain js import { BasicArrayList } 
 const BasicArrayList: typeof import('../../../../../util/BasicArrayList.js').BasicArrayList = globalThis.org.allbinary.util.BasicArrayList;
 type BasicArrayList<T = any, U = any> = import('../../../../../util/BasicArrayList.js').BasicArrayList;
@@ -78,6 +81,8 @@ export class AbeLicenseClient
     extends Object {
 
 
+    readonly lockObject: SynchObject = new SynchObject();
+
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
 
     readonly commonStrings: CommonStrings = CommonStrings.getInstance()!;
@@ -91,9 +96,15 @@ export class AbeLicenseClient
 
 
     //@Throws(Exception.constructor)
-    //@Synchronized //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
 
     public get(abeClientInformation: AbeClientInformationInterface): AbeLicenseInterface{
+
+
+        //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
+        //synchronized(this.lockObject) 
+
+        //mutex.withLock
+
 
         try {
             this.logUtil!.putF(this.commonStrings!.START, this, this.commonStrings!.GET);
@@ -121,7 +132,7 @@ export class AbeLicenseClient
             let stringValidationUtil: StringValidationUtil = StringValidationUtil.getInstance()!;;
 
 
-            if(stringValidationUtil!.isEmpty(abeClientInformation!.getLicenseId()) && !abeClientInformation!.isSameId(licenseId)) {
+            if(stringValidationUtil!.isEmpty(abeClientInformation!.getLicenseId()) &&  !abeClientInformation!.isSameId(licenseId)) {
                 isNewLicenseId= true;
 
 
@@ -171,6 +182,8 @@ export class AbeLicenseClient
 
             }
         }
+
+
 
     }
 

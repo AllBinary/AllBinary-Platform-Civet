@@ -19,8 +19,6 @@
 
 
 
-const Short = (globalThis.java?.lang?.Short ?? class {}) as typeof globalThis.java.lang.Short;
-
 import { awt } from '../../../../java/awt.js';
 //not GWT import const awt
 
@@ -116,9 +114,9 @@ export class ImageJPanel extends JPanel {
 
         this.setLayout(layout);
 
-        layout.setHorizontalGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING)!.addGap(0, 400, Short.MAX_VALUE));
+        layout.setHorizontalGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING)!.addGap(0, 400, 32767));
 
-        layout.setVerticalGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING)!.addGap(0, 300, Short.MAX_VALUE));
+        layout.setVerticalGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING)!.addGap(0, 300, 32767));
 
     }
 

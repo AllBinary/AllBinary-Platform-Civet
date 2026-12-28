@@ -139,6 +139,12 @@ import { WorkAreaDom } from './WorkAreaDom.js';
 import { GridBagLayout } from './GridBagLayout.js';
 //sameFolderImports - not GWT import - same folder const GridBagLayout
 
+function jr$div(a: number, b: number): number { if (b === 0) jr$zero(); return a / b | 0; }
+const jr$imul = globalThis.Math.imul;
+function jr$int(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.intValue(); }
+function jr$null(): never { throw new TypeError('null'); }
+function jr$zero(): never { const type: any = (globalThis as any).java?.lang?.ArithmeticException; if (type) throw new type("/ by zero"); const e: any = new Error("/ by zero"); e.name = "java.lang.ArithmeticException"; throw e; }
+
 export class WorkAreaJPanel extends JPanel implements WorkAreaJPanelInterface, MyCanvasEventListener, EventListener, Runnable {
 
 
@@ -154,6 +160,8 @@ export class WorkAreaJPanel extends JPanel implements WorkAreaJPanelInterface, M
     }
 
 
+    lockObject: any = [];
+
     logUtil: LogUtil = LogUtil.getInstance()!;
 
     canvasJPanelList: LinkedList;
@@ -168,7 +176,7 @@ export class WorkAreaJPanel extends JPanel implements WorkAreaJPanelInterface, M
 
     workAreaJTreeJPanel: WorkAreaJTreeJPanel;
 
-    isPlaying: boolean = false;
+    __f_isPlaying: boolean = false;
 
     public constructor(...args: any[]) {
         super();if(args.length === 4) {
@@ -395,28 +403,52 @@ export class WorkAreaJPanel extends JPanel implements WorkAreaJPanelInterface, M
 
     }
 
-    //@Synchronized //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
 
     public play(){
-        this.isPlaying= true;
+
+
+        //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
+        //synchronized(this.lockObject) 
+
+        //mutex.withLock
+
+        this.__f_isPlaying= true;
+
+
 
     }
 
-    //@Synchronized //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
 
     public stop(){
-        this.isPlaying= false;
+
+
+        //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
+        //synchronized(this.lockObject) 
+
+        //mutex.withLock
+
+        this.__f_isPlaying= false;
+
+
 
     }
 
-    //@Synchronized //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
 
     public isPlaying(): boolean{
 
 
+        //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
+        //synchronized(this.lockObject) 
+
+        //mutex.withLock
+
+
+
 
         //if statement needs to be on the same line and ternary does not work the same way.
-        return this.isPlaying;
+        return this.__f_isPlaying;
+
+
 
     }
 
@@ -457,15 +489,11 @@ export class WorkAreaJPanel extends JPanel implements WorkAreaJPanelInterface, M
     select(...args: any[]): any {
 
 
-        if (args.length === 1 && args[0] instanceof MyCanvasEvent) return this.select$overload4(args[0]);
+        if (args.length === 1 && typeof args[0] === 'number') return this.select$overload2(args[0]);
 
         if (args.length === 0) return this.select$overload1();
 
-        if (args.length === 1 && typeof args[0] === 'number') return this.select$overload2(args[0]);
-
         if (args.length === 1) return this.select$overload3(args[0]);
-
-        if (args.length === 1 && args[0] == null) return this.select$overload4(args[0]);
 
         if (args.length === 1) return this.select$overload4(args[0]);
 
@@ -507,7 +535,7 @@ export class WorkAreaJPanel extends JPanel implements WorkAreaJPanelInterface, M
 
             let canvasJPanel: CanvasJPanel = this.canvasJPanelList!.get(index) as unknown as CanvasJPanel;;
 
-            canvasJPanel!.getGrid()!.setZoom(canvasJPanel!.getGrid()!.getZoom() + factor);
+            canvasJPanel!.getGrid()!.setZoom((canvasJPanel!.getGrid()!.getZoom() + factor | 0));
 
         }
 
@@ -531,7 +559,7 @@ export class WorkAreaJPanel extends JPanel implements WorkAreaJPanelInterface, M
         ) {
             this.canvasJPanelList!.add(newCanvasJPanel);
 
-            this.select(this.canvasJPanelList!.size() - 1);
+            this.select((this.canvasJPanelList!.size() - 1 | 0));
 
 
         }
@@ -541,11 +569,7 @@ export class WorkAreaJPanel extends JPanel implements WorkAreaJPanelInterface, M
     duplicate(...args: any[]): any {
 
 
-        if (args.length === 1 && args[0] instanceof MyCanvasEvent) return this.duplicate$overload2(args[0]);
-
         if (args.length === 1) return this.duplicate$overload1(args[0]);
-
-        if (args.length === 1 && args[0] == null) return this.duplicate$overload2(args[0]);
 
         if (args.length === 1) return this.duplicate$overload2(args[0]);
 
@@ -563,7 +587,7 @@ export class WorkAreaJPanel extends JPanel implements WorkAreaJPanelInterface, M
             let frameInteger: Integer = canvasJPanelHashMap!.get(treeNode) as unknown as Integer;;
 
 
-            let canvasJPanel: CanvasJPanel = this.canvasJPanelList!.get(frameInteger!.intValue()) as unknown as CanvasJPanel;;
+            let canvasJPanel: CanvasJPanel = this.canvasJPanelList!.get(jr$int(frameInteger)) as unknown as CanvasJPanel;;
 
             this.initDuplicate(canvasJPanel!.duplicate());
 
@@ -577,7 +601,7 @@ export class WorkAreaJPanel extends JPanel implements WorkAreaJPanelInterface, M
 
     public autoRotate(increments: number, totalAngle: number){
 
-        let incrementAngle: number = globalThis.Math.trunc((globalThis.Math.trunc(totalAngle / increments)));;
+        let incrementAngle: number = (jr$div(totalAngle, increments));;
 
 
 
@@ -591,7 +615,7 @@ export class WorkAreaJPanel extends JPanel implements WorkAreaJPanelInterface, M
 
             let newCanvasJPanel: CanvasJPanel = canvasJPanel!.duplicate()!;;
 
-            newCanvasJPanel!.setAngle(incrementAngle * index);
+            newCanvasJPanel!.setAngle(jr$imul(incrementAngle, index));
 
             this.initDuplicate(newCanvasJPanel);
 
@@ -632,7 +656,7 @@ export class WorkAreaJPanel extends JPanel implements WorkAreaJPanelInterface, M
 
             let newCanvasJPanel: CanvasJPanel = canvasJPanel!.duplicate()!;;
 
-            newCanvasJPanel!.explode(index + 1, explodeType);
+            newCanvasJPanel!.explode((index + 1 | 0), explodeType);
 
             this.initDuplicate(newCanvasJPanel);
 
@@ -656,9 +680,15 @@ export class WorkAreaJPanel extends JPanel implements WorkAreaJPanelInterface, M
 
     }
 
-    //@Synchronized //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
 
     select$overload2(index: number){
+
+
+        //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
+        //synchronized(this.lockObject) 
+
+        //mutex.withLock
+
 
         if(index < this.canvasJPanelList!.size()) {
 
@@ -686,6 +716,8 @@ export class WorkAreaJPanel extends JPanel implements WorkAreaJPanelInterface, M
 
         }
 
+
+
     }
 
 
@@ -700,7 +732,7 @@ export class WorkAreaJPanel extends JPanel implements WorkAreaJPanelInterface, M
         if(frameInteger != 
             null
         ) {
-            this.select(frameInteger!.intValue());
+            this.select(jr$int(frameInteger));
 
 
         }
@@ -763,20 +795,20 @@ export class WorkAreaJPanel extends JPanel implements WorkAreaJPanelInterface, M
 
         setLayout(new GridLayout(1, 1));
 
-        this.innerJPanel!.addKeyListener(((outer$WorkAreaJPanel: WorkAreaJPanel) => new class extends KeyAdapter {
+        this.innerJPanel!.addKeyListener(((outer$WorkAreaJPanel: any) => new class extends KeyAdapter {
 
                     public keyTyped(evt: KeyEvent){
-                        outer$WorkAreaJPanel.innerJPanelKeyTyped(evt);
+                        outer$WorkAreaJPanel!.innerJPanelKeyTyped(evt);
 
                     }
 
                     public keyPressed(evt: KeyEvent){
-                        outer$WorkAreaJPanel.innerJPanelKeyPressed(evt);
+                        outer$WorkAreaJPanel!.innerJPanelKeyPressed(evt);
 
                     }
 
                     public keyReleased(evt: KeyEvent){
-                        outer$WorkAreaJPanel.innerJPanelKeyReleased(evt);
+                        outer$WorkAreaJPanel!.innerJPanelKeyReleased(evt);
 
                     }
 
@@ -830,9 +862,9 @@ export class WorkAreaJPanel extends JPanel implements WorkAreaJPanelInterface, M
 
             let frameInt: Integer = canvasJPanelHashMap!.get(evt.getTreeNode()) as unknown as Integer;;
 
-            this.canvasJPanelList!.remove(frameInt!.intValue());
+            this.canvasJPanelList!.removeByIndex(jr$int(frameInt));
 
-            this.select(frameInt!.intValue());
+            this.select(jr$int(frameInt));
 
 
         }
@@ -867,7 +899,7 @@ export class WorkAreaJPanel extends JPanel implements WorkAreaJPanelInterface, M
         let frameInt: Integer = canvasJPanelHashMap!.get(evt.getTreeNode()) as unknown as Integer;;
 
 
-        let canvasJPanel: CanvasJPanel = this.canvasJPanelList!.get(frameInt!.intValue()) as unknown as CanvasJPanel;;
+        let canvasJPanel: CanvasJPanel = this.canvasJPanelList!.get(jr$int(frameInt)) as unknown as CanvasJPanel;;
 
 
         if(canvasJPanel != 
@@ -875,7 +907,7 @@ export class WorkAreaJPanel extends JPanel implements WorkAreaJPanelInterface, M
         ) {
             canvasJPanel!.addAngle(evt.getAngle());
 
-            this.select(frameInt!.intValue());
+            this.select(jr$int(frameInt));
 
 
         }

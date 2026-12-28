@@ -78,11 +78,11 @@ export class Life
 
     public static readonly NO_LIFE: Life = Life.createLife()!;
 
-    lives: number;
+    lives: number= 0;
 
-    startLives: number;
+    startLives: number= 0;
 
-    maxlives: number;
+    maxlives: number= 0;
 
     public constructor(lives: number, maxlives: number){
 
@@ -133,7 +133,7 @@ export class Life
         if(!this.reachedLimit()) {
 
             if(this.lives + lives <= this.getMaxlives()) {
-                this.lives= (this.lives + lives);
+                this.lives= ((this.lives + lives) << 16 >> 16);
 
 
             }
@@ -215,7 +215,7 @@ export class Life
         if(!this.reachedLimit()) {
 
             if(this.lives - lives >= 0) {
-                this.lives= (this.lives - lives);
+                this.lives= ((this.lives - lives) << 16 >> 16);
 
 
             }

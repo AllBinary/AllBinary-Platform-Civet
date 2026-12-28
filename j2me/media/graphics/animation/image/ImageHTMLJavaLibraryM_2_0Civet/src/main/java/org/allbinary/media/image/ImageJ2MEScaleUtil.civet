@@ -36,9 +36,9 @@ import { PlaynImmutableImage } from '../../../../org/microemu/device/playn/Playn
 import { PlaynMutableImage } from '../../../../org/microemu/device/playn/PlaynMutableImage.js';
 //not GWT import const PlaynMutableImage
 
-//not plain js import { Canvas } 
-const Canvas: typeof import('../../../../playn/core/Canvas.js').Canvas = globalThis.playn.core.Canvas;
-type Canvas<T = any, U = any> = import('../../../../playn/core/Canvas.js').Canvas;
+//not plain js import { CoreCanvas } 
+const CoreCanvas: typeof import('../../../../playn/core/CoreCanvas.js').CoreCanvas = globalThis.playn.core.CoreCanvas;
+type CoreCanvas<T = any, U = any> = import('../../../../playn/core/CoreCanvas.js').CoreCanvas;
 
 //not plain js import { CoreImage } 
 const CoreImage: typeof import('../../../../playn/core/CoreImage.js').CoreImage = globalThis.playn.core.CoreImage;
@@ -79,6 +79,8 @@ type HtmlImage<T = any, U = any> = import('../../../../playn/html/HtmlImage.js')
 
 //Current folder imports from return types, extended types, and scope (deduplicated)
 
+const jr$fround = globalThis.Math.fround;
+
 export class ImageJ2MEScaleUtil
     extends Object {
 
@@ -107,7 +109,7 @@ export class ImageJ2MEScaleUtil
 
     public scaleArray(images: Image[], width: number, height: number): Image[]{
 
-        let scaledImages: Image[] = new Array(images.length);;
+        let scaledImages: Image[] = new Array(images.length).fill(null);;
 
 
 
@@ -165,9 +167,9 @@ export class ImageJ2MEScaleUtil
         let scaledPlayNImage: ImageImpl = htmlImage!.getImage() as unknown as ImageImpl;;
 
 
-        let canvas: Canvas = (PlayN.getInstance()!.graphics() as unknown as HtmlGraphics).get(scaledPlayNImage as unknown as HtmlImage)!;;
+        let canvas: CoreCanvas = (PlayN.getInstance()!.graphics() as unknown as HtmlGraphics).get(scaledPlayNImage as unknown as HtmlImage)!;;
 
-        canvas.drawScale(originalPlayNImage, 0, 0, scaledImage!.getWidth(), scaledImage!.getHeight(), 0, 0, image.getWidth(), image.getHeight());
+        canvas.drawScale(originalPlayNImage, 0, 0, jr$fround(scaledImage!.getWidth()), jr$fround(scaledImage!.getHeight()), 0, 0, jr$fround(image.getWidth()), jr$fround(image.getHeight()));
 
 
 

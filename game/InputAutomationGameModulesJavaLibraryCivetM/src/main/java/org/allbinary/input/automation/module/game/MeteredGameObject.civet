@@ -62,6 +62,12 @@ import { MeteredGameObjectInterface } from './MeteredGameObjectInterface.js';
 import { GraphicsAnalysisUtil } from './GraphicsAnalysisUtil.js';
 //sameFolderImports - not GWT import - same folder const GraphicsAnalysisUtil
 
+function jr$btext(a: any, unbox: any, text: any): string { return a == null ? 'null' : text ? text(unbox(a)) : String(unbox(a)); }
+function jr$d2s(a: number): string { if (typeof a !== 'number' || !Number.isFinite(a)) return String(a); if (a === 0) return 1 / a < 0 ? '-0.0' : '0.0'; const size = globalThis.Math.abs(a); if (size >= 1e-3 && size < 1e7) { const text = String(a); return text.indexOf('.') < 0 ? text + '.0' : text; }; const parts = a.toExponential().split('e'); return (parts[0]!.indexOf('.') < 0 ? parts[0] + '.0' : parts[0]) + 'E' + Number(parts[1]); }
+function jr$int(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.intValue(); }
+function jr$null(): never { throw new TypeError('null'); }
+function jr$num(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.doubleValue ? a.doubleValue() : a.longValue ? a.longValue() : a.valueOf(); }
+
 export class MeteredGameObject
     extends Object
     implements MeteredGameObjectInterface {
@@ -90,7 +96,7 @@ export class MeteredGameObject
     public constructor(bufferedImage: BufferedImage[], minX: Integer, maxX: Integer, y: Integer){
 
         super();
-        this.setRatios(new Array(bufferedImage!.length));
+        this.setRatios(new Array(bufferedImage!.length).fill(null));
 
         this.setMinX(minX);
 
@@ -98,7 +104,7 @@ export class MeteredGameObject
 
         this.setY(y);
 
-        this.setSize(maxX - minX);
+        this.setSize((jr$int(maxX) - jr$int(minX) | 0));
 
 
 
@@ -109,12 +115,12 @@ export class MeteredGameObject
 
             let nominator: number = GraphicsAnalysisUtil.getNominator(bufferedImage[index]!, this.getMinX(), this.getMaxX(), this.getY())!;;
 
-            this.getRatios()[index]= new number(nominator / this.getSize());
+            this.getRatios()[index]= (nominator / jr$int(this.getSize()));
 
         }
 
 
-        if(this.getRatios()[bufferedImage!.length - 1]!.doubleValue() > 0.93F) {
+        if(jr$num(this.getRatios()[bufferedImage!.length - 1]) > 0.9300000071525574) {
             this.setGood(true);
 
 
@@ -127,7 +133,7 @@ export class MeteredGameObject
         }
 
 
-        if(this.getRatios()[bufferedImage!.length - 1]!.doubleValue() < this.getRatios()[0]!.doubleValue()) {
+        if(jr$num(this.getRatios()[bufferedImage!.length - 1]) < jr$num(this.getRatios()[0])) {
             this.setDropping(true);
 
 
@@ -201,7 +207,7 @@ export class MeteredGameObject
 
         for (
             let index: number = 0;index < this.getRatios()!.length; index++) {
-            stringBuffer!.append(this.getRatios()[index]!.toString());
+            stringBuffer!.append(jr$btext(jr$num(this.getRatios()[index]), jr$num, jr$d2s));
 
 
             if(index < this.getRatios()!.length - 1) {

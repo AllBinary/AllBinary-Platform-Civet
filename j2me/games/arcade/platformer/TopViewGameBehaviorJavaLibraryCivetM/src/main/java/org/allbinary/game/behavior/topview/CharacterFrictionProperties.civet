@@ -56,11 +56,11 @@ export class CharacterFrictionProperties extends FrictionProperties {
     public constructor(airFriction: number, waterFriction: number, collisionFriction: number){
 
         super();
-        this.AIR_FRICTION_NOMINATOR= FrictionData.getFrictionDenominator() - airFriction;
+        this.AIR_FRICTION_NOMINATOR= FrictionData.getFrictionDenominator() - airFriction | 0;
 
-        this.COLLISION_FRICTION_NOMINATOR= FrictionData.getFrictionDenominator() - collisionFriction;
+        this.COLLISION_FRICTION_NOMINATOR= FrictionData.getFrictionDenominator() - collisionFriction | 0;
 
-        this.WATER_FRICTION_NOMINATOR= FrictionData.getFrictionDenominator() - waterFriction;
+        this.WATER_FRICTION_NOMINATOR= FrictionData.getFrictionDenominator() - waterFriction | 0;
 
     }
 

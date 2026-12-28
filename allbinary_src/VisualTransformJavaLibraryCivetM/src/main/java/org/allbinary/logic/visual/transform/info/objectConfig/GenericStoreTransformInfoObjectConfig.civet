@@ -190,9 +190,9 @@ export class GenericStoreTransformInfoObjectConfig extends TransformInfoObjectCo
     generate(...args: any[]): any {
 
 
-        if (args.length === 1) return this.generate$overload1(args[0]);
-
         if (args.length === 2 && typeof args[0] === 'string') return this.generate$overload2(args[0], args[1]);
+
+        if (args.length === 1) return this.generate$overload1(args[0]);
 
         throw new TypeError('No matching overload: generate'); }
 
@@ -309,7 +309,7 @@ export class GenericStoreTransformInfoObjectConfig extends TransformInfoObjectCo
         let templateNameKey: string = TransformInfoObjectConfigData.getInstance()!.VARKEY + TransformInfoData.getInstance()!.OWNER;;
 
 
-        if(objectConfigDocumentString!.indexOf(templateNameKey) !=  -1) {
+        if(objectConfigDocumentString!.indexOf(templateNameKey) !=   -1) {
 
             let templateInterface: TransformTemplateInterface = TransformTemplateFactory.getInstance()!.getInstance(this.abeClientInformation, templateNameStringBuffer!.toString(), transformInfoHttpStoreInterface!.getPropertiesHashMap(), transformInfoHttpStoreInterface!.getPageContext())!;;
 

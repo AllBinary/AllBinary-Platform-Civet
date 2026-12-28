@@ -103,6 +103,9 @@ import { LogConfigTypes } from '../../../org/allbinary/logic/communication/log/c
 
 //Current folder imports from return types, extended types, and scope (deduplicated)
 
+function jr$bool(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.booleanValue ? a.booleanValue() : a.valueOf(); }
+function jr$null(): never { throw new TypeError('null'); }
+
 export class UserNameOrderHistoryView extends HttpStoreComponentView implements ValidationComponentInterface, DomNodeInterface {
 
 
@@ -282,7 +285,7 @@ export class UserNameOrderHistoryView extends HttpStoreComponentView implements 
         }
 
 
-        if(UserName.getInstance()!.isValid(this.userName) == true) {
+        if(jr$bool(UserName.getInstance()!.isValid(this.userName)) == true) {
 
 
 
@@ -333,7 +336,7 @@ export class UserNameOrderHistoryView extends HttpStoreComponentView implements 
             return "No User Name Specified<br />";
 
 
-        if(UserName.getInstance()!.isValid(this.userName) == false) {
+        if(jr$bool(UserName.getInstance()!.isValid(this.userName)) == false) {
 
 
 

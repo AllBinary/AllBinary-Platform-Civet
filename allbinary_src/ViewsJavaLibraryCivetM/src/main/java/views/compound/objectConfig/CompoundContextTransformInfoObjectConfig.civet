@@ -112,6 +112,8 @@ import { LogConfigTypes } from '../../../org/allbinary/logic/communication/log/c
 
 //Current folder imports from return types, extended types, and scope (deduplicated)
 
+function jr$bstr(a: any, b: number = 0, c: number = a.length, d: string = 'utf-8'): string { return new TextDecoder(d, { ignoreBOM: true }).decode(Uint8Array.from(a.slice(b, b + c))); }
+
 export class CompoundContextTransformInfoObjectConfig extends GenericStoreTransformInfoObjectConfig {
 
 
@@ -310,7 +312,7 @@ export class CompoundContextTransformInfoObjectConfig extends GenericStoreTransf
 
 
         if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.VIEW)) {
-            this.logUtil!.putF("Template: " + String.fromCharCode(...completeTemplateViewBytes).toString(), this, "createInputStream()");
+            this.logUtil!.putF("Template: " + jr$bstr(completeTemplateViewBytes)!.toString(), this, "createInputStream()");
 
 
         }

@@ -75,18 +75,31 @@ export class ExceptionUtil /*actual*/
 
     /*actual*/ public getStackTrace(e: Throwable): string{
 
-        let bs: ByteArrayOutputStream = new ByteArrayOutputStream();;
+        if(e != 
+            null
+        ) {
 
-        e.printStackTrace();
+            let bs: ByteArrayOutputStream = new ByteArrayOutputStream();;
+
+            e.printStackTrace();
 
 
-        let output: string = bs.toString()!;;
+            let output: string = bs.toString()!;;
+
+
+
+
+            //if statement needs to be on the same line and ternary does not work the same way.
+            return (output);
+
+
+        }
 
 
 
 
         //if statement needs to be on the same line and ternary does not work the same way.
-        return output.toCharArray().slice(0, ).join('');
+        return this.NONE;
 
     }
 

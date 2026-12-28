@@ -81,12 +81,22 @@ import { LogConfigTypes } from '../../../../org/allbinary/logic/communication/lo
 import { IdGeneratorInterface } from './IdGeneratorInterface.js';
 //sameFolderImports - not GWT import - same folder const IdGeneratorInterface
 
+function jr$big(a: any): any { return (globalThis as any).BigInt(a); }
+function jr$btext(a: any, unbox: any, text: any): string { return a == null ? 'null' : text ? text(unbox(a)) : String(unbox(a)); }
+function jr$ladd(a: any, b: any): any { if (typeof a === 'number' && typeof b === 'number') { const c = a + b; if (jr$safe(c)) return c; }; return jr$long(jr$big(a) + jr$big(b)); }
+function jr$long(a: any): any { const b = (globalThis as any).BigInt.asIntN(64, a); return b >= -9007199254740991 && b <= 9007199254740991 ? Number(b) : b; }
+function jr$null(): never { throw new TypeError('null'); }
+function jr$num(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.doubleValue ? a.doubleValue() : a.longValue ? a.longValue() : a.valueOf(); }
+function jr$safe(a: number): boolean { return a >= -9007199254740991 && a <= 9007199254740991; }
+
 export class UniqueIdGenerator
     extends Object
     implements IdGeneratorInterface {
 
 
     public static readonly EXT: string = ".unq";
+
+    readonly lockObject: any = {};
 
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
 
@@ -109,7 +119,7 @@ export class UniqueIdGenerator
 
             vector.add(this.name);
 
-            vector.add(Long.valueOf(value)!.toString());
+            vector.add(jr$btext(jr$num((value)), jr$num, null));
 
             this.idGeneratorEntity!.insert(vector);
 
@@ -136,24 +146,38 @@ export class UniqueIdGenerator
 
 
     //@Throws(Exception.constructor)
-    //@Synchronized //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
 
     public setFile(filePathName: string, name: string){
+
+
+        //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
+        //synchronized(this.lockObject) 
+
+        //mutex.withLock
+
         this.name= name;
+
+
 
     }
 
 
     //@Throws(IOException.constructor)
-    //@Synchronized //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
 
     public getNext(): string{
+
+
+        //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
+        //synchronized(this.lockObject) 
+
+        //mutex.withLock
+
 
         try { 
             let idLong: Long = this.idGeneratorEntity!.get(this.name)!;;
 
 
-            let newValue: Long = Number(idLong!.longValue() + 1)!;;
+            let newValue: Long = (jr$ladd(jr$num(idLong), 1));;
 
             this.idGeneratorEntity!.update(this.name, newValue);
 
@@ -161,7 +185,7 @@ export class UniqueIdGenerator
 
 
             //if statement needs to be on the same line and ternary does not work the same way.
-            return idLong!.toString();;
+            return jr$btext(jr$num(idLong), jr$num, null);
 
         }
         catch (caught: any) {
@@ -187,6 +211,8 @@ export class UniqueIdGenerator
 
             }
         }
+
+
 
     }
 

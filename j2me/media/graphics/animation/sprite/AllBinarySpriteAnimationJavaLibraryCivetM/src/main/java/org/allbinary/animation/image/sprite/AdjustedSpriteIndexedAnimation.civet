@@ -63,9 +63,9 @@ import { SpriteIndexedAnimation } from './SpriteIndexedAnimation.js';
 export class AdjustedSpriteIndexedAnimation extends SpriteIndexedAnimation {
 
 
-    dx: number;
+    dx: number= 0;
 
-    dy: number;
+    dy: number= 0;
 
     public constructor(sprite: Sprite, image: Image, basicColorArray: BasicColor[], dx: number, dy: number, animationBehavior: AnimationBehavior){
         super(sprite, image, basicColorArray, animationBehavior);
@@ -83,7 +83,7 @@ export class AdjustedSpriteIndexedAnimation extends SpriteIndexedAnimation {
     public paintFrame(graphics: Graphics, frame: number, x: number, y: number){
         this.setFrame(frame);
 
-        this.sprite.setPosition(x + this.dx, y + this.dy);
+        this.sprite.setPosition((x + this.dx | 0), (y + this.dy | 0));
 
         super.paint(graphics);
 
@@ -91,7 +91,7 @@ export class AdjustedSpriteIndexedAnimation extends SpriteIndexedAnimation {
 
 
     public paintXY(g: Graphics, x: number, y: number){
-        this.sprite.setPosition(x + this.dx, y + this.dy);
+        this.sprite.setPosition((x + this.dx | 0), (y + this.dy | 0));
 
         super.paint(g);
 

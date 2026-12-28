@@ -131,7 +131,7 @@ export class GroupLayerManagerListener extends LayerManagerEventListener {
 
 
         for (
-            let index: number = size - 1;index >= 0; index--) {
+            let index: number = size - 1 | 0;index >= 0; index--) {
             groupList= this.list.objectArray[index]! as unknown as BasicArrayList;
 
             groupList!.clear();
@@ -156,7 +156,7 @@ export class GroupLayerManagerListener extends LayerManagerEventListener {
 
     public getGroupSize(groupInterface: Group): number{
 
-        let id: number = globalThis.Math.trunc(groupInterface!.getGroupId());;
+        let id: number = groupInterface!.getGroupId()!;;
 
 
 
@@ -169,7 +169,7 @@ export class GroupLayerManagerListener extends LayerManagerEventListener {
 
     public getList(groupInterface: Group): BasicArrayList{
 
-        let id: number = globalThis.Math.trunc(groupInterface!.getGroupId());;
+        let id: number = groupInterface!.getGroupId()!;;
 
 
 
@@ -211,7 +211,7 @@ export class GroupLayerManagerListener extends LayerManagerEventListener {
 
     public areAllOtherGroupsEmpty(groupInterface: Group): boolean{
 
-        let id: number = globalThis.Math.trunc(groupInterface!.getGroupId());;
+        let id: number = groupInterface!.getGroupId()!;;
 
 
         let size: number = this.list.size()!;;
@@ -221,7 +221,7 @@ export class GroupLayerManagerListener extends LayerManagerEventListener {
 
 
         for (
-            let index: number = size - 1;index >= 0; index--) {
+            let index: number = size - 1 | 0;index >= 0; index--) {
 
             if(id != index) {
 
@@ -272,7 +272,7 @@ export class GroupLayerManagerListener extends LayerManagerEventListener {
 
 
         for (
-            let index: number = size - 1;index >= 0; index--) {
+            let index: number = size - 1 | 0;index >= 0; index--) {
             groupInterfaceArray= excludeGroupList!.objectArray[index]! as Group[];
 
 
@@ -286,7 +286,7 @@ export class GroupLayerManagerListener extends LayerManagerEventListener {
                 let index2: number = 0;index2 < size2; index2++) {
                 groupInterface= groupInterfaceArray[index2]!;
 
-                groupId= globalThis.Math.trunc(groupInterface!.getGroupId());
+                groupId= groupInterface!.getGroupId();
 
 
                 if(groupId == id) {
@@ -321,7 +321,7 @@ export class GroupLayerManagerListener extends LayerManagerEventListener {
 
 
         for (
-            let index: number = size - 1;index >= 0; index--) {
+            let index: number = size - 1 | 0;index >= 0; index--) {
 
             if(!this.isIdInList(index, excludeGroupList)) {
 
@@ -354,7 +354,7 @@ export class GroupLayerManagerListener extends LayerManagerEventListener {
 
     public init(total: number){
 
-        while(this.list.size() <= total + 1) {
+        while(this.list.size() <= (total + 1 | 0)) {
             this.list.add(new BasicArrayListD());
 
         }
@@ -392,7 +392,7 @@ export class GroupLayerManagerListener extends LayerManagerEventListener {
 
         for (
             let index: number = 0;index < size; index++) {
-            id= globalThis.Math.trunc(groupInterfaceArray[index]!.getGroupId());
+            id= groupInterfaceArray[index]!.getGroupId();
 
             groupList= this.list.objectArray[id]! as unknown as BasicArrayList;
 
@@ -445,7 +445,7 @@ export class GroupLayerManagerListener extends LayerManagerEventListener {
 
         for (
             let index: number = 0;index < size; index++) {
-            id= globalThis.Math.trunc(groupInterfaceArray[index]!.getGroupId());
+            id= groupInterfaceArray[index]!.getGroupId();
 
             groupList= this.list.objectArray[id]! as unknown as BasicArrayList;
 
@@ -477,7 +477,7 @@ export class GroupLayerManagerListener extends LayerManagerEventListener {
 
 
         for (
-            let index: number = size - 1;index >= 0; index--) {
+            let index: number = size - 1 | 0;index >= 0; index--) {
 
             let groupList: BasicArrayList = this.list.objectArray[index]! as unknown as BasicArrayList;;
 

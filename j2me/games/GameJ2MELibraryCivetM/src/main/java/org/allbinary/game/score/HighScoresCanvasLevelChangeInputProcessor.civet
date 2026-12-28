@@ -121,9 +121,15 @@ export class HighScoresCanvasLevelChangeInputProcessor extends HighScoresCanvasI
 
     }
 
-    //@Synchronized //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
 
     public update(){
+
+
+        //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
+        //synchronized(this.lockObject) 
+
+        //mutex.withLock
+
 
         let list: BasicArrayList = this.getGameKeyEventList()!;;
 
@@ -161,6 +167,8 @@ export class HighScoresCanvasLevelChangeInputProcessor extends HighScoresCanvasI
 
         list.clear();
 
+
+
     }
 
 
@@ -173,7 +181,7 @@ export class HighScoresCanvasLevelChangeInputProcessor extends HighScoresCanvasI
 
         let topScoresWidth: number = (graphics.getFont()!.stringWidth(this.INSTRUCTIONS)>>1);;
 
-        graphics.drawString(this.INSTRUCTIONS, (width>>1) - topScoresWidth, this.fontHeight * 2, this.anchor);
+        graphics.drawString(this.INSTRUCTIONS, ((width>>1) - topScoresWidth | 0), (this.fontHeight * 2 | 0), this.anchor);
 
     }
 

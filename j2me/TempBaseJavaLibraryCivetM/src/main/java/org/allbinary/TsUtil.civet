@@ -23,11 +23,6 @@ import { Object } from '../../java/lang/Object.js';
 
 import { InterruptedException } from '../../java/lang/InterruptedException.js';
 
-import { Float } from '../../java/lang/Float.js';
-
-//import { Double } from '../../java/lang/Double.js';
-const Double = (globalThis.java?.lang?.Double ?? class {}) as typeof globalThis.java.lang.Double;
-
 
 
 
@@ -46,6 +41,14 @@ const Double = (globalThis.java?.lang?.Double ?? class {}) as typeof globalThis.
 
 
 //Current folder imports from return types, extended types, and scope (deduplicated)
+
+function jr$b2d(a: any): number { (jr$bits as any).setBigInt64(0, jr$big(a)); return jr$bits.getFloat64(0); }
+function jr$b2f(a: number): number { jr$bits.setInt32(0, a); return jr$bits.getFloat32(0); }
+function jr$big(a: any): any { return (globalThis as any).BigInt(a); }
+const jr$bits = new DataView(new ArrayBuffer(8));
+function jr$hash(a: any): number { if (a === null || a === undefined) jr$null(); if (typeof a === 'string') { let h = 0; for (let i = 0; i < a.length; i++) h = globalThis.Math.imul(31, h) + a.charCodeAt(i) | 0; return h; }; return typeof a === 'number' ? a | 0 : typeof a === 'boolean' ? a ? 1231 : 1237 : typeof a.hashCode === 'function' ? a.hashCode() : -1; }
+function jr$null(): never { throw new TypeError('null'); }
+function jr$scmp(a: any, b: any): number { const size = globalThis.Math.min(a.length, b.length); for (let i = 0; i < size; i++) { const c = a.charCodeAt(i) - b.charCodeAt(i); if (c !== 0) return c; }; return a.length - b.length; }
 //TempBase
 export class TsUtil
     extends Object {
@@ -68,7 +71,7 @@ export class TsUtil
 
 
         //if statement needs to be on the same line and ternary does not work the same way.
-        return Double.longBitsToDouble(bits);;
+        return jr$b2d(bits);;
 
     }
 
@@ -78,7 +81,7 @@ export class TsUtil
 
 
         //if statement needs to be on the same line and ternary does not work the same way.
-        return Float.intBitsToFloat(bits);;
+        return jr$b2f(bits);;
 
     }
 
@@ -88,7 +91,7 @@ export class TsUtil
 
 
         //if statement needs to be on the same line and ternary does not work the same way.
-        return anyType!.hashCode();;
+        return jr$hash(anyType);
 
     }
 
@@ -99,7 +102,7 @@ export class TsUtil
 
         let anyType: any = any;;
 
-        anyType!.wait(timeoutMillis);
+        anyType!.wait(Number(timeoutMillis));
 
     }
 
@@ -109,7 +112,7 @@ export class TsUtil
 
 
         //if statement needs to be on the same line and ternary does not work the same way.
-        return a.compareTo(b);;
+        return jr$scmp(a, b);;
 
     }
 

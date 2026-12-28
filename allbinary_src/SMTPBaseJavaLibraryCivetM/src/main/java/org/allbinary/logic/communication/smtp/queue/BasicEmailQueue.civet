@@ -40,6 +40,9 @@ import { LogConfigTypeFactory } from '../../../../../../org/allbinary/logic/comm
 import { LogConfigTypes } from '../../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypes.js';
 //not GWT import const LogConfigTypes
 
+import { SynchObject } from '../../../../../../org/allbinary/thread/SynchObject.js';
+//not GWT import const SynchObject
+
 
 
 
@@ -64,12 +67,20 @@ import { EmailQueueInterface } from './EmailQueueInterface.js';
 export class BasicEmailQueue extends BasicQueue implements EmailQueueInterface {
 
 
+    static readonly CLASS_LOCK_OBJECT: SynchObject = new SynchObject();
+
     static readonly instance: BasicEmailQueue = new BasicEmailQueue();
 
     static basicEmailQueue: BasicEmailQueue;
-    //@Synchronized //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
 
     public static getInstance(): BasicEmailQueue{
+
+
+        //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
+        //synchronized(BasicEmailQueue.CLASS_LOCK_OBJECT) 
+
+        //mutex.withLock
+
 
         if(BasicEmailQueue.basicEmailQueue == 
             null
@@ -85,6 +96,8 @@ export class BasicEmailQueue extends BasicQueue implements EmailQueueInterface {
         //if statement needs to be on the same line and ternary does not work the same way.
         return BasicEmailQueue.basicEmailQueue;
 
+
+
     }
 
 
@@ -97,9 +110,15 @@ export class BasicEmailQueue extends BasicQueue implements EmailQueueInterface {
 
 
     //@Throws(Exception.constructor)
-    //@Synchronized //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
 
     public offer(emailInterface: any): boolean{
+
+
+        //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
+        //synchronized(this.lockObject) 
+
+        //mutex.withLock
+
         this.offer(emailInterface);
 
         this.post(emailInterface);
@@ -109,6 +128,8 @@ export class BasicEmailQueue extends BasicQueue implements EmailQueueInterface {
 
         //if statement needs to be on the same line and ternary does not work the same way.
         return true;
+
+
 
     }
 
@@ -120,29 +141,51 @@ export class BasicEmailQueue extends BasicQueue implements EmailQueueInterface {
         if (args.length === 0) return this.remove$overload2();
 
         throw new TypeError('No matching overload: remove'); }
-    //@Synchronized //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
 
     remove$overload1(emailInterface: any){
+
+
+        //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
+        //synchronized(this.lockObject) 
+
+        //mutex.withLock
+
         this.remove(emailInterface);
+
+
 
     }
 
-    //@Synchronized //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
 
     public remove$overload2(): EmailInterface{
+
+
+        //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
+        //synchronized(this.lockObject) 
+
+        //mutex.withLock
+
 
 
 
         //if statement needs to be on the same line and ternary does not work the same way.
         return null;
 
+
+
     }
 
 
     //@Throws(Exception.constructor)
-    //@Synchronized //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
 
     post(emailInterface: EmailInterface){
+
+
+        //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
+        //synchronized(this.lockObject) 
+
+        //mutex.withLock
+
 
         if(this.send(emailInterface)) {
             this.remove(emailInterface);
@@ -152,13 +195,21 @@ export class BasicEmailQueue extends BasicQueue implements EmailQueueInterface {
 
         }
 
+
+
     }
 
 
     //@Throws(Exception.constructor)
-    //@Synchronized //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
 
     processAllUnsent(){
+
+
+        //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
+        //synchronized(this.lockObject) 
+
+        //mutex.withLock
+
 
         let size: number = this.queueVector!.size()!;;
 
@@ -182,11 +233,19 @@ export class BasicEmailQueue extends BasicQueue implements EmailQueueInterface {
 
         }
 
+
+
     }
 
-    //@Synchronized //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
 
     send(emailInterface: EmailInterface): boolean{
+
+
+        //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
+        //synchronized(this.lockObject) 
+
+        //mutex.withLock
+
 
         try { 
             if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.EMAILLOGGING)) {
@@ -231,6 +290,8 @@ export class BasicEmailQueue extends BasicQueue implements EmailQueueInterface {
 
             }
         }
+
+
 
     }
 

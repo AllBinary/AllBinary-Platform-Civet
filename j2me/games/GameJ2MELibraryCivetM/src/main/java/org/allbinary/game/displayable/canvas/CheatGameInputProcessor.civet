@@ -96,9 +96,15 @@ export class CheatGameInputProcessor extends PlayerGameInput {
 
 
     readonly gameKeyFactory: GameKeyFactory = GameKeyFactory.getInstance()!;
-    //@Synchronized //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
 
     public update(){
+
+
+        //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
+        //synchronized(this.lockObject) 
+
+        //mutex.withLock
+
 
         try { 
             let gameLayerManager: AllBinaryGameLayerManager = this.gameCanvas!.getLayerManager()!;;
@@ -209,6 +215,8 @@ export class CheatGameInputProcessor extends PlayerGameInput {
 
             }
         }
+
+
 
     }
 

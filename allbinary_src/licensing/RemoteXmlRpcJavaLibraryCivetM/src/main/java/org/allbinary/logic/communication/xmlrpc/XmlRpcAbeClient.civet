@@ -102,13 +102,13 @@ export class XmlRpcAbeClient
 
     client: XmlRpcHandler = NullXmlRpcHandler.NULL_XML_RPC_HANDLER;
 
-    server: number;
+    server: number= 0;
 
     start: number= 0;
 
     maxServers: number= 0;
 
-    isDone: boolean;
+    isDone: boolean= false;
 
     readonly START_SERVER: string = "Start With Server #";
 
@@ -145,9 +145,9 @@ export class XmlRpcAbeClient
 
 
         if(clientInfo!.getNumberOfLicenseServers() > 1) {
-            this.maxServers= clientInfo!.getNumberOfLicenseServers() - 2;
+            this.maxServers= clientInfo!.getNumberOfLicenseServers() - 2 | 0;
 
-            this.start= this.myRandomFactory!.getAbsoluteNextInt(this.maxServers) + 1;
+            this.start= this.myRandomFactory!.getAbsoluteNextInt(this.maxServers) + 1 | 0;
 
 
         }
@@ -199,7 +199,7 @@ export class XmlRpcAbeClient
     tryAnother(anyType: any): any{
 
         if(this.getServer() < this.getMaxServers()) {
-            this.setServer(this.getServer() + 1);
+            this.setServer((this.getServer() + 1 | 0));
 
 
         }
@@ -211,7 +211,7 @@ export class XmlRpcAbeClient
         }
 
 
-        if(this.getServer() != this.getStart() && !this.isIsDone()) {
+        if(this.getServer() != this.getStart() &&  !this.isIsDone()) {
 
 
 

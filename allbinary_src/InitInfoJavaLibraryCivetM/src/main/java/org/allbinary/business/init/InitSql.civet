@@ -127,6 +127,8 @@ export class InitSql
     extends Object {
 
 
+    readonly lockObject: any = {};
+
     readonly stringUtil: StringUtil = StringUtil.getInstance()!;
 
     readonly commonSeps: CommonSeps = CommonSeps.getInstance()!;
@@ -239,7 +241,7 @@ export class InitSql
 
     public dropTable(): boolean{
 
-        let sqlStatement: string = this.sqlStrings!.DROP_TABLE + this.tableName;;
+        let sqlStatement: string = this.sqlStrings!.DROP_TABLE + (this.tableName ?? null);;
 
 
         try {
@@ -310,7 +312,7 @@ export class InitSql
                 let key: string = keyArray[i]! as string;;
 
 
-                let value: string = .toCharArray();;
+                let value: string = (keysAndValues!.get(key) as string);;
 
                 stringBuffer!.append(key);
 
@@ -321,7 +323,7 @@ export class InitSql
                 stringBuffer!.append(this.sqlStrings!.CLOSE_QUOTE);
 
 
-                if(i < size - 1) {
+                if(i < (size - 1 | 0)) {
                     stringBuffer!.append(this.sqlStrings!.AND);
 
 
@@ -357,7 +359,7 @@ export class InitSql
 
 
                 for (
-                    let index: number = 1;index <= columnCount; index++) {
+                    let index: number = 1;index <= columnCount; index= index + 1 | 0) {
 
                     let columnName: string = resultSetMetaData!.getColumnName(index)!;;
 
@@ -420,9 +422,15 @@ export class InitSql
 
     }
 
-    //@Synchronized //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
 
     public updateWhere(key: string, value: string, updatedKeyValuePairs: HashMap<any, any>){
+
+
+        //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
+        //synchronized(this.lockObject) 
+
+        //mutex.withLock
+
 
         let stringBuffer: StringMaker = new StringMaker();;
 
@@ -475,7 +483,7 @@ export class InitSql
                 stringBuffer!.append(this.sqlStrings!.CLOSE_QUOTE);
 
 
-                if(i < size - 1) {
+                if(i < (size - 1 | 0)) {
                     stringBuffer!.append(this.commonSeps!.COMMA);
 
 
@@ -521,6 +529,8 @@ export class InitSql
             }
         }
 
+
+
     }
 
 
@@ -543,7 +553,7 @@ export class InitSql
 
 
             for (
-                let i: number = 0;i < size - 1; i++) {
+                let i: number = 0;i < (size - 1 | 0); i++) {
 
                 let value: string = this.getValue(values.get(i) as string)!;;
 
@@ -554,7 +564,7 @@ export class InitSql
             }
 
 
-            let value: string = this.getValue(values.get(values.size() - 1) as string)!;;
+            let value: string = this.getValue(values.get((values.size() - 1 | 0)) as string)!;;
 
             stringBuffer!.append(value);
 
@@ -590,9 +600,15 @@ export class InitSql
 
     }
 
-    //@Synchronized //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
 
     getValue(value: string): string{
+
+
+        //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
+        //synchronized(this.lockObject) 
+
+        //mutex.withLock
+
 
         if(StringValidationUtil.getInstance()!.isEmpty(value)) {
 
@@ -613,6 +629,8 @@ export class InitSql
 
 
         }
+
+
 
     }
 

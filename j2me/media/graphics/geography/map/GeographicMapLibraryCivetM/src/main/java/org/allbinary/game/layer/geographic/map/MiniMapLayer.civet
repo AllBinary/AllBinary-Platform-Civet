@@ -91,6 +91,9 @@ import { GeographicMapCellPositionEventHandler } from '../../../../../../org/all
 import { GeographicMapCellPositionEventListenerInterface } from '../../../../../../org/allbinary/media/graphics/geography/map/event/GeographicMapCellPositionEventListenerInterface.js';
 //not GWT import const GeographicMapCellPositionEventListenerInterface
 
+import { SynchObject } from '../../../../../../org/allbinary/thread/SynchObject.js';
+//not GWT import const SynchObject
+
 import { ViewPositionBase } from '../../../../../../org/allbinary/view/ViewPositionBase.js';
 //not GWT import const ViewPositionBase
 
@@ -115,6 +118,8 @@ import { ViewPositionBase } from '../../../../../../org/allbinary/view/ViewPosit
 
 export class MiniMapLayer extends AllBinaryLayer implements GeographicMapCellPositionEventListenerInterface {
 
+
+    readonly lockObject: SynchObject = new SynchObject();
 
     readonly allBinaryTiledLayer: AllBinaryTiledLayer;
 
@@ -168,9 +173,15 @@ export class MiniMapLayer extends AllBinaryLayer implements GeographicMapCellPos
 
 
     //@Throws(Exception.constructor)
-    //@Synchronized //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
 
     public onRemoveGeographicMapCellPositionEvent(geographicMapCellPositionEvent: GeographicMapCellPositionEvent){
+
+
+        //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
+        //synchronized(this.lockObject) 
+
+        //mutex.withLock
+
 
         let colorCompositeInterface: ColorCompositeInterface = geographicMapCellPositionEvent!.getSource() as unknown as ColorCompositeInterface;;
 
@@ -188,13 +199,21 @@ export class MiniMapLayer extends AllBinaryLayer implements GeographicMapCellPos
 
         }
 
+
+
     }
 
 
     //@Throws(Exception.constructor)
-    //@Synchronized //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
 
     public onGeographicMapCellPositionEvent(geographicMapCellPositionEvent: GeographicMapCellPositionEvent){
+
+
+        //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
+        //synchronized(this.lockObject) 
+
+        //mutex.withLock
+
 
         let colorCompositeInterface: ColorCompositeInterface = geographicMapCellPositionEvent!.getSource() as unknown as ColorCompositeInterface;;
 
@@ -234,7 +253,7 @@ export class MiniMapLayer extends AllBinaryLayer implements GeographicMapCellPos
         let point: GPoint = geographicMapCellPosition!.getPoint()!;;
 
 
-        if(layerIndex ==  -1) {
+        if(layerIndex ==   -1) {
             this.list.add(colorCompositeInterface);
 
 
@@ -244,7 +263,7 @@ export class MiniMapLayer extends AllBinaryLayer implements GeographicMapCellPos
 
             this.positionList!.add(point);
 
-            layerIndex= this.basicColorList!.size() - 1;
+            layerIndex= this.basicColorList!.size() - 1 | 0;
 
 
         }
@@ -254,6 +273,8 @@ export class MiniMapLayer extends AllBinaryLayer implements GeographicMapCellPos
 
 
         }
+
+
 
     }
 
@@ -288,7 +309,7 @@ export class MiniMapLayer extends AllBinaryLayer implements GeographicMapCellPos
 
             this.animationInterface!.setBasicColorP(basicColor);
 
-            this.animationInterface!.paintXY(graphics, point.getX() + this.x, point.getY() + this.y);
+            this.animationInterface!.paintXY(graphics, (point.getX() + this.x | 0), (point.getY() + this.y | 0));
 
         }
 

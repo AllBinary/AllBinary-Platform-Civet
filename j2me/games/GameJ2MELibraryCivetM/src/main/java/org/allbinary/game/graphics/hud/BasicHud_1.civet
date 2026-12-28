@@ -140,7 +140,7 @@ export class BasicHud_1
 
     basicColor: BasicColor = BasicColorFactory.getInstance()!.BLACK;
 
-    color: number;
+    color: number= 0;
 
     updateMaxWidth: number= 0;
 
@@ -229,9 +229,9 @@ export class BasicHud_1
 
 
         if(basicHudFactory!.BOTTOMLEFT == this.getLocation()) {
-            x= this.bufferZone + 2;
+            x= this.bufferZone + 2 | 0;
 
-            y= height - maxHeight - this.bufferZone;
+            y= height - maxHeight - this.bufferZone | 0;
 
             anchor= Graphics.BOTTOM&Graphics.LEFT;
 
@@ -239,9 +239,9 @@ export class BasicHud_1
         }
 
         else  if(basicHudFactory!.BOTTOMRIGHT == this.getLocation()) {
-            x= width - maxWidth;
+            x= width - maxWidth | 0;
 
-            y= height - maxHeight - this.bufferZone;
+            y= height - maxHeight - this.bufferZone | 0;
 
             anchor= Graphics.BOTTOM&Graphics.RIGHT;
 
@@ -249,9 +249,9 @@ export class BasicHud_1
         }
 
         else  if(basicHudFactory!.TOPLEFT == this.getLocation()) {
-            x= this.bufferZone + 2;
+            x= this.bufferZone + 2 | 0;
 
-            y= this.bufferZone + 5;
+            y= this.bufferZone + 5 | 0;
 
             anchor= Anchor.TOP_LEFT;
 
@@ -259,9 +259,9 @@ export class BasicHud_1
         }
 
         else  if(basicHudFactory!.TOPRIGHT == this.getLocation()) {
-            x= width - maxWidth;
+            x= width - maxWidth | 0;
 
-            y= this.bufferZone + 5;
+            y= this.bufferZone + 5 | 0;
 
             anchor= Graphics.TOP&Graphics.RIGHT;
 
@@ -269,9 +269,9 @@ export class BasicHud_1
         }
 
         else  if(basicHudFactory!.TOPCENTER == this.getLocation()) {
-            x= (globalThis.Math.trunc((width - maxWidth) / 2));
+            x= (((width - maxWidth | 0) / 2 | 0));
 
-            y= this.bufferZone + 5;
+            y= this.bufferZone + 5 | 0;
 
             anchor= Graphics.TOP&Graphics.HCENTER;
 
@@ -279,9 +279,9 @@ export class BasicHud_1
         }
 
         else  if(basicHudFactory!.BOTTOMCENTER == this.getLocation()) {
-            x= (globalThis.Math.trunc((width - maxWidth) / 2));
+            x= (((width - maxWidth | 0) / 2 | 0));
 
-            y= height - maxHeight - this.bufferZone;
+            y= height - maxHeight - this.bufferZone | 0;
 
             anchor= Graphics.BOTTOM&Graphics.HCENTER;
 
@@ -432,7 +432,7 @@ export class BasicHud_1
 
         graphics.drawString(string, this.x, this.getY(), this.hudGraphicsPosition!.getAnchor());
 
-        graphics.drawString(string2, this.x + offset, this.getY(), this.hudGraphicsPosition!.getAnchor());
+        graphics.drawString(string2, (this.x + offset | 0), this.getY(), this.hudGraphicsPosition!.getAnchor());
 
     }
 
@@ -442,9 +442,9 @@ export class BasicHud_1
 
         graphics.setColor(this.getColor());
 
-        graphics.drawString(string, this.x + offset, this.getY(), this.hudGraphicsPosition!.getAnchor());
+        graphics.drawString(string, (this.x + offset | 0), this.getY(), this.hudGraphicsPosition!.getAnchor());
 
-        graphics.drawString(string2, this.x + offset2, this.getY(), this.hudGraphicsPosition!.getAnchor());
+        graphics.drawString(string2, (this.x + offset2 | 0), this.getY(), this.hudGraphicsPosition!.getAnchor());
 
     }
 
@@ -457,9 +457,9 @@ export class BasicHud_1
 
         let y: number = this.getY()!;;
 
-        graphics.drawChars(charArray, offset, len, this.x + xOffset, y, this.hudGraphicsPosition!.getAnchor());
+        graphics.drawChars(charArray, offset, len, (this.x + xOffset | 0), y, this.hudGraphicsPosition!.getAnchor());
 
-        graphics.drawChars(charArray2, offset2, len2, this.x + xOffset2, y, this.hudGraphicsPosition!.getAnchor());
+        graphics.drawChars(charArray2, offset2, len2, (this.x + xOffset2 | 0), y, this.hudGraphicsPosition!.getAnchor());
 
     }
 
@@ -474,7 +474,7 @@ export class BasicHud_1
 
         graphics.drawChars(charArray, offset, len, this.x, y, this.hudGraphicsPosition!.getAnchor());
 
-        graphics.drawChars(charArray2, offset2, len2, this.x + xOffset, y, this.hudGraphicsPosition!.getAnchor());
+        graphics.drawChars(charArray2, offset2, len2, (this.x + xOffset | 0), y, this.hudGraphicsPosition!.getAnchor());
 
     }
 
@@ -500,7 +500,7 @@ export class BasicHud_1
         this.basicSetColorUtil!.setBasicColorP(graphics, this.getBasicColorP());
 
 
-        let y: number = this.getY() + this.offsetY;;
+        let y: number = this.getY() + this.offsetY | 0;;
 
         graphics.drawString(string, this.x, y, this.hudGraphicsPosition!.getAnchor());
 

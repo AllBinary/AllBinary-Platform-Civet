@@ -275,7 +275,7 @@ export class RTSLayer extends MultiPlayerGameLayer implements TickableInterface,
 
     public readonly showMoreCaptionStates: boolean = this.debug;
 
-    readonly inputProcessorArray: GameInputProcessor[] = new Array(InputFactory.getInstance()!.MAX);
+    readonly inputProcessorArray: GameInputProcessor[] = new Array(InputFactory.getInstance()!.MAX).fill(null);
 
     public rtsLayer2LogHelper: RTSLayer2LogHelper = RTSLayer2LogHelper.getInstance()!;
 
@@ -634,12 +634,12 @@ export class RTSLayer extends MultiPlayerGameLayer implements TickableInterface,
 
             this.verticleBuildAnimationInterface!.nextFrame();
 
-            this.hackVerticleBuild++;
+            this.hackVerticleBuild= this.hackVerticleBuild + 1 | 0;
 
 
         }
 
-        this.percentCompleteP= globalThis.Math.trunc(100 * this.hackVerticleBuild / this.BUILD_VALUE);
+        this.percentCompleteP= ((100 * this.hackVerticleBuild | 0) / this.BUILD_VALUE | 0);
 
         this.getHudPaintable()!.updateInfo();
 

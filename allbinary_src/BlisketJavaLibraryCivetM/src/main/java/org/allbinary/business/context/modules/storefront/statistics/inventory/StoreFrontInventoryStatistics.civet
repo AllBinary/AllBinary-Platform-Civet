@@ -80,6 +80,15 @@ import { StoreFrontInventoryStatisticsInterface } from './StoreFrontInventorySta
 import { StoreFrontInventoryStatisticsData } from './StoreFrontInventoryStatisticsData.js';
 //sameFolderImports - not GWT import - same folder const StoreFrontInventoryStatisticsData
 
+function jr$big(a: any): any { return (globalThis as any).BigInt(a); }
+function jr$btext(a: any, unbox: any, text: any): string { return a == null ? 'null' : text ? text(unbox(a)) : String(unbox(a)); }
+function jr$int(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.intValue(); }
+function jr$ladd(a: any, b: any): any { if (typeof a === 'number' && typeof b === 'number') { const c = a + b; if (jr$safe(c)) return c; }; return jr$long(jr$big(a) + jr$big(b)); }
+function jr$long(a: any): any { const b = (globalThis as any).BigInt.asIntN(64, a); return b >= -9007199254740991 && b <= 9007199254740991 ? Number(b) : b; }
+function jr$null(): never { throw new TypeError('null'); }
+function jr$num(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.doubleValue ? a.doubleValue() : a.longValue ? a.longValue() : a.valueOf(); }
+function jr$safe(a: number): boolean { return a >= -9007199254740991 && a <= 9007199254740991; }
+
 export class StoreFrontInventoryStatistics
     extends Object
     implements StoreFrontInventoryStatisticsInterface {
@@ -113,9 +122,9 @@ export class StoreFrontInventoryStatistics
             let itemInterface: ItemInterface = itemVector!.get(index) as unknown as ItemInterface;;
 
 
-            let numberInStock: number = Integer.valueOf(itemInterface!.getNumber())!.intValue()!;;
+            let numberInStock: number = jr$int(new Integer(itemInterface!.getNumber()));;
 
-            this.totalNumberOfItems= this.totalNumberOfItems + numberInStock;
+            this.totalNumberOfItems= jr$ladd(this.totalNumberOfItems, numberInStock);
 
 
             let itemPriceMoney: Money = itemInterface!.getPrice()!;;
@@ -134,7 +143,7 @@ export class StoreFrontInventoryStatistics
 
 
         //if statement needs to be on the same line and ternary does not work the same way.
-        return new Long(this.totalNumberOfItems);
+        return (this.totalNumberOfItems);
 
     }
 
@@ -153,7 +162,7 @@ export class StoreFrontInventoryStatistics
 
         let hashMap: HashMap<any, any> = StdUtil.getInstance()!.createHashMap()!;;
 
-        hashMap!.put(StoreFrontInventoryStatisticsData.getInstance()!.NUMBEROFITEMS, this.getNumber()!.toString());
+        hashMap!.put(StoreFrontInventoryStatisticsData.getInstance()!.NUMBEROFITEMS, jr$btext(jr$num(this.getNumber()), jr$num, null));
 
         hashMap!.put(StoreFrontInventoryStatisticsData.getInstance()!.TOTALVALUE, this.getTotal()!.toString());
 

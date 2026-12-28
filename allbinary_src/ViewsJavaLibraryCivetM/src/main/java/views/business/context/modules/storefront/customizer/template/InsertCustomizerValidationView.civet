@@ -158,7 +158,7 @@ export class InsertCustomizerValidationView extends HttpStoreComponentView imple
             }
 
 
-            let isValid: Boolean = Boolean.TRUE;;
+            let isValid: Boolean = true;;
 
 
             if(StringValidationUtil.getInstance()!.isEmpty(this.viewName)) {
@@ -222,7 +222,7 @@ export class InsertCustomizerValidationView extends HttpStoreComponentView imple
                     let storeName: string = this.getTransformInfoInterface()!.getStoreName()!;;
 
 
-                    let endIndex: number = this.viewName!.indexOf(storeName) + storeName!.length;;
+                    let endIndex: number = this.viewName!.indexOf(storeName) + storeName!.length | 0;;
 
 
                     let storePrepend: string = this.viewName!.substring(0, endIndex)!;;

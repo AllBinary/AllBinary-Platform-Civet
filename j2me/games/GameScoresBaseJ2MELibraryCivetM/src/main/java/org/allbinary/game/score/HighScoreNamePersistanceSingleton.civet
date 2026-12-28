@@ -121,6 +121,9 @@ type BasicArrayListD<T = any, U = any> = import('../../util/BasicArrayListD.js')
 
 //Current folder imports from return types, extended types, and scope (deduplicated)
 
+function jr$int(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.intValue(); }
+function jr$null(): never { throw new TypeError('null'); }
+
 export class HighScoreNamePersistanceSingleton
     extends Object {
 
@@ -172,7 +175,7 @@ export class HighScoreNamePersistanceSingleton
 
             let integer: Integer = this.nameBasicArrayList!.objectArray[index]! as unknown as Integer;;
 
-            this.delete(abeClientInformation, gameInfo, integer.intValue());
+            this.delete(abeClientInformation, gameInfo, jr$int(integer));
 
         }
 

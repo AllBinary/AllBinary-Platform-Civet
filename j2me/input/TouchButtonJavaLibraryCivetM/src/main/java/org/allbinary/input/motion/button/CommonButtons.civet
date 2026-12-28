@@ -49,6 +49,9 @@ import { DisplayInfoSingleton } from '../../../../../org/allbinary/graphics/disp
 
 //Current folder imports from return types, extended types, and scope (deduplicated)
 
+function jr$div(a: number, b: number): number { if (b === 0) jr$zero(); return a / b | 0; }
+function jr$zero(): never { const type: any = (globalThis as any).java?.lang?.ArithmeticException; if (type) throw new type("/ by zero"); const e: any = new Error("/ by zero"); e.name = "java.lang.ArithmeticException"; throw e; }
+
 export class CommonButtons
     extends Object {
 
@@ -83,10 +86,10 @@ export class CommonButtons
 
         while(commonButtonSize > 64) {
 
-            let totalColumns: number = displayInfo!.getLastWidth() / commonButtonSize;;
+            let totalColumns: number = jr$div(displayInfo!.getLastWidth(), commonButtonSize);;
 
 
-            let totalRows: number = displayInfo!.getLastHeight() / commonButtonSize;;
+            let totalRows: number = jr$div(displayInfo!.getLastHeight(), commonButtonSize);;
 
 
             let max: number = totalColumns;;

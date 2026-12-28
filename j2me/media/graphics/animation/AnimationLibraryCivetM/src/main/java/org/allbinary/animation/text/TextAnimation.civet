@@ -85,7 +85,28 @@ type BasicArrayListD<T = any, U = any> = import('../../util/BasicArrayListD.js')
 import { TextChangeListener } from './TextChangeListener.js';
 //sameFolderImports - not GWT import - same folder const TextChangeListener
 
+function jr$d2i(a: number): number { return a > -2147483649 && a < 2147483648 ? a | 0 : a !== a ? 0 : a > 0 ? 2147483647 : -2147483648; }
+const jr$imul = globalThis.Math.imul;
+
 export class TextAnimation extends IndexedAnimation implements UpdateMyFontInterface {
+
+
+    static fontTextureOffset: boolean = true;
+
+    public static isFontTextureOffset(): boolean{
+
+
+
+        //if statement needs to be on the same line and ternary does not work the same way.
+        return TextAnimation.fontTextureOffset;
+
+    }
+
+
+    public static setFontTextureOffset(fontTextureOffset: boolean){
+        TextAnimation.fontTextureOffset= fontTextureOffset;
+
+    }
 
 
     readonly updateMyFontProcessor: MyFontProcessor = new UpdateMyFontProcessor(this);
@@ -120,9 +141,9 @@ export class TextAnimation extends IndexedAnimation implements UpdateMyFontInter
         this.fontHeight= font.getHeight();
 
 
-        let adjustedFontHeight: number = globalThis.Math.trunc( -(this.fontHeight * 2.00));;
+        let adjustedFontHeight: number = jr$d2i( -(this.fontHeight * 2.00));;
 
-        this.offsetY= (SWTJOGLProcessor.getInstance()!.isJOGL() ? adjustedFontHeight : 0);
+        this.offsetY= (TextAnimation.fontTextureOffset && SWTJOGLProcessor.getInstance()!.isJOGL() ? adjustedFontHeight : 0);
 
         this.textChangeListener!.onMeasure();
 
@@ -147,9 +168,50 @@ export class TextAnimation extends IndexedAnimation implements UpdateMyFontInter
     }
 
 
-    public paintXYNoUpdate(graphics: Graphics, x: number, y: number){
-        this.basicSetColorUtil!.setBasicColorP3(graphics, this.getBasicColorP(), this.getColor());
+    hasTextAlpha: boolean= false;
 
+    public setAlpha(alpha: number){
+        super.setAlpha(alpha);
+
+        this.hasTextAlpha= true;
+
+    }
+
+
+    public paintXYNoUpdate(graphics: Graphics, x: number, y: number){
+
+        if(!this.hasTextAlpha || this.alphaP >= 255) {
+            this.basicSetColorUtil!.setBasicColorP3(graphics, this.getBasicColorP(), this.getColor());
+
+            this.drawLines(graphics, x, y);
+
+
+        }
+
+        else  if(this.alphaP > 0) {
+
+            let previousColor: number = graphics.getColor()!;;
+
+
+            try { 
+                let color: number = (this.alphaP<<24) | (this.getColor()&0x00ffffff);;
+
+                this.basicSetColorUtil!.setBasicColorP3(graphics, this.getBasicColorP(), color);
+
+                this.drawLines(graphics, x, y);
+
+            }
+            finally {
+                graphics.setColor(previousColor);
+
+            }
+
+        }
+
+    }
+
+
+    drawLines(graphics: Graphics, x: number, y: number){
 
         let size: number = this.textArrayP!.length;;
 
@@ -159,7 +221,7 @@ export class TextAnimation extends IndexedAnimation implements UpdateMyFontInter
 
         for (
             let index: number = 0;index < size; index++) {
-            graphics.drawString(this.textArrayP[index]!, x, y + this.offsetY + (index * this.fontHeight), this.anchor);
+            graphics.drawString(this.textArrayP[index]!, x, (y + this.offsetY + (jr$imul(index, this.fontHeight)) | 0), this.anchor);
 
         }
 
@@ -214,7 +276,7 @@ export class TextAnimation extends IndexedAnimation implements UpdateMyFontInter
 
                 }
 
-                index++;
+                index= index + 1 | 0;
 
             }
 
@@ -224,7 +286,7 @@ export class TextAnimation extends IndexedAnimation implements UpdateMyFontInter
 
         if(list.size() > 0) {
 
-            let textArray: string[] = new Array(list.size());;
+            let textArray: string[] = new Array(list.size()).fill(null);;
 
 
             let size: number = list.size()!;;

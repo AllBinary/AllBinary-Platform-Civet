@@ -120,7 +120,7 @@ export class InputToGameKeyMapping extends InputMapping {
         this.gameKeyFactory!.UP,this.gameKeyFactory!.DOWN,this.gameKeyFactory!.LEFT,this.gameKeyFactory!.RIGHT
     ];
 
-    readonly platformToGameKeyMapping: GameKey[] = new Array(InputFactory.getInstance()!.MAX);
+    readonly platformToGameKeyMapping: GameKey[] = new Array(InputFactory.getInstance()!.MAX).fill(null);
 
     negativePlatformToGameKeyMapping: GameKey[] = [];
 
@@ -162,7 +162,7 @@ export class InputToGameKeyMapping extends InputMapping {
 
 
         for (
-            let index: number = inputToGameKeyMapping!.getMaxMappable() - 1;index >= 0; index--) {
+            let index: number = inputToGameKeyMapping!.getMaxMappable() - 1 | 0;index >= 0; index--) {
 
             let input: Input = inputToGameKeyMapping!.getInstance(index)!;;
 
@@ -184,7 +184,7 @@ export class InputToGameKeyMapping extends InputMapping {
 
 
         for (
-            let index: number = list.size() - 1;index >= 0; index--) {
+            let index: number = list.size() - 1 | 0;index >= 0; index--) {
 
             let mappedToInput: Input = list.objectArray[index]! as unknown as Input;;
 
@@ -285,7 +285,7 @@ export class InputToGameKeyMapping extends InputMapping {
         let key: number = canvas.getKeyCode(gameKey!.getId())!;;
 
 
-        if(key < 0 &&  -key < this.negativePlatformToGameKeyMapping!.length) {
+        if(key < 0 && ( -key | 0) < this.negativePlatformToGameKeyMapping!.length) {
             this.negativePlatformToGameKeyMapping[ -key]= gameKey;
 
 
@@ -357,16 +357,16 @@ export class InputToGameKeyMapping extends InputMapping {
 
 
             if(smallestKey < 0) {
-                smallestKey--;
+                smallestKey= smallestKey - 1 | 0;
 
 
-                if(smallestKey <  -256) {
+                if(smallestKey <   -256) {
                     smallestKey=  -256;
 
 
                 }
 
-                negativePlatformToGameKeyMapping= new Array( -smallestKey);
+                negativePlatformToGameKeyMapping= new Array(( -smallestKey | 0)).fill(null);
 
 
 
@@ -421,7 +421,7 @@ export class InputToGameKeyMapping extends InputMapping {
 
         }
 
-        else  if(id < 0 &&  -id < this.negativePlatformToGameKeyMapping!.length) {
+        else  if(id < 0 && ( -id | 0) < this.negativePlatformToGameKeyMapping!.length) {
 
 
 
@@ -456,7 +456,7 @@ export class InputToGameKeyMapping extends InputMapping {
 
         }
 
-        else  if(id < 0 &&  -id < this.negativePlatformToGameKeyMapping!.length) {
+        else  if(id < 0 && ( -id | 0) < this.negativePlatformToGameKeyMapping!.length) {
 
 
 

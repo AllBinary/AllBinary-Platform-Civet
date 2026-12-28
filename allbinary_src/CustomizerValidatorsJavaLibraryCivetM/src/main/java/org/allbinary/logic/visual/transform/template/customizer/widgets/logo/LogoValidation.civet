@@ -102,6 +102,10 @@ import { LogoData } from './LogoData.js';
 import { LogoImageFileUtil } from './LogoImageFileUtil.js';
 //sameFolderImports - not GWT import - same folder const LogoImageFileUtil
 
+function jr$bool(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.booleanValue ? a.booleanValue() : a.valueOf(); }
+function jr$btext(a: any, unbox: any, text: any): string { return a == null ? 'null' : text ? text(unbox(a)) : String(unbox(a)); }
+function jr$null(): never { throw new TypeError('null'); }
+
 export class LogoValidation extends Validation implements DomNodeInterface {
 
 
@@ -113,7 +117,7 @@ export class LogoValidation extends Validation implements DomNodeInterface {
 
     logoFile: string;
 
-    isFile: boolean;
+    isFile: boolean= false;
 
     public constructor(...args: any[]) {
         super();if(args.length === 0) {
@@ -204,7 +208,7 @@ export class LogoValidation extends Validation implements DomNodeInterface {
     public isValid(): Boolean{
 
         try { 
-            let valid: Boolean = Boolean.TRUE;;
+            let valid: Boolean = true;;
 
 
             let fileData: FileData = FileData.getInstance()!;;
@@ -238,7 +242,7 @@ export class LogoValidation extends Validation implements DomNodeInterface {
             if(!StringValidationUtil.getInstance()!.isValidRequired(this.logoFile, fileData!.MINLEN, fileData!.MAXLEN)) {
 
                 if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.VIEW)) {
-                    this.logUtil!.putF("logoFile is invalid: " + this.logoFile, this, this.commonStrings!.IS_VALID);
+                    this.logUtil!.putF("logoFile is invalid: " + (this.logoFile ?? null), this, this.commonStrings!.IS_VALID);
 
 
                 }
@@ -290,7 +294,7 @@ export class LogoValidation extends Validation implements DomNodeInterface {
 
 
             if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.VIEW)) {
-                this.logUtil!.putF("Logo Validation: " + valid, this, this.commonStrings!.IS_VALID);
+                this.logUtil!.putF("Logo Validation: " + jr$btext(valid, jr$bool, null), this, this.commonStrings!.IS_VALID);
 
 
             }

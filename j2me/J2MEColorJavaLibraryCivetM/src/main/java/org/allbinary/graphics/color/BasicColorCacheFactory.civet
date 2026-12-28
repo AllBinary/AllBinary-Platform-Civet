@@ -54,6 +54,9 @@ import { BasicColor } from './BasicColor.js';
 import { BasicColorFactory } from './BasicColorFactory.js';
 //sameFolderImports - not GWT import - same folder const BasicColorFactory
 
+function jr$int(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.intValue(); }
+function jr$null(): never { throw new TypeError('null'); }
+
 export class BasicColorCacheFactory
     extends Object {
 
@@ -70,6 +73,8 @@ export class BasicColorCacheFactory
     }
 
 
+    readonly lockObject: any = {};
+
     readonly hashtable: ABHashtable<any, any> = StdUtil.getInstance()!.createHashtable()!;
 
     private constructor(){
@@ -83,9 +88,15 @@ export class BasicColorCacheFactory
 
     }
 
-    //@Synchronized //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
 
     public getAndOrCreate(integer: Integer): BasicColor{
+
+
+        //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
+        //synchronized(this.lockObject) 
+
+        //mutex.withLock
+
 
         let basicColor: BasicColor = this.hashtable.get(integer) as unknown as BasicColor;;
 
@@ -93,7 +104,7 @@ export class BasicColorCacheFactory
         if(basicColor == 
             null
         ) {
-            basicColor= BasicColorFactory.getInstance()!.createInstance(integer.intValue());
+            basicColor= BasicColorFactory.getInstance()!.createInstance(jr$int(integer));
 
             this.hashtable.put(integer, basicColor);
 
@@ -105,6 +116,8 @@ export class BasicColorCacheFactory
 
         //if statement needs to be on the same line and ternary does not work the same way.
         return basicColor;
+
+
 
     }
 

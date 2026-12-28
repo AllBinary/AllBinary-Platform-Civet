@@ -85,6 +85,8 @@ type CommonStrings<T = any, U = any> = import('../../../string/CommonStrings.js'
 import { TouchButtonInput } from './TouchButtonInput.js';
 //sameFolderImports - not GWT import - same folder const TouchButtonInput
 
+const jr$imul = globalThis.Math.imul;
+
 export class TouchButton extends Paintable {
 
 
@@ -141,15 +143,15 @@ export class TouchButton extends Paintable {
     updateRectangle(){
 
         try { 
-            let x: number = this.rawRectangle!.getWidth() * this.cellPosition!.getColumn();;
+            let x: number = jr$imul(this.rawRectangle!.getWidth(), this.cellPosition!.getColumn());;
 
 
-            let y: number = this.rawRectangle!.getHeight() * this.cellPosition!.getRow();;
+            let y: number = jr$imul(this.rawRectangle!.getHeight(), this.cellPosition!.getRow());;
 
 
             let pointFactory: PointFactory = PointFactory.getInstance()!;;
 
-            this.rectangle= new Rectangle(pointFactory!.createXY(x + this.xBorder, y + this.yBorder), this.rawRectangle!.getWidth(), this.rawRectangle!.getHeight());
+            this.rectangle= new Rectangle(pointFactory!.createXY((x + this.xBorder | 0), (y + this.yBorder | 0)), this.rawRectangle!.getWidth(), this.rawRectangle!.getHeight());
 
 
             let point: GPoint = this.rectangle.getPoint()!;;

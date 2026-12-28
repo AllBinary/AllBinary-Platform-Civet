@@ -191,9 +191,9 @@ export class AllBinarySpriteRotationAnimationFactory extends BaseImageAnimationF
     initWH(dx: number, dy: number){
         this.init(dx, dy);
 
-        this.animationFactoryInitializationVisitor!.dx +=  -this.animationFactoryInitializationVisitor!.width / 5;
+        this.animationFactoryInitializationVisitor!.dx= this.animationFactoryInitializationVisitor!.dx + (( -this.animationFactoryInitializationVisitor!.width | 0) / 5 | 0) | 0;
 
-        this.animationFactoryInitializationVisitor!.dy +=  -this.animationFactoryInitializationVisitor!.height / 5;
+        this.animationFactoryInitializationVisitor!.dy= this.animationFactoryInitializationVisitor!.dy + (( -this.animationFactoryInitializationVisitor!.height | 0) / 5 | 0) | 0;
 
     }
 

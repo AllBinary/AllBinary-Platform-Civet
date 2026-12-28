@@ -116,7 +116,7 @@ export class AngleFactory
 
     public readonly QUARTER_TOTAL_ANGLE: number = 90;
 
-    readonly angleArray: Angle[] = new Array(globalThis.Math.trunc(this.TOTAL_ANGLE));
+    readonly angleArray: Angle[] = new Array(this.TOTAL_ANGLE).fill(null);
 
     readonly NEGATIVE_ONE: number =  -1;
 
@@ -137,7 +137,7 @@ export class AngleFactory
         let commonPhoneStrings: CommonPhoneStrings = CommonPhoneStrings.getInstance()!;;
 
 
-        let total: number = this.angleArray!.length;;
+        let total: number = (this.angleArray!.length << 16 >> 16);;
 
         this.UP= new NamedAngle(0, commonPhoneStrings!.UP);
 
@@ -149,7 +149,7 @@ export class AngleFactory
 
         for (
             let index: number = 1;index < 90; index++) {
-            this.angleArray[index]= new Angle(index);
+            this.angleArray[index]= new Angle((index << 16 >> 16));
 
         }
 
@@ -163,7 +163,7 @@ export class AngleFactory
 
         for (
             let index: number = 91;index < 180; index++) {
-            this.angleArray[index]= new Angle(index);
+            this.angleArray[index]= new Angle((index << 16 >> 16));
 
         }
 
@@ -177,7 +177,7 @@ export class AngleFactory
 
         for (
             let index: number = 181;index < 270; index++) {
-            this.angleArray[index]= new Angle(index);
+            this.angleArray[index]= new Angle((index << 16 >> 16));
 
         }
 
@@ -191,7 +191,7 @@ export class AngleFactory
 
         for (
             let index: number = 271;index < total; index++) {
-            this.angleArray[index]= new Angle(index);
+            this.angleArray[index]= new Angle((index << 16 >> 16));
 
         }
 
@@ -202,7 +202,7 @@ export class AngleFactory
 
     public getAt(index: number): Angle{
 
-        let adjustedIndex: number = globalThis.Math.trunc(this.frameUtil!.adjustAngleToFrameAngle(index));;
+        let adjustedIndex: number = this.frameUtil!.adjustAngleToFrameAngle(index)!;;
 
 
 

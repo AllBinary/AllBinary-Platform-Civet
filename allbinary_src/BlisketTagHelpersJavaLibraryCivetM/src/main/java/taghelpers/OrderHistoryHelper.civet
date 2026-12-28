@@ -98,6 +98,8 @@ import { LogConfigTypes } from '../org/allbinary/logic/communication/log/config/
 
 //Current folder imports from return types, extended types, and scope (deduplicated)
 
+function jr$scmp(a: any, b: any): number { const size = globalThis.Math.min(a.length, b.length); for (let i = 0; i < size; i++) { const c = a.charCodeAt(i) - b.charCodeAt(i); if (c !== 0) return c; }; return a.length - b.length; }
+
 export class OrderHistoryHelper extends TagHelper {
 
 
@@ -171,7 +173,7 @@ export class OrderHistoryHelper extends TagHelper {
     public setOrderStatus(): string{
 
         try { 
-            let success: string = "Status successfully set to: " + this.status;;
+            let success: string = "Status successfully set to: " + (this.status ?? null);;
 
 
             let orderReviewInterface: OrderHistoryInterface = OrderHistoryFactory.getInstance(this.id)!;;
@@ -180,47 +182,47 @@ export class OrderHistoryHelper extends TagHelper {
             let status: string = orderReviewInterface!.getStatus()!;;
 
 
-            if(status.compareTo(OrderHistoryData.CANCELLED) == 0) {
+            if(jr$scmp(status, OrderHistoryData.CANCELLED) == 0) {
 
 
 
                 //if statement needs to be on the same line and ternary does not work the same way.
-                return "Order " + this.id + " Already Cancelled<br/>";
+                return "Order " + (this.id ?? null) + " Already Cancelled<br/>";
 
 
             }
 
-            else  if(status.compareTo(OrderHistoryData.SHIPPED) == 0) {
+            else  if(jr$scmp(status, OrderHistoryData.SHIPPED) == 0) {
 
 
 
                 //if statement needs to be on the same line and ternary does not work the same way.
-                return "Order " + this.id + " Already Shipped. You can't cancel a shipped order.<br/>";
+                return "Order " + (this.id ?? null) + " Already Shipped. You can't cancel a shipped order.<br/>";
 
 
             }
 
-            else  if(status.compareTo(OrderHistoryData.PREPROCESSING) == 0) {
+            else  if(jr$scmp(status, OrderHistoryData.PREPROCESSING) == 0) {
 
 
 
                 //if statement needs to be on the same line and ternary does not work the same way.
-                return "Order " + this.id + " has been cancelled.<br/>";
+                return "Order " + (this.id ?? null) + " has been cancelled.<br/>";
 
 
             }
 
-            else  if(status.compareTo(OrderHistoryData.PARTIALLYSHIPPED) == 0) {
+            else  if(jr$scmp(status, OrderHistoryData.PARTIALLYSHIPPED) == 0) {
 
 
 
                 //if statement needs to be on the same line and ternary does not work the same way.
-                return "Order " + this.id + " Partially Shipped. You can cancel unshipped items, but not the whole order.<br/>";
+                return "Order " + (this.id ?? null) + " Partially Shipped. You can cancel unshipped items, but not the whole order.<br/>";
 
 
             }
 
-            else  if(status.compareTo(OrderHistoryData.PROCESSING) == 0) {
+            else  if(jr$scmp(status, OrderHistoryData.PROCESSING) == 0) {
 
                 let orderHistoryEntityInterface: OrderHistoryEntityInterface = OrderHistoryEntityFactory.getInstance()!;;
 
@@ -230,7 +232,7 @@ export class OrderHistoryHelper extends TagHelper {
 
 
                 //if statement needs to be on the same line and ternary does not work the same way.
-                return "Order " + this.id + " has been cancelled.<br/>";
+                return "Order " + (this.id ?? null) + " has been cancelled.<br/>";
 
 
             }

@@ -67,6 +67,8 @@ import { LogConfigTypes } from '../../../../../../org/allbinary/logic/communicat
 import { Process } from './Process.js';
 //sameFolderImports - not GWT import - same folder const Process
 
+function jr$scmp(a: any, b: any): number { const size = globalThis.Math.min(a.length, b.length); for (let i = 0; i < size; i++) { const c = a.charCodeAt(i) - b.charCodeAt(i); if (c !== 0) return c; }; return a.length - b.length; }
+
 export class RuntimeEnvironmentVariables
     extends Object {
 
@@ -131,7 +133,7 @@ export class RuntimeEnvironmentVariables
             let operatingSystems: OperatingSystems = OperatingSystems.getInstance()!;;
 
 
-            if(osName!.compareTo(operatingSystems!.LINUX) == 0) {
+            if(jr$scmp(osName, operatingSystems!.LINUX) == 0) {
                 process= Runtime.getRuntime()!.exec(linuxCommand);
 
 
@@ -143,7 +145,7 @@ export class RuntimeEnvironmentVariables
 
             }
 
-            else  if(osName!.compareTo(operatingSystems!.SOLARIS) == 0) {
+            else  if(jr$scmp(osName, operatingSystems!.SOLARIS) == 0) {
                 process= Runtime.getRuntime()!.exec(solarisCommand);
 
 
@@ -178,7 +180,7 @@ export class RuntimeEnvironmentVariables
                 let key: string = keyValuePair!.substring(0, index)!;;
 
 
-                let value: string = keyValuePair!.substring(index + 1)!;;
+                let value: string = keyValuePair!.substring((index + 1 | 0))!;;
 
                 environmentVariables!.put(key, value);
 
@@ -445,7 +447,7 @@ export class RuntimeEnvironmentVariables
             let windowsCommand: string = "cmd.exe /c set" + var +"=" + val;;
 
 
-            if(osName!.compareTo(operatingSystems!.LINUX) == 0) {
+            if(jr$scmp(osName, operatingSystems!.LINUX) == 0) {
 
 
 
@@ -460,7 +462,7 @@ export class RuntimeEnvironmentVariables
 
             }
 
-            else  if(osName!.compareTo(operatingSystems!.SOLARIS) == 0) {
+            else  if(jr$scmp(osName, operatingSystems!.SOLARIS) == 0) {
 
 
 

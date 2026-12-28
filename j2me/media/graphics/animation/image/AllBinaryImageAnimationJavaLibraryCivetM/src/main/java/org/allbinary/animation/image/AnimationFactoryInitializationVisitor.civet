@@ -56,6 +56,8 @@ type CommonSeps<T = any, U = any> = import('../../string/CommonSeps.js').CommonS
 
 //Current folder imports from return types, extended types, and scope (deduplicated)
 
+const jr$fround = globalThis.Math.fround;
+
 export class AnimationFactoryInitializationVisitor
     extends Object {
 
@@ -86,9 +88,9 @@ export class AnimationFactoryInitializationVisitor
 
         let stringBuffer: StringMaker = new StringMaker();;
 
-        stringBuffer!.append(PositionStrings.getInstance()!.DX_LABEL)!.appendfloat(this.dx);
+        stringBuffer!.append(PositionStrings.getInstance()!.DX_LABEL)!.appendfloat(jr$fround(this.dx));
 
-        stringBuffer!.append(PositionStrings.getInstance()!.DY_LABEL)!.appendfloat(this.dy);
+        stringBuffer!.append(PositionStrings.getInstance()!.DY_LABEL)!.appendfloat(jr$fround(this.dy));
 
         stringBuffer!.append(commonLabels!.WIDTH_LABEL);
 

@@ -33,6 +33,9 @@ import { EventListener } from '../../../../../../../java/util/EventListener.js';
 import { EventListenerList } from '../../../../../../../javax/swing/event/EventListenerList.js';
 //not GWT import const EventListenerList
 
+import { SynchObject } from '../../../../../../../org/allbinary/thread/SynchObject.js';
+//not GWT import const SynchObject
+
 
 
 
@@ -56,9 +59,13 @@ import { MyGraphicItemEventListener } from './MyGraphicItemEventListener.js';
 import { MyGraphicItemEvent } from './MyGraphicItemEvent.js';
 //sameFolderImports - not GWT import - same folder const MyGraphicItemEvent
 
+function jr$scmp(a: any, b: any): number { const size = globalThis.Math.min(a.length, b.length); for (let i = 0; i < size; i++) { const c = a.charCodeAt(i) - b.charCodeAt(i); if (c !== 0) return c; }; return a.length - b.length; }
+
 export class MyGraphicItemEventService
     extends Object {
 
+
+    static readonly CLASS_LOCK_OBJECT: SynchObject = new SynchObject();
 
     static listenerList: EventListenerList = new EventListenerList();
 
@@ -71,25 +78,47 @@ export class MyGraphicItemEventService
     public static DUPLICATE: string = "duplicate";
 
     public static ROTATE: string = "rotate";
-    //@Synchronized //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
 
     public static addListener(listener: MyGraphicItemEventListener){
+
+
+        //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
+        //synchronized(MyGraphicItemEventService.CLASS_LOCK_OBJECT) 
+
+        //mutex.withLock
+
         MyGraphicItemEventService.listenerList!.add(listener.constructor as unknown as Class<any><any> as unknown as Class<EventListener><any>, listener as unknown as EventListener);
+
+
 
     }
 
-    //@Synchronized //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
 
     public static removeListener(listener: MyGraphicItemEventListener){
+
+
+        //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
+        //synchronized(MyGraphicItemEventService.CLASS_LOCK_OBJECT) 
+
+        //mutex.withLock
+
         MyGraphicItemEventService.listenerList!.remove(listener.constructor as unknown as Class<any><any> as unknown as Class<EventListener><any>, listener as unknown as EventListener);
+
+
 
     }
 
 
     //@Throws(Exception.constructor)
-    //@Synchronized //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
 
     public static fire(evt: MyGraphicItemEvent){
+
+
+        //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
+        //synchronized(MyGraphicItemEventService.CLASS_LOCK_OBJECT) 
+
+        //mutex.withLock
+
 
         let listeners: any[] = MyGraphicItemEventService.listenerList!.getListenerList()!;;
 
@@ -98,35 +127,35 @@ export class MyGraphicItemEventService
 
 
         for (
-            let i: number = 0;i < listeners.length; i += 2) {
+            let i: number = 0;i < listeners.length; i= i + 2 | 0) {
 
             if(listeners[i] == listeners[i + 1]!.constructor) {
 
-                if(evt.getCommand()!.compareTo(MyGraphicItemEventService.SELECT) == 0) {
+                if(jr$scmp(evt.getCommand(), MyGraphicItemEventService.SELECT) == 0) {
                     (listeners[i + 1]! as unknown as MyGraphicItemEventListener).highlight(evt);
 
 
                 }
 
-                else  if(evt.getCommand()!.compareTo(MyGraphicItemEventService.DESELECT) == 0) {
+                else  if(jr$scmp(evt.getCommand(), MyGraphicItemEventService.DESELECT) == 0) {
                     (listeners[i + 1]! as unknown as MyGraphicItemEventListener).deselect(evt);
 
 
                 }
 
-                else  if(evt.getCommand()!.compareTo(MyGraphicItemEventService.DELETE) == 0) {
+                else  if(jr$scmp(evt.getCommand(), MyGraphicItemEventService.DELETE) == 0) {
                     (listeners[i + 1]! as unknown as MyGraphicItemEventListener).delete(evt);
 
 
                 }
 
-                else  if(evt.getCommand()!.compareTo(MyGraphicItemEventService.DUPLICATE) == 0) {
+                else  if(jr$scmp(evt.getCommand(), MyGraphicItemEventService.DUPLICATE) == 0) {
                     (listeners[i + 1]! as unknown as MyGraphicItemEventListener).duplicate(evt);
 
 
                 }
 
-                else  if(evt.getCommand()!.compareTo(MyGraphicItemEventService.ROTATE) == 0) {
+                else  if(jr$scmp(evt.getCommand(), MyGraphicItemEventService.ROTATE) == 0) {
                     (listeners[i + 1]! as unknown as MyGraphicItemEventListener).rotate(evt);
 
 
@@ -136,6 +165,8 @@ export class MyGraphicItemEventService
             }
 
         }
+
+
 
     }
 

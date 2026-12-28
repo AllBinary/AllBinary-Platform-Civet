@@ -1,0 +1,218 @@
+"civet esCompat"
+
+/*
+                *  
+                *  AllBinary Open License Version 1 
+                *  Copyright (c) 2026 AllBinary 
+                *   
+                *  By agreeing to this license you and any business entity you represent are 
+                *  legally bound to the AllBinary Open License Version 1 legal agreement. 
+                *   
+                *  You may obtain the AllBinary Open License Version 1 legal agreement from 
+                *  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+                *   
+                *  Created By: Travis Berthelot    
+        */
+
+/* Generated Code Do Not Modify */
+
+
+
+
+import { Object } from '../../../../../java/lang/Object.js';
+
+import { Exception } from '../../../../../java/lang/Exception.js';
+
+import { System } from '../../../../../java/lang/System.js';
+
+import { Runnable } from '../../../../../java/lang/Runnable.js';
+
+import { ByteArrayOutputStream } from '../../../../../java/io/ByteArrayOutputStream.js';
+//not GWT import const ByteArrayOutputStream
+
+import { File } from '../../../../../java/io/File.js';
+//not GWT import const File
+
+import { FileOutputStream } from '../../../../../java/io/FileOutputStream.js';
+//not GWT import const FileOutputStream
+
+import { InputStream } from '../../../../../java/io/InputStream.js';
+//not GWT import const InputStream
+
+//not plain js import { ResourceUtil } 
+const ResourceUtil: typeof import('../../../data/resource/ResourceUtil.js').ResourceUtil = globalThis.org.allbinary.data.resource.ResourceUtil;
+type ResourceUtil<T = any, U = any> = import('../../../data/resource/ResourceUtil.js').ResourceUtil;
+
+//not plain js import { LogUtil } 
+const LogUtil: typeof import('../../../logic/communication/log/LogUtil.js').LogUtil = globalThis.org.allbinary.logic.communication.log.LogUtil;
+type LogUtil<T = any, U = any> = import('../../../logic/communication/log/LogUtil.js').LogUtil;
+
+//not plain js import { CommonStrings } 
+const CommonStrings: typeof import('../../../string/CommonStrings.js').CommonStrings = globalThis.org.allbinary.string.CommonStrings;
+type CommonStrings<T = any, U = any> = import('../../../string/CommonStrings.js').CommonStrings;
+
+import { Display } from '../../../../../org/eclipse/swt/widgets/Display.js';
+//not GWT import const Display
+
+import { SwtDeviceComponent } from '../../../../../org/microemu/app/ui/swt/SwtDeviceComponent.js';
+//not GWT import const SwtDeviceComponent
+
+import { DeviceFactory } from '../../../../../org/microemu/device/DeviceFactory.js';
+//not GWT import const DeviceFactory
+
+import { SwtFontManager } from '../../../../../org/microemu/device/swt/SwtFontManager.js';
+//not GWT import const SwtFontManager
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+//Current folder imports from return types, extended types, and scope (deduplicated)
+// Draws the text of an SWT program without OpenGL with a font file from the resources of the program. 
+export class SwtResourceFont
+    extends Object {
+
+
+    static readonly instance: SwtResourceFont = new SwtResourceFont();
+
+    public static getInstance(): SwtResourceFont{
+
+
+
+        //if statement needs to be on the same line and ternary does not work the same way.
+        return SwtResourceFont.instance;
+
+    }
+
+
+    readonly logUtil: LogUtil = LogUtil.getInstance()!;
+
+    readonly INSTALL: string = "install";
+
+    private constructor(){
+
+        super();
+    }
+
+
+    public install(name: string, resource: string){
+
+        try { 
+            let path: string = this.getFile(resource)!.getPath()!;;
+
+
+            let loaded: boolean[] = [false];;
+
+            SwtDeviceComponent.syncExec(new class extends Object  {
+
+                    public run(){
+                        loaded[0]= Display.getCurrent()!.loadFont(path);
+
+                    }
+
+                }());
+
+
+            if(!loaded[0]!) {
+
+
+
+                throw new Exception(path);
+
+
+            }
+
+            SwtFontManager.setFaceName(name);
+
+            (DeviceFactory.getDevice()!.getFontManager() as unknown as SwtFontManager).init();
+
+        }
+        catch (caught: any) {
+            {
+                const e = caught;
+
+                this.logUtil!.put(CommonStrings.getInstance()!.EXCEPTION, this, this.INSTALL, e);
+
+
+            }
+        }
+
+    }
+
+
+    //@Throws(Exception.constructor)
+
+    getFile(resource: string): File{
+
+        let outputStream: ByteArrayOutputStream = new ByteArrayOutputStream();;
+
+
+        let inputStream: InputStream = ResourceUtil.getInstance()!.getResourceAsStream(resource)!;;
+
+
+        try { 
+            let buffer: number[] = new Array(8192).fill(0);;
+
+
+            let size: number = inputStream!.read(buffer)!;;
+
+
+            while(size > 0) {
+                outputStream!.write(buffer, 0, size);
+
+                size= inputStream!.read(buffer);
+
+            }
+
+        }
+        finally {
+            inputStream!.close();
+
+        }
+
+        let fontAsBytes: number[] = outputStream!.toByteArray()!;;
+
+
+        let file: File = new File(System.getProperty("java.io.tmpdir"), "allbinary_" + resource.substring(1) + ".ttf");;
+
+
+        if(file.length() != fontAsBytes!.length) {
+
+            let fileOutputStream: FileOutputStream = new FileOutputStream(file);;
+
+
+            try {
+                fileOutputStream!.write(fontAsBytes);
+
+            }
+            finally {
+                fileOutputStream!.close();
+
+            }
+
+        }
+
+
+
+
+        //if statement needs to be on the same line and ternary does not work the same way.
+        return file;
+
+    }
+
+
+}
+

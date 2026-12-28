@@ -81,6 +81,8 @@ import { NodeList } from '../../../../../../org/w3c/dom/NodeList.js';
 import { InputAutomationModuleConfiguration } from './InputAutomationModuleConfiguration.js';
 //sameFolderImports - not GWT import - same folder const InputAutomationModuleConfiguration
 
+function jr$bstr(a: any, b: number = 0, c: number = a.length, d: string = 'utf-8'): string { return new TextDecoder(d, { ignoreBOM: true }).decode(Uint8Array.from(a.slice(b, b + c))); }
+
 export class InputAutomationModuleConfigurations
     extends Object {
 
@@ -126,13 +128,13 @@ export class InputAutomationModuleConfigurations
         let length: number = idFile!.read(bytes)!;;
 
 
-        let data: string = String.fromCharCode(...bytes);;
+        let data: string = jr$bstr(bytes)!;;
 
 
         let endIndex: number = data.lastIndexOf('>')!;;
 
 
-        let document: Document = DomDocumentHelper.create(data.substring(0, endIndex + 1))!;;
+        let document: Document = DomDocumentHelper.create(data.substring(0, (endIndex + 1 | 0)))!;;
 
 
         let nodeList: NodeList = document.getElementsByTagName(NewInputAutomationModulesData.NAME)!;;

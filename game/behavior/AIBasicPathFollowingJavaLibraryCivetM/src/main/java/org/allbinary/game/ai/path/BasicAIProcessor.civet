@@ -119,9 +119,9 @@ export class BasicAIProcessor
     public init(){
         this.geographicMapCellPathHistoryInfo= new GeographicMapCellPathHistoryInfo();
 
-        this.geographicMapCellPathHistoryInfo!.setPreviousOnPathGeographicMapCellPosition(this.geographicMapCellPositionBasicArrayList!.get(this.geographicMapCellPositionBasicArrayList!.size() - 1) as unknown as GeographicMapCellPosition);
+        this.geographicMapCellPathHistoryInfo!.setPreviousOnPathGeographicMapCellPosition(this.geographicMapCellPositionBasicArrayList!.get((this.geographicMapCellPositionBasicArrayList!.size() - 1 | 0)) as unknown as GeographicMapCellPosition);
 
-        this.geographicMapCellPathHistoryInfo!.setNextOnPathGeographicMapCellPosition(this.geographicMapCellPositionBasicArrayList!.get(this.geographicMapCellPositionBasicArrayList!.size() - 1) as unknown as GeographicMapCellPosition);
+        this.geographicMapCellPathHistoryInfo!.setNextOnPathGeographicMapCellPosition(this.geographicMapCellPositionBasicArrayList!.get((this.geographicMapCellPositionBasicArrayList!.size() - 1 | 0)) as unknown as GeographicMapCellPosition);
 
         this.update();
 

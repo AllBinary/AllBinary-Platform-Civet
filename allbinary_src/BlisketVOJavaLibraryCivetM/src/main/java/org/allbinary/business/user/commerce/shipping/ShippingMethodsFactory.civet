@@ -120,6 +120,8 @@ import { ShippingMethodsData } from './ShippingMethodsData.js';
 import { ShippingMethodData } from './ShippingMethodData.js';
 //sameFolderImports - not GWT import - same folder const ShippingMethodData
 
+function jr$scmp(a: any, b: any): number { const size = globalThis.Math.min(a.length, b.length); for (let i = 0; i < size; i++) { const c = a.charCodeAt(i) - b.charCodeAt(i); if (c !== 0) return c; }; return a.length - b.length; }
+
 export class ShippingMethodsFactory
     extends Object {
 
@@ -145,7 +147,7 @@ export class ShippingMethodsFactory
 
         stringBuffer!.append(sep);
 
-        ShippingMethodsFactory.ShippingMethodsFactory.SHIPPINGMETHODSFILEPATHSTRING= stringBuffer!.toString();
+        ShippingMethodsFactory.SHIPPINGMETHODSFILEPATHSTRING= stringBuffer!.toString();
 
 
 
@@ -180,7 +182,7 @@ export class ShippingMethodsFactory
         stringBuffer!.append(ShippingMethodsFactory.SHIPPINGMETHODSFILEPATHSTRING);
 
 
-        let abPath: AbPath = new AbPath(stringBuffer!.toString(), this.SHIPPINGMETHODSFILENAME) as unknown as AbPath;;
+        let abPath: AbPath = new AbPath(stringBuffer!.toString(), ShippingMethodsFactory.SHIPPINGMETHODSFILENAME) as unknown as AbPath;;
 
 
         let data: string = new CryptFileReader(TransformInfoObjectConfigData.getInstance()!.UNCRYPTED_EXTENSION, TransformInfoObjectConfigData.getInstance()!.ENCRYPTED_EXTENSION).get(abPath)!;;
@@ -227,7 +229,7 @@ export class ShippingMethodsFactory
 
             if(defaultShippingMethodNameNodeValue != 
                 null
-                && defaultShippingMethodNameNodeValue!.compareTo(ShippingMethodData.DEFAULT) == 0)
+                && jr$scmp(defaultShippingMethodNameNodeValue, ShippingMethodData.DEFAULT) == 0)
                 this.defaultShippingMethodInterface= shippingMethodInterface
         }
 

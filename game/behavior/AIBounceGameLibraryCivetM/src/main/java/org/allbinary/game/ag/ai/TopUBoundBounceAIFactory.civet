@@ -101,19 +101,19 @@ export class TopUBoundBounceAIFactory
         let maxDistancePerTick: number = (velocityInterface!.getMaxForwardVelocity()>>velocityInterface!.getVelocityXBasicDecimalP()!.getScaledFactor());;
 
 
-        let halfWidth: number = ownerLayerInterface!.getWidth() * 2 + maxDistancePerTick + 1;;
+        let halfWidth: number = ownerLayerInterface!.getWidth() * 2 + maxDistancePerTick + 1 | 0;;
 
 
-        let halfHeight: number = ownerLayerInterface!.getHeight() * 2 + maxDistancePerTick + 1;;
+        let halfHeight: number = ownerLayerInterface!.getHeight() * 2 + maxDistancePerTick + 1 | 0;;
 
 
-        let point: GPoint = PointFactory.getInstance()!.createXY(halfWidth, halfHeight + 60)!;;
+        let point: GPoint = PointFactory.getInstance()!.createXY(halfWidth, (halfHeight + 60 | 0))!;;
 
 
         let displayInfo: DisplayInfoSingleton = DisplayInfoSingleton.getInstance()!;;
 
 
-        let rectangle: Rectangle = new Rectangle(point, (displayInfo!.getLastWidth() - halfWidth - point.getX()), (displayInfo!.getLastHeight() - halfHeight - point.getY()));;
+        let rectangle: Rectangle = new Rectangle(point, (displayInfo!.getLastWidth() - halfWidth - point.getX() | 0), (displayInfo!.getLastHeight() - halfHeight - point.getY() | 0));;
 
 
 

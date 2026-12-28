@@ -71,7 +71,7 @@ export class ImageHealthGraphic extends HealthGraphic {
 
         //For kotlin this is before the body of the constructor.
 
-        this.image= new Array(this.healthInterface!.getMaxHealth());
+        this.image= new Array(this.healthInterface!.getMaxHealth()).fill(null);
 
 
         let imageCacheFactory: ImageCacheFactory = ImageCacheFactory.getInstance()!;;
@@ -81,8 +81,8 @@ export class ImageHealthGraphic extends HealthGraphic {
 
 
         for (
-            let numOfHealth: number = 0;numOfHealth <= max; numOfHealth++) {
-            this.image[numOfHealth]= imageCacheFactory!.get(this, numOfHealth + 1 * 10, 10);
+            let numOfHealth: number = 0;numOfHealth <= max; numOfHealth= numOfHealth + 1 | 0) {
+            this.image[numOfHealth]= imageCacheFactory!.get(this, (numOfHealth + 1 * 10 | 0), 10);
 
         }
 
@@ -91,14 +91,14 @@ export class ImageHealthGraphic extends HealthGraphic {
 
 
         for (
-            let numOfHealth: number = 0;numOfHealth <= max; numOfHealth++) {
+            let numOfHealth: number = 0;numOfHealth <= max; numOfHealth= numOfHealth + 1 | 0) {
 
 
 
 
             for (
                 let index: number = 0;index < numOfHealth; index++) {
-                this.animationInterface!.paint(this.image[numOfHealth]!.getGraphics(), numOfHealth * 10, 0);
+                this.animationInterface!.paint(this.image[numOfHealth]!.getGraphics(), (numOfHealth * 10 | 0), 0);
 
             }
 

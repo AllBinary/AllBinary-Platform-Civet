@@ -21,8 +21,6 @@
 
 import { Exception } from '../../../java/lang/Exception.js';
 
-import { Long } from '../../../java/lang/Long.js';
-
 import { Calendar } from '../../../java/util/Calendar.js';
 //not GWT import const Calendar
 
@@ -115,6 +113,17 @@ import { LogConfigTypes } from '../../../org/allbinary/logic/communication/log/c
 
 
 //Current folder imports from return types, extended types, and scope (deduplicated)
+
+function jr$big(a: any): any { return (globalThis as any).BigInt(a); }
+function jr$btext(a: any, unbox: any, text: any): string { return a == null ? 'null' : text ? text(unbox(a)) : String(unbox(a)); }
+function jr$lmul(a: any, b: any): any { if (typeof a === 'number' && typeof b === 'number') { const c = a * b + 0; if (jr$safe(c)) return c; }; return jr$long(jr$big(a) * jr$big(b)); }
+function jr$long(a: any): any { const b = (globalThis as any).BigInt.asIntN(64, a); return b >= -9007199254740991 && b <= 9007199254740991 ? Number(b) : b; }
+function jr$lparse(a: string): any { return /^[+-]?\d+$/.test(a) ? jr$long(jr$big(a.charAt(0) === '+' ? a.substring(1) : a)) : Number(a); }
+function jr$lsub(a: any, b: any): any { if (typeof a === 'number' && typeof b === 'number') { const c = a - b; if (jr$safe(c)) return c; }; return jr$long(jr$big(a) - jr$big(b)); }
+function jr$null(): never { throw new TypeError('null'); }
+function jr$num(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.doubleValue ? a.doubleValue() : a.longValue ? a.longValue() : a.valueOf(); }
+function jr$safe(a: number): boolean { return a >= -9007199254740991 && a <= 9007199254740991; }
+function jr$scmp(a: any, b: any): number { const size = globalThis.Math.min(a.length, b.length); for (let i = 0; i < size; i++) { const c = a.charCodeAt(i) - b.charCodeAt(i); if (c !== 0) return c; }; return a.length - b.length; }
 
 export class DateRangeOrderHistoryView extends HttpStoreComponentView implements ValidationComponentInterface, DomNodeInterface {
 
@@ -289,7 +298,7 @@ export class DateRangeOrderHistoryView extends HttpStoreComponentView implements
 
             if(this.preprocessing != 
                 null
-                && this.preprocessing.compareTo(this.ON) == 0) {
+                && jr$scmp(this.preprocessing, this.ON) == 0) {
 
                 if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.VIEW)) {
                     this.logUtil!.putF("Adding Preprocessing Orders", this, "toXmlNode");
@@ -322,7 +331,7 @@ export class DateRangeOrderHistoryView extends HttpStoreComponentView implements
 
             if(this.shipped != 
                 null
-                && this.shipped.compareTo(this.ON) == 0) {
+                && jr$scmp(this.shipped, this.ON) == 0) {
 
                 if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.VIEW)) {
                     this.logUtil!.putF("Adding Shipped Orders", this, "toXmlNode");
@@ -355,7 +364,7 @@ export class DateRangeOrderHistoryView extends HttpStoreComponentView implements
 
             if(this.partiallyShipped != 
                 null
-                && this.partiallyShipped!.compareTo(this.ON) == 0) {
+                && jr$scmp(this.partiallyShipped, this.ON) == 0) {
 
                 if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.VIEW)) {
                     this.logUtil!.putF("Adding Partially Shipped Orders", this, "toDomNode");
@@ -388,7 +397,7 @@ export class DateRangeOrderHistoryView extends HttpStoreComponentView implements
 
             if(this.processing != 
                 null
-                && this.processing.compareTo(this.ON) == 0) {
+                && jr$scmp(this.processing, this.ON) == 0) {
 
                 if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.VIEW)) {
                     this.logUtil!.putF("Adding Processing Orders", this, "toXmlNode");
@@ -421,7 +430,7 @@ export class DateRangeOrderHistoryView extends HttpStoreComponentView implements
 
             if(this.cancelled != 
                 null
-                && this.cancelled.compareTo(this.ON) == 0) {
+                && jr$scmp(this.cancelled, this.ON) == 0) {
 
                 if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.VIEW)) {
                     this.logUtil!.putF("Adding Cancelled Orders", this, "view");
@@ -497,12 +506,12 @@ export class DateRangeOrderHistoryView extends HttpStoreComponentView implements
     public isValid(): Boolean{
 
         try { 
-            let isValid: Boolean = Boolean.TRUE;;
+            let isValid: Boolean = true;;
 
 
             if(this.dateType == 
                 null
-                || (this.dateType!.compareTo(OrderHistoryData.TYPELONG) != 0 && this.dateType!.compareTo(OrderHistoryData.TYPECAESAR) != 0)) {
+                || (jr$scmp(this.dateType, OrderHistoryData.TYPELONG) != 0 && jr$scmp(this.dateType, OrderHistoryData.TYPECAESAR) != 0)) {
                 isValid= false;
 
 
@@ -513,7 +522,7 @@ export class DateRangeOrderHistoryView extends HttpStoreComponentView implements
                 null
             ) {
 
-                if(this.dateType!.compareTo(OrderHistoryData.TYPELONG) == 0) {
+                if(jr$scmp(this.dateType, OrderHistoryData.TYPELONG) == 0) {
 
                     let calendar: Calendar = Calendar.getInstance()!;;
 
@@ -524,72 +533,72 @@ export class DateRangeOrderHistoryView extends HttpStoreComponentView implements
                     let rangeDate: string = StringUtil.getInstance()!.EMPTY_STRING;;
 
 
-                    if(this.command.compareTo(this.VIEWORDERSINLASTHOUR) == 0) {
+                    if(jr$scmp(this.command, this.VIEWORDERSINLASTHOUR) == 0) {
 
-                        let oneHour: number = 60 * 60 * 1000;;
+                        let oneHour: number = jr$lmul(jr$lmul(60, 60), 1000);;
 
-                        rangeDate= new Long(oneHour).toString();
-
-
-                    }
-
-                    else  if(this.command.compareTo(this.VIEWORDERSINLASTDAY) == 0) {
-
-                        let oneDay: number = 24 * 60 * 60 * 1000;;
-
-                        rangeDate= new Long(oneDay).toString();
+                        rangeDate= jr$btext(jr$num((oneHour)), jr$num, null);
 
 
                     }
 
-                    else  if(this.command.compareTo(this.VIEWORDERSINLASTWEEK) == 0) {
+                    else  if(jr$scmp(this.command, this.VIEWORDERSINLASTDAY) == 0) {
 
-                        let oneWeek: number = 7 * 24 * 60 * 60 * 1000;;
+                        let oneDay: number = jr$lmul(jr$lmul(jr$lmul(24, 60), 60), 1000);;
 
-                        rangeDate= new Long(oneWeek).toString();
-
-
-                    }
-
-                    else  if(this.command.compareTo(this.VIEWORDERSINLAST30DAYS) == 0) {
-
-                        let thirtyDays: number = 30 * 24 * 60 * 60 * 1000;;
-
-                        rangeDate= new Long(thirtyDays).toString();
+                        rangeDate= jr$btext(jr$num((oneDay)), jr$num, null);
 
 
                     }
 
-                    else  if(this.command.compareTo(this.VIEWALLORDERS) == 0) {
-                        rangeDate= new Long(currentTime).toString();
+                    else  if(jr$scmp(this.command, this.VIEWORDERSINLASTWEEK) == 0) {
+
+                        let oneWeek: number = jr$lmul(jr$lmul(jr$lmul(jr$lmul(7, 24), 60), 60), 1000);;
+
+                        rangeDate= jr$btext(jr$num((oneWeek)), jr$num, null);
+
+
+                    }
+
+                    else  if(jr$scmp(this.command, this.VIEWORDERSINLAST30DAYS) == 0) {
+
+                        let thirtyDays: number = jr$lmul(jr$lmul(jr$lmul(jr$lmul(30, 24), 60), 60), 1000);;
+
+                        rangeDate= jr$btext(jr$num((thirtyDays)), jr$num, null);
+
+
+                    }
+
+                    else  if(jr$scmp(this.command, this.VIEWALLORDERS) == 0) {
+                        rangeDate= jr$btext(jr$num((currentTime)), jr$num, null);
 
 
                     }
 
 
-                    let rangeDateLong: number = new Long(rangeDate).longValue()!;;
+                    let rangeDateLong: number = jr$num(jr$lparse(rangeDate));;
 
-                    this.fromDate= new Long(currentTime - rangeDateLong).toString();
+                    this.fromDate= jr$btext(jr$num((jr$lsub(currentTime, rangeDateLong))), jr$num, null);
 
 
-                    let time: string = new Long(currentTime).toString();;
+                    let time: string = (jr$btext(jr$num((currentTime)), jr$num, null));;
 
                     this.toDate= time;
 
 
                 }
 
-                else  if(this.dateType!.compareTo(OrderHistoryData.TYPECAESAR) == 0) {
+                else  if(jr$scmp(this.dateType, OrderHistoryData.TYPECAESAR) == 0) {
 
                     let calendar: Calendar = Calendar.getInstance()!;;
 
                     TimeUtil.getInstance()!.setCalendar(calendar, this.fromYear, this.fromMonth, this.fromDay, this.fromHour);
 
-                    this.fromDate= new Long(calendar.getTimeInMillis()).toString();
+                    this.fromDate= jr$btext(jr$num((calendar.getTimeInMillis())), jr$num, null);
 
                     TimeUtil.getInstance()!.setCalendar(calendar, this.toYear, this.toMonth, this.toDay, this.toHour);
 
-                    this.toDate= new Long(calendar.getTimeInMillis()).toString();
+                    this.toDate= jr$btext(jr$num((calendar.getTimeInMillis())), jr$num, null);
 
 
                 }
@@ -692,7 +701,7 @@ export class DateRangeOrderHistoryView extends HttpStoreComponentView implements
 
             if(this.dateType == 
                 null
-                || (this.dateType!.compareTo(OrderHistoryData.TYPELONG) != 0 && this.dateType!.compareTo(OrderHistoryData.TYPECAESAR) != 0)) {
+                || (jr$scmp(this.dateType, OrderHistoryData.TYPELONG) != 0 && jr$scmp(this.dateType, OrderHistoryData.TYPECAESAR) != 0)) {
                 result.append("DATETYPE not recognized");
 
 

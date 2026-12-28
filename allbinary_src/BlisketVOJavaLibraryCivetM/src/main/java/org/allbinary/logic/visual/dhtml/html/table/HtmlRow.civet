@@ -59,6 +59,8 @@ import { HtmlTag } from '../../../../../../../org/allbinary/logic/visual/dhtml/h
 import { HtmlCell } from './HtmlCell.js';
 //sameFolderImports - not GWT import - same folder const HtmlCell
 
+function jr$scmp(a: any, b: any): number { const size = globalThis.Math.min(a.length, b.length); for (let i = 0; i < size; i++) { const c = a.charCodeAt(i) - b.charCodeAt(i); if (c !== 0) return c; }; return a.length - b.length; }
+
 export class HtmlRow extends HtmlTag {
 
 
@@ -79,9 +81,9 @@ export class HtmlRow extends HtmlTag {
     public constructor(before: string, after: string){
 
         super();
-        this.before= before.toCharArray().slice(0, ).join('');
+        this.before= (before);
 
-        this.after= after.toCharArray().slice(0, ).join('');
+        this.after= (after);
 
         this.htmlCellsVector= new BasicArrayListD();
 
@@ -91,7 +93,7 @@ export class HtmlRow extends HtmlTag {
     public addCell(htmlCell: HtmlCell){
         this.htmlCellsVector!.add(htmlCell);
 
-        this.numberOfColumns++;
+        this.numberOfColumns= this.numberOfColumns + 1 | 0;
 
     }
 
@@ -143,7 +145,7 @@ export class HtmlRow extends HtmlTag {
 
             if(value != 
                 null
-                && value.compareTo(stringUtil!.EMPTY_STRING) != 0) {
+                && jr$scmp(value, stringUtil!.EMPTY_STRING) != 0) {
                 result += key;
 
                 result += "=\"";

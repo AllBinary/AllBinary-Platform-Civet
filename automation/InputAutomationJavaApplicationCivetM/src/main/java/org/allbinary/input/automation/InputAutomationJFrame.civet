@@ -19,9 +19,9 @@
 
 
 
-import { Exception } from '../../../../java/lang/Exception.js';
+import { Object } from '../../../../java/lang/Object.js';
 
-const Short = (globalThis.java?.lang?.Short ?? class {}) as typeof globalThis.java.lang.Short;
+import { Exception } from '../../../../java/lang/Exception.js';
 
 import { Thread } from '../../../../java/lang/Thread.js';
 
@@ -386,9 +386,7 @@ export class InputAutomationJFrame extends JFrame implements InputAutomationConf
 
         this.inputAutomationModuleFactory= new InputAutomationModuleFactoryFactory(this.inputAutomationModuleConfigurations, this);
 
-            = 
-            .
-            execute();
+        (new JListSwingWorker(this.inputAutomationModuleJList, this.inputAutomationModuleFactory!.getListModel())).execute();
 
         this.gameRobotJTabbedPane!.setEnabledAt(1, false);
 
@@ -445,9 +443,9 @@ export class InputAutomationJFrame extends JFrame implements InputAutomationConf
 
         this.noModuleSelectedJDialog!.getContentPane()!.setLayout(noModuleSelectedJDialogLayout);
 
-        noModuleSelectedJDialogLayout!.setHorizontalGroup(noModuleSelectedJDialogLayout!.createParallelGroup(GroupLayout.Alignment.LEADING)!.addGroup(noModuleSelectedJDialogLayout!.createSequentialGroup()!.addContainerGap()!.addComponent(this.noModuleSelectedJLabel)!.addContainerGap(GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)));
+        noModuleSelectedJDialogLayout!.setHorizontalGroup(noModuleSelectedJDialogLayout!.createParallelGroup(GroupLayout.Alignment.LEADING)!.addGroup(noModuleSelectedJDialogLayout!.createSequentialGroup()!.addContainerGap()!.addComponent(this.noModuleSelectedJLabel)!.addContainerGap(GroupLayout.DEFAULT_SIZE, 32767)));
 
-        noModuleSelectedJDialogLayout!.setVerticalGroup(noModuleSelectedJDialogLayout!.createParallelGroup(GroupLayout.Alignment.LEADING)!.addComponent(this.noModuleSelectedJLabel, GroupLayout.Alignment.TRAILING, GroupLayout.DEFAULT_SIZE, 48, Short.MAX_VALUE));
+        noModuleSelectedJDialogLayout!.setVerticalGroup(noModuleSelectedJDialogLayout!.createParallelGroup(GroupLayout.Alignment.LEADING)!.addComponent(this.noModuleSelectedJLabel, GroupLayout.Alignment.TRAILING, GroupLayout.DEFAULT_SIZE, 48, 32767));
 
         setDefaultCloseOperation(WindowConstants.EXIT_ON_CLOSE);
 
@@ -455,29 +453,29 @@ export class InputAutomationJFrame extends JFrame implements InputAutomationConf
 
         setResizable(false);
 
-        addWindowFocusListener(((outer$InputAutomationJFrame: InputAutomationJFrame) => new class extends WindowFocusListener {
+        addWindowFocusListener(((outer$InputAutomationJFrame: any) => new class extends Object  {
 
                     public windowGainedFocus(evt: WindowEvent){
-                        outer$InputAutomationJFrame.formWindowGainedFocus(evt);
+                        outer$InputAutomationJFrame!.formWindowGainedFocus(evt);
 
                     }
 
                     public windowLostFocus(evt: WindowEvent){
-                        outer$InputAutomationJFrame.formWindowLostFocus(evt);
+                        outer$InputAutomationJFrame!.formWindowLostFocus(evt);
 
                     }
 
                 }())(this));
 
-        addFocusListener(((outer$InputAutomationJFrame: InputAutomationJFrame) => new class extends FocusAdapter {
+        addFocusListener(((outer$InputAutomationJFrame: any) => new class extends FocusAdapter {
 
                     public focusGained(evt: FocusEvent){
-                        outer$InputAutomationJFrame.formFocusGained(evt);
+                        outer$InputAutomationJFrame!.formFocusGained(evt);
 
                     }
 
                     public focusLost(evt: FocusEvent){
-                        outer$InputAutomationJFrame.formFocusLost(evt);
+                        outer$InputAutomationJFrame!.formFocusLost(evt);
 
                     }
 
@@ -487,10 +485,10 @@ export class InputAutomationJFrame extends JFrame implements InputAutomationConf
 
         this.inputAutomationModuleJList!.setMinimumSize(new Dimension(200, 0));
 
-        this.inputAutomationModuleJList!.addListSelectionListener(((outer$InputAutomationJFrame: InputAutomationJFrame) => new class extends ListSelectionListener {
+        this.inputAutomationModuleJList!.addListSelectionListener(((outer$InputAutomationJFrame: any) => new class extends ListSelectionListener {
 
                     public valueChanged(evt: ListSelectionEvent){
-                        outer$InputAutomationJFrame.inputAutomationModuleJListValueChanged(evt);
+                        outer$InputAutomationJFrame!.inputAutomationModuleJListValueChanged(evt);
 
                     }
 
@@ -503,9 +501,9 @@ export class InputAutomationJFrame extends JFrame implements InputAutomationConf
 
         this.inputAutomationModuleJPanel!.setLayout(inputAutomationModuleJPanelLayout);
 
-        inputAutomationModuleJPanelLayout!.setHorizontalGroup(inputAutomationModuleJPanelLayout!.createParallelGroup(GroupLayout.Alignment.LEADING)!.addGroup(inputAutomationModuleJPanelLayout!.createSequentialGroup()!.addComponent(this.jScrollPane1, GroupLayout.PREFERRED_SIZE, 199, GroupLayout.PREFERRED_SIZE)!.addContainerGap(367, Short.MAX_VALUE)));
+        inputAutomationModuleJPanelLayout!.setHorizontalGroup(inputAutomationModuleJPanelLayout!.createParallelGroup(GroupLayout.Alignment.LEADING)!.addGroup(inputAutomationModuleJPanelLayout!.createSequentialGroup()!.addComponent(this.jScrollPane1, GroupLayout.PREFERRED_SIZE, 199, GroupLayout.PREFERRED_SIZE)!.addContainerGap(367, 32767)));
 
-        inputAutomationModuleJPanelLayout!.setVerticalGroup(inputAutomationModuleJPanelLayout!.createParallelGroup(GroupLayout.Alignment.LEADING)!.addGroup(inputAutomationModuleJPanelLayout!.createSequentialGroup()!.addComponent(this.jScrollPane1, GroupLayout.PREFERRED_SIZE, 330, GroupLayout.PREFERRED_SIZE)!.addContainerGap(GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)));
+        inputAutomationModuleJPanelLayout!.setVerticalGroup(inputAutomationModuleJPanelLayout!.createParallelGroup(GroupLayout.Alignment.LEADING)!.addGroup(inputAutomationModuleJPanelLayout!.createSequentialGroup()!.addComponent(this.jScrollPane1, GroupLayout.PREFERRED_SIZE, 330, GroupLayout.PREFERRED_SIZE)!.addContainerGap(GroupLayout.DEFAULT_SIZE, 32767)));
 
         this.gameRobotJTabbedPane!.addTab("Modules", this.inputAutomationModuleJPanel);
 
@@ -514,9 +512,9 @@ export class InputAutomationJFrame extends JFrame implements InputAutomationConf
 
         this.automationModuleConfigurationJPanel!.setLayout(automationModuleConfigurationJPanelLayout);
 
-        automationModuleConfigurationJPanelLayout!.setHorizontalGroup(automationModuleConfigurationJPanelLayout!.createParallelGroup(GroupLayout.Alignment.LEADING)!.addGap(0, 566, Short.MAX_VALUE));
+        automationModuleConfigurationJPanelLayout!.setHorizontalGroup(automationModuleConfigurationJPanelLayout!.createParallelGroup(GroupLayout.Alignment.LEADING)!.addGap(0, 566, 32767));
 
-        automationModuleConfigurationJPanelLayout!.setVerticalGroup(automationModuleConfigurationJPanelLayout!.createParallelGroup(GroupLayout.Alignment.LEADING)!.addGap(0, 334, Short.MAX_VALUE));
+        automationModuleConfigurationJPanelLayout!.setVerticalGroup(automationModuleConfigurationJPanelLayout!.createParallelGroup(GroupLayout.Alignment.LEADING)!.addGap(0, 334, 32767));
 
         this.gameRobotJTabbedPane!.addTab("Configuration", this.automationModuleConfigurationJPanel);
 
@@ -526,10 +524,10 @@ export class InputAutomationJFrame extends JFrame implements InputAutomationConf
 
         this.startJMenuItem!.setText(this.commonStrings!.START);
 
-        this.startJMenuItem!.addActionListener(((outer$InputAutomationJFrame: InputAutomationJFrame) => new class extends ActionListener {
+        this.startJMenuItem!.addActionListener(((outer$InputAutomationJFrame: any) => new class extends Object  {
 
                     public actionPerformed(evt: ActionEvent){
-                        outer$InputAutomationJFrame.startJMenuItemActionPerformed(evt);
+                        outer$InputAutomationJFrame!.startJMenuItemActionPerformed(evt);
 
                     }
 
@@ -539,10 +537,10 @@ export class InputAutomationJFrame extends JFrame implements InputAutomationConf
 
         this.stopJMenuItem!.setText("Stop");
 
-        this.stopJMenuItem!.addActionListener(((outer$InputAutomationJFrame: InputAutomationJFrame) => new class extends ActionListener {
+        this.stopJMenuItem!.addActionListener(((outer$InputAutomationJFrame: any) => new class extends Object  {
 
                     public actionPerformed(evt: ActionEvent){
-                        outer$InputAutomationJFrame.stopJMenuItemActionPerformed(evt);
+                        outer$InputAutomationJFrame!.stopJMenuItemActionPerformed(evt);
 
                     }
 
@@ -554,10 +552,10 @@ export class InputAutomationJFrame extends JFrame implements InputAutomationConf
 
         this.optionsJMenu!.setText("Options");
 
-        this.optionsJMenu!.addActionListener(((outer$InputAutomationJFrame: InputAutomationJFrame) => new class extends ActionListener {
+        this.optionsJMenu!.addActionListener(((outer$InputAutomationJFrame: any) => new class extends Object  {
 
                     public actionPerformed(evt: ActionEvent){
-                        outer$InputAutomationJFrame.optionsJMenuActionPerformed(evt);
+                        outer$InputAutomationJFrame!.optionsJMenuActionPerformed(evt);
 
                     }
 
@@ -569,10 +567,10 @@ export class InputAutomationJFrame extends JFrame implements InputAutomationConf
 
         this.stopOnFocusJCheckBoxMenuItem!.setLabel("Stop Module On Focus");
 
-        this.stopOnFocusJCheckBoxMenuItem!.addActionListener(((outer$InputAutomationJFrame: InputAutomationJFrame) => new class extends ActionListener {
+        this.stopOnFocusJCheckBoxMenuItem!.addActionListener(((outer$InputAutomationJFrame: any) => new class extends Object  {
 
                     public actionPerformed(evt: ActionEvent){
-                        outer$InputAutomationJFrame.stopOnFocusJCheckBoxMenuItemActionPerformed(evt);
+                        outer$InputAutomationJFrame!.stopOnFocusJCheckBoxMenuItemActionPerformed(evt);
 
                     }
 
@@ -586,10 +584,10 @@ export class InputAutomationJFrame extends JFrame implements InputAutomationConf
 
         this.helpJMenuItem!.setText("Help");
 
-        this.helpJMenuItem!.addActionListener(((outer$InputAutomationJFrame: InputAutomationJFrame) => new class extends ActionListener {
+        this.helpJMenuItem!.addActionListener(((outer$InputAutomationJFrame: any) => new class extends Object  {
 
                     public actionPerformed(evt: ActionEvent){
-                        outer$InputAutomationJFrame.helpJMenuItemActionPerformed(evt);
+                        outer$InputAutomationJFrame!.helpJMenuItemActionPerformed(evt);
 
                     }
 
@@ -599,10 +597,10 @@ export class InputAutomationJFrame extends JFrame implements InputAutomationConf
 
         this.updatesJMenuItem!.setText("Updates");
 
-        this.updatesJMenuItem!.addActionListener(((outer$InputAutomationJFrame: InputAutomationJFrame) => new class extends ActionListener {
+        this.updatesJMenuItem!.addActionListener(((outer$InputAutomationJFrame: any) => new class extends Object  {
 
                     public actionPerformed(evt: ActionEvent){
-                        outer$InputAutomationJFrame.updatesJMenuItemActionPerformed(evt);
+                        outer$InputAutomationJFrame!.updatesJMenuItemActionPerformed(evt);
 
                     }
 
@@ -612,10 +610,10 @@ export class InputAutomationJFrame extends JFrame implements InputAutomationConf
 
         this.subscriptionJMenuItem!.setText("Subscription");
 
-        this.subscriptionJMenuItem!.addActionListener(((outer$InputAutomationJFrame: InputAutomationJFrame) => new class extends ActionListener {
+        this.subscriptionJMenuItem!.addActionListener(((outer$InputAutomationJFrame: any) => new class extends Object  {
 
                     public actionPerformed(evt: ActionEvent){
-                        outer$InputAutomationJFrame.subscriptionJMenuItemActionPerformed(evt);
+                        outer$InputAutomationJFrame!.subscriptionJMenuItemActionPerformed(evt);
 
                     }
 
@@ -625,10 +623,10 @@ export class InputAutomationJFrame extends JFrame implements InputAutomationConf
 
         this.modulesJMenuItem!.setText("Module Manager");
 
-        this.modulesJMenuItem!.addActionListener(((outer$InputAutomationJFrame: InputAutomationJFrame) => new class extends ActionListener {
+        this.modulesJMenuItem!.addActionListener(((outer$InputAutomationJFrame: any) => new class extends Object  {
 
                     public actionPerformed(evt: ActionEvent){
-                        outer$InputAutomationJFrame.modulesJMenuItemActionPerformed(evt);
+                        outer$InputAutomationJFrame!.modulesJMenuItemActionPerformed(evt);
 
                     }
 
@@ -638,10 +636,10 @@ export class InputAutomationJFrame extends JFrame implements InputAutomationConf
 
         this.aboutJMenuItem!.setText("About");
 
-        this.aboutJMenuItem!.addActionListener(((outer$InputAutomationJFrame: InputAutomationJFrame) => new class extends ActionListener {
+        this.aboutJMenuItem!.addActionListener(((outer$InputAutomationJFrame: any) => new class extends Object  {
 
                     public actionPerformed(evt: ActionEvent){
-                        outer$InputAutomationJFrame.aboutJMenuItemActionPerformed(evt);
+                        outer$InputAutomationJFrame!.aboutJMenuItemActionPerformed(evt);
 
                     }
 
@@ -658,9 +656,9 @@ export class InputAutomationJFrame extends JFrame implements InputAutomationConf
 
         getContentPane()!.setLayout(layout);
 
-        layout.setHorizontalGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING)!.addComponent(this.gameRobotJTabbedPane, GroupLayout.Alignment.TRAILING, GroupLayout.DEFAULT_SIZE, 571, Short.MAX_VALUE));
+        layout.setHorizontalGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING)!.addComponent(this.gameRobotJTabbedPane, GroupLayout.Alignment.TRAILING, GroupLayout.DEFAULT_SIZE, 571, 32767));
 
-        layout.setVerticalGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING)!.addComponent(this.gameRobotJTabbedPane, GroupLayout.Alignment.TRAILING, GroupLayout.DEFAULT_SIZE, 359, Short.MAX_VALUE));
+        layout.setVerticalGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING)!.addComponent(this.gameRobotJTabbedPane, GroupLayout.Alignment.TRAILING, GroupLayout.DEFAULT_SIZE, 359, 32767));
 
         pack();
 
@@ -799,9 +797,9 @@ export class InputAutomationJFrame extends JFrame implements InputAutomationConf
 
                 let layout: GroupLayout = this.getAutomationModuleConfigurationJPanel()!.getLayout() as unknown as GroupLayout;;
 
-                layout.setHorizontalGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING)!.addGap(0, 395, Short.MAX_VALUE)!.addComponent(this.inputAutomationModuleInterface!.getConfigurationJPanel(), GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE));
+                layout.setHorizontalGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING)!.addGap(0, 395, 32767)!.addComponent(this.inputAutomationModuleInterface!.getConfigurationJPanel(), GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE));
 
-                layout.setVerticalGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING)!.addGap(0, 256, Short.MAX_VALUE)!.addComponent(this.inputAutomationModuleInterface!.getConfigurationJPanel(), GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE));
+                layout.setVerticalGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING)!.addGap(0, 256, 32767)!.addComponent(this.inputAutomationModuleInterface!.getConfigurationJPanel(), GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE));
 
                 this.gameRobotJTabbedPane!.setEnabledAt(1, true);
 
@@ -870,7 +868,7 @@ export class InputAutomationJFrame extends JFrame implements InputAutomationConf
                 ) {
                     this.thread= new Thread(this.runnableInterface);
 
-                    this.thread.setPriority(Thread.MIN_PRIORITY + 1);
+                    this.thread.setPriority((Thread.MIN_PRIORITY + 1 | 0));
 
                     this.thread.start();
 
@@ -932,14 +930,6 @@ export class InputAutomationJFrame extends JFrame implements InputAutomationConf
     onAdd(...args: any[]): any {
 
 
-        if (args.length === 1 && args[0] instanceof InputAutomationRobotChangeEvent) return this.onAdd$overload1(args[0]);
-
-        if (args.length === 1 && args[0] instanceof InputAutomationConfigurationModuleChangeEvent) return this.onAdd$overload2(args[0]);
-
-        if (args.length === 1 && args[0] == null) return this.onAdd$overload1(args[0]);
-
-        if (args.length === 1 && args[0] == null) return this.onAdd$overload2(args[0]);
-
         if (args.length === 1) return this.onAdd$overload1(args[0]);
 
         if (args.length === 1) return this.onAdd$overload2(args[0]);
@@ -968,14 +958,6 @@ export class InputAutomationJFrame extends JFrame implements InputAutomationConf
 
     onRemove(...args: any[]): any {
 
-
-        if (args.length === 1 && args[0] instanceof InputAutomationRobotChangeEvent) return this.onRemove$overload1(args[0]);
-
-        if (args.length === 1 && args[0] instanceof InputAutomationConfigurationModuleChangeEvent) return this.onRemove$overload2(args[0]);
-
-        if (args.length === 1 && args[0] == null) return this.onRemove$overload1(args[0]);
-
-        if (args.length === 1 && args[0] == null) return this.onRemove$overload2(args[0]);
 
         if (args.length === 1) return this.onRemove$overload1(args[0]);
 

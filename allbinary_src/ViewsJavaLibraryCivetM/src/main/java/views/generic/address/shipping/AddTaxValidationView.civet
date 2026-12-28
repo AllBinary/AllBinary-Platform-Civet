@@ -97,6 +97,10 @@ import { LogConfigTypes } from '../../../../org/allbinary/logic/communication/lo
 import { ShippingAddressView } from './ShippingAddressView.js';
 //sameFolderImports - not GWT import - same folder const ShippingAddressView
 
+function jr$bool(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.booleanValue ? a.booleanValue() : a.valueOf(); }
+function jr$null(): never { throw new TypeError('null'); }
+function jr$scmp(a: any, b: any): number { const size = globalThis.Math.min(a.length, b.length); for (let i = 0; i < size; i++) { const c = a.charCodeAt(i) - b.charCodeAt(i); if (c !== 0) return c; }; return a.length - b.length; }
+
 export class AddTaxValidationView extends ShippingAddressView implements ValidationComponentInterface {
 
 
@@ -138,7 +142,7 @@ export class AddTaxValidationView extends ShippingAddressView implements Validat
             }
 
 
-            if(taxInterface!.isValid(this.streetAddress, storeFrontInterface) == false) {
+            if(jr$bool(taxInterface!.isValid(this.streetAddress, storeFrontInterface)) == false) {
 
 
 
@@ -180,7 +184,7 @@ export class AddTaxValidationView extends ShippingAddressView implements Validat
                 let aStreetAddress: StreetAddress = streetAddressList!.get(index) as unknown as StreetAddress;;
 
 
-                if(aStreetAddress!.getName()!.compareTo(ShippingAddressData.TAX) == 0) {
+                if(jr$scmp(aStreetAddress!.getName(), ShippingAddressData.TAX) == 0) {
 
 
 
@@ -247,7 +251,7 @@ export class AddTaxValidationView extends ShippingAddressView implements Validat
 
             else {
 
-                if(taxInterface!.isValid(this.streetAddress, storeFrontInterface) == false) {
+                if(jr$bool(taxInterface!.isValid(this.streetAddress, storeFrontInterface)) == false) {
                     stringBuffer!.append("Unable to validate address with Tax Component<br/>");
 
 
@@ -275,7 +279,7 @@ export class AddTaxValidationView extends ShippingAddressView implements Validat
                 let aStreetAddress: StreetAddress = streetAddressList!.get(index) as unknown as StreetAddress;;
 
 
-                if(aStreetAddress!.getName()!.compareTo(ShippingAddressData.TAX) == 0) {
+                if(jr$scmp(aStreetAddress!.getName(), ShippingAddressData.TAX) == 0) {
                     stringBuffer!.append("Not a valid tax location<br/>");
 
 

@@ -292,10 +292,10 @@ export class DiveAndDirectionalTrackingAI extends BasicAI implements TrackingEve
         let y: number = this.lastTrackingLayerInterface!.getYP()!;;
 
 
-        let yDistance: number = ownerLayerInterface!.getYP() - y - ownerLayerInterface!.getHeight();;
+        let yDistance: number = ownerLayerInterface!.getYP() - y - ownerLayerInterface!.getHeight() | 0;;
 
 
-        let xDistance: number = ownerLayerInterface!.getXP() - x - ownerLayerInterface!.getWidth();;
+        let xDistance: number = ownerLayerInterface!.getXP() - x - ownerLayerInterface!.getWidth() | 0;;
 
 
         let directionFactory: DirectionFactory = DirectionFactory.getInstance()!;;
@@ -309,7 +309,7 @@ export class DiveAndDirectionalTrackingAI extends BasicAI implements TrackingEve
 
             }
 
-            else  if(yDistance <  -this.MIN_DISTANCE) {
+            else  if(yDistance <   -this.MIN_DISTANCE) {
                 this.directionOfTarget= directionFactory!.DOWN;
 
 
@@ -326,7 +326,7 @@ export class DiveAndDirectionalTrackingAI extends BasicAI implements TrackingEve
 
             }
 
-            else  if(xDistance <  -this.MIN_DISTANCE) {
+            else  if(xDistance <   -this.MIN_DISTANCE) {
                 this.directionOfTarget= directionFactory!.RIGHT;
 
 
@@ -390,7 +390,7 @@ export class DiveAndDirectionalTrackingAI extends BasicAI implements TrackingEve
         }
 
 
-        if(ownerLayerInterface!.getXP() > x - 3 && ownerLayerInterface!.getXP() < x + 3) {
+        if(ownerLayerInterface!.getXP() > (x - 3 | 0) && ownerLayerInterface!.getXP() < (x + 3 | 0)) {
             this.setDive();
 
 
@@ -420,7 +420,7 @@ export class DiveAndDirectionalTrackingAI extends BasicAI implements TrackingEve
         }
 
 
-        if(ownerLayerInterface!.getYP() > y - 3 && ownerLayerInterface!.getYP() < y + 3) {
+        if(ownerLayerInterface!.getYP() > (y - 3 | 0) && ownerLayerInterface!.getYP() < (y + 3 | 0)) {
             this.setDive();
 
 
@@ -524,7 +524,7 @@ export class DiveAndDirectionalTrackingAI extends BasicAI implements TrackingEve
 
         if(this.directionOfTarget == this.directionFactory!.DOWN) {
 
-            if(this.getOwnerLayerInterface()!.getYP() > this.lastTrackingLayerInterface!.getYP() + this.MIN_DISTANCE) {
+            if(this.getOwnerLayerInterface()!.getYP() > (this.lastTrackingLayerInterface!.getYP() + this.MIN_DISTANCE | 0)) {
 
 
 
@@ -549,7 +549,7 @@ export class DiveAndDirectionalTrackingAI extends BasicAI implements TrackingEve
 
         else  if(this.directionOfTarget == this.directionFactory!.UP) {
 
-            if(this.getOwnerLayerInterface()!.getYP() < this.lastTrackingLayerInterface!.getYP() + this.MIN_DISTANCE) {
+            if(this.getOwnerLayerInterface()!.getYP() < (this.lastTrackingLayerInterface!.getYP() + this.MIN_DISTANCE | 0)) {
 
 
 
@@ -574,7 +574,7 @@ export class DiveAndDirectionalTrackingAI extends BasicAI implements TrackingEve
 
         else  if(this.directionOfTarget == this.directionFactory!.RIGHT) {
 
-            if(this.getOwnerLayerInterface()!.getXP() > this.lastTrackingLayerInterface!.getXP() + this.MIN_DISTANCE) {
+            if(this.getOwnerLayerInterface()!.getXP() > (this.lastTrackingLayerInterface!.getXP() + this.MIN_DISTANCE | 0)) {
 
 
 
@@ -599,7 +599,7 @@ export class DiveAndDirectionalTrackingAI extends BasicAI implements TrackingEve
 
         else  if(this.directionOfTarget == this.directionFactory!.LEFT) {
 
-            if(this.getOwnerLayerInterface()!.getXP() < this.lastTrackingLayerInterface!.getXP() + this.MIN_DISTANCE) {
+            if(this.getOwnerLayerInterface()!.getXP() < (this.lastTrackingLayerInterface!.getXP() + this.MIN_DISTANCE | 0)) {
 
 
 
@@ -653,6 +653,8 @@ export class DiveAndDirectionalTrackingAI extends BasicAI implements TrackingEve
             TrackingEventHandler.getInstance()!.removeListener(this);
 
             DestroyedEventHandler.getInstance()!.removeListener(this);
+
+            this.list.clear();
 
 
         }

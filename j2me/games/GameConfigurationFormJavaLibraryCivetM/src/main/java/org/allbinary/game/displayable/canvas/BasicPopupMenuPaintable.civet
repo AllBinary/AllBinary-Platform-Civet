@@ -39,6 +39,9 @@ import { Animation } from '../../../../../org/allbinary/animation/Animation.js';
 import { NullAnimationFactory } from '../../../../../org/allbinary/animation/NullAnimationFactory.js';
 //not GWT import const NullAnimationFactory
 
+import { TextAnimation } from '../../../../../org/allbinary/animation/text/TextAnimation.js';
+//not GWT import const TextAnimation
+
 import { RectangleFilledAnimation } from '../../../../../org/allbinary/animation/vector/RectangleFilledAnimation.js';
 //not GWT import const RectangleFilledAnimation
 
@@ -105,6 +108,8 @@ import { SWTJOGLProcessor } from '../../../../../org/allbinary/graphics/threed/S
 
 
 //Current folder imports from return types, extended types, and scope (deduplicated)
+
+const jr$imul = globalThis.Math.imul;
 
 export class BasicPopupMenuPaintable extends Paintable implements UpdateMyFontInterface {
 
@@ -175,7 +180,7 @@ export class BasicPopupMenuPaintable extends Paintable implements UpdateMyFontIn
 
 
         if(J2MEUtil.isHTML() || isOpenGL) {
-            BORDER= MyFontProcessor.defaultCharWidth(font) / 2;
+            BORDER= (MyFontProcessor.defaultCharWidth(font) / 2 | 0);
 
 
         }
@@ -187,18 +192,18 @@ export class BasicPopupMenuPaintable extends Paintable implements UpdateMyFontIn
         }
 
         else {
-            BORDER= MyFontProcessor.defaultCharWidth(font) * 2;
+            BORDER= MyFontProcessor.defaultCharWidth(font) * 2 | 0;
 
 
         }
 
         this.BORDER= BORDER;
 
-        this.heightOffset= this.rectangle.getHeight() - (font.getHeight() * BasicPopupMenuPaintable.NAME.length);
+        this.heightOffset= this.rectangle.getHeight() - (jr$imul(font.getHeight(), BasicPopupMenuPaintable.NAME.length)) | 0;
 
 
         if(OpenGLFeatureUtil.getInstance()!.isAnyThreed()) {
-            this.heightOffset -= font.getHeight() + 2;
+            this.heightOffset= this.heightOffset - (font.getHeight() + 2) | 0;
 
 
             if(AndroidUtil.isAndroid()) {
@@ -208,7 +213,7 @@ export class BasicPopupMenuPaintable extends Paintable implements UpdateMyFontIn
             }
 
             else {
-                this.heightOffset -= font.getHeight() + 2;
+                this.heightOffset= this.heightOffset - (font.getHeight() + 2) | 0;
 
 
             }
@@ -216,7 +221,16 @@ export class BasicPopupMenuPaintable extends Paintable implements UpdateMyFontIn
 
         }
 
-        this.offset= (this.heightOffset>>1) + ((SWTJOGLProcessor.getInstance()!.isJOGL() ? 4 : 0));
+        this.offset= (this.heightOffset>>1) + ((SWTJOGLProcessor.getInstance()!.isJOGL() ? 4 : 0)) | 0;
+
+
+        if(!TextAnimation.isFontTextureOffset()) {
+            this.BORDER= this.rectangle.getWidth()>>1;
+
+            this.offset= (this.rectangle.getHeight() - (jr$imul(font.getHeight(), this.label.length)))>>1;
+
+
+        }
 
         this.myFontProcessor= MyFontProcessor.getInstance();
 
@@ -275,7 +289,7 @@ export class BasicPopupMenuPaintable extends Paintable implements UpdateMyFontIn
 
         this.basicSetColorUtil!.setBasicColorP(graphics, this.foregroundBasicColor);
 
-        this.drawStringUtil!.paintVerticle(graphics, this.label, x + this.BORDER, y + this.offset, 0);
+        this.drawStringUtil!.paintVerticle(graphics, this.label, (x + this.BORDER | 0), (y + this.offset | 0), 0);
 
         graphics.drawRect(x, y, width, height);
 

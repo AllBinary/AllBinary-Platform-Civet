@@ -171,14 +171,14 @@ export class PathAnimation extends Animation {
                     let point: GPoint;;
 
 
-                    let start: number = size - 2;;
+                    let start: number = size - 2 | 0;;
 
 
 
 
 
                     for (
-                        let index: number = 0;index < size - 1; index++) {
+                        let index: number = 0;index < (size - 1 | 0); index++) {
 
                         if(index == start) {
                             this.setBasicColorP(this.startColor);
@@ -208,7 +208,7 @@ export class PathAnimation extends Animation {
 
                         point= geographicMapCellPosition!.getMidPoint();
 
-                        geographicMapCellPosition= list.get(index + 1) as unknown as GeographicMapCellPosition;
+                        geographicMapCellPosition= list.get((index + 1 | 0)) as unknown as GeographicMapCellPosition;
 
                         nextPoint= geographicMapCellPosition!.getMidPoint();
 

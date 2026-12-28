@@ -69,6 +69,9 @@ import { AngleFactory } from '../../../../../org/allbinary/math/AngleFactory.js'
 import { BasicWeaponPart } from './BasicWeaponPart.js';
 //sameFolderImports - not GWT import - same folder const BasicWeaponPart
 
+function jr$div(a: number, b: number): number { if (b === 0) jr$zero(); return a / b | 0; }
+function jr$zero(): never { const type: any = (globalThis as any).java?.lang?.ArithmeticException; if (type) throw new type("/ by zero"); const e: any = new Error("/ by zero"); e.name = "java.lang.ArithmeticException"; throw e; }
+
 export class ArcedMultiBeamWeaponPart extends BasicWeaponPart {
 
 
@@ -89,16 +92,16 @@ export class ArcedMultiBeamWeaponPart extends BasicWeaponPart {
     }
 
 
-    readonly TOTAL_ANGLE: number = globalThis.Math.trunc(AngleFactory.getInstance()!.TOTAL_ANGLE);
+    readonly TOTAL_ANGLE: number = AngleFactory.getInstance()!.TOTAL_ANGLE;
 
     //@Throws(Exception.constructor)
 
     public processScore(allbinaryLayerManager: AllBinaryLayerManager, angle: number, otherAngle: number, weaponProperties: WeaponProperties, scoreableInterface: ScoreableInterface){
 
-        let increment: number = (globalThis.Math.trunc((this.total - 1) / this.TOTAL_ANGLE));;
+        let increment: number = ((jr$div((this.total - 1) | 0, this.TOTAL_ANGLE)) << 16 >> 16);;
 
 
-        let minAngle: number = (angle - ((increment * this.total)>>1));;
+        let minAngle: number = ((angle - ((increment * this.total)>>1)) << 16 >> 16);;
 
 
         let next: number = 0;;
@@ -112,11 +115,11 @@ export class ArcedMultiBeamWeaponPart extends BasicWeaponPart {
 
         for (
             let index: number = 0;index < this.total; index++) {
-            weaponLayer= this.weaponLayerCircularStaticPool!.getInstanceWeaponLayer(this.getOwnerLayerInterface(), this.relativeRelationship!.getX(), this.relativeRelationship!.getY(), 0, globalThis.Math.trunc((minAngle + increment)), globalThis.Math.trunc(otherAngle), weaponProperties, scoreableInterface);
+            weaponLayer= this.weaponLayerCircularStaticPool!.getInstanceWeaponLayer(this.getOwnerLayerInterface(), this.relativeRelationship!.getX(), this.relativeRelationship!.getY(), 0, (minAngle + increment), otherAngle, weaponProperties, scoreableInterface);
 
             allbinaryLayerManager!.append(weaponLayer);
 
-            next += increment;
+            next= next + increment | 0;
 
         }
 

@@ -326,7 +326,7 @@ export class CommandFormInputProcessor extends BasicMenuInputProcessor {
 
     public processMotionInputs(): number{
 
-        let lastIndex: number = this.motionGestureEventList!.size() - 1;;
+        let lastIndex: number = this.motionGestureEventList!.size() - 1 | 0;;
 
 
         if(lastIndex >= 0) {
@@ -369,7 +369,7 @@ export class CommandFormInputProcessor extends BasicMenuInputProcessor {
                 let index: number = this.form.getSelectedIndexForPoint(point)!;;
 
 
-                if(index !=  -1) {
+                if(index !=   -1) {
                     PrimaryPlayerQueueFactory.getInstance()!.add(SelectSound.getInstance());
 
 

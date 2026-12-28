@@ -124,6 +124,10 @@ import { Rectangle } from './Rectangle.js';
 import { Color } from './Color.js';
 //sameFolderImports - not GWT import - same folder const Color
 
+function jr$btext(a: any, unbox: any, text: any): string { return a == null ? 'null' : text ? text(unbox(a)) : String(unbox(a)); }
+function jr$null(): never { throw new TypeError('null'); }
+function jr$num(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.doubleValue ? a.doubleValue() : a.longValue ? a.longValue() : a.valueOf(); }
+
 export class MotionRectanglesImageInputOutput
     extends Object
     implements ImageIOInterface {
@@ -181,7 +185,7 @@ export class MotionRectanglesImageInputOutput
         }
 
         else {
-            this.logUtil!.putF("No Motion Rectangle Results for Frame: " + frame, this, commonStrings!.SAVE);
+            this.logUtil!.putF("No Motion Rectangle Results for Frame: " + jr$btext(frame, jr$num, null), this, commonStrings!.SAVE);
 
 
         }
@@ -200,7 +204,7 @@ export class MotionRectanglesImageInputOutput
 
         filePathStringBuffer!.append(ImageOutputData.SAVE_PATH);
 
-        filePathStringBuffer!.append(LongUtil.fillIn(frame.toString()));
+        filePathStringBuffer!.append(LongUtil.fillIn(jr$btext(jr$num(frame), jr$num, null)));
 
         filePathStringBuffer!.append("_");
 
@@ -238,7 +242,7 @@ export class MotionRectanglesImageInputOutput
         this.logUtil!.putF("Motion Image File Path 2: " + filePathStringBuffer3!.toString(), this, commonStrings!.SAVE);
 
 
-        let bufferedImageCacheables: BufferedImageCacheable[] = new Array(this.NUMBER_OF_IMAGES);;
+        let bufferedImageCacheables: BufferedImageCacheable[] = new Array(this.NUMBER_OF_IMAGES).fill(null);;
 
 
         let imageComparisonInfo: ImageComparisonResult = motionRectangles!.getImageComparisonResult()!;;
@@ -274,7 +278,7 @@ export class MotionRectanglesImageInputOutput
 
         let bufferedImageGraphicsArray: Graphics[];;
 
-        bufferedImageGraphicsArray= new Array(this.NUMBER_OF_IMAGES);
+        bufferedImageGraphicsArray= new Array(this.NUMBER_OF_IMAGES).fill(null);
 
 
 

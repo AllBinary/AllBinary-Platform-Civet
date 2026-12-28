@@ -45,6 +45,13 @@ import { Calendar } from '../../../java/util/Calendar.js';
 
 //Current folder imports from return types, extended types, and scope (deduplicated)
 
+function jr$big(a: any): any { return (globalThis as any).BigInt(a); }
+function jr$int(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.intValue(); }
+function jr$long(a: any): any { const b = (globalThis as any).BigInt.asIntN(64, a); return b >= -9007199254740991 && b <= 9007199254740991 ? Number(b) : b; }
+function jr$lsub(a: any, b: any): any { if (typeof a === 'number' && typeof b === 'number') { const c = a - b; if (jr$safe(c)) return c; }; return jr$long(jr$big(a) - jr$big(b)); }
+function jr$null(): never { throw new TypeError('null'); }
+function jr$safe(a: number): boolean { return a >= -9007199254740991 && a <= 9007199254740991; }
+
 export class TimeUtil
     extends Object {
 
@@ -65,16 +72,16 @@ export class TimeUtil
 
     public setCalendar(calendar: Calendar, yearString: string, monthString: string, dayString: string, hourString: string){
 
-        let year: number = new Integer(yearString).intValue()!;;
+        let year: number = jr$int(new Integer(yearString));;
 
 
-        let month: number = new Integer(monthString).intValue()!;;
+        let month: number = jr$int(new Integer(monthString));;
 
 
-        let day: number = new Integer(dayString).intValue()!;;
+        let day: number = jr$int(new Integer(dayString));;
 
 
-        let hour: number = new Integer(hourString).intValue()!;;
+        let hour: number = jr$int(new Integer(hourString));;
 
         calendar.set(year, month, day, hour, 0);
 
@@ -83,22 +90,22 @@ export class TimeUtil
 
     public setCalendarWithTime(calendar: Calendar, yearString: string, monthString: string, dayString: string, hourString: string, minuteString: string, secondString: string){
 
-        let year: number = new Integer(yearString).intValue()!;;
+        let year: number = jr$int(new Integer(yearString));;
 
 
-        let month: number = new Integer(monthString).intValue()!;;
+        let month: number = jr$int(new Integer(monthString));;
 
 
-        let day: number = new Integer(dayString).intValue()!;;
+        let day: number = jr$int(new Integer(dayString));;
 
 
-        let hour: number = new Integer(hourString).intValue()!;;
+        let hour: number = jr$int(new Integer(hourString));;
 
 
-        let minute: number = new Integer(minuteString).intValue()!;;
+        let minute: number = jr$int(new Integer(minuteString));;
 
 
-        let second: number = new Integer(secondString).intValue()!;;
+        let second: number = jr$int(new Integer(secondString));;
 
         calendar.set(year, month, day, hour, minute, second);
 
@@ -107,22 +114,22 @@ export class TimeUtil
 
     public setExpirationCalendar(calendar: Calendar, yearsString: string, monthsString: string, daysString: string, hoursString: string, minutesString: string, secondsString: string){
 
-        let year: number = calendar.get(Calendar.YEAR) + new Integer(yearsString).intValue();;
+        let year: number = calendar.get(Calendar.YEAR) + jr$int(new Integer(yearsString)) | 0;;
 
 
-        let month: number = calendar.get(Calendar.MONTH) + new Integer(monthsString).intValue();;
+        let month: number = calendar.get(Calendar.MONTH) + jr$int(new Integer(monthsString)) | 0;;
 
 
-        let day: number = calendar.get(Calendar.DAY_OF_MONTH) + new Integer(daysString).intValue();;
+        let day: number = calendar.get(Calendar.DAY_OF_MONTH) + jr$int(new Integer(daysString)) | 0;;
 
 
-        let hour: number = calendar.get(Calendar.HOUR) + new Integer(hoursString).intValue();;
+        let hour: number = calendar.get(Calendar.HOUR) + jr$int(new Integer(hoursString)) | 0;;
 
 
-        let minute: number = calendar.get(Calendar.MINUTE) + new Integer(minutesString).intValue();;
+        let minute: number = calendar.get(Calendar.MINUTE) + jr$int(new Integer(minutesString)) | 0;;
 
 
-        let second: number = calendar.get(Calendar.SECOND) + new Integer(secondsString).intValue();;
+        let second: number = calendar.get(Calendar.SECOND) + jr$int(new Integer(secondsString)) | 0;;
 
         calendar.set(year, month, day, hour, minute, second);
 
@@ -142,7 +149,7 @@ export class TimeUtil
 
 
         //if statement needs to be on the same line and ternary does not work the same way.
-        return timeDelta - time;
+        return jr$lsub(timeDelta, time);
 
     }
 

@@ -97,7 +97,7 @@ export class SmallInsert
 
             let idOutData: DataOutputStream = new DataOutputStream(idFile);;
 
-            idOutData!.writeBytes(text + this.string);
+            idOutData!.writeBytes(text + (this.string ?? null));
 
 
 
@@ -137,7 +137,7 @@ export class SmallInsert
 
 
             if(index < 0) {
-                console.log("No such start: " + after + " in: " + this.string);
+                console.log("No such start: " + after + " in: " + (this.string ?? null));
 
 
 
@@ -148,13 +148,13 @@ export class SmallInsert
 
             }
 
-            index= index + after.length;
+            index= index + after.length | 0;
 
 
             let start: string = this.string.substring(0, index)!;;
 
 
-            let end: string = this.string.substring(index + 1, this.string.length)!;;
+            let end: string = this.string.substring((index + 1 | 0), this.string.length)!;;
 
 
             let idFile: FileOutputStream = new FileOutputStream(this.fileName);;
@@ -207,7 +207,7 @@ export class SmallInsert
 
             let idOutData: DataOutputStream = new DataOutputStream(idFile);;
 
-            idOutData!.writeBytes(this.string + text);
+            idOutData!.writeBytes((this.string ?? null) + text);
 
 
 

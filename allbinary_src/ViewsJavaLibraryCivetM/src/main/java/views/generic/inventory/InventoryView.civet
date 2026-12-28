@@ -99,6 +99,10 @@ import { LogConfigTypes } from '../../../org/allbinary/logic/communication/log/c
 
 //Current folder imports from return types, extended types, and scope (deduplicated)
 
+function jr$btext(a: any, unbox: any, text: any): string { return a == null ? 'null' : text ? text(unbox(a)) : String(unbox(a)); }
+function jr$int(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.intValue(); }
+function jr$null(): never { throw new TypeError('null'); }
+
 export class InventoryView extends HttpStoreComponentView implements DomNodeInterface {
 
 
@@ -133,7 +137,7 @@ export class InventoryView extends HttpStoreComponentView implements DomNodeInte
 
             let itemVector: BasicArrayList = inventoryEntityInterface!.getItems(StoreFrontFactory.getInstance(this.getTransformInfoInterface()!.getStoreName()))!;;
 
-            inventoryNode!.appendChild(ModDomHelper.createNameValueNodes(document, SearchData.TOTAL_NUMBER_ITEMS_ON_THIS_PAGE, new Integer(itemVector!.size()).toString()));
+            inventoryNode!.appendChild(ModDomHelper.createNameValueNodes(document, SearchData.TOTAL_NUMBER_ITEMS_ON_THIS_PAGE, jr$btext(jr$int(new Integer(itemVector!.size())), jr$int, null)));
 
 
             let size: number = itemVector!.size()!;;

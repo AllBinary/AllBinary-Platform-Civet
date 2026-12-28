@@ -78,6 +78,9 @@ import { CommandTextItem } from './CommandTextItem.js';
 import { ABCustomItem } from './ABCustomItem.js';
 //sameFolderImports - not GWT import - same folder const ABCustomItem
 
+function jr$bool(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.booleanValue ? a.booleanValue() : a.valueOf(); }
+function jr$null(): never { throw new TypeError('null'); }
+
 export class CommandTextItemArrayFactory
     extends Object {
 
@@ -139,7 +142,7 @@ export class CommandTextItemArrayFactory
                 let aBoolean: Boolean = this.visitorInterface!.visit(command) as unknown as Boolean;;
 
 
-                if(aBoolean.valueOf()) {
+                if(jr$bool(aBoolean)) {
                     textItem= new CommandTextItem(command, ImageItem.LAYOUT_DEFAULT, StringUtil.getInstance()!.EMPTY_STRING, backgroundBasicColor, foregroundBasicColor);
 
                     this.list.add(textItem);
@@ -153,7 +156,7 @@ export class CommandTextItemArrayFactory
         }
 
 
-        let textItemArray: ABCustomItem[] = new Array(this.list.size());;
+        let textItemArray: ABCustomItem[] = new Array(this.list.size()).fill(null);;
 
 
         let size2: number = textItemArray!.length;;

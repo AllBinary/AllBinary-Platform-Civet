@@ -145,6 +145,8 @@ import { ImageCacheBase } from './ImageCacheBase.js';
 //sameFolderImports - not GWT import - same folder const HTMLEndProcessor
 import { ImageFactory } from './ImageFactory.js';
 //sameFolderImports - not GWT import - same folder const ImageFactory
+
+const jr$imul = globalThis.Math.imul;
 type NotHTMLProcessor = InstanceType<ImageCache['NotHTMLProcessor']>;
 type NotHTMLEndProcessor = InstanceType<ImageCache['NotHTMLEndProcessor']>;
 type HTMLEndProcessor = InstanceType<ImageCache['HTMLEndProcessor']>;
@@ -163,7 +165,7 @@ export class ImageCache extends ImageCacheBase {
 
 
                 public process(){
-                    concurrentImageLoadingProcessor!.runTask();
+                    outer$ImageCache!.concurrentImageLoadingProcessor!.runTask();
 
                 }
 
@@ -195,11 +197,7 @@ export class ImageCache extends ImageCacheBase {
 
                 public process(){
 
-                    let size: number = gdResources!.currentLayoutRequiredTotal;;
-
-
-                    //Otherwise - statement - EmptyStmt
-
+                    let size: number = outer$ImageCache!.gdResources!.currentLayoutRequiredTotal;;;
 
                     if(size == 0) {
 
@@ -210,13 +208,13 @@ export class ImageCache extends ImageCacheBase {
 
                     }
 
-                    else  if(totalLoaded > globalThis.Math.trunc(size / 12)) {
+                    else  if(outer$ImageCache!.totalLoaded > (size / 12 | 0)) {
 
                         let progressCanvas: ProgressCanvas = ProgressCanvasFactory.getInstance()!;;
 
                         progressCanvas!.endIfPaintedSinceStart();
 
-                        endProcessor= new outer$ImageCache.NotHTMLEndProcessor();
+                        outer$ImageCache!.endProcessor= new outer$ImageCache.NotHTMLEndProcessor();
 
 
                     }
@@ -339,7 +337,7 @@ export class ImageCache extends ImageCacheBase {
             let abCanvas: AllBinaryGameCanvas = abToGBUtil!.abCanvas as unknown as AllBinaryGameCanvas;;
 
 
-            while(this.loadNowList!.isEmpty() && (!abCanvas!.isInitialized() || (abCanvas!.isInitialized() && this.hasAnyLazyAnimationFactories)) && !this.progressEnded) {
+            while(this.loadNowList!.isEmpty() && (!abCanvas!.isInitialized() || (abCanvas!.isInitialized() && this.hasAnyLazyAnimationFactories)) &&  !this.progressEnded) {
                 Thread.sleep(120);
 
             }
@@ -516,7 +514,7 @@ export class ImageCache extends ImageCacheBase {
 
     public loadImages(){
 
-        while(!this.loadList!.isEmpty() || !this.loadNowList!.isEmpty()) {
+        while(!this.loadList!.isEmpty() ||  !this.loadNowList!.isEmpty()) {
             this.loadImageForAnimations();
 
             this.loadNextImage();
@@ -542,7 +540,7 @@ export class ImageCache extends ImageCacheBase {
 
     public loadRemainingAnimations(){
 
-        while(!this.loadAfterList!.isEmpty() || !this.loadNowList!.isEmpty()) {
+        while(!this.loadAfterList!.isEmpty() ||  !this.loadNowList!.isEmpty()) {
 
             while(!this.loadNowList!.isEmpty()) {
                 this.loadImageForAnimation();
@@ -664,7 +662,7 @@ export class ImageCache extends ImageCacheBase {
                 if(image.setReady()) {
 
                     if(image.isReady()) {
-                        this.totalLoaded++;
+                        this.totalLoaded= this.totalLoaded + 1 | 0;
 
 
 
@@ -761,7 +759,7 @@ export class ImageCache extends ImageCacheBase {
 
 
         if(image == NullImage.NULL_IMAGE) {
-            this.volume += width * height;
+            this.volume= this.volume + jr$imul(width, height) | 0;
 
 
             if(this.volume > 32000) {
@@ -777,14 +775,14 @@ export class ImageCache extends ImageCacheBase {
 
             if(this.nextIndex > this.widths.length - 1) {
 
-                if(foundIndex ==  -1) {
+                if(foundIndex ==   -1) {
                     foundIndex= this.nextIndex;
 
                     this.widths[this.nextIndex]= width;
 
                     this.heights[this.nextIndex]= height;
 
-                    this.nextIndex++;
+                    this.nextIndex= this.nextIndex + 1 | 0;
 
 
                 }

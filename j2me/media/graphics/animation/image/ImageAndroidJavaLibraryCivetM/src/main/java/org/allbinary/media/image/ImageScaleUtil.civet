@@ -84,6 +84,10 @@ import { AndroidImageInterface } from '../../../../org/microemu/android/device/A
 
 //Current folder imports from return types, extended types, and scope (deduplicated)
 
+const jr$fround = globalThis.Math.fround;
+function jr$null(): never { throw new TypeError('null'); }
+function jr$num(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.doubleValue ? a.doubleValue() : a.longValue ? a.longValue() : a.valueOf(); }
+
 export class ImageScaleUtil
     extends Object {
 
@@ -136,10 +140,10 @@ export class ImageScaleUtil
 
     public createImage3(imageCache: ImageCache, originalImage: Image, scaleNominatorX: number, scaleDenominatorX: number, scaleNominatorY: number, scaleDenominatorY: number, cached: boolean, mutable: boolean): Image{
 
-        let scaleX: number = scaleNominatorX / scaleDenominatorX;;
+        let scaleX: number = jr$fround(scaleNominatorX / scaleDenominatorX);;
 
 
-        let scaleY: number = scaleNominatorY / scaleDenominatorY;;
+        let scaleY: number = jr$fround(scaleNominatorY / scaleDenominatorY);;
 
 
 
@@ -177,13 +181,13 @@ export class ImageScaleUtil
             let scaleX2Float: number = this.scaleXBasicArrayList!.get(index);;
 
 
-            let scaleX2: number = scaleX2Float!!;;
+            let scaleX2: number = jr$num(scaleX2Float);;
 
 
             let scaleY2Float: number = this.scaleYBasicArrayList!.get(index);;
 
 
-            let scaleY2: number = scaleY2Float!!;;
+            let scaleY2: number = jr$num(scaleY2Float);;
 
 
             if(scaleX2 == scaleX && scaleY2 == scaleY) {

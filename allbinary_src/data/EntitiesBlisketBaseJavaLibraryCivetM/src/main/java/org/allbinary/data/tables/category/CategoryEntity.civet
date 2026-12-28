@@ -136,14 +136,6 @@ export class CategoryEntity extends AbSqlBean implements CategoryEntityInterface
     insert(...args: any[]): any {
 
 
-        if (args.length === 1 && args[0] instanceof Category) return this.insert$overload1(args[0]);
-
-        if (args.length === 1 && args[0] instanceof BasicArrayList) return this.insert$overload2(args[0]);
-
-        if (args.length === 1 && args[0] == null) return this.insert$overload1(args[0]);
-
-        if (args.length === 1 && args[0] == null) return this.insert$overload2(args[0]);
-
         if (args.length === 1) return this.insert$overload1(args[0]);
 
         if (args.length === 1) return this.insert$overload2(args[0]);

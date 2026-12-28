@@ -89,10 +89,10 @@ export class RTSScrollSelectionFormFactory
         let displayInfo: DisplayInfoSingleton = DisplayInfoSingleton.getInstance()!;;
 
 
-        let menuX: number = CommonButtons.getInstance()!.STANDARD_BUTTON_SIZE + touchButtonLocationHelper!.getColumnsRemainderHalf();;
+        let menuX: number = CommonButtons.getInstance()!.STANDARD_BUTTON_SIZE + touchButtonLocationHelper!.getColumnsRemainderHalf() | 0;;
 
 
-        let width: number = displayInfo!.getLastWidth() - (menuX * 2);;
+        let width: number = displayInfo!.getLastWidth() - (menuX * 2) | 0;;
 
 
         let menuRectangle: Rectangle = new Rectangle(PointFactory.getInstance()!.createXY(menuX, 16), width, CommonButtons.getInstance()!.STANDARD_BUTTON_SIZE);;

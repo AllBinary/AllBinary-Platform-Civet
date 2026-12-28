@@ -175,9 +175,15 @@ export class DemoGameMidlet extends GameMidlet {
 
 
     //@Throws(Exception.constructor)
-    //@Synchronized //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
 
     public setDemo(){
+
+
+        //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
+        //synchronized(this.lockObject) 
+
+        //mutex.withLock
+
         this.logUtil!.putF(this.commonStrings!.START, this, "setDemo");
 
 
@@ -187,13 +193,21 @@ export class DemoGameMidlet extends GameMidlet {
 
         PrimaryThreadPool.getInstance()!.runTask(new DemoRunnable(this));
 
+
+
     }
 
 
     //@Throws(Exception.constructor)
-    //@Synchronized //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
 
     public createGame(){
+
+
+        //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
+        //synchronized(this.lockObject) 
+
+        //mutex.withLock
+
 
         let CREATE_GAME: string = "createGame";;
 
@@ -212,6 +226,8 @@ export class DemoGameMidlet extends GameMidlet {
         PrimaryThreadPool.getInstance()!.runTask(new CreateGameRunnable(this, hashtable));
 
         this.logUtil!.putF(this.commonStrings!.END, this, CREATE_GAME);
+
+
 
     }
 

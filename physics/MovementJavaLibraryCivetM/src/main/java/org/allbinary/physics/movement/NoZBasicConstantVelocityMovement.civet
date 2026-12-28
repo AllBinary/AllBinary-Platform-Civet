@@ -63,6 +63,12 @@ import { AngleFactory } from '../../../../org/allbinary/math/AngleFactory.js';
 import { Movement } from './Movement.js';
 //sameFolderImports - not GWT import - same folder const Movement
 
+function jr$big(a: any): any { return (globalThis as any).BigInt(a); }
+function jr$l2i(a: any): number { return typeof a === 'number' ? a | 0 : Number((globalThis as any).BigInt.asIntN(32, a)); }
+function jr$ldiv(a: any, b: any): any { if (b == 0) jr$zero(); return typeof a === 'number' && typeof b === 'number' ? globalThis.Math.trunc(a / b) + 0 : jr$long(jr$big(a) / jr$big(b)); }
+function jr$long(a: any): any { const b = (globalThis as any).BigInt.asIntN(64, a); return b >= -9007199254740991 && b <= 9007199254740991 ? Number(b) : b; }
+function jr$zero(): never { const type: any = (globalThis as any).java?.lang?.ArithmeticException; if (type) throw new type("/ by zero"); const e: any = new Error("/ by zero"); e.name = "java.lang.ArithmeticException"; throw e; }
+
 export class NoZBasicConstantVelocityMovement extends Movement implements VelocityInterfaceCompositeInterface {
 
 
@@ -98,10 +104,10 @@ export class NoZBasicConstantVelocityMovement extends Movement implements Veloci
         let scaleFactorValue: number = this.speedBasicDecimal!.getScaledFactorValue()!;;
 
 
-        let xVector: number = globalThis.Math.trunc((this.axisMathVectorUtil!.calculateX(radius, angle) / scaleFactorValue));;
+        let xVector: number = jr$l2i(jr$ldiv(this.axisMathVectorUtil!.calculateX(radius, angle), scaleFactorValue));;
 
 
-        let yVector: number = globalThis.Math.trunc((this.axisMathVectorUtil!.calculateY(radius, angle) / scaleFactorValue));;
+        let yVector: number = jr$l2i(jr$ldiv(this.axisMathVectorUtil!.calculateY(radius, angle), scaleFactorValue));;
 
         layer.moveDXYZ(xVector, yVector, 0);
 

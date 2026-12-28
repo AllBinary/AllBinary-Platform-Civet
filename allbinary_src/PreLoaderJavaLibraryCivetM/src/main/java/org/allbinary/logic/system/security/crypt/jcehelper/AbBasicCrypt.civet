@@ -163,7 +163,7 @@ export class AbBasicCrypt
             let encrypted: number[] = this.cipher.doFinal(array)!;;
 
 
-            let result: number[] = new Array(ivArray!.length + encrypted.length).fill(0);;
+            let result: number[] = new Array((ivArray!.length + encrypted.length | 0)).fill(0);;
 
             PreLogUtil.put("ivArray Length: " + ivArray!.length, this, "encrypt");
 

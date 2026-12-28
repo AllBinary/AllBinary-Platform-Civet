@@ -103,6 +103,10 @@ import { LogConfigTypes } from '../../../../../../../../../org/allbinary/logic/c
 
 //Current folder imports from return types, extended types, and scope (deduplicated)
 
+function jr$bool(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.booleanValue ? a.booleanValue() : a.valueOf(); }
+function jr$btext(a: any, unbox: any, text: any): string { return a == null ? 'null' : text ? text(unbox(a)) : String(unbox(a)); }
+function jr$null(): never { throw new TypeError('null'); }
+
 export class TitleBodyValidation extends Validation implements DomNodeInterface {
 
 
@@ -222,7 +226,7 @@ export class TitleBodyValidation extends Validation implements DomNodeInterface 
     public isValid(): Boolean{
 
         try { 
-            let isValid: Boolean = Boolean.TRUE;;
+            let isValid: Boolean = true;;
 
 
             if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.VIEW)) {
@@ -239,7 +243,7 @@ export class TitleBodyValidation extends Validation implements DomNodeInterface 
             }
 
 
-            if(!this.titleValidation!.isValid().valueOf()) {
+            if(!jr$bool(this.titleValidation!.isValid())) {
                 isValid= false;
 
 
@@ -247,7 +251,7 @@ export class TitleBodyValidation extends Validation implements DomNodeInterface 
 
 
             if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.VIEW)) {
-                this.logUtil!.putF("TitleBodyValidation: " + isValid, this, this.commonStrings!.IS_VALID);
+                this.logUtil!.putF("TitleBodyValidation: " + jr$btext(isValid, jr$bool, null), this, this.commonStrings!.IS_VALID);
 
 
             }
@@ -358,7 +362,7 @@ export class TitleBodyValidation extends Validation implements DomNodeInterface 
     public toXmlNode(document: Document): Node{
 
         if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.VIEW)) {
-            this.logUtil!.putF("Title Body: " + this.body, this, "toXmlNode(document)");
+            this.logUtil!.putF("Title Body: " + (this.body ?? null), this, "toXmlNode(document)");
 
 
         }

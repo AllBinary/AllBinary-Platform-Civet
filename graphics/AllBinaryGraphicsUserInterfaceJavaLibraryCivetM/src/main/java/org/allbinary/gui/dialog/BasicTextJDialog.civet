@@ -19,7 +19,7 @@
 
 
 
-const Short = (globalThis.java?.lang?.Short ?? class {}) as typeof globalThis.java.lang.Short;
+import { Object } from '../../../../java/lang/Object.js';
 
 //not plain js import { ARunnable } 
 const ARunnable: typeof import('../../thread/ARunnable.js').ARunnable = globalThis.org.allbinary.thread.ARunnable;
@@ -153,10 +153,10 @@ export class BasicTextJDialog extends JDialog {
 
         this.jButton1!.setText("OK");
 
-        this.jButton1!.addActionListener(((outer$BasicTextJDialog: BasicTextJDialog) => new class extends ActionListener {
+        this.jButton1!.addActionListener(((outer$BasicTextJDialog: any) => new class extends Object  {
 
                     public actionPerformed(evt: ActionEvent){
-                        outer$BasicTextJDialog.jButton1ActionPerformed(evt);
+                        outer$BasicTextJDialog!.jButton1ActionPerformed(evt);
 
                     }
 
@@ -169,7 +169,7 @@ export class BasicTextJDialog extends JDialog {
 
         getContentPane()!.setLayout(layout);
 
-        layout.setHorizontalGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING)!.addGroup(layout.createSequentialGroup()!.addGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING)!.addGroup(layout.createSequentialGroup()!.addGap(80, 80, 80)!.addComponent(this.jButton1))!.addGroup(layout.createSequentialGroup()!.addContainerGap()!.addComponent(this.textJLabel, GroupLayout.DEFAULT_SIZE, 184, Short.MAX_VALUE)))!.addContainerGap()));
+        layout.setHorizontalGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING)!.addGroup(layout.createSequentialGroup()!.addGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING)!.addGroup(layout.createSequentialGroup()!.addGap(80, 80, 80)!.addComponent(this.jButton1))!.addGroup(layout.createSequentialGroup()!.addContainerGap()!.addComponent(this.textJLabel, GroupLayout.DEFAULT_SIZE, 184, 32767)))!.addContainerGap()));
 
         layout.setVerticalGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING)!.addGroup(layout.createSequentialGroup()!.addGap(20, 20, 20)!.addComponent(this.textJLabel, GroupLayout.PREFERRED_SIZE, 20, GroupLayout.PREFERRED_SIZE)!.addGap(30, 30, 30)!.addComponent(this.jButton1)));
 

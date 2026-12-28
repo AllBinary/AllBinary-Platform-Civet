@@ -114,6 +114,10 @@ import { SetAndRemoveProcessor } from './SetAndRemoveProcessor.js';
 import { NextUnremoveableProcessor } from './NextUnremoveableProcessor.js';
 //sameFolderImports - not GWT import - same folder const NextUnremoveableProcessor
 
+function jr$bool(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.booleanValue ? a.booleanValue() : a.valueOf(); }
+function jr$int(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.intValue(); }
+function jr$null(): never { throw new TypeError('null'); }
+
 export class PlayerGameNotificationHud extends GameNotificationHud implements UpdateMyFontInterface {
 
 
@@ -217,7 +221,7 @@ export class PlayerGameNotificationHud extends GameNotificationHud implements Up
 
     add(string: string, seconds: Integer, basicColor: BasicColor, permanent: Boolean){
 
-        if(permanent.valueOf()) {
+        if(jr$bool(permanent)) {
 
             if(this.lastString != string) {
                 this.lastString= string;
@@ -296,6 +300,8 @@ export class PlayerGameNotificationHud extends GameNotificationHud implements Up
 
         this.processor= this.setAndRemoveProcessor;
 
+        this.myFontProcessor= this.updateMyFontProcessor;
+
     }
 
 
@@ -312,7 +318,7 @@ export class PlayerGameNotificationHud extends GameNotificationHud implements Up
         let time: Integer = this.gameNotification!.timeList!.removeAt(0) as unknown as Integer;;
 
 
-        let iTime: number = time.intValue() * 1000;;
+        let iTime: number = jr$int(time) * 1000 | 0;;
 
 
         if(iTime == 0) {
@@ -338,6 +344,8 @@ export class PlayerGameNotificationHud extends GameNotificationHud implements Up
 
         this.processor= this.nextUnremoveableProcessor;
 
+        this.myFontProcessor= this.updateMyFontProcessor;
+
     }
 
 
@@ -356,7 +364,7 @@ export class PlayerGameNotificationHud extends GameNotificationHud implements Up
 
         let time: Integer = this.permanentGameNotification!.timeList!.objectArray[index]! as unknown as Integer;;
 
-        this.timeDelayHelper!.delay= time.intValue() * 1000;
+        this.timeDelayHelper!.delay= jr$int(time) * 1000 | 0;
 
         this.setBasicColorP(this.permanentGameNotification!.colorList!.objectArray[index]! as unknown as BasicColor);
 

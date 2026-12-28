@@ -77,6 +77,8 @@ export class ThreadPool
 
     public static readonly NORMAL_PRIORITY: number = 5;
 
+    readonly lockObject: any = {};
+
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
 
     readonly commonStrings: CommonStrings = CommonStrings.getInstance()!;
@@ -175,9 +177,15 @@ export class ThreadPool
 
     }
 
-    //@Synchronized //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
 
     public runTaskWithPriority(task: PriorityRunnable){
+
+
+        //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
+        //synchronized(this.lockObject) 
+
+        //mutex.withLock
+
 
         if(!this.isAlive) {
             this.init();
@@ -237,11 +245,19 @@ export class ThreadPool
 
         }
 
+
+
     }
 
-    //@Synchronized //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
 
     public runTask(task: Runnable){
+
+
+        //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
+        //synchronized(this.lockObject) 
+
+        //mutex.withLock
+
 
         if(!this.isAlive) {
             this.init();
@@ -258,13 +274,21 @@ export class ThreadPool
 
         }
 
+
+
     }
 
 
     //@Throws(InterruptedException.constructor)
-    //@Synchronized //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
 
     getTask(): Runnable{
+
+
+        //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
+        //synchronized(this.lockObject) 
+
+        //mutex.withLock
+
 
         if(this.taskQueue!.isEmpty()) {
 
@@ -282,18 +306,34 @@ export class ThreadPool
         //if statement needs to be on the same line and ternary does not work the same way.
         return this.taskQueue!.removeAt(0) as unknown as Runnable;
 
+
+
     }
 
-    //@Synchronized //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
 
     public clear(){
+
+
+        //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
+        //synchronized(this.lockObject) 
+
+        //mutex.withLock
+
         this.taskQueue!.clear();
+
+
 
     }
 
-    //@Synchronized //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
 
     public close(){
+
+
+        //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
+        //synchronized(this.lockObject) 
+
+        //mutex.withLock
+
 
         if(this.isAlive) {
             this.isAlive= false;
@@ -304,6 +344,8 @@ export class ThreadPool
 
 
         }
+
+
 
     }
 

@@ -68,7 +68,7 @@ export class SmallBasicColorCacheFactory
 
     readonly INDEX_TO_COLOR: number[] = new Array(this.SIZE).fill(0);
 
-    readonly BASIC_COLOR_ARRAY: BasicColor[] = new Array(this.SIZE);
+    readonly BASIC_COLOR_ARRAY: BasicColor[] = new Array(this.SIZE).fill(null);
 
     colorIndex: number = 0;
 
@@ -83,7 +83,7 @@ export class SmallBasicColorCacheFactory
 
         this.INDEX_TO_COLOR[this.colorIndex]= basicDefaultColor!.intValue();
 
-        this.colorIndex++;
+        this.colorIndex= this.colorIndex + 1 | 0;
 
     }
 
@@ -112,7 +112,7 @@ export class SmallBasicColorCacheFactory
         }
 
 
-        let ALPHA_MASK: number = globalThis.Math.trunc(0xFF000000);;
+        let ALPHA_MASK: number = -16777216;;
 
         basicColor= BasicColorFactory.getInstance()!.createInstanceAN(colorAsInt&ALPHA_MASK, colorAsInt&0x00FFFFFF, StringUtil.getInstance()!.EMPTY_STRING);
 

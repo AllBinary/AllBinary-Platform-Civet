@@ -19,13 +19,13 @@
 
 
 
+import { Object } from '../../../../java/lang/Object.js';
+
 import { Exception } from '../../../../java/lang/Exception.js';
 
 import { System } from '../../../../java/lang/System.js';
 
 import { Integer } from '../../../../java/lang/Integer.js';
-
-const Short = (globalThis.java?.lang?.Short ?? class {}) as typeof globalThis.java.lang.Short;
 
 import { Thread } from '../../../../java/lang/Thread.js';
 
@@ -110,6 +110,9 @@ import { JPanel } from '../../../../javax/swing/JPanel.js';
 
 //Current folder imports from return types, extended types, and scope (deduplicated)
 
+function jr$int(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.intValue(); }
+function jr$null(): never { throw new TypeError('null'); }
+
 export class CreateIconImagesJPanel extends JPanel implements ImageProcessorInputCompositeInterface {
 
 
@@ -130,7 +133,7 @@ export class CreateIconImagesJPanel extends JPanel implements ImageProcessorInpu
         this.imageProcessorInput= imageProcessorInput;
 
 
-        let numberStringArray: string[] = new Array(101);;
+        let numberStringArray: string[] = new Array(101).fill(null);;
 
         numberStringArray[0]= Integer.toString( -1);
 
@@ -166,118 +169,118 @@ export class CreateIconImagesJPanel extends JPanel implements ImageProcessorInpu
 
 
     public process(){
-        ((outer$CreateIconImagesJPanel: CreateIconImagesJPanel) => new class extends Thread {
+        ((outer$CreateIconImagesJPanel: any) => ((outer$CreateIconImagesJPanel: CreateIconImagesJPanel) => new class extends Thread {
 
-                public run(){
+                    public run(){
 
-                    let logUtil: LogUtil = LogUtil.getInstance()!;;
-
-
-                    try { 
-                        let imageUtil: ImageUtil = ImageUtil.getInstance()!;;
+                        let logUtil: LogUtil = LogUtil.getInstance()!;;
 
 
-                        let stringMaker: StringMaker = new StringMaker();;
+                        try { 
+                            let imageUtil: ImageUtil = ImageUtil.getInstance()!;;
 
 
-                        let imageProcessorInput: ImageProcessorInput = outer$CreateIconImagesJPanel.getImageProcessorInput()!;;
+                            let stringMaker: StringMaker = new StringMaker();;
 
 
-                        let files: File[] = imageProcessorInput!.getFiles()!;;
+                            let imageProcessorInput: ImageProcessorInput = outer$CreateIconImagesJPanel.getImageProcessorInput()!;;
 
 
-                        let iconWidthList: BasicArrayList = new BasicArrayListD();;
+                            let files: File[] = imageProcessorInput!.getFiles()!;;
 
 
-                        let iconHeightList: BasicArrayList = new BasicArrayListD();;
-
-                        iconWidthList!.add(864);
-
-                        iconHeightList!.add(864);
+                            let iconWidthList: BasicArrayList = new BasicArrayListD();;
 
 
-                        let ANDROID: string = "android-icon-";;
+                            let iconHeightList: BasicArrayList = new BasicArrayListD();;
+
+                            iconWidthList!.add(864);
+
+                            iconHeightList!.add(864);
 
 
-                        let IOS: string = "ios-icon-";;
+                            let ANDROID: string = "android-icon-";;
 
 
-                        let size: number = iconWidthList!.size()!;;
+                            let IOS: string = "ios-icon-";;
 
 
-                        let width: number = 0;;
+                            let size: number = iconWidthList!.size()!;;
 
 
-                        let height: number = 0;;
+                            let width: number = 0;;
 
 
-
-
-
-                        for (
-                            let index2: number = 0;index2 < size; index2++) {
-                            width= (iconWidthList!.get(index2) as unknown as Integer).intValue();
-
-                            height= (iconHeightList!.get(index2) as unknown as Integer).intValue();
-
-
-                            let generatedBufferedImageArray: BufferedImage[] = imageUtil!.createBufferedImage3(imageProcessorInput!.getBufferedImageArray(), width, height, true)!;;
-
-
-                            let imagePersistanceUtil: ImagePersistanceUtil = ImagePersistanceUtil.getInstance()!;;
+                            let height: number = 0;;
 
 
 
 
 
                             for (
-                                let index: number = 0;index < generatedBufferedImageArray!.length; index++) {
+                                let index2: number = 0;index2 < size; index2++) {
+                                width= jr$int(iconWidthList!.get(index2) as unknown as Integer);
 
-                                let filePath: string = files[index]!.getAbsolutePath()!;;
-
-
-                                let endIndex: number = filePath!.lastIndexOf('\\')!;;
+                                height= jr$int(iconHeightList!.get(index2) as unknown as Integer);
 
 
-                                let path: string = filePath!.substring(0, endIndex + 1)!;;
-
-                                stringMaker!.delete(0, stringMaker!.length());
-
-                                stringMaker!.append(path)!.append(ANDROID)!.appendint(width)!.append(CanvasStrings.getInstance()!._PNG);
+                                let generatedBufferedImageArray: BufferedImage[] = imageUtil!.createBufferedImage3(imageProcessorInput!.getBufferedImageArray(), width, height, true)!;;
 
 
-                                let newFilePath: string = stringMaker!.toString()!;;
+                                let imagePersistanceUtil: ImagePersistanceUtil = ImagePersistanceUtil.getInstance()!;;
 
-                                imagePersistanceUtil!.saveWithBatik(AbFile.createAbFile(newFilePath), generatedBufferedImageArray[index]!);
 
-                                stringMaker!.delete(0, stringMaker!.length());
 
-                                stringMaker!.append(path)!.append(IOS)!.appendint(width)!.append(CanvasStrings.getInstance()!._PNG);
 
-                                newFilePath= stringMaker!.toString();
 
-                                imagePersistanceUtil!.saveWithBatik(AbFile.createAbFile(newFilePath), generatedBufferedImageArray[index]!);
+                                for (
+                                    let index: number = 0;index < generatedBufferedImageArray!.length; index++) {
+
+                                    let filePath: string = files[index]!.getAbsolutePath()!;;
+
+
+                                    let endIndex: number = filePath!.lastIndexOf('\\')!;;
+
+
+                                    let path: string = filePath!.substring(0, (endIndex + 1 | 0))!;;
+
+                                    stringMaker!.delete(0, stringMaker!.length());
+
+                                    stringMaker!.append(path)!.append(ANDROID)!.appendint(width)!.append(CanvasStrings.getInstance()!._PNG);
+
+
+                                    let newFilePath: string = stringMaker!.toString()!;;
+
+                                    imagePersistanceUtil!.saveWithBatik(AbFile.createAbFile(newFilePath), generatedBufferedImageArray[index]!);
+
+                                    stringMaker!.delete(0, stringMaker!.length());
+
+                                    stringMaker!.append(path)!.append(IOS)!.appendint(width)!.append(CanvasStrings.getInstance()!._PNG);
+
+                                    newFilePath= stringMaker!.toString();
+
+                                    imagePersistanceUtil!.saveWithBatik(AbFile.createAbFile(newFilePath), generatedBufferedImageArray[index]!);
+
+                                }
 
                             }
 
-                        }
-
-                        outer$CreateIconImagesJPanel.getParent()!.repaint();
-
-                    }
-                    catch (caught: any) {
-                        {
-                            const e = caught;
-
-                            logUtil!.put(outer$CreateIconImagesJPanel.commonStrings!.EXCEPTION, this, outer$CreateIconImagesJPanel.commonStrings!.RUN, e);
-
+                            outer$CreateIconImagesJPanel.getParent()!.repaint();
 
                         }
+                        catch (caught: any) {
+                            {
+                                const e = caught;
+
+                                logUtil!.put(outer$CreateIconImagesJPanel!.commonStrings!.EXCEPTION, this, outer$CreateIconImagesJPanel!.commonStrings!.RUN, e);
+
+
+                            }
+                        }
+
                     }
 
-                }
-
-            }())(this).start();
+                }())(this))(this).start();
 
     }
 
@@ -303,10 +306,10 @@ export class CreateIconImagesJPanel extends JPanel implements ImageProcessorInpu
 
         this.aboveJButton!.setText("Process");
 
-        this.aboveJButton!.addActionListener(((outer$CreateIconImagesJPanel: CreateIconImagesJPanel) => new class extends ActionListener {
+        this.aboveJButton!.addActionListener(((outer$CreateIconImagesJPanel: any) => new class extends Object  {
 
                     public actionPerformed(evt: ActionEvent){
-                        outer$CreateIconImagesJPanel.aboveJButtonActionPerformed(evt);
+                        outer$CreateIconImagesJPanel!.aboveJButtonActionPerformed(evt);
 
                     }
 
@@ -317,9 +320,9 @@ export class CreateIconImagesJPanel extends JPanel implements ImageProcessorInpu
 
         this.setLayout(layout);
 
-        layout.setHorizontalGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING)!.addGroup(layout.createSequentialGroup()!.addComponent(this.aboveJButton)!.addGap(0, 335, Short.MAX_VALUE)));
+        layout.setHorizontalGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING)!.addGroup(layout.createSequentialGroup()!.addComponent(this.aboveJButton)!.addGap(0, 335, 32767)));
 
-        layout.setVerticalGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING)!.addGroup(layout.createSequentialGroup()!.addContainerGap()!.addComponent(this.aboveJButton)!.addContainerGap(286, Short.MAX_VALUE)));
+        layout.setVerticalGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING)!.addGroup(layout.createSequentialGroup()!.addContainerGap()!.addComponent(this.aboveJButton)!.addContainerGap(286, 32767)));
 
     }
 

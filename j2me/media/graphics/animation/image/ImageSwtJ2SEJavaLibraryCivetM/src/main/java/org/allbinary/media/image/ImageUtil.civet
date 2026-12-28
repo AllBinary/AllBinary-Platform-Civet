@@ -95,6 +95,10 @@ import { Image } from '../../../../org/eclipse/swt/graphics/Image.js';
 
 //Current folder imports from return types, extended types, and scope (deduplicated)
 
+function jr$d2i(a: number): number { return a > -2147483649 && a < 2147483648 ? a | 0 : a !== a ? 0 : a > 0 ? 2147483647 : -2147483648; }
+const jr$fround = globalThis.Math.fround;
+const jr$imul = globalThis.Math.imul;
+
 export class ImageUtil
     extends Object {
 
@@ -162,7 +166,7 @@ export class ImageUtil
         let size: number = bufferedImageArray!.length;;
 
 
-        let scaledBufferedImageArray: Image[] = new Array(size);;
+        let scaledBufferedImageArray: Image[] = new Array(size).fill(null);;
 
 
         let bufferedImage: Image;;
@@ -181,10 +185,10 @@ export class ImageUtil
             imageData= bufferedImage!.getImageData();
 
 
-            let newWidth: number = globalThis.Math.trunc((imageData!.width * percent / 100));;
+            let newWidth: number = ((jr$imul(imageData!.width, percent) / 100 | 0));;
 
 
-            let newHeight: number = globalThis.Math.trunc((imageData!.height * percent / 100));;
+            let newHeight: number = ((jr$imul(imageData!.height, percent) / 100 | 0));;
 
             scaledBufferedImageArray[index]= this.createBufferedImage5(bufferedImage, newWidth, newHeight, scale);
 
@@ -206,7 +210,7 @@ export class ImageUtil
         let size: number = bufferedImageArray!.length;;
 
 
-        let scaledBufferedImageArray: Image[] = new Array(size);;
+        let scaledBufferedImageArray: Image[] = new Array(size).fill(null);;
 
 
         let bufferedImage: Image;;
@@ -225,10 +229,10 @@ export class ImageUtil
             imageData= bufferedImage!.getImageData();
 
 
-            let newWidth: number = globalThis.Math.trunc((imageData!.width * percent));;
+            let newWidth: number = jr$d2i(jr$fround(jr$fround(imageData!.width) * percent));;
 
 
-            let newHeight: number = globalThis.Math.trunc((imageData!.height * percent));;
+            let newHeight: number = jr$d2i(jr$fround(jr$fround(imageData!.height) * percent));;
 
             scaledBufferedImageArray[index]= this.createBufferedImage5(bufferedImage, newWidth, newHeight, scale);
 
@@ -250,7 +254,7 @@ export class ImageUtil
         let size: number = bufferedImageArray!.length;;
 
 
-        let scaledBufferedImageArray: Image[] = new Array(size);;
+        let scaledBufferedImageArray: Image[] = new Array(size).fill(null);;
 
 
 
@@ -302,22 +306,22 @@ export class ImageUtil
         let imageData: ImageData = bufferedImage!.getImageData()!;;
 
 
-        let width: number = imageData!.width;;
+        let width: number = jr$fround(imageData!.width);;
 
 
-        let height: number = imageData!.height;;
+        let height: number = jr$fround(imageData!.height);;
 
 
-        let d_newWidth: number = newWidth;;
+        let d_newWidth: number = jr$fround(newWidth);;
 
 
-        let d_newHeight: number = newHeight;;
+        let d_newHeight: number = jr$fround(newHeight);;
 
 
-        let widthRatio: number = d_newWidth / width;;
+        let widthRatio: number = jr$fround(d_newWidth / width);;
 
 
-        let heightRatio: number = d_newHeight / height;;
+        let heightRatio: number = jr$fround(d_newHeight / height);;
 
 
         let ratioX: number = 1.0;;
@@ -344,9 +348,9 @@ export class ImageUtil
 
 
         if(!scale && allowTranslate) {
-            dx= (newWidth - width) / 2;
+            dx= (jr$fround(jr$fround(newWidth) - width)) / 2;
 
-            dy= (newHeight - height) / 2;
+            dy= (jr$fround(jr$fround(newHeight) - height)) / 2;
 
             this.logUtil!.putF(new StringMaker().append("Translate dx: ")!.appendfloat(dx)!.append(" dy: ")!.appendfloat(dy)!.toString(), this, this.CREATE_BUFFERED_IMAGE);
 
@@ -389,7 +393,7 @@ export class ImageUtil
 
         let imageCanvas: Canvas = new Canvas(parent, SWT.NONE);;
 
-        imageCanvas!.addPaintListener(new class extends PaintListener {
+        imageCanvas!.addPaintListener(new class extends Object  {
 
                 public paintControl(event: PaintEvent){
 
@@ -398,7 +402,7 @@ export class ImageUtil
 
                     let affineTransform: Transform = new Transform(gc.getDevice());;
 
-                    affineTransform!.translate(dx, dy);
+                    affineTransform!.translate(jr$fround(dx), jr$fround(dy));
 
                     gc.setAntialias(SWT.ON);
 

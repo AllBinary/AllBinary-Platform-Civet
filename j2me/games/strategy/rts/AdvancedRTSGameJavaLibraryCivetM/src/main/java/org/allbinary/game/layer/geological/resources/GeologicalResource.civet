@@ -48,7 +48,7 @@ export class GeologicalResource
 
     total: number= 0;
 
-    initTotal: number;
+    initTotal: number= 0;
 
     public constructor(initTotal: number){
 
@@ -71,14 +71,14 @@ export class GeologicalResource
         let max: number = Integer.MAX_VALUE;;
 
 
-        if(this.getTotal() + value > max) {
+        if((this.getTotal() + value | 0) > max) {
             this.setTotal(max);
 
 
         }
 
         else {
-            this.setTotal(this.getTotal() + value);
+            this.setTotal((this.getTotal() + value | 0));
 
 
         }
@@ -88,14 +88,14 @@ export class GeologicalResource
 
     public remove(value: number){
 
-        if(this.getTotal() - value < 0) {
+        if((this.getTotal() - value | 0) < 0) {
             this.setTotal(0);
 
 
         }
 
         else {
-            this.setTotal(this.getTotal() - value);
+            this.setTotal((this.getTotal() - value | 0));
 
 
         }

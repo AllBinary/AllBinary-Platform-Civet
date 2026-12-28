@@ -60,7 +60,7 @@ export class BasicColorUtil
 
     public readonly ZERO_ARRAY: BasicColor[] = [];
 
-    public readonly ALPHA: number = globalThis.Math.trunc(0xFF000000);
+    public readonly ALPHA: number = -16777216;
 
     public readonly isAlpha: boolean = true;
 
@@ -102,7 +102,7 @@ export class BasicColorUtil
 
 
         //if statement needs to be on the same line and ternary does not work the same way.
-        return ((alphaValue<<24)&this.ALPHA) + ((r<<16)&0x00FF0000) + ((g<<8)&0x0000FF00) + (b&0x000000FF);
+        return ((alphaValue<<24)&this.ALPHA) + ((r<<16)&0x00FF0000) + ((g<<8)&0x0000FF00) + (b&0x000000FF) | 0;
 
     }
 
@@ -112,7 +112,7 @@ export class BasicColorUtil
 
 
         //if statement needs to be on the same line and ternary does not work the same way.
-        return ((alphaValue<<24)&this.ALPHA) + color;
+        return ((alphaValue<<24)&this.ALPHA) + color | 0;
 
     }
 

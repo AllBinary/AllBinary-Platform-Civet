@@ -23,8 +23,6 @@ import { Object } from '../../../../../../java/lang/Object.js';
 
 import { Exception } from '../../../../../../java/lang/Exception.js';
 
-import { Long } from '../../../../../../java/lang/Long.js';
-
 import { Calendar } from '../../../../../../java/util/Calendar.js';
 //not GWT import const Calendar
 
@@ -169,6 +167,12 @@ import { StoreFrontInterface } from './StoreFrontInterface.js';
 //sameFolderImports - not GWT import - same folder const StoreFrontInterface
 import { StoreFrontData } from './StoreFrontData.js';
 //sameFolderImports - not GWT import - same folder const StoreFrontData
+
+function jr$bool(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.booleanValue ? a.booleanValue() : a.valueOf(); }
+function jr$btext(a: any, unbox: any, text: any): string { return a == null ? 'null' : text ? text(unbox(a)) : String(unbox(a)); }
+function jr$null(): never { throw new TypeError('null'); }
+function jr$num(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.doubleValue ? a.doubleValue() : a.longValue ? a.longValue() : a.valueOf(); }
+function jr$scmp(a: any, b: any): number { const size = globalThis.Math.min(a.length, b.length); for (let i = 0; i < size; i++) { const c = a.charCodeAt(i) - b.charCodeAt(i); if (c !== 0) return c; }; return a.length - b.length; }
 
 export class StoreFront
     extends Object
@@ -316,7 +320,7 @@ export class StoreFront
 
     isColumn(columnName: string): boolean{
 
-        if(columnName!.compareTo(StoreFrontData.getInstance()!.NAME) == 0 || columnName!.compareTo(UserData.MAINEMAIL) == 0) {
+        if(jr$scmp(columnName, StoreFrontData.getInstance()!.NAME) == 0 || jr$scmp(columnName, UserData.MAINEMAIL) == 0) {
 
 
 
@@ -341,9 +345,9 @@ export class StoreFront
     createPath(...args: any[]): any {
 
 
-        if (args.length === 2 && typeof args[0] === 'string') return this.createPath$overload1(args[0], args[1]);
-
         if (args.length === 3 && typeof args[0] === 'string' && typeof args[1] === 'string') return this.createPath$overload2(args[0], args[1], args[2]);
+
+        if (args.length === 2 && typeof args[0] === 'string') return this.createPath$overload1(args[0], args[1]);
 
         throw new TypeError('No matching overload: createPath'); }
 
@@ -507,7 +511,7 @@ export class StoreFront
             let storeNameEscaped: string = StringEscapeUtils.escapeHtml3(this.name)!;;
 
 
-            if(this.name.compareTo(storeNameEscaped) != 0) {
+            if(jr$scmp(this.name, storeNameEscaped) != 0) {
                 isEscapedCharactersContained= true;
 
 
@@ -554,7 +558,7 @@ export class StoreFront
 
     public isValid(): Boolean{
 
-        let valid: Boolean = Boolean.TRUE;;
+        let valid: Boolean = true;;
 
         valid= this.isNameValid();
 
@@ -730,7 +734,7 @@ export class StoreFront
         }
 
 
-        if(valid.valueOf() == true) {
+        if(jr$bool(valid) == true) {
 
 
 
@@ -1304,9 +1308,9 @@ export class StoreFront
     getPackageLocation(...args: any[]): any {
 
 
-        if (args.length === 0) return this.getPackageLocation$overload1();
-
         if (args.length === 1 && typeof args[0] === 'string') return this.getPackageLocation$overload2(args[0]);
+
+        if (args.length === 0) return this.getPackageLocation$overload1();
 
         throw new TypeError('No matching overload: getPackageLocation'); }
 
@@ -1727,10 +1731,10 @@ export class StoreFront
             }
 
 
-            let viewTotal: number = globalThis.Math.trunc((total * 85) / 100);;
+            let viewTotal: number = ((total * 85 | 0) / 100 | 0);;
 
 
-            let installTotal: number = globalThis.Math.trunc((total * 93) / 100);;
+            let installTotal: number = ((total * 93 | 0) / 100 | 0);;
 
 
             if(current < viewTotal) {
@@ -1740,7 +1744,7 @@ export class StoreFront
 
                 if(file.isDirectory()) {
 
-                    let halfViewTotal: number = globalThis.Math.trunc(viewTotal / 2);;
+                    let halfViewTotal: number = (viewTotal / 2 | 0);;
 
 
                     if(current < halfViewTotal) {
@@ -1750,7 +1754,7 @@ export class StoreFront
                     }
 
                     else  if(current < viewTotal) {
-                        this.installViews(fromDirectoryAbPath, toDirectoryAbPath, current - halfViewTotal, viewTotal - halfViewTotal);
+                        this.installViews(fromDirectoryAbPath, toDirectoryAbPath, (current - halfViewTotal | 0), (viewTotal - halfViewTotal | 0));
 
 
                     }
@@ -1768,13 +1772,13 @@ export class StoreFront
             }
 
             else  if(current < installTotal) {
-                this.installResources(fromDirectoryAbPath, current - viewTotal, installTotal - viewTotal);
+                this.installResources(fromDirectoryAbPath, (current - viewTotal | 0), (installTotal - viewTotal | 0));
 
 
             }
 
             else {
-                this.installMedia(fromDirectoryAbPath, current - installTotal, total - installTotal);
+                this.installMedia(fromDirectoryAbPath, (current - installTotal | 0), (total - installTotal | 0));
 
 
             }
@@ -1936,7 +1940,7 @@ export class StoreFront
         let calendar: Calendar = Calendar.getInstance()!;;
 
 
-        let time: string = new Long(calendar.getTimeInMillis()).toString();;
+        let time: string = (jr$btext(jr$num((calendar.getTimeInMillis())), jr$num, null));;
 
         dataVector!.add(time);
 
@@ -2017,7 +2021,7 @@ export class StoreFront
         let calendar: Calendar = Calendar.getInstance()!;;
 
 
-        let time: string = new Long(calendar.getTimeInMillis()).toString();;
+        let time: string = (jr$btext(jr$num((calendar.getTimeInMillis())), jr$num, null));;
 
         dataHashMap!.put(EntryData.getInstance()!.LASTMODIFIED, time);
 

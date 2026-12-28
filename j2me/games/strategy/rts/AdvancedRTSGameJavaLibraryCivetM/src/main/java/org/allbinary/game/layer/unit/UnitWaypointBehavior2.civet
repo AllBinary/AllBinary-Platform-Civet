@@ -295,7 +295,7 @@ export class UnitWaypointBehavior2 extends UnitWaypointBehavior {
 
         this.closeRange= weaponRange;
 
-        this.sensorRange= weaponRange * 4;
+        this.sensorRange= weaponRange * 4 | 0;
 
         this.associatedAdvancedRTSGameLayer!.waypoint2LogHelperP!.initRange(this.associatedAdvancedRTSGameLayer, this.closeRange, this.sensorRange);
 
@@ -508,7 +508,7 @@ export class UnitWaypointBehavior2 extends UnitWaypointBehavior {
 
             if(this.getCompleteTimeDelayHelper()!.isTimeTNT()) {
 
-                let geographicMapCellPosition: GeographicMapCellPosition = this.currentGeographicMapCellHistoryP!.getTracked()!.get(this.currentGeographicMapCellHistoryP!.getSize() - 1) as unknown as GeographicMapCellPosition;;
+                let geographicMapCellPosition: GeographicMapCellPosition = this.currentGeographicMapCellHistoryP!.getTracked()!.get((this.currentGeographicMapCellHistoryP!.getSize() - 1 | 0)) as unknown as GeographicMapCellPosition;;
 
                 this.associatedAdvancedRTSGameLayer!.teleportTo(geographicMapCellPosition);
 
@@ -770,7 +770,7 @@ export class UnitWaypointBehavior2 extends UnitWaypointBehavior {
 
             else  if(point.getX() < afterNextPoint!.getX()) {
 
-                if(unitLayer!.getXP() + unitLayer!.getHalfWidth() < point.getX()) {
+                if((unitLayer!.getXP() + unitLayer!.getHalfWidth() | 0) < point.getX()) {
                     beyondMidPoint= false;
 
 
@@ -781,7 +781,7 @@ export class UnitWaypointBehavior2 extends UnitWaypointBehavior {
 
             else {
 
-                if(unitLayer!.getXP() + unitLayer!.getHalfWidth() > point.getX()) {
+                if((unitLayer!.getXP() + unitLayer!.getHalfWidth() | 0) > point.getX()) {
                     beyondMidPoint= false;
 
 
@@ -797,7 +797,7 @@ export class UnitWaypointBehavior2 extends UnitWaypointBehavior {
 
             else  if(point.getY() < afterNextPoint!.getY()) {
 
-                if(unitLayer!.getYP() + unitLayer!.getHalfHeight() < point.getY()) {
+                if((unitLayer!.getYP() + unitLayer!.getHalfHeight() | 0) < point.getY()) {
                     beyondMidPoint= false;
 
 
@@ -808,7 +808,7 @@ export class UnitWaypointBehavior2 extends UnitWaypointBehavior {
 
             else {
 
-                if(unitLayer!.getYP() + unitLayer!.getHalfHeight() > point.getY()) {
+                if((unitLayer!.getYP() + unitLayer!.getHalfHeight() | 0) > point.getY()) {
                     beyondMidPoint= false;
 
 
@@ -850,7 +850,7 @@ export class UnitWaypointBehavior2 extends UnitWaypointBehavior {
 
 
         for (
-            let index: number = this.getPossibleTargetList()!.size() - 1;index >= 0; index--) {
+            let index: number = this.getPossibleTargetList()!.size() - 1 | 0;index >= 0; index--) {
 
             let layerInterface: AdvancedRTSGameLayer = this.getPossibleTargetList()!.get(index) as unknown as AdvancedRTSGameLayer;;
 
@@ -920,9 +920,9 @@ export class UnitWaypointBehavior2 extends UnitWaypointBehavior {
 
                 let point: GPoint = this.nextUnvisitedPathGeographicMapCellPosition!.getMidPoint()!;;
 
-                dx= this.associatedAdvancedRTSGameLayer!.getXP() + this.associatedAdvancedRTSGameLayer!.getHalfWidth() - point.getX();
+                dx= this.associatedAdvancedRTSGameLayer!.getXP() + this.associatedAdvancedRTSGameLayer!.getHalfWidth() - point.getX() | 0;
 
-                dy= this.associatedAdvancedRTSGameLayer!.getYP() + this.associatedAdvancedRTSGameLayer!.getHalfHeight() - point.getY();
+                dy= this.associatedAdvancedRTSGameLayer!.getYP() + this.associatedAdvancedRTSGameLayer!.getHalfHeight() - point.getY() | 0;
 
                 this.associatedAdvancedRTSGameLayer!.waypoint2LogHelperP!.processTargeting(this.associatedAdvancedRTSGameLayer, dx, dy);
 
@@ -932,9 +932,9 @@ export class UnitWaypointBehavior2 extends UnitWaypointBehavior {
             else {
                 this.associatedAdvancedRTSGameLayer!.waypoint2LogHelperP!.processTargetingNonWayPoint(this.associatedAdvancedRTSGameLayer, dx, dy);
 
-                dx= (this.associatedAdvancedRTSGameLayer!.getXP() + this.associatedAdvancedRTSGameLayer!.getHalfWidth()) - (this.currentTargetLayerInterfaceP!.getXP() + this.currentTargetLayerInterfaceP!.getHalfWidth());
+                dx= (this.associatedAdvancedRTSGameLayer!.getXP() + this.associatedAdvancedRTSGameLayer!.getHalfWidth()) - (this.currentTargetLayerInterfaceP!.getXP() + this.currentTargetLayerInterfaceP!.getHalfWidth()) | 0;
 
-                dy= (this.associatedAdvancedRTSGameLayer!.getYP() + this.associatedAdvancedRTSGameLayer!.getHalfHeight()) - (this.currentTargetLayerInterfaceP!.getYP() + this.currentTargetLayerInterfaceP!.getHalfHeight());
+                dy= (this.associatedAdvancedRTSGameLayer!.getYP() + this.associatedAdvancedRTSGameLayer!.getHalfHeight()) - (this.currentTargetLayerInterfaceP!.getYP() + this.currentTargetLayerInterfaceP!.getHalfHeight()) | 0;
 
 
             }
@@ -1106,7 +1106,7 @@ export class UnitWaypointBehavior2 extends UnitWaypointBehavior {
 
 
         for (
-            let index: number = list.size() - 1;index >= 0; index--) {
+            let index: number = list.size() - 1 | 0;index >= 0; index--) {
 
             let layerInterface: AdvancedRTSGameLayer = list.get(index) as unknown as AdvancedRTSGameLayer;;
 
@@ -1137,7 +1137,7 @@ export class UnitWaypointBehavior2 extends UnitWaypointBehavior {
 
 
         //if statement needs to be on the same line and ternary does not work the same way.
-        return targetDistance < this.closeRange + layerInterface!.getHalfHeight();
+        return targetDistance < (this.closeRange + layerInterface!.getHalfHeight() | 0);
 
     }
 
@@ -1147,7 +1147,7 @@ export class UnitWaypointBehavior2 extends UnitWaypointBehavior {
 
 
         //if statement needs to be on the same line and ternary does not work the same way.
-        return targetDistance < this.sensorRange + layerInterface!.getHalfHeight();
+        return targetDistance < (this.sensorRange + layerInterface!.getHalfHeight() | 0);
 
     }
 

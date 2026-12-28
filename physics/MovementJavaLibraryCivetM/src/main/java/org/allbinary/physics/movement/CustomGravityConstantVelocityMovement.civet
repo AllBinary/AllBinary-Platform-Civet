@@ -54,13 +54,15 @@ import { BasicDecimal } from '../../../../org/allbinary/logic/math/BasicDecimal.
 import { BasicConstantVelocityMovement } from './BasicConstantVelocityMovement.js';
 //sameFolderImports - not GWT import - same folder const BasicConstantVelocityMovement
 
+function jr$l2i(a: any): number { return typeof a === 'number' ? a | 0 : Number((globalThis as any).BigInt.asIntN(32, a)); }
+
 export class CustomGravityConstantVelocityMovement extends BasicConstantVelocityMovement {
 
 
-    customGravity: number;
+    customGravity: number= 0;
 
     public constructor(speedBasicDecimal: BasicDecimal, customGravity: number){
-        super(speedBasicDecimal, new VelocityProperties(globalThis.Math.trunc(speedBasicDecimal!.getUnscaled()), globalThis.Math.trunc(speedBasicDecimal!.getUnscaled())));
+        super(speedBasicDecimal, new VelocityProperties(jr$l2i(speedBasicDecimal!.getUnscaled()), jr$l2i(speedBasicDecimal!.getUnscaled())));
 
 
         //For kotlin this is before the body of the constructor.

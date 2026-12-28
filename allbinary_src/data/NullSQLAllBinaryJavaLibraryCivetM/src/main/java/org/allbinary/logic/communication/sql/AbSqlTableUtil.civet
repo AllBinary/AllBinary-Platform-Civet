@@ -79,6 +79,8 @@ export class AbSqlTableUtil
     }
 
 
+    readonly lockObject: any = {};
+
     readonly TABLE_LABEL: string = "Table: ";
 
     readonly stringUtil: StringUtil = StringUtil.getInstance()!;
@@ -88,9 +90,15 @@ export class AbSqlTableUtil
     readonly commonSeps: CommonSeps = CommonSeps.getInstance()!;
 
     readonly sqlStrings: SqlStrings = SqlStrings.getInstance()!;
-    //@Synchronized //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
 
     public backupTable(abSqlTable: AbSqlTable): string{
+
+
+        //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
+        //synchronized(this.lockObject) 
+
+        //mutex.withLock
+
 
         let tableName: string = abSqlTable!.getTableName()!;;
 
@@ -100,11 +108,19 @@ export class AbSqlTableUtil
         //if statement needs to be on the same line and ternary does not work the same way.
         return this.TABLE_LABEL + tableName + " Backup Failed";
 
+
+
     }
 
-    //@Synchronized //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
 
     public restoreTable(abSqlTable: AbSqlTable, portion: Portion): string{
+
+
+        //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
+        //synchronized(this.lockObject) 
+
+        //mutex.withLock
+
 
         let tableName: string = abSqlTable!.getTableName()!;;
 
@@ -122,6 +138,8 @@ export class AbSqlTableUtil
 
         //if statement needs to be on the same line and ternary does not work the same way.
         return stringBuffer!.toString();;
+
+
 
     }
 

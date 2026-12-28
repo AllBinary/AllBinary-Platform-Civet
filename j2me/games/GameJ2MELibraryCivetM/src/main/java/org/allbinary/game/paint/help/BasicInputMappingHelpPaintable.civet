@@ -110,7 +110,7 @@ export class BasicInputMappingHelpPaintable extends HelpPaintable {
         let size: number = this.gameInputMappingArray!.length;;
 
 
-        let keyInfo: string[] = new Array(size);;
+        let keyInfo: string[] = new Array(size).fill(null);;
 
 
         let gameInputMapping: GameInputMapping;;
@@ -171,7 +171,7 @@ export class BasicInputMappingHelpPaintable extends HelpPaintable {
             stringBuffer!.append(key.getName());
 
 
-            if(index + 1 < keyList!.size()) {
+            if((index + 1 | 0) < keyList!.size()) {
 
                 if(keyList!.size() == 2) {
                     stringBuffer!.append(commonSeps!.SPACE)!.append(AND);
@@ -181,7 +181,7 @@ export class BasicInputMappingHelpPaintable extends HelpPaintable {
 
                 else {
 
-                    if(index + 2 == keyList!.size()) {
+                    if((index + 2 | 0) == keyList!.size()) {
                         stringBuffer!.append(commonSeps!.COMMA_SEP);
 
                         stringBuffer!.append(AND);

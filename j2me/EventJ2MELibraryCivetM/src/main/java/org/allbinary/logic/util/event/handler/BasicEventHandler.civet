@@ -82,6 +82,8 @@ export class BasicEventHandler
     implements BasicEventHandlerInterface {
 
 
+    readonly lockObject: any = {};
+
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
 
     readonly commonStrings: CommonStrings = CommonStrings.getInstance()!;
@@ -210,7 +212,7 @@ export class BasicEventHandler
                 }
             }
 
-            index++;
+            index= index + 1 | 0;
 
         }
 
@@ -270,7 +272,7 @@ export class BasicEventHandler
                 }
             }
 
-            index++;
+            index= index + 1 | 0;
 
         }
 

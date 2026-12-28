@@ -52,13 +52,13 @@ export class ImageArrayRotationAnimationInfo
 
     imageArray: Image[];
 
-    angleIncrement: number;
+    angleIncrement: number= 0;
 
-    totalAngle: number;
+    totalAngle: number= 0;
 
-    dx: number;
+    dx: number= 0;
 
-    dy: number;
+    dy: number= 0;
 
     public constructor(imageArray: Image[], angleIncrement: number, totalAngle: number, dx: number, dy: number){
 
@@ -97,7 +97,7 @@ export class ImageArrayRotationAnimationInfo
 
 
         //if statement needs to be on the same line and ternary does not work the same way.
-        return AngleInfo.getInstance(this.angleIncrement);;
+        return AngleInfo.getInstance((this.angleIncrement << 16 >> 16));;
 
     }
 

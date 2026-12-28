@@ -56,6 +56,8 @@ export class UserEmailEventNameData
     extends Object {
 
 
+    static readonly CLASS_LOCK_OBJECT: any = {};
+
     static userNameEvenNameHashMap: HashMap<any, any> = StdUtil.getInstance()!.createHashMap()!;
 
     static nextId: number = 0;
@@ -109,9 +111,15 @@ export class UserEmailEventNameData
     public static readonly NEWPASSWORD: UserEmailEventNameData = new UserEmailEventNameData("New Password");
 
     //@Throws(Exception.constructor)
-    //@Synchronized //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
 
     public static getInstance(userEmailEventNameString: string): UserEmailEventNameData{
+
+
+        //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
+        //synchronized(UserEmailEventNameData.CLASS_LOCK_OBJECT) 
+
+        //mutex.withLock
+
 
         let userEmailEventNameData: UserEmailEventNameData = UserEmailEventNameData.userNameEvenNameHashMap!.get(userEmailEventNameString) as unknown as UserEmailEventNameData;;
 
@@ -137,8 +145,12 @@ export class UserEmailEventNameData
 
         }
 
+
+
     }
 
+
+    readonly lockObject: any = {};
 
     eventNameId: number= 0;
 
@@ -155,12 +167,20 @@ export class UserEmailEventNameData
 
     }
 
-    //@Synchronized //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
 
     initNextId(){
+
+
+        //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
+        //synchronized(this.lockObject) 
+
+        //mutex.withLock
+
         this.eventNameId= UserEmailEventNameData.nextId;
 
-        UserEmailEventNameData.nextId++;
+        UserEmailEventNameData.nextId= UserEmailEventNameData.nextId + 1 | 0;
+
+
 
     }
 

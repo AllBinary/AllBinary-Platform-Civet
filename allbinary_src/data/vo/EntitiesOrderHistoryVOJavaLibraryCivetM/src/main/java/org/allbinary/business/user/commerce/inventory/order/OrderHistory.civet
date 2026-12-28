@@ -21,8 +21,6 @@
 
 import { Exception } from '../../../../../../../java/lang/Exception.js';
 
-import { Long } from '../../../../../../../java/lang/Long.js';
-
 //import { Date } from '../../../../../../../java/util/Date.js';
 //not GWT import const Date
 
@@ -111,6 +109,12 @@ import { OrderData } from './OrderData.js';
 //sameFolderImports - not GWT import - same folder const OrderData
 import { OrderHistoryData } from './OrderHistoryData.js';
 //sameFolderImports - not GWT import - same folder const OrderHistoryData
+
+function jr$big(a: any): any { return (globalThis as any).BigInt(a); }
+function jr$long(a: any): any { const b = (globalThis as any).BigInt.asIntN(64, a); return b >= -9007199254740991 && b <= 9007199254740991 ? Number(b) : b; }
+function jr$lparse(a: string): any { return /^[+-]?\d+$/.test(a) ? jr$long(jr$big(a.charAt(0) === '+' ? a.substring(1) : a)) : Number(a); }
+function jr$null(): never { throw new TypeError('null'); }
+function jr$num(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.doubleValue ? a.doubleValue() : a.longValue ? a.longValue() : a.valueOf(); }
 
 export class OrderHistory extends Order implements OrderHistoryInterface {
 
@@ -479,13 +483,13 @@ export class OrderHistory extends Order implements OrderHistoryInterface {
 
         hashMap!.put(OrderHistoryData.CANCELDATE, this.cancelDate);
 
-        hashMap!.put(OrderHistoryData.ORDERDATEFORMATTED, new Date(new Long(this.orderDate).longValue()).toString());
+        hashMap!.put(OrderHistoryData.ORDERDATEFORMATTED, new Date(Number(jr$num(jr$lparse(this.orderDate)))).toString());
 
-        hashMap!.put(OrderHistoryData.SHIPPEDDATEFORMATTED, new Date(new Long(this.shipDate).longValue()).toString());
+        hashMap!.put(OrderHistoryData.SHIPPEDDATEFORMATTED, new Date(Number(jr$num(jr$lparse(this.shipDate)))).toString());
 
-        hashMap!.put(OrderHistoryData.TRANSDATEFORMATTED, new Date(new Long(this.transDate).longValue()).toString());
+        hashMap!.put(OrderHistoryData.TRANSDATEFORMATTED, new Date(Number(jr$num(jr$lparse(this.transDate)))).toString());
 
-        hashMap!.put(OrderHistoryData.CANCELDATEFORMATTED, new Date(new Long(this.cancelDate).longValue()).toString());
+        hashMap!.put(OrderHistoryData.CANCELDATEFORMATTED, new Date(Number(jr$num(jr$lparse(this.cancelDate)))).toString());
 
         hashMap!.put(OrderHistoryData.STATUS, this.status);
 

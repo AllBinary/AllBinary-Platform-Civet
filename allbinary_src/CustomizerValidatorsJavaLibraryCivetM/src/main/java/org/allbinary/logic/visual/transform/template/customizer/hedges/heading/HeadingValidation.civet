@@ -89,6 +89,10 @@ import { LogConfigTypes } from '../../../../../../../../../org/allbinary/logic/c
 import { HeadingData } from './HeadingData.js';
 //sameFolderImports - not GWT import - same folder const HeadingData
 
+function jr$bool(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.booleanValue ? a.booleanValue() : a.valueOf(); }
+function jr$btext(a: any, unbox: any, text: any): string { return a == null ? 'null' : text ? text(unbox(a)) : String(unbox(a)); }
+function jr$null(): never { throw new TypeError('null'); }
+
 export class HeadingValidation extends Validation implements DomNodeInterface {
 
 
@@ -161,13 +165,13 @@ export class HeadingValidation extends Validation implements DomNodeInterface {
     public isValid(): Boolean{
 
         try { 
-            let valid: Boolean = Boolean.TRUE;;
+            let valid: Boolean = true;;
 
 
-            let titleValid: Boolean = Boolean.TRUE;;
+            let titleValid: Boolean = true;;
 
 
-            let logoValid: Boolean = Boolean.TRUE;;
+            let logoValid: Boolean = true;;
 
 
             if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.VIEW)) {
@@ -177,14 +181,14 @@ export class HeadingValidation extends Validation implements DomNodeInterface {
             }
 
 
-            if(!this.title.isValid().valueOf()) {
+            if(!jr$bool(this.title.isValid())) {
                 titleValid= false;
 
 
             }
 
 
-            if(!this.logo.isValid().valueOf()) {
+            if(!jr$bool(this.logo.isValid())) {
                 logoValid= false;
 
 
@@ -197,7 +201,7 @@ export class HeadingValidation extends Validation implements DomNodeInterface {
             }
 
 
-            if(!titleValid.valueOf() && !logoValid.valueOf()) {
+            if(!jr$bool(titleValid) &&  !jr$bool(logoValid)) {
                 valid= false;
 
 
@@ -205,7 +209,7 @@ export class HeadingValidation extends Validation implements DomNodeInterface {
 
 
             if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.VIEW)) {
-                this.logUtil!.putF("HeadingValidation: " + valid, this, this.commonStrings!.IS_VALID);
+                this.logUtil!.putF("HeadingValidation: " + jr$btext(valid, jr$bool, null), this, this.commonStrings!.IS_VALID);
 
 
             }
@@ -244,40 +248,40 @@ export class HeadingValidation extends Validation implements DomNodeInterface {
     public validationInfo(): string{
 
         try { 
-            let valid: Boolean = Boolean.TRUE;;
+            let valid: Boolean = true;;
 
 
-            let titleValid: Boolean = Boolean.TRUE;;
+            let titleValid: Boolean = true;;
 
 
-            let logoValid: Boolean = Boolean.TRUE;;
+            let logoValid: Boolean = true;;
 
 
             let stringBuffer: StringMaker = new StringMaker();;
 
 
-            if(!this.title.isValid().valueOf()) {
+            if(!jr$bool(this.title.isValid())) {
                 titleValid= false;
 
 
             }
 
 
-            if(!this.logo.isValid().valueOf()) {
+            if(!jr$bool(this.logo.isValid())) {
                 logoValid= false;
 
 
             }
 
 
-            if(!titleValid.valueOf() && !logoValid.valueOf()) {
+            if(!jr$bool(titleValid) &&  !jr$bool(logoValid)) {
                 valid= false;
 
 
             }
 
 
-            if(!valid.valueOf()) {
+            if(!jr$bool(valid)) {
                 stringBuffer!.append("Include a title and/or logo for the header.");
 
 

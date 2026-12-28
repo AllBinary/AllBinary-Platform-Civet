@@ -98,9 +98,9 @@ export class ContextConfigurationInterfaceFactory
     getInstance(...args: any[]): any {
 
 
-        if (args.length === 1) return this.getInstance$overload2(args[0]);
-
         if (args.length === 1 && typeof args[0] === 'string') return this.getInstance$overload3(args[0]);
+
+        if (args.length === 1) return this.getInstance$overload2(args[0]);
 
         throw new TypeError('No matching overload: getInstance'); }
 

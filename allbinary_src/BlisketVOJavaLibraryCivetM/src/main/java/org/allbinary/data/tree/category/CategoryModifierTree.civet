@@ -74,6 +74,9 @@ import { CategoryPrivateTree } from './CategoryPrivateTree.js';
 import { CategoryModifierTreeInterface } from './CategoryModifierTreeInterface.js';
 //sameFolderImports - not GWT import - same folder const CategoryModifierTreeInterface
 
+function jr$bool(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.booleanValue ? a.booleanValue() : a.valueOf(); }
+function jr$null(): never { throw new TypeError('null'); }
+
 export class CategoryModifierTree extends CategoryPrivateTree implements CategoryModifierTreeInterface {
 
 
@@ -98,9 +101,15 @@ export class CategoryModifierTree extends CategoryPrivateTree implements Categor
 
     }
 
-    //@Synchronized //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
 
     public insert(parentCategoryInterface: CategoryInterface, newChildCategoryInterface: CategoryInterface){
+
+
+        //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
+        //synchronized(this.lockObject) 
+
+        //mutex.withLock
+
 
         try { 
             if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.CATEGORY)) {
@@ -110,7 +119,7 @@ export class CategoryModifierTree extends CategoryPrivateTree implements Categor
             }
 
 
-            if(parentCategoryInterface!.isValid().valueOf()) {
+            if(jr$bool(parentCategoryInterface!.isValid())) {
                 parentCategoryInterface!.addChild(newChildCategoryInterface);
 
 
@@ -157,14 +166,22 @@ export class CategoryModifierTree extends CategoryPrivateTree implements Categor
             }
         }
 
+
+
     }
 
-    //@Synchronized //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
 
     public delete(parentCategoryInterface: any, existingChildCategoryInterface?: any){
 
+
+        //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
+        //synchronized(this.lockObject) 
+
+        //mutex.withLock
+
+
         try { 
-            if(parentCategoryInterface!.isValid().valueOf()) {
+            if(jr$bool(parentCategoryInterface!.isValid())) {
                 parentCategoryInterface!.addChild(existingChildCategoryInterface);
 
 
@@ -205,6 +222,8 @@ export class CategoryModifierTree extends CategoryPrivateTree implements Categor
 
             }
         }
+
+
 
     }
 

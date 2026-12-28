@@ -62,12 +62,15 @@ import { Parcelable } from '../../../android/os/Parcelable.js';
 import { NotificationBuilder } from './NotificationBuilder.js';
 //sameFolderImports - not GWT import - same folder const NotificationBuilder
 
+function jr$int(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.intValue(); }
+function jr$null(): never { throw new TypeError('null'); }
+
 export class NotificationBuilderAPI23 extends NotificationBuilder {
 
 
     public build(context: Context, command: Command, message: string, integer: Integer, pendingIntent: PendingIntent): Parcelable{
 
-        let notification: Notification = new Builder(context).setSmallIcon(integer.intValue())!.setTicker(message)!.setWhen(Date.now())!.setContentTitle(command.getLabel())!.setContentText(message)!.setContentIntent(pendingIntent)!.build()!;;
+        let notification: Notification = new Builder(context).setSmallIcon(jr$int(integer))!.setTicker(message)!.setWhen(Date.now())!.setContentTitle(command.getLabel())!.setContentText(message)!.setContentIntent(pendingIntent)!.build()!;;
 
 
 

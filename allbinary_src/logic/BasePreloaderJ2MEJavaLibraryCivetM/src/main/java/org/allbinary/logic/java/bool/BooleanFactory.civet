@@ -40,6 +40,10 @@ import { Object } from '../../../../../java/lang/Object.js';
 
 //Current folder imports from return types, extended types, and scope (deduplicated)
 
+function jr$bool(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.booleanValue ? a.booleanValue() : a.valueOf(); }
+function jr$btext(a: any, unbox: any, text: any): string { return a == null ? 'null' : text ? text(unbox(a)) : String(unbox(a)); }
+function jr$null(): never { throw new TypeError('null'); }
+
 export class BooleanFactory
     extends Object {
 
@@ -56,13 +60,13 @@ export class BooleanFactory
     }
 
 
-    public readonly TRUE: Boolean = true;
+    public readonly TRUE: Boolean = (true);
 
-    public readonly FALSE: Boolean = false;
+    public readonly FALSE: Boolean = (false);
 
-    public readonly TRUE_STRING: string = this.TRUE.toString()!;
+    public readonly TRUE_STRING: string = jr$btext(jr$bool(this.TRUE), jr$bool, null);
 
-    public readonly FALSE_STRING: string = this.FALSE.toString()!;
+    public readonly FALSE_STRING: string = jr$btext(jr$bool(this.FALSE), jr$bool, null);
 
     public readonly YES: string = "yes";
 

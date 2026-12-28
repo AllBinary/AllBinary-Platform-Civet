@@ -128,6 +128,10 @@ import { LogConfigTypes } from '../../../../org/allbinary/logic/communication/lo
 import { DownloadableInventoryItemView } from './DownloadableInventoryItemView.js';
 //sameFolderImports - not GWT import - same folder const DownloadableInventoryItemView
 
+function jr$bool(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.booleanValue ? a.booleanValue() : a.valueOf(); }
+function jr$null(): never { throw new TypeError('null'); }
+function jr$scmp(a: any, b: any): number { const size = globalThis.Math.min(a.length, b.length); for (let i = 0; i < size; i++) { const c = a.charCodeAt(i) - b.charCodeAt(i); if (c !== 0) return c; }; return a.length - b.length; }
+
 export class AddFileValidationView extends DownloadableInventoryItemView implements ValidationComponentInterface {
 
 
@@ -150,9 +154,9 @@ export class AddFileValidationView extends DownloadableInventoryItemView impleme
     isValid(...args: any[]): any {
 
 
-        if (args.length === 0) return this.isValid$overload1();
-
         if (args.length === 2 && typeof args[0] === 'string' && typeof args[1] === 'number') return this.isValid$overload2(args[0], args[1]);
+
+        if (args.length === 0) return this.isValid$overload1();
 
         throw new TypeError('No matching overload: isValid'); }
 
@@ -162,7 +166,7 @@ export class AddFileValidationView extends DownloadableInventoryItemView impleme
             let command: string = this.getRequestHashMap()!.get(GLOBALS2.ADMINCOMMAND) as string;;
 
 
-            if(StringValidationUtil.getInstance()!.isEmpty(command) || (command.compareTo(AddFileValidationView.ADDPRODUCT) != 0 && command.compareTo(AddFileValidationView.ADDANOTHERDOWNLOADABLE) != 0)) {
+            if(StringValidationUtil.getInstance()!.isEmpty(command) || (jr$scmp(command, AddFileValidationView.ADDPRODUCT) != 0 && jr$scmp(command, AddFileValidationView.ADDANOTHERDOWNLOADABLE) != 0)) {
 
                 if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.VIEW)) {
                     this.logUtil!.putF("Invalid AdminCommand=" + command, this, this.commonStrings!.IS_VALID);
@@ -222,7 +226,7 @@ export class AddFileValidationView extends DownloadableInventoryItemView impleme
             }
 
 
-            if(new BasicItemValidation(this.itemInterface).isValid() == false) {
+            if(jr$bool(new BasicItemValidation(this.itemInterface).isValid()) == false) {
 
                 if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.VIEW)) {
                     this.logUtil!.putF("BasicItem is not valid", this, this.commonStrings!.IS_VALID);
@@ -283,7 +287,7 @@ export class AddFileValidationView extends DownloadableInventoryItemView impleme
                 HttpFileUploadUtil.log(fileItem);
 
 
-                if(this.isValid(fileName, size) == false) {
+                if(jr$bool(this.isValid(fileName, size)) == false) {
 
 
 
@@ -327,7 +331,7 @@ export class AddFileValidationView extends DownloadableInventoryItemView impleme
                 HttpFileUploadUtil.log(fileItem);
 
 
-                if(this.isValid(fileName, size) == false) {
+                if(jr$bool(this.isValid(fileName, size)) == false) {
 
                 }
 
@@ -363,7 +367,7 @@ export class AddFileValidationView extends DownloadableInventoryItemView impleme
                 HttpFileUploadUtil.log(fileItem);
 
 
-                if(this.isValid(fileName, size) == false) {
+                if(jr$bool(this.isValid(fileName, size)) == false) {
 
                 }
 
@@ -431,7 +435,7 @@ export class AddFileValidationView extends DownloadableInventoryItemView impleme
             let downloadableItemValidation: DownloadableItemValidation = new DownloadableItemValidation(this.downloadableItem);;
 
 
-            if(downloadableItemValidation!.isValid() == false) {
+            if(jr$bool(downloadableItemValidation!.isValid()) == false) {
 
                 if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.VIEW)) {
                     this.logUtil!.putF("DownloadableItem is not valid", this, this.commonStrings!.IS_VALID);
@@ -501,9 +505,9 @@ export class AddFileValidationView extends DownloadableInventoryItemView impleme
     validationInfo(...args: any[]): any {
 
 
-        if (args.length === 0) return this.validationInfo$overload1();
-
         if (args.length === 3 && typeof args[1] === 'string' && typeof args[2] === 'number') return this.validationInfo$overload2(args[0], args[1], args[2]);
+
+        if (args.length === 0) return this.validationInfo$overload1();
 
         throw new TypeError('No matching overload: validationInfo'); }
 
@@ -516,7 +520,7 @@ export class AddFileValidationView extends DownloadableInventoryItemView impleme
             let command: string = this.getRequestHashMap()!.get(GLOBALS2.ADMINCOMMAND) as string;;
 
 
-            if(StringValidationUtil.getInstance()!.isEmpty(command) || (command.compareTo(AddFileValidationView.ADDPRODUCT) != 0 && command.compareTo(AddFileValidationView.ADDANOTHERDOWNLOADABLE) != 0)) {
+            if(StringValidationUtil.getInstance()!.isEmpty(command) || (jr$scmp(command, AddFileValidationView.ADDPRODUCT) != 0 && jr$scmp(command, AddFileValidationView.ADDANOTHERDOWNLOADABLE) != 0)) {
 
 
 
@@ -553,7 +557,7 @@ export class AddFileValidationView extends DownloadableInventoryItemView impleme
             let basicItemValidation: BasicItemValidation = new BasicItemValidation(this.itemInterface);;
 
 
-            if(basicItemValidation!.isValid() == false) {
+            if(jr$bool(basicItemValidation!.isValid()) == false) {
                 stringBuffer!.append(basicItemValidation!.validationInfo());
 
                 stringBuffer!.append("<br/>");
@@ -671,7 +675,7 @@ export class AddFileValidationView extends DownloadableInventoryItemView impleme
                 let downloadableItemValidation: DownloadableItemValidation = new DownloadableItemValidation(this.downloadableItem);;
 
 
-                if(downloadableItemValidation!.isValid() == false) {
+                if(jr$bool(downloadableItemValidation!.isValid()) == false) {
 
                     let log: string = downloadableItemValidation!.validationInfo()!;;
 

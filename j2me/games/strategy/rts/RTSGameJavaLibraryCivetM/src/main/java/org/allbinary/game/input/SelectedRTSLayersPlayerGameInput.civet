@@ -144,7 +144,7 @@ import { GameInputProcessorUtil } from './GameInputProcessorUtil.js';
 export class SelectedRTSLayersPlayerGameInput extends PlayerGameInput {
 
 
-    readonly inputProcessorArray: GameInputProcessor[] = new Array(InputFactory.getInstance()!.MAX);
+    readonly inputProcessorArray: GameInputProcessor[] = new Array(InputFactory.getInstance()!.MAX).fill(null);
 
     readonly list: BasicArrayList;
 
@@ -249,7 +249,7 @@ export class SelectedRTSLayersPlayerGameInput extends PlayerGameInput {
 
 
         for (
-            let index: number = this.selectedRTSLayersList!.size() - 1;index >= 0; index--) {
+            let index: number = this.selectedRTSLayersList!.size() - 1 | 0;index >= 0; index--) {
 
             let rtsLayer: RTSLayer = this.selectedRTSLayersList!.get(index) as unknown as RTSLayer;;
 
@@ -541,7 +541,7 @@ export class SelectedRTSLayersPlayerGameInput extends PlayerGameInput {
 
 
             //if statement needs to be on the same line and ternary does not work the same way.
-            return this.selectedRTSLayersList!.get(this.selectedRTSLayersList!.size() - 1) as unknown as CollidableDestroyableDamageableLayer;
+            return this.selectedRTSLayersList!.get((this.selectedRTSLayersList!.size() - 1 | 0)) as unknown as CollidableDestroyableDamageableLayer;
 
 
         }
@@ -574,7 +574,7 @@ export class SelectedRTSLayersPlayerGameInput extends PlayerGameInput {
 
 
         for (
-            let index: number = this.preSelectedRTSLayersList!.size() - 1;index >= 0; index--) {
+            let index: number = this.preSelectedRTSLayersList!.size() - 1 | 0;index >= 0; index--) {
 
             let rtsLayer: RTSLayer = this.preSelectedRTSLayersList!.get(index) as unknown as RTSLayer;;
 
@@ -600,7 +600,7 @@ export class SelectedRTSLayersPlayerGameInput extends PlayerGameInput {
 
 
         for (
-            let index: number = this.preSelectedRTSLayersList!.size() - 1;index >= 0; index--) {
+            let index: number = this.preSelectedRTSLayersList!.size() - 1 | 0;index >= 0; index--) {
 
             let rtsLayer: RTSLayer = this.preSelectedRTSLayersList!.get(index) as unknown as RTSLayer;;
 
@@ -619,7 +619,7 @@ export class SelectedRTSLayersPlayerGameInput extends PlayerGameInput {
 
 
         for (
-            let index: number = this.selectedRTSLayersList!.size() - 1;index >= 0; index--) {
+            let index: number = this.selectedRTSLayersList!.size() - 1 | 0;index >= 0; index--) {
 
             let rtsLayer: RTSLayer = this.selectedRTSLayersList!.get(index) as unknown as RTSLayer;;
 

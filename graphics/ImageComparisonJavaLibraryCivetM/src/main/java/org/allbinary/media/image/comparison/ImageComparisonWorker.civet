@@ -97,6 +97,9 @@ import { ImageComparisonResultCacheSingleton } from './ImageComparisonResultCach
 import { ImageComparisonResultsEvent } from './ImageComparisonResultsEvent.js';
 //sameFolderImports - not GWT import - same folder const ImageComparisonResultsEvent
 
+function jr$null(): never { throw new TypeError('null'); }
+function jr$num(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.doubleValue ? a.doubleValue() : a.longValue ? a.longValue() : a.valueOf(); }
+
 export class ImageComparisonWorker extends BasicEventHandler implements CapturedImageWorkerResultsListener {
 
 
@@ -123,27 +126,49 @@ export class ImageComparisonWorker extends BasicEventHandler implements Captured
 
     }
 
-    //@Synchronized //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
 
     public isRunning(): boolean{
+
+
+        //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
+        //synchronized(this.lockObject) 
+
+        //mutex.withLock
+
 
 
 
         //if statement needs to be on the same line and ternary does not work the same way.
         return this.running;
 
+
+
     }
 
-    //@Synchronized //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
 
     public setRunning(running: boolean){
+
+
+        //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
+        //synchronized(this.lockObject) 
+
+        //mutex.withLock
+
         this.running= running;
+
+
 
     }
 
-    //@Synchronized //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
 
     public onCaptureEvent(capturedImageWorkerResultsEvent: CapturedImageWorkerResultsEvent){
+
+
+        //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
+        //synchronized(this.lockObject) 
+
+        //mutex.withLock
+
         this.bufferedImageVector!.add(capturedImageWorkerResultsEvent);
 
 
@@ -153,12 +178,22 @@ export class ImageComparisonWorker extends BasicEventHandler implements Captured
 
         }
 
+
+
     }
 
-    //@Synchronized //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
 
     public onEvent(allBinaryEventObject: AllBinaryEventObject){
+
+
+        //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
+        //synchronized(this.lockObject) 
+
+        //mutex.withLock
+
         this.onCaptureEvent(allBinaryEventObject as unknown as CapturedImageWorkerResultsEvent);
+
+
 
     }
 
@@ -178,7 +213,7 @@ export class ImageComparisonWorker extends BasicEventHandler implements Captured
 
             if(this.imageComparatorConstraintsInterface!.isFrameAllowed(this.index2)) {
 
-                let capturedImageWorkerResultsEvent: CapturedImageWorkerResultsEvent[] = new Array(2);;
+                let capturedImageWorkerResultsEvent: CapturedImageWorkerResultsEvent[] = new Array(2).fill(null);;
 
                 capturedImageWorkerResultsEvent[0]= this.bufferedImageVector!.get(0) as unknown as CapturedImageWorkerResultsEvent;
 
@@ -199,7 +234,7 @@ export class ImageComparisonWorker extends BasicEventHandler implements Captured
 
                     this.fireEvent(new ImageComparisonResultsEvent(this, imageComparisonResult));
 
-                    this.logUtil!.putF(new StringMaker().append("Image Comparison Result: ")!.append(imageComparisonResult!.toString())!.append(" for frame: ")!.appendlong(frame)!.toString(), this, this.commonStrings!.RUN);
+                    this.logUtil!.putF(new StringMaker().append("Image Comparison Result: ")!.append(imageComparisonResult!.toString())!.append(" for frame: ")!.appendlong(jr$num(frame))!.toString(), this, this.commonStrings!.RUN);
 
 
                 }
@@ -215,7 +250,7 @@ export class ImageComparisonWorker extends BasicEventHandler implements Captured
 
             this.bufferedImageVector!.remove(0);
 
-            this.index2++;
+            this.index2= this.index2 + 1 | 0;
 
 
             let message: string = new StringMaker().append("Frame: ")!.appendint(this.index2)!.append(CommonLabels.getInstance()!.ELAPSED)!.appendlong(timeHelper!.getElapsedTNT())!.toString()!;;

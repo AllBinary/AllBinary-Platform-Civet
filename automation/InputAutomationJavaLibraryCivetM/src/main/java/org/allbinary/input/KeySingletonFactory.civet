@@ -63,6 +63,9 @@ type ABHashtable<T = any, U = any> = import('../util/ABHashtable.js').ABHashtabl
 
 //Current folder imports from return types, extended types, and scope (deduplicated)
 
+function jr$int(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.intValue(); }
+function jr$null(): never { throw new TypeError('null'); }
+
 export class KeySingletonFactory
     extends Object {
 
@@ -94,7 +97,7 @@ export class KeySingletonFactory
             for (
                 let index: number = 0;index < KeySingletonFactory.keyArray!.length; index++) {
 
-                let keyAsString: string = KeyEvent.getKeyText(KeySingletonFactory.keyArray[index]!)!;;
+                let keyAsString: string = KeyEvent.getKeyText(jr$int(KeySingletonFactory.keyArray[index]))!;;
 
                 KeySingletonFactory.keyStringHashtable!.put(keyAsString, KeySingletonFactory.keyArray[index]!);
 
@@ -131,7 +134,7 @@ export class KeySingletonFactory
 
 
         //if statement needs to be on the same line and ternary does not work the same way.
-        return Integer.valueOf(index);;
+        return new Integer(index);
 
     }
 

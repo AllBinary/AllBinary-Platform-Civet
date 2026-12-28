@@ -69,6 +69,9 @@ import { WeakCrypt } from '../../../../org/allbinary/logic/system/security/crypt
 const CommonLabels: typeof import('../../string/CommonLabels.js').CommonLabels = globalThis.org.allbinary.string.CommonLabels;
 type CommonLabels<T = any, U = any> = import('../../string/CommonLabels.js').CommonLabels;
 
+import { SynchObject } from '../../../../org/allbinary/thread/SynchObject.js';
+//not GWT import const SynchObject
+
 
 
 
@@ -90,6 +93,8 @@ type CommonLabels<T = any, U = any> = import('../../string/CommonLabels.js').Com
 import { LicenseInitInfo } from './LicenseInitInfo.js';
 //sameFolderImports - not GWT import - same folder const LicenseInitInfo
 
+function jr$bstr(a: any, b: number = 0, c: number = a.length, d: string = 'utf-8'): string { return new TextDecoder(d, { ignoreBOM: true }).decode(Uint8Array.from(a.slice(b, b + c))); }
+
 export class LicenseInitInfoUtil
     extends Object {
 
@@ -106,6 +111,8 @@ export class LicenseInitInfoUtil
     }
 
 
+    readonly lockObject: SynchObject = new SynchObject();
+
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
 
     readonly stringUtil: StringUtil = StringUtil.getInstance()!;
@@ -117,18 +124,32 @@ export class LicenseInitInfoUtil
     public readonly PRIVACY_POLICY: string = "privacy_policy";
 
     filePath: string = this.stringUtil!.EMPTY_STRING;
-    //@Synchronized //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
 
     public setFilePath(filePath: string){
+
+
+        //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
+        //synchronized(this.lockObject) 
+
+        //mutex.withLock
+
         this.filePath= filePath;
+
+
 
     }
 
 
     //@Throws(Exception.constructor)
-    //@Synchronized //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
 
     public write(initData: LicenseInitInfo){
+
+
+        //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
+        //synchronized(this.lockObject) 
+
+        //mutex.withLock
+
 
         if(this.filePath == this.stringUtil!.EMPTY_STRING) {
             this.filePath= URLGLOBALS.getMainPath() + PATH_GLOBALS.getInstance()!.INIT_PATH;
@@ -186,26 +207,42 @@ export class LicenseInitInfoUtil
             }
         }
 
+
+
     }
 
 
     //@Throws(Exception.constructor)
-    //@Synchronized //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
 
     public read(): LicenseInitInfo{
+
+
+        //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
+        //synchronized(this.lockObject) 
+
+        //mutex.withLock
+
 
 
 
         //if statement needs to be on the same line and ternary does not work the same way.
         return this.readAgain(0);;
 
+
+
     }
 
 
     //@Throws(Exception.constructor)
-    //@Synchronized //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
 
     public readAgain(initializeCounter: number): LicenseInitInfo{
+
+
+        //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
+        //synchronized(this.lockObject) 
+
+        //mutex.withLock
+
 
         let METHOD_NAME: string = "readAgain";;
 
@@ -240,7 +277,7 @@ export class LicenseInitInfoUtil
                 let decodedByteArray: number[] = DatabaseEncoder.decode(iData!.readUTF())!;;
 
 
-                let licenseIdDecoded: string = String.fromCharCode(...decodedByteArray);;
+                let licenseIdDecoded: string = jr$bstr(decodedByteArray)!;;
 
                 initInfo!.setLicenseId(new WeakCrypt(1).decrypt(licenseIdDecoded));
 
@@ -261,7 +298,7 @@ export class LicenseInitInfoUtil
                     let index: number = 0;index < numberOfLicenseServers; index++) {
                     decodedByteArray= DatabaseEncoder.decode(iData!.readUTF());
 
-                    licenseServerDecoded= String.fromCharCode(...decodedByteArray);
+                    licenseServerDecoded= jr$bstr(decodedByteArray);
 
                     initInfo!.setServer(new WeakCrypt(3).decrypt(licenseServerDecoded), index);
 
@@ -315,6 +352,8 @@ export class LicenseInitInfoUtil
 
             }
         }
+
+
 
     }
 

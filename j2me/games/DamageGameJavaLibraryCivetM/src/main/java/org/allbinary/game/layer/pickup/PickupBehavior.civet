@@ -219,7 +219,7 @@ export class PickupBehavior
 
     add(countedPickedUpLayerInterfaceFactoryInterface: CountedPickedUpLayerInterfaceFactoryInterface){
 
-        let partIndex: number = countedPickedUpLayerInterfaceFactoryInterface!.getId() + this.countedIndex;;
+        let partIndex: number = countedPickedUpLayerInterfaceFactoryInterface!.getId() + this.countedIndex | 0;;
 
         this.addAt(countedPickedUpLayerInterfaceFactoryInterface, partIndex);
 
@@ -233,7 +233,7 @@ export class PickupBehavior
 
         let countedLayerInterfaceFactory: CountedLayerInterfaceFactoryPart = collidableDestroyableDamageableLayer!.getPartInterfaceArray()[partIndex]! as unknown as CountedLayerInterfaceFactoryPart;;
 
-        countedLayerInterfaceFactory!.setTotal(countedLayerInterfaceFactory!.getTotal() + countedPickedUpLayerInterfaceFactoryInterface!.getTotal());
+        countedLayerInterfaceFactory!.setTotal((countedLayerInterfaceFactory!.getTotal() + countedPickedUpLayerInterfaceFactoryInterface!.getTotal() | 0));
 
     }
 
@@ -340,7 +340,7 @@ export class PickupBehavior
                 }
 
                 else {
-                    currentSlot++;
+                    currentSlot= currentSlot + 1 | 0;
 
 
                 }

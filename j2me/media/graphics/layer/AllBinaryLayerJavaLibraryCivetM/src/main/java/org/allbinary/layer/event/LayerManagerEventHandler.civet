@@ -154,9 +154,15 @@ export class LayerManagerEventHandler extends BasicEventHandler {
     public readonly DELETE: string = "Delete";
 
     //@Throws(Exception.constructor)
-    //@Synchronized //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
 
     public fireDeleteEvent(eventObject: AllBinaryEventObject){
+
+
+        //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
+        //synchronized(this.lockObject) 
+
+        //mutex.withLock
+
 
 
 
@@ -215,9 +221,11 @@ export class LayerManagerEventHandler extends BasicEventHandler {
                 }
             }
 
-            listenerIndex++;
+            listenerIndex= listenerIndex + 1 | 0;
 
         }
+
+
 
     }
 

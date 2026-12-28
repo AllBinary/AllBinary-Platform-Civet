@@ -114,7 +114,7 @@ export class ImageComparator
             let automaticCacheInterface: AutomaticCacheInterface = ColorCacheFactory.getInstance()!;;
 
 
-            let colorInteger: Integer = Integer.valueOf(rgb1)!;;
+            let colorInteger: Integer = new Integer(rgb1);;
 
 
             let colorCacheable: ColorCacheable = automaticCacheInterface!.get(colorInteger) as unknown as ColorCacheable;;
@@ -123,7 +123,7 @@ export class ImageComparator
             let color: Color = colorCacheable!.getColor()!;;
 
 
-            let colorInteger2: Integer = Integer.valueOf(rgb2)!;;
+            let colorInteger2: Integer = new Integer(rgb2);;
 
 
             let colorCacheable2: ColorCacheable = automaticCacheInterface!.get(colorInteger) as unknown as ColorCacheable;;
@@ -134,8 +134,8 @@ export class ImageComparator
 
             if(this.imageComparatorConstraintsInterface!.isColorAllowed(0, point, color) || this.imageComparatorConstraintsInterface!.isColorAllowed(1, point, color2)) {
 
-                if(Math.abs(rgb1 - rgb2) <= imageComparisonInfo!.getTolerance()) {
-                    imageComparisonInfo!.pixelsThatMatch++;
+                if((Math.abs((rgb1 - rgb2 | 0)) | 0) <= imageComparisonInfo!.getTolerance()) {
+                    imageComparisonInfo!.pixelsThatMatch= imageComparisonInfo!.pixelsThatMatch + 1 | 0;
 
 
                 }
@@ -153,7 +153,7 @@ export class ImageComparator
         }
 
         else {
-            imageComparisonInfo!.pixelsIgnored++;
+            imageComparisonInfo!.pixelsIgnored= imageComparisonInfo!.pixelsIgnored + 1 | 0;
 
 
         }
@@ -163,9 +163,9 @@ export class ImageComparator
     compare(...args: any[]): any {
 
 
-        if (args.length === 5 && typeof args[4] === 'number') return this.compare$overload1(args[0], args[1], args[2], args[3], args[4]);
-
         if (args.length === 6 && typeof args[4] === 'number' && typeof args[5] === 'string') return this.compare$overload2(args[0], args[1], args[2], args[3], args[4], args[5]);
+
+        if (args.length === 5 && typeof args[4] === 'number') return this.compare$overload1(args[0], args[1], args[2], args[3], args[4]);
 
         throw new TypeError('No matching overload: compare'); }
 

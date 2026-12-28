@@ -76,6 +76,9 @@ type LogUtil<T = any, U = any> = import('../../logic/communication/log/LogUtil.j
 const CommonStrings: typeof import('../../string/CommonStrings.js').CommonStrings = globalThis.org.allbinary.string.CommonStrings;
 type CommonStrings<T = any, U = any> = import('../../string/CommonStrings.js').CommonStrings;
 
+import { SynchObject } from '../../../../org/allbinary/thread/SynchObject.js';
+//not GWT import const SynchObject
+
 
 
 
@@ -106,6 +109,8 @@ import { PCClipWavPlayer } from './PCClipWavPlayer.js';
 export class AllBinaryMediaManager
     extends Object {
 
+
+    static readonly CLASS_LOCK_OBJECT: SynchObject = new SynchObject();
 
     static readonly THIS: string = "AllBinaryMediaManagerPC";
 
@@ -169,7 +174,11 @@ export class AllBinaryMediaManager
 
     public static createPlayer(resource: string): Player{
 
-        if(resource.startsWith(Manager.TONE_DEVICE_LOCATOR)) {
+        if(resource != 
+            null
+            && Manager.TONE_DEVICE_LOCATOR != 
+            null
+            && resource.startsWith(Manager.TONE_DEVICE_LOCATOR)) {
 
 
 
@@ -244,13 +253,21 @@ export class AllBinaryMediaManager
 
 
     //@Throws(MediaException.constructor)
-    //@Synchronized //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
 
     public static playTone(frequency: number, time: number, volume: number){
 
 
+        //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
+        //synchronized(AllBinaryMediaManager.CLASS_LOCK_OBJECT) 
+
+        //mutex.withLock
+
+
+
 
         throw new MediaException("No Impl");
+
+
 
     }
 

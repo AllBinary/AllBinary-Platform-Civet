@@ -1,0 +1,304 @@
+"civet esCompat"
+
+/* Generated Code Do Not Modify */
+
+
+
+
+import { Object } from '../../../../java/lang/Object.js';
+
+import { Math } from '../../../../java/lang/Math.js';
+
+//not plain js import { StringMaker } 
+const StringMaker: typeof import('../../logic/string/StringMaker.js').StringMaker = globalThis.org.allbinary.logic.string.StringMaker;
+type StringMaker<T = any, U = any> = import('../../logic/string/StringMaker.js').StringMaker;
+
+//not plain js import { LogUtil } 
+const LogUtil: typeof import('../../logic/communication/log/LogUtil.js').LogUtil = globalThis.org.allbinary.logic.communication.log.LogUtil;
+type LogUtil<T = any, U = any> = import('../../logic/communication/log/LogUtil.js').LogUtil;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+//Current folder imports from return types, extended types, and scope (deduplicated)
+import { FrameQuality } from './FrameQuality.js';
+//sameFolderImports - not GWT import - same folder const FrameQuality
+import { BaseRenderQualitySource } from './BaseRenderQualitySource.js';
+//sameFolderImports - not GWT import - same folder const BaseRenderQualitySource
+
+const jr$imul = globalThis.Math.imul;
+
+export class BaseAdaptiveQuality
+    extends Object {
+
+
+    public static scaledSize(size: number, level: number): number{
+
+        if(level == 1 || level == 2) {
+
+
+
+            //if statement needs to be on the same line and ternary does not work the same way.
+            return Math.max(1, (jr$imul(size, ((level == 2 ? 3 : 2))) / 4 | 0));;
+
+
+        }
+
+
+
+
+        //if statement needs to be on the same line and ternary does not work the same way.
+        return size;
+
+    }
+
+
+    readonly QUALITY: string = " quality=";
+
+    readonly CACHED: string = " cached=";
+
+    readonly START_METHOD: string = "start";
+
+    readonly MEASURED: string = " measured=";
+
+    readonly SCENE: string = " scene=";
+
+    readonly DEMO: string = "demo";
+
+    readonly AVERAGE_MS: string = " averageMs=";
+
+    readonly TARGET_MS: string = " targetMs=";
+
+    readonly LATE_PERCENT: string = " latePercent=";
+
+    readonly STABLE: string = " stable=";
+
+    readonly NEXT_LAUNCH: string = " nextLaunch=";
+
+    readonly MEASURE_METHOD: string = "measure";
+
+    readonly sampler: FrameQuality = new FrameQuality();
+
+    readonly source: BaseRenderQualitySource;
+
+    readonly tag: string;
+
+    saved: number= 0;
+
+    __f_qualityLevel: number= 0;
+
+    reportedStable: boolean= false;
+
+    lastScene: number= 0;
+
+    pendingLegacy: boolean= false;
+
+    public constructor(source: BaseRenderQualitySource, tag: string){
+
+        super();
+        this.source= source;
+
+        this.tag= tag;
+
+    }
+
+
+    restore(saved: number){
+        this.saved= saved;
+
+        this.__f_qualityLevel= (saved >= 0 && saved <= 4 ? saved : 4);
+
+    }
+
+
+    save(level: number){
+    }
+
+
+    public qualityLevel(): number{
+
+
+
+        //if statement needs to be on the same line and ternary does not work the same way.
+        return this.__f_qualityLevel;
+
+    }
+
+
+    public legacy(): boolean{
+
+
+
+        //if statement needs to be on the same line and ternary does not work the same way.
+        return this.__f_qualityLevel == 0;
+
+    }
+
+
+    start(maximum: number){
+        this.__f_qualityLevel= Math.min(maximum, this.__f_qualityLevel);
+
+        this.sampler.reset();
+
+        this.lastScene= 0;
+
+        this.reportedStable= false;
+
+        LogUtil.getInstance()!.putF(new StringMaker().append(this.tag)!.append(this.QUALITY)!.append(FrameQuality.name(this.__f_qualityLevel))!.append(this.CACHED)!.appendboolean(this.saved == this.__f_qualityLevel)!.toString(), this, this.START_METHOD);
+
+    }
+
+
+    samplingDemo(): boolean{
+
+        if(this.source.scene() == 1) {
+
+
+
+            //if statement needs to be on the same line and ternary does not work the same way.
+            return true;
+
+
+        }
+
+
+        if(this.lastScene != 0) {
+            this.lastScene= 0;
+
+            this.sampler.reset();
+
+            this.reportedStable= false;
+
+
+        }
+
+
+
+
+        //if statement needs to be on the same line and ternary does not work the same way.
+        return false;
+
+    }
+
+
+    measure(now: number, drewScene: boolean, canRestartDemo: boolean): boolean{
+
+        if(this.legacy() || this.pendingLegacy) {
+
+
+
+            //if statement needs to be on the same line and ternary does not work the same way.
+            return false;
+
+
+        }
+
+
+        let scene: number = (drewScene ? this.source.scene() : 0);;
+
+
+        if(scene != this.lastScene) {
+            this.lastScene= scene;
+
+            this.reportedStable= false;
+
+            this.sampler.reset();
+
+
+        }
+
+
+        if(scene != 1) {
+
+
+
+            //if statement needs to be on the same line and ternary does not work the same way.
+            return false;
+
+
+        }
+
+
+        let target: number = this.source.targetMs()!;;
+
+
+        let result: number = this.sampler.sample(now, scene, target, this.__f_qualityLevel)!;;
+
+
+        if(result < 0) {
+
+
+
+            //if statement needs to be on the same line and ternary does not work the same way.
+            return false;
+
+
+        }
+
+
+        let stable: boolean = result == this.__f_qualityLevel;;
+
+
+        if(stable && this.reportedStable) {
+
+
+
+            //if statement needs to be on the same line and ternary does not work the same way.
+            return false;
+
+
+        }
+
+        this.reportedStable= stable;
+
+        this.pendingLegacy= result == 0 &&  !canRestartDemo;
+
+        LogUtil.getInstance()!.putF(new StringMaker().append(this.tag)!.append(this.MEASURED)!.append(FrameQuality.name(this.__f_qualityLevel))!.append(this.SCENE)!.append(this.DEMO)!.append(this.AVERAGE_MS)!.appendint(this.sampler.averageMs())!.append(this.TARGET_MS)!.appendint(target)!.append(this.LATE_PERCENT)!.appendint(this.sampler.latePercent())!.append(this.QUALITY)!.append(FrameQuality.name(result))!.append(this.STABLE)!.appendboolean(stable)!.append(this.NEXT_LAUNCH)!.appendboolean(this.pendingLegacy)!.toString(), this, this.MEASURE_METHOD);
+
+
+        if(result != this.saved) {
+            this.save(result);
+
+            this.saved= result;
+
+
+        }
+
+
+        if(stable || this.pendingLegacy) {
+
+
+
+            //if statement needs to be on the same line and ternary does not work the same way.
+            return false;
+
+
+        }
+
+        this.__f_qualityLevel= result;
+
+
+
+
+        //if statement needs to be on the same line and ternary does not work the same way.
+        return true;
+
+    }
+
+
+}
+

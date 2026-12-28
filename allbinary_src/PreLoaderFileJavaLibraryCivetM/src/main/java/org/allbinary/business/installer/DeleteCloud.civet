@@ -76,6 +76,10 @@ type BasicArrayList<T = any, U = any> = import('../../util/BasicArrayList.js').B
 
 //Current folder imports from return types, extended types, and scope (deduplicated)
 
+function jr$div(a: number, b: number): number { if (b === 0) jr$zero(); return a / b | 0; }
+const jr$imul = globalThis.Math.imul;
+function jr$zero(): never { const type: any = (globalThis as any).java?.lang?.ArithmeticException; if (type) throw new type("/ by zero"); const e: any = new Error("/ by zero"); e.name = "java.lang.ArithmeticException"; throw e; }
+
 export class DeleteCloud
     extends Object {
 
@@ -122,13 +126,13 @@ export class DeleteCloud
                 stringBuffer!.appendint(size);
 
 
-                let portion: number = globalThis.Math.trunc(size / total) + 1;;
+                let portion: number = jr$div(size, total) + 1 | 0;;
 
 
-                let start: number = portion * current;;
+                let start: number = jr$imul(portion, current);;
 
 
-                let end: number = start + portion;;
+                let end: number = start + portion | 0;;
 
 
                 if(end > size) {

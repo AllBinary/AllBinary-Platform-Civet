@@ -51,9 +51,9 @@ import { AnimationBehavior } from './AnimationBehavior.js';
 export class AdjustedVectorAnimation extends VectorAnimation {
 
 
-    dx: number;
+    dx: number= 0;
 
-    dy: number;
+    dy: number= 0;
 
     public constructor(currentPoints: number[][][], basicColor: BasicColor, dx: number, dy: number, animationBehavior: AnimationBehavior){
         super(currentPoints, basicColor, animationBehavior);
@@ -69,7 +69,7 @@ export class AdjustedVectorAnimation extends VectorAnimation {
 
 
     public paintXY(graphics: Graphics, x: number, y: number){
-        super.paintXY(graphics, x + this.dx, y + this.dy);
+        super.paintXY(graphics, (x + this.dx | 0), (y + this.dy | 0));
 
     }
 

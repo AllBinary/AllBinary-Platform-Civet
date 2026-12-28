@@ -78,6 +78,8 @@ import { NodeList } from '../../../../../../../../../../org/w3c/dom/NodeList.js'
 import { ImageActionScriptOutputData } from './ImageActionScriptOutputData.js';
 //sameFolderImports - not GWT import - same folder const ImageActionScriptOutputData
 
+function jr$scmp(a: any, b: any): number { const size = globalThis.Math.min(a.length, b.length); for (let i = 0; i < size; i++) { const c = a.charCodeAt(i) - b.charCodeAt(i); if (c !== 0) return c; }; return a.length - b.length; }
+
 export class ImageTypes
     extends Object {
 
@@ -142,7 +144,7 @@ export class ImageTypes
             let childNode: Node = nodeList!.item(index)!;;
 
 
-            if(childNode!.getNodeName()!.compareTo(ImageActionScriptOutputData.TYPE) == 0) {
+            if(jr$scmp(childNode!.getNodeName(), ImageActionScriptOutputData.TYPE) == 0) {
 
                 let nextImageTypeString: string = DomNodeHelper.getTextNodeValue(childNode)!;;
 
@@ -227,8 +229,8 @@ export class ImageTypes
             stringBuffer!.append(imageType!.getName());
 
 
-            if(index < size - 1)
-                stringBuffer!.append(", ")
+            if(index < (size - 1 | 0))
+                stringBuffer!.append(", ");
         }
 
 

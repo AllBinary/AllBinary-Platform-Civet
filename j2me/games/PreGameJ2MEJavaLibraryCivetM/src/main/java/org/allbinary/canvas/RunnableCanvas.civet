@@ -102,6 +102,12 @@ import { Processor } from './Processor.js';
 import { RunnableCanvasRefreshHelper } from './RunnableCanvasRefreshHelper.js';
 //sameFolderImports - not GWT import - same folder const RunnableCanvasRefreshHelper
 
+function jr$big(a: any): any { return (globalThis as any).BigInt(a); }
+function jr$lmul(a: any, b: any): any { if (typeof a === 'number' && typeof b === 'number') { const c = a * b + 0; if (jr$safe(c)) return c; }; return jr$long(jr$big(a) * jr$big(b)); }
+function jr$long(a: any): any { const b = (globalThis as any).BigInt.asIntN(64, a); return b >= -9007199254740991 && b <= 9007199254740991 ? Number(b) : b; }
+function jr$lsub(a: any, b: any): any { if (typeof a === 'number' && typeof b === 'number') { const c = a - b; if (jr$safe(c)) return c; }; return jr$long(jr$big(a) - jr$big(b)); }
+function jr$safe(a: number): boolean { return a >= -9007199254740991 && a <= 9007199254740991; }
+
 export class RunnableCanvas extends MyCanvas implements RunnableInterface {
 
 
@@ -220,11 +226,11 @@ export class RunnableCanvas extends MyCanvas implements RunnableInterface {
 
 
             //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
-            //synchronized(this) 
+            //synchronized(this.lockObject) 
 
             //mutex.withLock
 
-            this.threadObjectUtil!.notifyObject(this);
+            this.threadObjectUtil!.notifyObject(this.lockObject);
 
 
 
@@ -235,9 +241,15 @@ export class RunnableCanvas extends MyCanvas implements RunnableInterface {
 
     }
 
-    //@Synchronized //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
 
     public isRunning(): boolean{
+
+
+        //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
+        //synchronized(this.lockObject) 
+
+        //mutex.withLock
+
 
         if(this.thread == this.currentThread) {
 
@@ -286,6 +298,8 @@ export class RunnableCanvas extends MyCanvas implements RunnableInterface {
 
         }
 
+
+
     }
 
 
@@ -304,7 +318,7 @@ export class RunnableCanvas extends MyCanvas implements RunnableInterface {
     setWait(wait: number){
         this.loopTimeHelper!.delay= wait;
 
-        this.pauseWait= wait * 3;
+        this.pauseWait= jr$lmul(wait, 3);
 
         this.logUtil!.putF(new StringMaker().append("setWait - delay: ")!.appendint(this.loopTimeHelper!.delay)!.toString(), this, this.commonStrings!.CONSTRUCTOR);
 
@@ -362,11 +376,11 @@ export class RunnableCanvas extends MyCanvas implements RunnableInterface {
 
 
         //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
-        //synchronized(this) 
+        //synchronized(this.lockObject) 
 
         //mutex.withLock
 
-        this.threadObjectUtil!.notifyObject(this);
+        this.threadObjectUtil!.notifyObject(this.lockObject);
 
 
 
@@ -376,20 +390,26 @@ export class RunnableCanvas extends MyCanvas implements RunnableInterface {
 
 
     //@Throws(Exception.constructor)
-    //@Synchronized //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
 
     public waitOnNotify(wait: any){
+
+
+        //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
+        //synchronized(this.lockObject) 
+
+        //mutex.withLock
+
 
         if(!this.notified) {
 
             if(wait > 0) {
-                this.threadObjectUtil!.waitObjectFor(this, wait);
+                this.threadObjectUtil!.waitObjectFor(this.lockObject, wait);
 
 
             }
 
             else {
-                this.threadObjectUtil!.waitObject(this);
+                this.threadObjectUtil!.waitObject(this.lockObject);
 
 
             }
@@ -397,13 +417,15 @@ export class RunnableCanvas extends MyCanvas implements RunnableInterface {
 
         }
 
+
+
     }
 
 
     //@Throws(Exception.constructor)
 
     public processSleep(){
-        Thread.sleep(this.pauseWait);
+        Thread.sleep(Number(this.pauseWait));
 
     }
 
@@ -421,7 +443,7 @@ export class RunnableCanvas extends MyCanvas implements RunnableInterface {
     //@Throws(Exception.constructor)
 
     public processGameSleep(sleep: number){
-        Thread.sleep(sleep);
+        Thread.sleep(Number(sleep));
 
     }
 
@@ -437,7 +459,7 @@ export class RunnableCanvas extends MyCanvas implements RunnableInterface {
             let stringMaker: StringMaker = new StringMaker();;
 
 
-            if(this.isRunning() && !this.isSingleThread()) {
+            if(this.isRunning() &&  !this.isSingleThread()) {
                 stringMaker!.delete(0, stringMaker!.length());
 
 
@@ -446,7 +468,7 @@ export class RunnableCanvas extends MyCanvas implements RunnableInterface {
                 this.logUtil!.putF(stringMaker!.append(this.START_PAUSE)!.appendlong(currentTimeMillis)!.append(this.PAUSE_SLEEP)!.appendlong(this.pauseWait)!.toString(), this, this.PROCESS_LOOP_SLEEP);
 
 
-                while(this.isPaused() && this.isRunning() && !this.isSingleThread()) {
+                while(this.isPaused() && this.isRunning() &&  !this.isSingleThread()) {
                     this.processSleep();
 
 
@@ -486,7 +508,7 @@ export class RunnableCanvas extends MyCanvas implements RunnableInterface {
         }
 
         else {
-            this.processGameSleep(wait - elapsedTime);
+            this.processGameSleep(jr$lsub(wait, elapsedTime));
 
 
         }

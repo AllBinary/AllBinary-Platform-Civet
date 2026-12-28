@@ -244,7 +244,7 @@ export class HumanRTSPlayerGameInput extends RTSPlayerGameInput implements BaseM
 
     processDraggingMotionInput(layerManager: AllBinaryLayerManager): boolean{
 
-        let motionGestureEvent: MotionGestureEvent = this.getMotionGestureInputList()!.get(this.getMotionGestureInputList()!.size() - 1) as unknown as MotionGestureEvent;;
+        let motionGestureEvent: MotionGestureEvent = this.getMotionGestureInputList()!.get((this.getMotionGestureInputList()!.size() - 1 | 0)) as unknown as MotionGestureEvent;;
 
 
         let motionGestureInput: MotionGestureInput = motionGestureEvent!.getMotionGesture()!;;
@@ -400,7 +400,7 @@ export class HumanRTSPlayerGameInput extends RTSPlayerGameInput implements BaseM
 
 
         for (
-            let index: number = rtsLayerList!.size() - 1;index >= 0; index--) {
+            let index: number = rtsLayerList!.size() - 1 | 0;index >= 0; index--) {
             rtsLayer= rtsLayerList!.get(index) as unknown as RTSLayer;
 
             stringBuffer!.delete(0, stringBuffer!.length());
@@ -416,16 +416,16 @@ export class HumanRTSPlayerGameInput extends RTSPlayerGameInput implements BaseM
 
             stringBuffer!.append(this.AT);
 
-            stringBuffer!.appendint((viewPosition!.getX() + rtsLayer!.getHalfWidth()));
+            stringBuffer!.appendint((viewPosition!.getX() + rtsLayer!.getHalfWidth() | 0));
 
             stringBuffer!.append(this.SPACE);
 
-            stringBuffer!.appendint((viewPosition!.getY() + rtsLayer!.getHalfHeight()));
+            stringBuffer!.appendint((viewPosition!.getY() + rtsLayer!.getHalfHeight() | 0));
 
             this.logUtil!.putF(stringBuffer!.toString(), this, this.METHOD);
 
 
-            if(this.rectangleCollisionUtil!.isInside(rectX1, rectY1, rectX2, rectY2, viewPosition!.getX() + rtsLayer!.getHalfWidth(), viewPosition!.getY() + rtsLayer!.getHalfHeight())) {
+            if(this.rectangleCollisionUtil!.isInside(rectX1, rectY1, rectX2, rectY2, (viewPosition!.getX() + rtsLayer!.getHalfWidth() | 0), (viewPosition!.getY() + rtsLayer!.getHalfHeight() | 0))) {
                 this.logUtil!.putF(new StringMaker().append(this.ADDING)!.append(rtsLayer!.getName())!.toString(), this, this.METHOD);
 
                 rtsLayer!.select();
@@ -470,7 +470,7 @@ export class HumanRTSPlayerGameInput extends RTSPlayerGameInput implements BaseM
 
 
         for (
-            let index: number = this.getMotionGestureInputList()!.size() - 1;index >= 0; index--) {
+            let index: number = this.getMotionGestureInputList()!.size() - 1 | 0;index >= 0; index--) {
 
             let motionGestureEvent: MotionGestureEvent = this.getMotionGestureInputList()!.get(index) as unknown as MotionGestureEvent;;
 
@@ -786,7 +786,7 @@ export class HumanRTSPlayerGameInput extends RTSPlayerGameInput implements BaseM
 
             }
 
-            graphics.drawRect(rectX1, rectY1, rectX2 - rectX1, rectY2 - rectY1);
+            graphics.drawRect(rectX1, rectY1, (rectX2 - rectX1 | 0), (rectY2 - rectY1 | 0));
 
 
         }

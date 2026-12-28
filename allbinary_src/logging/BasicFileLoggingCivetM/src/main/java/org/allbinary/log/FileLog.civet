@@ -84,15 +84,17 @@ export class FileLog
     extends Object {
 
 
+    static readonly CLASS_LOCK_OBJECT: any = {};
+
     static readonly stringUtil: StringUtil = StringUtil.getInstance()!;
 
     static readonly logLength: number = 33000000;
 
     static readonly logPath: string = "g:\\log\\";
 
-    static readonly extension: string = "dat";
+    static readonly extension: string = ("dat");
 
-    static readonly fileName: string = .toCharArray();
+    static readonly fileName: string = ("log." + FileLog.extension);
 
     static readonly backupFileName: string = FileLog.fileName!.concat(".bak")!;
 
@@ -107,9 +109,15 @@ export class FileLog
     static fileOut: BufferedWriter;
 
     static backupIndex: number= 0;
-    //@Synchronized //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
 
     public static createLogFile(): boolean{
+
+
+        //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
+        //synchronized(FileLog.CLASS_LOCK_OBJECT) 
+
+        //mutex.withLock
+
 
         try {
             FileLog.logFile= new File(FileLog.logPath, FileLog.fileName);
@@ -160,11 +168,19 @@ export class FileLog
             }
         }
 
+
+
     }
 
-    //@Synchronized //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
 
     static createLogFileBackup(): boolean{
+
+
+        //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
+        //synchronized(FileLog.CLASS_LOCK_OBJECT) 
+
+        //mutex.withLock
+
 
         try { 
             let stringMaker: StringMaker = new StringMaker();;
@@ -173,7 +189,7 @@ export class FileLog
 
 
             while(FileLog.logFileBak!.isFile()) {
-                FileLog.backupIndex++;
+                FileLog.backupIndex= FileLog.backupIndex + 1 | 0;
 
                 stringMaker!.delete(0, stringMaker!.length());
 
@@ -231,23 +247,31 @@ export class FileLog
             }
         }
 
+
+
     }
 
     static put(...args: any[]): any {
 
 
-        if (args.length === 3 && typeof args[0] === 'string' && typeof args[2] === 'string') return this.put$overload1(args[0], args[1], args[2]);
-
-        if (args.length === 4 && typeof args[0] === 'string' && typeof args[2] === 'string') return this.put$overload2(args[0], args[1], args[2], args[3]);
-
         if (args.length === 3 && typeof args[0] === 'string' && typeof args[1] === 'string' && typeof args[2] === 'string') return this.put$overload3(args[0], args[1], args[2]);
 
         if (args.length === 4 && typeof args[0] === 'string' && typeof args[1] === 'string' && typeof args[2] === 'string') return this.put$overload4(args[0], args[1], args[2], args[3]);
 
+        if (args.length === 3 && typeof args[0] === 'string' && typeof args[2] === 'string') return this.put$overload1(args[0], args[1], args[2]);
+
+        if (args.length === 4 && typeof args[0] === 'string' && typeof args[2] === 'string') return this.put$overload2(args[0], args[1], args[2], args[3]);
+
         throw new TypeError('No matching overload: put'); }
-    //@Synchronized //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
 
     public static put$overload1(specialMessage: string, anyType: any, functionName: string): string{
+
+
+        //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
+        //synchronized(FileLog.CLASS_LOCK_OBJECT) 
+
+        //mutex.withLock
+
 
 
 
@@ -255,11 +279,19 @@ export class FileLog
         return FileLog.put(specialMessage, anyType, functionName, 
             null);;
 
+
+
     }
 
-    //@Synchronized //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
 
     public static put$overload2(specialMessage: string, anyType: any, functionName: string, exception: Throwable): string{
+
+
+        //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
+        //synchronized(FileLog.CLASS_LOCK_OBJECT) 
+
+        //mutex.withLock
+
 
         try { 
             if(FileLog.firstTime == true) {
@@ -271,7 +303,7 @@ export class FileLog
 
 
                     //if statement needs to be on the same line and ternary does not work the same way.
-                    return "Log File Creation Error";
+                    return ("Log File Creation Error");
 
 
                 }
@@ -290,7 +322,7 @@ export class FileLog
 
 
                     //if statement needs to be on the same line and ternary does not work the same way.
-                    return "Couldn't Create a Backup file";
+                    return ("Couldn't Create a Backup file");
 
 
                 }
@@ -299,23 +331,23 @@ export class FileLog
             }
 
 
-            let className: string = NULL_STRING.toCharArray();;
+            let className: string = (FileLog.stringUtil!.NULL_STRING);;
 
 
             if(functionName == 
                 null
             )
-                functionName= NULL_STRING.toCharArray()
+                functionName= (FileLog.stringUtil!.NULL_STRING)
 
             if(specialMessage == 
                 null
             )
-                specialMessage= NULL_STRING.toCharArray()
+                specialMessage= (FileLog.stringUtil!.NULL_STRING)
 
             if(anyType!.constructor.name.toString()! != 
                 null
             )
-                className= anyType!.constructor.name.toString()!
+                className= (anyType!.constructor.name.toString()!)
 
             let message: string = LogFormatUtil.getInstance()!.get(className, functionName, specialMessage, exception)!;;
 
@@ -329,7 +361,7 @@ export class FileLog
 
 
             //if statement needs to be on the same line and ternary does not work the same way.
-            return .toCharArray();
+            return (FileLog.ORG_ALLBINARY + message);
 
         }
         catch (caught: any) {
@@ -340,17 +372,25 @@ export class FileLog
 
 
                 //if statement needs to be on the same line and ternary does not work the same way.
-                return .toCharArray();
+                return ("Error: " + e);
 
 
             }
         }
 
+
+
     }
 
-    //@Synchronized //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
 
     public static put$overload3(specialMessage: string, className: string, functionName: string): string{
+
+
+        //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
+        //synchronized(FileLog.CLASS_LOCK_OBJECT) 
+
+        //mutex.withLock
+
 
 
 
@@ -358,11 +398,19 @@ export class FileLog
         return FileLog.put(specialMessage, className, functionName, 
             null);;
 
+
+
     }
 
-    //@Synchronized //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
 
     public static put$overload4(specialMessage: string, className: string, functionName: string, exception: Exception): string{
+
+
+        //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
+        //synchronized(FileLog.CLASS_LOCK_OBJECT) 
+
+        //mutex.withLock
+
 
         try { 
             if(FileLog.firstTime == true) {
@@ -374,7 +422,7 @@ export class FileLog
 
 
                     //if statement needs to be on the same line and ternary does not work the same way.
-                    return "Log File Creation Error";
+                    return ("Log File Creation Error");
 
 
                 }
@@ -393,7 +441,7 @@ export class FileLog
 
 
                     //if statement needs to be on the same line and ternary does not work the same way.
-                    return "Couldn't Create a Backup file";
+                    return ("Couldn't Create a Backup file");
 
 
                 }
@@ -405,12 +453,12 @@ export class FileLog
             if(functionName == 
                 null
             )
-                functionName= NULL_STRING.toCharArray()
+                functionName= (FileLog.stringUtil!.NULL_STRING)
 
             if(specialMessage == 
                 null
             )
-                specialMessage= NULL_STRING.toCharArray()
+                specialMessage= (FileLog.stringUtil!.NULL_STRING)
 
             let message: string = LogFormatUtil.getInstance()!.get(className, functionName, specialMessage, exception)!;;
 
@@ -424,7 +472,7 @@ export class FileLog
 
 
             //if statement needs to be on the same line and ternary does not work the same way.
-            return .toCharArray();
+            return (FileLog.ORG_ALLBINARY + message);
 
         }
         catch (caught: any) {
@@ -435,11 +483,13 @@ export class FileLog
 
 
                 //if statement needs to be on the same line and ternary does not work the same way.
-                return .toCharArray();
+                return ("Error: " + e);
 
 
             }
         }
+
+
 
     }
 

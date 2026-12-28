@@ -293,6 +293,9 @@ type EnumerationUtil<T = any, U = any> = import('../../util/EnumerationUtil.js')
 const StdUtil: typeof import('../../logic/StdUtil.js').StdUtil = globalThis.org.allbinary.logic.StdUtil;
 type StdUtil<T = any, U = any> = import('../../logic/StdUtil.js').StdUtil;
 
+import { SynchObject } from '../../../../org/allbinary/thread/SynchObject.js';
+//not GWT import const SynchObject
+
 //not plain js import { ABHashtable } 
 const ABHashtable: typeof import('../../util/ABHashtable.js').ABHashtable = globalThis.org.allbinary.util.ABHashtable;
 type ABHashtable<T = any, U = any> = import('../../util/ABHashtable.js').ABHashtable;
@@ -326,6 +329,8 @@ import { DemoGameMidletStateFactory } from './DemoGameMidletStateFactory.js';
 
 export class GameMidlet extends ProgressMidlet implements CommandListener {
 
+
+    readonly lockObject: SynchObject = new SynchObject();
 
     readonly enumerationUtil: EnumerationUtil = EnumerationUtil.getInstance()!;
 
@@ -652,9 +657,15 @@ export class GameMidlet extends ProgressMidlet implements CommandListener {
 
     }
 
-    //@Synchronized //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
 
     public commandAction(command: Command, displayable: Displayable){
+
+
+        //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
+        //synchronized(this.lockObject) 
+
+        //mutex.withLock
+
 
         try { 
             let displayableAsString: string = this.NO_DISPLAYABLE;;
@@ -791,7 +802,7 @@ export class GameMidlet extends ProgressMidlet implements CommandListener {
                 let lockableFeature: LockableFeature = list.get(0) as unknown as LockableFeature;;
 
 
-                if(list.size() > 0 && !inApplicationPurchaseFactory!.isPurchased(lockableFeature)) {
+                if(list.size() > 0 &&  !inApplicationPurchaseFactory!.isPurchased(lockableFeature)) {
                     inApplicationPurchaseFactory!.purchase(lockableFeature);
 
 
@@ -1116,7 +1127,7 @@ export class GameMidlet extends ProgressMidlet implements CommandListener {
                 let index: number = loadGameForm!.getSelectedId()!;;
 
 
-                if(index !=  -1) {
+                if(index !=   -1) {
 
                     let keyValuePersistance: KeyValuePersistance = GamePersistanceSingleton.getInstance()!;;
 
@@ -1147,7 +1158,7 @@ export class GameMidlet extends ProgressMidlet implements CommandListener {
                 let index: number = loadGameForm!.getSelectedText()!;;
 
 
-                if(index !=  -1) {
+                if(index !=   -1) {
 
                     let keyValuePersistance: KeyValuePersistance = GamePersistanceSingleton.getInstance()!;;
 
@@ -1261,6 +1272,8 @@ export class GameMidlet extends ProgressMidlet implements CommandListener {
 
             }
         }
+
+
 
     }
 

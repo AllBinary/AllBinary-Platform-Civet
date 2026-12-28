@@ -101,7 +101,7 @@ export class CustomTextAnimationFactory
 
     text: string;
 
-    initScaleHeight: number;
+    initScaleHeight: number= 0;
 
     dx: number = 0;
 
@@ -118,7 +118,7 @@ export class CustomTextAnimationFactory
 
         this.text= text;
 
-        this.scaleProperties!.scaleHeight= globalThis.Math.trunc(fontSize) - (globalThis.Math.trunc(fontSize / 4));
+        this.scaleProperties!.scaleHeight= fontSize - ((fontSize / 4 | 0)) | 0;
 
         this.initScaleHeight= this.scaleProperties!.scaleHeight;
 

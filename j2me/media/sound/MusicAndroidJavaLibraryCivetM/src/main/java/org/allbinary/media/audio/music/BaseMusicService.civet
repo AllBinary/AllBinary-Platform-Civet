@@ -73,6 +73,8 @@ import { MusicStrings } from './MusicStrings.js';
 //import { MusicRunnable } from './MusicRunnable.js';
 //sameFolderImports - not GWT import - same folder const MusicRunnable
 
+const jr$fround = globalThis.Math.fround;
+
 export class BaseMusicService extends Service {
 
     //A member class instead of a local class using the method's player and intent since most of the converted languages do not have local classes.
@@ -206,7 +208,7 @@ export class BaseMusicService extends Service {
 
     public resume(){
 
-        if(this.player != NullAndroidCanvas.NULL_MEDIA_PLAYER && !this.player.isPlaying()) {
+        if(this.player != NullAndroidCanvas.NULL_MEDIA_PLAYER &&  !this.player.isPlaying()) {
             this.logUtil!.putF(this.commonStrings!.START, this, this.commonStateStrings!.RESUME);
 
             this.player.start();
@@ -220,7 +222,7 @@ export class BaseMusicService extends Service {
     public start(){
         this.player= MediaPlayer.create(this, this.songId);
 
-        this.player.setVolume((this.leftVolume) / 100.0, (this.rightVolume) / 100.0);
+        this.player.setVolume(jr$fround((jr$fround(this.leftVolume)) / 100.0), jr$fround((jr$fround(this.rightVolume)) / 100.0));
 
         this.player.setLooping(false);
 
@@ -312,7 +314,7 @@ export class BaseMusicService extends Service {
         }
 
 
-        if(this.songId !=  -1) {
+        if(this.songId !=   -1) {
             System.gc();
 
 
@@ -323,7 +325,7 @@ export class BaseMusicService extends Service {
                 this.logUtil!.putF(this.ALREADY_PLAYING, this, this.commonStateStrings!.ON_START_COMMAND);
 
 
-                let runnable: Runnable = new this.MusicRunnable(this, player, intent);;
+                let runnable: Runnable = new BaseMusicService.MusicRunnable(this, player, intent);;
 
 
                 let thread: Thread = new Thread(runnable);;

@@ -44,6 +44,8 @@ type CommonSeps<T = any, U = any> = import('../../../string/CommonSeps.js').Comm
 
 //Current folder imports from return types, extended types, and scope (deduplicated)
 
+function jr$srep(a: any, b: any, c: any): string { const d = String(b); const e = String(c); return d === '' ? e + a.split('').join(e) + (a === '' ? '' : e) : a.split(d).join(e); }
+
 export class FileUnamedUtil
     extends Object {
 
@@ -66,9 +68,9 @@ export class FileUnamedUtil
 
         let simplifiedString: string = string.toLowerCase()!;;
 
-        simplifiedString= simplifiedString!.replace(this.commonSeps!.SPACE, this.commonSeps!.UNDERSCORE);
+        simplifiedString= jr$srep(simplifiedString, this.commonSeps!.SPACE, this.commonSeps!.UNDERSCORE);
 
-        simplifiedString= simplifiedString!.replace(this.commonSeps!.DASH, this.commonSeps!.UNDERSCORE);
+        simplifiedString= jr$srep(simplifiedString, this.commonSeps!.DASH, this.commonSeps!.UNDERSCORE);
 
 
 

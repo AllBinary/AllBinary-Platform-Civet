@@ -131,6 +131,9 @@ type StringMaker<T = any, U = any> = import('../../logic/string/StringMaker.js')
 
 
 //Current folder imports from return types, extended types, and scope (deduplicated)
+
+function jr$bool(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.booleanValue ? a.booleanValue() : a.valueOf(); }
+function jr$null(): never { throw new TypeError('null'); }
 //Warning you must have sql root access
 export class InitDbCrypted extends AbDatabaseManagement {
 
@@ -330,7 +333,7 @@ export class InitDbCrypted extends AbDatabaseManagement {
             let CUSTOMERDB: string = this.userDbInitInfo!.getName()!;;
 
 
-            if(!this.addDb(CUSTOMERDB)) {
+            if(!jr$bool(this.addDb(CUSTOMERDB))) {
                 this.logUtil!.putF(this.UNABLE_TO_CREATE_DATABASE + CUSTOMERDB, this, this.METHOD_ADD_DATABASES);
 
 
@@ -346,7 +349,7 @@ export class InitDbCrypted extends AbDatabaseManagement {
             let INVENTORYDB: string = this.inventoryDbInitInfo!.getName()!;;
 
 
-            if(!this.addDb(INVENTORYDB)) {
+            if(!jr$bool(this.addDb(INVENTORYDB))) {
                 this.logUtil!.putF(this.UNABLE_TO_CREATE_DATABASE + INVENTORYDB, this, this.METHOD_ADD_DATABASES);
 
 
@@ -362,7 +365,7 @@ export class InitDbCrypted extends AbDatabaseManagement {
             let HISTORYDB: string = this.historyDbInitInfo!.getName()!;;
 
 
-            if(!this.addDb(HISTORYDB)) {
+            if(!jr$bool(this.addDb(HISTORYDB))) {
                 this.logUtil!.putF(this.UNABLE_TO_CREATE_DATABASE + HISTORYDB, this, this.METHOD_ADD_DATABASES);
 
 
@@ -378,7 +381,7 @@ export class InitDbCrypted extends AbDatabaseManagement {
             let STATICPAGESDB: string = this.staticpagesDbInitInfo!.getName()!;;
 
 
-            if(!this.addDb(STATICPAGESDB)) {
+            if(!jr$bool(this.addDb(STATICPAGESDB))) {
                 this.logUtil!.putF(this.UNABLE_TO_CREATE_DATABASE + STATICPAGESDB, this, this.METHOD_ADD_DATABASES);
 
 
@@ -394,7 +397,7 @@ export class InitDbCrypted extends AbDatabaseManagement {
             let LOGDB: string = this.logDbInitInfo!.getName()!;;
 
 
-            if(!this.addDb(LOGDB)) {
+            if(!jr$bool(this.addDb(LOGDB))) {
                 this.logUtil!.putF(this.UNABLE_TO_CREATE_DATABASE + LOGDB, this, this.METHOD_ADD_DATABASES);
 
 

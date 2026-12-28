@@ -49,6 +49,8 @@ import { VelocityProperties } from '../../../../../org/allbinary/game/physics/ve
 import { InitialJumpBehavior } from './InitialJumpBehavior.js';
 //sameFolderImports - not GWT import - same folder const InitialJumpBehavior
 
+const jr$imul = globalThis.Math.imul;
+
 export class TopViewGameLayerBehavior extends GameLayerBehavior {
 
 
@@ -73,7 +75,7 @@ export class TopViewGameLayerBehavior extends GameLayerBehavior {
     public gravity(){
 
         if(this.gravityActionIndex == 0) {
-            this.gravityActionIndex++;
+            this.gravityActionIndex= this.gravityActionIndex + 1 | 0;
 
             this.isFallingWithoutJumpAttempt= true;
 
@@ -109,13 +111,13 @@ export class TopViewGameLayerBehavior extends GameLayerBehavior {
 
             if(this.gravityActionIndex < this.maxGravityActionIndex) {
 
-                let acceleration2: number =  -acceleration.getForward() * accelerationMultiplier;;
+                let acceleration2: number = jr$imul( -acceleration.getForward(), accelerationMultiplier);;
 
                 velocityProperties!.getVelocityYBasicDecimalP()!.addint(acceleration2);
 
                 velocityProperties!.limitXYToForwardAndReverseMaxVelocity();
 
-                this.gravityActionIndex++;
+                this.gravityActionIndex= this.gravityActionIndex + 1 | 0;
 
 
             }

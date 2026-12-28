@@ -100,6 +100,8 @@ type CommonStrings<T = any, U = any> = import('../../../string/CommonStrings.js'
 import { DbConnectionInfo } from './DbConnectionInfo.js';
 //sameFolderImports - not GWT import - same folder const DbConnectionInfo
 
+function jr$bstr(a: any, b: number = 0, c: number = a.length, d: string = 'utf-8'): string { return new TextDecoder(d, { ignoreBOM: true }).decode(Uint8Array.from(a.slice(b, b + c))); }
+
 export class DbInitInfo extends DbConnectionInfo {
 
 
@@ -263,25 +265,25 @@ export class DbInitInfo extends DbConnectionInfo {
 
 
                 try { 
-                    let decryptedJdbcDriver: string = decode.toCharArray();;
+                    let decryptedJdbcDriver: string = jr$bstr(DatabaseEncoder.decode(iData!.readUTF()))!;;
 
 
-                    let decryptedName: string = decode.toCharArray();;
+                    let decryptedName: string = jr$bstr(DatabaseEncoder.decode(iData!.readUTF()))!;;
 
 
-                    let decryptedUserName: string = decode.toCharArray();;
+                    let decryptedUserName: string = jr$bstr(DatabaseEncoder.decode(iData!.readUTF()))!;;
 
 
-                    let decryptedPassword: string = decode.toCharArray();;
+                    let decryptedPassword: string = jr$bstr(DatabaseEncoder.decode(iData!.readUTF()))!;;
 
 
-                    let decryptedSchema: string = decode.toCharArray();;
+                    let decryptedSchema: string = jr$bstr(DatabaseEncoder.decode(iData!.readUTF()))!;;
 
 
-                    let decryptedServer: string = decode.toCharArray();;
+                    let decryptedServer: string = jr$bstr(DatabaseEncoder.decode(iData!.readUTF()))!;;
 
 
-                    let decryptedPort: string = decode.toCharArray();;
+                    let decryptedPort: string = jr$bstr(DatabaseEncoder.decode(iData!.readUTF()))!;;
 
                     this.setJdbcDriver(new WeakCrypt(1).decrypt(decryptedJdbcDriver));
 

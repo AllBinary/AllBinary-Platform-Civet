@@ -91,7 +91,7 @@ export class PtsDamageFloaters extends DamageFloaters {
 
     lastDamage: number[] = new Array(5).fill(0);
 
-    lastDamageString: string[][] = new Array(5).fill(null).map(() => new Array(0).fill(null));
+    lastDamageString: string[][] = new Array(5).fill(null).map(() => new Array(0).fill('\0'));
 
     lastDamageStringSizeArray: number[] = new Array(5).fill(0);
 
@@ -158,11 +158,11 @@ export class PtsDamageFloaters extends DamageFloaters {
 
             if(this.lastDamage[index] != 0) {
 
-                let delta: number = 10 * (index + 2);;
+                let delta: number = 10 * (index + 2) | 0;;
 
                 this.basicSetColorUtil!.setBasicColorP(graphics, PtsDamageFloaters.basicColorArrayIndexer!.get());
 
-                graphics.drawChars(this.lastDamageString[index]!, 0, this.lastDamageStringSizeArray[index]!, x - this.myRandomFactory!.getNextInt(delta), y - delta, 0);
+                graphics.drawChars(this.lastDamageString[index]!, 0, this.lastDamageStringSizeArray[index]!, (x - this.myRandomFactory!.getNextInt(delta) | 0), (y - delta | 0), 0);
 
                 PtsDamageFloaters.basicColorArrayIndexer!.next();
 

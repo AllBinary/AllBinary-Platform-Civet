@@ -238,13 +238,13 @@ export class SelectionTool
         let xRect: number = this.getXRect()!;;
 
 
-        let xRect2: number = Math.abs(this.endPoint!.getX() - this.startPoint!.getX()) + xRect;;
+        let xRect2: number = Math.abs((this.endPoint!.getX() - this.startPoint!.getX() | 0)) + xRect | 0;;
 
 
         let yRect: number = this.getYRect()!;;
 
 
-        let yRect2: number = Math.abs(this.endPoint!.getY() - this.startPoint!.getY()) + yRect;;
+        let yRect2: number = Math.abs((this.endPoint!.getY() - this.startPoint!.getY() | 0)) + yRect | 0;;
 
 
         let hashMap: HashMap<any, any> = this.canvasJPanel!.getGraphicItemHashMap()!;;
@@ -295,7 +295,7 @@ export class SelectionTool
 
     public getXRect(): number{
 
-        let xDiff: number = this.endPoint!.getX() - this.startPoint!.getX();;
+        let xDiff: number = this.endPoint!.getX() - this.startPoint!.getX() | 0;;
 
 
         let xRect: number = this.startPoint!.getX()!;;
@@ -318,7 +318,7 @@ export class SelectionTool
 
     public getYRect(): number{
 
-        let yDiff: number = this.endPoint!.getY() - this.startPoint!.getY();;
+        let yDiff: number = this.endPoint!.getY() - this.startPoint!.getY() | 0;;
 
 
         let yRect: number = this.startPoint!.getY()!;;
@@ -346,13 +346,13 @@ export class SelectionTool
         let xRect: number = this.getXRect()!;;
 
 
-        let width: number = Math.abs(this.endPoint!.getX() - this.startPoint!.getX())!;;
+        let width: number = Math.abs((this.endPoint!.getX() - this.startPoint!.getX() | 0)) | 0;;
 
 
         let yRect: number = this.getYRect()!;;
 
 
-        let height: number = Math.abs(this.endPoint!.getY() - this.startPoint!.getY())!;;
+        let height: number = Math.abs((this.endPoint!.getY() - this.startPoint!.getY() | 0)) | 0;;
 
         g.drawRect(xRect, yRect, width, height);
 

@@ -78,6 +78,10 @@ import { ViewPositionBase } from '../../../../org/allbinary/view/ViewPositionBas
 import { HealthBarAnimation } from './HealthBarAnimation.js';
 //sameFolderImports - not GWT import - same folder const HealthBarAnimation
 
+function jr$div(a: number, b: number): number { if (b === 0) jr$zero(); return a / b | 0; }
+const jr$fround = globalThis.Math.fround;
+function jr$zero(): never { const type: any = (globalThis as any).java?.lang?.ArithmeticException; if (type) throw new type("/ by zero"); const e: any = new Error("/ by zero"); e.name = "java.lang.ArithmeticException"; throw e; }
+
 export class HealthBarThreedAnimation extends HealthBarAnimation {
 
 
@@ -134,7 +138,7 @@ export class HealthBarThreedAnimation extends HealthBarAnimation {
         let width: number = this.x2;;
 
 
-        let height: number = this.thickness * 2;;
+        let height: number = this.thickness * 2 | 0;;
 
 
         let segsH: number = 1;;
@@ -149,16 +153,16 @@ export class HealthBarThreedAnimation extends HealthBarAnimation {
         let col: number= 0;;
 
 
-        let w: number = globalThis.Math.trunc(width / segsW);;
+        let w: number = jr$fround(jr$div(width, segsW));;
 
 
-        let h: number = globalThis.Math.trunc(height / segsH);;
+        let h: number = jr$fround(jr$div(height, segsH));;
 
 
-        let width5: number = width / 2;;
+        let width5: number = jr$fround(width) / 2;;
 
 
-        let height5: number = height / 2;;
+        let height5: number = jr$fround(height) / 2;;
 
 
         let index: number = 0;;
@@ -168,14 +172,14 @@ export class HealthBarThreedAnimation extends HealthBarAnimation {
 
 
         for (
-            row= 0; row <= segsH; row++) {
+            row= 0; row <= segsH; row= row + 1 | 0) {
 
 
 
 
             for (
-                col= 0; col <= segsW; col++) {
-                number3dBufferList!.set(index++, col * w - width5, row * h - height5, 0);
+                col= 0; col <= segsW; col= col + 1 | 0) {
+                number3dBufferList!.set(((index= index + 1 | 0) - 1 | 0), jr$fround(jr$fround(jr$fround(col) * w) - width5), jr$fround(jr$fround(jr$fround(row) * h) - height5), 0);
 
             }
 
@@ -209,11 +213,11 @@ export class HealthBarThreedAnimation extends HealthBarAnimation {
 
         let positionNumber3d: Number3d = this.rectangle.getPosition()!;;
 
-        positionNumber3d!.x=  -(viewPosition!.getX());
+        positionNumber3d!.x=  -(jr$fround(viewPosition!.getX()));
 
-        positionNumber3d!.z=  -(viewPosition!.getY());
+        positionNumber3d!.z=  -(jr$fround(viewPosition!.getY()));
 
-        positionNumber3d!.y= viewPosition!.getZ() + this.allbinaryLayer!.getHeight();
+        positionNumber3d!.y= jr$fround(viewPosition!.getZ() + this.allbinaryLayer!.getHeight() | 0);
 
         this.object3dProcessor!.drawObject(gl, this.rectangle);
 

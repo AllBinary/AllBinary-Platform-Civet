@@ -73,6 +73,9 @@ import { TitleView } from './TitleView.js';
 import { TitleData } from './TitleData.js';
 //sameFolderImports - not GWT import - same folder const TitleData
 
+function jr$bool(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.booleanValue ? a.booleanValue() : a.valueOf(); }
+function jr$null(): never { throw new TypeError('null'); }
+
 export class TitleNotRequiredValidation extends TitleView implements ValidationInterface {
 
 
@@ -140,7 +143,7 @@ export class TitleNotRequiredValidation extends TitleView implements ValidationI
             }
 
 
-            let valid: Boolean = Boolean.TRUE;;
+            let valid: Boolean = true;;
 
 
             if(!StringValidationUtil.getInstance()!.isValidNotRequired(this.getTitle(), 0, TitleData.getInstance()!.MAXLEN)) {
@@ -160,7 +163,7 @@ export class TitleNotRequiredValidation extends TitleView implements ValidationI
 
                 stringBuffer!.append("End: ");
 
-                stringBuffer!.appendboolean(valid);
+                stringBuffer!.appendboolean(jr$bool(valid));
 
                 this.logUtil!.putF(stringBuffer!.toString(), this, this.commonStrings!.IS_VALID);
 

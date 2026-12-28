@@ -151,9 +151,15 @@ export class GeographicMapCellPositionEventHandler extends BasicEventHandler {
 
 
     //@Throws(Exception.constructor)
-    //@Synchronized //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
 
     public fireRemoveEvent(eventObject: AllBinaryEventObject){
+
+
+        //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
+        //synchronized(this.lockObject) 
+
+        //mutex.withLock
+
 
         let list: BasicArrayList = this.eventListenerInterfaceList;;
 
@@ -217,6 +223,8 @@ export class GeographicMapCellPositionEventHandler extends BasicEventHandler {
             }
 
         }
+
+
 
     }
 

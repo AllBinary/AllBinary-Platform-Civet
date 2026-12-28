@@ -119,7 +119,7 @@ export class CountedLayerInterfaceFactoryPart
 
         let font: Font = graphics.getFont()!;;
 
-        this.setXOffset(font.charsWidth(this.totalString, 0, this.primitiveLongUtil!.getCurrentTotalDigits()) + (font.getSize()>>1));
+        this.setXOffset((font.charsWidth(this.totalString, 0, this.primitiveLongUtil!.getCurrentTotalDigits()) + (font.getSize()>>1) | 0));
 
         this.myFontProcessor= MyFontProcessor.getInstance();
 
@@ -139,7 +139,7 @@ export class CountedLayerInterfaceFactoryPart
     public getInstance(hashtable: ABHashtable<any, any>, x: number, y: number, z: number): AllBinaryLayer{
 
         if(this.total > 0) {
-            this.setTotal(this.total - 1);
+            this.setTotal((this.total - 1 | 0));
 
 
 

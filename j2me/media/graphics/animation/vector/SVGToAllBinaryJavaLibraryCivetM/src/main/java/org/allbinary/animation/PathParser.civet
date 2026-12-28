@@ -7,8 +7,7 @@
 
 import { Object } from '../../../java/lang/Object.js';
 
-//import { Double } from '../../../java/lang/Double.js';
-const Double = (globalThis.java?.lang?.Double ?? class {}) as typeof globalThis.java.lang.Double;
+import { StringBuffer } from '../../../java/lang/StringBuffer.js';
 
 //not plain js import { BasicArrayList } 
 const BasicArrayList: typeof import('../util/BasicArrayList.js').BasicArrayList = globalThis.org.allbinary.util.BasicArrayList;
@@ -40,12 +39,14 @@ type StdUtil<T = any, U = any> = import('../logic/StdUtil.js').StdUtil;
 
 
 //Current folder imports from return types, extended types, and scope (deduplicated)
-import { StringBuffer } from './StringBuffer.js';
-//sameFolderImports - not GWT import - same folder const StringBuffer
 import { FixedPoint } from './FixedPoint.js';
 //sameFolderImports - not GWT import - same folder const FixedPoint
 import { PGUtil } from './PGUtil.js';
 //sameFolderImports - not GWT import - same folder const PGUtil
+
+function jr$nfe(a: any): never { const e: any = new Error(a === null || a === undefined ? 'Cannot parse null string' : a === '' ? 'empty String' : 'For input string: "' + a + '"'); e.name = 'java.lang.NumberFormatException'; throw e; }
+function jr$null(): never { throw new TypeError('null'); }
+function jr$pd(a: any): number { if (a === null || a === undefined) jr$null(); const m = /^([+-]?(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?)[fFdD]?$/.exec(a.trim()); if (m) return Number(m[1]); const b = a.trim(); return /^[+-]?NaN$/.test(b) ? NaN : /^[+-]?Infinity$/.test(b) ? Number(b) : jr$nfe(b); }
 
 export class PathParser
     extends Object {
@@ -91,7 +92,7 @@ export class PathParser
 
                 }
 
-                tokens.add(c.slice(, ).join(''));
+                tokens.add((c));
 
 
             }
@@ -106,9 +107,9 @@ export class PathParser
 
 
         if(sb.length() > 0)
-            tokens.add(sb.toString())
+            tokens.add(sb.toString());
 
-        let res: string[] = new Array(tokens.size());;
+        let res: string[] = new Array(tokens.size()).fill(null);;
 
         tokens.toArrayType(res);
 
@@ -151,16 +152,16 @@ export class PathParser
 
             if(cmd == 'M' || cmd == 'm') {
 
-                let x: number = fixedPoint!.toFixed(Double.parseDouble(tokens[idx++]!))!;;
+                let x: number = fixedPoint!.toFixed(jr$pd(tokens[idx++]!))!;;
 
 
-                let y: number = fixedPoint!.toFixed(Double.parseDouble(tokens[idx++]!))!;;
+                let y: number = fixedPoint!.toFixed(jr$pd(tokens[idx++]!))!;;
 
 
                 if(cmd == 'm') {
-                    x += curX;
+                    x= x + curX | 0;
 
-                    y += curY;
+                    y= y + curY | 0;
 
 
                 }
@@ -177,23 +178,23 @@ export class PathParser
 
                 outY[count[0]]= curY;
 
-                count[0]++;
+                count[0]= count[0] + 1 | 0;
 
 
             }
 
             else  if(cmd == 'L' || cmd == 'l') {
 
-                let x: number = fixedPoint!.toFixed(Double.parseDouble(tokens[idx++]!))!;;
+                let x: number = fixedPoint!.toFixed(jr$pd(tokens[idx++]!))!;;
 
 
-                let y: number = fixedPoint!.toFixed(Double.parseDouble(tokens[idx++]!))!;;
+                let y: number = fixedPoint!.toFixed(jr$pd(tokens[idx++]!))!;;
 
 
                 if(cmd == 'l') {
-                    x += curX;
+                    x= x + curX | 0;
 
-                    y += curY;
+                    y= y + curY | 0;
 
 
                 }
@@ -206,18 +207,18 @@ export class PathParser
 
                 outY[count[0]]= curY;
 
-                count[0]++;
+                count[0]= count[0] + 1 | 0;
 
 
             }
 
             else  if(cmd == 'V' || cmd == 'v') {
 
-                let y: number = fixedPoint!.toFixed(Double.parseDouble(tokens[idx++]!))!;;
+                let y: number = fixedPoint!.toFixed(jr$pd(tokens[idx++]!))!;;
 
 
                 if(cmd == 'v') {
-                    y += curY;
+                    y= y + curY | 0;
 
 
                 }
@@ -228,43 +229,43 @@ export class PathParser
 
                 outY[count[0]]= curY;
 
-                count[0]++;
+                count[0]= count[0] + 1 | 0;
 
 
             }
 
             else  if(cmd == 'C' || cmd == 'c') {
 
-                let x1: number = fixedPoint!.toFixed(Double.parseDouble(tokens[idx++]!))!;;
+                let x1: number = fixedPoint!.toFixed(jr$pd(tokens[idx++]!))!;;
 
 
-                let y1: number = fixedPoint!.toFixed(Double.parseDouble(tokens[idx++]!))!;;
+                let y1: number = fixedPoint!.toFixed(jr$pd(tokens[idx++]!))!;;
 
 
-                let x2: number = fixedPoint!.toFixed(Double.parseDouble(tokens[idx++]!))!;;
+                let x2: number = fixedPoint!.toFixed(jr$pd(tokens[idx++]!))!;;
 
 
-                let y2: number = fixedPoint!.toFixed(Double.parseDouble(tokens[idx++]!))!;;
+                let y2: number = fixedPoint!.toFixed(jr$pd(tokens[idx++]!))!;;
 
 
-                let x3: number = fixedPoint!.toFixed(Double.parseDouble(tokens[idx++]!))!;;
+                let x3: number = fixedPoint!.toFixed(jr$pd(tokens[idx++]!))!;;
 
 
-                let y3: number = fixedPoint!.toFixed(Double.parseDouble(tokens[idx++]!))!;;
+                let y3: number = fixedPoint!.toFixed(jr$pd(tokens[idx++]!))!;;
 
 
                 if(cmd == 'c') {
-                    x1 += curX;
+                    x1= x1 + curX | 0;
 
-                    y1 += curY;
+                    y1= y1 + curY | 0;
 
-                    x2 += curX;
+                    x2= x2 + curX | 0;
 
-                    y2 += curY;
+                    y2= y2 + curY | 0;
 
-                    x3 += curX;
+                    x3= x3 + curX | 0;
 
-                    y3 += curY;
+                    y3= y3 + curY | 0;
 
 
                 }
@@ -287,26 +288,26 @@ export class PathParser
 
                 outY[count[0]]= curY;
 
-                count[0]++;
+                count[0]= count[0] + 1 | 0;
 
 
             }
 
 
-            while(idx < tokens.length && !PathParser.isCommand(tokens[idx]!)) {
+            while(idx < tokens.length &&  !PathParser.isCommand(tokens[idx]!)) {
 
                 if(cmd == 'M' || cmd == 'm' || cmd == 'L' || cmd == 'l') {
 
-                    let x: number = fixedPoint!.toFixed(Double.parseDouble(tokens[idx++]!))!;;
+                    let x: number = fixedPoint!.toFixed(jr$pd(tokens[idx++]!))!;;
 
 
-                    let y: number = fixedPoint!.toFixed(Double.parseDouble(tokens[idx++]!))!;;
+                    let y: number = fixedPoint!.toFixed(jr$pd(tokens[idx++]!))!;;
 
 
                     if(cmd == 'm' || cmd == 'l') {
-                        x += curX;
+                        x= x + curX | 0;
 
-                        y += curY;
+                        y= y + curY | 0;
 
 
                     }
@@ -319,18 +320,18 @@ export class PathParser
 
                     outY[count[0]]= curY;
 
-                    count[0]++;
+                    count[0]= count[0] + 1 | 0;
 
 
                 }
 
                 else  if(cmd == 'V' || cmd == 'v') {
 
-                    let y: number = fixedPoint!.toFixed(Double.parseDouble(tokens[idx++]!))!;;
+                    let y: number = fixedPoint!.toFixed(jr$pd(tokens[idx++]!))!;;
 
 
                     if(cmd == 'v') {
-                        y += curY;
+                        y= y + curY | 0;
 
 
                     }
@@ -341,7 +342,7 @@ export class PathParser
 
                     outY[count[0]]= curY;
 
-                    count[0]++;
+                    count[0]= count[0] + 1 | 0;
 
 
                 }

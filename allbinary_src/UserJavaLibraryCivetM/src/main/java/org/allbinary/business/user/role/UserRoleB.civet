@@ -39,6 +39,9 @@ type StdUtil<T = any, U = any> = import('../../../logic/StdUtil.js').StdUtil;
 import { StringValidationUtil } from '../../../../../org/allbinary/logic/string/StringValidationUtil.js';
 //not GWT import const StringValidationUtil
 
+import { SynchObject } from '../../../../../org/allbinary/thread/SynchObject.js';
+//not GWT import const SynchObject
+
 
 
 
@@ -64,15 +67,25 @@ import { BasicUserRole } from './BasicUserRole.js';
 import { UserRoleFactory } from './UserRoleFactory.js';
 //sameFolderImports - not GWT import - same folder const UserRoleFactory
 
+function jr$scmp(a: any, b: any): number { const size = globalThis.Math.min(a.length, b.length); for (let i = 0; i < size; i++) { const c = a.charCodeAt(i) - b.charCodeAt(i); if (c !== 0) return c; }; return a.length - b.length; }
+
 export class UserRoleB extends UserRole {
 
+
+    static readonly CLASS_LOCK_OBJECT: SynchObject = new SynchObject();
 
     public static roleVector: BasicArrayList = new BasicArrayListD();
 
     //@Throws(Exception.constructor)
-    //@Synchronized //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
 
     public static getRole(role: string): UserRole{
+
+
+        //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
+        //synchronized(UserRoleB.CLASS_LOCK_OBJECT) 
+
+        //mutex.withLock
+
         UserRoleFactory.getInstance();
 
 
@@ -93,7 +106,7 @@ export class UserRoleB extends UserRole {
                 let userRole: UserRole = roleVector!.get(index) as unknown as UserRole;;
 
 
-                if(role.compareTo(userRole!.toString()) == 0) {
+                if(jr$scmp(role, userRole!.toString()) == 0) {
 
 
 
@@ -112,6 +125,8 @@ export class UserRoleB extends UserRole {
 
 
         throw new Exception("Unable to get role - Unknown Role = " + role);
+
+
 
     }
 

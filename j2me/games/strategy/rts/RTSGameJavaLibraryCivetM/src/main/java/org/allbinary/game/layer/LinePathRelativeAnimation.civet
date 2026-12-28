@@ -65,7 +65,7 @@ export class LinePathRelativeAnimation extends LinePathAnimation {
 
 
     public paint(graphics: Graphics, point: GPoint, nextPoint: GPoint, tiledLayer: Layer){
-        graphics.drawLine(nextPoint!.getX() - tiledLayer!.getXP(), nextPoint!.getY() - tiledLayer!.getYP(), point.getX() - tiledLayer!.getXP(), point.getY() - tiledLayer!.getYP());
+        graphics.drawLine((nextPoint!.getX() - tiledLayer!.getXP() | 0), (nextPoint!.getY() - tiledLayer!.getYP() | 0), (point.getX() - tiledLayer!.getXP() | 0), (point.getY() - tiledLayer!.getYP() | 0));
 
     }
 

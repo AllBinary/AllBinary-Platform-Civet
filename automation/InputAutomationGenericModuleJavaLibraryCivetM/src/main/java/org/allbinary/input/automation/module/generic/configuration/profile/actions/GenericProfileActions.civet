@@ -109,6 +109,8 @@ import { GenericProfileActionData } from './GenericProfileActionData.js';
 import { GenericProfileAction } from './GenericProfileAction.js';
 //sameFolderImports - not GWT import - same folder const GenericProfileAction
 
+function jr$bstr(a: any, b: number = 0, c: number = a.length, d: string = 'utf-8'): string { return new TextDecoder(d, { ignoreBOM: true }).decode(Uint8Array.from(a.slice(b, b + c))); }
+
 export class GenericProfileActions
     extends Object
     implements DomNodeInterface, DomDocumentMappingInterface {
@@ -251,13 +253,13 @@ export class GenericProfileActions
         let length: number = fileInputStream!.read(bytes)!;;
 
 
-        let data: string = String.fromCharCode(...bytes);;
+        let data: string = jr$bstr(bytes)!;;
 
 
         let endIndex: number = data.lastIndexOf('>')!;;
 
 
-        let document: Document = DomDocumentHelper.create(data.substring(0, endIndex + 1))!;;
+        let document: Document = DomDocumentHelper.create(data.substring(0, (endIndex + 1 | 0)))!;;
 
 
         let nameNodeList: NodeList = document.getElementsByTagName(GenericProfileActionsData.NAME)!;;

@@ -66,6 +66,9 @@ import { RaceTrackData } from './RaceTrackData.js';
 import { AllBinaryTiledLayerFactoryInterface } from './AllBinaryTiledLayerFactoryInterface.js';
 //sameFolderImports - not GWT import - same folder const AllBinaryTiledLayerFactoryInterface
 
+function jr$int(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.intValue(); }
+function jr$null(): never { throw new TypeError('null'); }
+
 export class BasicGeographicMapFactory
     extends Object {
 
@@ -77,7 +80,7 @@ export class BasicGeographicMapFactory
 
 
         //if statement needs to be on the same line and ternary does not work the same way.
-        return new BasicGeographicMap(SmallIntegerSingletonFactory.getInstance()!.getAt(raceTrackInfo!.getId()!.intValue() + 100 + 1), raceTrackInfo!.getName(), raceTrackData!.getCellTypeIdToGeographicMapCellTypeArray(), tiledLayerFactoryInterface!.getMiniInstance(raceTrackData), BasicColorFactory.getInstance()!.CLEAR_COLOR, BasicColorFactory.getInstance()!.CLEAR_COLOR, geographicMapCellPositionFactoryInterface, new GeographicMapCellPositionBaseFactory(), geographicMapCellTypeFactory);
+        return new BasicGeographicMap(SmallIntegerSingletonFactory.getInstance()!.getAt((jr$int(raceTrackInfo!.getId()) + 100 + 1 | 0)), raceTrackInfo!.getName(), raceTrackData!.getCellTypeIdToGeographicMapCellTypeArray(), tiledLayerFactoryInterface!.getMiniInstance(raceTrackData), BasicColorFactory.getInstance()!.CLEAR_COLOR, BasicColorFactory.getInstance()!.CLEAR_COLOR, geographicMapCellPositionFactoryInterface, new GeographicMapCellPositionBaseFactory(), geographicMapCellTypeFactory);
 
     }
 

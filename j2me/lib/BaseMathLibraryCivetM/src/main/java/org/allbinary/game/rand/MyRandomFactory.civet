@@ -63,6 +63,9 @@ type CommonSeps<T = any, U = any> = import('../../string/CommonSeps.js').CommonS
 
 
 //Current folder imports from return types, extended types, and scope (deduplicated)
+
+function jr$div(a: number, b: number): number { if (b === 0) jr$zero(); return a / b | 0; }
+function jr$zero(): never { const type: any = (globalThis as any).java?.lang?.ArithmeticException; if (type) throw new type("/ by zero"); const e: any = new Error("/ by zero"); e.name = "java.lang.ArithmeticException"; throw e; }
 //Do not use in client code for money related things.
 export class MyRandomFactory
     extends Object {
@@ -199,26 +202,26 @@ export class MyRandomFactory
     private constructor(){
 
         super();
-        this.rand= new Random(Date.now());
+        this.rand= new Random(Number(Date.now()));
 
     }
 
 
     public setSeed(seed: number){
-        this.rand= new Random(seed);
+        this.rand= new Random(Number(seed));
 
     }
 
 
     public getNextInt(range: number): number{
 
-        let div: number = (Integer.MAX_VALUE / range) + 1;;
+        let div: number = (jr$div(Integer.MAX_VALUE, range)) + 1 | 0;;
 
 
 
 
         //if statement needs to be on the same line and ternary does not work the same way.
-        return globalThis.Math.trunc((this.rand.nextInt() / div));
+        return (jr$div(this.rand.nextInt(), div));
 
     }
 
@@ -259,7 +262,7 @@ export class MyRandomFactory
 
 
     public shuffle(intArray: number[]){
-        this.shuffleTotal(intArray, intArray!.length * 7);
+        this.shuffleTotal(intArray, (intArray!.length * 7 | 0));
 
     }
 
@@ -299,7 +302,7 @@ export class MyRandomFactory
 
 
     public shuffle2(intArray: number[], intArray2: number[]){
-        this.shuffle2Total(intArray, intArray2, intArray!.length * 7);
+        this.shuffle2Total(intArray, intArray2, (intArray!.length * 7 | 0));
 
     }
 

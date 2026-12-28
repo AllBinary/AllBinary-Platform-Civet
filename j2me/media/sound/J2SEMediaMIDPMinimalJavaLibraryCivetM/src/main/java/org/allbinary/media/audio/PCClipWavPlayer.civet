@@ -19,11 +19,13 @@
 
 
 
+import { Throwable } from '../../../../java/lang/Throwable.js';
+
 import { Exception } from '../../../../java/lang/Exception.js';
 
-import { RuntimeException } from '../../../../java/lang/RuntimeException.js';
-
 import { IllegalArgumentException } from '../../../../java/lang/IllegalArgumentException.js';
+
+import { IllegalStateException } from '../../../../java/lang/IllegalStateException.js';
 
 import { Math } from '../../../../java/lang/Math.js';
 
@@ -34,14 +36,26 @@ type ARunnable<T = any, U = any> = import('../../thread/ARunnable.js').ARunnable
 import { ByteArrayInputStream } from '../../../../java/io/ByteArrayInputStream.js';
 //not GWT import const ByteArrayInputStream
 
+import { ByteArrayOutputStream } from '../../../../java/io/ByteArrayOutputStream.js';
+//not GWT import const ByteArrayOutputStream
+
 import { InputStream } from '../../../../java/io/InputStream.js';
 //not GWT import const InputStream
+
+import { AudioFormat } from '../../../../javax/sound/sampled/AudioFormat.js';
+//not GWT import const AudioFormat
+
+import { RateControl } from '../../../../javax/microedition/media/control/RateControl.js';
+//not GWT import const RateControl
 
 import { Control } from '../../../../javax/microedition/media/Control.js';
 //not GWT import const Control
 
 import { MediaException } from '../../../../javax/microedition/media/MediaException.js';
 //not GWT import const MediaException
+
+import { Player, PlayerI } from '../../../../javax/microedition/media/Player.js';
+//not GWT import const Player
 
 import { PlayerListenerI } from '../../../../javax/microedition/media/PlayerListener.js';
 const PlayerListener = PlayerListenerI;
@@ -56,6 +70,9 @@ import { AudioSystem } from '../../../../javax/sound/sampled/AudioSystem.js';
 
 import { Clip } from '../../../../javax/sound/sampled/Clip.js';
 //not GWT import const Clip
+
+import { BooleanControl } from '../../../../javax/sound/sampled/BooleanControl.js';
+//not GWT import const BooleanControl
 
 import { FloatControl } from '../../../../javax/sound/sampled/FloatControl.js';
 //not GWT import const FloatControl
@@ -105,47 +122,442 @@ import { MusicThreadPool } from '../../../../org/allbinary/thread/MusicThreadPoo
 //Current folder imports from return types, extended types, and scope (deduplicated)
 import { BasicPlayer } from './BasicPlayer.js';
 //sameFolderImports - not GWT import - same folder const BasicPlayer
-import { NullAudioFormat } from './NullAudioFormat.js';
-//sameFolderImports - not GWT import - same folder const NullAudioFormat
 import { NullClip } from './NullClip.js';
 //sameFolderImports - not GWT import - same folder const NullClip
+import { NullAudioFormat } from './NullAudioFormat.js';
+//sameFolderImports - not GWT import - same folder const NullAudioFormat
 import { NullControl } from './NullControl.js';
 //sameFolderImports - not GWT import - same folder const NullControl
 
-export class PCClipWavPlayer extends BasicPlayer implements LineListener {
+function jr$big(a: any): any { return (globalThis as any).BigInt(a); }
+function jr$d2l(a: number): any { return jr$safe(a) ? globalThis.Math.trunc(a) + 0 : a !== a ? 0 : a >= 9223372036854775807 ? jr$big('9223372036854775807') : a <= -9223372036854775808 ? jr$big('-9223372036854775808') : jr$big(globalThis.Math.trunc(a)); }
+function jr$d2s(a: number): string { if (typeof a !== 'number' || !Number.isFinite(a)) return String(a); if (a === 0) return 1 / a < 0 ? '-0.0' : '0.0'; const size = globalThis.Math.abs(a); if (size >= 1e-3 && size < 1e7) { const text = String(a); return text.indexOf('.') < 0 ? text + '.0' : text; }; const parts = a.toExponential().split('e'); return (parts[0]!.indexOf('.') < 0 ? parts[0] + '.0' : parts[0]) + 'E' + Number(parts[1]); }
+function jr$eq(a: any, b: any): boolean { if (a === null || a === undefined) jr$null(); if (typeof a === 'object') return typeof a.equals === 'function' ? a.equals(b) : a === b; return a === b || typeof a === 'number' && b !== null && typeof b === 'object' && typeof b.intValue === 'function' && b.intValue() === a; }
+function jr$f2s(a: number): string { if (typeof a !== 'number' || !Number.isFinite(a)) return String(a); const value = globalThis.Math.fround(a); if (value === 0) return jr$d2s(value); for (let digits = 1; digits < 9; digits++) { const next = Number(value.toPrecision(digits)); if (globalThis.Math.fround(next) === value) return jr$d2s(next); }; return jr$d2s(Number(value.toPrecision(9))); }
+const jr$fround = globalThis.Math.fround;
+function jr$ladd(a: any, b: any): any { if (typeof a === 'number' && typeof b === 'number') { const c = a + b; if (jr$safe(c)) return c; }; return jr$long(jr$big(a) + jr$big(b)); }
+function jr$lmax(a: any, b: any): any { return a >= b ? a : b; }
+function jr$lmin(a: any, b: any): any { return a <= b ? a : b; }
+function jr$long(a: any): any { const b = (globalThis as any).BigInt.asIntN(64, a); return b >= -9007199254740991 && b <= 9007199254740991 ? Number(b) : b; }
+function jr$lrem(a: any, b: any): any { if (b == 0) jr$zero(); return typeof a === 'number' && typeof b === 'number' ? a % b + 0 : jr$long(jr$big(a) % jr$big(b)); }
+function jr$null(): never { throw new TypeError('null'); }
+function jr$safe(a: number): boolean { return a >= -9007199254740991 && a <= 9007199254740991; }
+function jr$zero(): never { const type: any = (globalThis as any).java?.lang?.ArithmeticException; if (type) throw new type("/ by zero"); const e: any = new Error("/ by zero"); e.name = "java.lang.ArithmeticException"; throw e; }
 
+export class PCClipWavPlayer extends BasicPlayer implements LineListener, RateControl {
+
+
+    static readonly NORMAL_RATE: number = 100000;
 
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
 
-    readonly audioInputStream: AudioInputStream;
+    clip: Clip = new NullClip();
 
-    readonly clip: Clip;
+    sourceFormat: AudioFormat = NullAudioFormat.NULL_AUDIO_FORMAT;
+
+    samples: number[] = NullUtil.getInstance()!.NULL_BYTE_ARRAY;
+
+    rate: number = PCClipWavPlayer.NORMAL_RATE;
+
+    nextStartMicros: number= 0;
+
+    request: number= 0;
+
+    public getMediaTime(): number{
+
+
+        //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
+        //synchronized(this.lockObject) 
+
+        //mutex.withLock
+
+
+        let position: number = this.clip.getMicrosecondPosition()!;;
+
+
+        let duration: number = this.clip.getMicrosecondLength()!;;
+
+
+        let offset: number = (this.getLoopCount() < 0 && duration > 0 ? jr$lrem(position, duration) : position);;
+
+
+
+
+        //if statement needs to be on the same line and ternary does not work the same way.
+        return jr$d2l(Math.round(Number(offset) * this.rate / PCClipWavPlayer.NORMAL_RATE));
+
+
+
+    }
+
+
+    //@Throws(MediaException.constructor)
+
+    public setMediaTime(micros: number): number{
+
+
+        //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
+        //synchronized(this.lockObject) 
+
+        //mutex.withLock
+
+
+        let position: number = jr$lmax(0, jr$lmin(jr$d2l(Math.round(Number(micros) * PCClipWavPlayer.NORMAL_RATE / this.rate)), this.clip.getMicrosecondLength()));;
+
+        this.clip.setMicrosecondPosition(position);
+
+
+        if(!this.clip.isRunning()) {
+            this.nextStartMicros= position;
+
+
+        }
+
+
+
+
+        //if statement needs to be on the same line and ternary does not work the same way.
+        return this.getMediaTime();;
+
+
+
+    }
+
 
     public constructor(inputStream: InputStream){
 
         super();
 
-        let audioInputStream: AudioInputStream = new AudioInputStream(new ByteArrayInputStream(NullUtil.getInstance()!.NULL_BYTE_ARRAY), NullAudioFormat.NULL_AUDIO_FORMAT, 0);;
+        try { 
+
+            {
+
+                let audio: AudioInputStream = AudioSystem.getAudioInputStream(inputStream)!;;
 
 
-        let clip: Clip = new NullClip();;
+                let jtrP2: Throwable = 
+                    null;;
 
 
-        try {
-            audioInputStream= AudioSystem.getAudioInputStream(inputStream);
-
-            clip= this.create(audioInputStream);
+                try {
+                    this.sourceFormat= audio.getFormat();
 
 
-            if(clip == 
-                null
-            ) {
-                this.logUtil!.put("Clip was null", this, this.commonStrings!.CONSTRUCTOR, new Exception());
+                    let bytes: ByteArrayOutputStream = new ByteArrayOutputStream();;
+
+
+                    let buffer: number[] = new Array(8192).fill(0);;
+
+
+                    let count: number= 0;;
+
+
+                    while((count= audio.read(buffer)) !=   -1) {
+                        bytes.write(buffer, 0, count);
+
+                    }
+
+                    this.samples= bytes.toByteArray();
+
+                    this.clip= this.open(PCClipWavPlayer.NORMAL_RATE);
+
+                }
+                catch (caught: any) {
+                    {
+                        const jtrT2 = caught;
+
+                        jtrP2= jtrT2;
 
 
 
 
-                throw new RuntimeException();
+                        throw jtrT2;
+
+
+                    }
+                }
+                finally { 
+                    if(audio != 
+                        null
+                    ) {
+
+                        if(jtrP2 != 
+                            null
+                        ) {
+
+                            try {
+                                audio.close();
+
+                            }
+                            catch (caught: any) {
+                                {
+                                    const jtrX2 = caught;
+
+                                    jtrP2!.addSuppressed(jtrX2);
+
+
+                                }
+                            }
+
+
+                        }
+
+                        else {
+                            audio.close();
+
+
+                        }
+
+
+                    }
+
+                }
+
+            }
+
+        }
+        catch (caught: any) {
+            {
+                const failure = caught;
+
+                this.logUtil!.put(this.commonStrings!.EXCEPTION, this, this.commonStrings!.CONSTRUCTOR, failure);
+
+
+            }
+        }
+
+    }
+
+
+    //@Throws(Exception.constructor)
+
+    open(newRate: number): Clip{
+
+        let frequency: number = this.sourceFormat!.getSampleRate() * newRate / PCClipWavPlayer.NORMAL_RATE;;
+
+
+        let playback: AudioFormat = new AudioFormat(this.sourceFormat!.getEncoding(), frequency, this.sourceFormat!.getSampleSizeInBits(), this.sourceFormat!.getChannels(), this.sourceFormat!.getFrameSize(), frequency, this.sourceFormat!.isBigEndian());;
+
+
+        let raw: AudioInputStream = new AudioInputStream(new ByteArrayInputStream(this.samples), playback, this.samples.length / playback.getFrameSize());;
+
+
+        let output: AudioFormat = (this.sourceFormat!.getChannels() == 1 && this.sourceFormat!.getSampleSizeInBits() == 16 ? new AudioFormat(this.sourceFormat!.getEncoding(), this.sourceFormat!.getSampleRate(), 16, 2, 4, this.sourceFormat!.getFrameRate(), this.sourceFormat!.isBigEndian()) : this.sourceFormat);;
+
+
+        let opened: Clip = AudioSystem.getClip()!;;
+
+
+        try { 
+
+            {
+
+                let stream: AudioInputStream = (newRate == PCClipWavPlayer.NORMAL_RATE && output == this.sourceFormat ? raw : AudioSystem.getAudioInputStream(output, raw));;
+
+
+                let jtrP1: Throwable = 
+                    null;;
+
+
+                try {
+                    opened.open(stream);
+
+
+                    if(Boolean.getBoolean("allbinary.test.mute")) {
+
+                        if(!opened.isControlSupported(BooleanControl.Type.MUTE)) {
+
+
+
+                            throw new IllegalStateException("The test requires a mute-capable mixer");
+
+
+                        }
+
+                        (opened.getControl(BooleanControl.Type.MUTE) as unknown as BooleanControl).setValue(true);
+
+
+                    }
+
+                    opened.addLineListener(this);
+
+
+
+
+                    //if statement needs to be on the same line and ternary does not work the same way.
+                    return opened;
+
+                }
+                catch (caught: any) {
+                    {
+                        const jtrT1 = caught;
+
+                        jtrP1= jtrT1;
+
+
+
+
+                        throw jtrT1;
+
+
+                    }
+                }
+                finally { 
+                    if(stream != 
+                        null
+                    ) {
+
+                        if(jtrP1 != 
+                            null
+                        ) {
+
+                            try {
+                                stream.close();
+
+                            }
+                            catch (caught: any) {
+                                {
+                                    const jtrX1 = caught;
+
+                                    jtrP1!.addSuppressed(jtrX1);
+
+
+                                }
+                            }
+
+
+                        }
+
+                        else {
+                            stream.close();
+
+
+                        }
+
+
+                    }
+
+                }
+
+            }
+
+        }
+        catch (caught: any) {
+            {
+                const failure = caught;
+
+                opened.close();
+
+
+
+
+                throw failure;
+
+
+            }
+        }
+
+    }
+
+
+    public getRate(): number{
+
+
+        //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
+        //synchronized(this.lockObject) 
+
+        //mutex.withLock
+
+
+
+
+        //if statement needs to be on the same line and ternary does not work the same way.
+        return this.rate;
+
+
+
+    }
+
+
+    public getMinRate(): number{
+
+
+
+        //if statement needs to be on the same line and ternary does not work the same way.
+        return (PCClipWavPlayer.NORMAL_RATE / 2 | 0);
+
+    }
+
+
+    public getMaxRate(): number{
+
+
+
+        //if statement needs to be on the same line and ternary does not work the same way.
+        return PCClipWavPlayer.NORMAL_RATE * 4;
+
+    }
+
+
+    public setRate(requested: number): number{
+
+
+        //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
+        //synchronized(this.lockObject) 
+
+        //mutex.withLock
+
+
+        let next: number = Math.min(this.getMaxRate(), Math.max(this.getMinRate(), requested))!;;
+
+
+        if(next == this.rate ||  !this.clip.isOpen()) {
+
+
+
+            //if statement needs to be on the same line and ternary does not work the same way.
+            return this.rate;
+
+
+        }
+
+
+        try { 
+            let replacement: Clip = this.open(next)!;;
+
+
+            let previous: Clip = this.clip;;
+
+
+            let volume: number = this.getVolume()!;;
+
+
+            let active: boolean = previous.isRunning()!;;
+
+
+            let position: number = this.getMediaTime()!;;
+
+            previous.removeLineListener(this);
+
+            previous.stop();
+
+            this.clip= replacement;
+
+            this.rate= next;
+
+            previous.close();
+
+            this.setVolumeF(Math.min(1, volume));
+
+            this.setMediaTime(position);
+
+
+            if(active) {
+                this.nextStartMicros= 0;
+
+                replacement.loop(this.clipRepeatCount());
+
+                replacement.start();
 
 
             }
@@ -153,55 +565,46 @@ export class PCClipWavPlayer extends BasicPlayer implements LineListener {
         }
         catch (caught: any) {
             {
-                const e = caught;
+                const failure = caught;
 
-                this.logUtil!.put(this.commonStrings!.EXCEPTION, this, this.commonStrings!.CONSTRUCTOR, e);
+                this.logUtil!.put(this.commonStrings!.EXCEPTION, this, this.commonStrings!.PROCESS, failure);
 
 
             }
         }
 
-        this.audioInputStream= audioInputStream;
 
-        this.clip= clip;
+
+
+        //if statement needs to be on the same line and ternary does not work the same way.
+        return this.rate;
+
+
 
     }
 
 
     public close(){
-        MusicThreadPool.getInstance()!.runTask(((outer$PCClipWavPlayer: PCClipWavPlayer) => new class extends ARunnable {
-
-                    public run(){
-
-                        try {
-                            outer$PCClipWavPlayer.close2();
-
-                        }
-                        catch (caught: any) {
-                            {
-                                const e = caught;
-
-                                PreLogUtil.putOE(outer$PCClipWavPlayer.commonStrings!.EXCEPTION, this, outer$PCClipWavPlayer.commonStrings!.PROCESS, e);
 
 
-                            }
-                        }
+        //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
+        //synchronized(this.lockObject) 
 
-                    }
+        //mutex.withLock
 
-                }())(this));
+        this.request= jr$ladd(this.request, 1);
 
-    }
+        this.clip.removeLineListener(this);
 
-
-    //@Throws(Exception.constructor)
-
-    close2(){
-        this.clip.drain();
-
-        this.clip.flush();
+        this.clip.stop();
 
         this.clip.close();
+
+        this.samples= NullUtil.getInstance()!.NULL_BYTE_ARRAY;
+
+        this.setState(PlayerI.CLOSED);
+
+
 
     }
 
@@ -217,107 +620,129 @@ export class PCClipWavPlayer extends BasicPlayer implements LineListener {
 
 
     //@Throws(MediaException.constructor)
-    //@Synchronized //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
 
     public start(){
-        MusicThreadPool.getInstance()!.runTask(((outer$PCClipWavPlayer: PCClipWavPlayer) => new class extends ARunnable {
 
-                    public run(){
 
-                        try {
-                            outer$PCClipWavPlayer.start2();
+        //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
+        //synchronized(this.lockObject) 
 
-                        }
-                        catch (caught: any) {
-                            {
-                                const e = caught;
+        //mutex.withLock
 
-                                PreLogUtil.putOE(outer$PCClipWavPlayer.commonStrings!.EXCEPTION, this, outer$PCClipWavPlayer.commonStrings!.PROCESS, e);
+        this.setState(PlayerI.STARTED);
 
+
+        let token: number = (this.request= jr$ladd(this.request, 1));;
+
+        MusicThreadPool.getInstance()!.runTask(((outer$PCClipWavPlayer: any) => ((outer$PCClipWavPlayer: PCClipWavPlayer) => new class extends ARunnable {
+
+                        public run(){
+
+                            try {
+                                outer$PCClipWavPlayer.start2(token);
 
                             }
+                            catch (caught: any) {
+                                {
+                                    const e = caught;
+
+                                    PreLogUtil.putOE(outer$PCClipWavPlayer!.commonStrings!.EXCEPTION, this, outer$PCClipWavPlayer!.commonStrings!.PROCESS, e);
+
+
+                                }
+                            }
+
                         }
 
-                    }
-
-                }())(this));
-
-    }
+                    }())(this))(this));
 
 
-    //@Throws(Exception.constructor)
-
-    start2(){
-        this.clip.setFramePosition(0);
-
-        this.clip.loop(this.getLoopCount());
-
-        this.clip.start();
-
-        super.start();
 
     }
 
 
-    //@Throws(Exception.constructor)
+    clipRepeatCount(): number{
 
-    create(audioInputStream: AudioInputStream): Clip{
-
-        let clip: Clip = AudioSystem.getClip()!;;
-
-        clip.addLineListener(this);
-
-        clip.open(audioInputStream);
+        let count: number = this.getLoopCount()!;;
 
 
 
 
         //if statement needs to be on the same line and ternary does not work the same way.
-        return clip;
-
-    }
-
-
-    //@Throws(MediaException.constructor)
-    //@Synchronized //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
-
-    public stop(){
-        MusicThreadPool.getInstance()!.runTask(((outer$PCClipWavPlayer: PCClipWavPlayer) => new class extends ARunnable {
-
-                    public run(){
-
-                        try {
-                            outer$PCClipWavPlayer.stop2();
-
-                        }
-                        catch (caught: any) {
-                            {
-                                const e = caught;
-
-                                PreLogUtil.putOE(outer$PCClipWavPlayer.commonStrings!.EXCEPTION, this, outer$PCClipWavPlayer.commonStrings!.PROCESS, e);
-
-
-                            }
-                        }
-
-                    }
-
-                }())(this));
+        return (count < 0 ? Clip.LOOP_CONTINUOUSLY : Math.max(0, (count - 1 | 0)));
 
     }
 
 
     //@Throws(Exception.constructor)
 
-    stop2(){
+    start2(token: number){
+
+
+        //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
+        //synchronized(this.lockObject) 
+
+        //mutex.withLock
+
+
+        if(token != this.request || this.getState() == PlayerI.CLOSED) {
+
+
+
+            //if statement needs to be on the same line and ternary does not work the same way.
+            return ;
+
+
+        }
+
+        this.clip.setMicrosecondPosition(this.nextStartMicros);
+
+        this.nextStartMicros= 0;
+
+        this.clip.loop(this.clipRepeatCount());
+
+        this.clip.start();
+
+        super.start();
+
+
+
+    }
+
+
+    //@Throws(MediaException.constructor)
+
+    public stop(){
+
+
+        //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
+        //synchronized(this.lockObject) 
+
+        //mutex.withLock
+
+        this.request= jr$ladd(this.request, 1);
+
         this.clip.stop();
 
         super.stop();
+
+
 
     }
 
 
     public getControl(controlType: string): Control{
+
+        if(("RateControl" === controlType) || ("javax.microedition.media.control.RateControl" === controlType)) {
+
+
+
+            //if statement needs to be on the same line and ternary does not work the same way.
+            return this;
+
+
+        }
+
 
 
 
@@ -332,13 +757,28 @@ export class PCClipWavPlayer extends BasicPlayer implements LineListener {
 
 
         //if statement needs to be on the same line and ternary does not work the same way.
-        return [];
+        return [
+            this
+        ];
 
     }
 
 
     public setVolume(leftVolume: number, rightVolume: number){
-        this.setVolumeF((leftVolume) / 100.0);
+
+        let louder: number = Math.max(leftVolume, rightVolume)!;;
+
+        this.setVolumeF(jr$fround(jr$fround(louder) / 100.0));
+
+
+        if(this.clip.isControlSupported(FloatControl.Type.BALANCE)) {
+
+            let balance: FloatControl = this.clip.getControl(FloatControl.Type.BALANCE) as unknown as FloatControl;;
+
+            balance.setValue((louder == 0 ? 0 : jr$fround(jr$fround((rightVolume - leftVolume) | 0) / jr$fround(louder))));
+
+
+        }
 
     }
 
@@ -351,7 +791,7 @@ export class PCClipWavPlayer extends BasicPlayer implements LineListener {
 
 
         //if statement needs to be on the same line and ternary does not work the same way.
-        return Math.pow(10, masterGainFloatControl!.getValue() / 20);
+        return jr$fround(Math.pow(10, masterGainFloatControl!.getValue() / 20));
 
     }
 
@@ -362,7 +802,7 @@ export class PCClipWavPlayer extends BasicPlayer implements LineListener {
 
 
 
-            throw new IllegalArgumentException("Volume: " + volume);
+            throw new IllegalArgumentException("Volume: " + jr$f2s(volume));
 
 
         }
@@ -370,7 +810,10 @@ export class PCClipWavPlayer extends BasicPlayer implements LineListener {
 
         let masterGainFloatControl: FloatControl = this.clip.getControl(FloatControl.Type.MASTER_GAIN) as unknown as FloatControl;;
 
-        masterGainFloatControl!.setValue(20 * Math.log10(volume));
+
+        let gain: number = (volume == 0 ? masterGainFloatControl!.getMinimum() : jr$fround(20 * jr$fround(Math.log10(volume))));;
+
+        masterGainFloatControl!.setValue(Math.max(masterGainFloatControl!.getMinimum(), Math.min(gain, masterGainFloatControl!.getMaximum())));
 
     }
 
@@ -387,7 +830,38 @@ export class PCClipWavPlayer extends BasicPlayer implements LineListener {
 
     public update(event: LineEvent){
 
-        if((event.getType() === LineEvent.Type.STOP)) {
+
+        //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
+        //synchronized(this.lockObject) 
+
+        //mutex.withLock
+
+
+        if(event.getLine() != this.clip || this.getState() == PlayerI.CLOSED) {
+
+
+
+            //if statement needs to be on the same line and ternary does not work the same way.
+            return ;
+
+
+        }
+
+
+        if(jr$eq(event.getType(), LineEvent.Type.STOP)) {
+
+            if(this.clip.isRunning() || this.clip.getFramePosition() < this.clip.getFrameLength()) {
+
+
+
+                //if statement needs to be on the same line and ternary does not work the same way.
+                return ;
+
+
+            }
+
+            this.setState(PlayerI.PREFETCHED);
+
 
             let size: number = this.listenersList!.size()!;;
 
@@ -398,7 +872,7 @@ export class PCClipWavPlayer extends BasicPlayer implements LineListener {
             for (
                 let index: number = 0;index < size; index++) {
 
-                let listener: PlayerListener = this.listenersList!.get(size) as unknown as PlayerListener;;
+                let listener: PlayerListener = this.listenersList!.get(index) as unknown as PlayerListener;;
 
                 listener.playerUpdate(this, PlayerListener.END_OF_MEDIA, 
                     null);
@@ -407,6 +881,8 @@ export class PCClipWavPlayer extends BasicPlayer implements LineListener {
 
 
         }
+
+
 
     }
 

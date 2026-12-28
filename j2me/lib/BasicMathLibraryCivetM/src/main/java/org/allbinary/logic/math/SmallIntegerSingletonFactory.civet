@@ -58,6 +58,10 @@ type StringMaker<T = any, U = any> = import('../string/StringMaker.js').StringMa
 
 //Current folder imports from return types, extended types, and scope (deduplicated)
 
+function jr$btext(a: any, unbox: any, text: any): string { return a == null ? 'null' : text ? text(unbox(a)) : String(unbox(a)); }
+function jr$int(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.intValue(); }
+function jr$null(): never { throw new TypeError('null'); }
+
 export class SmallIntegerSingletonFactory
     extends Object {
 
@@ -78,9 +82,9 @@ export class SmallIntegerSingletonFactory
 
     public readonly POSITIVE_MAX: number = 0x2D1;
 
-    readonly INTEGER_ARRAY: Integer[] = new Array(this.NEGATIVE_MAX + this.POSITIVE_MAX);
+    readonly INTEGER_ARRAY: Integer[] = new Array(this.NEGATIVE_MAX + this.POSITIVE_MAX).fill(null);
 
-    readonly STRING_ARRAY: string[] = new Array(this.NEGATIVE_MAX + this.POSITIVE_MAX);
+    readonly STRING_ARRAY: string[] = new Array(this.NEGATIVE_MAX + this.POSITIVE_MAX).fill(null);
 
     MIN: number = 0;
 
@@ -189,7 +193,7 @@ export class SmallIntegerSingletonFactory
 
 
         for (
-            let index: number = value - 1;index >= this.lastMin; index--) {
+            let index: number = value - 1 | 0;index >= this.lastMin; index--) {
             this.INTEGER_ARRAY[index + this.NEGATIVE_MAX]= new Integer(index);
 
         }
@@ -199,8 +203,8 @@ export class SmallIntegerSingletonFactory
 
 
         for (
-            let index: number = negativeValue - 1;index >= this.lastNegativeMin; index--) {
-            this.INTEGER_ARRAY[index]= new Integer( -index);
+            let index: number = negativeValue - 1 | 0;index >= this.lastNegativeMin; index--) {
+            this.INTEGER_ARRAY[index]= new Integer(( -index | 0));
 
         }
 
@@ -242,7 +246,7 @@ export class SmallIntegerSingletonFactory
 
             for (
                 let index: number = this.NEGATIVE_MAX - 1;index >= this.lastNegativeMin; index--) {
-                this.INTEGER_ARRAY[index]= new Integer( -index);
+                this.INTEGER_ARRAY[index]= new Integer(( -index | 0));
 
             }
 
@@ -278,7 +282,7 @@ export class SmallIntegerSingletonFactory
 
     public getAtNoThrow(index: number): Integer{
 
-        if(index + this.NEGATIVE_MAX > this.INTEGER_ARRAY.length - 1) {
+        if((index + this.NEGATIVE_MAX | 0) > this.INTEGER_ARRAY.length - 1) {
 
 
 
@@ -321,13 +325,13 @@ export class SmallIntegerSingletonFactory
 
     public getString(index: number): string{
 
-        let i: number = index + this.NEGATIVE_MAX;;
+        let i: number = index + this.NEGATIVE_MAX | 0;;
 
 
         if(this.STRING_ARRAY[i] == 
             null
         ) {
-            this.STRING_ARRAY[i]= this.INTEGER_ARRAY[i]!.toString();
+            this.STRING_ARRAY[i]= jr$btext(jr$int(this.INTEGER_ARRAY[i]), jr$int, null);
 
 
         }

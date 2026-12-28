@@ -24,6 +24,9 @@ import { Exception } from '../../../../java/lang/Exception.js';
 import { Matrix } from '../../../../android/graphics/Matrix.js';
 //not GWT import const Matrix
 
+import { Graphics } from '../../../../javax/microedition/lcdui/Graphics.js';
+//not GWT import const Graphics
+
 import { Image } from '../../../../javax/microedition/lcdui/Image.js';
 //not GWT import const Image
 
@@ -41,6 +44,9 @@ import { AndroidImageUtil } from '../../../../org/allbinary/media/image/AndroidI
 
 import { ImageModifierUtil } from '../../../../org/allbinary/media/image/ImageModifierUtil.js';
 //not GWT import const ImageModifierUtil
+
+import { SynchObject } from '../../../../org/allbinary/thread/SynchObject.js';
+//not GWT import const SynchObject
 
 
 
@@ -65,6 +71,8 @@ import { ImageBaseRotationAnimation } from './ImageBaseRotationAnimation.js';
 
 export class AllBinaryFlickerAndroidImageRotationAnimation extends ImageBaseRotationAnimation {
 
+
+    readonly lockObject: SynchObject = new SynchObject();
 
     readonly imageModifierUtil: ImageModifierUtil = ImageModifierUtil.getInstanceOrCreate()!;
 
@@ -97,9 +105,17 @@ export class AllBinaryFlickerAndroidImageRotationAnimation extends ImageBaseRota
     }
 
 
+    paintedFrame: number= 0;
+
+    paintChanged: boolean= false;
+
     public setBasicColorP(basicColor: BasicColor){
 
-        let changed: boolean = false;;
+
+        //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
+        //synchronized(this.lockObject) 
+
+        //mutex.withLock
 
 
         if(this.getBasicColorP() == 
@@ -107,7 +123,7 @@ export class AllBinaryFlickerAndroidImageRotationAnimation extends ImageBaseRota
             || this.getBasicColorP()!.intValue() != basicColor!.intValue()) {
             this.imageModifierUtil!.setColor(this.originalImage, this.getImage(), 0, basicColor);
 
-            changed= true;
+            this.paintChanged= true;
 
 
         }
@@ -115,13 +131,6 @@ export class AllBinaryFlickerAndroidImageRotationAnimation extends ImageBaseRota
         super.setBasicColorP(basicColor);
 
 
-        if(changed) {
-            this.matrix.setRotate(0.0, this.halfWidth, this.halfHeight);
-
-            this.updateImage();
-
-
-        }
 
     }
 
@@ -134,11 +143,15 @@ export class AllBinaryFlickerAndroidImageRotationAnimation extends ImageBaseRota
 
     public setAlpha(alpha: number){
 
-        let changed: boolean = false;;
+
+        //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
+        //synchronized(this.lockObject) 
+
+        //mutex.withLock
 
 
         if(this.alphaP != alpha) {
-            changed= true;
+            this.paintChanged= true;
 
 
         }
@@ -148,57 +161,82 @@ export class AllBinaryFlickerAndroidImageRotationAnimation extends ImageBaseRota
         this.imageModifierUtil!.setAlpha(this.originalImage, this.getImage(), 0, this.alphaP);
 
 
-        if(changed) {
-            this.matrix.setRotate(0.0, this.halfWidth, this.halfHeight);
-
-            this.updateImage();
-
-
-        }
 
     }
 
 
     public nextRotation(){
+
+
+        //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
+        //synchronized(this.lockObject) 
+
+        //mutex.withLock
+
         super.nextRotation();
 
-        this.matrix.setRotate(this.increment, this.halfWidth, this.halfHeight);
 
-        this.updateImage();
 
     }
 
 
     public previousRotation(){
+
+
+        //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
+        //synchronized(this.lockObject) 
+
+        //mutex.withLock
+
         super.previousRotation();
 
-        this.matrix.setRotate( -this.increment, this.halfWidth, this.halfHeight);
 
-        this.updateImage();
-
-    }
-
-
-    updateImage(){
-        this.androidImageUtil!.rotate(this.getImage(), this.originalImage, this.matrix, this.imageModifierUtil!.paint);
 
     }
 
 
     public setFrame(index: number){
 
-        let currentFrame: number = this.circularIndexUtil!.getIndex()!;;
 
-        this.circularIndexUtil!.setIndex(index);
+        //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
+        //synchronized(this.lockObject) 
+
+        //mutex.withLock
+
+        super.setFrame(index);
 
 
-        let newFrame: number = this.circularIndexUtil!.getIndex()!;;
 
-        this.angleInfo!.adjustAngle(newFrame);
+    }
 
-        this.matrix.setRotate((newFrame - currentFrame) * this.increment, this.halfWidth, this.halfHeight);
 
-        this.updateImage();
+    public paintXY(graphics: Graphics, x: number, y: number){
+
+
+        //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
+        //synchronized(this.lockObject) 
+
+        //mutex.withLock
+
+
+        let frame: number = this.getFrame()!;;
+
+
+        if(this.paintChanged || frame != this.paintedFrame) {
+            this.matrix.setRotate(((frame - this.paintedFrame) * this.increment | 0), this.halfWidth, this.halfHeight);
+
+            this.androidImageUtil!.rotate(this.getImage(), this.originalImage, this.matrix, this.imageModifierUtil!.paint);
+
+            this.paintedFrame= frame;
+
+            this.paintChanged= false;
+
+
+        }
+
+        super.paintXY(graphics, x, y);
+
+
 
     }
 

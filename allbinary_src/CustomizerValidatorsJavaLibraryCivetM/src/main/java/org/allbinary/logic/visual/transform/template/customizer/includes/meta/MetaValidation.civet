@@ -89,6 +89,9 @@ import { LogConfigTypes } from '../../../../../../../../../org/allbinary/logic/c
 
 //Current folder imports from return types, extended types, and scope (deduplicated)
 
+function jr$eq(a: any, b: any): boolean { if (a === null || a === undefined) jr$null(); if (typeof a === 'object') return typeof a.equals === 'function' ? a.equals(b) : a === b; return a === b || typeof a === 'number' && b !== null && typeof b === 'object' && typeof b.intValue === 'function' && b.intValue() === a; }
+function jr$null(): never { throw new TypeError('null'); }
+
 export class MetaValidation extends Validation implements DomNodeInterface {
 
 
@@ -120,13 +123,13 @@ export class MetaValidation extends Validation implements DomNodeInterface {
         this.label= label;
 
 
-        if((htmlMetaAttributeData === HtmlMetaAttributeDataFactory.getInstance()!.HTTP_EQUIV)) {
+        if(jr$eq(htmlMetaAttributeData, HtmlMetaAttributeDataFactory.getInstance()!.HTTP_EQUIV)) {
             this.httpEquiv= attributeValue;
 
 
         }
 
-        else  if((htmlMetaAttributeData === HtmlMetaAttributeDataFactory.getInstance()!.NAME)) {
+        else  if(jr$eq(htmlMetaAttributeData, HtmlMetaAttributeDataFactory.getInstance()!.NAME)) {
             this.name= attributeValue;
 
 
@@ -149,7 +152,7 @@ export class MetaValidation extends Validation implements DomNodeInterface {
     public isValid(): Boolean{
 
         try { 
-            let valid: Boolean = Boolean.TRUE;;
+            let valid: Boolean = true;;
 
 
 

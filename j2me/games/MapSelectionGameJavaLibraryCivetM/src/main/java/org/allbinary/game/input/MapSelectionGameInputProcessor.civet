@@ -134,7 +134,7 @@ export class MapSelectionGameInputProcessor extends Processor implements GameInp
                         SecondaryPlayerQueueFactory.getInstance()!.add(SelectSound.getInstance());
 
 
-                        let track: number = this.inputProcessor!.preGameSelectorPaintable!.getPreGameSelectionForm()!.getSelectedIndex() + 1;;
+                        let track: number = this.inputProcessor!.preGameSelectorPaintable!.getPreGameSelectionForm()!.getSelectedIndex() + 1 | 0;;
 
 
                         let wave: number = this.inputProcessor!.raceTrackGeographicMapInterfaceFactoryInterface!.getFirstWaveWithTrack(track)!;;
@@ -250,7 +250,7 @@ export class MapSelectionGameInputProcessor extends Processor implements GameInp
                 let selectedIndex: number = this.preGameSelectorPaintable!.getPreGameSelectionForm()!.getSelectedIndex()!;;
 
 
-                if(selectedIndex < this.lockedIndex || !LockedUtil.getInstance()!.isLocked()) {
+                if(selectedIndex < this.lockedIndex ||  !LockedUtil.getInstance()!.isLocked()) {
 
                     if(!this.abRunnable!.isRunning()) {
                         this.abRunnable!.setRunning(true);

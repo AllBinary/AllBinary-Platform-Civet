@@ -156,6 +156,10 @@ import { ThemeInterface } from './ThemeInterface.js';
 import { ThemeData } from './ThemeData.js';
 //sameFolderImports - not GWT import - same folder const ThemeData
 
+function jr$bool(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.booleanValue ? a.booleanValue() : a.valueOf(); }
+function jr$btext(a: any, unbox: any, text: any): string { return a == null ? 'null' : text ? text(unbox(a)) : String(unbox(a)); }
+function jr$null(): never { throw new TypeError('null'); }
+
 export class ThemeValidation
     extends Object
     implements ThemeInterface, ValidationInterface, DomNodeInterface, CompositeTransformInfoInterface {
@@ -384,7 +388,7 @@ export class ThemeValidation
             null
         ) {
 
-            let cssStyleFileAbPath: AbPath = new AbPath(this.fileAbPath!.toString(), this.themeName + AbPathData.getInstance()!.EXTENSION_SEP + CategoryData.getInstance()!.UNCRYPTED_EXTENSION);;
+            let cssStyleFileAbPath: AbPath = new AbPath(this.fileAbPath!.toString(), (this.themeName ?? null) + AbPathData.getInstance()!.EXTENSION_SEP + CategoryData.getInstance()!.UNCRYPTED_EXTENSION);;
 
 
             let cryptFileReader: CryptFileReader = new CryptFileReader(CategoryData.getInstance()!.UNCRYPTED_EXTENSION, CategoryData.getInstance()!.ENCRYPTED_EXTENSION);;
@@ -409,7 +413,7 @@ export class ThemeValidation
     public isValid(): Boolean{
 
         try { 
-            let isValid: Boolean = Boolean.TRUE;;
+            let isValid: Boolean = true;;
 
 
             if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.VIEW)) {
@@ -433,7 +437,7 @@ export class ThemeValidation
             }
 
 
-            if(!this.getCssStyleValidation()!.isValid().valueOf()) {
+            if(!jr$bool(this.getCssStyleValidation()!.isValid())) {
                 isValid= false;
 
 
@@ -441,7 +445,7 @@ export class ThemeValidation
 
 
             if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.VIEW)) {
-                this.logUtil!.putF("End: " + isValid, this, this.commonStrings!.IS_VALID);
+                this.logUtil!.putF("End: " + jr$btext(isValid, jr$bool, null), this, this.commonStrings!.IS_VALID);
 
 
             }

@@ -318,6 +318,10 @@ import { GameRunnable } from './GameRunnable.js';
 import { GameInputMappingCanvas } from './GameInputMappingCanvas.js';
 //sameFolderImports - not GWT import - same folder const GameInputMappingCanvas
 
+function jr$btext(a: any, unbox: any, text: any): string { return a == null ? 'null' : text ? text(unbox(a)) : String(unbox(a)); }
+function jr$int(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.intValue(); }
+function jr$null(): never { throw new TypeError('null'); }
+
 export class StartCanvas extends RunnableCanvas implements GameCanvasRunnableInterface, MenuListener, DisplayChangeEventListener {
 
 
@@ -502,7 +506,7 @@ export class StartCanvas extends RunnableCanvas implements GameCanvasRunnableInt
                 let list: BasicArrayList = LockableFeatureFactory.getInstance()!.getList()!;;
 
 
-                if(list.size() > 0 && !inApplicationPurchaseFactory!.isPurchased(list.get(0) as unknown as LockableFeature)) {
+                if(list.size() > 0 &&  !inApplicationPurchaseFactory!.isPurchased(list.get(0) as unknown as LockableFeature)) {
                     commandList!.add(gameCommandsFactory!.BUY_COMMAND);
 
 
@@ -758,21 +762,37 @@ export class StartCanvas extends RunnableCanvas implements GameCanvasRunnableInt
 
     }
 
-    //@Synchronized //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
 
     public pause(){
+
+
+        //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
+        //synchronized(this.lockObject) 
+
+        //mutex.withLock
+
         this.close();
 
         this.setPaused(true);
 
+
+
     }
 
-    //@Synchronized //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
 
     public unPause(){
+
+
+        //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
+        //synchronized(this.lockObject) 
+
+        //mutex.withLock
+
         this.open();
 
         this.setPaused(false);
+
+
 
     }
 
@@ -877,17 +897,25 @@ export class StartCanvas extends RunnableCanvas implements GameCanvasRunnableInt
 
     }
 
-    //@Synchronized //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
 
     public processGameOver(){
+
+
+        //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
+        //synchronized(this.lockObject) 
+
+        //mutex.withLock
+
         this.logUtil!.putF("Not Implemented since not a game", this, "setGameOver");
+
+
 
     }
 
 
     demoStateChange(){
 
-        let newState: number = this.state + 1;;
+        let newState: number = this.state + 1 | 0;;
 
 
         if(newState > 2) {
@@ -937,7 +965,7 @@ export class StartCanvas extends RunnableCanvas implements GameCanvasRunnableInt
     readonly SET_STATE: string = "setState";
 
     updateDemoState(){
-        PreLogUtil.put(SmallIntegerSingletonFactory.getInstance()!.createInstance(this.state)!.toString(), this, this.SET_STATE);
+        PreLogUtil.put(jr$btext(jr$int(SmallIntegerSingletonFactory.getInstance()!.createInstance(this.state)), jr$int, null), this, this.SET_STATE);
 
         this.getBasicGameDemoPaintable()!.setState(this.state);
 
@@ -1157,7 +1185,7 @@ export class StartCanvas extends RunnableCanvas implements GameCanvasRunnableInt
 
 
         try { 
-            if((this.features.isDefault(this.openGLFeatureFactory!.OPENGL) || J2MEUtil.isHTML()) && !running) {
+            if((this.features.isDefault(this.openGLFeatureFactory!.OPENGL) || J2MEUtil.isHTML()) &&  !running) {
 
                 let currentDisplayableFactory: CurrentDisplayableFactory = CurrentDisplayableFactory.getInstance()!;;
 

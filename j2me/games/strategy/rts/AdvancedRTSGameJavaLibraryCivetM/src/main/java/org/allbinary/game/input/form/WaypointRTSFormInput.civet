@@ -177,7 +177,7 @@ export class WaypointRTSFormInput extends RTSFormInput {
 
     readonly noMoneyGameNotificationEvent: GameNotificationEvent;
 
-    isPrimaryWaypointCreator: boolean;
+    isPrimaryWaypointCreator: boolean= false;
 
     stickyAssociatedRtsLayer: PathFindingLayerInterface = NullPathFindingLayer.NULL_PATH_FINDING_LAYER;
 
@@ -255,10 +255,10 @@ export class WaypointRTSFormInput extends RTSFormInput {
                 let allBinaryTiledLayer: AllBinaryTiledLayer = geographicMapInterface!.getAllBinaryTiledLayer()!;;
 
 
-                let x: number = point.getX() + allBinaryTiledLayer!.getXP();;
+                let x: number = point.getX() + allBinaryTiledLayer!.getXP() | 0;;
 
 
-                let y: number = point.getY() + allBinaryTiledLayer!.getYP();;
+                let y: number = point.getY() + allBinaryTiledLayer!.getYP() | 0;;
 
 
                 let geographicMapCellPosition: GeographicMapCellPosition = geographicMapInterface!.getCellPositionAtXY(x, y)!;;

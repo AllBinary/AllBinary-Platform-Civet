@@ -118,15 +118,15 @@ export class Tokenizer
             index= string.indexOf(this.sep, index);
 
 
-            if(index !=  -1) {
+            if(index !=   -1) {
 
-                let end: number = string.indexOf(this.endSep, index + this.sep.length)!;;
+                let end: number = string.indexOf(this.endSep, (index + this.sep.length | 0))!;;
 
 
-                if(end !=  -1) {
-                    tokenList!.add(string.substring(index + this.sep.length, end - (this.endSep!.length - 1)));
+                if(end !=   -1) {
+                    tokenList!.add(string.substring((index + this.sep.length | 0), (end - (this.endSep!.length - 1) | 0)));
 
-                    index= end + this.endSep!.length;
+                    index= end + this.endSep!.length | 0;
 
 
                 }
@@ -168,10 +168,10 @@ export class Tokenizer
             end= string.indexOf(this.sep, index);
 
 
-            if(end !=  -1) {
+            if(end !=   -1) {
                 tokenVector!.add(string.substring(index, end));
 
-                index= end + this.sep.length;
+                index= end + this.sep.length | 0;
 
 
             }
@@ -221,7 +221,7 @@ export class Tokenizer
 
 
             if(end >= 0) {
-                tokenHashtable!.put(string.substring(0, end), string.substring(end + 1, string.length));
+                tokenHashtable!.put(string.substring(0, end), string.substring((end + 1 | 0), string.length));
 
 
             }

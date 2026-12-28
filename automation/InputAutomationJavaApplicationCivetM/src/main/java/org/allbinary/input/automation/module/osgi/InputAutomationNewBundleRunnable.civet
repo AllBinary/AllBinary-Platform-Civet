@@ -92,6 +92,9 @@ type CommonStrings<T = any, U = any> = import('../../../../string/CommonStrings.
 import { RunnableInterface } from '../../../../../../org/allbinary/thread/RunnableInterface.js';
 //not GWT import const RunnableInterface
 
+import { SynchObject } from '../../../../../../org/allbinary/thread/SynchObject.js';
+//not GWT import const SynchObject
+
 import { TimeDelayHelper } from '../../../../../../org/allbinary/time/TimeDelayHelper.js';
 //not GWT import const TimeDelayHelper
 
@@ -122,6 +125,8 @@ type BasicArrayListD<T = any, U = any> = import('../../../../util/BasicArrayList
 
 //Current folder imports from return types, extended types, and scope (deduplicated)
 
+function jr$scmp(a: any, b: any): number { const size = globalThis.Math.min(a.length, b.length); for (let i = 0; i < size; i++) { const c = a.charCodeAt(i) - b.charCodeAt(i); if (c !== 0) return c; }; return a.length - b.length; }
+
 export class InputAutomationNewBundleRunnable
     extends Object
     implements RunnableInterface {
@@ -134,6 +139,8 @@ export class InputAutomationNewBundleRunnable
     static readonly INPUT_AUTMATION_MODULE_BUNDLE_JAR_PATH: string = "ia/auto";
 
     static readonly MODULES_START_LEVEL: number = 8;
+
+    readonly lockObject: SynchObject = new SynchObject();
 
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
 
@@ -160,21 +167,37 @@ export class InputAutomationNewBundleRunnable
     public setThread(thread: Thread){
     }
 
-    //@Synchronized //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
 
     public isRunning(): boolean{
+
+
+        //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
+        //synchronized(this.lockObject) 
+
+        //mutex.withLock
+
 
 
 
         //if statement needs to be on the same line and ternary does not work the same way.
         return this.running;
 
+
+
     }
 
-    //@Synchronized //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
 
     public setRunning(running: boolean){
+
+
+        //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
+        //synchronized(this.lockObject) 
+
+        //mutex.withLock
+
         this.running= running;
+
+
 
     }
 
@@ -268,7 +291,7 @@ export class InputAutomationNewBundleRunnable
                     if(symbolicName != 
                         null
                     )
-                        hashMap!.put(symbolicName, new URL(InputAutomationNewBundleRunnable.FILE + file.getAbsolutePath()))
+                        hashMap!.put(symbolicName, new URL(InputAutomationNewBundleRunnable.FILE + file.getAbsolutePath()));
 
                 }
 
@@ -389,7 +412,7 @@ export class InputAutomationNewBundleRunnable
             nextSymbolicName= list.get(index) as string;
 
 
-            if(nextSymbolicName!.compareTo(symbolicName) == 0) {
+            if(jr$scmp(nextSymbolicName, symbolicName) == 0) {
 
 
 

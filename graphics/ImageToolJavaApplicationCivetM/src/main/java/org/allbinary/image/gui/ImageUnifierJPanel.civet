@@ -19,14 +19,11 @@
 
 
 
+import { Object } from '../../../../java/lang/Object.js';
+
 import { Exception } from '../../../../java/lang/Exception.js';
 
 import { Integer } from '../../../../java/lang/Integer.js';
-
-//import { Double } from '../../../../java/lang/Double.js';
-const Double = (globalThis.java?.lang?.Double ?? class {}) as typeof globalThis.java.lang.Double;
-
-const Short = (globalThis.java?.lang?.Short ?? class {}) as typeof globalThis.java.lang.Short;
 
 import { BufferedImage } from '../../../../java/awt/image/BufferedImage.js';
 //not GWT import const BufferedImage
@@ -163,6 +160,14 @@ import { ImageIcon } from './ImageIcon.js';
 import { Icon } from './Icon.js';
 //sameFolderImports - not GWT import - same folder const Icon
 
+function jr$btext(a: any, unbox: any, text: any): string { return a == null ? 'null' : text ? text(unbox(a)) : String(unbox(a)); }
+function jr$d2i(a: number): number { return a > -2147483649 && a < 2147483648 ? a | 0 : a !== a ? 0 : a > 0 ? 2147483647 : -2147483648; }
+function jr$d2s(a: number): string { if (typeof a !== 'number' || !Number.isFinite(a)) return String(a); if (a === 0) return 1 / a < 0 ? '-0.0' : '0.0'; const size = globalThis.Math.abs(a); if (size >= 1e-3 && size < 1e7) { const text = String(a); return text.indexOf('.') < 0 ? text + '.0' : text; }; const parts = a.toExponential().split('e'); return (parts[0]!.indexOf('.') < 0 ? parts[0] + '.0' : parts[0]) + 'E' + Number(parts[1]); }
+const jr$imul = globalThis.Math.imul;
+function jr$int(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.intValue(); }
+function jr$null(): never { throw new TypeError('null'); }
+function jr$num(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.doubleValue ? a.doubleValue() : a.longValue ? a.longValue() : a.valueOf(); }
+
 export class ImageUnifierJPanel extends JPanel implements ImageProcessorInputCompositeInterface {
 
 
@@ -202,7 +207,7 @@ export class ImageUnifierJPanel extends JPanel implements ImageProcessorInputCom
 
             let bufferedImageArray: BufferedImage[] = imageProcessorInput!.getBufferedImageArray()!;;
 
-            this.icon= new Array(bufferedImageArray!.length);
+            this.icon= new Array(bufferedImageArray!.length).fill(null);
 
 
             let defaultListModel: DefaultListModel = new DefaultListModel();;
@@ -226,7 +231,7 @@ export class ImageUnifierJPanel extends JPanel implements ImageProcessorInputCom
                 let oldRatio: number = width / height;;
 
 
-                let newHeight: number = globalThis.Math.trunc((newWidth / oldRatio));;
+                let newHeight: number = jr$d2i(newWidth / oldRatio);;
 
 
                 let iconBufferedImage: BufferedImage = ImageUtil.getInstance()!.createBufferedImage(bufferedImageArray[index]!, newWidth, newHeight, true)!;;
@@ -269,7 +274,7 @@ export class ImageUnifierJPanel extends JPanel implements ImageProcessorInputCom
             let bufferedImageArray: BufferedImage[] = this.getImageProcessorInput()!.getBufferedImageArray()!;;
 
 
-            let tempBufferedImageArray: BufferedImage[] = new Array(bufferedImageArray!.length);;
+            let tempBufferedImageArray: BufferedImage[] = new Array(bufferedImageArray!.length).fill(null);;
 
 
 
@@ -281,20 +286,20 @@ export class ImageUnifierJPanel extends JPanel implements ImageProcessorInputCom
                 let indexedImageIcon: ImageIconUnique = this.imageJList!.getModel()!.getElementAt(index) as unknown as ImageIconUnique;;
 
 
-                let bufferedImage: BufferedImage = ImageUtil.getInstance()!.createBufferedImage(bufferedImageArray[indexedImageIcon!.getId()]!, this.imageUnifierProperties!.getImageUnifierCell()!.getWidth(), this.imageUnifierProperties!.getImageUnifierCell()!.getHeight(), false)!;;
+                let bufferedImage: BufferedImage = ImageUtil.getInstance()!.createBufferedImage(bufferedImageArray[indexedImageIcon!.getId()]!, jr$int(this.imageUnifierProperties!.getImageUnifierCell()!.getWidth()), jr$int(this.imageUnifierProperties!.getImageUnifierCell()!.getHeight()), false)!;;
 
                 tempBufferedImageArray[index]= bufferedImage;
 
             }
 
 
-            let totalImages: number = this.imageUnifierProperties!.getRows() * this.imageUnifierProperties!.getColumns();;
+            let totalImages: number = jr$imul(jr$int(this.imageUnifierProperties!.getRows()), jr$int(this.imageUnifierProperties!.getColumns()));;
 
 
             let averageRatio: number = this.imagesRatioUtil!.getAverage(tempBufferedImageArray, totalImages)!;;
 
 
-            let averageRatioString: string = new number(averageRatio).toString()!;;
+            let averageRatioString: string = jr$btext(jr$num((averageRatio)), jr$num, jr$d2s);;
 
 
             if(averageRatioString!.length > 4) {
@@ -341,7 +346,7 @@ export class ImageUnifierJPanel extends JPanel implements ImageProcessorInputCom
             let bufferedImageArray: BufferedImage[] = this.getImageProcessorInput()!.getBufferedImageArray()!;;
 
 
-            let tempBufferedImageArray: BufferedImage[] = new Array(bufferedImageArray!.length);;
+            let tempBufferedImageArray: BufferedImage[] = new Array(bufferedImageArray!.length).fill(null);;
 
 
 
@@ -353,14 +358,14 @@ export class ImageUnifierJPanel extends JPanel implements ImageProcessorInputCom
                 let indexedImageIcon: ImageIconUnique = this.imageJList!.getModel()!.getElementAt(index) as unknown as ImageIconUnique;;
 
 
-                let bufferedImage: BufferedImage = ImageUtil.getInstance()!.createBufferedImage(bufferedImageArray[indexedImageIcon!.getId()]!, this.imageUnifierProperties!.getImageUnifierCell()!.getWidth(), this.imageUnifierProperties!.getImageUnifierCell()!.getHeight(), false)!;;
+                let bufferedImage: BufferedImage = ImageUtil.getInstance()!.createBufferedImage(bufferedImageArray[indexedImageIcon!.getId()]!, jr$int(this.imageUnifierProperties!.getImageUnifierCell()!.getWidth()), jr$int(this.imageUnifierProperties!.getImageUnifierCell()!.getHeight()), false)!;;
 
                 tempBufferedImageArray[index]= bufferedImage;
 
             }
 
 
-            let totalImages: number = this.imageUnifierProperties!.getRows() * this.imageUnifierProperties!.getColumns();;
+            let totalImages: number = jr$imul(jr$int(this.imageUnifierProperties!.getRows()), jr$int(this.imageUnifierProperties!.getColumns()));;
 
 
             let averageRatio: number = this.imagesRatioUtil!.getAverage(tempBufferedImageArray, totalImages)!;;
@@ -415,10 +420,10 @@ export class ImageUnifierJPanel extends JPanel implements ImageProcessorInputCom
             this.imageUnifierProperties!.setImageUnifierCell(imageUnifierCell);
 
 
-            let cellRatio: number = (imageUnifierCell!.getWidth() / imageUnifierCell!.getHeight());;
+            let cellRatio: number = (jr$int(imageUnifierCell!.getWidth()) / jr$int(imageUnifierCell!.getHeight()));;
 
 
-            let cellRatioString: string = new number(cellRatio).toString()!;;
+            let cellRatioString: string = jr$btext(jr$num((cellRatio)), jr$num, jr$d2s);;
 
 
             if(cellRatioString!.length > 4) {
@@ -495,10 +500,10 @@ export class ImageUnifierJPanel extends JPanel implements ImageProcessorInputCom
 
         this.jButton1!.setText("Save");
 
-        this.jButton1!.addActionListener(((outer$ImageUnifierJPanel: ImageUnifierJPanel) => new class extends ActionListener {
+        this.jButton1!.addActionListener(((outer$ImageUnifierJPanel: any) => new class extends Object  {
 
                     public actionPerformed(evt: ActionEvent){
-                        outer$ImageUnifierJPanel.jButton1ActionPerformed(evt);
+                        outer$ImageUnifierJPanel!.jButton1ActionPerformed(evt);
 
                     }
 
@@ -506,10 +511,10 @@ export class ImageUnifierJPanel extends JPanel implements ImageProcessorInputCom
 
         this.upJButton!.setText("Up");
 
-        this.upJButton!.addActionListener(((outer$ImageUnifierJPanel: ImageUnifierJPanel) => new class extends ActionListener {
+        this.upJButton!.addActionListener(((outer$ImageUnifierJPanel: any) => new class extends Object  {
 
                     public actionPerformed(evt: ActionEvent){
-                        outer$ImageUnifierJPanel.upJButtonActionPerformed(evt);
+                        outer$ImageUnifierJPanel!.upJButtonActionPerformed(evt);
 
                     }
 
@@ -517,10 +522,10 @@ export class ImageUnifierJPanel extends JPanel implements ImageProcessorInputCom
 
         this.downJButton!.setText("Down");
 
-        this.downJButton!.addActionListener(((outer$ImageUnifierJPanel: ImageUnifierJPanel) => new class extends ActionListener {
+        this.downJButton!.addActionListener(((outer$ImageUnifierJPanel: any) => new class extends Object  {
 
                     public actionPerformed(evt: ActionEvent){
-                        outer$ImageUnifierJPanel.downJButtonActionPerformed(evt);
+                        outer$ImageUnifierJPanel!.downJButtonActionPerformed(evt);
 
                     }
 
@@ -528,10 +533,10 @@ export class ImageUnifierJPanel extends JPanel implements ImageProcessorInputCom
 
         this.fudgeItJButton!.setText("Fudge It!");
 
-        this.fudgeItJButton!.addActionListener(((outer$ImageUnifierJPanel: ImageUnifierJPanel) => new class extends ActionListener {
+        this.fudgeItJButton!.addActionListener(((outer$ImageUnifierJPanel: any) => new class extends Object  {
 
                     public actionPerformed(evt: ActionEvent){
-                        outer$ImageUnifierJPanel.fudgeItJButtonActionPerformed(evt);
+                        outer$ImageUnifierJPanel!.fudgeItJButtonActionPerformed(evt);
 
                     }
 
@@ -541,33 +546,33 @@ export class ImageUnifierJPanel extends JPanel implements ImageProcessorInputCom
 
         this.columnsJTextField!.setText(commonPhoneStrings!.TWO);
 
-        this.columnsJTextField!.addActionListener(((outer$ImageUnifierJPanel: ImageUnifierJPanel) => new class extends ActionListener {
+        this.columnsJTextField!.addActionListener(((outer$ImageUnifierJPanel: any) => new class extends Object  {
 
                     public actionPerformed(evt: ActionEvent){
-                        outer$ImageUnifierJPanel.columnsJTextFieldActionPerformed(evt);
+                        outer$ImageUnifierJPanel!.columnsJTextFieldActionPerformed(evt);
 
                     }
 
                 }())(this));
 
-        this.columnsJTextField!.addPropertyChangeListener(((outer$ImageUnifierJPanel: ImageUnifierJPanel) => new class extends PropertyChangeListener {
+        this.columnsJTextField!.addPropertyChangeListener(((outer$ImageUnifierJPanel: any) => new class extends Object  {
 
                     public propertyChange(evt: PropertyChangeEvent){
-                        outer$ImageUnifierJPanel.columnsJTextFieldPropertyChange(evt);
+                        outer$ImageUnifierJPanel!.columnsJTextFieldPropertyChange(evt);
 
                     }
 
                 }())(this));
 
-        this.columnsJTextField!.addKeyListener(((outer$ImageUnifierJPanel: ImageUnifierJPanel) => new class extends KeyAdapter {
+        this.columnsJTextField!.addKeyListener(((outer$ImageUnifierJPanel: any) => new class extends KeyAdapter {
 
                     public keyPressed(evt: KeyEvent){
-                        outer$ImageUnifierJPanel.columnsJTextFieldKeyPressed(evt);
+                        outer$ImageUnifierJPanel!.columnsJTextFieldKeyPressed(evt);
 
                     }
 
                     public keyTyped(evt: KeyEvent){
-                        outer$ImageUnifierJPanel.columnsJTextFieldKeyTyped(evt);
+                        outer$ImageUnifierJPanel!.columnsJTextFieldKeyTyped(evt);
 
                     }
 
@@ -577,10 +582,10 @@ export class ImageUnifierJPanel extends JPanel implements ImageProcessorInputCom
 
         this.rowsJTextField!.setText(commonPhoneStrings!.TWO);
 
-        this.rowsJTextField!.addActionListener(((outer$ImageUnifierJPanel: ImageUnifierJPanel) => new class extends ActionListener {
+        this.rowsJTextField!.addActionListener(((outer$ImageUnifierJPanel: any) => new class extends Object  {
 
                     public actionPerformed(evt: ActionEvent){
-                        outer$ImageUnifierJPanel.rowsJTextFieldActionPerformed(evt);
+                        outer$ImageUnifierJPanel!.rowsJTextFieldActionPerformed(evt);
 
                     }
 
@@ -590,10 +595,10 @@ export class ImageUnifierJPanel extends JPanel implements ImageProcessorInputCom
 
         this.cellWidthJTextField!.setText("200");
 
-        this.cellWidthJTextField!.addActionListener(((outer$ImageUnifierJPanel: ImageUnifierJPanel) => new class extends ActionListener {
+        this.cellWidthJTextField!.addActionListener(((outer$ImageUnifierJPanel: any) => new class extends Object  {
 
                     public actionPerformed(evt: ActionEvent){
-                        outer$ImageUnifierJPanel.cellWidthJTextFieldActionPerformed(evt);
+                        outer$ImageUnifierJPanel!.cellWidthJTextFieldActionPerformed(evt);
 
                     }
 
@@ -603,10 +608,10 @@ export class ImageUnifierJPanel extends JPanel implements ImageProcessorInputCom
 
         this.cellHeightJTextField!.setText("150");
 
-        this.cellHeightJTextField!.addActionListener(((outer$ImageUnifierJPanel: ImageUnifierJPanel) => new class extends ActionListener {
+        this.cellHeightJTextField!.addActionListener(((outer$ImageUnifierJPanel: any) => new class extends Object  {
 
                     public actionPerformed(evt: ActionEvent){
-                        outer$ImageUnifierJPanel.cellHeightJTextFieldActionPerformed(evt);
+                        outer$ImageUnifierJPanel!.cellHeightJTextFieldActionPerformed(evt);
 
                     }
 
@@ -622,10 +627,10 @@ export class ImageUnifierJPanel extends JPanel implements ImageProcessorInputCom
 
         this.jButton2!.setText(this.commonStrings!.UPDATE);
 
-        this.jButton2!.addActionListener(((outer$ImageUnifierJPanel: ImageUnifierJPanel) => new class extends ActionListener {
+        this.jButton2!.addActionListener(((outer$ImageUnifierJPanel: any) => new class extends Object  {
 
                     public actionPerformed(evt: ActionEvent){
-                        outer$ImageUnifierJPanel.jButton2ActionPerformed(evt);
+                        outer$ImageUnifierJPanel!.jButton2ActionPerformed(evt);
 
                     }
 
@@ -633,10 +638,10 @@ export class ImageUnifierJPanel extends JPanel implements ImageProcessorInputCom
 
         this.jButtonOrder!.setText("Order");
 
-        this.jButtonOrder!.addActionListener(((outer$ImageUnifierJPanel: ImageUnifierJPanel) => new class extends ActionListener {
+        this.jButtonOrder!.addActionListener(((outer$ImageUnifierJPanel: any) => new class extends Object  {
 
                     public actionPerformed(evt: ActionEvent){
-                        outer$ImageUnifierJPanel.jButtonOrderActionPerformed(evt);
+                        outer$ImageUnifierJPanel!.jButtonOrderActionPerformed(evt);
 
                     }
 
@@ -647,18 +652,18 @@ export class ImageUnifierJPanel extends JPanel implements ImageProcessorInputCom
 
         this.jPanel1!.setLayout(jPanel1Layout);
 
-        jPanel1Layout!.setHorizontalGroup(jPanel1Layout!.createParallelGroup(GroupLayout.Alignment.LEADING)!.addGroup(GroupLayout.Alignment.TRAILING, jPanel1Layout!.createSequentialGroup()!.addContainerGap()!.addGroup(jPanel1Layout!.createParallelGroup(GroupLayout.Alignment.TRAILING)!.addComponent(this.jButton1, GroupLayout.DEFAULT_SIZE, 151, Short.MAX_VALUE)!.addGroup(jPanel1Layout!.createSequentialGroup()!.addComponent(this.upJButton, GroupLayout.PREFERRED_SIZE, 71, GroupLayout.PREFERRED_SIZE)!.addPreferredGap(LayoutStyle.ComponentPlacement.RELATED, 10, Short.MAX_VALUE)!.addComponent(this.downJButton, GroupLayout.PREFERRED_SIZE, 70, GroupLayout.PREFERRED_SIZE))!.addComponent(this.fudgeItJButton, GroupLayout.Alignment.LEADING, GroupLayout.DEFAULT_SIZE, 151, Short.MAX_VALUE)!.addGroup(GroupLayout.Alignment.LEADING, jPanel1Layout!.createSequentialGroup()!.addComponent(this.jLabel3)!.addPreferredGap(LayoutStyle.ComponentPlacement.RELATED, 99, GroupLayout.PREFERRED_SIZE))!.addGroup(GroupLayout.Alignment.LEADING, jPanel1Layout!.createSequentialGroup()!.addComponent(this.jLabel4)!.addPreferredGap(LayoutStyle.ComponentPlacement.RELATED, 96, GroupLayout.PREFERRED_SIZE))!.addComponent(this.avgRatioJTextField, GroupLayout.Alignment.LEADING, GroupLayout.DEFAULT_SIZE, 151, Short.MAX_VALUE)!.addComponent(this.jLabel6, GroupLayout.Alignment.LEADING, GroupLayout.DEFAULT_SIZE, 151, Short.MAX_VALUE)!.addComponent(this.cellRatioJTextField, GroupLayout.Alignment.LEADING, GroupLayout.DEFAULT_SIZE, 151, Short.MAX_VALUE)!.addComponent(this.jLabel5, GroupLayout.Alignment.LEADING, GroupLayout.DEFAULT_SIZE, 151, Short.MAX_VALUE)!.addComponent(this.cellHeightJTextField, GroupLayout.Alignment.LEADING, GroupLayout.DEFAULT_SIZE, 151, Short.MAX_VALUE)!.addComponent(this.cellWidthJTextField, GroupLayout.Alignment.LEADING, GroupLayout.DEFAULT_SIZE, 151, Short.MAX_VALUE)!.addComponent(this.jButton2, GroupLayout.Alignment.LEADING, GroupLayout.DEFAULT_SIZE, 151, Short.MAX_VALUE)!.addGroup(GroupLayout.Alignment.LEADING, jPanel1Layout!.createSequentialGroup()!.addGroup(jPanel1Layout!.createParallelGroup(GroupLayout.Alignment.LEADING)!.addComponent(this.jLabel2)!.addComponent(this.jLabel1))!.addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)!.addGroup(jPanel1Layout!.createParallelGroup(GroupLayout.Alignment.LEADING)!.addComponent(this.rowsJTextField, GroupLayout.DEFAULT_SIZE, 103, Short.MAX_VALUE)!.addGroup(jPanel1Layout!.createSequentialGroup()!.addComponent(this.columnsJTextField, GroupLayout.DEFAULT_SIZE, 102, Short.MAX_VALUE)!.addGap(1, 1, 1))))!.addComponent(this.jButtonOrder, GroupLayout.DEFAULT_SIZE, 151, Short.MAX_VALUE))!.addContainerGap()));
+        jPanel1Layout!.setHorizontalGroup(jPanel1Layout!.createParallelGroup(GroupLayout.Alignment.LEADING)!.addGroup(GroupLayout.Alignment.TRAILING, jPanel1Layout!.createSequentialGroup()!.addContainerGap()!.addGroup(jPanel1Layout!.createParallelGroup(GroupLayout.Alignment.TRAILING)!.addComponent(this.jButton1, GroupLayout.DEFAULT_SIZE, 151, 32767)!.addGroup(jPanel1Layout!.createSequentialGroup()!.addComponent(this.upJButton, GroupLayout.PREFERRED_SIZE, 71, GroupLayout.PREFERRED_SIZE)!.addPreferredGap(LayoutStyle.ComponentPlacement.RELATED, 10, 32767)!.addComponent(this.downJButton, GroupLayout.PREFERRED_SIZE, 70, GroupLayout.PREFERRED_SIZE))!.addComponent(this.fudgeItJButton, GroupLayout.Alignment.LEADING, GroupLayout.DEFAULT_SIZE, 151, 32767)!.addGroup(GroupLayout.Alignment.LEADING, jPanel1Layout!.createSequentialGroup()!.addComponent(this.jLabel3)!.addPreferredGap(LayoutStyle.ComponentPlacement.RELATED, 99, GroupLayout.PREFERRED_SIZE))!.addGroup(GroupLayout.Alignment.LEADING, jPanel1Layout!.createSequentialGroup()!.addComponent(this.jLabel4)!.addPreferredGap(LayoutStyle.ComponentPlacement.RELATED, 96, GroupLayout.PREFERRED_SIZE))!.addComponent(this.avgRatioJTextField, GroupLayout.Alignment.LEADING, GroupLayout.DEFAULT_SIZE, 151, 32767)!.addComponent(this.jLabel6, GroupLayout.Alignment.LEADING, GroupLayout.DEFAULT_SIZE, 151, 32767)!.addComponent(this.cellRatioJTextField, GroupLayout.Alignment.LEADING, GroupLayout.DEFAULT_SIZE, 151, 32767)!.addComponent(this.jLabel5, GroupLayout.Alignment.LEADING, GroupLayout.DEFAULT_SIZE, 151, 32767)!.addComponent(this.cellHeightJTextField, GroupLayout.Alignment.LEADING, GroupLayout.DEFAULT_SIZE, 151, 32767)!.addComponent(this.cellWidthJTextField, GroupLayout.Alignment.LEADING, GroupLayout.DEFAULT_SIZE, 151, 32767)!.addComponent(this.jButton2, GroupLayout.Alignment.LEADING, GroupLayout.DEFAULT_SIZE, 151, 32767)!.addGroup(GroupLayout.Alignment.LEADING, jPanel1Layout!.createSequentialGroup()!.addGroup(jPanel1Layout!.createParallelGroup(GroupLayout.Alignment.LEADING)!.addComponent(this.jLabel2)!.addComponent(this.jLabel1))!.addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)!.addGroup(jPanel1Layout!.createParallelGroup(GroupLayout.Alignment.LEADING)!.addComponent(this.rowsJTextField, GroupLayout.DEFAULT_SIZE, 103, 32767)!.addGroup(jPanel1Layout!.createSequentialGroup()!.addComponent(this.columnsJTextField, GroupLayout.DEFAULT_SIZE, 102, 32767)!.addGap(1, 1, 1))))!.addComponent(this.jButtonOrder, GroupLayout.DEFAULT_SIZE, 151, 32767))!.addContainerGap()));
 
-        jPanel1Layout!.setVerticalGroup(jPanel1Layout!.createParallelGroup(GroupLayout.Alignment.LEADING)!.addGroup(jPanel1Layout!.createSequentialGroup()!.addContainerGap()!.addComponent(this.jButton1)!.addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)!.addGroup(jPanel1Layout!.createParallelGroup(GroupLayout.Alignment.BASELINE)!.addComponent(this.upJButton)!.addComponent(this.downJButton))!.addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)!.addComponent(this.jButtonOrder)!.addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)!.addComponent(this.fudgeItJButton)!.addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)!.addGroup(jPanel1Layout!.createParallelGroup(GroupLayout.Alignment.BASELINE)!.addComponent(this.jLabel2)!.addComponent(this.columnsJTextField, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE))!.addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)!.addGroup(jPanel1Layout!.createParallelGroup(GroupLayout.Alignment.BASELINE)!.addComponent(this.jLabel1)!.addComponent(this.rowsJTextField, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE))!.addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)!.addComponent(this.jLabel3)!.addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)!.addComponent(this.cellWidthJTextField, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)!.addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)!.addComponent(this.jLabel4)!.addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)!.addComponent(this.cellHeightJTextField, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)!.addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)!.addComponent(this.jButton2)!.addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)!.addComponent(this.jLabel5)!.addPreferredGap(LayoutStyle.ComponentPlacement.RELATED, GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)!.addComponent(this.cellRatioJTextField, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)!.addGap(7, 7, 7)!.addComponent(this.jLabel6)!.addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)!.addComponent(this.avgRatioJTextField, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)!.addGap(66, 66, 66)));
+        jPanel1Layout!.setVerticalGroup(jPanel1Layout!.createParallelGroup(GroupLayout.Alignment.LEADING)!.addGroup(jPanel1Layout!.createSequentialGroup()!.addContainerGap()!.addComponent(this.jButton1)!.addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)!.addGroup(jPanel1Layout!.createParallelGroup(GroupLayout.Alignment.BASELINE)!.addComponent(this.upJButton)!.addComponent(this.downJButton))!.addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)!.addComponent(this.jButtonOrder)!.addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)!.addComponent(this.fudgeItJButton)!.addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)!.addGroup(jPanel1Layout!.createParallelGroup(GroupLayout.Alignment.BASELINE)!.addComponent(this.jLabel2)!.addComponent(this.columnsJTextField, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE))!.addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)!.addGroup(jPanel1Layout!.createParallelGroup(GroupLayout.Alignment.BASELINE)!.addComponent(this.jLabel1)!.addComponent(this.rowsJTextField, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE))!.addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)!.addComponent(this.jLabel3)!.addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)!.addComponent(this.cellWidthJTextField, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)!.addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)!.addComponent(this.jLabel4)!.addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)!.addComponent(this.cellHeightJTextField, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)!.addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)!.addComponent(this.jButton2)!.addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)!.addComponent(this.jLabel5)!.addPreferredGap(LayoutStyle.ComponentPlacement.RELATED, GroupLayout.DEFAULT_SIZE, 32767)!.addComponent(this.cellRatioJTextField, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)!.addGap(7, 7, 7)!.addComponent(this.jLabel6)!.addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)!.addComponent(this.avgRatioJTextField, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)!.addGap(66, 66, 66)));
 
 
         let layout: GroupLayout = new GroupLayout(this);;
 
         this.setLayout(layout);
 
-        layout.setHorizontalGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING)!.addGroup(layout.createSequentialGroup()!.addComponent(this.jScrollPane1, GroupLayout.PREFERRED_SIZE, 84, GroupLayout.PREFERRED_SIZE)!.addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)!.addComponent(this.jPanel1, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)!.addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)!.addComponent(this.jScrollPane2, GroupLayout.DEFAULT_SIZE, 527, Short.MAX_VALUE)));
+        layout.setHorizontalGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING)!.addGroup(layout.createSequentialGroup()!.addComponent(this.jScrollPane1, GroupLayout.PREFERRED_SIZE, 84, GroupLayout.PREFERRED_SIZE)!.addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)!.addComponent(this.jPanel1, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)!.addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)!.addComponent(this.jScrollPane2, GroupLayout.DEFAULT_SIZE, 527, 32767)));
 
-        layout.setVerticalGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING)!.addGroup(GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()!.addGroup(layout.createParallelGroup(GroupLayout.Alignment.TRAILING)!.addComponent(this.jPanel1, GroupLayout.Alignment.LEADING, 0, 445, Short.MAX_VALUE)!.addComponent(this.jScrollPane2, GroupLayout.Alignment.LEADING, GroupLayout.DEFAULT_SIZE, 445, Short.MAX_VALUE)!.addComponent(this.jScrollPane1, GroupLayout.Alignment.LEADING, GroupLayout.DEFAULT_SIZE, 445, Short.MAX_VALUE))!.addContainerGap()));
+        layout.setVerticalGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING)!.addGroup(GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()!.addGroup(layout.createParallelGroup(GroupLayout.Alignment.TRAILING)!.addComponent(this.jPanel1, GroupLayout.Alignment.LEADING, 0, 445, 32767)!.addComponent(this.jScrollPane2, GroupLayout.Alignment.LEADING, GroupLayout.DEFAULT_SIZE, 445, 32767)!.addComponent(this.jScrollPane1, GroupLayout.Alignment.LEADING, GroupLayout.DEFAULT_SIZE, 445, 32767))!.addContainerGap()));
 
     }
 
@@ -725,7 +730,7 @@ export class ImageUnifierJPanel extends JPanel implements ImageProcessorInputCom
 
             let extensionIndex: number = filePath!.indexOf(this.imageStrings!.PNG_EXTENSION)!;;
 
-            filePath= new StringMaker().append(filePath!.substring(0, extensionIndex))!.append(CommonSeps.getInstance()!.UNDERSCORE)!.appendint(this.imageUnifierProperties!.getColumns())!.append("_By_")!.appendint(this.imageUnifierProperties!.getRows())!.append("_Unified")!.append(this.imageStrings!.PNG_EXTENSION)!.toString();
+            filePath= new StringMaker().append(filePath!.substring(0, extensionIndex))!.append(CommonSeps.getInstance()!.UNDERSCORE)!.appendint(jr$int(this.imageUnifierProperties!.getColumns()))!.append("_By_")!.appendint(jr$int(this.imageUnifierProperties!.getRows()))!.append("_Unified")!.append(this.imageStrings!.PNG_EXTENSION)!.toString();
 
             this.logUtil!.putF("New File Path: " + filePath, this, StringUtil.getInstance()!.EMPTY_STRING);
 
@@ -756,13 +761,13 @@ export class ImageUnifierJPanel extends JPanel implements ImageProcessorInputCom
         let defaultListModel: DefaultListModel = this.imageJList!.getModel() as unknown as DefaultListModel;;
 
 
-        if(index >= 0 && index + 1 < defaultListModel!.size()) {
+        if(index >= 0 && (index + 1 | 0) < defaultListModel!.size()) {
 
             let indexedImageIcon: ImageIconUnique = defaultListModel!.remove(index) as unknown as ImageIconUnique;;
 
-            defaultListModel!.insertElementAt(indexedImageIcon, index + 1);
+            defaultListModel!.insertElementAt(indexedImageIcon, (index + 1 | 0));
 
-            this.imageJList!.setSelectedIndex(index + 1);
+            this.imageJList!.setSelectedIndex((index + 1 | 0));
 
             this.updateImage();
 
@@ -784,9 +789,9 @@ export class ImageUnifierJPanel extends JPanel implements ImageProcessorInputCom
 
             let indexedImageIcon: ImageIconUnique = defaultListModel!.remove(index) as unknown as ImageIconUnique;;
 
-            defaultListModel!.insertElementAt(indexedImageIcon, index - 1);
+            defaultListModel!.insertElementAt(indexedImageIcon, (index - 1 | 0));
 
-            this.imageJList!.setSelectedIndex(index - 1);
+            this.imageJList!.setSelectedIndex((index - 1 | 0));
 
             this.updateImage();
 
@@ -804,7 +809,7 @@ export class ImageUnifierJPanel extends JPanel implements ImageProcessorInputCom
         let size: number = defaultListModel!.size()!;;
 
 
-        let last: number = size - 1;;
+        let last: number = size - 1 | 0;;
 
 
 
@@ -815,7 +820,7 @@ export class ImageUnifierJPanel extends JPanel implements ImageProcessorInputCom
 
             let indexedImageIcon: ImageIconUnique = defaultListModel!.remove(last) as unknown as ImageIconUnique;;
 
-            defaultListModel!.insertElementAt(indexedImageIcon, last - index);
+            defaultListModel!.insertElementAt(indexedImageIcon, (last - index | 0));
 
         }
 

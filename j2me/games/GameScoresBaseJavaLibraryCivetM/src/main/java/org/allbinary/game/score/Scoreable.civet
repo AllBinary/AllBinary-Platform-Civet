@@ -54,7 +54,7 @@ export class Scoreable
 
     public static ID: Integer = SmallIntegerSingletonFactory.getInstance()!.getAt(3)!;
 
-    points: number;
+    points: number= 0;
 
     public constructor(points: number){
 
@@ -65,13 +65,13 @@ export class Scoreable
 
 
     public addPoints(points: number){
-        this.points += points;
+        this.points= this.points + points | 0;
 
     }
 
 
     public removePoints(points: number){
-        this.points -= points;
+        this.points= this.points - points | 0;
 
     }
 

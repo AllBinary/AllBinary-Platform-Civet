@@ -60,9 +60,9 @@ export class Rectangle
 
     point: GPoint;
 
-    width: number;
+    width: number= 0;
 
-    height: number;
+    height: number= 0;
 
     public constructor(point: GPoint, width: number, height: number){
 
@@ -97,7 +97,7 @@ export class Rectangle
 
 
         //if statement needs to be on the same line and ternary does not work the same way.
-        return this.point.getX() + this.width;
+        return this.point.getX() + this.width | 0;
 
     }
 
@@ -107,7 +107,7 @@ export class Rectangle
 
 
         //if statement needs to be on the same line and ternary does not work the same way.
-        return this.point.getY() + this.height;
+        return this.point.getY() + this.height | 0;
 
     }
 

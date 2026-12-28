@@ -25,9 +25,6 @@ import { Exception } from '../../../../../../java/lang/Exception.js';
 
 import { Integer } from '../../../../../../java/lang/Integer.js';
 
-//import { Double } from '../../../../../../java/lang/Double.js';
-const Double = (globalThis.java?.lang?.Double ?? class {}) as typeof globalThis.java.lang.Double;
-
 import { GPoint } from '../../../../../../org/allbinary/graphics/GPoint.js';
 //not GWT import const GPoint
 
@@ -107,7 +104,7 @@ export class PointsDomUtil
 
     public toDom(canvasDom: CanvasDom, pointVector: BasicArrayList): Node{
 
-        let tempPointVector: BasicArrayList = PointsUtil.getInstance()!.doTransforms(pointVector, new number(canvasDom!.getAngle()), PointFactory.getInstance()!.createXY(canvasDom!.getDimension()!.getWidth(), canvasDom!.getDimension()!.getHeight()))!;;
+        let tempPointVector: BasicArrayList = PointsUtil.getInstance()!.doTransforms(pointVector, (canvasDom!.getAngle()), PointFactory.getInstance()!.createXY(canvasDom!.getDimension()!.getWidth(), canvasDom!.getDimension()!.getHeight()))!;;
 
 
         let document: Document = WorkAreaJPanel.getDocument()!;;
@@ -138,7 +135,7 @@ export class PointsDomUtil
 
             firstPoint= pointVector!.get(index) as unknown as GPoint;
 
-            index++;
+            index= index + 1 | 0;
 
 
         }
@@ -180,7 +177,7 @@ export class PointsDomUtil
 
             linesNode!.appendChild(lineNode);
 
-            index++;
+            index= index + 1 | 0;
 
         }
 

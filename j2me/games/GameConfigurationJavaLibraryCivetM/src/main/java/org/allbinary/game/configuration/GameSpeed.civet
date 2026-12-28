@@ -44,6 +44,9 @@ import { GameConfigurationCentral } from './GameConfigurationCentral.js';
 import { GameConfiguration } from './GameConfiguration.js';
 //sameFolderImports - not GWT import - same folder const GameConfiguration
 
+function jr$int(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.intValue(); }
+function jr$null(): never { throw new TypeError('null'); }
+
 export class GameSpeed
     extends Object {
 
@@ -68,7 +71,7 @@ export class GameSpeed
 
 
         //if statement needs to be on the same line and ternary does not work the same way.
-        return (speedGameConfiguration!.getMaxValue()!.intValue() - speedGameConfiguration!.getValue()!.intValue() + 1);
+        return (jr$int(speedGameConfiguration!.getMaxValue()) - jr$int(speedGameConfiguration!.getValue()) + 1) | 0;
 
     }
 
@@ -81,7 +84,7 @@ export class GameSpeed
 
 
         //if statement needs to be on the same line and ternary does not work the same way.
-        return 19 * (speedGameConfiguration!.getMaxValue()!.intValue() - speedGameConfiguration!.getValue()!.intValue());
+        return 19 * (jr$int(speedGameConfiguration!.getMaxValue()) - jr$int(speedGameConfiguration!.getValue())) | 0;
 
     }
 

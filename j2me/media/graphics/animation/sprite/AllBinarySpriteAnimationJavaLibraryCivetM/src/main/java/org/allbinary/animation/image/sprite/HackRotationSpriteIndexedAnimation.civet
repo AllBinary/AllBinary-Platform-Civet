@@ -65,6 +65,9 @@ type CircularIndexUtil<T = any, U = any> = import('../../../util/CircularIndexUt
 
 //Current folder imports from return types, extended types, and scope (deduplicated)
 
+function jr$div(a: number, b: number): number { if (b === 0) jr$zero(); return a / b | 0; }
+function jr$zero(): never { const type: any = (globalThis as any).java?.lang?.ArithmeticException; if (type) throw new type("/ by zero"); const e: any = new Error("/ by zero"); e.name = "java.lang.ArithmeticException"; throw e; }
+
 export class HackRotationSpriteIndexedAnimation extends RotationAnimation {
 
 
@@ -73,7 +76,7 @@ export class HackRotationSpriteIndexedAnimation extends RotationAnimation {
     readonly image: Image;
 
     public constructor(sprite: Sprite, image: Image, angleInfo: AngleInfo, animationBehavior: AnimationBehavior){
-        super(angleInfo, CircularIndexUtil.createInstance(360 / angleInfo!.getAngleIncrementInfo()!.getAngleIncrement()), animationBehavior);
+        super(angleInfo, CircularIndexUtil.createInstance(jr$div(360, angleInfo!.getAngleIncrementInfo()!.getAngleIncrement())), animationBehavior);
 
 
         //For kotlin this is before the body of the constructor.

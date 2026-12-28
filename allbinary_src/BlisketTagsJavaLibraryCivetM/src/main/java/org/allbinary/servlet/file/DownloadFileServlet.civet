@@ -163,7 +163,7 @@ export class DownloadFileServlet extends HttpServlet {
 
 
             if(beginIndex >= 0) {
-                filePath= requestPath!.substring(beginIndex + this.DOWNLOAD.length);
+                filePath= requestPath!.substring((beginIndex + this.DOWNLOAD.length | 0));
 
 
             }
@@ -220,7 +220,7 @@ export class DownloadFileServlet extends HttpServlet {
 
                     response.setContentType(contentType);
 
-                    response.setHeader("Content-Length", length.slice(, ).join(''));
+                    response.setHeader("Content-Length", String(file.length()));
 
 
                     let stringBuffer: StringMaker = new StringMaker();;

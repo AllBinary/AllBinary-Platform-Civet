@@ -86,6 +86,8 @@ import { WorkFlowWrapper } from './WorkFlowWrapper.js';
 import { WorkFlowInterface } from './WorkFlowInterface.js';
 //sameFolderImports - not GWT import - same folder const WorkFlowInterface
 
+function jr$scmp(a: any, b: any): number { const size = globalThis.Math.min(a.length, b.length); for (let i = 0; i < size; i++) { const c = a.charCodeAt(i) - b.charCodeAt(i); if (c !== 0) return c; }; return a.length - b.length; }
+
 export class NewWorkFlowFactory
     extends Object {
 
@@ -118,9 +120,9 @@ export class NewWorkFlowFactory
     getInstance(...args: any[]): any {
 
 
-        if (args.length === 3) return this.getInstance$overload2(args[0], args[1], args[2]);
-
         if (args.length === 2 && typeof args[1] === 'string') return this.getInstance$overload3(args[0], args[1]);
+
+        if (args.length === 3) return this.getInstance$overload2(args[0], args[1], args[2]);
 
         throw new TypeError('No matching overload: getInstance'); }
 
@@ -132,10 +134,10 @@ export class NewWorkFlowFactory
             let className: string = hashMap!.get(DynamicObjectData.NAME) as string;;
 
 
-            let params: any[] = new Array(2);;
+            let params: any[] = new Array(2).fill(null);;
 
 
-            let classes: Function[] = new Array(2);;
+            let classes: Function[] = new Array(2).fill(null);;
 
             classes[0]= hashMap!.constructor;
 
@@ -211,7 +213,7 @@ export class NewWorkFlowFactory
 
             if(className != 
                 null
-                && className!.compareTo(stringUtil!.EMPTY_STRING) != 0) {
+                && jr$scmp(className, stringUtil!.EMPTY_STRING) != 0) {
 
                 let anyType: any = AbeFactory.getInstance()!.getInstance(abeClientInformation, className, 
                     null, 

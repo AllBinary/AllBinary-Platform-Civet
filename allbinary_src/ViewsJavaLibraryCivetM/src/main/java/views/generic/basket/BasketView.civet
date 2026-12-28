@@ -109,6 +109,10 @@ import { LogConfigTypes } from '../../../org/allbinary/logic/communication/log/c
 
 //Current folder imports from return types, extended types, and scope (deduplicated)
 
+function jr$btext(a: any, unbox: any, text: any): string { return a == null ? 'null' : text ? text(unbox(a)) : String(unbox(a)); }
+function jr$int(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.intValue(); }
+function jr$null(): never { throw new TypeError('null'); }
+
 export class BasketView extends HttpStoreComponentView implements DomNodeInterface {
 
 
@@ -162,7 +166,7 @@ export class BasketView extends HttpStoreComponentView implements DomNodeInterfa
             for (
                 let index: number = 0;index < size; index++) {
 
-                let product: string = .toCharArray();;
+                let product: string = (productArray[index]! as string);;
 
 
                 let itemInterface: ItemInterface = inventoryEntity!.getItem(product)!;;
@@ -178,7 +182,7 @@ export class BasketView extends HttpStoreComponentView implements DomNodeInterfa
                     let node: Node = basicItemView!.toXmlNode(document)!;;
 
 
-                    let numberInBasket: string = basketInterface!.getNumberOf(product)!.toString()!;;
+                    let numberInBasket: string = jr$btext(jr$int(basketInterface!.getNumberOf(product)), jr$int, null);;
 
                     node.appendChild(ModDomHelper.createNameValueNodes(document, BasketData.ITEMTOTALINBASKET, numberInBasket));
 
@@ -188,7 +192,7 @@ export class BasketView extends HttpStoreComponentView implements DomNodeInterfa
 
                     let itemTotal: Money = new Money(itemPrice);;
 
-                    itemTotal!.multiply(basketInterface!.getNumberOf(product)!.intValue());
+                    itemTotal!.multiply(jr$int(basketInterface!.getNumberOf(product)));
 
                     node.appendChild(ModDomHelper.createNameValueNodes(document, BasketData.ITEMTOTAL, itemTotal!.toString()));
 
@@ -203,7 +207,7 @@ export class BasketView extends HttpStoreComponentView implements DomNodeInterfa
 
                 }
 
-                numberOfResults++;
+                numberOfResults= numberOfResults + 1 | 0;
 
             }
 
@@ -211,7 +215,7 @@ export class BasketView extends HttpStoreComponentView implements DomNodeInterfa
             let totalNumberNode: Node = document.createElement(SearchData.TOTAL_NUMBER_ITEMS)!;;
 
 
-            let totalNumberTextNode: Node = document.createTextNode(basketInterface!.getNumberOfItems()!.toString())!;;
+            let totalNumberTextNode: Node = document.createTextNode(jr$btext(jr$int(basketInterface!.getNumberOfItems()), jr$int, null))!;;
 
             totalNumberNode!.appendChild(totalNumberTextNode);
 

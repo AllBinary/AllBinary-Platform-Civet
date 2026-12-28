@@ -81,6 +81,8 @@ export class BasicPlayer
 
     public static CONTROL_TYPE: string = "ToneControl";
 
+    readonly lockObject: any = {};
+
     readonly commonStrings: CommonStrings = CommonStrings.getInstance()!;
 
     readonly listenersList: BasicArrayList = new BasicArrayListD();
@@ -132,15 +134,23 @@ export class BasicPlayer
     public close(){
     }
 
-    //@Synchronized //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
 
     public addPlayerListener(playerListener: PlayerListener){
+
+
+        //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
+        //synchronized(this.lockObject) 
+
+        //mutex.withLock
+
 
         if(!this.listenersList!.contains(playerListener)) {
             this.listenersList!.add(playerListener);
 
 
         }
+
+
 
     }
 
@@ -160,10 +170,18 @@ export class BasicPlayer
 
     }
 
-    //@Synchronized //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
 
     public setState(state: number){
+
+
+        //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
+        //synchronized(this.lockObject) 
+
+        //mutex.withLock
+
         this.stateP= state;
+
+
 
     }
 
@@ -203,10 +221,18 @@ export class BasicPlayer
     public realize(){
     }
 
-    //@Synchronized //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
 
     public setLoopCount(count: number){
+
+
+        //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
+        //synchronized(this.lockObject) 
+
+        //mutex.withLock
+
         this.loopCountP= count;
+
+
 
     }
 
@@ -222,32 +248,56 @@ export class BasicPlayer
 
 
     //@Throws(MediaException.constructor)
-    //@Synchronized //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
 
     public setMediaTime(now: number): number{
+
+
+        //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
+        //synchronized(this.lockObject) 
+
+        //mutex.withLock
+
 
 
 
         //if statement needs to be on the same line and ternary does not work the same way.
         return 0;
 
+
+
     }
 
 
     //@Throws(MediaException.constructor)
-    //@Synchronized //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
 
     public start(){
+
+
+        //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
+        //synchronized(this.lockObject) 
+
+        //mutex.withLock
+
         this.setState(PlayerI.STARTED);
+
+
 
     }
 
 
     //@Throws(MediaException.constructor)
-    //@Synchronized //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
 
     public stop(){
+
+
+        //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
+        //synchronized(this.lockObject) 
+
+        //mutex.withLock
+
         this.setState(PlayerI.PREFETCHED);
+
+
 
     }
 

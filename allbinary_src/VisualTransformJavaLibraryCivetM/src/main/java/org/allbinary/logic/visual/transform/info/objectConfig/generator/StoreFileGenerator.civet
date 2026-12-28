@@ -166,7 +166,7 @@ export class StoreFileGenerator extends TransformInfoObjectConfigGenerator {
 
             let transformInfoHttpStoreInterface: TransformInfoHttpStoreInterface = transformInfoInterface as unknown as TransformInfoHttpStoreInterface;;
 
-            fileName= transformInfoInterface!.getName()!.substring(transformInfoHttpStoreInterface!.getStoreName()!.length() + 1);
+            fileName= transformInfoInterface!.getName()!.substring((transformInfoHttpStoreInterface!.getStoreName()!.length + 1 | 0));
 
 
             let outputMappingHashMap: HashMap<any, any> = StdUtil.getInstance()!.createHashMap()!;;

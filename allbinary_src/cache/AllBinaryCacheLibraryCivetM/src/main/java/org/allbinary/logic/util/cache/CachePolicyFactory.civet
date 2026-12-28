@@ -21,8 +21,6 @@
 
 import { Object } from '../../../../../java/lang/Object.js';
 
-import { Long } from '../../../../../java/lang/Long.js';
-
 
 
 
@@ -44,6 +42,8 @@ import { Long } from '../../../../../java/lang/Long.js';
 import { CachePolicy } from './CachePolicy.js';
 //sameFolderImports - not GWT import - same folder const CachePolicy
 
+function jr$lit(a: string): any { return (globalThis as any).BigInt(a); }
+
 export class CachePolicyFactory
     extends Object {
 
@@ -62,7 +62,7 @@ export class CachePolicyFactory
 
     public readonly NAME: string = "lru";
 
-    public MAX_TIME_THOUSAND_MAX: CachePolicy = new CachePolicy(this.NAME, Long.MAX_VALUE, 1000);
+    public MAX_TIME_THOUSAND_MAX: CachePolicy = new CachePolicy(this.NAME, jr$lit('9223372036854775807'), 1000);
 
     public THIRTY_MINUTES_TEN_THOUSAND_MAX: CachePolicy = new CachePolicy(this.NAME, 1000 * 60 * 30, 10000);
 

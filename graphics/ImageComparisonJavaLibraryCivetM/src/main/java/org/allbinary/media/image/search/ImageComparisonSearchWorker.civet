@@ -87,6 +87,11 @@ import { TimeDelayHelper } from '../../../../../org/allbinary/time/TimeDelayHelp
 import { ImageComparisonSearchConstraintsInterface } from './ImageComparisonSearchConstraintsInterface.js';
 //sameFolderImports - not GWT import - same folder const ImageComparisonSearchConstraintsInterface
 
+function jr$big(a: any): any { return (globalThis as any).BigInt(a); }
+function jr$ladd(a: any, b: any): any { if (typeof a === 'number' && typeof b === 'number') { const c = a + b; if (jr$safe(c)) return c; }; return jr$long(jr$big(a) + jr$big(b)); }
+function jr$long(a: any): any { const b = (globalThis as any).BigInt.asIntN(64, a); return b >= -9007199254740991 && b <= 9007199254740991 ? Number(b) : b; }
+function jr$safe(a: number): boolean { return a >= -9007199254740991 && a <= 9007199254740991; }
+
 export class ImageComparisonSearchWorker extends BasicEventHandler implements ImageComparisonResultsListener {
 
 
@@ -125,21 +130,37 @@ export class ImageComparisonSearchWorker extends BasicEventHandler implements Im
 
     }
 
-    //@Synchronized //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
 
     public isRunning(): boolean{
+
+
+        //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
+        //synchronized(this.lockObject) 
+
+        //mutex.withLock
+
 
 
 
         //if statement needs to be on the same line and ternary does not work the same way.
         return this.running;
 
+
+
     }
 
-    //@Synchronized //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
 
     public setRunning(running: boolean){
+
+
+        //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
+        //synchronized(this.lockObject) 
+
+        //mutex.withLock
+
         this.running= running;
+
+
 
     }
 
@@ -166,7 +187,7 @@ export class ImageComparisonSearchWorker extends BasicEventHandler implements Im
 
             this.imageComparisonInfoVector!.remove(imageComparisonInfo);
 
-            this.index++;
+            this.index= jr$ladd(this.index, 1);
 
             this.logUtil!.putF(CommonLabels.getInstance()!.ELAPSED + timeHelper!.getElapsedTNT(), this, this.commonStrings!.RUN);
 

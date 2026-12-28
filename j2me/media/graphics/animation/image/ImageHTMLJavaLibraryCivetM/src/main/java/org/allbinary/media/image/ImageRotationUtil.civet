@@ -42,6 +42,10 @@ type CanvasImage<T = any, U = any> = import('../../../../playn/core/CanvasImage.
 const CanvasSurface: typeof import('../../../../playn/core/CanvasSurface.js').CanvasSurface = globalThis.playn.core.CanvasSurface;
 type CanvasSurface<T = any, U = any> = import('../../../../playn/core/CanvasSurface.js').CanvasSurface;
 
+//not plain js import { CoreImage } 
+const CoreImage: typeof import('../../../../playn/core/CoreImage.js').CoreImage = globalThis.playn.core.CoreImage;
+type CoreImage<T = any, U = any> = import('../../../../playn/core/CoreImage.js').CoreImage;
+
 
 
 
@@ -62,6 +66,8 @@ type CanvasSurface<T = any, U = any> = import('../../../../playn/core/CanvasSurf
 //Current folder imports from return types, extended types, and scope (deduplicated)
 import { ImageCreationUtil } from './ImageCreationUtil.js';
 //sameFolderImports - not GWT import - same folder const ImageCreationUtil
+
+const jr$fround = globalThis.Math.fround;
 
 export class ImageRotationUtil
     extends Object {
@@ -94,7 +100,7 @@ export class ImageRotationUtil
 
         if(image.isMutable()) {
 
-            let originalPlayNImage: playn.core.Image = 
+            let originalPlayNImage: CoreImage = 
                 null;;
 
 
@@ -102,7 +108,7 @@ export class ImageRotationUtil
 
                 let originalHTMLImage: PlaynMutableImage = originalImage as unknown as PlaynMutableImage;;
 
-                originalPlayNImage= originalHTMLImage!.getImage() as unknown as playn.core.Image;
+                originalPlayNImage= originalHTMLImage!.getImage() as unknown as CoreImage;
 
 
             }
@@ -111,7 +117,7 @@ export class ImageRotationUtil
 
                 let originalHTMLImage: PlaynImmutableImage = originalImage as unknown as PlaynImmutableImage;;
 
-                originalPlayNImage= originalHTMLImage!.getImage() as unknown as playn.core.Image;
+                originalPlayNImage= originalHTMLImage!.getImage() as unknown as CoreImage;
 
 
             }
@@ -127,7 +133,7 @@ export class ImageRotationUtil
 
             canvasSurface!.translate(originalPlayNImage!.width() / 2, originalPlayNImage!.height() / 2);
 
-            canvasSurface!.rotate(Math.toRadians(rotationInDegrees));
+            canvasSurface!.rotate(jr$fround(Math.toRadians(rotationInDegrees)));
 
             canvasSurface!.drawImage(originalPlayNImage,  -originalPlayNImage!.width() / 2,  -originalPlayNImage!.height() / 2);
 

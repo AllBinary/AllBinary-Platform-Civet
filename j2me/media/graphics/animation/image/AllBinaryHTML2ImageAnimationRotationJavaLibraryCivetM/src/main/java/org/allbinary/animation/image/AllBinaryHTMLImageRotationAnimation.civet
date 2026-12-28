@@ -48,9 +48,9 @@ import { ImageRotationUtil } from '../../../../org/allbinary/media/image/ImageRo
 import { PlaynMutableImage } from '../../../../org/microemu/device/playn/PlaynMutableImage.js';
 //not GWT import const PlaynMutableImage
 
-//not plain js import { Canvas } 
-const Canvas: typeof import('../../../../playn/core/Canvas.js').Canvas = globalThis.playn.core.Canvas;
-type Canvas<T = any, U = any> = import('../../../../playn/core/Canvas.js').Canvas;
+//not plain js import { CoreCanvas } 
+const CoreCanvas: typeof import('../../../../playn/core/CoreCanvas.js').CoreCanvas = globalThis.playn.core.CoreCanvas;
+type CoreCanvas<T = any, U = any> = import('../../../../playn/core/CoreCanvas.js').CoreCanvas;
 
 //not plain js import { ImageImpl } 
 const ImageImpl: typeof import('../../../../playn/core/ImageImpl.js').ImageImpl = globalThis.playn.core.ImageImpl;
@@ -93,6 +93,8 @@ import { AlphaBaseProcessor } from './AlphaBaseProcessor.js';
 import { AlphaProcessor } from './AlphaProcessor.js';
 //sameFolderImports - not GWT import - same folder const AlphaProcessor
 
+const jr$fround = globalThis.Math.fround;
+
 export class AllBinaryHTMLImageRotationAnimation extends ImageBaseRotationAnimation {
 
 
@@ -102,9 +104,9 @@ export class AllBinaryHTMLImageRotationAnimation extends ImageBaseRotationAnimat
 
     readonly originalImage: Image;
 
-    readonly twoImages: Image[] = new Array(2);
+    readonly twoImages: Image[] = new Array(2).fill(null);
 
-    readonly canvasSurfaceArray: Canvas[] = new Array(2);
+    readonly canvasSurfaceArray: CoreCanvas[] = new Array(2).fill(null);
 
     imageToShow: Image;
 
@@ -133,7 +135,7 @@ export class AllBinaryHTMLImageRotationAnimation extends ImageBaseRotationAnimat
     }
 
 
-    public getCanvasSurface(image: Image): Canvas{
+    public getCanvasSurface(image: Image): CoreCanvas{
 
         let htmlImage: PlaynMutableImage = image as unknown as PlaynMutableImage;;
 
@@ -147,9 +149,9 @@ export class AllBinaryHTMLImageRotationAnimation extends ImageBaseRotationAnimat
         let htmlGraphics: HtmlGraphics = playN!.graphics() as unknown as HtmlGraphics;;
 
 
-        let canvas: Canvas = htmlGraphics!.get(canvasImage as unknown as HtmlImage)!;;
+        let canvas: CoreCanvas = htmlGraphics!.get(canvasImage as unknown as HtmlImage)!;;
 
-        canvas.translate(this.originalImage!.getWidth() / 2, this.originalImage!.getHeight() / 2);
+        canvas.translate(jr$fround((this.originalImage!.getWidth() / 2 | 0)), jr$fround((this.originalImage!.getHeight() / 2 | 0)));
 
 
 
@@ -228,7 +230,7 @@ export class AllBinaryHTMLImageRotationAnimation extends ImageBaseRotationAnimat
 
     updateImage(){
 
-        let canvasSurface: Canvas = this.canvasSurfaceArray[this.bufferedImageIndex]!;;
+        let canvasSurface: CoreCanvas = this.canvasSurfaceArray[this.bufferedImageIndex]!;;
 
         canvasSurface!.save();
 

@@ -78,6 +78,14 @@ import { StoreFrontOrdersHistoryStatisticsInterface } from './StoreFrontOrdersHi
 import { StoreFrontOrdersHistoryStatisticsData } from './StoreFrontOrdersHistoryStatisticsData.js';
 //sameFolderImports - not GWT import - same folder const StoreFrontOrdersHistoryStatisticsData
 
+function jr$big(a: any): any { return (globalThis as any).BigInt(a); }
+function jr$btext(a: any, unbox: any, text: any): string { return a == null ? 'null' : text ? text(unbox(a)) : String(unbox(a)); }
+function jr$ladd(a: any, b: any): any { if (typeof a === 'number' && typeof b === 'number') { const c = a + b; if (jr$safe(c)) return c; }; return jr$long(jr$big(a) + jr$big(b)); }
+function jr$long(a: any): any { const b = (globalThis as any).BigInt.asIntN(64, a); return b >= -9007199254740991 && b <= 9007199254740991 ? Number(b) : b; }
+function jr$null(): never { throw new TypeError('null'); }
+function jr$num(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.doubleValue ? a.doubleValue() : a.longValue ? a.longValue() : a.valueOf(); }
+function jr$safe(a: number): boolean { return a >= -9007199254740991 && a <= 9007199254740991; }
+
 export class StoreFrontOrdersHistoryStatistics
     extends Object
     implements StoreFrontOrdersHistoryStatisticsInterface {
@@ -127,7 +135,7 @@ export class StoreFrontOrdersHistoryStatistics
             let index: number = 0;index < size; index++) {
             orderHistoryInterface= orderHistoryInterfaceVector!.get(index) as unknown as OrderHistoryInterface;
 
-            numberOfOrders= numberOfOrders + 1;
+            numberOfOrders= jr$ladd(numberOfOrders, 1);
 
             this.subTotalMoney!.add(orderHistoryInterface!.getSubTotal());
 
@@ -139,7 +147,7 @@ export class StoreFrontOrdersHistoryStatistics
 
         }
 
-        this.numberOfOrdersLong= new Long(numberOfOrders);
+        this.numberOfOrdersLong= (numberOfOrders);
 
     }
 
@@ -201,7 +209,7 @@ export class StoreFrontOrdersHistoryStatistics
 
         let storeFrontOrdersHistoryStatisticsData: StoreFrontOrdersHistoryStatisticsData = StoreFrontOrdersHistoryStatisticsData.getInstance()!;;
 
-        hashMap!.put(storeFrontOrdersHistoryStatisticsData!.NUMBEROFORDERS, this.getNumberOfOrders()!.toString());
+        hashMap!.put(storeFrontOrdersHistoryStatisticsData!.NUMBEROFORDERS, jr$btext(jr$num(this.getNumberOfOrders()), jr$num, null));
 
         hashMap!.put(storeFrontOrdersHistoryStatisticsData!.SUBTOTAL, this.getSubTotal()!.toString());
 

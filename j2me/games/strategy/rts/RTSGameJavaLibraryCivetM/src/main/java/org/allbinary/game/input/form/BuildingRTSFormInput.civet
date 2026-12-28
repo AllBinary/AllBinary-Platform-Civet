@@ -153,7 +153,7 @@ import { RTSFormInput } from './RTSFormInput.js';
 export class BuildingRTSFormInput extends RTSFormInput {
 
 
-    isUnitProducer: boolean;
+    isUnitProducer: boolean= false;
 
     readonly buildOnPathGameNotificationEvent: GameNotificationEvent;
 
@@ -456,7 +456,7 @@ export class BuildingRTSFormInput extends RTSFormInput {
 
 
         for (
-            let index: number = occupyList!.size() - 1;index >= 0; index--) {
+            let index: number = occupyList!.size() - 1 | 0;index >= 0; index--) {
 
             let geographicMapCompositeInterface: GeographicMapCompositeInterface = layerManager as unknown as GeographicMapCompositeInterface;;
 

@@ -19,11 +19,11 @@
 
 
 
+import { Object } from '../../../../java/lang/Object.js';
+
 import { Exception } from '../../../../java/lang/Exception.js';
 
 import { Integer } from '../../../../java/lang/Integer.js';
-
-const Short = (globalThis.java?.lang?.Short ?? class {}) as typeof globalThis.java.lang.Short;
 
 import { Thread } from '../../../../java/lang/Thread.js';
 
@@ -132,6 +132,9 @@ import { LayoutStyle } from '../../../../javax/swing/LayoutStyle.js';
 import { Graphics } from './Graphics.js';
 //sameFolderImports - not GWT import - same folder const Graphics
 
+function jr$int(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.intValue(); }
+function jr$null(): never { throw new TypeError('null'); }
+
 export class CanvasImageJPanel extends JPanel implements ImageProcessedVisitor {
 
 
@@ -161,58 +164,58 @@ export class CanvasImageJPanel extends JPanel implements ImageProcessedVisitor {
 
 
     public process(){
-        ((outer$CanvasImageJPanel: CanvasImageJPanel) => new class extends Thread {
+        ((outer$CanvasImageJPanel: any) => ((outer$CanvasImageJPanel: CanvasImageJPanel) => new class extends Thread {
 
-                public run(){
+                    public run(){
 
-                    let logUtil: LogUtil = LogUtil.getInstance()!;;
-
-
-                    try { 
-                        let canvasTrimUtil: CanvasTrimUtil = CanvasTrimUtil.getInstance()!;;
+                        let logUtil: LogUtil = LogUtil.getInstance()!;;
 
 
-                        let canvasExpandUtil: CanvasExpandUtil = CanvasExpandUtil.getInstance()!;;
+                        try { 
+                            let canvasTrimUtil: CanvasTrimUtil = CanvasTrimUtil.getInstance()!;;
 
 
-                        let leftReduction: number = Integer.valueOf(outer$CanvasImageJPanel.widthReductionTextField1!.getText())!;;
+                            let canvasExpandUtil: CanvasExpandUtil = CanvasExpandUtil.getInstance()!;;
 
 
-                        let topReduction: number = Integer.valueOf(outer$CanvasImageJPanel.heightReductionTextField1!.getText())!;;
+                            let leftReduction: number = jr$int(new Integer(outer$CanvasImageJPanel!.widthReductionTextField1!.getText()));;
 
 
-                        let widthReduction: number = Integer.valueOf(outer$CanvasImageJPanel.widthReductionTextField!.getText())!;;
+                            let topReduction: number = jr$int(new Integer(outer$CanvasImageJPanel!.heightReductionTextField1!.getText()));;
 
 
-                        let heightReduction: number = Integer.valueOf(outer$CanvasImageJPanel.heightReductionTextField!.getText())!;;
+                            let widthReduction: number = jr$int(new Integer(outer$CanvasImageJPanel!.widthReductionTextField!.getText()));;
 
 
-                        if(leftReduction <= 0 || topReduction <= 0 || widthReduction <= 0 || heightReduction <= 0) {
-                            canvasTrimUtil!.process(outer$CanvasImageJPanel.getImageProcessorInput(),  -leftReduction,  -topReduction,  -widthReduction,  -heightReduction, outer$CanvasImageJPanel);
+                            let heightReduction: number = jr$int(new Integer(outer$CanvasImageJPanel!.heightReductionTextField!.getText()));;
 
+
+                            if(leftReduction <= 0 || topReduction <= 0 || widthReduction <= 0 || heightReduction <= 0) {
+                                canvasTrimUtil!.process(outer$CanvasImageJPanel.getImageProcessorInput(), ( -leftReduction | 0), ( -topReduction | 0), ( -widthReduction | 0), ( -heightReduction | 0), outer$CanvasImageJPanel);
+
+
+                            }
+
+                            else {
+                                canvasExpandUtil!.process(outer$CanvasImageJPanel.getImageProcessorInput(), leftReduction, topReduction, outer$CanvasImageJPanel);
+
+
+                            }
 
                         }
+                        catch (caught: any) {
+                            {
+                                const e = caught;
 
-                        else {
-                            canvasExpandUtil!.process(outer$CanvasImageJPanel.getImageProcessorInput(), leftReduction, topReduction, outer$CanvasImageJPanel);
+                                logUtil!.put(outer$CanvasImageJPanel!.commonStrings!.EXCEPTION, this, outer$CanvasImageJPanel!.commonStrings!.RUN, e);
 
 
+                            }
                         }
 
                     }
-                    catch (caught: any) {
-                        {
-                            const e = caught;
 
-                            logUtil!.put(outer$CanvasImageJPanel.commonStrings!.EXCEPTION, this, outer$CanvasImageJPanel.commonStrings!.RUN, e);
-
-
-                        }
-                    }
-
-                }
-
-            }())(this).start();
+                }())(this))(this).start();
 
     }
 
@@ -220,24 +223,24 @@ export class CanvasImageJPanel extends JPanel implements ImageProcessedVisitor {
     initComponents(){
         this.writeOverOriginalJCheckBox= new JCheckBox();
 
-        this.jPanel1= ((outer$CanvasImageJPanel: CanvasImageJPanel) => new class extends JPanel {
+        this.jPanel1= ((outer$CanvasImageJPanel: any) => ((outer$CanvasImageJPanel: CanvasImageJPanel) => new class extends JPanel {
 
-                public paint(graphics: Graphics){
+                    public paint(graphics: Graphics){
 
-                    if(outer$CanvasImageJPanel.result != 
-                        null
-                    ) {
-                        graphics.drawImage(outer$CanvasImageJPanel.result, 0, 0, outer$CanvasImageJPanel.result.getWidth(
-                                null), outer$CanvasImageJPanel.result.getHeight(
-                                null), 
-                            null);
+                        if(outer$CanvasImageJPanel.result != 
+                            null
+                        ) {
+                            graphics.drawImage(outer$CanvasImageJPanel.result, 0, 0, outer$CanvasImageJPanel.result.getWidth(
+                                    null), outer$CanvasImageJPanel.result.getHeight(
+                                    null), 
+                                null);
 
+
+                        }
 
                     }
 
-                }
-
-            }())(this);
+                }())(this))(this);
 
         this.generateJButton= new JButton();
 
@@ -265,10 +268,10 @@ export class CanvasImageJPanel extends JPanel implements ImageProcessedVisitor {
 
         this.writeOverOriginalJCheckBox!.setText("Write Over Original");
 
-        this.writeOverOriginalJCheckBox!.addActionListener(((outer$CanvasImageJPanel: CanvasImageJPanel) => new class extends ActionListener {
+        this.writeOverOriginalJCheckBox!.addActionListener(((outer$CanvasImageJPanel: any) => new class extends Object  {
 
                     public actionPerformed(evt: ActionEvent){
-                        outer$CanvasImageJPanel.writeOverOriginalJCheckBoxActionPerformed(evt);
+                        outer$CanvasImageJPanel!.writeOverOriginalJCheckBoxActionPerformed(evt);
 
                     }
 
@@ -279,16 +282,16 @@ export class CanvasImageJPanel extends JPanel implements ImageProcessedVisitor {
 
         this.jPanel1!.setLayout(jPanel1Layout);
 
-        jPanel1Layout!.setHorizontalGroup(jPanel1Layout!.createParallelGroup(GroupLayout.Alignment.LEADING)!.addGap(0, 0, Short.MAX_VALUE));
+        jPanel1Layout!.setHorizontalGroup(jPanel1Layout!.createParallelGroup(GroupLayout.Alignment.LEADING)!.addGap(0, 0, 32767));
 
-        jPanel1Layout!.setVerticalGroup(jPanel1Layout!.createParallelGroup(GroupLayout.Alignment.LEADING)!.addGap(0, 196, Short.MAX_VALUE));
+        jPanel1Layout!.setVerticalGroup(jPanel1Layout!.createParallelGroup(GroupLayout.Alignment.LEADING)!.addGap(0, 196, 32767));
 
         this.generateJButton!.setText("Generate");
 
-        this.generateJButton!.addActionListener(((outer$CanvasImageJPanel: CanvasImageJPanel) => new class extends ActionListener {
+        this.generateJButton!.addActionListener(((outer$CanvasImageJPanel: any) => new class extends Object  {
 
                     public actionPerformed(evt: ActionEvent){
-                        outer$CanvasImageJPanel.generateJButtonActionPerformed(evt);
+                        outer$CanvasImageJPanel!.generateJButtonActionPerformed(evt);
 
                     }
 
@@ -300,10 +303,10 @@ export class CanvasImageJPanel extends JPanel implements ImageProcessedVisitor {
 
         this.widthReductionTextField!.setText(CommonPhoneStrings.getInstance()!.ZERO);
 
-        this.widthReductionTextField!.addActionListener(((outer$CanvasImageJPanel: CanvasImageJPanel) => new class extends ActionListener {
+        this.widthReductionTextField!.addActionListener(((outer$CanvasImageJPanel: any) => new class extends Object  {
 
                     public actionPerformed(evt: ActionEvent){
-                        outer$CanvasImageJPanel.widthReductionTextFieldActionPerformed(evt);
+                        outer$CanvasImageJPanel!.widthReductionTextFieldActionPerformed(evt);
 
                     }
 
@@ -315,10 +318,10 @@ export class CanvasImageJPanel extends JPanel implements ImageProcessedVisitor {
 
         this.widthReductionTextField1!.setText(CommonPhoneStrings.getInstance()!.ZERO);
 
-        this.widthReductionTextField1!.addActionListener(((outer$CanvasImageJPanel: CanvasImageJPanel) => new class extends ActionListener {
+        this.widthReductionTextField1!.addActionListener(((outer$CanvasImageJPanel: any) => new class extends Object  {
 
                     public actionPerformed(evt: ActionEvent){
-                        outer$CanvasImageJPanel.widthReductionTextField1ActionPerformed(evt);
+                        outer$CanvasImageJPanel!.widthReductionTextField1ActionPerformed(evt);
 
                     }
 
@@ -335,18 +338,18 @@ export class CanvasImageJPanel extends JPanel implements ImageProcessedVisitor {
 
         this.jPanel2!.setLayout(jPanel2Layout);
 
-        jPanel2Layout!.setHorizontalGroup(jPanel2Layout!.createParallelGroup(GroupLayout.Alignment.LEADING)!.addGroup(jPanel2Layout!.createSequentialGroup()!.addContainerGap()!.addComponent(this.jLabel8)!.addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)!.addComponent(this.widthReductionTextField1, GroupLayout.PREFERRED_SIZE, 41, GroupLayout.PREFERRED_SIZE)!.addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)!.addComponent(this.jLabel5)!.addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)!.addComponent(this.widthReductionTextField, GroupLayout.PREFERRED_SIZE, 41, GroupLayout.PREFERRED_SIZE)!.addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)!.addComponent(this.jLabel7)!.addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)!.addComponent(this.heightReductionTextField1, GroupLayout.PREFERRED_SIZE, 46, GroupLayout.PREFERRED_SIZE)!.addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)!.addComponent(this.jLabel6)!.addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)!.addComponent(this.heightReductionTextField, GroupLayout.PREFERRED_SIZE, 46, GroupLayout.PREFERRED_SIZE)!.addContainerGap(140, Short.MAX_VALUE)));
+        jPanel2Layout!.setHorizontalGroup(jPanel2Layout!.createParallelGroup(GroupLayout.Alignment.LEADING)!.addGroup(jPanel2Layout!.createSequentialGroup()!.addContainerGap()!.addComponent(this.jLabel8)!.addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)!.addComponent(this.widthReductionTextField1, GroupLayout.PREFERRED_SIZE, 41, GroupLayout.PREFERRED_SIZE)!.addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)!.addComponent(this.jLabel5)!.addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)!.addComponent(this.widthReductionTextField, GroupLayout.PREFERRED_SIZE, 41, GroupLayout.PREFERRED_SIZE)!.addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)!.addComponent(this.jLabel7)!.addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)!.addComponent(this.heightReductionTextField1, GroupLayout.PREFERRED_SIZE, 46, GroupLayout.PREFERRED_SIZE)!.addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)!.addComponent(this.jLabel6)!.addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)!.addComponent(this.heightReductionTextField, GroupLayout.PREFERRED_SIZE, 46, GroupLayout.PREFERRED_SIZE)!.addContainerGap(140, 32767)));
 
-        jPanel2Layout!.setVerticalGroup(jPanel2Layout!.createParallelGroup(GroupLayout.Alignment.LEADING)!.addGroup(GroupLayout.Alignment.TRAILING, jPanel2Layout!.createSequentialGroup()!.addGap(0, 16, Short.MAX_VALUE)!.addGroup(jPanel2Layout!.createParallelGroup(GroupLayout.Alignment.LEADING)!.addGroup(jPanel2Layout!.createParallelGroup(GroupLayout.Alignment.BASELINE)!.addComponent(this.jLabel6)!.addComponent(this.heightReductionTextField, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE))!.addGroup(jPanel2Layout!.createParallelGroup(GroupLayout.Alignment.BASELINE)!.addComponent(this.jLabel8)!.addComponent(this.widthReductionTextField1, GroupLayout.PREFERRED_SIZE, 22, GroupLayout.PREFERRED_SIZE)!.addComponent(this.jLabel7)!.addComponent(this.heightReductionTextField1, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE))!.addGroup(jPanel2Layout!.createParallelGroup(GroupLayout.Alignment.BASELINE)!.addComponent(this.jLabel5)!.addComponent(this.widthReductionTextField, GroupLayout.PREFERRED_SIZE, 22, GroupLayout.PREFERRED_SIZE)))));
+        jPanel2Layout!.setVerticalGroup(jPanel2Layout!.createParallelGroup(GroupLayout.Alignment.LEADING)!.addGroup(GroupLayout.Alignment.TRAILING, jPanel2Layout!.createSequentialGroup()!.addGap(0, 16, 32767)!.addGroup(jPanel2Layout!.createParallelGroup(GroupLayout.Alignment.LEADING)!.addGroup(jPanel2Layout!.createParallelGroup(GroupLayout.Alignment.BASELINE)!.addComponent(this.jLabel6)!.addComponent(this.heightReductionTextField, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE))!.addGroup(jPanel2Layout!.createParallelGroup(GroupLayout.Alignment.BASELINE)!.addComponent(this.jLabel8)!.addComponent(this.widthReductionTextField1, GroupLayout.PREFERRED_SIZE, 22, GroupLayout.PREFERRED_SIZE)!.addComponent(this.jLabel7)!.addComponent(this.heightReductionTextField1, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE))!.addGroup(jPanel2Layout!.createParallelGroup(GroupLayout.Alignment.BASELINE)!.addComponent(this.jLabel5)!.addComponent(this.widthReductionTextField, GroupLayout.PREFERRED_SIZE, 22, GroupLayout.PREFERRED_SIZE)))));
 
 
         let layout: GroupLayout = new GroupLayout(this);;
 
         this.setLayout(layout);
 
-        layout.setHorizontalGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING)!.addGroup(layout.createSequentialGroup()!.addComponent(this.jPanel2, GroupLayout.DEFAULT_SIZE, GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)!.addGap(78, 78, 78))!.addGroup(layout.createSequentialGroup()!.addGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING)!.addGroup(layout.createSequentialGroup()!.addContainerGap()!.addComponent(this.jPanel1, GroupLayout.DEFAULT_SIZE, GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))!.addGroup(layout.createSequentialGroup()!.addGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING)!.addComponent(this.jLabel4)!.addGroup(layout.createSequentialGroup()!.addComponent(this.writeOverOriginalJCheckBox)!.addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)!.addComponent(this.generateJButton)))!.addGap(0, 0, Short.MAX_VALUE)))!.addContainerGap()));
+        layout.setHorizontalGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING)!.addGroup(layout.createSequentialGroup()!.addComponent(this.jPanel2, GroupLayout.DEFAULT_SIZE, GroupLayout.DEFAULT_SIZE, 32767)!.addGap(78, 78, 78))!.addGroup(layout.createSequentialGroup()!.addGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING)!.addGroup(layout.createSequentialGroup()!.addContainerGap()!.addComponent(this.jPanel1, GroupLayout.DEFAULT_SIZE, GroupLayout.DEFAULT_SIZE, 32767))!.addGroup(layout.createSequentialGroup()!.addGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING)!.addComponent(this.jLabel4)!.addGroup(layout.createSequentialGroup()!.addComponent(this.writeOverOriginalJCheckBox)!.addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)!.addComponent(this.generateJButton)))!.addGap(0, 0, 32767)))!.addContainerGap()));
 
-        layout.setVerticalGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING)!.addGroup(layout.createSequentialGroup()!.addComponent(this.jPanel2, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)!.addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)!.addGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING)!.addComponent(this.generateJButton)!.addComponent(this.writeOverOriginalJCheckBox))!.addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)!.addComponent(this.jLabel4)!.addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)!.addComponent(this.jPanel1, GroupLayout.DEFAULT_SIZE, GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)));
+        layout.setVerticalGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING)!.addGroup(layout.createSequentialGroup()!.addComponent(this.jPanel2, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)!.addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)!.addGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING)!.addComponent(this.generateJButton)!.addComponent(this.writeOverOriginalJCheckBox))!.addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)!.addComponent(this.jLabel4)!.addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)!.addComponent(this.jPanel1, GroupLayout.DEFAULT_SIZE, GroupLayout.DEFAULT_SIZE, 32767)));
 
     }
 

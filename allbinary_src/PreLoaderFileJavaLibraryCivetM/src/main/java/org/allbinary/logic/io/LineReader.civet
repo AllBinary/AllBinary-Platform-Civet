@@ -59,6 +59,8 @@ type CommonStrings<T = any, U = any> = import('../../string/CommonStrings.js').C
 import { AbFileInputStream } from './AbFileInputStream.js';
 //sameFolderImports - not GWT import - same folder const AbFileInputStream
 
+function jr$bstr(a: any, b: number = 0, c: number = a.length, d: string = 'utf-8'): string { return new TextDecoder(d, { ignoreBOM: true }).decode(Uint8Array.from(a.slice(b, b + c))); }
+
 export class LineReader
     extends Object {
 
@@ -90,7 +92,7 @@ export class LineReader
 
             this.idFile!.read(bytes);
 
-            this.string= String.fromCharCode(...bytes);
+            this.string= jr$bstr(bytes);
 
         }
         catch (caught: any) {
@@ -118,7 +120,7 @@ export class LineReader
             let nextIndex: number = this.string.indexOf(CommonSeps.getInstance()!.NEW_LINE, this.index)!;;
 
 
-            if(nextIndex ==  -1) {
+            if(nextIndex ==   -1) {
 
 
 
@@ -168,7 +170,7 @@ export class LineReader
             let nextIndex: number = this.string.indexOf(CommonSeps.getInstance()!.NEW_LINE, this.index)!;;
 
 
-            if(nextIndex ==  -1) {
+            if(nextIndex ==   -1) {
 
 
 
@@ -180,7 +182,7 @@ export class LineReader
 
             let temp: string = this.string.substring(this.index, nextIndex)!;;
 
-            this.index= nextIndex + 1;
+            this.index= nextIndex + 1 | 0;
 
 
 

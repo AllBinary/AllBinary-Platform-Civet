@@ -107,9 +107,9 @@ export class AdjustedCircleAnimation extends CircleAnimation {
 
         if(AndroidUtil.isAndroid()) {
 
-            let widthPortion: number = (globalThis.Math.trunc(((globalThis.Math.trunc(innerWidth / 3)) * 10) / 7));;
+            let widthPortion: number = (((((innerWidth / 3 | 0)) * 10 | 0) / 7 | 0));;
 
-            this.xAdjustment=  -((this.width>>1) - widthPortion);
+            this.xAdjustment=  -((this.width>>1) - widthPortion) | 0;
 
             this.yAdjustment= this.xAdjustment;
 
@@ -117,7 +117,7 @@ export class AdjustedCircleAnimation extends CircleAnimation {
         }
 
         else {
-            this.xAdjustment=  -((this.width>>1) - innerWidth);
+            this.xAdjustment=  -((this.width>>1) - innerWidth) | 0;
 
             this.yAdjustment= this.xAdjustment;
 
@@ -130,7 +130,7 @@ export class AdjustedCircleAnimation extends CircleAnimation {
     public paintXY(graphics: Graphics, x: number, y: number){
         this.basicSetColorUtil!.setBasicColorP3(graphics, this.getBasicColorP(), this.getColor());
 
-        graphics.drawArc(x + this.xAdjustment, y + this.yAdjustment, this.width, this.height, 0, this.TOTAL_ANGLE);
+        graphics.drawArc((x + this.xAdjustment | 0), (y + this.yAdjustment | 0), this.width, this.height, 0, this.TOTAL_ANGLE);
 
     }
 

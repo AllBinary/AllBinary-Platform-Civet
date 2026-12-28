@@ -1,0 +1,243 @@
+"civet esCompat"
+
+/* Generated Code Do Not Modify */
+
+
+
+
+import { Object } from '../../../../java/lang/Object.js';
+
+import { Math } from '../../../../java/lang/Math.js';
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+//Current folder imports from return types, extended types, and scope (deduplicated)
+
+function jr$big(a: any): any { return (globalThis as any).BigInt(a); }
+function jr$div(a: number, b: number): number { if (b === 0) jr$zero(); return a / b | 0; }
+function jr$l2i(a: any): number { return typeof a === 'number' ? a | 0 : Number((globalThis as any).BigInt.asIntN(32, a)); }
+function jr$ladd(a: any, b: any): any { if (typeof a === 'number' && typeof b === 'number') { const c = a + b; if (jr$safe(c)) return c; }; return jr$long(jr$big(a) + jr$big(b)); }
+function jr$ldiv(a: any, b: any): any { if (b == 0) jr$zero(); return typeof a === 'number' && typeof b === 'number' ? globalThis.Math.trunc(a / b) + 0 : jr$long(jr$big(a) / jr$big(b)); }
+function jr$long(a: any): any { const b = (globalThis as any).BigInt.asIntN(64, a); return b >= -9007199254740991 && b <= 9007199254740991 ? Number(b) : b; }
+function jr$lsub(a: any, b: any): any { if (typeof a === 'number' && typeof b === 'number') { const c = a - b; if (jr$safe(c)) return c; }; return jr$long(jr$big(a) - jr$big(b)); }
+function jr$safe(a: number): boolean { return a >= -9007199254740991 && a <= 9007199254740991; }
+function jr$zero(): never { const type: any = (globalThis as any).java?.lang?.ArithmeticException; if (type) throw new type("/ by zero"); const e: any = new Error("/ by zero"); e.name = "java.lang.ArithmeticException"; throw e; }
+// Sample only consecutive frames from the same driving scene. Times are monotonic milliseconds. 
+export class FrameQuality
+    extends Object {
+
+
+    public static readonly LEGACY: number = 0;
+
+    public static readonly LOW: number = 1;
+
+    public static readonly MEDIUM: number = 2;
+
+    public static readonly HIGH: number = 3;
+
+    public static readonly ULTRA: number = 4;
+
+    public static readonly NONE: number = 0;
+
+    public static readonly DEMO: number = 1;
+
+    public static readonly GAME_START: number = 2;
+
+    static readonly NAMES: string[] = 
+        [
+        "Legacy","Low","Medium","High","Ultra"
+    ];
+
+    static readonly WINDOW_MS: number = 3000;
+
+    static readonly CLOCK_TOLERANCE_MS: number = 1;
+
+    static readonly LATE_LIMIT_PERCENT: number = 20;
+
+    public static name(level: number): string{
+
+
+
+        //if statement needs to be on the same line and ternary does not work the same way.
+        return FrameQuality.NAMES[level]!;
+
+    }
+
+
+    scene: number= 0;
+
+    previous: number= 0;
+
+    readyAt: number= 0;
+
+    elapsed: number= 0;
+
+    count: number= 0;
+
+    late: number= 0;
+
+    slowWindows: number= 0;
+
+    __f_averageMs: number= 0;
+
+    __f_latePercent: number= 0;
+
+    averageMs(): number{
+
+
+
+        //if statement needs to be on the same line and ternary does not work the same way.
+        return this.__f_averageMs;
+
+    }
+
+
+    latePercent(): number{
+
+
+
+        //if statement needs to be on the same line and ternary does not work the same way.
+        return this.__f_latePercent;
+
+    }
+
+
+    reset(){
+        this.scene= FrameQuality.NONE;
+
+        this.slowWindows= 0;
+
+    }
+
+
+    sample(now: number, currentScene: number, targetMs: number, level: number): number{
+
+        let delta: number = jr$lsub(now, this.previous);;
+
+        this.previous= now;
+
+
+        if(currentScene != FrameQuality.DEMO || currentScene != this.scene || delta <= 0 || delta > 500) {
+            this.scene= currentScene;
+
+            this.readyAt= jr$ladd(now, FrameQuality.WINDOW_MS);
+
+            this.elapsed= 0;
+
+            this.count= 0;
+
+            this.late= 0;
+
+            this.slowWindows= 0;
+
+
+
+
+            //if statement needs to be on the same line and ternary does not work the same way.
+            return  -1;
+
+
+        }
+
+
+        if(now < this.readyAt) {
+
+
+
+            //if statement needs to be on the same line and ternary does not work the same way.
+            return  -1;
+
+
+        }
+
+        this.elapsed= jr$ladd(this.elapsed, delta);
+
+        this.count= this.count + 1 | 0;
+
+
+        if(delta > (targetMs + FrameQuality.CLOCK_TOLERANCE_MS | 0)) {
+            this.late= this.late + 1 | 0;
+
+
+        }
+
+
+        if(this.elapsed < FrameQuality.WINDOW_MS) {
+
+
+
+            //if statement needs to be on the same line and ternary does not work the same way.
+            return  -1;
+
+
+        }
+
+        this.__f_averageMs= jr$l2i(jr$ldiv((jr$ladd(this.elapsed, (this.count / 2 | 0))), this.count));
+
+        this.__f_latePercent= jr$div(this.late * 100 | 0, this.count);
+
+
+        let slow: boolean = this.__f_latePercent >= FrameQuality.LATE_LIMIT_PERCENT || (this.__f_latePercent >= 10 && this.__f_averageMs > (targetMs + FrameQuality.CLOCK_TOLERANCE_MS | 0));;
+
+        this.elapsed= 0;
+
+        this.count= 0;
+
+        this.late= 0;
+
+
+        if(!slow) {
+            this.slowWindows= 0;
+
+
+
+
+            //if statement needs to be on the same line and ternary does not work the same way.
+            return level;
+
+
+        }
+
+        this.slowWindows= this.slowWindows + 1 | 0;
+
+
+        if(this.slowWindows < 2 && this.__f_averageMs < ((targetMs * 3 | 0) / 2 | 0)) {
+
+
+
+            //if statement needs to be on the same line and ternary does not work the same way.
+            return  -1;
+
+
+        }
+
+        this.slowWindows= 0;
+
+        this.readyAt= jr$ladd(now, 750);
+
+
+
+
+        //if statement needs to be on the same line and ternary does not work the same way.
+        return Math.max(FrameQuality.LEGACY, (level - 1 | 0));;
+
+    }
+
+
+}
+

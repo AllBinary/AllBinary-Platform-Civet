@@ -52,6 +52,8 @@ import { GLOBALS2 } from '../../org/allbinary/globals/GLOBALS2.js';
 
 //Current folder imports from return types, extended types, and scope (deduplicated)
 
+function jr$scmp(a: any, b: any): number { const size = globalThis.Math.min(a.length, b.length); for (let i = 0; i < size; i++) { const c = a.charCodeAt(i) - b.charCodeAt(i); if (c !== 0) return c; }; return a.length - b.length; }
+
 export class UserNameOrderHistoryTag extends StoreValidationTransformTag {
 
 
@@ -86,7 +88,7 @@ export class UserNameOrderHistoryTag extends StoreValidationTransformTag {
                 null
             ) {
 
-                if(this.getCommand()!.compareTo(GLOBALS2.VIEW) == 0) {
+                if(jr$scmp(this.getCommand(), GLOBALS2.VIEW) == 0) {
 
                 }
 

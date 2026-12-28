@@ -44,6 +44,16 @@ import { Long } from '../../../../java/lang/Long.js';
 import { ScaleFactorFactory } from './ScaleFactorFactory.js';
 //sameFolderImports - not GWT import - same folder const ScaleFactorFactory
 
+function jr$big(a: any): any { return (globalThis as any).BigInt(a); }
+function jr$l2i(a: any): number { return typeof a === 'number' ? a | 0 : Number((globalThis as any).BigInt.asIntN(32, a)); }
+function jr$ladd(a: any, b: any): any { if (typeof a === 'number' && typeof b === 'number') { const c = a + b; if (jr$safe(c)) return c; }; return jr$long(jr$big(a) + jr$big(b)); }
+function jr$ldiv(a: any, b: any): any { if (b == 0) jr$zero(); return typeof a === 'number' && typeof b === 'number' ? globalThis.Math.trunc(a / b) + 0 : jr$long(jr$big(a) / jr$big(b)); }
+function jr$lmul(a: any, b: any): any { if (typeof a === 'number' && typeof b === 'number') { const c = a * b + 0; if (jr$safe(c)) return c; }; return jr$long(jr$big(a) * jr$big(b)); }
+function jr$long(a: any): any { const b = (globalThis as any).BigInt.asIntN(64, a); return b >= -9007199254740991 && b <= 9007199254740991 ? Number(b) : b; }
+function jr$lsub(a: any, b: any): any { if (typeof a === 'number' && typeof b === 'number') { const c = a - b; if (jr$safe(c)) return c; }; return jr$long(jr$big(a) - jr$big(b)); }
+function jr$safe(a: number): boolean { return a >= -9007199254740991 && a <= 9007199254740991; }
+function jr$zero(): never { const type: any = (globalThis as any).java?.lang?.ArithmeticException; if (type) throw new type("/ by zero"); const e: any = new Error("/ by zero"); e.name = "java.lang.ArithmeticException"; throw e; }
+
 export class BasicDecimal
     extends Object {
 
@@ -60,7 +70,7 @@ export class BasicDecimal
     }
 
 
-    units: number;
+    units: number= 0;
 
     public constructor(units: number){
 
@@ -97,7 +107,7 @@ export class BasicDecimal
 
 
     public addint(value: number){
-        this.units= this.units + value;
+        this.units= jr$ladd(this.units, value);
 
         this.updateScaled();
 
@@ -105,7 +115,7 @@ export class BasicDecimal
 
 
     public addlong(value: number){
-        this.units= this.units + value;
+        this.units= jr$ladd(this.units, value);
 
         this.updateScaled();
 
@@ -113,7 +123,7 @@ export class BasicDecimal
 
 
     public add(bigDecimal: BasicDecimal){
-        this.units= this.units + bigDecimal!.getUnscaled();
+        this.units= jr$ladd(this.units, bigDecimal!.getUnscaled());
 
         this.updateScaled();
 
@@ -121,7 +131,7 @@ export class BasicDecimal
 
 
     public subtractint(value: number){
-        this.units= this.units - value;
+        this.units= jr$lsub(this.units, value);
 
         this.updateScaled();
 
@@ -129,7 +139,7 @@ export class BasicDecimal
 
 
     public subtractlong(value: number){
-        this.units= this.units - value;
+        this.units= jr$lsub(this.units, value);
 
         this.updateScaled();
 
@@ -137,7 +147,7 @@ export class BasicDecimal
 
 
     public subtract(bigDecimal: BasicDecimal){
-        this.units= this.units - bigDecimal!.getUnscaled();
+        this.units= jr$lsub(this.units, bigDecimal!.getUnscaled());
 
         this.updateScaled();
 
@@ -145,7 +155,7 @@ export class BasicDecimal
 
 
     public multiplyint(value: number){
-        this.units= this.units * value;
+        this.units= jr$lmul(this.units, value);
 
         this.updateScaled();
 
@@ -153,7 +163,7 @@ export class BasicDecimal
 
 
     public multiplylong(value: number){
-        this.units= this.units * value;
+        this.units= jr$lmul(this.units, value);
 
         this.updateScaled();
 
@@ -161,7 +171,7 @@ export class BasicDecimal
 
 
     public multiply(bigDecimal: BasicDecimal){
-        this.units= this.units * bigDecimal!.getUnscaled();
+        this.units= jr$lmul(this.units, bigDecimal!.getUnscaled());
 
         this.updateScaled();
 
@@ -169,7 +179,7 @@ export class BasicDecimal
 
 
     public divideint(value: number){
-        this.units= globalThis.Math.trunc(this.units / value);
+        this.units= jr$ldiv(this.units, value);
 
         this.updateScaled();
 
@@ -177,7 +187,7 @@ export class BasicDecimal
 
 
     public dividelong(value: number){
-        this.units= globalThis.Math.trunc(this.units / value);
+        this.units= jr$ldiv(this.units, value);
 
         this.updateScaled();
 
@@ -185,7 +195,7 @@ export class BasicDecimal
 
 
     public divide(bigDecimal: BasicDecimal){
-        this.units= this.units / bigDecimal!.getUnscaled();
+        this.units= jr$ldiv(this.units, bigDecimal!.getUnscaled());
 
         this.updateScaled();
 
@@ -205,7 +215,7 @@ export class BasicDecimal
     scaled: number= 0;
 
     updateScaled(){
-        this.scaled= globalThis.Math.trunc((globalThis.Math.trunc(this.units / this.factorValue)));
+        this.scaled= jr$l2i(jr$ldiv(this.units, this.factorValue));
 
     }
 

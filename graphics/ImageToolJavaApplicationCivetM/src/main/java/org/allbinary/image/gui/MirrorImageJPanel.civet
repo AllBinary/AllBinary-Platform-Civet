@@ -19,9 +19,9 @@
 
 
 
-import { Exception } from '../../../../java/lang/Exception.js';
+import { Object } from '../../../../java/lang/Object.js';
 
-const Short = (globalThis.java?.lang?.Short ?? class {}) as typeof globalThis.java.lang.Short;
+import { Exception } from '../../../../java/lang/Exception.js';
 
 import { Thread } from '../../../../java/lang/Thread.js';
 
@@ -87,6 +87,12 @@ import { JPanel } from '../../../../javax/swing/JPanel.js';
 import { JRadioButton } from '../../../../javax/swing/JRadioButton.js';
 //not GWT import const JRadioButton
 
+import { GroupLayout } from '../../../../org/jdesktop/layout/GroupLayout.js';
+//not GWT import const GroupLayout
+
+import { LayoutStyle } from '../../../../org/jdesktop/layout/LayoutStyle.js';
+//not GWT import const LayoutStyle
+
 
 
 
@@ -107,8 +113,6 @@ import { JRadioButton } from '../../../../javax/swing/JRadioButton.js';
 //Current folder imports from return types, extended types, and scope (deduplicated)
 import { Graphics } from './Graphics.js';
 //sameFolderImports - not GWT import - same folder const Graphics
-import { GroupLayout } from './GroupLayout.js';
-//sameFolderImports - not GWT import - same folder const GroupLayout
 
 export class MirrorImageJPanel extends JPanel implements ImageProcessorInputCompositeInterface {
 
@@ -139,74 +143,74 @@ export class MirrorImageJPanel extends JPanel implements ImageProcessorInputComp
 
 
     public process(){
-        ((outer$MirrorImageJPanel: MirrorImageJPanel) => new class extends Thread {
+        ((outer$MirrorImageJPanel: any) => ((outer$MirrorImageJPanel: MirrorImageJPanel) => new class extends Thread {
 
-                public run(){
+                    public run(){
 
-                    let logUtil: LogUtil = LogUtil.getInstance()!;;
-
-
-                    try { 
-                        let imageProcessorInput: ImageProcessorInput = outer$MirrorImageJPanel.getImageProcessorInput()!;;
+                        let logUtil: LogUtil = LogUtil.getInstance()!;;
 
 
-                        let bufferedImageArray: BufferedImage[] = imageProcessorInput!.getBufferedImageArray()!;;
+                        try { 
+                            let imageProcessorInput: ImageProcessorInput = outer$MirrorImageJPanel.getImageProcessorInput()!;;
 
 
+                            let bufferedImageArray: BufferedImage[] = imageProcessorInput!.getBufferedImageArray()!;;
 
 
 
-                        for (
-                            let index: number = 0;index < bufferedImageArray!.length; index++) {
-                            outer$MirrorImageJPanel.result= MirrorImageUtil.getInstance()!.getImage(bufferedImageArray[index]!, outer$MirrorImageJPanel.verticleJCheckBox!.isSelected(), outer$MirrorImageJPanel.horizontalJCheckBox!.isSelected());
 
 
-                            let file: File = imageProcessorInput!.getFiles()[index]!;;
+                            for (
+                                let index: number = 0;index < bufferedImageArray!.length; index++) {
+                                outer$MirrorImageJPanel.result= MirrorImageUtil.getInstance()!.getImage(bufferedImageArray[index]!, outer$MirrorImageJPanel.verticleJCheckBox!.isSelected(), outer$MirrorImageJPanel.horizontalJCheckBox!.isSelected());
 
 
-                            if(outer$MirrorImageJPanel.writeOverOriginalJRadioButton!.isSelected()) {
+                                let file: File = imageProcessorInput!.getFiles()[index]!;;
+
+
+                                if(outer$MirrorImageJPanel.writeOverOriginalJRadioButton!.isSelected()) {
+
+                                }
+
+                                else  if(outer$MirrorImageJPanel.renameJRadioButton!.isSelected()) {
+
+                                    let filePath: string = file.getAbsolutePath()!;;
+
+
+                                    let extensionIndex: number = filePath!.indexOf(outer$MirrorImageJPanel!.imageStrings!.PNG_EXTENSION)!;;
+
+                                    filePath= filePath!.substring(0, extensionIndex) + "_mirror" + outer$MirrorImageJPanel!.imageStrings!.PNG_EXTENSION;
+
+                                    logUtil!.putF("Renamed File: " + filePath, this, outer$MirrorImageJPanel!.commonStrings!.RUN);
+
+                                    file= new File(filePath);
+
+
+                                }
+
+
+                                let isWritten: boolean = ImageIO.write(outer$MirrorImageJPanel.result as unknown as RenderedImage, outer$MirrorImageJPanel!.imageStrings!.PNG, file)!;;
+
+                                logUtil!.putF("File: " + file + " Wrote: " + isWritten, this, outer$MirrorImageJPanel!.commonStrings!.RUN);
+
+                                outer$MirrorImageJPanel.getParent()!.repaint();
 
                             }
 
-                            else  if(outer$MirrorImageJPanel.renameJRadioButton!.isSelected()) {
+                        }
+                        catch (caught: any) {
+                            {
+                                const e = caught;
 
-                                let filePath: string = file.getAbsolutePath()!;;
-
-
-                                let extensionIndex: number = filePath!.indexOf(outer$MirrorImageJPanel.imageStrings!.PNG_EXTENSION)!;;
-
-                                filePath= filePath!.substring(0, extensionIndex) + "_mirror" + outer$MirrorImageJPanel.imageStrings!.PNG_EXTENSION;
-
-                                logUtil!.putF("Renamed File: " + filePath, this, outer$MirrorImageJPanel.commonStrings!.RUN);
-
-                                file= new File(filePath);
+                                logUtil!.put(outer$MirrorImageJPanel!.commonStrings!.EXCEPTION, this, outer$MirrorImageJPanel!.commonStrings!.RUN, e);
 
 
                             }
-
-
-                            let isWritten: boolean = ImageIO.write(outer$MirrorImageJPanel.result as unknown as RenderedImage, outer$MirrorImageJPanel.imageStrings!.PNG, file)!;;
-
-                            logUtil!.putF("File: " + file + " Wrote: " + isWritten, this, outer$MirrorImageJPanel.commonStrings!.RUN);
-
-                            outer$MirrorImageJPanel.getParent()!.repaint();
-
                         }
 
                     }
-                    catch (caught: any) {
-                        {
-                            const e = caught;
 
-                            logUtil!.put(outer$MirrorImageJPanel.commonStrings!.EXCEPTION, this, outer$MirrorImageJPanel.commonStrings!.RUN, e);
-
-
-                        }
-                    }
-
-                }
-
-            }())(this).start();
+                }())(this))(this).start();
 
     }
 
@@ -216,24 +220,24 @@ export class MirrorImageJPanel extends JPanel implements ImageProcessorInputComp
 
         this.buttonGroup= new ButtonGroup();
 
-        this.jPanel1= ((outer$MirrorImageJPanel: MirrorImageJPanel) => new class extends JPanel {
+        this.jPanel1= ((outer$MirrorImageJPanel: any) => ((outer$MirrorImageJPanel: MirrorImageJPanel) => new class extends JPanel {
 
-                public paint(graphics: Graphics){
+                    public paint(graphics: Graphics){
 
-                    if(outer$MirrorImageJPanel.result != 
-                        null
-                    ) {
-                        graphics.drawImage(outer$MirrorImageJPanel.result, 0, 0, outer$MirrorImageJPanel.result.getWidth(
-                                null), outer$MirrorImageJPanel.result.getHeight(
-                                null), 
-                            null);
+                        if(outer$MirrorImageJPanel.result != 
+                            null
+                        ) {
+                            graphics.drawImage(outer$MirrorImageJPanel.result, 0, 0, outer$MirrorImageJPanel.result.getWidth(
+                                    null), outer$MirrorImageJPanel.result.getHeight(
+                                    null), 
+                                null);
 
+
+                        }
 
                     }
 
-                }
-
-            }())(this);
+                }())(this))(this);
 
         this.jPanel2= new JPanel();
 
@@ -252,13 +256,13 @@ export class MirrorImageJPanel extends JPanel implements ImageProcessorInputComp
         this.jLabel2= new JLabel();
 
 
-        let jPanel1Layout: org.jdesktop.layout.GroupLayout = new org.jdesktop.layout.GroupLayout(this.jPanel1);;
+        let jPanel1Layout: GroupLayout = new GroupLayout(this.jPanel1);;
 
         this.jPanel1!.setLayout(jPanel1Layout);
 
-        jPanel1Layout!.setHorizontalGroup(jPanel1Layout!.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING)!.add(0, 522, Short.MAX_VALUE));
+        jPanel1Layout!.setHorizontalGroup(jPanel1Layout!.createParallelGroup(GroupLayout.LEADING)!.add(0, 522, 32767));
 
-        jPanel1Layout!.setVerticalGroup(jPanel1Layout!.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING)!.add(0, 230, Short.MAX_VALUE));
+        jPanel1Layout!.setVerticalGroup(jPanel1Layout!.createParallelGroup(GroupLayout.LEADING)!.add(0, 230, 32767));
 
         this.horizontalJCheckBox!.setSelected(true);
 
@@ -272,10 +276,10 @@ export class MirrorImageJPanel extends JPanel implements ImageProcessorInputComp
 
         this.generateJButton!.setText("Generate");
 
-        this.generateJButton!.addActionListener(((outer$MirrorImageJPanel: MirrorImageJPanel) => new class extends ActionListener {
+        this.generateJButton!.addActionListener(((outer$MirrorImageJPanel: any) => new class extends Object  {
 
                     public actionPerformed(evt: ActionEvent){
-                        outer$MirrorImageJPanel.generateJButtonActionPerformed(evt);
+                        outer$MirrorImageJPanel!.generateJButtonActionPerformed(evt);
 
                     }
 
@@ -283,10 +287,10 @@ export class MirrorImageJPanel extends JPanel implements ImageProcessorInputComp
 
         this.renameJRadioButton!.setText("Save As filename_mirror");
 
-        this.renameJRadioButton!.addActionListener(((outer$MirrorImageJPanel: MirrorImageJPanel) => new class extends ActionListener {
+        this.renameJRadioButton!.addActionListener(((outer$MirrorImageJPanel: any) => new class extends Object  {
 
                     public actionPerformed(evt: ActionEvent){
-                        outer$MirrorImageJPanel.renameJRadioButtonActionPerformed(evt);
+                        outer$MirrorImageJPanel!.renameJRadioButtonActionPerformed(evt);
 
                     }
 
@@ -295,33 +299,33 @@ export class MirrorImageJPanel extends JPanel implements ImageProcessorInputComp
         this.writeOverOriginalJRadioButton!.setText("Write Over Original");
 
 
-        let jPanel2Layout: org.jdesktop.layout.GroupLayout = new org.jdesktop.layout.GroupLayout(this.jPanel2);;
+        let jPanel2Layout: GroupLayout = new GroupLayout(this.jPanel2);;
 
         this.jPanel2!.setLayout(jPanel2Layout);
 
-        jPanel2Layout!.setHorizontalGroup(jPanel2Layout!.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING)!.add(jPanel2Layout!.createSequentialGroup()!.addContainerGap(org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)!.add(this.verticleJCheckBox)!.addPreferredGap(org.jdesktop.layout.LayoutStyle.UNRELATED)!.add(this.horizontalJCheckBox)!.addPreferredGap(org.jdesktop.layout.LayoutStyle.RELATED)!.add(this.writeOverOriginalJRadioButton)!.addPreferredGap(org.jdesktop.layout.LayoutStyle.UNRELATED)!.add(this.renameJRadioButton)!.addPreferredGap(org.jdesktop.layout.LayoutStyle.RELATED)!.add(this.generateJButton)!.add(37, 37, 37)));
+        jPanel2Layout!.setHorizontalGroup(jPanel2Layout!.createParallelGroup(GroupLayout.LEADING)!.add(jPanel2Layout!.createSequentialGroup()!.addContainerGap(GroupLayout.DEFAULT_SIZE, 32767)!.add(this.verticleJCheckBox)!.addPreferredGap(LayoutStyle.UNRELATED)!.add(this.horizontalJCheckBox)!.addPreferredGap(LayoutStyle.RELATED)!.add(this.writeOverOriginalJRadioButton)!.addPreferredGap(LayoutStyle.UNRELATED)!.add(this.renameJRadioButton)!.addPreferredGap(LayoutStyle.RELATED)!.add(this.generateJButton)!.add(37, 37, 37)));
 
-        jPanel2Layout!.setVerticalGroup(jPanel2Layout!.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING)!.add(jPanel2Layout!.createSequentialGroup()!.add(jPanel2Layout!.createParallelGroup(org.jdesktop.layout.GroupLayout.BASELINE)!.add(this.horizontalJCheckBox)!.add(this.verticleJCheckBox)!.add(this.writeOverOriginalJRadioButton)!.add(this.renameJRadioButton)!.add(this.generateJButton))!.addContainerGap()));
+        jPanel2Layout!.setVerticalGroup(jPanel2Layout!.createParallelGroup(GroupLayout.LEADING)!.add(jPanel2Layout!.createSequentialGroup()!.add(jPanel2Layout!.createParallelGroup(GroupLayout.BASELINE)!.add(this.horizontalJCheckBox)!.add(this.verticleJCheckBox)!.add(this.writeOverOriginalJRadioButton)!.add(this.renameJRadioButton)!.add(this.generateJButton))!.addContainerGap()));
 
         this.jLabel2!.setText("Results:");
 
 
-        let jPanel3Layout: org.jdesktop.layout.GroupLayout = new org.jdesktop.layout.GroupLayout(this.jPanel3);;
+        let jPanel3Layout: GroupLayout = new GroupLayout(this.jPanel3);;
 
         this.jPanel3!.setLayout(jPanel3Layout);
 
-        jPanel3Layout!.setHorizontalGroup(jPanel3Layout!.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING)!.add(jPanel3Layout!.createSequentialGroup()!.add(this.jLabel2)!.addContainerGap(433, Short.MAX_VALUE)));
+        jPanel3Layout!.setHorizontalGroup(jPanel3Layout!.createParallelGroup(GroupLayout.LEADING)!.add(jPanel3Layout!.createSequentialGroup()!.add(this.jLabel2)!.addContainerGap(433, 32767)));
 
-        jPanel3Layout!.setVerticalGroup(jPanel3Layout!.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING)!.add(this.jLabel2));
+        jPanel3Layout!.setVerticalGroup(jPanel3Layout!.createParallelGroup(GroupLayout.LEADING)!.add(this.jLabel2));
 
 
-        let layout: org.jdesktop.layout.GroupLayout = new org.jdesktop.layout.GroupLayout(this);;
+        let layout: GroupLayout = new GroupLayout(this);;
 
         this.setLayout(layout);
 
-        layout.setHorizontalGroup(layout.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING)!.add(org.jdesktop.layout.GroupLayout.TRAILING, layout.createSequentialGroup()!.addContainerGap()!.add(this.jPanel3, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)!.addContainerGap())!.add(this.jPanel1, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)!.add(layout.createSequentialGroup()!.add(this.jPanel2, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)!.addContainerGap(org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)));
+        layout.setHorizontalGroup(layout.createParallelGroup(GroupLayout.LEADING)!.add(GroupLayout.TRAILING, layout.createSequentialGroup()!.addContainerGap()!.add(this.jPanel3, GroupLayout.DEFAULT_SIZE, GroupLayout.DEFAULT_SIZE, 32767)!.addContainerGap())!.add(this.jPanel1, GroupLayout.DEFAULT_SIZE, GroupLayout.DEFAULT_SIZE, 32767)!.add(layout.createSequentialGroup()!.add(this.jPanel2, GroupLayout.DEFAULT_SIZE, GroupLayout.DEFAULT_SIZE, 32767)!.addContainerGap(GroupLayout.DEFAULT_SIZE, 32767)));
 
-        layout.setVerticalGroup(layout.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING)!.add(layout.createSequentialGroup()!.add(this.jPanel2, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE, 25, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE)!.addPreferredGap(org.jdesktop.layout.LayoutStyle.RELATED)!.add(this.jPanel3, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE)!.addPreferredGap(org.jdesktop.layout.LayoutStyle.RELATED)!.add(this.jPanel1, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)));
+        layout.setVerticalGroup(layout.createParallelGroup(GroupLayout.LEADING)!.add(layout.createSequentialGroup()!.add(this.jPanel2, GroupLayout.PREFERRED_SIZE, 25, GroupLayout.PREFERRED_SIZE)!.addPreferredGap(LayoutStyle.RELATED)!.add(this.jPanel3, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)!.addPreferredGap(LayoutStyle.RELATED)!.add(this.jPanel1, GroupLayout.DEFAULT_SIZE, GroupLayout.DEFAULT_SIZE, 32767)));
 
     }
 

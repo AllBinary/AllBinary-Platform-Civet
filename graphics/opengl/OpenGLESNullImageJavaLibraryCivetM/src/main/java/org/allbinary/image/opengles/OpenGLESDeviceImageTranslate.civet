@@ -45,6 +45,8 @@ import { OpenGLESImageTranslate } from './OpenGLESImageTranslate.js';
 import { OpenGLESImage } from './OpenGLESImage.js';
 //sameFolderImports - not GWT import - same folder const OpenGLESImage
 
+const jr$fround = globalThis.Math.fround;
+
 export class OpenGLESDeviceImageTranslate extends OpenGLESImageTranslate {
 
 
@@ -57,7 +59,7 @@ export class OpenGLESDeviceImageTranslate extends OpenGLESImageTranslate {
     public translateY2: number = 0.0;
 
     public translate(gl: GL10, openGLESImage: OpenGLESImage, x: number, y: number){
-        openGLESImage!.imageProcessor!.translate(gl, this.translateX + (openGLESImage!.openGLESImageProperties!.scaleX * x), this.translateY + (openGLESImage!.openGLESImageProperties!.scaleY * y));
+        openGLESImage!.imageProcessor!.translate(gl, jr$fround(this.translateX + (jr$fround(openGLESImage!.openGLESImageProperties!.scaleX * x))), jr$fround(this.translateY + (jr$fround(openGLESImage!.openGLESImageProperties!.scaleY * y))));
 
     }
 

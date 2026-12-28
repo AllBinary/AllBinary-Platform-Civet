@@ -19,6 +19,8 @@
 
 
 
+import { Object } from '../../../../../java/lang/Object.js';
+
 import { Exception } from '../../../../../java/lang/Exception.js';
 
 import { Integer } from '../../../../../java/lang/Integer.js';
@@ -88,6 +90,9 @@ import { GridLayout } from './GridLayout.js';
 import { JLabel } from './JLabel.js';
 //sameFolderImports - not GWT import - same folder const JLabel
 
+function jr$int(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.intValue(); }
+function jr$null(): never { throw new TypeError('null'); }
+
 export class NewWorkAreaJDialog extends JDialog {
 
 
@@ -141,12 +146,12 @@ export class NewWorkAreaJDialog extends JDialog {
 
             let submitButton: JButton = new JButton("Ok");;
 
-            submitButton!.addActionListener(((outer$NewWorkAreaJDialog: NewWorkAreaJDialog) => new class extends ActionListener {
+            submitButton!.addActionListener(((outer$NewWorkAreaJDialog: any) => new class extends Object  {
 
                         public actionPerformed(evt: ActionEvent){
 
                             try {
-                                outer$NewWorkAreaJDialog.disposeNewDialog();
+                                outer$NewWorkAreaJDialog!.disposeNewDialog();
 
                             }
                             catch (caught: any) {
@@ -223,7 +228,7 @@ export class NewWorkAreaJDialog extends JDialog {
                 throw new GraphicsException("No Name", this, "disposeNewDialog");
 
 
-            let workAreaJPanel: WorkAreaJPanel = new WorkAreaJPanel(newName, this.dimension, canvasWidth!.intValue(), canvasHeight!.intValue());;
+            let workAreaJPanel: WorkAreaJPanel = new WorkAreaJPanel(newName, this.dimension, jr$int(canvasWidth), jr$int(canvasHeight));;
 
             workAreaJPanel!.setLayout(new GridLayout(1, 1));
 
@@ -249,10 +254,10 @@ export class NewWorkAreaJDialog extends JDialog {
 
 
     initComponents(){
-        addWindowListener(((outer$NewWorkAreaJDialog: NewWorkAreaJDialog) => new class extends WindowAdapter {
+        addWindowListener(((outer$NewWorkAreaJDialog: any) => new class extends WindowAdapter {
 
                     public windowClosing(evt: WindowEvent){
-                        outer$NewWorkAreaJDialog.closeDialog(evt);
+                        outer$NewWorkAreaJDialog!.closeDialog(evt);
 
                     }
 

@@ -93,6 +93,10 @@ import { LogConfigTypes } from '../../../../org/allbinary/logic/communication/lo
 
 //Current folder imports from return types, extended types, and scope (deduplicated)
 
+function jr$btext(a: any, unbox: any, text: any): string { return a == null ? 'null' : text ? text(unbox(a)) : String(unbox(a)); }
+function jr$int(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.intValue(); }
+function jr$null(): never { throw new TypeError('null'); }
+
 export class ShippingAddressesView extends HttpStoreComponentView implements DomNodeInterface {
 
 
@@ -149,7 +153,7 @@ export class ShippingAddressesView extends HttpStoreComponentView implements Dom
 
             }
 
-            billingAddressesNode!.appendChild(ModDomHelper.createNameValueNodes(document, StreetAddressData.NUMBEROFADDRESSES, new Integer(this.streetAddressList!.size()).toString()));
+            billingAddressesNode!.appendChild(ModDomHelper.createNameValueNodes(document, StreetAddressData.NUMBEROFADDRESSES, jr$btext(jr$int(new Integer(this.streetAddressList!.size())), jr$int, null)));
 
 
 

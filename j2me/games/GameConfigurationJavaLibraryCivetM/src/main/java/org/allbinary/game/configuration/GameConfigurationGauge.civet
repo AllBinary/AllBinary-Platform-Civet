@@ -43,11 +43,15 @@ import { Gauge } from '../../../../javax/microedition/lcdui/Gauge.js';
 import { GameConfiguration } from './GameConfiguration.js';
 //sameFolderImports - not GWT import - same folder const GameConfiguration
 
+function jr$bool(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.booleanValue ? a.booleanValue() : a.valueOf(); }
+function jr$int(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.intValue(); }
+function jr$null(): never { throw new TypeError('null'); }
+
 export class GameConfigurationGauge extends Gauge {
 
 
     public constructor(gameConfiguration: GameConfiguration){
-        super(gameConfiguration!.getName(), gameConfiguration!.isModifiable().valueOf(), gameConfiguration!.getMaxValue()!.intValue() - gameConfiguration!.getMinValue()!.intValue(), gameConfiguration!.getValue()!.intValue() - gameConfiguration!.getMinValue()!.intValue());
+        super(gameConfiguration!.getName(), jr$bool(gameConfiguration!.isModifiable()), (jr$int(gameConfiguration!.getMaxValue()) - jr$int(gameConfiguration!.getMinValue()) | 0), (jr$int(gameConfiguration!.getValue()) - jr$int(gameConfiguration!.getMinValue()) | 0));
 
 
         //For kotlin this is before the body of the constructor.

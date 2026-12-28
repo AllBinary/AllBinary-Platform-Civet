@@ -86,9 +86,14 @@ import { LogConfigTypes } from '../../../../org/allbinary/logic/communication/lo
 
 //Current folder imports from return types, extended types, and scope (deduplicated)
 
+function jr$bstr(a: any, b: number = 0, c: number = a.length, d: string = 'utf-8'): string { return new TextDecoder(d, { ignoreBOM: true }).decode(Uint8Array.from(a.slice(b, b + c))); }
+function jr$scmp(a: any, b: any): number { const size = globalThis.Math.min(a.length, b.length); for (let i = 0; i < size; i++) { const c = a.charCodeAt(i) - b.charCodeAt(i); if (c !== 0) return c; }; return a.length - b.length; }
+
 export class InstallerInfo
     extends Object {
 
+
+    static readonly CLASS_LOCK_OBJECT: any = {};
 
     static readonly instance: InstallerInfo = new InstallerInfo();
 
@@ -101,13 +106,23 @@ export class InstallerInfo
     static password: string = StringUtil.getInstance()!.EMPTY_STRING;
 
     static hasRead: boolean = false;
-    //@Synchronized //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
 
     public static setHasRead(value: boolean){
+
+
+        //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
+        //synchronized(InstallerInfo.CLASS_LOCK_OBJECT) 
+
+        //mutex.withLock
+
         InstallerInfo.hasRead= value;
+
+
 
     }
 
+
+    readonly lockObject: any = {};
 
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
 
@@ -118,9 +133,15 @@ export class InstallerInfo
 
 
     //@Throws(Exception.constructor)
-    //@Synchronized //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
 
     public write(){
+
+
+        //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
+        //synchronized(this.lockObject) 
+
+        //mutex.withLock
+
 
         let FILEABPATH: AbPath = new AbPath(URLGLOBALS.getMainPath() + InstallerInfo.PACKAGE, InstallerInfo.INITFILENAME);;
 
@@ -166,13 +187,21 @@ export class InstallerInfo
             }
         }
 
+
+
     }
 
 
     //@Throws(Exception.constructor)
-    //@Synchronized //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
 
     read(){
+
+
+        //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
+        //synchronized(this.lockObject) 
+
+        //mutex.withLock
+
 
         let FILEABPATH: AbPath = new AbPath(URLGLOBALS.getMainPath() + InstallerInfo.PACKAGE, InstallerInfo.INITFILENAME);;
 
@@ -189,10 +218,10 @@ export class InstallerInfo
                 let iData: AbDataInputStream = new AbDataInputStream(iFile);;
 
 
-                let decryptedUserName: string = decode.toCharArray();;
+                let decryptedUserName: string = jr$bstr(DatabaseEncoder.decode(iData!.readUTF()))!;;
 
 
-                let decryptedPassword: string = decode.toCharArray();;
+                let decryptedPassword: string = jr$bstr(DatabaseEncoder.decode(iData!.readUTF()))!;;
 
                 this.setUserName(new WeakCrypt(1).decrypt(decryptedUserName));
 
@@ -228,6 +257,8 @@ export class InstallerInfo
             }
         }
 
+
+
     }
 
 
@@ -244,9 +275,15 @@ export class InstallerInfo
 
 
     //@Throws(Exception.constructor)
-    //@Synchronized //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
 
     updateIfNeeded(){
+
+
+        //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
+        //synchronized(this.lockObject) 
+
+        //mutex.withLock
+
 
         if(!InstallerInfo.hasRead) {
             InstallerInfo.hasRead= true;
@@ -271,6 +308,8 @@ export class InstallerInfo
 
 
         }
+
+
 
     }
 
@@ -309,11 +348,11 @@ export class InstallerInfo
         this.updateIfNeeded();
 
 
-        if(this.userName != 
+        if(InstallerInfo.userName != 
             null
-            && this.userName!.compareTo(userName) == 0 && this.password != 
+            && jr$scmp(InstallerInfo.userName, userName) == 0 && InstallerInfo.password != 
             null
-            && this.password.compareTo(password) == 0) {
+            && jr$scmp(InstallerInfo.password, password) == 0) {
 
 
 

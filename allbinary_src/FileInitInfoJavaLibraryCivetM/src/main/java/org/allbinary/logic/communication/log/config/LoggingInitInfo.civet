@@ -93,6 +93,8 @@ export class LoggingInitInfo
     extends Object {
 
 
+    static readonly CLASS_LOCK_OBJECT: any = {};
+
     static readonly INITFILENAME: string = "logConfig.xml";
 
     static readonly PACKAGE: string = PATH_GLOBALS.getInstance()!.INIT_PATH;
@@ -103,9 +105,15 @@ export class LoggingInitInfo
     static hasRead: boolean = false;
 
     //@Throws(Exception.constructor)
-    //@Synchronized //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
 
     public static getDoc(): Document{
+
+
+        //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
+        //synchronized(LoggingInitInfo.CLASS_LOCK_OBJECT) 
+
+        //mutex.withLock
+
 
         let path: string = URLGLOBALS.getWebappPath() + LoggingInitInfo.PACKAGE;;
 
@@ -124,13 +132,21 @@ export class LoggingInitInfo
         //if statement needs to be on the same line and ternary does not work the same way.
         return document;
 
+
+
     }
 
 
     //@Throws(Exception.constructor)
-    //@Synchronized //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
 
     public static write(){
+
+
+        //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
+        //synchronized(LoggingInitInfo.CLASS_LOCK_OBJECT) 
+
+        //mutex.withLock
+
 
         try {
             LoggingInitInfo.hasRead= false;
@@ -149,13 +165,21 @@ export class LoggingInitInfo
             }
         }
 
+
+
     }
 
 
     //@Throws(Exception.constructor)
-    //@Synchronized //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
 
     static read(){
+
+
+        //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
+        //synchronized(LoggingInitInfo.CLASS_LOCK_OBJECT) 
+
+        //mutex.withLock
+
 
         try { 
             let document: Document = LoggingInitInfo.getDoc()!;;
@@ -204,20 +228,36 @@ export class LoggingInitInfo
             }
         }
 
+
+
     }
 
-    //@Synchronized //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
 
     public static setHasRead(value: boolean){
+
+
+        //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
+        //synchronized(LoggingInitInfo.CLASS_LOCK_OBJECT) 
+
+        //mutex.withLock
+
         LoggingInitInfo.hasRead= value;
+
+
 
     }
 
 
     //@Throws(Exception.constructor)
-    //@Synchronized //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
 
     static updateIfNeeded(){
+
+
+        //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
+        //synchronized(LoggingInitInfo.CLASS_LOCK_OBJECT) 
+
+        //mutex.withLock
+
 
         if(!LoggingInitInfo.hasRead) {
             LoggingInitInfo.read();
@@ -239,12 +279,22 @@ export class LoggingInitInfo
 
         }
 
+
+
     }
 
-    //@Synchronized //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
 
     public static set(logConfigInfoVector: BasicArrayList){
+
+
+        //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
+        //synchronized(LoggingInitInfo.CLASS_LOCK_OBJECT) 
+
+        //mutex.withLock
+
         LoggingInitInfo.logConfigInfoList= logConfigInfoVector;
+
+
 
     }
 

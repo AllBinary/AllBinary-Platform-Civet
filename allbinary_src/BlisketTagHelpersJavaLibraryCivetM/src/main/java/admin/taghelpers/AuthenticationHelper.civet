@@ -115,6 +115,16 @@ import { LogConfigTypes } from '../../org/allbinary/logic/communication/log/conf
 import { TagHelper } from './TagHelper.js';
 //sameFolderImports - not GWT import - same folder const TagHelper
 
+function jr$big(a: any): any { return (globalThis as any).BigInt(a); }
+function jr$bool(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.booleanValue ? a.booleanValue() : a.valueOf(); }
+function jr$eq(a: any, b: any): boolean { if (a === null || a === undefined) jr$null(); if (typeof a === 'object') return typeof a.equals === 'function' ? a.equals(b) : a === b; return a === b || typeof a === 'number' && b !== null && typeof b === 'object' && typeof b.intValue === 'function' && b.intValue() === a; }
+function jr$int(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.intValue(); }
+function jr$long(a: any): any { const b = (globalThis as any).BigInt.asIntN(64, a); return b >= -9007199254740991 && b <= 9007199254740991 ? Number(b) : b; }
+function jr$lsub(a: any, b: any): any { if (typeof a === 'number' && typeof b === 'number') { const c = a - b; if (jr$safe(c)) return c; }; return jr$long(jr$big(a) - jr$big(b)); }
+function jr$null(): never { throw new TypeError('null'); }
+function jr$safe(a: number): boolean { return a >= -9007199254740991 && a <= 9007199254740991; }
+function jr$scmp(a: any, b: any): number { const size = globalThis.Math.min(a.length, b.length); for (let i = 0; i < size; i++) { const c = a.charCodeAt(i) - b.charCodeAt(i); if (c !== 0) return c; }; return a.length - b.length; }
+
 export class AuthenticationHelper extends TagHelper {
 
 
@@ -240,7 +250,7 @@ export class AuthenticationHelper extends TagHelper {
             let calendar: Calendar = Calendar.getInstance()!;;
 
 
-            let timeFirst: number = calendar.getTimeInMillis() - sessionTimout;;
+            let timeFirst: number = jr$lsub(calendar.getTimeInMillis(), sessionTimout);;
 
 
             if(timeFirst > timeCreated) {
@@ -316,7 +326,7 @@ export class AuthenticationHelper extends TagHelper {
             let calendar: Calendar = Calendar.getInstance()!;;
 
 
-            let timeFirst: number = calendar.getTimeInMillis() - lastAccess;;
+            let timeFirst: number = jr$lsub(calendar.getTimeInMillis(), lastAccess);;
 
 
             if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.AUTHENTICATION)) {
@@ -508,9 +518,9 @@ export class AuthenticationHelper extends TagHelper {
                             let mustBeOfRole: BasicUserRole = basicUserRoleArray[index]! as unknown as BasicUserRole;;
 
 
-                            if((basicUserRole === mustBeOfRole)) {
+                            if(jr$eq(basicUserRole, mustBeOfRole)) {
 
-                                if((basicUserRole === UserRoleFactory.getInstance()!.CUSTOMER)) {
+                                if(jr$eq(basicUserRole, UserRoleFactory.getInstance()!.CUSTOMER)) {
 
                                     let userEntityInterface: UserEntityInterface = UserEntityFactory.getInstance()!;;
 
@@ -518,7 +528,7 @@ export class AuthenticationHelper extends TagHelper {
                                     let userInterface: UserInterface = userEntityInterface!.getUser(this.sessionUserName)!;;
 
 
-                                    if(!userInterface!.isSessionValid().valueOf()) {
+                                    if(!jr$bool(userInterface!.isSessionValid())) {
 
 
 
@@ -603,8 +613,8 @@ export class AuthenticationHelper extends TagHelper {
 
         if(this.attemptsInteger != 
             null
-            && this.attemptsInteger!.intValue() > 0) {
-            this.weblisketSession!.setAttempts(new Integer(this.attemptsInteger!.intValue() + 1));
+            && jr$int(this.attemptsInteger) > 0) {
+            this.weblisketSession!.setAttempts(new Integer((jr$int(this.attemptsInteger) + 1 | 0)));
 
 
         }
@@ -630,9 +640,9 @@ export class AuthenticationHelper extends TagHelper {
 
             if(userName != 
                 null
-                && userName!.compareTo(StringUtil.getInstance()!.EMPTY_STRING) != 0 && password != 
+                && jr$scmp(userName, StringUtil.getInstance()!.EMPTY_STRING) != 0 && password != 
                 null
-                && password.compareTo(StringUtil.getInstance()!.EMPTY_STRING) != 0) {
+                && jr$scmp(password, StringUtil.getInstance()!.EMPTY_STRING) != 0) {
 
                 let login: string;;
 
@@ -642,12 +652,12 @@ export class AuthenticationHelper extends TagHelper {
                 login= userEntityInterface!.login(userName, password);
 
 
-                if(login.compareTo(GLOBALS2.LOGINSUCCESS) == 0) {
+                if(jr$scmp(login, GLOBALS2.LOGINSUCCESS) == 0) {
 
                     let userInterface: UserInterface = userEntityInterface!.getUser(userName)!;;
 
 
-                    if(userInterface!.isSessionValid().valueOf()) {
+                    if(jr$bool(userInterface!.isSessionValid())) {
                         this.weblisketSession!.setAttempts(new Integer(0));
 
 
@@ -774,7 +784,7 @@ export class AuthenticationHelper extends TagHelper {
 
             let lastAccess: number = this.weblisketSession!.getLastAccessedTime()!;;
 
-            stringBuffer!.append("Time Since Last Access: " + (calendar.getTimeInMillis() - lastAccess) + "<br/>\n");
+            stringBuffer!.append("Time Since Last Access: " + (jr$lsub(calendar.getTimeInMillis(), lastAccess)) + "<br/>\n");
 
 
             if(this.role != 
@@ -796,7 +806,7 @@ export class AuthenticationHelper extends TagHelper {
 
                 stringBuffer!.append("Time Left: ");
 
-                stringBuffer!.appendlong((this.role.getSessionTimeout() - (calendar.getTimeInMillis() - timeCreated)));
+                stringBuffer!.appendlong((jr$lsub(this.role.getSessionTimeout(), (jr$lsub(calendar.getTimeInMillis(), timeCreated)))));
 
                 stringBuffer!.append("<br/>\n");
 

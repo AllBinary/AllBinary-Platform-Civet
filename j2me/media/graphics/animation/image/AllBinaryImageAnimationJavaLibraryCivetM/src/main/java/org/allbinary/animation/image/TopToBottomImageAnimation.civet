@@ -57,10 +57,14 @@ import { Anchor } from '../../../../org/allbinary/graphics/Anchor.js';
 import { ImageSegmentAnimation } from './ImageSegmentAnimation.js';
 //sameFolderImports - not GWT import - same folder const ImageSegmentAnimation
 
+function jr$div(a: number, b: number): number { if (b === 0) jr$zero(); return a / b | 0; }
+const jr$imul = globalThis.Math.imul;
+function jr$zero(): never { const type: any = (globalThis as any).java?.lang?.ArithmeticException; if (type) throw new type("/ by zero"); const e: any = new Error("/ by zero"); e.name = "java.lang.ArithmeticException"; throw e; }
+
 export class TopToBottomImageAnimation extends ImageSegmentAnimation {
 
 
-    currentHeight: number;
+    currentHeight: number= 0;
 
     public constructor(image: Image, sequenceArray: number[], animationBehavior: AnimationBehavior){
         super(image, sequenceArray, animationBehavior);
@@ -71,8 +75,8 @@ export class TopToBottomImageAnimation extends ImageSegmentAnimation {
         this.currentHeight= 0;
 
 
-        if(this.getSequence()[0] ==  -1) {
-            this.setFrame(this.getSize() - 1);
+        if(this.getSequence()[0] ==   -1) {
+            this.setFrame((this.getSize() - 1 | 0));
 
 
         }
@@ -82,7 +86,7 @@ export class TopToBottomImageAnimation extends ImageSegmentAnimation {
 
     public nextFrame(){
 
-        if(this.getSequence()[0] ==  -1) {
+        if(this.getSequence()[0] ==   -1) {
             super.previousFrame();
 
 
@@ -101,7 +105,7 @@ export class TopToBottomImageAnimation extends ImageSegmentAnimation {
 
     public previousFrame(){
 
-        if(this.getSequence()[0] ==  -1) {
+        if(this.getSequence()[0] ==   -1) {
             super.nextFrame();
 
 
@@ -127,7 +131,7 @@ export class TopToBottomImageAnimation extends ImageSegmentAnimation {
 
 
     update(){
-        this.currentHeight= this.getDrawHeight() * this.getFrame() / this.getSize();
+        this.currentHeight= jr$div(jr$imul(this.getDrawHeight(), this.getFrame()), this.getSize());
 
     }
 

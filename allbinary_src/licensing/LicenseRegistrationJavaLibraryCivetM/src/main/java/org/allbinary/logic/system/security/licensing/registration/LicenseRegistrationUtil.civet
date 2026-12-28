@@ -41,6 +41,9 @@ import { SpecialMessageUtil } from '../../../../../../../org/allbinary/canvas/Sp
 const CommonLabels: typeof import('../../../../../string/CommonLabels.js').CommonLabels = globalThis.org.allbinary.string.CommonLabels;
 type CommonLabels<T = any, U = any> = import('../../../../../string/CommonLabels.js').CommonLabels;
 
+import { SynchObject } from '../../../../../../../org/allbinary/thread/SynchObject.js';
+//not GWT import const SynchObject
+
 //not plain js import { ABHashtable } 
 const ABHashtable: typeof import('../../../../../util/ABHashtable.js').ABHashtable = globalThis.org.allbinary.util.ABHashtable;
 type ABHashtable<T = any, U = any> = import('../../../../../util/ABHashtable.js').ABHashtable;
@@ -71,9 +74,17 @@ import { XmlRpcRemoteLicenseRegistrationClient } from './XmlRpcRemoteLicenseRegi
 export class LicenseRegistrationUtil
     extends Object {
 
-    //@Synchronized //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
+
+    static readonly CLASS_LOCK_OBJECT: SynchObject = new SynchObject();
 
     public static process(abeClientInformation: AbeClientInformationInterface, registrationId: string){
+
+
+        //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
+        //synchronized(LicenseRegistrationUtil.CLASS_LOCK_OBJECT) 
+
+        //mutex.withLock
+
 
         try { 
             let commonStrings: CommonStrings = CommonStrings.getInstance()!;;
@@ -106,6 +117,8 @@ export class LicenseRegistrationUtil
 
             }
         }
+
+
 
     }
 

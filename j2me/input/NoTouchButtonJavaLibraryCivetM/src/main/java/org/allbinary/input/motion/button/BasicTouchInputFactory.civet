@@ -43,6 +43,9 @@ type StringMaker<T = any, U = any> = import('../../../logic/string/StringMaker.j
 const CommonLabels: typeof import('../../../string/CommonLabels.js').CommonLabels = globalThis.org.allbinary.string.CommonLabels;
 type CommonLabels<T = any, U = any> = import('../../../string/CommonLabels.js').CommonLabels;
 
+import { SynchObject } from '../../../../../org/allbinary/thread/SynchObject.js';
+//not GWT import const SynchObject
+
 //not plain js import { BasicArrayList } 
 const BasicArrayList: typeof import('../../../util/BasicArrayList.js').BasicArrayList = globalThis.org.allbinary.util.BasicArrayList;
 type BasicArrayList<T = any, U = any> = import('../../../util/BasicArrayList.js').BasicArrayList;
@@ -95,36 +98,44 @@ export class BasicTouchInputFactory
     }
 
 
+    readonly lockObject: SynchObject = new SynchObject();
+
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
 
-    public readonly SPECIAL_BUTTON_SIX: TouchButtonInput = new TouchButtonInput(InputFactory.getInstance()!.MAX - 30, "Button 6");
+    public readonly SPECIAL_BUTTON_SIX: TouchButtonInput = new TouchButtonInput((InputFactory.getInstance()!.MAX - 30 | 0), "Button 6");
 
-    public readonly SPECIAL_BUTTON_FIVE: TouchButtonInput = new TouchButtonInput(InputFactory.getInstance()!.MAX - 31, "Button 5");
+    public readonly SPECIAL_BUTTON_FIVE: TouchButtonInput = new TouchButtonInput((InputFactory.getInstance()!.MAX - 31 | 0), "Button 5");
 
-    public readonly SPECIAL_BUTTON_FOUR: TouchButtonInput = new TouchButtonInput(InputFactory.getInstance()!.MAX - 32, "Button 4");
+    public readonly SPECIAL_BUTTON_FOUR: TouchButtonInput = new TouchButtonInput((InputFactory.getInstance()!.MAX - 32 | 0), "Button 4");
 
-    public readonly SPECIAL_BUTTON_THREE: TouchButtonInput = new TouchButtonInput(InputFactory.getInstance()!.MAX - 33, "Button 3");
+    public readonly SPECIAL_BUTTON_THREE: TouchButtonInput = new TouchButtonInput((InputFactory.getInstance()!.MAX - 33 | 0), "Button 3");
 
-    public readonly SPECIAL_BUTTON_TWO: TouchButtonInput = new TouchButtonInput(InputFactory.getInstance()!.MAX - 34, "Button 2");
+    public readonly SPECIAL_BUTTON_TWO: TouchButtonInput = new TouchButtonInput((InputFactory.getInstance()!.MAX - 34 | 0), "Button 2");
 
-    public readonly SPECIAL_BUTTON_ONE: TouchButtonInput = new TouchButtonInput(InputFactory.getInstance()!.MAX - 35, "Button 1");
+    public readonly SPECIAL_BUTTON_ONE: TouchButtonInput = new TouchButtonInput((InputFactory.getInstance()!.MAX - 35 | 0), "Button 1");
 
-    public readonly UP: TouchButtonInput = new TouchButtonInput(InputFactory.getInstance()!.MAX - 36, "Up Button");
+    public readonly UP: TouchButtonInput = new TouchButtonInput((InputFactory.getInstance()!.MAX - 36 | 0), "Up Button");
 
-    public readonly LEFT: TouchButtonInput = new TouchButtonInput(InputFactory.getInstance()!.MAX - 37, "Left Button");
+    public readonly LEFT: TouchButtonInput = new TouchButtonInput((InputFactory.getInstance()!.MAX - 37 | 0), "Left Button");
 
-    public readonly RIGHT: TouchButtonInput = new TouchButtonInput(InputFactory.getInstance()!.MAX - 38, "Right Button");
+    public readonly RIGHT: TouchButtonInput = new TouchButtonInput((InputFactory.getInstance()!.MAX - 38 | 0), "Right Button");
 
-    public readonly DOWN: TouchButtonInput = new TouchButtonInput(InputFactory.getInstance()!.MAX - 39, "Down Button");
+    public readonly DOWN: TouchButtonInput = new TouchButtonInput((InputFactory.getInstance()!.MAX - 39 | 0), "Down Button");
 
-    public readonly NONE: TouchButtonInput = new TouchButtonInput(InputFactory.getInstance()!.MAX - 40, "No Button");
+    public readonly NONE: TouchButtonInput = new TouchButtonInput((InputFactory.getInstance()!.MAX - 40 | 0), "No Button");
 
     initialized: boolean = false;
 
     readonly list: BasicArrayList = new BasicArrayListD();
-    //@Synchronized //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
 
     public init(inputToGameKeyMapping: InputToGameKeyMapping){
+
+
+        //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
+        //synchronized(this.lockObject) 
+
+        //mutex.withLock
+
 
         if(!this.initialized) {
             this.initialized= true;
@@ -154,6 +165,8 @@ export class BasicTouchInputFactory
 
         }
 
+
+
     }
 
 
@@ -171,7 +184,7 @@ export class BasicTouchInputFactory
 
 
         for (
-            let index: number = list.size() - 1;index >= 0; index--) {
+            let index: number = list.size() - 1 | 0;index >= 0; index--) {
 
             let touchButtonInput: TouchButtonInput = list.get(index) as unknown as TouchButtonInput;;
 

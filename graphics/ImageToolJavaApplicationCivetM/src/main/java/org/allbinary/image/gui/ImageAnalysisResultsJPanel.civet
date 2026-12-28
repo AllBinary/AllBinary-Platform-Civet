@@ -19,12 +19,6 @@
 
 
 
-import { Long } from '../../../../java/lang/Long.js';
-
-import { Float } from '../../../../java/lang/Float.js';
-
-const Short = (globalThis.java?.lang?.Short ?? class {}) as typeof globalThis.java.lang.Short;
-
 import { ImageAnalysisResults } from '../../../../org/allbinary/media/image/analysis/ImageAnalysisResults.js';
 //not GWT import const ImageAnalysisResults
 
@@ -77,6 +71,12 @@ import { LayoutStyle } from '../../../../javax/swing/LayoutStyle.js';
 
 
 //Current folder imports from return types, extended types, and scope (deduplicated)
+
+function jr$btext(a: any, unbox: any, text: any): string { return a == null ? 'null' : text ? text(unbox(a)) : String(unbox(a)); }
+function jr$d2s(a: number): string { if (typeof a !== 'number' || !Number.isFinite(a)) return String(a); if (a === 0) return 1 / a < 0 ? '-0.0' : '0.0'; const size = globalThis.Math.abs(a); if (size >= 1e-3 && size < 1e7) { const text = String(a); return text.indexOf('.') < 0 ? text + '.0' : text; }; const parts = a.toExponential().split('e'); return (parts[0]!.indexOf('.') < 0 ? parts[0] + '.0' : parts[0]) + 'E' + Number(parts[1]); }
+function jr$f2s(a: number): string { if (typeof a !== 'number' || !Number.isFinite(a)) return String(a); const value = globalThis.Math.fround(a); if (value === 0) return jr$d2s(value); for (let digits = 1; digits < 9; digits++) { const next = Number(value.toPrecision(digits)); if (globalThis.Math.fround(next) === value) return jr$d2s(next); }; return jr$d2s(Number(value.toPrecision(9))); }
+function jr$null(): never { throw new TypeError('null'); }
+function jr$num(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.doubleValue ? a.doubleValue() : a.longValue ? a.longValue() : a.valueOf(); }
 
 export class ImageAnalysisResultsJPanel extends JPanel {
 
@@ -208,7 +208,7 @@ export class ImageAnalysisResultsJPanel extends JPanel {
 
         this.setLayout(layout);
 
-        layout.setHorizontalGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING)!.addGroup(layout.createSequentialGroup()!.addContainerGap()!.addGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING)!.addComponent(this.jLabel3)!.addComponent(this.jLabel2)!.addComponent(this.jLabel1)!.addComponent(this.jLabel5)!.addComponent(this.jLabel6)!.addComponent(this.jLabel7)!.addComponent(this.jLabel4))!.addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)!.addGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING)!.addComponent(this.jComboBox1, GroupLayout.PREFERRED_SIZE, 81, GroupLayout.PREFERRED_SIZE)!.addComponent(this.avgBlueJTextField, GroupLayout.DEFAULT_SIZE, 81, Short.MAX_VALUE)!.addComponent(this.avgGreenJTextField, GroupLayout.DEFAULT_SIZE, 81, Short.MAX_VALUE)!.addComponent(this.avgRedJTextField, GroupLayout.DEFAULT_SIZE, 81, Short.MAX_VALUE)!.addComponent(this.totalPixelsJTextField, GroupLayout.DEFAULT_SIZE, 81, Short.MAX_VALUE)!.addComponent(this.percentMatchingJTextField, GroupLayout.DEFAULT_SIZE, 81, Short.MAX_VALUE)!.addComponent(this.matchingPixelsJTextField, GroupLayout.DEFAULT_SIZE, 81, Short.MAX_VALUE))!.addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)!.addGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING)!.addComponent(this.jLabel12)!.addComponent(this.jLabel13)!.addComponent(this.jLabel8)!.addComponent(this.jLabel9)!.addComponent(this.jLabel10)!.addComponent(this.jLabel11))!.addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)!.addGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING)!.addComponent(this.minRedJTextField, GroupLayout.PREFERRED_SIZE, 82, GroupLayout.PREFERRED_SIZE)!.addComponent(this.maxGreenJTextField, GroupLayout.PREFERRED_SIZE, 82, GroupLayout.PREFERRED_SIZE)!.addComponent(this.minGreenJTextField, GroupLayout.PREFERRED_SIZE, 82, GroupLayout.PREFERRED_SIZE)!.addComponent(this.minBlueJTextField, GroupLayout.PREFERRED_SIZE, 82, GroupLayout.PREFERRED_SIZE)!.addComponent(this.maxRedJTextField, GroupLayout.PREFERRED_SIZE, 82, GroupLayout.PREFERRED_SIZE)!.addComponent(this.maxBlueJTextField, GroupLayout.PREFERRED_SIZE, 82, GroupLayout.PREFERRED_SIZE))!.addContainerGap(18, Short.MAX_VALUE)));
+        layout.setHorizontalGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING)!.addGroup(layout.createSequentialGroup()!.addContainerGap()!.addGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING)!.addComponent(this.jLabel3)!.addComponent(this.jLabel2)!.addComponent(this.jLabel1)!.addComponent(this.jLabel5)!.addComponent(this.jLabel6)!.addComponent(this.jLabel7)!.addComponent(this.jLabel4))!.addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)!.addGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING)!.addComponent(this.jComboBox1, GroupLayout.PREFERRED_SIZE, 81, GroupLayout.PREFERRED_SIZE)!.addComponent(this.avgBlueJTextField, GroupLayout.DEFAULT_SIZE, 81, 32767)!.addComponent(this.avgGreenJTextField, GroupLayout.DEFAULT_SIZE, 81, 32767)!.addComponent(this.avgRedJTextField, GroupLayout.DEFAULT_SIZE, 81, 32767)!.addComponent(this.totalPixelsJTextField, GroupLayout.DEFAULT_SIZE, 81, 32767)!.addComponent(this.percentMatchingJTextField, GroupLayout.DEFAULT_SIZE, 81, 32767)!.addComponent(this.matchingPixelsJTextField, GroupLayout.DEFAULT_SIZE, 81, 32767))!.addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)!.addGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING)!.addComponent(this.jLabel12)!.addComponent(this.jLabel13)!.addComponent(this.jLabel8)!.addComponent(this.jLabel9)!.addComponent(this.jLabel10)!.addComponent(this.jLabel11))!.addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)!.addGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING)!.addComponent(this.minRedJTextField, GroupLayout.PREFERRED_SIZE, 82, GroupLayout.PREFERRED_SIZE)!.addComponent(this.maxGreenJTextField, GroupLayout.PREFERRED_SIZE, 82, GroupLayout.PREFERRED_SIZE)!.addComponent(this.minGreenJTextField, GroupLayout.PREFERRED_SIZE, 82, GroupLayout.PREFERRED_SIZE)!.addComponent(this.minBlueJTextField, GroupLayout.PREFERRED_SIZE, 82, GroupLayout.PREFERRED_SIZE)!.addComponent(this.maxRedJTextField, GroupLayout.PREFERRED_SIZE, 82, GroupLayout.PREFERRED_SIZE)!.addComponent(this.maxBlueJTextField, GroupLayout.PREFERRED_SIZE, 82, GroupLayout.PREFERRED_SIZE))!.addContainerGap(18, 32767)));
 
         layout.setVerticalGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING)!.addGroup(layout.createSequentialGroup()!.addGroup(layout.createParallelGroup(GroupLayout.Alignment.BASELINE)!.addComponent(this.jLabel4)!.addComponent(this.jComboBox1, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE))!.addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)!.addGroup(layout.createParallelGroup(GroupLayout.Alignment.BASELINE)!.addComponent(this.jLabel1)!.addComponent(this.matchingPixelsJTextField, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)!.addComponent(this.jLabel8)!.addComponent(this.minRedJTextField, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE))!.addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)!.addGroup(layout.createParallelGroup(GroupLayout.Alignment.BASELINE)!.addComponent(this.jLabel2)!.addComponent(this.totalPixelsJTextField, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)!.addComponent(this.jLabel9)!.addComponent(this.minGreenJTextField, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE))!.addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)!.addGroup(layout.createParallelGroup(GroupLayout.Alignment.BASELINE)!.addComponent(this.jLabel3)!.addComponent(this.percentMatchingJTextField, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)!.addComponent(this.jLabel10)!.addComponent(this.minBlueJTextField, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE))!.addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)!.addGroup(layout.createParallelGroup(GroupLayout.Alignment.BASELINE)!.addComponent(this.jLabel5)!.addComponent(this.avgRedJTextField, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)!.addComponent(this.jLabel11)!.addComponent(this.maxRedJTextField, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE))!.addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)!.addGroup(layout.createParallelGroup(GroupLayout.Alignment.BASELINE)!.addComponent(this.jLabel6)!.addComponent(this.avgGreenJTextField, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)!.addComponent(this.maxGreenJTextField, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)!.addComponent(this.jLabel12))!.addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)!.addGroup(layout.createParallelGroup(GroupLayout.Alignment.BASELINE)!.addComponent(this.jLabel7)!.addComponent(this.avgBlueJTextField, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)!.addComponent(this.jLabel13)!.addComponent(this.maxBlueJTextField, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE))));
 
@@ -219,32 +219,32 @@ export class ImageAnalysisResultsJPanel extends JPanel {
 
         let imageColorRangeResults: ImageColorRangeResults = imageAnalysisResults!.getImageColorRangeResults()!;;
 
-        this.matchingPixelsJTextField!.setText(new Long(imageColorRangeResults!.getMatchingPixelsChecked()).toString());
+        this.matchingPixelsJTextField!.setText(jr$btext(jr$num((imageColorRangeResults!.getMatchingPixelsChecked())), jr$num, null));
 
-        this.totalPixelsJTextField!.setText(new Long(imageColorRangeResults!.getTotalPixelsChecked()).toString());
+        this.totalPixelsJTextField!.setText(jr$btext(jr$num((imageColorRangeResults!.getTotalPixelsChecked())), jr$num, null));
 
-        this.percentMatchingJTextField!.setText(new number(imageColorRangeResults!.getPercent()).toString());
+        this.percentMatchingJTextField!.setText(jr$btext(jr$num((imageColorRangeResults!.getPercent())), jr$num, jr$f2s));
 
 
         let imageColorResults: ImageColorResults = imageAnalysisResults!.getImageColorResults()!;;
 
-        this.avgRedJTextField!.setText(new number(imageColorResults!.getColorAverage()!.getAvgRed()).toString());
+        this.avgRedJTextField!.setText(jr$btext(jr$num((imageColorResults!.getColorAverage()!.getAvgRed())), jr$num, jr$f2s));
 
-        this.avgGreenJTextField!.setText(new number(imageColorResults!.getColorAverage()!.getAvgGreen()).toString());
+        this.avgGreenJTextField!.setText(jr$btext(jr$num((imageColorResults!.getColorAverage()!.getAvgGreen())), jr$num, jr$f2s));
 
-        this.avgBlueJTextField!.setText(new number(imageColorResults!.getColorAverage()!.getAvgBlue()).toString());
+        this.avgBlueJTextField!.setText(jr$btext(jr$num((imageColorResults!.getColorAverage()!.getAvgBlue())), jr$num, jr$f2s));
 
-        this.minRedJTextField!.setText(new Long(imageColorResults!.getColorRange()!.getMinRed()).toString());
+        this.minRedJTextField!.setText(jr$btext(jr$num((imageColorResults!.getColorRange()!.getMinRed())), jr$num, null));
 
-        this.minGreenJTextField!.setText(new Long(imageColorResults!.getColorRange()!.getMinGreen()).toString());
+        this.minGreenJTextField!.setText(jr$btext(jr$num((imageColorResults!.getColorRange()!.getMinGreen())), jr$num, null));
 
-        this.minBlueJTextField!.setText(new Long(imageColorResults!.getColorRange()!.getMinBlue()).toString());
+        this.minBlueJTextField!.setText(jr$btext(jr$num((imageColorResults!.getColorRange()!.getMinBlue())), jr$num, null));
 
-        this.maxRedJTextField!.setText(new Long(imageColorResults!.getColorRange()!.getMaxRed()).toString());
+        this.maxRedJTextField!.setText(jr$btext(jr$num((imageColorResults!.getColorRange()!.getMaxRed())), jr$num, null));
 
-        this.maxGreenJTextField!.setText(new Long(imageColorResults!.getColorRange()!.getMaxGreen()).toString());
+        this.maxGreenJTextField!.setText(jr$btext(jr$num((imageColorResults!.getColorRange()!.getMaxGreen())), jr$num, null));
 
-        this.maxBlueJTextField!.setText(new Long(imageColorResults!.getColorRange()!.getMaxBlue()).toString());
+        this.maxBlueJTextField!.setText(jr$btext(jr$num((imageColorResults!.getColorRange()!.getMaxBlue())), jr$num, null));
 
     }
 

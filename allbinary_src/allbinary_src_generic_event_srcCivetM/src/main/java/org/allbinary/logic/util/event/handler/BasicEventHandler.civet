@@ -84,6 +84,8 @@ export class BasicEventHandler
 
     public static readonly PERFORMANCE_MESSAGE: string = "Use Custom onEvent Methods for needed optimization";
 
+    readonly lockObject: any = {};
+
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
 
     eventListenerInterfaceList: BasicArrayList;
@@ -137,7 +139,7 @@ export class BasicEventHandler
                 }
             }
 
-            index++;
+            index= index + 1 | 0;
 
         }
 
@@ -149,10 +151,18 @@ export class BasicEventHandler
 
     }
 
-    //@Synchronized //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
 
     public removeAllListeners(){
+
+
+        //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
+        //synchronized(this.lockObject) 
+
+        //mutex.withLock
+
         this.eventListenerInterfaceList= new BasicArrayListD();
+
+
 
     }
 
@@ -167,15 +177,23 @@ export class BasicEventHandler
 
     }
 
-    //@Synchronized //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
 
     public addListenerInterface(eventListenerInterface: EventListenerInterface){
+
+
+        //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
+        //synchronized(this.lockObject) 
+
+        //mutex.withLock
+
 
         if(!this.eventListenerInterfaceList!.contains(eventListenerInterface)) {
             this.eventListenerInterfaceList!.add(eventListenerInterface);
 
 
         }
+
+
 
     }
 
@@ -185,18 +203,32 @@ export class BasicEventHandler
 
     }
 
-    //@Synchronized //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
 
     public removeListener(eventListenerInterface: EventListenerInterface){
+
+
+        //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
+        //synchronized(this.lockObject) 
+
+        //mutex.withLock
+
         this.eventListenerInterfaceList!.remove(eventListenerInterface);
+
+
 
     }
 
 
     //@Throws(Exception.constructor)
-    //@Synchronized //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
 
     public fireEvent(eventObject: AllBinaryEventObject){
+
+
+        //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
+        //synchronized(this.lockObject) 
+
+        //mutex.withLock
+
 
         let index: number = 0;;
 
@@ -225,9 +257,11 @@ export class BasicEventHandler
                 }
             }
 
-            index++;
+            index= index + 1 | 0;
 
         }
+
+
 
     }
 

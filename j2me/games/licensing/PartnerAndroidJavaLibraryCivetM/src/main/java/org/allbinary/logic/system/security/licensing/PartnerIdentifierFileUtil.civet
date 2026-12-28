@@ -65,6 +65,8 @@ type CommonStrings<T = any, U = any> = import('../../../../string/CommonStrings.
 
 //Current folder imports from return types, extended types, and scope (deduplicated)
 
+function jr$cstr(a: any[], b: number = 0, c: number = a.length): string { return a.slice(b, b + c).join(''); }
+
 export class PartnerIdentifierFileUtil
     extends Object {
 
@@ -99,7 +101,7 @@ export class PartnerIdentifierFileUtil
 
             let chars: string[] = 
 
-                new Array(30);;
+                new Array(30).fill('\0');;
 
 
             let size: number = inputStreamReader!.read(chars)!;;
@@ -109,7 +111,7 @@ export class PartnerIdentifierFileUtil
 
 
             if(size > 0) {
-                partnerString= ((data: any[], offset: number, count: number) => data.slice(offset, offset + count).map(value => typeof value === 'number' ? String.fromCharCode(value & 255) : value).join(''))(chars, 0, size);
+                partnerString= jr$cstr(chars, 0, size);
 
 
             }

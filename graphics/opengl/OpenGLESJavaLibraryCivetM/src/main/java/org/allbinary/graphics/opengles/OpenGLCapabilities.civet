@@ -104,6 +104,8 @@ import { OpenGLFeatureFactory } from './OpenGLFeatureFactory.js';
 import { OpenGLFeature } from './OpenGLFeature.js';
 //sameFolderImports - not GWT import - same folder const OpenGLFeature
 
+function jr$srep(a: any, b: any, c: any): string { const d = String(b); const e = String(c); return d === '' ? e + a.split('').join(e) + (a === '' ? '' : e) : a.split(d).join(e); }
+
 export class OpenGLCapabilities
     extends Object {
 
@@ -222,7 +224,12 @@ export class OpenGLCapabilities
 
             let GL_SHADING_LANGUAGE_VERSION: number = 0x8b8c;;
 
-            this.glShaderVersionString= gl.glGetString(GL_SHADING_LANGUAGE_VERSION);
+
+            let fixedES: boolean = this.glVersionString != 
+                null
+                && (this.glVersionString!.startsWith("OpenGL ES-CM 1.") || this.glVersionString!.startsWith("OpenGL ES-CL 1.") || this.glVersionString!.startsWith("OpenGL ES 1."));;
+
+            this.glShaderVersionString= (fixedES ? null : gl.glGetString(GL_SHADING_LANGUAGE_VERSION));
 
 
             if(this.glShaderVersionString == 
@@ -243,12 +250,12 @@ export class OpenGLCapabilities
 
 
                     if(startIndex >= 0) {
-                        this.glShaderVersionString= this.glShaderVersionString!.substring(startIndex + 1);
+                        this.glShaderVersionString= this.glShaderVersionString!.substring((startIndex + 1 | 0));
 
 
                     }
 
-                    this.shaderVersion= Integer.parseInt(this.glShaderVersionString!.replace(CommonSeps.getInstance()!.PERIOD, StringUtil.getInstance()!.EMPTY_STRING));
+                    this.shaderVersion= Integer.parseInt(jr$srep(this.glShaderVersionString, CommonSeps.getInstance()!.PERIOD, StringUtil.getInstance()!.EMPTY_STRING));
 
 
                 }
@@ -318,11 +325,7 @@ export class OpenGLCapabilities
             }
 
             else {
-                this.acceleratedString= "Probably for " + this.glRenderer;
-
-
-                //Otherwise - statement - EmptyStmt
-
+                this.acceleratedString= "Probably for " + this.glRenderer;;
                 this.possiblyAccelerated= true;
 
 
@@ -349,6 +352,30 @@ export class OpenGLCapabilities
 
             else  if(this.glVersionString!.indexOf(" 1.1") >= 0) {
                 this.glVersion= this.VERSION_1_1;
+
+
+            }
+
+            else  if(this.glVersionString!.startsWith("OpenGL ES 2.0")) {
+                this.glVersion= this.VERSION_2_0;
+
+
+            }
+
+            else  if(this.glVersionString!.startsWith("OpenGL ES 3.0")) {
+                this.glVersion= this.VERSION_3_0;
+
+
+            }
+
+            else  if(this.glVersionString!.startsWith("OpenGL ES 3.1")) {
+                this.glVersion= this.VERSION_3_1;
+
+
+            }
+
+            else  if(this.glVersionString!.startsWith("OpenGL ES 3.2")) {
+                this.glVersion= this.VERSION_3_2;
 
 
             }

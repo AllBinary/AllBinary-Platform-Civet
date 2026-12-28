@@ -77,6 +77,9 @@ import { LogConfigTypes } from '../../../../../../../../../org/allbinary/logic/c
 import { CssCustomizerView } from './CssCustomizerView.js';
 //sameFolderImports - not GWT import - same folder const CssCustomizerView
 
+function jr$bool(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.booleanValue ? a.booleanValue() : a.valueOf(); }
+function jr$null(): never { throw new TypeError('null'); }
+
 export class InsertCssValidationView extends CssCustomizerView implements ValidationComponentInterface {
 
 
@@ -106,7 +109,7 @@ export class InsertCssValidationView extends CssCustomizerView implements Valida
     public isValid(): Boolean{
 
         try { 
-            let isValid: Boolean = Boolean.TRUE;;
+            let isValid: Boolean = true;;
 
 
             if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.VIEW)) {
@@ -116,7 +119,7 @@ export class InsertCssValidationView extends CssCustomizerView implements Valida
             }
 
 
-            if(isValid == true) {
+            if(jr$bool(isValid) == true) {
                 CustomizerUtil.getInstance()!.insert(this.getTransformInfoInterface(), this.styleValidationInterface as unknown as DomNodeInterface);
 
 

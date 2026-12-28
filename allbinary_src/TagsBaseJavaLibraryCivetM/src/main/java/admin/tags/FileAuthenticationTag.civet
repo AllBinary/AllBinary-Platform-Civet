@@ -113,6 +113,17 @@ import { LogConfigTypes } from '../../org/allbinary/logic/communication/log/conf
 
 //Current folder imports from return types, extended types, and scope (deduplicated)
 
+function jr$big(a: any): any { return (globalThis as any).BigInt(a); }
+function jr$bool(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.booleanValue ? a.booleanValue() : a.valueOf(); }
+function jr$btext(a: any, unbox: any, text: any): string { return a == null ? 'null' : text ? text(unbox(a)) : String(unbox(a)); }
+function jr$eq(a: any, b: any): boolean { if (a === null || a === undefined) jr$null(); if (typeof a === 'object') return typeof a.equals === 'function' ? a.equals(b) : a === b; return a === b || typeof a === 'number' && b !== null && typeof b === 'object' && typeof b.intValue === 'function' && b.intValue() === a; }
+function jr$int(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.intValue(); }
+function jr$long(a: any): any { const b = (globalThis as any).BigInt.asIntN(64, a); return b >= -9007199254740991 && b <= 9007199254740991 ? Number(b) : b; }
+function jr$lsub(a: any, b: any): any { if (typeof a === 'number' && typeof b === 'number') { const c = a - b; if (jr$safe(c)) return c; }; return jr$long(jr$big(a) - jr$big(b)); }
+function jr$null(): never { throw new TypeError('null'); }
+function jr$safe(a: number): boolean { return a >= -9007199254740991 && a <= 9007199254740991; }
+function jr$scmp(a: any, b: any): number { const size = globalThis.Math.min(a.length, b.length); for (let i = 0; i < size; i++) { const c = a.charCodeAt(i) - b.charCodeAt(i); if (c !== 0) return c; }; return a.length - b.length; }
+
 export class FileAuthenticationTag extends CustomTagSupport {
 
 
@@ -210,8 +221,8 @@ export class FileAuthenticationTag extends CustomTagSupport {
 
         if(this.attemptsInteger != 
             null
-            && this.attemptsInteger!.intValue() > 0) {
-            this.weblisketSession!.setAttempts(new Integer(this.attemptsInteger!.intValue() + 1));
+            && jr$int(this.attemptsInteger) > 0) {
+            this.weblisketSession!.setAttempts(new Integer((jr$int(this.attemptsInteger) + 1 | 0)));
 
 
         }
@@ -242,7 +253,7 @@ export class FileAuthenticationTag extends CustomTagSupport {
             let newReenteredPassword: string = this.request.getParameter(WeblisketSessionData.REMOVABLEREENTERNEWPASSWORD)!;;
 
 
-            if(newPassword!.compareTo(newReenteredPassword) != 0) {
+            if(jr$scmp(newPassword, newReenteredPassword) != 0) {
 
 
 
@@ -324,7 +335,7 @@ export class FileAuthenticationTag extends CustomTagSupport {
 
 
             //if statement needs to be on the same line and ternary does not work the same way.
-            return new Integer(TagSupport.EVAL_BODY_INCLUDE).intValue();;
+            return jr$int(new Integer(TagSupport.EVAL_BODY_INCLUDE));
 
         }
         catch (caught: any) {
@@ -369,7 +380,7 @@ export class FileAuthenticationTag extends CustomTagSupport {
                 let calendar: Calendar = Calendar.getInstance()!;;
 
 
-                let timeFirst: number = calendar.getTimeInMillis() - sessionTimout;;
+                let timeFirst: number = jr$lsub(calendar.getTimeInMillis(), sessionTimout);;
 
 
                 if(timeFirst > timeCreated) {
@@ -399,7 +410,7 @@ export class FileAuthenticationTag extends CustomTagSupport {
 
 
                     //if statement needs to be on the same line and ternary does not work the same way.
-                    return Boolean.TRUE.valueOf();;
+                    return true.valueOf();;
 
 
                 }
@@ -422,7 +433,7 @@ export class FileAuthenticationTag extends CustomTagSupport {
 
 
             //if statement needs to be on the same line and ternary does not work the same way.
-            return this.isRarelyUsedSession().valueOf();;
+            return jr$bool(this.isRarelyUsedSession());
 
         }
         catch (caught: any) {
@@ -467,7 +478,7 @@ export class FileAuthenticationTag extends CustomTagSupport {
             let calendar: Calendar = Calendar.getInstance()!;;
 
 
-            let timeFirst: number = calendar.getTimeInMillis() - lastAccess;;
+            let timeFirst: number = jr$lsub(calendar.getTimeInMillis(), lastAccess);;
 
 
             if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.AUTHENTICATION)) {
@@ -525,7 +536,7 @@ export class FileAuthenticationTag extends CustomTagSupport {
 
 
             //if statement needs to be on the same line and ternary does not work the same way.
-            return Boolean.TRUE.valueOf();;
+            return true.valueOf();;
 
         }
         catch (caught: any) {
@@ -664,12 +675,12 @@ export class FileAuthenticationTag extends CustomTagSupport {
 
                     if(this.sessionUserName != 
                         null
-                        && (this.role === mustBeOfRole)) {
+                        && jr$eq(this.role, mustBeOfRole)) {
 
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return Boolean.TRUE.valueOf();;
+                        return true.valueOf();;
 
 
                     }
@@ -680,7 +691,7 @@ export class FileAuthenticationTag extends CustomTagSupport {
 
 
                 //if statement needs to be on the same line and ternary does not work the same way.
-                return Boolean.FALSE.valueOf();;
+                return false.valueOf();;
 
 
             }
@@ -689,7 +700,7 @@ export class FileAuthenticationTag extends CustomTagSupport {
 
 
             //if statement needs to be on the same line and ternary does not work the same way.
-            return Boolean.FALSE.valueOf();;
+            return false.valueOf();;
 
         }
         catch (caught: any) {
@@ -722,7 +733,7 @@ export class FileAuthenticationTag extends CustomTagSupport {
 
         try { 
             if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.TAGHELPERERROR)) {
-                this.logUtil!.putF("Starting for User: " + this.userName + " Attempt: " + this.weblisketSession!.getAttempts(), this, "processIfNewLogin()");
+                this.logUtil!.putF("Starting for User: " + (this.userName ?? null) + " Attempt: " + jr$btext(this.weblisketSession!.getAttempts(), jr$int, null), this, "processIfNewLogin()");
 
 
             }
@@ -730,9 +741,9 @@ export class FileAuthenticationTag extends CustomTagSupport {
 
             if(this.userName != 
                 null
-                && this.userName!.compareTo(StringUtil.getInstance()!.EMPTY_STRING) != 0 && this.password != 
+                && jr$scmp(this.userName, StringUtil.getInstance()!.EMPTY_STRING) != 0 && this.password != 
                 null
-                && this.password.compareTo(StringUtil.getInstance()!.EMPTY_STRING) != 0) {
+                && jr$scmp(this.password, StringUtil.getInstance()!.EMPTY_STRING) != 0) {
 
                 let login: string;;
 
@@ -753,14 +764,14 @@ export class FileAuthenticationTag extends CustomTagSupport {
                 }
 
 
-                if(login.compareTo(GLOBALS2.LOGINSUCCESS) == 0) {
+                if(jr$scmp(login, GLOBALS2.LOGINSUCCESS) == 0) {
                     this.weblisketSession!.setAttempts(new Integer(0));
 
 
 
 
                     //if statement needs to be on the same line and ternary does not work the same way.
-                    return Boolean.TRUE.valueOf();;
+                    return true.valueOf();;
 
 
                 }
@@ -771,7 +782,7 @@ export class FileAuthenticationTag extends CustomTagSupport {
 
 
                 //if statement needs to be on the same line and ternary does not work the same way.
-                return Boolean.FALSE.valueOf();;
+                return false.valueOf();;
 
 
             }
@@ -782,7 +793,7 @@ export class FileAuthenticationTag extends CustomTagSupport {
 
 
             //if statement needs to be on the same line and ternary does not work the same way.
-            return Boolean.FALSE.valueOf();;
+            return false.valueOf();;
 
         }
         catch (caught: any) {
@@ -821,7 +832,7 @@ export class FileAuthenticationTag extends CustomTagSupport {
 
 
                 //if statement needs to be on the same line and ternary does not work the same way.
-                return Boolean.TRUE.valueOf();;
+                return true.valueOf();;
 
 
             }
@@ -835,7 +846,7 @@ export class FileAuthenticationTag extends CustomTagSupport {
 
 
                 //if statement needs to be on the same line and ternary does not work the same way.
-                return Boolean.FALSE.valueOf();;
+                return false.valueOf();;
 
 
             }
@@ -890,7 +901,7 @@ export class FileAuthenticationTag extends CustomTagSupport {
                 null
             ) {
 
-                if(this.command.compareTo(GLOBALS2.CHANGEPASSWORD) == 0) {
+                if(jr$scmp(this.command, GLOBALS2.CHANGEPASSWORD) == 0) {
 
                     if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.JSPTAG)) {
                         this.logUtil!.putF("Change Password", this, this.tagStrings!.DO_START_TAG);
@@ -926,7 +937,7 @@ export class FileAuthenticationTag extends CustomTagSupport {
 
                 }
 
-                else  if(this.command.compareTo(WeblisketSessionData.INVALIDATESESSION) == 0) {
+                else  if(jr$scmp(this.command, WeblisketSessionData.INVALIDATESESSION) == 0) {
 
                     if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.JSPTAG)) {
                         this.logUtil!.putF("INVALIDATESESSION", this, this.tagStrings!.DO_START_TAG);
@@ -958,7 +969,7 @@ export class FileAuthenticationTag extends CustomTagSupport {
                             pageContext!.getOut()!.print("Please login again.<p>");
 
 
-                            if(this.command.compareTo(GLOBALS2.PROCESSBODYIFAUTHENTICATED) == 0) {
+                            if(jr$scmp(this.command, GLOBALS2.PROCESSBODYIFAUTHENTICATED) == 0) {
 
 
 
@@ -990,7 +1001,7 @@ export class FileAuthenticationTag extends CustomTagSupport {
                             }
 
 
-                            if(this.command.compareTo(GLOBALS2.PROCESSBODYIFAUTHENTICATED) == 0) {
+                            if(jr$scmp(this.command, GLOBALS2.PROCESSBODYIFAUTHENTICATED) == 0) {
 
 
 
@@ -1019,9 +1030,9 @@ export class FileAuthenticationTag extends CustomTagSupport {
 
                     if((this.userName == 
                             null
-                            || this.userName!.compareTo(stringUtil!.EMPTY_STRING) == 0) && (this.password == 
+                            || jr$scmp(this.userName, stringUtil!.EMPTY_STRING) == 0) && (this.password == 
                             null
-                            || this.password.compareTo(stringUtil!.EMPTY_STRING) == 0) && this.roles != 
+                            || jr$scmp(this.password, stringUtil!.EMPTY_STRING) == 0) && this.roles != 
                         null
                         && this.isAuthenticationSessionValid()) {
 
@@ -1032,7 +1043,7 @@ export class FileAuthenticationTag extends CustomTagSupport {
                         }
 
 
-                        if(this.command.compareTo(GLOBALS2.PROCESSBODYIFAUTHENTICATED) == 0) {
+                        if(jr$scmp(this.command, GLOBALS2.PROCESSBODYIFAUTHENTICATED) == 0) {
 
 
 
@@ -1080,7 +1091,7 @@ export class FileAuthenticationTag extends CustomTagSupport {
                             pageContext!.getOut()!.print(this.validRole());
 
 
-                            if(this.command.compareTo(GLOBALS2.PROCESSBODYIFAUTHENTICATED) == 0) {
+                            if(jr$scmp(this.command, GLOBALS2.PROCESSBODYIFAUTHENTICATED) == 0) {
 
 
 
@@ -1114,7 +1125,7 @@ export class FileAuthenticationTag extends CustomTagSupport {
                             pageContext!.getOut()!.print(this.invalidRole());
 
 
-                            if(this.command.compareTo(GLOBALS2.PROCESSBODYIFAUTHENTICATED) == 0) {
+                            if(jr$scmp(this.command, GLOBALS2.PROCESSBODYIFAUTHENTICATED) == 0) {
 
 
 
@@ -1151,9 +1162,9 @@ export class FileAuthenticationTag extends CustomTagSupport {
 
                         if(this.userName != 
                             null
-                            && this.userName!.compareTo(StringUtil.getInstance()!.EMPTY_STRING) != 0 && this.password != 
+                            && jr$scmp(this.userName, StringUtil.getInstance()!.EMPTY_STRING) != 0 && this.password != 
                             null
-                            && this.password.compareTo(StringUtil.getInstance()!.EMPTY_STRING) != 0) {
+                            && jr$scmp(this.password, StringUtil.getInstance()!.EMPTY_STRING) != 0) {
                             pageContext!.getOut()!.print("Sorry your username and/or password is invalid.<p>");
 
 
@@ -1185,7 +1196,7 @@ export class FileAuthenticationTag extends CustomTagSupport {
                     }
 
 
-                    if(this.command.compareTo(GLOBALS2.PROCESSBODYIFAUTHENTICATED) == 0) {
+                    if(jr$scmp(this.command, GLOBALS2.PROCESSBODYIFAUTHENTICATED) == 0) {
 
 
 

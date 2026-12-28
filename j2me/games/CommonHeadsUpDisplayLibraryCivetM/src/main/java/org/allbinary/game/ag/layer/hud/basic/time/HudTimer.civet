@@ -52,6 +52,15 @@ import { GameTickTimeDelayHelperFactory } from '../../../../../../../../org/allb
 
 //Current folder imports from return types, extended types, and scope (deduplicated)
 
+function jr$big(a: any): any { return (globalThis as any).BigInt(a); }
+function jr$l2i(a: any): number { return typeof a === 'number' ? a | 0 : Number((globalThis as any).BigInt.asIntN(32, a)); }
+function jr$ladd(a: any, b: any): any { if (typeof a === 'number' && typeof b === 'number') { const c = a + b; if (jr$safe(c)) return c; }; return jr$long(jr$big(a) + jr$big(b)); }
+function jr$ldiv(a: any, b: any): any { if (b == 0) jr$zero(); return typeof a === 'number' && typeof b === 'number' ? globalThis.Math.trunc(a / b) + 0 : jr$long(jr$big(a) / jr$big(b)); }
+function jr$long(a: any): any { const b = (globalThis as any).BigInt.asIntN(64, a); return b >= -9007199254740991 && b <= 9007199254740991 ? Number(b) : b; }
+function jr$lsub(a: any, b: any): any { if (typeof a === 'number' && typeof b === 'number') { const c = a - b; if (jr$safe(c)) return c; }; return jr$long(jr$big(a) - jr$big(b)); }
+function jr$safe(a: number): boolean { return a >= -9007199254740991 && a <= 9007199254740991; }
+function jr$zero(): never { const type: any = (globalThis as any).java?.lang?.ArithmeticException; if (type) throw new type("/ by zero"); const e: any = new Error("/ by zero"); e.name = "java.lang.ArithmeticException"; throw e; }
+
 export class HudTimer
     extends Object {
 
@@ -60,7 +69,7 @@ export class HudTimer
 
     hundredthTime: number= 0;
 
-    maxTime: number;
+    maxTime: number= 0;
 
     modifier: number= 0;
 
@@ -107,7 +116,7 @@ export class HudTimer
         let lastLowerTime: number = this.hundredthTime;;
 
 
-        let currentTime: number = ((this.modifier + this.gameTickTimeDelayHelper!.startTime) - this.startTime);;
+        let currentTime: number = (jr$lsub((jr$ladd(this.modifier, this.gameTickTimeDelayHelper!.startTime)), this.startTime));;
 
 
         if(currentTime < 0) {
@@ -116,7 +125,7 @@ export class HudTimer
 
         }
 
-        this.hundredthTime= globalThis.Math.trunc(currentTime / 100);
+        this.hundredthTime= jr$ldiv(currentTime, 100);
 
 
         if(this.hundredthTime >= this.maxTime) {
@@ -131,7 +140,7 @@ export class HudTimer
         }
 
         else  if(lastLowerTime != this.hundredthTime) {
-            this.hundrethsString= this.primitiveLongUtil!.getCharArray(globalThis.Math.trunc(this.hundredthTime));
+            this.hundrethsString= this.primitiveLongUtil!.getCharArray(jr$l2i(this.hundredthTime));
 
             this.totalDigits= this.primitiveLongUtil!.getCurrentTotalDigits();
 
@@ -142,13 +151,13 @@ export class HudTimer
 
 
     public reduce(value: number){
-        this.modifier -= value;
+        this.modifier= jr$lsub(this.modifier, value);
 
     }
 
 
     public add(value: number){
-        this.modifier += value;
+        this.modifier= jr$ladd(this.modifier, value);
 
     }
 

@@ -21,8 +21,6 @@
 
 import { Exception } from '../../../../../java/lang/Exception.js';
 
-import { Long } from '../../../../../java/lang/Long.js';
-
 import { Enumeration } from '../../../../../java/util/Enumeration.js';
 //not GWT import const Enumeration
 
@@ -68,6 +66,9 @@ type CommonLabels<T = any, U = any> = import('../../../string/CommonLabels.js').
 const CommonStrings: typeof import('../../../string/CommonStrings.js').CommonStrings = globalThis.org.allbinary.string.CommonStrings;
 type CommonStrings<T = any, U = any> = import('../../../string/CommonStrings.js').CommonStrings;
 
+import { SynchObject } from '../../../../../org/allbinary/thread/SynchObject.js';
+//not GWT import const SynchObject
+
 //not plain js import { ABHashtable } 
 const ABHashtable: typeof import('../../../util/ABHashtable.js').ABHashtable = globalThis.org.allbinary.util.ABHashtable;
 type ABHashtable<T = any, U = any> = import('../../../util/ABHashtable.js').ABHashtable;
@@ -101,24 +102,44 @@ import { RemoteHighScoresSubmissionProcessorFactory } from './RemoteHighScoresSu
 import { RemoteHighScoresData } from './RemoteHighScoresData.js';
 //sameFolderImports - not GWT import - same folder const RemoteHighScoresData
 
+function jr$big(a: any): any { return (globalThis as any).BigInt(a); }
+function jr$long(a: any): any { const b = (globalThis as any).BigInt.asIntN(64, a); return b >= -9007199254740991 && b <= 9007199254740991 ? Number(b) : b; }
+function jr$lparse(a: string): any { return /^[+-]?\d+$/.test(a) ? jr$long(jr$big(a.charAt(0) === '+' ? a.substring(1) : a)) : Number(a); }
+
 export class RemoteHighScores extends HighScores {
 
 
+    static readonly CLASS_LOCK_OBJECT: SynchObject = new SynchObject();
+
     static readonly hashTable: ABHashtable<any, any> = StdUtil.getInstance()!.createHashtable()!;
-    //@Synchronized //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
 
     public static getInstance(abeClientInformation: AbeClientInformationInterface, softwareInformation: SoftwareInformation, gameInfo: GameInfo, heading: string, columnTwoHeading: string, isAscending: Boolean): HighScores{
+
+
+        //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
+        //synchronized(RemoteHighScores.CLASS_LOCK_OBJECT) 
+
+        //mutex.withLock
+
 
 
 
         //if statement needs to be on the same line and ternary does not work the same way.
         return RemoteHighScores.getInstancePreload(abeClientInformation, softwareInformation, gameInfo, heading, columnTwoHeading, isAscending, true);;
 
+
+
     }
 
-    //@Synchronized //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
 
     public static getInstancePreload(abeClientInformation: AbeClientInformationInterface, softwareInformation: SoftwareInformation, gameInfo: GameInfo, heading: string, columnTwoHeading: string, isAscending: Boolean, preload: boolean): HighScores{
+
+
+        //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
+        //synchronized(RemoteHighScores.CLASS_LOCK_OBJECT) 
+
+        //mutex.withLock
+
 
         let logUtil: LogUtil = LogUtil.getInstance()!;;
 
@@ -162,6 +183,8 @@ export class RemoteHighScores extends HighScores {
 
             }
         }
+
+
 
     }
 
@@ -235,7 +258,7 @@ export class RemoteHighScores extends HighScores {
                 let score: string = highScoreVector!.get(1) as string;;
 
 
-                let longScore: number = Number(score)!;;
+                let longScore: number = jr$lparse(score);;
 
 
                 let highScore: HighScore = new HighScore( -1, displayName, 

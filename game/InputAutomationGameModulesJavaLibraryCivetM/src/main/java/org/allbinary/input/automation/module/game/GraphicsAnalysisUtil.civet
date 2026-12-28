@@ -61,6 +61,9 @@ import { AutomaticCacheInterface } from '../../../../../../org/allbinary/logic/u
 import { Color } from './Color.js';
 //sameFolderImports - not GWT import - same folder const Color
 
+function jr$int(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.intValue(); }
+function jr$null(): never { throw new TypeError('null'); }
+
 export class GraphicsAnalysisUtil
     extends Object {
 
@@ -75,9 +78,9 @@ export class GraphicsAnalysisUtil
 
 
         for (
-            let index: number = max_x.intValue()!;index > min_x.intValue(); index -= 1) {
+            let index: number = jr$int(max_x);index > jr$int(min_x); index= index - 1 | 0) {
 
-            let colorInteger: Integer = Integer.valueOf(bufferedImage!.getRGB(index, y.intValue()))!;;
+            let colorInteger: Integer = new Integer(bufferedImage!.getRGB(index, jr$int(y)));;
 
 
             let automaticCacheInterface: AutomaticCacheInterface = ColorCacheFactory.getInstance()!;;
@@ -98,7 +101,7 @@ export class GraphicsAnalysisUtil
 
 
                 //if statement needs to be on the same line and ternary does not work the same way.
-                return index - min_x.intValue();
+                return index - jr$int(min_x) | 0;
 
 
             }

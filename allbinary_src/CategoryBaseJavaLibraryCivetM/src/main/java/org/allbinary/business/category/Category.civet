@@ -86,6 +86,9 @@ import { LogConfigTypeFactory } from '../../../../org/allbinary/logic/communicat
 import { LogConfigTypes } from '../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypes.js';
 //not GWT import const LogConfigTypes
 
+import { SynchObject } from '../../../../org/allbinary/thread/SynchObject.js';
+//not GWT import const SynchObject
+
 
 
 
@@ -107,12 +110,18 @@ import { LogConfigTypes } from '../../../../org/allbinary/logic/communication/lo
 import { CategoryInterface } from './CategoryInterface.js';
 //sameFolderImports - not GWT import - same folder const CategoryInterface
 
+function jr$bool(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.booleanValue ? a.booleanValue() : a.valueOf(); }
+function jr$null(): never { throw new TypeError('null'); }
+function jr$scmp(a: any, b: any): number { const size = globalThis.Math.min(a.length, b.length); for (let i = 0; i < size; i++) { const c = a.charCodeAt(i) - b.charCodeAt(i); if (c !== 0) return c; }; return a.length - b.length; }
+
 export class Category
     extends Object
     implements CategoryInterface {
 
 
     static readonly NOT_ROOT: string = "This is not the root so it has no file path.";
+
+    lockObject: SynchObject = new SynchObject();
 
     logUtil: LogUtil = LogUtil.getInstance()!;
 
@@ -264,9 +273,15 @@ export class Category
 
     }
 
-    //@Synchronized //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
 
     public addChildProperty(categoryPropertiesInterface: CategoryPropertiesInterface): boolean{
+
+
+        //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
+        //synchronized(this.lockObject) 
+
+        //mutex.withLock
+
         this.typeVector!.add(this.PROPERTIES);
 
 
@@ -275,11 +290,19 @@ export class Category
         //if statement needs to be on the same line and ternary does not work the same way.
         return this.childCategoryVector!.add(categoryPropertiesInterface);;
 
+
+
     }
 
-    //@Synchronized //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
 
     public addChild(categoryInterface: CategoryInterface): boolean{
+
+
+        //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
+        //synchronized(this.lockObject) 
+
+        //mutex.withLock
+
         this.removeDuplicateChild(categoryInterface);
 
 
@@ -306,6 +329,8 @@ export class Category
         //if statement needs to be on the same line and ternary does not work the same way.
         return this.childCategoryVector!.add(categoryInterface);;
 
+
+
     }
 
 
@@ -318,9 +343,15 @@ export class Category
 
     }
 
-    //@Synchronized //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
 
     public removeChild(categoryInterface: CategoryInterface): boolean{
+
+
+        //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
+        //synchronized(this.lockObject) 
+
+        //mutex.withLock
+
 
         let removalVector: BasicArrayList = new BasicArrayListD();;
 
@@ -345,7 +376,7 @@ export class Category
                 let currentCategoryInterface: CategoryInterface = anyType as unknown as CategoryInterface;;
 
 
-                if(currentCategoryInterface!.getProperties()!.getValue()!.compareTo(categoryInterface!.getProperties()!.getValue()) == 0) {
+                if(jr$scmp(currentCategoryInterface!.getProperties()!.getValue(), categoryInterface!.getProperties()!.getValue()) == 0) {
                     removalVector!.add(currentCategoryInterface);
 
                     bool_return= true;
@@ -365,6 +396,8 @@ export class Category
 
         //if statement needs to be on the same line and ternary does not work the same way.
         return bool_return;
+
+
 
     }
 
@@ -393,9 +426,15 @@ export class Category
 
     }
 
-    //@Synchronized //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
 
     removeDuplicateChild(categoryInterface: CategoryInterface): boolean{
+
+
+        //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
+        //synchronized(this.lockObject) 
+
+        //mutex.withLock
+
 
         let removalVector: BasicArrayList = new BasicArrayListD();;
 
@@ -420,7 +459,7 @@ export class Category
                 let categoryPropertiesInterface: CategoryPropertiesInterface = anyType as unknown as CategoryPropertiesInterface;;
 
 
-                if(categoryInterface!.getProperties()!.getValue()!.compareTo(categoryPropertiesInterface!.getValue()) == 0) {
+                if(jr$scmp(categoryInterface!.getProperties()!.getValue(), categoryPropertiesInterface!.getValue()) == 0) {
                     removalVector!.add(categoryPropertiesInterface);
 
                     bool_return= true;
@@ -442,7 +481,7 @@ export class Category
                 let categoryPropertiesInterface: CategoryPropertiesInterface = existingCategoryInterface!.getProperties()!;;
 
 
-                if(categoryInterface!.getProperties()!.getValue()!.compareTo(categoryPropertiesInterface!.getValue()) == 0) {
+                if(jr$scmp(categoryInterface!.getProperties()!.getValue(), categoryPropertiesInterface!.getValue()) == 0) {
                     removalVector!.add(existingCategoryInterface);
 
                     bool_return= true;
@@ -465,6 +504,8 @@ export class Category
 
         //if statement needs to be on the same line and ternary does not work the same way.
         return bool_return;
+
+
 
     }
 
@@ -541,11 +582,17 @@ export class Category
 
 
     //@Throws(Exception.constructor)
-    //@Synchronized //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
 
     public isValid(): Boolean{
 
-        if(!this.categoryPropertiesInterface!.isValid().valueOf()) {
+
+        //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
+        //synchronized(this.lockObject) 
+
+        //mutex.withLock
+
+
+        if(!jr$bool(this.categoryPropertiesInterface!.isValid())) {
 
 
 
@@ -573,7 +620,7 @@ export class Category
                 let categoryPropertiesInterface: CategoryPropertiesInterface = anyType as unknown as CategoryPropertiesInterface;;
 
 
-                if(!categoryPropertiesInterface!.isValid().valueOf()) {
+                if(!jr$bool(categoryPropertiesInterface!.isValid())) {
 
 
 
@@ -591,7 +638,7 @@ export class Category
                 let categoryInterface: CategoryInterface = anyType as unknown as CategoryInterface;;
 
 
-                if(!categoryInterface!.isValid().valueOf()) {
+                if(!jr$bool(categoryInterface!.isValid())) {
 
 
 
@@ -611,6 +658,8 @@ export class Category
 
         //if statement needs to be on the same line and ternary does not work the same way.
         return true;
+
+
 
     }
 

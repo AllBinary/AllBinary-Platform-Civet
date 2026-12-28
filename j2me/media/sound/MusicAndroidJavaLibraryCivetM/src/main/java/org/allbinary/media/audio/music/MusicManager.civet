@@ -93,6 +93,10 @@ type BasicArrayListUtil<T = any, U = any> = import('../../../util/BasicArrayList
 import { MusicStrings } from './MusicStrings.js';
 //sameFolderImports - not GWT import - same folder const MusicStrings
 
+function jr$int(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.intValue(); }
+function jr$l2i(a: any): number { return typeof a === 'number' ? a | 0 : Number((globalThis as any).BigInt.asIntN(32, a)); }
+function jr$null(): never { throw new TypeError('null'); }
+
 export class MusicManager
     extends Object {
 
@@ -262,7 +266,7 @@ export class MusicManager
             let sound: Sound = this.songList!.get(index) as unknown as Sound;;
 
 
-            let duration: number = sound.getDuration();;
+            let duration: number = sound.getDuration()!;;
 
             PreLogUtil.put(new StringMaker().append(this.PLAY)!.append(sound.getResource())!.append(this.FOR)!.appendlong(duration)!.toString(), this, this.commonStrings!.PROCESS);
 
@@ -292,13 +296,13 @@ export class MusicManager
             }
 
 
-            let duration: number = this.currentSongSound!.getDuration();;
+            let duration: number = this.currentSongSound!.getDuration()!;;
 
             PreLogUtil.put(new StringMaker().append(this.PLAY)!.append(this.currentSongSound!.getResource())!.append(this.FOR)!.appendlong(duration)!.toString(), this, this.commonStrings!.PROCESS);
 
-            this.timeDelayHelper!.delay= globalThis.Math.trunc(duration);
+            this.timeDelayHelper!.delay= jr$l2i(duration);
 
-            this.currentIntent!.putExtra(this.musicStrings!.SONG_EXTRA, this.resourceUtil!.getResourceId(this.currentSongSound!.getResource())!.intValue());
+            this.currentIntent!.putExtra(this.musicStrings!.SONG_EXTRA, jr$int(this.resourceUtil!.getResourceId(this.currentSongSound!.getResource())));
 
             this.currentIntent!.putExtra(this.musicStrings!.LEFT_VOLUME, this.leftVolume);
 

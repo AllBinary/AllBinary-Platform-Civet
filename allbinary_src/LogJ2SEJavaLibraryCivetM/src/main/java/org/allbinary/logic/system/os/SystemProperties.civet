@@ -21,7 +21,29 @@
 
 import { Object } from '../../../../../java/lang/Object.js';
 
+import { Exception } from '../../../../../java/lang/Exception.js';
+
 import { System } from '../../../../../java/lang/System.js';
+
+//not plain js import { PreLogUtil } 
+const PreLogUtil: typeof import('../../communication/log/PreLogUtil.js').PreLogUtil = globalThis.org.allbinary.logic.communication.log.PreLogUtil;
+type PreLogUtil<T = any, U = any> = import('../../communication/log/PreLogUtil.js').PreLogUtil;
+
+//not plain js import { StringMaker } 
+const StringMaker: typeof import('../../string/StringMaker.js').StringMaker = globalThis.org.allbinary.logic.string.StringMaker;
+type StringMaker<T = any, U = any> = import('../../string/StringMaker.js').StringMaker;
+
+//not plain js import { StringUtil } 
+const StringUtil: typeof import('../../string/StringUtil.js').StringUtil = globalThis.org.allbinary.logic.string.StringUtil;
+type StringUtil<T = any, U = any> = import('../../string/StringUtil.js').StringUtil;
+
+//not plain js import { CommonSeps } 
+const CommonSeps: typeof import('../../../string/CommonSeps.js').CommonSeps = globalThis.org.allbinary.string.CommonSeps;
+type CommonSeps<T = any, U = any> = import('../../../string/CommonSeps.js').CommonSeps;
+
+//not plain js import { CommonStrings } 
+const CommonStrings: typeof import('../../../string/CommonStrings.js').CommonStrings = globalThis.org.allbinary.string.CommonStrings;
+type CommonStrings<T = any, U = any> = import('../../../string/CommonStrings.js').CommonStrings;
 
 
 
@@ -41,8 +63,8 @@ import { System } from '../../../../../java/lang/System.js';
 
 
 //Current folder imports from return types, extended types, and scope (deduplicated)
-//ActualPlatform
-export class SystemProperties /*actual*/
+
+export class SystemProperties
     extends Object {
 
 
@@ -57,6 +79,8 @@ export class SystemProperties /*actual*/
 
     }
 
+
+    readonly commonStrings: CommonStrings = CommonStrings.getInstance()!;
 
     readonly OS_NAME: string = "os.name";
 
@@ -108,6 +132,180 @@ export class SystemProperties /*actual*/
 
         //if statement needs to be on the same line and ternary does not work the same way.
         return System.getProperty(this.USER_HOME);;
+
+    }
+
+
+    /*actual*/ public getJavaHome(): string{
+
+        try { 
+
+
+            //if statement needs to be on the same line and ternary does not work the same way.
+            return System.getProperty("java.java.home");;
+
+        }
+        catch (caught: any) {
+            {
+                const e = caught;
+
+                PreLogUtil.putOE(this.commonStrings!.EXCEPTION, this, "getJavaHome()", e);
+
+
+
+
+                //if statement needs to be on the same line and ternary does not work the same way.
+                return StringUtil.getInstance()!.NULL_STRING;
+
+
+            }
+        }
+
+    }
+
+
+    /*actual*/ public getTempDir(): string{
+
+        try { 
+
+
+            //if statement needs to be on the same line and ternary does not work the same way.
+            return System.getProperty("java.io.tmpdir");;
+
+        }
+        catch (caught: any) {
+            {
+                const e = caught;
+
+                PreLogUtil.putOE(this.commonStrings!.EXCEPTION, this, "getTempDir()", e);
+
+
+
+
+                //if statement needs to be on the same line and ternary does not work the same way.
+                return StringUtil.getInstance()!.NULL_STRING;
+
+
+            }
+        }
+
+    }
+
+
+    /*actual*/ public getLibraryPath(): string{
+
+        try { 
+
+
+            //if statement needs to be on the same line and ternary does not work the same way.
+            return System.getProperty("java.library.path");;
+
+        }
+        catch (caught: any) {
+            {
+                const e = caught;
+
+                PreLogUtil.putOE(this.commonStrings!.EXCEPTION, this, "getLibraryPath()", e);
+
+
+
+
+                //if statement needs to be on the same line and ternary does not work the same way.
+                return StringUtil.getInstance()!.NULL_STRING;
+
+
+            }
+        }
+
+    }
+
+
+    public getClassPath(): string{
+
+        try { 
+
+
+            //if statement needs to be on the same line and ternary does not work the same way.
+            return System.getProperty("java.class.path");;
+
+        }
+        catch (caught: any) {
+            {
+                const e = caught;
+
+                PreLogUtil.putOE(this.commonStrings!.EXCEPTION, this, "getClassPath()", e);
+
+
+
+
+                //if statement needs to be on the same line and ternary does not work the same way.
+                return StringUtil.getInstance()!.NULL_STRING;
+
+
+            }
+        }
+
+    }
+
+
+    /*actual*/ public getUserHome(): string{
+
+        try { 
+
+
+            //if statement needs to be on the same line and ternary does not work the same way.
+            return System.getProperty("user.home");;
+
+        }
+        catch (caught: any) {
+            {
+                const e = caught;
+
+                PreLogUtil.putOE(this.commonStrings!.EXCEPTION, this, "getUserHome()", e);
+
+
+
+
+                //if statement needs to be on the same line and ternary does not work the same way.
+                return StringUtil.getInstance()!.NULL_STRING;
+
+
+            }
+        }
+
+    }
+
+
+    /*actual*/ public getUserDir(): string{
+
+        try { 
+
+
+            //if statement needs to be on the same line and ternary does not work the same way.
+            return System.getProperty("user.dir");;
+
+        }
+        catch (caught: any) {
+            {
+                const e = caught;
+
+                PreLogUtil.putOE(this.commonStrings!.EXCEPTION, this, "getUserDir()", e);
+
+
+
+
+                //if statement needs to be on the same line and ternary does not work the same way.
+                return StringUtil.getInstance()!.NULL_STRING;
+
+
+            }
+        }
+
+    }
+
+
+    /*actual*/ public printUsage(anyType: any){
+        console.log(new StringMaker().append("Usage: java -cp ")!.append(this.getClassPath())!.append(CommonSeps.getInstance()!.SPACE)!.append(anyType!.constructor.name.toString()!)!.toString());
 
     }
 

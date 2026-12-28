@@ -45,6 +45,10 @@ import { Object } from '../../../java/lang/Object.js';
 import { AngleFactory } from './AngleFactory.js';
 //sameFolderImports - not GWT import - same folder const AngleFactory
 
+function jr$div(a: number, b: number): number { if (b === 0) jr$zero(); return a / b | 0; }
+const jr$imul = globalThis.Math.imul;
+function jr$zero(): never { const type: any = (globalThis as any).java?.lang?.ArithmeticException; if (type) throw new type("/ by zero"); const e: any = new Error("/ by zero"); e.name = "java.lang.ArithmeticException"; throw e; }
+
 export class FrameUtil
     extends Object {
 
@@ -72,14 +76,14 @@ export class FrameUtil
 
 
         //if statement needs to be on the same line and ternary does not work the same way.
-        return this.adjustAngleToFrameAngle(globalThis.Math.trunc(angle)) / angleIncrement;
+        return jr$div(this.adjustAngleToFrameAngle(angle), angleIncrement);
 
     }
 
 
     public getFrameAngle(frame: number, angleIncrement: number): number{
 
-        let frameAngle: number = angleIncrement * frame - 90;;
+        let frameAngle: number = jr$imul(angleIncrement, frame) - 90 | 0;;
 
 
 
@@ -96,11 +100,11 @@ export class FrameUtil
 
 
         if(currentAngle > 359) {
-            currentAngle= (currentAngle - angleFactory!.TOTAL_ANGLE);
+            currentAngle= (currentAngle - angleFactory!.TOTAL_ANGLE) | 0;
 
 
             while(currentAngle > 359) {
-                currentAngle= (currentAngle - angleFactory!.TOTAL_ANGLE);
+                currentAngle= (currentAngle - angleFactory!.TOTAL_ANGLE) | 0;
 
             }
 
@@ -109,11 +113,11 @@ export class FrameUtil
 
 
         if(currentAngle < 0) {
-            currentAngle= (currentAngle + angleFactory!.TOTAL_ANGLE);
+            currentAngle= (currentAngle + angleFactory!.TOTAL_ANGLE) | 0;
 
 
             while(currentAngle < 0) {
-                currentAngle= (currentAngle + angleFactory!.TOTAL_ANGLE);
+                currentAngle= (currentAngle + angleFactory!.TOTAL_ANGLE) | 0;
 
             }
 

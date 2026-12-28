@@ -72,6 +72,15 @@ import { NoDecimalTrigTable } from '../../../../../org/allbinary/math/NoDecimalT
 import { BasicWeaponPart } from './BasicWeaponPart.js';
 //sameFolderImports - not GWT import - same folder const BasicWeaponPart
 
+function jr$big(a: any): any { return (globalThis as any).BigInt(a); }
+function jr$div(a: number, b: number): number { if (b === 0) jr$zero(); return a / b | 0; }
+function jr$l2i(a: any): number { return typeof a === 'number' ? a | 0 : Number((globalThis as any).BigInt.asIntN(32, a)); }
+function jr$ldiv(a: any, b: any): any { if (b == 0) jr$zero(); return typeof a === 'number' && typeof b === 'number' ? globalThis.Math.trunc(a / b) + 0 : jr$long(jr$big(a) / jr$big(b)); }
+function jr$lmul(a: any, b: any): any { if (typeof a === 'number' && typeof b === 'number') { const c = a * b + 0; if (jr$safe(c)) return c; }; return jr$long(jr$big(a) * jr$big(b)); }
+function jr$long(a: any): any { const b = (globalThis as any).BigInt.asIntN(64, a); return b >= -9007199254740991 && b <= 9007199254740991 ? Number(b) : b; }
+function jr$safe(a: number): boolean { return a >= -9007199254740991 && a <= 9007199254740991; }
+function jr$zero(): never { const type: any = (globalThis as any).java?.lang?.ArithmeticException; if (type) throw new type("/ by zero"); const e: any = new Error("/ by zero"); e.name = "java.lang.ArithmeticException"; throw e; }
+
 export class StraightMultiProjectileWeaponPart extends BasicWeaponPart {
 
 
@@ -111,7 +120,7 @@ export class StraightMultiProjectileWeaponPart extends BasicWeaponPart {
         let sourceLayerInterface: AllBinaryLayer = this.getOwnerLayerInterface()!;;
 
 
-        let reducedWidth: number = (sourceLayerInterface!.getWidth() * 8 / 10);;
+        let reducedWidth: number = (((sourceLayerInterface!.getWidth() * 8 | 0) / 10 | 0));;
 
 
         let halfWidth: number = (reducedWidth>>1);;
@@ -138,10 +147,10 @@ export class StraightMultiProjectileWeaponPart extends BasicWeaponPart {
         let weaponLayer: WeaponLayer;;
 
 
-        let increment: number = globalThis.Math.trunc(reducedWidth / (this.total - 1));;
+        let increment: number = jr$div(reducedWidth, (this.total - 1) | 0);;
 
 
-        let next: number =  -halfWidth;;
+        let next: number =  -halfWidth | 0;;
 
 
 
@@ -149,19 +158,19 @@ export class StraightMultiProjectileWeaponPart extends BasicWeaponPart {
 
         for (
             let index: number = 0;index < this.total; index++) {
-            sine= (next * this.noDecimalTrigTable!.sin(globalThis.Math.trunc(angle)));
+            sine= (jr$lmul(next, this.noDecimalTrigTable!.sin(angle)));
 
-            beamX= globalThis.Math.trunc((sine / this.noDecimalTrigTable!.SCALE));
+            beamX= jr$l2i(jr$ldiv(sine, this.noDecimalTrigTable!.SCALE));
 
-            cosine= (next * this.noDecimalTrigTable!.cos(globalThis.Math.trunc(angle)));
+            cosine= (jr$lmul(next, this.noDecimalTrigTable!.cos(angle)));
 
-            beamY=  -globalThis.Math.trunc((cosine / this.noDecimalTrigTable!.SCALE));
+            beamY=  -jr$l2i(jr$ldiv(cosine, this.noDecimalTrigTable!.SCALE)) | 0;
 
-            weaponLayer= this.weaponLayerCircularStaticPool!.getInstanceWeaponLayer(sourceLayerInterface, x + beamX, y + beamY, 0, globalThis.Math.trunc(angle), globalThis.Math.trunc(otherAngle), weaponProperties, scoreableInterface);
+            weaponLayer= this.weaponLayerCircularStaticPool!.getInstanceWeaponLayer(sourceLayerInterface, (x + beamX | 0), (y + beamY | 0), 0, angle, otherAngle, weaponProperties, scoreableInterface);
 
             allbinaryLayerManager!.append(weaponLayer);
 
-            next += increment;
+            next= next + increment | 0;
 
         }
 

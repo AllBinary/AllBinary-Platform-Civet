@@ -93,6 +93,8 @@ export class ThreadPool
 
     public static readonly NORMAL_PRIORITY: number = Thread.NORM_PRIORITY;
 
+    readonly lockObject: any = {};
+
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
 
     readonly commonStrings: CommonStrings = CommonStrings.getInstance()!;
@@ -113,7 +115,7 @@ export class ThreadPool
 
     threadID: number= 0;
 
-    numThreads: number;
+    numThreads: number= 0;
 
     runningTask: boolean= false;
 
@@ -174,7 +176,7 @@ export class ThreadPool
 
 
         //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
-        //synchronized(this) 
+        //synchronized(this.lockObject) 
 
         //mutex.withLock
 
@@ -234,7 +236,7 @@ export class ThreadPool
 
             }
 
-            this.notify();
+            this.lockObject!.notify();
 
 
         }
@@ -248,7 +250,7 @@ export class ThreadPool
 
 
         //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
-        //synchronized(this) 
+        //synchronized(this.lockObject) 
 
         //mutex.withLock
 
@@ -265,7 +267,7 @@ export class ThreadPool
         ) {
             this.taskQueue!.add(task);
 
-            this.notify();
+            this.lockObject!.notify();
 
 
         }
@@ -281,7 +283,7 @@ export class ThreadPool
 
 
         //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
-        //synchronized(this) 
+        //synchronized(this.lockObject) 
 
         //mutex.withLock
 
@@ -298,7 +300,7 @@ export class ThreadPool
 
             }
 
-            this.wait();
+            this.lockObject!.wait();
 
         }
 
@@ -320,7 +322,7 @@ export class ThreadPool
 
 
         //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
-        //synchronized(this) 
+        //synchronized(this.lockObject) 
 
         //mutex.withLock
 
@@ -340,7 +342,7 @@ export class ThreadPool
 
 
         //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
-        //synchronized(this) 
+        //synchronized(this.lockObject) 
 
         //mutex.withLock
 
@@ -349,6 +351,8 @@ export class ThreadPool
             this.isAlive= false;
 
             this.taskQueue!.clear();
+
+            this.lockObject!.notifyAll();
 
 
         }
@@ -362,7 +366,7 @@ export class ThreadPool
 
 
         //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
-        //synchronized(this) 
+        //synchronized(this.lockObject) 
 
         //mutex.withLock
 
@@ -370,7 +374,7 @@ export class ThreadPool
 
         this.taskQueue!.clear();
 
-        this.notifyAll();
+        this.lockObject!.notifyAll();
 
 
 
@@ -450,7 +454,7 @@ export class ThreadPool
 
 
         //if statement needs to be on the same line and ternary does not work the same way.
-        return new StringMaker().append(this.poolName)!.append(ThreadPool.ROOT_NAME)!.appendint(this.threadID++)!.toString();;
+        return new StringMaker().append(this.poolName)!.append(ThreadPool.ROOT_NAME)!.appendint(((this.threadID= this.threadID + 1 | 0) - 1 | 0))!.toString();;
 
     }
 

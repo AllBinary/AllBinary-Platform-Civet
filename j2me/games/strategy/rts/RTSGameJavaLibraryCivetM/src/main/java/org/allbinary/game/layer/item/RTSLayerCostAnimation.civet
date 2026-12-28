@@ -186,14 +186,14 @@ export class RTSLayerCostAnimation extends Animation implements TechEventListene
         super.paintXY(graphics, x, y);
 
 
-        let adjustedCostY: number = this.image.getHeight() - this.fontHeight;;
+        let adjustedCostY: number = this.image.getHeight() - this.fontHeight | 0;;
 
 
-        let xa: number = x + 2;;
+        let xa: number = x + 2 | 0;;
 
-        graphics.drawString(this.DOLLAR, xa, y + adjustedCostY, 0);
+        graphics.drawString(this.DOLLAR, xa, (y + adjustedCostY | 0), 0);
 
-        graphics.drawChars(this.costString, 0, this.len, x + this.adjustedCostX, y + adjustedCostY, 0);
+        graphics.drawChars(this.costString, 0, this.len, (x + this.adjustedCostX | 0), (y + adjustedCostY | 0), 0);
 
     }
 

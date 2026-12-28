@@ -133,6 +133,8 @@ import { PaymentTransactionInterfaceFactory } from './PaymentTransactionInterfac
 import { PaymentTransactionInterface } from './PaymentTransactionInterface.js';
 //sameFolderImports - not GWT import - same folder const PaymentTransactionInterface
 
+function jr$scmp(a: any, b: any): number { const size = globalThis.Math.min(a.length, b.length); for (let i = 0; i < size; i++) { const c = a.charCodeAt(i) - b.charCodeAt(i); if (c !== 0) return c; }; return a.length - b.length; }
+
 export class PaymentTransactionInterfaceRequestFactory
     extends Object {
 
@@ -190,7 +192,7 @@ export class PaymentTransactionInterfaceRequestFactory
 
             if(command != 
                 null
-                && command.compareTo(GLOBALS2.AUTHORIZEFORMEVALBODYONERROR) == 0) {
+                && jr$scmp(command, GLOBALS2.AUTHORIZEFORMEVALBODYONERROR) == 0) {
 
 
 
@@ -334,7 +336,7 @@ export class PaymentTransactionInterfaceRequestFactory
 
             if(orderId == 
                 null
-                || orderId!.compareTo(StringUtil.getInstance()!.EMPTY_STRING) == 0) {
+                || jr$scmp(orderId, StringUtil.getInstance()!.EMPTY_STRING) == 0) {
                 orderId= new OrderIdGenerator().getNext();
 
                 orderReview!.setId(orderId);

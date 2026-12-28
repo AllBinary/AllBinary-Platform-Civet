@@ -55,9 +55,9 @@ import { AllBinarySpriteRotationAnimation } from './AllBinarySpriteRotationAnima
 export class AllBinaryAdjustedSpriteRotationAnimation extends AllBinarySpriteRotationAnimation {
 
 
-    dx: number;
+    dx: number= 0;
 
-    dy: number;
+    dy: number= 0;
 
     public constructor(sprite: Sprite, image: Image, dx: number, dy: number, animationBehavior: AnimationBehavior){
         super(sprite, image, animationBehavior);
@@ -73,7 +73,7 @@ export class AllBinaryAdjustedSpriteRotationAnimation extends AllBinarySpriteRot
 
 
     public paintXY(g: Graphics, x: number, y: number){
-        this.sprite.setPosition(x + this.dx, y + this.dy);
+        this.sprite.setPosition((x + this.dx | 0), (y + this.dy | 0));
 
         this.paint(g);
 

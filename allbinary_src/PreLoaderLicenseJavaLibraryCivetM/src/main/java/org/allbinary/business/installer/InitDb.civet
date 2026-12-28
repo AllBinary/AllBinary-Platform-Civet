@@ -54,6 +54,9 @@ import { LicensingException } from '../../../../org/allbinary/logic/system/secur
 
 
 //Current folder imports from return types, extended types, and scope (deduplicated)
+
+function jr$bool(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.booleanValue ? a.booleanValue() : a.valueOf(); }
+function jr$null(): never { throw new TypeError('null'); }
 //Warning you must have sql root access
 export class InitDb
     extends Object {
@@ -165,7 +168,7 @@ export class InitDb
 
 
             //if statement needs to be on the same line and ternary does not work the same way.
-            return result.valueOf();;
+            return jr$bool(result);
 
         }
         catch (caught: any) {
@@ -202,7 +205,7 @@ export class InitDb
 
 
             //if statement needs to be on the same line and ternary does not work the same way.
-            return result.valueOf();;
+            return jr$bool(result);
 
         }
         catch (caught: any) {
@@ -239,7 +242,7 @@ export class InitDb
 
 
             //if statement needs to be on the same line and ternary does not work the same way.
-            return result.valueOf();;
+            return jr$bool(result);
 
         }
         catch (caught: any) {
@@ -276,7 +279,7 @@ export class InitDb
 
 
             //if statement needs to be on the same line and ternary does not work the same way.
-            return result.valueOf();;
+            return jr$bool(result);
 
         }
         catch (caught: any) {
@@ -313,7 +316,7 @@ export class InitDb
 
 
             //if statement needs to be on the same line and ternary does not work the same way.
-            return result.valueOf();;
+            return jr$bool(result);
 
         }
         catch (caught: any) {

@@ -85,6 +85,9 @@ import { LogConfigTypes } from '../../../org/allbinary/logic/communication/log/c
 
 //Current folder imports from return types, extended types, and scope (deduplicated)
 
+function jr$bool(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.booleanValue ? a.booleanValue() : a.valueOf(); }
+function jr$null(): never { throw new TypeError('null'); }
+
 export class BasicWorkFlow
     extends Object
     implements WorkFlowInterface {
@@ -164,14 +167,14 @@ export class BasicWorkFlow
         }
 
 
-        if(this.validationDomNodeInterface!.isValid().valueOf()) {
+        if(jr$bool(this.validationDomNodeInterface!.isValid())) {
             this.pageContext!.getOut()!.print(this.validationDomNodeInterface!.view());
 
 
 
 
             //if statement needs to be on the same line and ternary does not work the same way.
-            return Integer.valueOf(TagSupport.EVAL_BODY_INCLUDE);;
+            return new Integer(TagSupport.EVAL_BODY_INCLUDE);
 
 
         }
@@ -183,7 +186,7 @@ export class BasicWorkFlow
 
 
             //if statement needs to be on the same line and ternary does not work the same way.
-            return Integer.valueOf(TagSupport.SKIP_BODY);;
+            return new Integer(TagSupport.SKIP_BODY);
 
 
         }

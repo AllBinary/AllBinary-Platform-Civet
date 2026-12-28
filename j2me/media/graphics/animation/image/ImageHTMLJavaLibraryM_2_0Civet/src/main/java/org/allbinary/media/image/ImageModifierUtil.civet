@@ -59,9 +59,9 @@ import { ResourceCallbackStrings } from '../../../../org/microemu/device/Resourc
 const Callback: typeof import('../../../../playn/core/Callback.js').Callback = globalThis.playn.core.Callback;
 type Callback<T = any, U = any> = import('../../../../playn/core/Callback.js').Callback;
 
-//not plain js import { Canvas } 
-const Canvas: typeof import('../../../../playn/core/Canvas.js').Canvas = globalThis.playn.core.Canvas;
-type Canvas<T = any, U = any> = import('../../../../playn/core/Canvas.js').Canvas;
+//not plain js import { CoreCanvas } 
+const CoreCanvas: typeof import('../../../../playn/core/CoreCanvas.js').CoreCanvas = globalThis.playn.core.CoreCanvas;
+type CoreCanvas<T = any, U = any> = import('../../../../playn/core/CoreCanvas.js').CoreCanvas;
 
 //not plain js import { CoreImage } 
 const CoreImage: typeof import('../../../../playn/core/CoreImage.js').CoreImage = globalThis.playn.core.CoreImage;
@@ -95,6 +95,9 @@ type HTMLPlaynUtil<T = any, U = any> = import('../../../../playn/html/HTMLPlaynU
 //Current folder imports from return types, extended types, and scope (deduplicated)
 //import { ImageCopyCallback } from './ImageCopyCallback.js';
 //sameFolderImports - not GWT import - same folder const ImageCopyCallback
+
+function jr$d2i(a: number): number { return a > -2147483649 && a < 2147483648 ? a | 0 : a !== a ? 0 : a > 0 ? 2147483647 : -2147483648; }
+const jr$fround = globalThis.Math.fround;
 type ImageCopyCallback = InstanceType<ImageModifierUtil['ImageCopyCallback']>;
 
 export class ImageModifierUtil
@@ -193,10 +196,10 @@ export class ImageModifierUtil
 
     public setAlpha(originalImage: Image, image: Image, imageIndex: number, alpha: number){
 
-        let alphaF: number = alpha;;
+        let alphaF: number = jr$fround(alpha);;
 
 
-        let alphaFloat: number = alphaF / 255;;
+        let alphaFloat: number = jr$fround(alphaF / 255);;
 
         this.setAlphaF(originalImage, image, imageIndex, alphaFloat);
 
@@ -227,7 +230,7 @@ export class ImageModifierUtil
         let originalPlaynImage: CoreImage = (originalImage as unknown as PlaynImage).getImage() as unknown as CoreImage;;
 
 
-        let canvas: Canvas = this.playnUtil!.getCanvas(canvasImage)!;;
+        let canvas: CoreCanvas = this.playnUtil!.getCanvas(canvasImage)!;;
 
         canvas.clear();
 
@@ -243,7 +246,7 @@ export class ImageModifierUtil
         let alphaF: number = alpha;;
 
 
-        let alphaFloat: number = alphaF / 255;;
+        let alphaFloat: number = jr$fround(alphaF / 255);;
 
 
         let htmlImage: PlaynImage = image as unknown as PlaynImage;;
@@ -252,7 +255,7 @@ export class ImageModifierUtil
         let canvasImage: ImageImpl = htmlImage!.getImage() as unknown as ImageImpl;;
 
 
-        let canvas: Canvas = this.playnUtil!.getCanvas(canvasImage)!;;
+        let canvas: CoreCanvas = this.playnUtil!.getCanvas(canvasImage)!;;
 
         canvas.setAlpha(alphaFloat);
 
@@ -266,7 +269,7 @@ export class ImageModifierUtil
         this.alphaArray= new Array(size).fill(false);
 
 
-        let imageArray: Image[] = new Array(size);;
+        let imageArray: Image[] = new Array(size).fill(null);;
 
 
 
@@ -298,7 +301,7 @@ export class ImageModifierUtil
             null
         ) {
 
-            if(image3.isReady() || image3.width() + image3.height() <= 0 || image.getName() == this.resourceCallbackStrings!.FROM_DATA) {
+            if(image3.isReady() || jr$fround(image3.width() + image3.height()) <= 0 || image.getName() == this.resourceCallbackStrings!.FROM_DATA) {
                 this.copy(imageArray, index, image, image3);
 
 
@@ -328,7 +331,7 @@ export class ImageModifierUtil
     public copy(imageArray: Image[], index: number, image: Image, image3: CoreImage){
 
         try { 
-            let image2: Image = Image.createImageWH(globalThis.Math.trunc(image3.width()), globalThis.Math.trunc(image3.height()))!;;
+            let image2: Image = Image.createImageWH(jr$d2i(image3.width()), jr$d2i(image3.height()))!;;
 
 
             let graphics: Graphics = image2.getGraphics()!;;

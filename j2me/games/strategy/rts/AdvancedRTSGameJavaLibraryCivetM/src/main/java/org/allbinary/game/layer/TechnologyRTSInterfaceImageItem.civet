@@ -75,6 +75,8 @@ import { PrimitiveLongUtil } from '../../../../org/allbinary/logic/math/Primitiv
 import { RTSInterface } from './RTSInterface.js';
 //sameFolderImports - not GWT import - same folder const RTSInterface
 
+const jr$imul = globalThis.Math.imul;
+
 export class TechnologyRTSInterfaceImageItem extends ABCustomImageItem implements UpdateMyFontInterface {
 
 
@@ -141,15 +143,15 @@ export class TechnologyRTSInterfaceImageItem extends ABCustomImageItem implement
 
         }
 
-        this.adjustedCostLabelY=  -this.yOffset + imageHeight - (3 * fontHeight);
+        this.adjustedCostLabelY=  -this.yOffset + imageHeight - (3 * fontHeight) | 0;
 
-        this.adjustedCostY=  -this.yOffset + imageHeight - (2 * fontHeight);
+        this.adjustedCostY=  -this.yOffset + imageHeight - (2 * fontHeight) | 0;
 
-        this.adjustedCostX= 2 + (this.DOLLAR.length * (fontHeight - 1));
+        this.adjustedCostX= 2 + (jr$imul(this.DOLLAR.length, (fontHeight - 1))) | 0;
 
-        this.adjustedLevelY=  -this.yOffset + imageHeight - fontHeight;
+        this.adjustedLevelY=  -this.yOffset + imageHeight - fontHeight | 0;
 
-        this.adjustedLevelX= 2 + (this.LEVEL.length * (fontHeight - 1));
+        this.adjustedLevelX= 2 + (jr$imul(this.LEVEL.length, (fontHeight - 1))) | 0;
 
         this.myFontProcessor= MyFontProcessor.getInstance();
 
@@ -180,17 +182,17 @@ export class TechnologyRTSInterfaceImageItem extends ABCustomImageItem implement
         super.paintXY(graphics, x, y);
 
 
-        let xa: number = x + 2;;
+        let xa: number = x + 2 | 0;;
 
-        graphics.drawString(this.COST, xa, y + this.adjustedCostLabelY, 0);
+        graphics.drawString(this.COST, xa, (y + this.adjustedCostLabelY | 0), 0);
 
-        graphics.drawString(this.DOLLAR, xa, y + this.adjustedCostY, 0);
+        graphics.drawString(this.DOLLAR, xa, (y + this.adjustedCostY | 0), 0);
 
-        graphics.drawChars(this.costString, 0, this.costLength, x + this.adjustedCostX, y + this.adjustedCostY, 0);
+        graphics.drawChars(this.costString, 0, this.costLength, (x + this.adjustedCostX | 0), (y + this.adjustedCostY | 0), 0);
 
-        graphics.drawString(this.LEVEL, xa, y + this.adjustedLevelY, 0);
+        graphics.drawString(this.LEVEL, xa, (y + this.adjustedLevelY | 0), 0);
 
-        graphics.drawChars(this.levelString, 0, this.levelLength, x + this.adjustedLevelX, y + this.adjustedLevelY, 0);
+        graphics.drawChars(this.levelString, 0, this.levelLength, (x + this.adjustedLevelX | 0), (y + this.adjustedLevelY | 0), 0);
 
     }
 

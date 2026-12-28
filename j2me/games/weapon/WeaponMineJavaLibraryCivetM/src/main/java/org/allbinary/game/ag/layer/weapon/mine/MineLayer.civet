@@ -92,7 +92,7 @@ export class MineLayer extends SimpleWeaponLayer {
     readonly viewPositionEventHandler: ViewPositionEventHandler = ViewPositionEventHandler.getInstance()!;
 
     public initXYZ(x: number, y: number, z: number){
-        this.setPosition(x + 5, y + 5, z);
+        this.setPosition((x + 5 | 0), (y + 5 | 0), z);
 
         this.viewPositionEventHandler!.addListener(this as unknown as AllBinaryLayer);
 
@@ -102,7 +102,7 @@ export class MineLayer extends SimpleWeaponLayer {
 
 
     public damage(damage: number, damageType: number){
-        this.totalDamage= this.getInitDamage() + 1;
+        this.totalDamage= this.getInitDamage() + 1 | 0;
 
     }
 

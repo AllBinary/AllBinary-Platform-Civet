@@ -140,6 +140,8 @@ import { TitleProgressBarSetProgressRunnable } from './TitleProgressBarSetProgre
 import { TitleProgressBarPortionSetProgressRunnable } from './TitleProgressBarPortionSetProgressRunnable.js';
 //sameFolderImports - not GWT import - same folder const TitleProgressBarPortionSetProgressRunnable
 
+const jr$fround = globalThis.Math.fround;
+
 export class AndroidBasicTitleProgressBar extends ProgressCanvas implements DisplayChangeEventListener {
 
 
@@ -165,7 +167,7 @@ export class AndroidBasicTitleProgressBar extends ProgressCanvas implements Disp
 
     portion: number = 0;
 
-    readonly IMAGE: Image[] = new Array(4);
+    readonly IMAGE: Image[] = new Array(4).fill(null);
 
     image: Image = NullImage.NULL_IMAGE;
 
@@ -375,7 +377,7 @@ export class AndroidBasicTitleProgressBar extends ProgressCanvas implements Disp
 
         }
         catch (caught: any) {
-            if (caught instanceof IllegalArgumentException) {
+            if (caught instanceof IllegalArgumentException || caught?.name === 'java.lang.NumberFormatException') {
                 const e = caught;
 
                 this.logUtil!.putF("IllegalArgumentException " + ExceptionUtil.getInstance()!.getStackTrace(e), this, "loadProgressImages");
@@ -580,7 +582,7 @@ export class AndroidBasicTitleProgressBar extends ProgressCanvas implements Disp
             if(Features.getInstance()!.isFeature(MainFeatureFactory.getInstance()!.FULL_SCREEN)) {
 
                 if(this.IMAGE[index] == NullImage.NULL_IMAGE) {
-                    this.IMAGE[index]= ImageScaleUtil.getInstance()!.createImage2(ImageCacheFactory.getInstance(), image, lastWidth, image.getWidth(), lastHeight - 20, image.getHeight(), false);
+                    this.IMAGE[index]= ImageScaleUtil.getInstance()!.createImage2(ImageCacheFactory.getInstance(), image, jr$fround(lastWidth), jr$fround(image.getWidth()), jr$fround(jr$fround(lastHeight) - 20), jr$fround(image.getHeight()), false);
 
 
                 }
@@ -590,11 +592,11 @@ export class AndroidBasicTitleProgressBar extends ProgressCanvas implements Disp
 
             else {
 
-                let nextIndex: number = index + 1;;
+                let nextIndex: number = index + 1 | 0;;
 
 
                 if(this.IMAGE[nextIndex] == NullImage.NULL_IMAGE) {
-                    this.IMAGE[nextIndex]= ImageScaleUtil.getInstance()!.createImage2(ImageCacheFactory.getInstance(), image, lastWidth, image.getWidth(), lastHeight - 28, image.getHeight(), false);
+                    this.IMAGE[nextIndex]= ImageScaleUtil.getInstance()!.createImage2(ImageCacheFactory.getInstance(), image, jr$fround(lastWidth), jr$fround(image.getWidth()), jr$fround(jr$fround(lastHeight) - 28), jr$fround(image.getHeight()), false);
 
 
                 }

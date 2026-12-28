@@ -54,9 +54,9 @@ export class RaceTrackFrictionProperties
     public constructor(roadFriction: number, groundFriction: number){
 
         super();
-        this.ROAD_FRICTION_NOMINATOR= FrictionData.getFrictionDenominator() - roadFriction;
+        this.ROAD_FRICTION_NOMINATOR= FrictionData.getFrictionDenominator() - roadFriction | 0;
 
-        this.GROUND_FRICTION_NOMINATOR= FrictionData.getFrictionDenominator() - groundFriction;
+        this.GROUND_FRICTION_NOMINATOR= FrictionData.getFrictionDenominator() - groundFriction | 0;
 
     }
 

@@ -96,6 +96,10 @@ import { LogConfigTypes } from '../../../../../../../../org/allbinary/logic/comm
 import { BodyData } from './BodyData.js';
 //sameFolderImports - not GWT import - same folder const BodyData
 
+function jr$bool(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.booleanValue ? a.booleanValue() : a.valueOf(); }
+function jr$btext(a: any, unbox: any, text: any): string { return a == null ? 'null' : text ? text(unbox(a)) : String(unbox(a)); }
+function jr$null(): never { throw new TypeError('null'); }
+
 export class GenericBodyValidation extends Validation implements DomNodeInterface {
 
 
@@ -168,7 +172,7 @@ export class GenericBodyValidation extends Validation implements DomNodeInterfac
     public isValid(): Boolean{
 
         try { 
-            let isValid: Boolean = Boolean.TRUE;;
+            let isValid: Boolean = true;;
 
 
             if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.VIEW)) {
@@ -186,7 +190,7 @@ export class GenericBodyValidation extends Validation implements DomNodeInterfac
 
 
             if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.VIEW)) {
-                this.logUtil!.putF("BodyValidation: " + isValid, this, this.commonStrings!.IS_VALID);
+                this.logUtil!.putF("BodyValidation: " + jr$btext(isValid, jr$bool, null), this, this.commonStrings!.IS_VALID);
 
 
             }

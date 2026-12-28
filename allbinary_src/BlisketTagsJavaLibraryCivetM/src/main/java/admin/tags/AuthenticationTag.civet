@@ -112,6 +112,11 @@ import { LogConfigTypes } from '../../org/allbinary/logic/communication/log/conf
 
 //Current folder imports from return types, extended types, and scope (deduplicated)
 
+function jr$bool(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.booleanValue ? a.booleanValue() : a.valueOf(); }
+function jr$int(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.intValue(); }
+function jr$null(): never { throw new TypeError('null'); }
+function jr$scmp(a: any, b: any): number { const size = globalThis.Math.min(a.length, b.length); for (let i = 0; i < size; i++) { const c = a.charCodeAt(i) - b.charCodeAt(i); if (c !== 0) return c; }; return a.length - b.length; }
+
 export class AuthenticationTag extends CustomTagSupport {
 
 
@@ -123,7 +128,7 @@ export class AuthenticationTag extends CustomTagSupport {
 
     password: string;
 
-    newPassword: string;
+    __f_newPassword: string;
 
     roles: BasicArrayList;
 
@@ -161,7 +166,7 @@ export class AuthenticationTag extends CustomTagSupport {
 
 
     public setNewPassword(value: string){
-        this.newPassword= value;
+        this.__f_newPassword= value;
 
     }
 
@@ -194,7 +199,7 @@ export class AuthenticationTag extends CustomTagSupport {
 
 
             //if statement needs to be on the same line and ternary does not work the same way.
-            return result.valueOf();;
+            return jr$bool(result);
 
         }
         catch (caught: any) {
@@ -253,7 +258,7 @@ export class AuthenticationTag extends CustomTagSupport {
 
 
             //if statement needs to be on the same line and ternary does not work the same way.
-            return result.valueOf();;
+            return jr$bool(result);
 
         }
         catch (caught: any) {
@@ -312,7 +317,7 @@ export class AuthenticationTag extends CustomTagSupport {
 
 
             //if statement needs to be on the same line and ternary does not work the same way.
-            return resultInteger!.intValue();;
+            return jr$int(resultInteger);
 
         }
         catch (caught: any) {
@@ -371,7 +376,7 @@ export class AuthenticationTag extends CustomTagSupport {
 
 
             //if statement needs to be on the same line and ternary does not work the same way.
-            return resultBoolean.valueOf();;
+            return jr$bool(resultBoolean);
 
         }
         catch (caught: any) {
@@ -440,7 +445,7 @@ export class AuthenticationTag extends CustomTagSupport {
 
 
             //if statement needs to be on the same line and ternary does not work the same way.
-            return resultBoolean.valueOf();;
+            return jr$bool(resultBoolean);
 
         }
         catch (caught: any) {
@@ -633,7 +638,7 @@ export class AuthenticationTag extends CustomTagSupport {
 
 
             //if statement needs to be on the same line and ternary does not work the same way.
-            return resultBoolean.valueOf();;
+            return jr$bool(resultBoolean);
 
         }
         catch (caught: any) {
@@ -702,7 +707,7 @@ export class AuthenticationTag extends CustomTagSupport {
 
 
             //if statement needs to be on the same line and ternary does not work the same way.
-            return resultBoolean.valueOf();;
+            return jr$bool(resultBoolean);
 
         }
         catch (caught: any) {
@@ -761,7 +766,7 @@ export class AuthenticationTag extends CustomTagSupport {
 
 
             //if statement needs to be on the same line and ternary does not work the same way.
-            return resultBoolean.valueOf();;
+            return jr$bool(resultBoolean);
 
         }
         catch (caught: any) {
@@ -829,7 +834,7 @@ export class AuthenticationTag extends CustomTagSupport {
                 this.propertiesHashMap= StdUtil.getInstance()!.createHashMap();
 
 
-                if(this.command.compareTo(GLOBALS2.NEWPASSWORD) == 0) {
+                if(jr$scmp(this.command, GLOBALS2.NEWPASSWORD) == 0) {
 
                     if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.JSPTAG)) {
                         this.logUtil!.putF("New Password", this, this.tagStrings!.DO_START_TAG);
@@ -865,7 +870,7 @@ export class AuthenticationTag extends CustomTagSupport {
 
                 }
 
-                else  if(this.command.compareTo(GLOBALS2.CHANGEPASSWORD) == 0) {
+                else  if(jr$scmp(this.command, GLOBALS2.CHANGEPASSWORD) == 0) {
 
                     if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.JSPTAG)) {
                         this.logUtil!.putF("Change Password", this, this.tagStrings!.DO_START_TAG);
@@ -901,7 +906,7 @@ export class AuthenticationTag extends CustomTagSupport {
 
                 }
 
-                else  if(this.command.compareTo(WeblisketSessionData.INVALIDATESESSION) == 0) {
+                else  if(jr$scmp(this.command, WeblisketSessionData.INVALIDATESESSION) == 0) {
 
                     if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.JSPTAG)) {
                         this.logUtil!.putF("INVALIDATESESSION", this, this.tagStrings!.DO_START_TAG);
@@ -933,7 +938,7 @@ export class AuthenticationTag extends CustomTagSupport {
                             pageContext!.getOut()!.print("Please login again.<p>");
 
 
-                            if(this.command.compareTo(GLOBALS2.PROCESSBODYIFAUTHENTICATED) == 0) {
+                            if(jr$scmp(this.command, GLOBALS2.PROCESSBODYIFAUTHENTICATED) == 0) {
 
 
 
@@ -965,7 +970,7 @@ export class AuthenticationTag extends CustomTagSupport {
                             }
 
 
-                            if(this.command.compareTo(GLOBALS2.PROCESSBODYIFAUTHENTICATED) == 0) {
+                            if(jr$scmp(this.command, GLOBALS2.PROCESSBODYIFAUTHENTICATED) == 0) {
 
 
 
@@ -994,9 +999,9 @@ export class AuthenticationTag extends CustomTagSupport {
 
                     if((this.userName == 
                             null
-                            || this.userName!.compareTo(stringUtil!.EMPTY_STRING) == 0) && (this.password == 
+                            || jr$scmp(this.userName, stringUtil!.EMPTY_STRING) == 0) && (this.password == 
                             null
-                            || this.password.compareTo(stringUtil!.EMPTY_STRING) == 0) && this.roles != 
+                            || jr$scmp(this.password, stringUtil!.EMPTY_STRING) == 0) && this.roles != 
                         null
                         && this.isAuthenticationSessionValid()) {
 
@@ -1007,7 +1012,7 @@ export class AuthenticationTag extends CustomTagSupport {
                         }
 
 
-                        if(this.command.compareTo(GLOBALS2.PROCESSBODYIFAUTHENTICATED) == 0) {
+                        if(jr$scmp(this.command, GLOBALS2.PROCESSBODYIFAUTHENTICATED) == 0) {
 
 
 
@@ -1055,7 +1060,7 @@ export class AuthenticationTag extends CustomTagSupport {
                             pageContext!.getOut()!.print(this.validRole());
 
 
-                            if(this.command.compareTo(GLOBALS2.PROCESSBODYIFAUTHENTICATED) == 0) {
+                            if(jr$scmp(this.command, GLOBALS2.PROCESSBODYIFAUTHENTICATED) == 0) {
 
 
 
@@ -1089,7 +1094,7 @@ export class AuthenticationTag extends CustomTagSupport {
                             pageContext!.getOut()!.print(this.invalidRole());
 
 
-                            if(this.command.compareTo(GLOBALS2.PROCESSBODYIFAUTHENTICATED) == 0) {
+                            if(jr$scmp(this.command, GLOBALS2.PROCESSBODYIFAUTHENTICATED) == 0) {
 
 
 
@@ -1126,9 +1131,9 @@ export class AuthenticationTag extends CustomTagSupport {
 
                         if(this.userName != 
                             null
-                            && this.userName!.compareTo(stringUtil!.EMPTY_STRING) != 0 && this.password != 
+                            && jr$scmp(this.userName, stringUtil!.EMPTY_STRING) != 0 && this.password != 
                             null
-                            && this.password.compareTo(stringUtil!.EMPTY_STRING) != 0) {
+                            && jr$scmp(this.password, stringUtil!.EMPTY_STRING) != 0) {
                             pageContext!.getOut()!.print("Sorry your username and/or password is invalid.<p/>");
 
 
@@ -1145,7 +1150,7 @@ export class AuthenticationTag extends CustomTagSupport {
                     }
 
 
-                    if(this.command.compareTo(GLOBALS2.PROCESSBODYIFAUTHENTICATED) == 0) {
+                    if(jr$scmp(this.command, GLOBALS2.PROCESSBODYIFAUTHENTICATED) == 0) {
 
 
 

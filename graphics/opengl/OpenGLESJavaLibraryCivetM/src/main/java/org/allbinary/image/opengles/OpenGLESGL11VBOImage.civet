@@ -72,6 +72,8 @@ import { PlatformTextureBaseFactory } from '../../../../org/allbinary/platform/o
 //Current folder imports from return types, extended types, and scope (deduplicated)
 import { OpenGLESImage } from './OpenGLESImage.js';
 //sameFolderImports - not GWT import - same folder const OpenGLESImage
+
+const jr$fround = globalThis.Math.fround;
 //This is not actually VBO impl
 export class OpenGLESGL11VBOImage extends OpenGLESImage {
 
@@ -135,31 +137,7 @@ export class OpenGLESGL11VBOImage extends OpenGLESImage {
     }
 
 
-    readonly regionRectangleFloatArray: number[] = [
-        //Otherwise - values - DoubleLiteralExpr
-
-        //Otherwise - values - DoubleLiteralExpr
-
-        //Otherwise - values - DoubleLiteralExpr
-
-        //Otherwise - values - DoubleLiteralExpr
-
-        //Otherwise - values - DoubleLiteralExpr
-
-        //Otherwise - values - DoubleLiteralExpr
-
-        //Otherwise - values - DoubleLiteralExpr
-
-        //Otherwise - values - DoubleLiteralExpr
-
-        //Otherwise - values - DoubleLiteralExpr
-
-        //Otherwise - values - DoubleLiteralExpr
-
-        //Otherwise - values - DoubleLiteralExpr
-
-        //Otherwise - values - DoubleLiteralExpr
-    ];
+    readonly regionRectangleFloatArray: number[] = [0,0,0,0,0,0,0,0,0,0,0,0];
 
     regionRectangleVertexFloatBuffer: FloatBuffer = ByteBuffer.allocateDirect(4 * 4 * 3)!.order(ByteOrder.nativeOrder())!.asFloatBuffer()!;
 
@@ -168,17 +146,17 @@ export class OpenGLESGL11VBOImage extends OpenGLESImage {
     regionTextureVertexFloatBuffer: FloatBuffer = ByteBuffer.allocateDirect(4 * 4 * 2)!.order(ByteOrder.nativeOrder())!.asFloatBuffer()!;
 
     public drawRegion(gl: GL10, viewHeight: number, x_src: number, y_src: number, width: number, height: number, x: number, y: number, z: number){
-        this.regionRectangleFloatArray[0]= x;
+        this.regionRectangleFloatArray[0]= jr$fround(x);
 
-        this.regionRectangleFloatArray[7]= viewHeight - y;
+        this.regionRectangleFloatArray[7]= jr$fround(viewHeight - y | 0);
 
-        this.regionRectangleFloatArray[1]= this.regionRectangleFloatArray[7] - height;
+        this.regionRectangleFloatArray[1]= jr$fround(this.regionRectangleFloatArray[7] - height);
 
-        this.regionRectangleFloatArray[3]= x + width;
+        this.regionRectangleFloatArray[3]= jr$fround(jr$fround(x) + width);
 
         this.regionRectangleFloatArray[4]= this.regionRectangleFloatArray[1]!;
 
-        this.regionRectangleFloatArray[6]= x;
+        this.regionRectangleFloatArray[6]= jr$fround(x);
 
         this.regionRectangleFloatArray[9]= this.regionRectangleFloatArray[3]!;
 
@@ -186,9 +164,9 @@ export class OpenGLESGL11VBOImage extends OpenGLESImage {
 
         this.regionTextureRectangleFloatArray[0]= x_src / this.getWidth();
 
-        this.regionTextureRectangleFloatArray[1]= (y_src + height) / this.getHeight();
+        this.regionTextureRectangleFloatArray[1]= (jr$fround(y_src + height)) / this.getHeight();
 
-        this.regionTextureRectangleFloatArray[2]= (x_src + width) / this.getWidth();
+        this.regionTextureRectangleFloatArray[2]= (jr$fround(x_src + width)) / this.getWidth();
 
         this.regionTextureRectangleFloatArray[3]= this.regionTextureRectangleFloatArray[1]!;
 
@@ -228,9 +206,9 @@ export class OpenGLESGL11VBOImage extends OpenGLESImage {
 
 
     public draw(gl: GL10, x: number, y: number, z: number){
-        this.regionRectangleFloatArray[0]= x;
+        this.regionRectangleFloatArray[0]= jr$fround(x);
 
-        this.regionRectangleFloatArray[7]= (DisplayInfoSingleton.getInstance()!.getLastHeight() - y);
+        this.regionRectangleFloatArray[7]= jr$fround((DisplayInfoSingleton.getInstance()!.getLastHeight() - y) | 0);
 
         this.regionRectangleFloatArray[1]= this.regionRectangleFloatArray[7] - this.getHeight();
 
@@ -238,7 +216,7 @@ export class OpenGLESGL11VBOImage extends OpenGLESImage {
 
         this.regionRectangleFloatArray[4]= this.regionRectangleFloatArray[1]!;
 
-        this.regionRectangleFloatArray[6]= x;
+        this.regionRectangleFloatArray[6]= jr$fround(x);
 
         this.regionRectangleFloatArray[9]= this.regionRectangleFloatArray[3]!;
 

@@ -21,10 +21,6 @@
 
 import { Object } from '../../../../java/lang/Object.js';
 
-//not plain js import { Character }
-const Character = (globalThis.java?.lang?.Character ?? class {}) as typeof globalThis.java.lang.Character;
-type Character<T = any, U = any> = typeof Character extends abstract new (...args: any[]) => infer Instance ? Instance : typeof Character;
-
 
 
 
@@ -62,7 +58,7 @@ export class StringValidationJSEUtil
             let c: string = string[i]!;;
 
 
-            if(Character.isWhitespace(c) == false) {
+            if(/[\t-\r\x1c-\x20\u1680\u2000-\u2006\u2008-\u200a\u2028\u2029\u205f\u3000]/.test(c) == false) {
 
 
 

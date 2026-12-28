@@ -101,6 +101,10 @@ type HashtableUtil<T = any, U = any> = import('../../util/HashtableUtil.js').Has
 
 
 //Current folder imports from return types, extended types, and scope (deduplicated)
+
+function jr$btext(a: any, unbox: any, text: any): string { return a == null ? 'null' : text ? text(unbox(a)) : String(unbox(a)); }
+function jr$int(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.intValue(); }
+function jr$null(): never { throw new TypeError('null'); }
 //Android
 export class ResourceUtil
     extends Object {
@@ -166,7 +170,7 @@ export class ResourceUtil
 
 
         if(DebugFactory.getInstance() != NoDebug.getInstance()) {
-            PreLogUtil.put(new StringMaker().append(resource)!.append(CommonSeps.getInstance()!.COLON)!.append(value.toString())!.toString(), this, "getResourceId");
+            PreLogUtil.put(new StringMaker().append(resource)!.append(CommonSeps.getInstance()!.COLON)!.append(jr$btext(jr$int(value), jr$int, null))!.toString(), this, "getResourceId");
 
 
         }
@@ -183,7 +187,7 @@ export class ResourceUtil
     public addResource(resource: string, value: Integer){
 
         if(DebugFactory.getInstance() != NoDebug.getInstance()) {
-            PreLogUtil.put(new StringMaker().append(resource)!.append(CommonSeps.getInstance()!.COLON)!.append(value.toString())!.toString(), this, "addResource");
+            PreLogUtil.put(new StringMaker().append(resource)!.append(CommonSeps.getInstance()!.COLON)!.append(jr$btext(jr$int(value), jr$int, null))!.toString(), this, "addResource");
 
 
             if(this.containsDuplicate(resource, value)) {
@@ -219,7 +223,7 @@ export class ResourceUtil
 
                 if(value != integer) {
 
-                    if(value.intValue() == integer.intValue()) {
+                    if(jr$int(value) == jr$int(integer)) {
 
 
 
@@ -261,7 +265,7 @@ export class ResourceUtil
         let integer: Integer = this.hashMap!.get(resource) as unknown as Integer;;
 
 
-        let id: number = integer.intValue()!;;
+        let id: number = jr$int(integer);;
 
 
         let resources: Resources = (this.resources as unknown as Resources);;

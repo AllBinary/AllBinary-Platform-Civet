@@ -49,6 +49,8 @@ type CommonSeps<T = any, U = any> = import('../string/CommonSeps.js').CommonSeps
 
 //Current folder imports from return types, extended types, and scope (deduplicated)
 
+const jr$imul = globalThis.Math.imul;
+
 export class CellPosition extends V {
 
 
@@ -101,7 +103,7 @@ export class CellPosition extends V {
 
         this.row= row;
 
-        this.id= (row * columns) + column;
+        this.id= (jr$imul(row, columns)) + column | 0;
 
     }
 

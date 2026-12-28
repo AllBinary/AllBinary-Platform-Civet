@@ -64,12 +64,18 @@ type CommonStrings<T = any, U = any> = import('../../string/CommonStrings.js').C
 
 //Current folder imports from return types, extended types, and scope (deduplicated)
 
+function jr$big(a: any): any { return (globalThis as any).BigInt(a); }
+function jr$l2i(a: any): number { return typeof a === 'number' ? a | 0 : Number((globalThis as any).BigInt.asIntN(32, a)); }
+function jr$ladd(a: any, b: any): any { if (typeof a === 'number' && typeof b === 'number') { const c = a + b; if (jr$safe(c)) return c; }; return jr$long(jr$big(a) + jr$big(b)); }
+function jr$long(a: any): any { const b = (globalThis as any).BigInt.asIntN(64, a); return b >= -9007199254740991 && b <= 9007199254740991 ? Number(b) : b; }
+function jr$safe(a: number): boolean { return a >= -9007199254740991 && a <= 9007199254740991; }
+
 export class AllBinaryTiledLayer extends Layer implements NamedInterface, PaintableInterface {
 
 
-    cellWidth: number;
+    cellWidth: number= 0;
 
-    cellHeight: number;
+    cellHeight: number= 0;
 
     readonly halfWidth: number;
 
@@ -217,7 +223,7 @@ export class AllBinaryTiledLayer extends Layer implements NamedInterface, Painta
 
 
         //if statement needs to be on the same line and ternary does not work the same way.
-        return this.x + this.getWidth();
+        return this.x + this.getWidth() | 0;
 
     }
 
@@ -227,7 +233,7 @@ export class AllBinaryTiledLayer extends Layer implements NamedInterface, Painta
 
 
         //if statement needs to be on the same line and ternary does not work the same way.
-        return this.y + this.getHeight();
+        return this.y + this.getHeight() | 0;
 
     }
 
@@ -237,7 +243,7 @@ export class AllBinaryTiledLayer extends Layer implements NamedInterface, Painta
 
 
         //if statement needs to be on the same line and ternary does not work the same way.
-        return globalThis.Math.trunc((this.z + this.getDepth()));
+        return jr$l2i(jr$ladd(this.z, this.getDepth()));
 
     }
 

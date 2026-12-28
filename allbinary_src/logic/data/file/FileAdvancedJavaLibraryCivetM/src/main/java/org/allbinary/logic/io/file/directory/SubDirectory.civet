@@ -120,13 +120,13 @@ export class SubDirectory
     search(...args: any[]): any {
 
 
-        if (args.length === 2) return this.search$overload1(args[0], args[1]);
-
-        if (args.length === 1) return this.search$overload2(args[0]);
-
         if (args.length === 2 && typeof args[0] === 'string') return this.search$overload3(args[0], args[1]);
 
         if (args.length === 2 && typeof args[0] === 'number') return this.search$overload4(args[0], args[1]);
+
+        if (args.length === 2) return this.search$overload1(args[0], args[1]);
+
+        if (args.length === 1) return this.search$overload2(args[0]);
 
         throw new TypeError('No matching overload: search'); }
 

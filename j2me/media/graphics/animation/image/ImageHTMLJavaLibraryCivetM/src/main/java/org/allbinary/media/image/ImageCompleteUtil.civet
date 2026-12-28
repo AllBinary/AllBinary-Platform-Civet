@@ -64,6 +64,8 @@ import { PlaynImage } from '../../../../org/microemu/device/playn/PlaynImage.js'
 import { Hashtable } from './Hashtable.js';
 //sameFolderImports - not GWT import - same folder const Hashtable
 
+const jr$fround = globalThis.Math.fround;
+
 export class ImageCompleteUtil
     extends Object {
 
@@ -101,7 +103,7 @@ export class ImageCompleteUtil
         let playnImage: PlaynImage = image as unknown as PlaynImage;;
 
 
-        if(!playnImage!.getImage()!.isReady() && playnImage!.getImage()!.width() + playnImage!.getImage()!.height() == 0) {
+        if(!playnImage!.getImage()!.isReady() && jr$fround(playnImage!.getImage()!.width() + playnImage!.getImage()!.height()) == 0) {
 
             if(timeDelayHelper!.isTime()) {
 
@@ -137,7 +139,7 @@ export class ImageCompleteUtil
         let playnImage: PlaynImage = image as unknown as PlaynImage;;
 
 
-        while(!playnImage!.getImage()!.isReady() && playnImage!.getImage()!.width() + playnImage!.getImage()!.height() == 0) {
+        while(!playnImage!.getImage()!.isReady() && jr$fround(playnImage!.getImage()!.width() + playnImage!.getImage()!.height()) == 0) {
 
             if(timeDelayHelper!.isTime()) {
 

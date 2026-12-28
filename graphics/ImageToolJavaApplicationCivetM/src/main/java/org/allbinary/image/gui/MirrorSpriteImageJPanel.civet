@@ -19,9 +19,9 @@
 
 
 
-import { Exception } from '../../../../java/lang/Exception.js';
+import { Object } from '../../../../java/lang/Object.js';
 
-const Short = (globalThis.java?.lang?.Short ?? class {}) as typeof globalThis.java.lang.Short;
+import { Exception } from '../../../../java/lang/Exception.js';
 
 import { Thread } from '../../../../java/lang/Thread.js';
 
@@ -84,6 +84,12 @@ import { JLayeredPane } from '../../../../javax/swing/JLayeredPane.js';
 import { JPanel } from '../../../../javax/swing/JPanel.js';
 //not GWT import const JPanel
 
+import { GroupLayout } from '../../../../org/jdesktop/layout/GroupLayout.js';
+//not GWT import const GroupLayout
+
+import { LayoutStyle } from '../../../../org/jdesktop/layout/LayoutStyle.js';
+//not GWT import const LayoutStyle
+
 
 
 
@@ -104,8 +110,6 @@ import { JPanel } from '../../../../javax/swing/JPanel.js';
 //Current folder imports from return types, extended types, and scope (deduplicated)
 import { Graphics } from './Graphics.js';
 //sameFolderImports - not GWT import - same folder const Graphics
-import { GroupLayout } from './GroupLayout.js';
-//sameFolderImports - not GWT import - same folder const GroupLayout
 
 export class MirrorSpriteImageJPanel extends JPanel implements ImageProcessorInputCompositeInterface {
 
@@ -136,75 +140,75 @@ export class MirrorSpriteImageJPanel extends JPanel implements ImageProcessorInp
 
 
     public process(){
-        ((outer$MirrorSpriteImageJPanel: MirrorSpriteImageJPanel) => new class extends Thread {
+        ((outer$MirrorSpriteImageJPanel: any) => ((outer$MirrorSpriteImageJPanel: MirrorSpriteImageJPanel) => new class extends Thread {
 
-                public run(){
+                    public run(){
 
-                    let logUtil: LogUtil = LogUtil.getInstance()!;;
-
-
-                    try { 
-                        let generatedBufferedImageArray: BufferedImage[];;
+                        let logUtil: LogUtil = LogUtil.getInstance()!;;
 
 
-                        let imageProcessorInput: ImageProcessorInput = outer$MirrorSpriteImageJPanel.getImageProcessorInput()!;;
+                        try { 
+                            let generatedBufferedImageArray: BufferedImage[];;
 
 
-                        let bufferedImageArray: BufferedImage[] = imageProcessorInput!.getBufferedImageArray()!;;
+                            let imageProcessorInput: ImageProcessorInput = outer$MirrorSpriteImageJPanel.getImageProcessorInput()!;;
 
 
+                            let bufferedImageArray: BufferedImage[] = imageProcessorInput!.getBufferedImageArray()!;;
 
 
 
-                        for (
-                            let index: number = 0;index < bufferedImageArray!.length; index++) {
-                            generatedBufferedImageArray= MirrorImageUtil.getInstance()!.getImages(bufferedImageArray[index]!, outer$MirrorSpriteImageJPanel.verticleJCheckBox!.isSelected(), outer$MirrorSpriteImageJPanel.horizontalJCheckBox!.isSelected());
-
-                            outer$MirrorSpriteImageJPanel.result= BufferedImageUtil2.getInstance()!.createSpriteImage(generatedBufferedImageArray);
-
-                            outer$MirrorSpriteImageJPanel.getParent()!.repaint();
 
 
-                            let file: File = imageProcessorInput!.getFiles()[index]!;;
+                            for (
+                                let index: number = 0;index < bufferedImageArray!.length; index++) {
+                                generatedBufferedImageArray= MirrorImageUtil.getInstance()!.getImages(bufferedImageArray[index]!, outer$MirrorSpriteImageJPanel.verticleJCheckBox!.isSelected(), outer$MirrorSpriteImageJPanel.horizontalJCheckBox!.isSelected());
+
+                                outer$MirrorSpriteImageJPanel.result= BufferedImageUtil2.getInstance()!.createSpriteImage(generatedBufferedImageArray);
+
+                                outer$MirrorSpriteImageJPanel.getParent()!.repaint();
 
 
-                            if(!outer$MirrorSpriteImageJPanel.writeOverOriginalJCheckBox!.isSelected()) {
-
-                                let filePath: string = file.getAbsolutePath()!;;
+                                let file: File = imageProcessorInput!.getFiles()[index]!;;
 
 
-                                let extensionIndex: number = filePath!.indexOf(outer$MirrorSpriteImageJPanel.imageStrings!.PNG_EXTENSION)!;;
+                                if(!outer$MirrorSpriteImageJPanel.writeOverOriginalJCheckBox!.isSelected()) {
 
-                                filePath= filePath!.substring(0, extensionIndex) + "_mirror" + outer$MirrorSpriteImageJPanel.imageStrings!.PNG_EXTENSION;
+                                    let filePath: string = file.getAbsolutePath()!;;
 
-                                logUtil!.putF("Renamed File: " + filePath, this, outer$MirrorSpriteImageJPanel.commonStrings!.RUN);
 
-                                file= new File(filePath);
+                                    let extensionIndex: number = filePath!.indexOf(outer$MirrorSpriteImageJPanel!.imageStrings!.PNG_EXTENSION)!;;
 
+                                    filePath= filePath!.substring(0, extensionIndex) + "_mirror" + outer$MirrorSpriteImageJPanel!.imageStrings!.PNG_EXTENSION;
+
+                                    logUtil!.putF("Renamed File: " + filePath, this, outer$MirrorSpriteImageJPanel!.commonStrings!.RUN);
+
+                                    file= new File(filePath);
+
+
+                                }
+
+
+                                let isWritten: boolean = ImageIO.write(outer$MirrorSpriteImageJPanel.result as unknown as RenderedImage, outer$MirrorSpriteImageJPanel!.imageStrings!.PNG, file)!;;
+
+                                logUtil!.putF("File: " + file + " Wrote: " + isWritten, this, outer$MirrorSpriteImageJPanel!.commonStrings!.RUN);
 
                             }
 
+                        }
+                        catch (caught: any) {
+                            {
+                                const e = caught;
 
-                            let isWritten: boolean = ImageIO.write(outer$MirrorSpriteImageJPanel.result as unknown as RenderedImage, outer$MirrorSpriteImageJPanel.imageStrings!.PNG, file)!;;
+                                logUtil!.put(outer$MirrorSpriteImageJPanel!.commonStrings!.EXCEPTION, this, outer$MirrorSpriteImageJPanel!.commonStrings!.RUN, e);
 
-                            logUtil!.putF("File: " + file + " Wrote: " + isWritten, this, outer$MirrorSpriteImageJPanel.commonStrings!.RUN);
 
+                            }
                         }
 
                     }
-                    catch (caught: any) {
-                        {
-                            const e = caught;
 
-                            logUtil!.put(outer$MirrorSpriteImageJPanel.commonStrings!.EXCEPTION, this, outer$MirrorSpriteImageJPanel.commonStrings!.RUN, e);
-
-
-                        }
-                    }
-
-                }
-
-            }())(this).start();
+                }())(this))(this).start();
 
     }
 
@@ -212,24 +216,24 @@ export class MirrorSpriteImageJPanel extends JPanel implements ImageProcessorInp
     initComponents(){
         this.jLayeredPane1= new JLayeredPane();
 
-        this.jPanel1= ((outer$MirrorSpriteImageJPanel: MirrorSpriteImageJPanel) => new class extends JPanel {
+        this.jPanel1= ((outer$MirrorSpriteImageJPanel: any) => ((outer$MirrorSpriteImageJPanel: MirrorSpriteImageJPanel) => new class extends JPanel {
 
-                public paint(graphics: Graphics){
+                    public paint(graphics: Graphics){
 
-                    if(outer$MirrorSpriteImageJPanel.result != 
-                        null
-                    ) {
-                        graphics.drawImage(outer$MirrorSpriteImageJPanel.result, 0, 0, outer$MirrorSpriteImageJPanel.result.getWidth(
-                                null), outer$MirrorSpriteImageJPanel.result.getHeight(
-                                null), 
-                            null);
+                        if(outer$MirrorSpriteImageJPanel.result != 
+                            null
+                        ) {
+                            graphics.drawImage(outer$MirrorSpriteImageJPanel.result, 0, 0, outer$MirrorSpriteImageJPanel.result.getWidth(
+                                    null), outer$MirrorSpriteImageJPanel.result.getHeight(
+                                    null), 
+                                null);
 
+
+                        }
 
                     }
 
-                }
-
-            }())(this);
+                }())(this))(this);
 
         this.jPanel2= new JPanel();
 
@@ -248,13 +252,13 @@ export class MirrorSpriteImageJPanel extends JPanel implements ImageProcessorInp
         this.jLabel2= new JLabel();
 
 
-        let jPanel1Layout: org.jdesktop.layout.GroupLayout = new org.jdesktop.layout.GroupLayout(this.jPanel1);;
+        let jPanel1Layout: GroupLayout = new GroupLayout(this.jPanel1);;
 
         this.jPanel1!.setLayout(jPanel1Layout);
 
-        jPanel1Layout!.setHorizontalGroup(jPanel1Layout!.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING)!.add(0, 507, Short.MAX_VALUE));
+        jPanel1Layout!.setHorizontalGroup(jPanel1Layout!.createParallelGroup(GroupLayout.LEADING)!.add(0, 507, 32767));
 
-        jPanel1Layout!.setVerticalGroup(jPanel1Layout!.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING)!.add(0, 230, Short.MAX_VALUE));
+        jPanel1Layout!.setVerticalGroup(jPanel1Layout!.createParallelGroup(GroupLayout.LEADING)!.add(0, 230, 32767));
 
         this.imageHeightIsFrameSizeJCheckBox!.setSelected(true);
 
@@ -262,10 +266,10 @@ export class MirrorSpriteImageJPanel extends JPanel implements ImageProcessorInp
 
         this.imageHeightIsFrameSizeJCheckBox!.setEnabled(false);
 
-        this.imageHeightIsFrameSizeJCheckBox!.addActionListener(((outer$MirrorSpriteImageJPanel: MirrorSpriteImageJPanel) => new class extends ActionListener {
+        this.imageHeightIsFrameSizeJCheckBox!.addActionListener(((outer$MirrorSpriteImageJPanel: any) => new class extends Object  {
 
                     public actionPerformed(evt: ActionEvent){
-                        outer$MirrorSpriteImageJPanel.imageHeightIsFrameSizeJCheckBoxActionPerformed(evt);
+                        outer$MirrorSpriteImageJPanel!.imageHeightIsFrameSizeJCheckBoxActionPerformed(evt);
 
                     }
 
@@ -285,43 +289,43 @@ export class MirrorSpriteImageJPanel extends JPanel implements ImageProcessorInp
 
         this.generateJButton!.setText("Generate");
 
-        this.generateJButton!.addActionListener(((outer$MirrorSpriteImageJPanel: MirrorSpriteImageJPanel) => new class extends ActionListener {
+        this.generateJButton!.addActionListener(((outer$MirrorSpriteImageJPanel: any) => new class extends Object  {
 
                     public actionPerformed(evt: ActionEvent){
-                        outer$MirrorSpriteImageJPanel.generateJButtonActionPerformed(evt);
+                        outer$MirrorSpriteImageJPanel!.generateJButtonActionPerformed(evt);
 
                     }
 
                 }())(this));
 
 
-        let jPanel2Layout: org.jdesktop.layout.GroupLayout = new org.jdesktop.layout.GroupLayout(this.jPanel2);;
+        let jPanel2Layout: GroupLayout = new GroupLayout(this.jPanel2);;
 
         this.jPanel2!.setLayout(jPanel2Layout);
 
-        jPanel2Layout!.setHorizontalGroup(jPanel2Layout!.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING)!.add(jPanel2Layout!.createSequentialGroup()!.addContainerGap(org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)!.add(this.verticleJCheckBox)!.addPreferredGap(org.jdesktop.layout.LayoutStyle.UNRELATED)!.add(this.horizontalJCheckBox)!.addPreferredGap(org.jdesktop.layout.LayoutStyle.RELATED)!.add(this.imageHeightIsFrameSizeJCheckBox)!.addPreferredGap(org.jdesktop.layout.LayoutStyle.RELATED)!.add(this.writeOverOriginalJCheckBox)!.addPreferredGap(org.jdesktop.layout.LayoutStyle.RELATED)!.add(this.generateJButton)));
+        jPanel2Layout!.setHorizontalGroup(jPanel2Layout!.createParallelGroup(GroupLayout.LEADING)!.add(jPanel2Layout!.createSequentialGroup()!.addContainerGap(GroupLayout.DEFAULT_SIZE, 32767)!.add(this.verticleJCheckBox)!.addPreferredGap(LayoutStyle.UNRELATED)!.add(this.horizontalJCheckBox)!.addPreferredGap(LayoutStyle.RELATED)!.add(this.imageHeightIsFrameSizeJCheckBox)!.addPreferredGap(LayoutStyle.RELATED)!.add(this.writeOverOriginalJCheckBox)!.addPreferredGap(LayoutStyle.RELATED)!.add(this.generateJButton)));
 
-        jPanel2Layout!.setVerticalGroup(jPanel2Layout!.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING)!.add(jPanel2Layout!.createSequentialGroup()!.add(jPanel2Layout!.createParallelGroup(org.jdesktop.layout.GroupLayout.BASELINE)!.add(this.imageHeightIsFrameSizeJCheckBox, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)!.add(this.horizontalJCheckBox)!.add(this.verticleJCheckBox)!.add(this.writeOverOriginalJCheckBox)!.add(this.generateJButton, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE, 25, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE))!.addContainerGap()));
+        jPanel2Layout!.setVerticalGroup(jPanel2Layout!.createParallelGroup(GroupLayout.LEADING)!.add(jPanel2Layout!.createSequentialGroup()!.add(jPanel2Layout!.createParallelGroup(GroupLayout.BASELINE)!.add(this.imageHeightIsFrameSizeJCheckBox, GroupLayout.DEFAULT_SIZE, GroupLayout.DEFAULT_SIZE, 32767)!.add(this.horizontalJCheckBox)!.add(this.verticleJCheckBox)!.add(this.writeOverOriginalJCheckBox)!.add(this.generateJButton, GroupLayout.PREFERRED_SIZE, 25, GroupLayout.PREFERRED_SIZE))!.addContainerGap()));
 
         this.jLabel2!.setText("Results:");
 
 
-        let jPanel3Layout: org.jdesktop.layout.GroupLayout = new org.jdesktop.layout.GroupLayout(this.jPanel3);;
+        let jPanel3Layout: GroupLayout = new GroupLayout(this.jPanel3);;
 
         this.jPanel3!.setLayout(jPanel3Layout);
 
-        jPanel3Layout!.setHorizontalGroup(jPanel3Layout!.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING)!.add(jPanel3Layout!.createSequentialGroup()!.add(this.jLabel2)!.addContainerGap(448, Short.MAX_VALUE)));
+        jPanel3Layout!.setHorizontalGroup(jPanel3Layout!.createParallelGroup(GroupLayout.LEADING)!.add(jPanel3Layout!.createSequentialGroup()!.add(this.jLabel2)!.addContainerGap(448, 32767)));
 
-        jPanel3Layout!.setVerticalGroup(jPanel3Layout!.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING)!.add(this.jLabel2));
+        jPanel3Layout!.setVerticalGroup(jPanel3Layout!.createParallelGroup(GroupLayout.LEADING)!.add(this.jLabel2));
 
 
-        let layout: org.jdesktop.layout.GroupLayout = new org.jdesktop.layout.GroupLayout(this);;
+        let layout: GroupLayout = new GroupLayout(this);;
 
         this.setLayout(layout);
 
-        layout.setHorizontalGroup(layout.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING)!.add(org.jdesktop.layout.GroupLayout.TRAILING, layout.createSequentialGroup()!.addContainerGap()!.add(this.jPanel3, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)!.addContainerGap())!.add(this.jPanel1, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)!.add(layout.createSequentialGroup()!.add(this.jPanel2, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE)!.addContainerGap(org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)));
+        layout.setHorizontalGroup(layout.createParallelGroup(GroupLayout.LEADING)!.add(GroupLayout.TRAILING, layout.createSequentialGroup()!.addContainerGap()!.add(this.jPanel3, GroupLayout.DEFAULT_SIZE, GroupLayout.DEFAULT_SIZE, 32767)!.addContainerGap())!.add(this.jPanel1, GroupLayout.DEFAULT_SIZE, GroupLayout.DEFAULT_SIZE, 32767)!.add(layout.createSequentialGroup()!.add(this.jPanel2, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)!.addContainerGap(GroupLayout.DEFAULT_SIZE, 32767)));
 
-        layout.setVerticalGroup(layout.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING)!.add(layout.createSequentialGroup()!.add(this.jPanel2, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE, 25, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE)!.addPreferredGap(org.jdesktop.layout.LayoutStyle.RELATED)!.add(this.jPanel3, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE)!.addPreferredGap(org.jdesktop.layout.LayoutStyle.RELATED)!.add(this.jPanel1, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)));
+        layout.setVerticalGroup(layout.createParallelGroup(GroupLayout.LEADING)!.add(layout.createSequentialGroup()!.add(this.jPanel2, GroupLayout.PREFERRED_SIZE, 25, GroupLayout.PREFERRED_SIZE)!.addPreferredGap(LayoutStyle.RELATED)!.add(this.jPanel3, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)!.addPreferredGap(LayoutStyle.RELATED)!.add(this.jPanel1, GroupLayout.DEFAULT_SIZE, GroupLayout.DEFAULT_SIZE, 32767)));
 
     }
 

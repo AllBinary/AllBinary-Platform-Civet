@@ -65,7 +65,7 @@ export class GestureOnlyMotionRecognizer extends MotionRecognizer {
     public constructor(){
 
         super();
-        this.id= GestureOnlyMotionRecognizer.index++;
+        this.id= ((GestureOnlyMotionRecognizer.index= GestureOnlyMotionRecognizer.index + 1 | 0) - 1 | 0);
 
         this.motionGestureRecognizer= new MotionGestureRecognizer(this.id);
 

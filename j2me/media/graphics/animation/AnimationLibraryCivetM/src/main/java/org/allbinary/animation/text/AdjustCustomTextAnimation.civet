@@ -49,9 +49,9 @@ import { CustomTextAnimation } from './CustomTextAnimation.js';
 export class AdjustCustomTextAnimation extends CustomTextAnimation {
 
 
-    dx: number;
+    dx: number= 0;
 
-    dy: number;
+    dy: number= 0;
 
     public constructor(text: string, fontSize: number, dx: number, dy: number, animationBehavior: AnimationBehavior){
         super(text, fontSize, animationBehavior);
@@ -99,7 +99,7 @@ export class AdjustCustomTextAnimation extends CustomTextAnimation {
 
 
     public paintXY(graphics: Graphics, x: number, y: number){
-        super.paintXY(graphics, x + this.dx, y + this.dy);
+        super.paintXY(graphics, (x + this.dx | 0), (y + this.dy | 0));
 
     }
 

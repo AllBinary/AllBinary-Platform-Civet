@@ -98,6 +98,10 @@ import { MouseActionScriptInputData } from './MouseActionScriptInputData.js';
 import { MouseInputAutomationProcessor } from './MouseInputAutomationProcessor.js';
 //sameFolderImports - not GWT import - same folder const MouseInputAutomationProcessor
 
+function jr$int(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.intValue(); }
+function jr$null(): never { throw new TypeError('null'); }
+function jr$scmp(a: any, b: any): number { const size = globalThis.Math.min(a.length, b.length); for (let i = 0; i < size; i++) { const c = a.charCodeAt(i) - b.charCodeAt(i); if (c !== 0) return c; }; return a.length - b.length; }
+
 export class MouseActionScriptInput extends BasicProfileActionScriptInput implements MouseActionScriptInputInterface {
 
 
@@ -161,16 +165,16 @@ export class MouseActionScriptInput extends BasicProfileActionScriptInput implem
                 let childNode: Node = nodeList!.item(index)!;;
 
 
-                if(childNode!.getNodeName()!.compareTo(MouseActionScriptInputData.BUTTONS) == 0) {
+                if(jr$scmp(childNode!.getNodeName(), MouseActionScriptInputData.BUTTONS) == 0) {
 
                     let buttons: string = DomNodeHelper.getTextNodeValue(childNode)!;;
 
-                    this.setButtonClicks(Integer.valueOf(buttons)!.intValue());
+                    this.setButtonClicks(jr$int(new Integer(buttons)));
 
 
                 }
 
-                else  if(childNode!.getNodeName()!.compareTo(MouseActionScriptInputData.MOVE) == 0) {
+                else  if(jr$scmp(childNode!.getNodeName(), MouseActionScriptInputData.MOVE) == 0) {
 
                     let mouseXNode: Node = DomSearchHelper.getNode(MouseActionScriptInputData.MOVE_X, childNode!.getChildNodes())!;;
 
@@ -178,7 +182,7 @@ export class MouseActionScriptInput extends BasicProfileActionScriptInput implem
                     let mouseXString: string = DomNodeHelper.getTextNodeValue(mouseXNode)!;;
 
 
-                    let mouseXInteger: Integer = Integer.valueOf(mouseXString)!;;
+                    let mouseXInteger: Integer = new Integer(mouseXString);;
 
 
                     let mouseYNode: Node = DomSearchHelper.getNode(MouseActionScriptInputData.MOVE_Y, childNode!.getChildNodes())!;;
@@ -187,10 +191,10 @@ export class MouseActionScriptInput extends BasicProfileActionScriptInput implem
                     let mouseYString: string = DomNodeHelper.getTextNodeValue(mouseYNode)!;;
 
 
-                    let mouseYInteger: Integer = Integer.valueOf(mouseYString)!;;
+                    let mouseYInteger: Integer = new Integer(mouseYString);;
 
 
-                    let newPoint: Point = new Point(mouseXInteger!.intValue(), mouseYInteger!.intValue());;
+                    let newPoint: Point = new Point(jr$int(mouseXInteger), jr$int(mouseYInteger));;
 
                     this.setPoint(newPoint);
 

@@ -379,6 +379,10 @@ import { DemoCanvasProgressUtil } from './DemoCanvasProgressUtil.js';
 import { DemoGameRunnable } from './DemoGameRunnable.js';
 //sameFolderImports - not GWT import - same folder const DemoGameRunnable
 
+function jr$btext(a: any, unbox: any, text: any): string { return a == null ? 'null' : text ? text(unbox(a)) : String(unbox(a)); }
+function jr$int(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.intValue(); }
+function jr$null(): never { throw new TypeError('null'); }
+
 export class DemoCanvas extends RunnableCanvas implements GameCanvasRunnableInterface, MenuListener, DisplayChangeEventListener, DemoPaintableInterface {
 
 
@@ -582,7 +586,7 @@ export class DemoCanvas extends RunnableCanvas implements GameCanvasRunnableInte
                 let list: BasicArrayList = LockableFeatureFactory.getInstance()!.getList()!;;
 
 
-                if(list.size() > 0 && !inApplicationPurchaseFactory!.isPurchased(list.get(0) as unknown as LockableFeature)) {
+                if(list.size() > 0 &&  !inApplicationPurchaseFactory!.isPurchased(list.get(0) as unknown as LockableFeature)) {
                     commandList!.add(gameCommandsFactory!.BUY_COMMAND);
 
 
@@ -881,9 +885,15 @@ export class DemoCanvas extends RunnableCanvas implements GameCanvasRunnableInte
 
     }
 
-    //@Synchronized //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
 
     public pause(){
+
+
+        //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
+        //synchronized(this.lockObject) 
+
+        //mutex.withLock
+
         this.close();
 
         this.setPaused(true);
@@ -892,11 +902,19 @@ export class DemoCanvas extends RunnableCanvas implements GameCanvasRunnableInte
 
         this.gameCanvas!.pause();
 
+
+
     }
 
-    //@Synchronized //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
 
     public unPause(){
+
+
+        //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
+        //synchronized(this.lockObject) 
+
+        //mutex.withLock
+
         this.open();
 
         this.gameCanvas!.unPause();
@@ -904,6 +922,8 @@ export class DemoCanvas extends RunnableCanvas implements GameCanvasRunnableInte
         this.gameRunnable= this.gameCanvas!.gameRunnable;
 
         this.setPaused(false);
+
+
 
     }
 
@@ -1010,17 +1030,25 @@ export class DemoCanvas extends RunnableCanvas implements GameCanvasRunnableInte
 
     }
 
-    //@Synchronized //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
 
     public processGameOver(){
+
+
+        //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
+        //synchronized(this.lockObject) 
+
+        //mutex.withLock
+
         this.logUtil!.putF("Not Implemented since not a game", this, "setGameOver");
+
+
 
     }
 
 
     demoStateChange(){
 
-        let newState: number = this.state + 1;;
+        let newState: number = this.state + 1 | 0;;
 
 
         if(newState > 2) {
@@ -1070,7 +1098,7 @@ export class DemoCanvas extends RunnableCanvas implements GameCanvasRunnableInte
     readonly SET_STATE: string = "setState";
 
     updateDemoState(){
-        PreLogUtil.put(SmallIntegerSingletonFactory.getInstance()!.createInstance(this.state)!.toString(), this, this.SET_STATE);
+        PreLogUtil.put(jr$btext(jr$int(SmallIntegerSingletonFactory.getInstance()!.createInstance(this.state)), jr$int, null), this, this.SET_STATE);
 
         this.getBasicGameDemoPaintable()!.setState(this.state);
 
@@ -1320,7 +1348,7 @@ export class DemoCanvas extends RunnableCanvas implements GameCanvasRunnableInte
         let isDefault: boolean = J2MEUtil.isHTML()!;;
 
 
-        if(this.gameCanvas != NullGameCanvas.getInstance() && (this.gameCanvas!.isRunning() || isDefault || SWTUtil.isSWT) && !(this.gameCanvas!.getType() == 1)) {
+        if(this.gameCanvas != NullGameCanvas.getInstance() && (this.gameCanvas!.isRunning() || isDefault || SWTUtil.isSWT) &&  !(this.gameCanvas!.getType() == 1)) {
             this.gameRunnable= this.gameCanvas!.gameRunnable;
 
             PreLogUtil.put("Showing Game", this, METHOD_NAME);
@@ -1424,7 +1452,7 @@ export class DemoCanvas extends RunnableCanvas implements GameCanvasRunnableInte
 
             if(features.isDefault(openGLFeatureFactory!.OPENGL_AS_GAME_THREAD)) {
 
-                while(this.gameCanvas == NullGameCanvas.getInstance() || !this.gameCanvas!.isInitialized()) {
+                while(this.gameCanvas == NullGameCanvas.getInstance() ||  !this.gameCanvas!.isInitialized()) {
                     this.loopTimeHelper!.setStartTimeTNT();
 
                     this.processGame();
@@ -1464,13 +1492,7 @@ export class DemoCanvas extends RunnableCanvas implements GameCanvasRunnableInte
             }
 
             else {
-
-                while(this.isRunning()) {
-                    this.run3();
-
-                }
-
-                this.end();
+                this.runCanvasLoop();
 
 
             }
@@ -1487,6 +1509,20 @@ export class DemoCanvas extends RunnableCanvas implements GameCanvasRunnableInte
         }
 
         this.logUtil!.putF(this.commonStrings!.END_RUNNABLE, this, this.commonStrings!.RUN);
+
+    }
+
+
+    //@Throws(Exception.constructor)
+
+    runCanvasLoop(){
+
+        while(this.isRunning()) {
+            this.run3();
+
+        }
+
+        this.end();
 
     }
 

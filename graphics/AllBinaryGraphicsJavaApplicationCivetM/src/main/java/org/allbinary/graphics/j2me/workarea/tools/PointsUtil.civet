@@ -58,6 +58,10 @@ type BasicArrayList<T = any, U = any> = import('../../../../util/BasicArrayList.
 
 //Current folder imports from return types, extended types, and scope (deduplicated)
 
+function jr$d2i(a: number): number { return a > -2147483649 && a < 2147483648 ? a | 0 : a !== a ? 0 : a > 0 ? 2147483647 : -2147483648; }
+function jr$null(): never { throw new TypeError('null'); }
+function jr$num(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.doubleValue ? a.doubleValue() : a.longValue ? a.longValue() : a.valueOf(); }
+
 export class PointsUtil
     extends Object {
 
@@ -81,7 +85,7 @@ export class PointsUtil
 
 
         //if statement needs to be on the same line and ternary does not work the same way.
-        return VectorRotationGenerator.getInstance()!.getListAtAngle(fulcrumPoint!.getX(), fulcrumPoint!.getY(), pointVector, AngleFactory.getInstance()!.getAt(angle.intValue()));;
+        return VectorRotationGenerator.getInstance()!.getListAtAngle(fulcrumPoint!.getX(), fulcrumPoint!.getY(), pointVector, AngleFactory.getInstance()!.getAt(jr$d2i(jr$num(angle))));;
 
     }
 

@@ -63,6 +63,9 @@ type CommonStrings<T = any, U = any> = import('../../../string/CommonStrings.js'
 import { GameGraphicsResourceUtil } from './GameGraphicsResourceUtil.js';
 //sameFolderImports - not GWT import - same folder const GameGraphicsResourceUtil
 
+function jr$int(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.intValue(); }
+function jr$null(): never { throw new TypeError('null'); }
+
 export class BasicGameResources
     extends Object {
 
@@ -84,10 +87,10 @@ export class BasicGameResources
     public init(ROOT: string, SIZE: string[]){
 
         try { 
-            let scale: number = GameConfigurationCentral.getInstance()!.SCALE.getValue()!.intValue()!;;
+            let scale: number = jr$int(GameConfigurationCentral.getInstance()!.SCALE.getValue());;
 
 
-            if(scale > 1 && scale - 1 < SIZE.length) {
+            if(scale > 1 && (scale - 1 | 0) < SIZE.length) {
                 this.append(ROOT, SIZE[scale - 1]!);
 
 

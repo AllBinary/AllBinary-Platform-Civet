@@ -323,14 +323,14 @@ export class CollidableUnitBehavior extends CollidableRTSBehavior {
 
         if(ownerLayer!.getXP() < unitLayer!.getXP() && ownerLayer!.getX2() > unitLayer!.getXP()) {
 
-            let diff: number = ownerLayer!.getWidth() + 1;;
+            let diff: number = ownerLayer!.getWidth() + 1 | 0;;
 
-            this.layerPartialCellPositionsUtil!.getAllDXY(basicGeographicMap, ownerLayer,  -diff, 0, partialPositionList);
+            this.layerPartialCellPositionsUtil!.getAllDXY(basicGeographicMap, ownerLayer, ( -diff | 0), 0, partialPositionList);
 
 
             if(!dropCellPositionHistory!.anyCellPositionWithDrop(partialPositionList)) {
 
-                let x: number = unitLayer!.getXP() - diff;;
+                let x: number = unitLayer!.getXP() - diff | 0;;
 
 
                 let y: number = ownerLayer!.getYP()!;;
@@ -349,7 +349,7 @@ export class CollidableUnitBehavior extends CollidableRTSBehavior {
 
             if(!dropCellPositionHistory!.anyCellPositionWithDrop(partialPositionList)) {
 
-                let x: number = unitLayer!.getXP() + diff;;
+                let x: number = unitLayer!.getXP() + diff | 0;;
 
 
                 let y: number = unitLayer!.getYP()!;;
@@ -369,9 +369,9 @@ export class CollidableUnitBehavior extends CollidableRTSBehavior {
 
         if(ownerLayer!.getYP() < unitLayer!.getYP() && ownerLayer!.getY2() > unitLayer!.getYP()) {
 
-            let diff: number = ownerLayer!.getHeight() + 1;;
+            let diff: number = ownerLayer!.getHeight() + 1 | 0;;
 
-            this.layerPartialCellPositionsUtil!.getAllDXY(basicGeographicMap, ownerLayer, 0,  -diff, partialPositionList);
+            this.layerPartialCellPositionsUtil!.getAllDXY(basicGeographicMap, ownerLayer, 0, ( -diff | 0), partialPositionList);
 
 
             if(!dropCellPositionHistory!.anyCellPositionWithDrop(partialPositionList)) {
@@ -379,7 +379,7 @@ export class CollidableUnitBehavior extends CollidableRTSBehavior {
                 let x: number = ownerLayer!.getXP()!;;
 
 
-                let y: number = unitLayer!.getYP() - diff;;
+                let y: number = unitLayer!.getYP() - diff | 0;;
 
                 x= tiledLayerUtil!.keepOnMapX(tiledLayer, x, ownerLayer!.getWidth());
 
@@ -398,7 +398,7 @@ export class CollidableUnitBehavior extends CollidableRTSBehavior {
                 let x: number = unitLayer!.getXP()!;;
 
 
-                let y: number = unitLayer!.getYP() + diff;;
+                let y: number = unitLayer!.getYP() + diff | 0;;
 
                 x= tiledLayerUtil!.keepOnMapX(tiledLayer, x, unitLayer!.getWidth());
 

@@ -79,6 +79,9 @@ import { VectorInfo } from '../../../org/allbinary/vector/VectorInfo.js';
 import { VectorAnimationUtil } from './VectorAnimationUtil.js';
 //sameFolderImports - not GWT import - same folder const VectorAnimationUtil
 
+function jr$div(a: number, b: number): number { if (b === 0) jr$zero(); return a / b | 0; }
+function jr$zero(): never { const type: any = (globalThis as any).java?.lang?.ArithmeticException; if (type) throw new type("/ by zero"); const e: any = new Error("/ by zero"); e.name = "java.lang.ArithmeticException"; throw e; }
+
 export class VectorRotationGenerator
     extends Object {
 
@@ -135,10 +138,10 @@ export class VectorRotationGenerator
             let totalAngle: number = this.angleFactory!.TOTAL_ANGLE;;
 
 
-            let angleIncrement: number = globalThis.Math.trunc(totalAngle / frames);;
+            let angleIncrement: number = jr$div(totalAngle, frames);;
 
 
-            let pointsBasicArrayList: BasicArrayList = new BasicArrayListS(globalThis.Math.trunc(totalAngle / angleIncrement));;
+            let pointsBasicArrayList: BasicArrayList = new BasicArrayListS(jr$div(totalAngle, angleIncrement));;
 
 
             let pointBasicArrayList: BasicArrayList = new BasicArrayListS(points.length);;
@@ -166,7 +169,7 @@ export class VectorRotationGenerator
             while(index < totalAngle) {
                 pointsBasicArrayList!.add(this.getListAtAngle(width, height, pointBasicArrayList, this.angleFactory!.getAt(index)));
 
-                index += angleIncrement;
+                index= index + angleIncrement | 0;
 
             }
 

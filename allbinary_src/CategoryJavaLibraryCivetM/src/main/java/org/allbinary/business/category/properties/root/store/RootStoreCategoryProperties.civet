@@ -139,7 +139,7 @@ export class RootStoreCategoryProperties
 
     category: string;
 
-    isRealRoot: boolean;
+    __f_isRealRoot: boolean= false;
 
     webAppAbPath: AbPath;
 
@@ -176,7 +176,7 @@ export class RootStoreCategoryProperties
 
         this.category= CategoryData.getInstance()!.ROOTCATEGORY;
 
-        this.isRealRoot= true;
+        this.__f_isRealRoot= true;
 
         this.initPath();
 
@@ -194,7 +194,7 @@ export class RootStoreCategoryProperties
 
 
         if(StringValidationUtil.getInstance()!.isEmpty(this.category)) {
-            this.isRealRoot= true;
+            this.__f_isRealRoot= true;
 
             this.category= CategoryData.getInstance()!.ROOTCATEGORY;
 
@@ -220,7 +220,7 @@ export class RootStoreCategoryProperties
 
 
         if(StringValidationUtil.getInstance()!.isEmpty(this.category)) {
-            this.isRealRoot= true;
+            this.__f_isRealRoot= true;
 
             this.category= CategoryData.getInstance()!.ROOTCATEGORY;
 
@@ -238,7 +238,7 @@ export class RootStoreCategoryProperties
         this.transformInfoInterface= transformInfoInterface;
 
 
-        let categoryPath: string = .toCharArray();;
+        let categoryPath: string = (categoryPropertiesHashMap!.get(CategoryData.getInstance()!.NAME) as string);;
 
         this.abPath= new AbPath(categoryPath, StringUtil.getInstance()!.EMPTY_STRING);
 
@@ -246,7 +246,7 @@ export class RootStoreCategoryProperties
 
 
         if(StringValidationUtil.getInstance()!.isEmpty(this.category)) {
-            this.isRealRoot= true;
+            this.__f_isRealRoot= true;
 
             this.category= CategoryData.getInstance()!.ROOTCATEGORY;
 
@@ -287,7 +287,7 @@ export class RootStoreCategoryProperties
 
 
         //if statement needs to be on the same line and ternary does not work the same way.
-        return this.isRealRoot;
+        return this.__f_isRealRoot;
 
     }
 

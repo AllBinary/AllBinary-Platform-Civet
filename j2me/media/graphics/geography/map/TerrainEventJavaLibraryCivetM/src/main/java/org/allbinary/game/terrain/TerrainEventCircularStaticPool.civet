@@ -67,6 +67,8 @@ export class TerrainEventCircularStaticPool
     }
 
 
+    readonly lockObject: any = {};
+
     EVENT_POOL: AllBinaryEventCircularPool = new AllBinaryEventCircularPool(20);
 
     public init(){
@@ -76,9 +78,15 @@ export class TerrainEventCircularStaticPool
 
 
     //@Throws(Exception.constructor)
-    //@Synchronized //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
 
     public getNext(basicTerrainInfo: BasicTerrainInfo): TerrainEvent{
+
+
+        //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
+        //synchronized(this.lockObject) 
+
+        //mutex.withLock
+
 
         let trackingEvent: TerrainEvent = this.EVENT_POOL.getNextInstance() as unknown as TerrainEvent;;
 
@@ -89,6 +97,8 @@ export class TerrainEventCircularStaticPool
 
         //if statement needs to be on the same line and ternary does not work the same way.
         return trackingEvent;
+
+
 
     }
 

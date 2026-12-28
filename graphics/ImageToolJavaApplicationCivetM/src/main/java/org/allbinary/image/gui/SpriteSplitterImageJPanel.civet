@@ -19,11 +19,11 @@
 
 
 
+import { Object } from '../../../../java/lang/Object.js';
+
 import { Exception } from '../../../../java/lang/Exception.js';
 
 import { Integer } from '../../../../java/lang/Integer.js';
-
-const Short = (globalThis.java?.lang?.Short ?? class {}) as typeof globalThis.java.lang.Short;
 
 import { Thread } from '../../../../java/lang/Thread.js';
 
@@ -135,6 +135,9 @@ import { LayoutStyle } from '../../../../javax/swing/LayoutStyle.js';
 import { Graphics } from './Graphics.js';
 //sameFolderImports - not GWT import - same folder const Graphics
 
+function jr$int(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.intValue(); }
+function jr$null(): never { throw new TypeError('null'); }
+
 export class SpriteSplitterImageJPanel extends JPanel implements ImageProcessedVisitor {
 
 
@@ -164,53 +167,53 @@ export class SpriteSplitterImageJPanel extends JPanel implements ImageProcessedV
 
 
     public process(){
-        ((outer$SpriteSplitterImageJPanel: SpriteSplitterImageJPanel) => new class extends Thread {
+        ((outer$SpriteSplitterImageJPanel: any) => ((outer$SpriteSplitterImageJPanel: SpriteSplitterImageJPanel) => new class extends Thread {
 
-                public run(){
+                    public run(){
 
-                    let logUtil: LogUtil = LogUtil.getInstance()!;;
-
-
-                    try { 
-                        let spriteSplitterUtil: SpriteSplitterUtil = SpriteSplitterUtil.getInstance()!;;
+                        let logUtil: LogUtil = LogUtil.getInstance()!;;
 
 
-                        let spriteType: string = outer$SpriteSplitterImageJPanel.spriteTypeJComboBox!.getSelectedItem() as string;;
+                        try { 
+                            let spriteSplitterUtil: SpriteSplitterUtil = SpriteSplitterUtil.getInstance()!;;
 
 
-                        let totalFrames: Integer = Integer.valueOf(outer$SpriteSplitterImageJPanel.totalFramesJComboBox!.getSelectedItem() as string)!;;
+                            let spriteType: string = outer$SpriteSplitterImageJPanel!.spriteTypeJComboBox!.getSelectedItem() as string;;
 
 
-                        let totalAnimations: Integer = Integer.valueOf(outer$SpriteSplitterImageJPanel.totalAnimationsJComboBox!.getSelectedItem() as string)!;;
+                            let totalFrames: Integer = new Integer(outer$SpriteSplitterImageJPanel!.totalFramesJComboBox!.getSelectedItem() as string);;
 
 
-                        let widthReduction: number = Integer.valueOf(outer$SpriteSplitterImageJPanel.widthReductionTextField!.getText())!;;
+                            let totalAnimations: Integer = new Integer(outer$SpriteSplitterImageJPanel!.totalAnimationsJComboBox!.getSelectedItem() as string);;
 
 
-                        let heightReduction: number = Integer.valueOf(outer$SpriteSplitterImageJPanel.heightReductionTextField!.getText())!;;
+                            let widthReduction: number = jr$int(new Integer(outer$SpriteSplitterImageJPanel!.widthReductionTextField!.getText()));;
 
 
-                        let increaseWidth: number = Integer.valueOf(outer$SpriteSplitterImageJPanel.increaseWidthTextField!.getText())!;;
+                            let heightReduction: number = jr$int(new Integer(outer$SpriteSplitterImageJPanel!.heightReductionTextField!.getText()));;
 
 
-                        let increaseHeight: number = Integer.valueOf(outer$SpriteSplitterImageJPanel.increaseHeightTextField!.getText())!;;
+                            let increaseWidth: number = jr$int(new Integer(outer$SpriteSplitterImageJPanel!.increaseWidthTextField!.getText()));;
 
-                        spriteSplitterUtil!.process(outer$SpriteSplitterImageJPanel.getImageProcessorInput(), totalFrames, totalAnimations, widthReduction, heightReduction, increaseWidth, increaseHeight, spriteType, outer$SpriteSplitterImageJPanel);
 
-                    }
-                    catch (caught: any) {
-                        {
-                            const e = caught;
+                            let increaseHeight: number = jr$int(new Integer(outer$SpriteSplitterImageJPanel!.increaseHeightTextField!.getText()));;
 
-                            logUtil!.put(outer$SpriteSplitterImageJPanel.commonStrings!.EXCEPTION, this, outer$SpriteSplitterImageJPanel.commonStrings!.RUN, e);
-
+                            spriteSplitterUtil!.process(outer$SpriteSplitterImageJPanel.getImageProcessorInput(), jr$int(totalFrames), jr$int(totalAnimations), widthReduction, heightReduction, increaseWidth, increaseHeight, spriteType, outer$SpriteSplitterImageJPanel);
 
                         }
+                        catch (caught: any) {
+                            {
+                                const e = caught;
+
+                                logUtil!.put(outer$SpriteSplitterImageJPanel!.commonStrings!.EXCEPTION, this, outer$SpriteSplitterImageJPanel!.commonStrings!.RUN, e);
+
+
+                            }
+                        }
+
                     }
 
-                }
-
-            }())(this).start();
+                }())(this))(this).start();
 
     }
 
@@ -222,24 +225,24 @@ export class SpriteSplitterImageJPanel extends JPanel implements ImageProcessedV
 
         this.jLabel5= new JLabel();
 
-        this.jPanel1= ((outer$SpriteSplitterImageJPanel: SpriteSplitterImageJPanel) => new class extends JPanel {
+        this.jPanel1= ((outer$SpriteSplitterImageJPanel: any) => ((outer$SpriteSplitterImageJPanel: SpriteSplitterImageJPanel) => new class extends JPanel {
 
-                public paint(graphics: Graphics){
+                    public paint(graphics: Graphics){
 
-                    if(outer$SpriteSplitterImageJPanel.result != 
-                        null
-                    ) {
-                        graphics.drawImage(outer$SpriteSplitterImageJPanel.result, 0, 0, outer$SpriteSplitterImageJPanel.result.getWidth(
-                                null), outer$SpriteSplitterImageJPanel.result.getHeight(
-                                null), 
-                            null);
+                        if(outer$SpriteSplitterImageJPanel.result != 
+                            null
+                        ) {
+                            graphics.drawImage(outer$SpriteSplitterImageJPanel.result, 0, 0, outer$SpriteSplitterImageJPanel.result.getWidth(
+                                    null), outer$SpriteSplitterImageJPanel.result.getHeight(
+                                    null), 
+                                null);
 
+
+                        }
 
                     }
 
-                }
-
-            }())(this);
+                }())(this))(this);
 
         this.jLabel4= new JLabel();
 
@@ -259,7 +262,7 @@ export class SpriteSplitterImageJPanel extends JPanel implements ImageProcessedV
         let size: number = 70;;
 
 
-        let animationStringArray2: string[] = new Array(size - 1);;
+        let animationStringArray2: string[] = new Array(size - 1).fill(null);;
 
 
 
@@ -278,7 +281,7 @@ export class SpriteSplitterImageJPanel extends JPanel implements ImageProcessedV
         this.totalAnimationsJComboBox= new JComboBox();
 
 
-        let animationStringArray: string[] = new Array(size - 1);;
+        let animationStringArray: string[] = new Array(size - 1).fill(null);;
 
 
 
@@ -310,10 +313,10 @@ export class SpriteSplitterImageJPanel extends JPanel implements ImageProcessedV
 
         this.writeOverOriginalJCheckBox!.setText("Write Over Original");
 
-        this.writeOverOriginalJCheckBox!.addActionListener(((outer$SpriteSplitterImageJPanel: SpriteSplitterImageJPanel) => new class extends ActionListener {
+        this.writeOverOriginalJCheckBox!.addActionListener(((outer$SpriteSplitterImageJPanel: any) => new class extends Object  {
 
                     public actionPerformed(evt: ActionEvent){
-                        outer$SpriteSplitterImageJPanel.writeOverOriginalJCheckBoxActionPerformed(evt);
+                        outer$SpriteSplitterImageJPanel!.writeOverOriginalJCheckBoxActionPerformed(evt);
 
                     }
 
@@ -321,10 +324,10 @@ export class SpriteSplitterImageJPanel extends JPanel implements ImageProcessedV
 
         this.widthReductionTextField!.setText(CommonPhoneStrings.getInstance()!.ZERO);
 
-        this.widthReductionTextField!.addActionListener(((outer$SpriteSplitterImageJPanel: SpriteSplitterImageJPanel) => new class extends ActionListener {
+        this.widthReductionTextField!.addActionListener(((outer$SpriteSplitterImageJPanel: any) => new class extends Object  {
 
                     public actionPerformed(evt: ActionEvent){
-                        outer$SpriteSplitterImageJPanel.widthReductionTextFieldActionPerformed(evt);
+                        outer$SpriteSplitterImageJPanel!.widthReductionTextFieldActionPerformed(evt);
 
                     }
 
@@ -339,9 +342,9 @@ export class SpriteSplitterImageJPanel extends JPanel implements ImageProcessedV
 
         this.jPanel1!.setLayout(jPanel1Layout);
 
-        jPanel1Layout!.setHorizontalGroup(jPanel1Layout!.createParallelGroup(GroupLayout.Alignment.LEADING)!.addGroup(jPanel1Layout!.createSequentialGroup()!.addComponent(this.jLabel4)!.addGap(0, 0, Short.MAX_VALUE)));
+        jPanel1Layout!.setHorizontalGroup(jPanel1Layout!.createParallelGroup(GroupLayout.Alignment.LEADING)!.addGroup(jPanel1Layout!.createSequentialGroup()!.addComponent(this.jLabel4)!.addGap(0, 0, 32767)));
 
-        jPanel1Layout!.setVerticalGroup(jPanel1Layout!.createParallelGroup(GroupLayout.Alignment.LEADING)!.addGroup(jPanel1Layout!.createSequentialGroup()!.addComponent(this.jLabel4)!.addGap(0, 184, Short.MAX_VALUE)));
+        jPanel1Layout!.setVerticalGroup(jPanel1Layout!.createParallelGroup(GroupLayout.Alignment.LEADING)!.addGroup(jPanel1Layout!.createSequentialGroup()!.addComponent(this.jLabel4)!.addGap(0, 184, 32767)));
 
         this.jLabel6!.setText("Less Height:");
 
@@ -349,10 +352,10 @@ export class SpriteSplitterImageJPanel extends JPanel implements ImageProcessedV
 
         this.generateJButton!.setText("Generate");
 
-        this.generateJButton!.addActionListener(((outer$SpriteSplitterImageJPanel: SpriteSplitterImageJPanel) => new class extends ActionListener {
+        this.generateJButton!.addActionListener(((outer$SpriteSplitterImageJPanel: any) => new class extends Object  {
 
                     public actionPerformed(evt: ActionEvent){
-                        outer$SpriteSplitterImageJPanel.generateJButtonActionPerformed(evt);
+                        outer$SpriteSplitterImageJPanel!.generateJButtonActionPerformed(evt);
 
                     }
 
@@ -362,10 +365,10 @@ export class SpriteSplitterImageJPanel extends JPanel implements ImageProcessedV
 
         this.totalFramesJComboBox!.setSelectedIndex(1);
 
-        this.totalFramesJComboBox!.addActionListener(((outer$SpriteSplitterImageJPanel: SpriteSplitterImageJPanel) => new class extends ActionListener {
+        this.totalFramesJComboBox!.addActionListener(((outer$SpriteSplitterImageJPanel: any) => new class extends Object  {
 
                     public actionPerformed(evt: ActionEvent){
-                        outer$SpriteSplitterImageJPanel.totalFramesJComboBoxActionPerformed(evt);
+                        outer$SpriteSplitterImageJPanel!.totalFramesJComboBoxActionPerformed(evt);
 
                     }
 
@@ -375,10 +378,10 @@ export class SpriteSplitterImageJPanel extends JPanel implements ImageProcessedV
 
         this.totalAnimationsJComboBox!.setSelectedIndex(3);
 
-        this.totalAnimationsJComboBox!.addActionListener(((outer$SpriteSplitterImageJPanel: SpriteSplitterImageJPanel) => new class extends ActionListener {
+        this.totalAnimationsJComboBox!.addActionListener(((outer$SpriteSplitterImageJPanel: any) => new class extends Object  {
 
                     public actionPerformed(evt: ActionEvent){
-                        outer$SpriteSplitterImageJPanel.totalAnimationsJComboBoxActionPerformed(evt);
+                        outer$SpriteSplitterImageJPanel!.totalAnimationsJComboBoxActionPerformed(evt);
 
                     }
 
@@ -386,10 +389,10 @@ export class SpriteSplitterImageJPanel extends JPanel implements ImageProcessedV
 
         this.jLabel3!.setText("Type:");
 
-        this.spriteTypeJComboBox!.addActionListener(((outer$SpriteSplitterImageJPanel: SpriteSplitterImageJPanel) => new class extends ActionListener {
+        this.spriteTypeJComboBox!.addActionListener(((outer$SpriteSplitterImageJPanel: any) => new class extends Object  {
 
                     public actionPerformed(evt: ActionEvent){
-                        outer$SpriteSplitterImageJPanel.spriteTypeJComboBoxActionPerformed(evt);
+                        outer$SpriteSplitterImageJPanel!.spriteTypeJComboBoxActionPerformed(evt);
 
                     }
 
@@ -400,18 +403,18 @@ export class SpriteSplitterImageJPanel extends JPanel implements ImageProcessedV
 
         this.jPanel2!.setLayout(jPanel2Layout);
 
-        jPanel2Layout!.setHorizontalGroup(jPanel2Layout!.createParallelGroup(GroupLayout.Alignment.LEADING)!.addGroup(GroupLayout.Alignment.TRAILING, jPanel2Layout!.createSequentialGroup()!.addContainerGap()!.addComponent(this.jLabel1)!.addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)!.addComponent(this.totalFramesJComboBox, GroupLayout.PREFERRED_SIZE, 48, GroupLayout.PREFERRED_SIZE)!.addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)!.addComponent(this.jLabel2)!.addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)!.addComponent(this.totalAnimationsJComboBox, GroupLayout.PREFERRED_SIZE, 39, GroupLayout.PREFERRED_SIZE)!.addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)!.addComponent(this.jLabel3)!.addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)!.addComponent(this.spriteTypeJComboBox, GroupLayout.PREFERRED_SIZE, 172, GroupLayout.PREFERRED_SIZE)!.addContainerGap(GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)));
+        jPanel2Layout!.setHorizontalGroup(jPanel2Layout!.createParallelGroup(GroupLayout.Alignment.LEADING)!.addGroup(GroupLayout.Alignment.TRAILING, jPanel2Layout!.createSequentialGroup()!.addContainerGap()!.addComponent(this.jLabel1)!.addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)!.addComponent(this.totalFramesJComboBox, GroupLayout.PREFERRED_SIZE, 48, GroupLayout.PREFERRED_SIZE)!.addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)!.addComponent(this.jLabel2)!.addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)!.addComponent(this.totalAnimationsJComboBox, GroupLayout.PREFERRED_SIZE, 39, GroupLayout.PREFERRED_SIZE)!.addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)!.addComponent(this.jLabel3)!.addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)!.addComponent(this.spriteTypeJComboBox, GroupLayout.PREFERRED_SIZE, 172, GroupLayout.PREFERRED_SIZE)!.addContainerGap(GroupLayout.DEFAULT_SIZE, 32767)));
 
-        jPanel2Layout!.setVerticalGroup(jPanel2Layout!.createParallelGroup(GroupLayout.Alignment.LEADING)!.addGroup(jPanel2Layout!.createSequentialGroup()!.addContainerGap(GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)!.addGroup(jPanel2Layout!.createParallelGroup(GroupLayout.Alignment.BASELINE)!.addComponent(this.jLabel1)!.addComponent(this.totalFramesJComboBox, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)!.addComponent(this.jLabel2)!.addComponent(this.totalAnimationsJComboBox, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)!.addComponent(this.jLabel3)!.addComponent(this.spriteTypeJComboBox, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE))));
+        jPanel2Layout!.setVerticalGroup(jPanel2Layout!.createParallelGroup(GroupLayout.Alignment.LEADING)!.addGroup(jPanel2Layout!.createSequentialGroup()!.addContainerGap(GroupLayout.DEFAULT_SIZE, 32767)!.addGroup(jPanel2Layout!.createParallelGroup(GroupLayout.Alignment.BASELINE)!.addComponent(this.jLabel1)!.addComponent(this.totalFramesJComboBox, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)!.addComponent(this.jLabel2)!.addComponent(this.totalAnimationsJComboBox, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)!.addComponent(this.jLabel3)!.addComponent(this.spriteTypeJComboBox, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE))));
 
         this.jLabel7!.setText("More Width:");
 
         this.increaseWidthTextField!.setText(CommonPhoneStrings.getInstance()!.ZERO);
 
-        this.increaseWidthTextField!.addActionListener(((outer$SpriteSplitterImageJPanel: SpriteSplitterImageJPanel) => new class extends ActionListener {
+        this.increaseWidthTextField!.addActionListener(((outer$SpriteSplitterImageJPanel: any) => new class extends Object  {
 
                     public actionPerformed(evt: ActionEvent){
-                        outer$SpriteSplitterImageJPanel.increaseWidthTextFieldActionPerformed(evt);
+                        outer$SpriteSplitterImageJPanel!.increaseWidthTextFieldActionPerformed(evt);
 
                     }
 
@@ -426,9 +429,9 @@ export class SpriteSplitterImageJPanel extends JPanel implements ImageProcessedV
 
         this.setLayout(layout);
 
-        layout.setHorizontalGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING)!.addGroup(layout.createSequentialGroup()!.addComponent(this.jPanel2, GroupLayout.PREFERRED_SIZE, 415, Short.MAX_VALUE)!.addGap(78, 78, 78))!.addGroup(layout.createSequentialGroup()!.addContainerGap()!.addGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING)!.addComponent(this.jPanel1, GroupLayout.DEFAULT_SIZE, GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)!.addGroup(layout.createSequentialGroup()!.addGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING)!.addGroup(layout.createSequentialGroup()!.addComponent(this.writeOverOriginalJCheckBox)!.addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)!.addComponent(this.generateJButton))!.addGroup(layout.createSequentialGroup()!.addComponent(this.jLabel5)!.addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)!.addComponent(this.widthReductionTextField, GroupLayout.PREFERRED_SIZE, 41, GroupLayout.PREFERRED_SIZE)!.addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)!.addComponent(this.jLabel6)!.addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)!.addComponent(this.heightReductionTextField, GroupLayout.PREFERRED_SIZE, 46, GroupLayout.PREFERRED_SIZE)!.addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)!.addComponent(this.jLabel7)!.addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)!.addComponent(this.increaseWidthTextField, GroupLayout.PREFERRED_SIZE, 41, GroupLayout.PREFERRED_SIZE)!.addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)!.addComponent(this.jLabel8)!.addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)!.addComponent(this.increaseHeightTextField, GroupLayout.PREFERRED_SIZE, 46, GroupLayout.PREFERRED_SIZE)))!.addGap(0, 0, Short.MAX_VALUE)))!.addContainerGap()));
+        layout.setHorizontalGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING)!.addGroup(layout.createSequentialGroup()!.addComponent(this.jPanel2, GroupLayout.PREFERRED_SIZE, 415, 32767)!.addGap(78, 78, 78))!.addGroup(layout.createSequentialGroup()!.addContainerGap()!.addGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING)!.addComponent(this.jPanel1, GroupLayout.DEFAULT_SIZE, GroupLayout.DEFAULT_SIZE, 32767)!.addGroup(layout.createSequentialGroup()!.addGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING)!.addGroup(layout.createSequentialGroup()!.addComponent(this.writeOverOriginalJCheckBox)!.addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)!.addComponent(this.generateJButton))!.addGroup(layout.createSequentialGroup()!.addComponent(this.jLabel5)!.addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)!.addComponent(this.widthReductionTextField, GroupLayout.PREFERRED_SIZE, 41, GroupLayout.PREFERRED_SIZE)!.addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)!.addComponent(this.jLabel6)!.addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)!.addComponent(this.heightReductionTextField, GroupLayout.PREFERRED_SIZE, 46, GroupLayout.PREFERRED_SIZE)!.addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)!.addComponent(this.jLabel7)!.addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)!.addComponent(this.increaseWidthTextField, GroupLayout.PREFERRED_SIZE, 41, GroupLayout.PREFERRED_SIZE)!.addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)!.addComponent(this.jLabel8)!.addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)!.addComponent(this.increaseHeightTextField, GroupLayout.PREFERRED_SIZE, 46, GroupLayout.PREFERRED_SIZE)))!.addGap(0, 0, 32767)))!.addContainerGap()));
 
-        layout.setVerticalGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING)!.addGroup(layout.createSequentialGroup()!.addComponent(this.jPanel2, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)!.addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)!.addGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING)!.addGroup(layout.createParallelGroup(GroupLayout.Alignment.BASELINE)!.addComponent(this.jLabel7)!.addComponent(this.increaseWidthTextField, GroupLayout.PREFERRED_SIZE, 22, GroupLayout.PREFERRED_SIZE)!.addComponent(this.jLabel8)!.addComponent(this.increaseHeightTextField, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE))!.addGroup(layout.createParallelGroup(GroupLayout.Alignment.BASELINE)!.addComponent(this.jLabel5)!.addComponent(this.widthReductionTextField, GroupLayout.PREFERRED_SIZE, 22, GroupLayout.PREFERRED_SIZE)!.addComponent(this.jLabel6)!.addComponent(this.heightReductionTextField, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)))!.addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)!.addGroup(layout.createParallelGroup(GroupLayout.Alignment.BASELINE)!.addComponent(this.writeOverOriginalJCheckBox)!.addComponent(this.generateJButton))!.addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)!.addComponent(this.jPanel1, GroupLayout.DEFAULT_SIZE, GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)));
+        layout.setVerticalGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING)!.addGroup(layout.createSequentialGroup()!.addComponent(this.jPanel2, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)!.addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)!.addGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING)!.addGroup(layout.createParallelGroup(GroupLayout.Alignment.BASELINE)!.addComponent(this.jLabel7)!.addComponent(this.increaseWidthTextField, GroupLayout.PREFERRED_SIZE, 22, GroupLayout.PREFERRED_SIZE)!.addComponent(this.jLabel8)!.addComponent(this.increaseHeightTextField, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE))!.addGroup(layout.createParallelGroup(GroupLayout.Alignment.BASELINE)!.addComponent(this.jLabel5)!.addComponent(this.widthReductionTextField, GroupLayout.PREFERRED_SIZE, 22, GroupLayout.PREFERRED_SIZE)!.addComponent(this.jLabel6)!.addComponent(this.heightReductionTextField, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)))!.addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)!.addGroup(layout.createParallelGroup(GroupLayout.Alignment.BASELINE)!.addComponent(this.writeOverOriginalJCheckBox)!.addComponent(this.generateJButton))!.addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)!.addComponent(this.jPanel1, GroupLayout.DEFAULT_SIZE, GroupLayout.DEFAULT_SIZE, 32767)));
 
     }
 

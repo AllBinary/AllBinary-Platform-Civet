@@ -116,7 +116,7 @@ export class NameSpaceRequestParam
         }
 
 
-        let packages: string = nameSpace!.substring(beginIndex + NameSpaceRequestParamData.NAME.length() + NameSpaceRequestParamData.SEP.length())!;;
+        let packages: string = nameSpace!.substring((beginIndex + NameSpaceRequestParamData.NAME.length + NameSpaceRequestParamData.SEP.length | 0))!;;
 
 
         let sepTokenizer: Tokenizer = new Tokenizer(NameSpaceRequestParamData.SEP);;
@@ -149,7 +149,7 @@ export class NameSpaceRequestParam
 
         while(index < size) {
 
-            let nameSpaceWithProperties: string = nameSpaceWithPropertiesVector!.get(index++) as string;;
+            let nameSpaceWithProperties: string = nameSpaceWithPropertiesVector!.get(((index= index + 1 | 0) - 1 | 0)) as string;;
 
             list.clear();
 
@@ -195,7 +195,7 @@ export class NameSpaceRequestParam
 
                 }
 
-                packageIndex++;
+                packageIndex= packageIndex + 1 | 0;
 
 
             }
@@ -261,7 +261,7 @@ export class NameSpaceRequestParam
     public getValue(): string{
 
         if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.HTTPREQUEST)) {
-            this.logUtil!.putF("\nValue: " + this.value, this, "getValue()");
+            this.logUtil!.putF("\nValue: " + (this.value ?? null), this, "getValue()");
 
 
         }
@@ -315,12 +315,12 @@ export class NameSpaceRequestParam
 
             while(index2 < propertyNameValueVector!.size()) {
 
-                let propertyName: string = propertyNameValueVector!.get(index2++) as string;;
+                let propertyName: string = propertyNameValueVector!.get(((index2= index2 + 1 | 0) - 1 | 0)) as string;;
 
 
                 if(propertyNameValueVector!.size() > 1) {
 
-                    let propertyValue: string = propertyNameValueVector!.get(index2++) as string;;
+                    let propertyValue: string = propertyNameValueVector!.get(((index2= index2 + 1 | 0) - 1 | 0)) as string;;
 
 
                     if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.HTTPREQUEST)) {

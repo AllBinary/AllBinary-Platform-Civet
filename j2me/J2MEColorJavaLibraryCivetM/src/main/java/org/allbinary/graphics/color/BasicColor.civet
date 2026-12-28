@@ -50,6 +50,8 @@ type StringMaker<T = any, U = any> = import('../../logic/string/StringMaker.js')
 import { BasicColorUtil } from './BasicColorUtil.js';
 //sameFolderImports - not GWT import - same folder const BasicColorUtil
 
+const jr$fround = globalThis.Math.fround;
+
 export class BasicColor
     extends Object {
 
@@ -112,30 +114,30 @@ export class BasicColor
 
         let alphaInt: number = ((tempValue>>24)&255);;
 
-        this.alpha= alphaInt;
+        this.alpha= (alphaInt << 16 >> 16);
 
-        this.alphaComponent= (alphaInt) / 255;
+        this.alphaComponent= jr$fround((jr$fround(alphaInt)) / 255);
 
 
         let redInt: number = ((tempValue>>16)&255);;
 
-        this.red= redInt;
+        this.red= (redInt << 16 >> 16);
 
-        this.redComponent= (redInt) / 255;
+        this.redComponent= jr$fround((jr$fround(redInt)) / 255);
 
 
         let greenInt: number = ((tempValue>>8)&255);;
 
-        this.green= greenInt;
+        this.green= (greenInt << 16 >> 16);
 
-        this.greenComponent= (greenInt) / 255;
+        this.greenComponent= jr$fround((jr$fround(greenInt)) / 255);
 
 
         let blueInt: number = ((tempValue)&255);;
 
-        this.blue= blueInt;
+        this.blue= (blueInt << 16 >> 16);
 
-        this.blueComponent= (blueInt) / 255;
+        this.blueComponent= jr$fround((jr$fround(blueInt)) / 255);
 
         this.value= tempValue;
 

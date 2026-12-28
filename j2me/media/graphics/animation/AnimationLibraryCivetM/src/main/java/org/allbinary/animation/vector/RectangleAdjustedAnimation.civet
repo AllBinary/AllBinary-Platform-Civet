@@ -53,13 +53,13 @@ import { ColorCompositeInterface } from '../../../../org/allbinary/graphics/colo
 export class RectangleAdjustedAnimation extends Animation implements ColorCompositeInterface {
 
 
-    width: number;
+    width: number= 0;
 
-    height: number;
+    height: number= 0;
 
-    offsetX: number;
+    offsetX: number= 0;
 
-    offsetY: number;
+    offsetY: number= 0;
 
     public constructor(width: number, height: number, offsetX: number, offsetY: number, basicColor: BasicColor){
 
@@ -84,7 +84,7 @@ export class RectangleAdjustedAnimation extends Animation implements ColorCompos
     public paintXY(graphics: Graphics, x: number, y: number){
         this.basicSetColorUtil!.setBasicColorP3(graphics, this.getBasicColorP(), this.getColor());
 
-        graphics.drawRect(x + this.offsetX, y + this.offsetY, this.width, this.height);
+        graphics.drawRect((x + this.offsetX | 0), (y + this.offsetY | 0), this.width, this.height);
 
     }
 

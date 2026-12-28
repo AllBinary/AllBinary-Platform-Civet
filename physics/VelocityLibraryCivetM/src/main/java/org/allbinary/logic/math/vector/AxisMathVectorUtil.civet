@@ -43,6 +43,13 @@ import { NoDecimalTrigTable } from '../../../../../org/allbinary/math/NoDecimalT
 
 //Current folder imports from return types, extended types, and scope (deduplicated)
 
+function jr$big(a: any): any { return (globalThis as any).BigInt(a); }
+function jr$ldiv(a: any, b: any): any { if (b == 0) jr$zero(); return typeof a === 'number' && typeof b === 'number' ? globalThis.Math.trunc(a / b) + 0 : jr$long(jr$big(a) / jr$big(b)); }
+function jr$lmul(a: any, b: any): any { if (typeof a === 'number' && typeof b === 'number') { const c = a * b + 0; if (jr$safe(c)) return c; }; return jr$long(jr$big(a) * jr$big(b)); }
+function jr$long(a: any): any { const b = (globalThis as any).BigInt.asIntN(64, a); return b >= -9007199254740991 && b <= 9007199254740991 ? Number(b) : b; }
+function jr$safe(a: number): boolean { return a >= -9007199254740991 && a <= 9007199254740991; }
+function jr$zero(): never { const type: any = (globalThis as any).java?.lang?.ArithmeticException; if (type) throw new type("/ by zero"); const e: any = new Error("/ by zero"); e.name = "java.lang.ArithmeticException"; throw e; }
+
 export class AxisMathVectorUtil
     extends Object {
 
@@ -66,7 +73,7 @@ export class AxisMathVectorUtil
 
 
         //if statement needs to be on the same line and ternary does not work the same way.
-        return magnitude * this.noDecimalTrigTable!.cos(angle) / 10;
+        return jr$ldiv(jr$lmul(magnitude, this.noDecimalTrigTable!.cos(angle)), 10);
 
     }
 
@@ -76,7 +83,7 @@ export class AxisMathVectorUtil
 
 
         //if statement needs to be on the same line and ternary does not work the same way.
-        return magnitude * this.noDecimalTrigTable!.sin(angle) / 10;
+        return jr$ldiv(jr$lmul(magnitude, this.noDecimalTrigTable!.sin(angle)), 10);
 
     }
 
@@ -86,7 +93,7 @@ export class AxisMathVectorUtil
 
 
         //if statement needs to be on the same line and ternary does not work the same way.
-        return magnitude * this.noDecimalTrigTable!.sin(otherAngle) / 10;
+        return jr$ldiv(jr$lmul(magnitude, this.noDecimalTrigTable!.sin(otherAngle)), 10);
 
     }
 

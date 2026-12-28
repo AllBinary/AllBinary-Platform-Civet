@@ -44,6 +44,10 @@ type CanvasImage<T = any, U = any> = import('../../../../playn/core/CanvasImage.
 const CanvasSurface: typeof import('../../../../playn/core/CanvasSurface.js').CanvasSurface = globalThis.playn.core.CanvasSurface;
 type CanvasSurface<T = any, U = any> = import('../../../../playn/core/CanvasSurface.js').CanvasSurface;
 
+//not plain js import { CoreImage } 
+const CoreImage: typeof import('../../../../playn/core/CoreImage.js').CoreImage = globalThis.playn.core.CoreImage;
+type CoreImage<T = any, U = any> = import('../../../../playn/core/CoreImage.js').CoreImage;
+
 
 
 
@@ -91,7 +95,7 @@ export class ImageJ2MEScaleUtil
 
     public scaleArray(images: Image[], width: number, height: number): Image[]{
 
-        let scaledImages: Image[] = new Array(images.length);;
+        let scaledImages: Image[] = new Array(images.length).fill(null);;
 
 
 
@@ -117,7 +121,7 @@ export class ImageJ2MEScaleUtil
 
     public scale(image: Image, width: number, height: number): Image{
 
-        let originalPlayNImage: playn.core.Image = 
+        let originalPlayNImage: CoreImage = 
             null;;
 
 
@@ -125,7 +129,7 @@ export class ImageJ2MEScaleUtil
 
             let originalHTMLImage: PlaynMutableImage = image as unknown as PlaynMutableImage;;
 
-            originalPlayNImage= originalHTMLImage!.getImage() as unknown as playn.core.Image;
+            originalPlayNImage= originalHTMLImage!.getImage() as unknown as CoreImage;
 
 
         }
@@ -134,7 +138,7 @@ export class ImageJ2MEScaleUtil
 
             let originalHTMLImage: PlaynImmutableImage = image as unknown as PlaynImmutableImage;;
 
-            originalPlayNImage= originalHTMLImage!.getImage() as unknown as playn.core.Image;
+            originalPlayNImage= originalHTMLImage!.getImage() as unknown as CoreImage;
 
 
         }

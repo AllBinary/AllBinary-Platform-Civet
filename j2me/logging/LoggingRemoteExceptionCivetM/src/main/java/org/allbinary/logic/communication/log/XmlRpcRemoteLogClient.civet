@@ -111,7 +111,7 @@ export class XmlRpcRemoteLogClient extends XmlRpcAbeClient {
 
             let index: number = serverUrl!.lastIndexOf("/")!;;
 
-            serverUrl= serverUrl!.substring(0, index + 1) + "logservssl.php";
+            serverUrl= serverUrl!.substring(0, (index + 1 | 0)) + "logservssl.php";
 
 
             let xmlRpcClient: XmlRpcClient = new XmlRpcClient(serverUrl);;

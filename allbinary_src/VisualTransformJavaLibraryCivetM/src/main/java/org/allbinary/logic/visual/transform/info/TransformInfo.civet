@@ -23,8 +23,6 @@ import { Object } from '../../../../../../java/lang/Object.js';
 
 import { Exception } from '../../../../../../java/lang/Exception.js';
 
-import { Long } from '../../../../../../java/lang/Long.js';
-
 import { Calendar } from '../../../../../../java/util/Calendar.js';
 //not GWT import const Calendar
 
@@ -159,6 +157,10 @@ import { TransformInfoInterface } from './TransformInfoInterface.js';
 import { TransformInfoData } from './TransformInfoData.js';
 //sameFolderImports - not GWT import - same folder const TransformInfoData
 
+function jr$btext(a: any, unbox: any, text: any): string { return a == null ? 'null' : text ? text(unbox(a)) : String(unbox(a)); }
+function jr$null(): never { throw new TypeError('null'); }
+function jr$num(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.doubleValue ? a.doubleValue() : a.longValue ? a.longValue() : a.valueOf(); }
+
 export class TransformInfo
     extends Object
     implements TransformInfoInterface {
@@ -170,7 +172,7 @@ export class TransformInfo
 
     abeClientInformation: AbeClientInformationInterface = ServiceClientInformationInterfaceFactory.getInstance()!;
 
-    isChild: boolean = false;
+    __f_isChild: boolean = false;
 
     name: string;
 
@@ -929,7 +931,7 @@ export class TransformInfo
         let calendar: Calendar = Calendar.getInstance()!;;
 
 
-        let time: string = new Long(calendar.getTimeInMillis()).toString();;
+        let time: string = (jr$btext(jr$num((calendar.getTimeInMillis())), jr$num, null));;
 
         hashMap!.put(EntryData.getInstance()!.LASTMODIFIED, time);
 
@@ -970,7 +972,7 @@ export class TransformInfo
         let calendar: Calendar = Calendar.getInstance()!;;
 
 
-        let time: string = new Long(calendar.getTimeInMillis()).toString();;
+        let time: string = (jr$btext(jr$num((calendar.getTimeInMillis())), jr$num, null));;
 
         vector.add(time);
 
@@ -996,7 +998,7 @@ export class TransformInfo
 
 
     public setChild(){
-        this.isChild= true;
+        this.__f_isChild= true;
 
     }
 
@@ -1006,7 +1008,7 @@ export class TransformInfo
 
 
         //if statement needs to be on the same line and ternary does not work the same way.
-        return this.isChild;
+        return this.__f_isChild;
 
     }
 

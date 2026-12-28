@@ -89,29 +89,29 @@ export class ScrollOverAtHalfAI extends BasicAI {
         let displayInfo: DisplayInfoSingleton = DisplayInfoSingleton.getInstance()!;;
 
 
-        if(x > displayInfo!.getLastWidth() - halfWidth) {
-            ownerLayerInterface!.setPosition(halfWidth + 1, y, ownerLayerInterface!.getZP());
+        if(x > (displayInfo!.getLastWidth() - halfWidth | 0)) {
+            ownerLayerInterface!.setPosition((halfWidth + 1 | 0), y, ownerLayerInterface!.getZP());
 
 
         }
 
 
-        if(y > displayInfo!.getLastHeight() - halfHeight) {
-            ownerLayerInterface!.setPosition(x, halfHeight + 1, ownerLayerInterface!.getZP());
+        if(y > (displayInfo!.getLastHeight() - halfHeight | 0)) {
+            ownerLayerInterface!.setPosition(x, (halfHeight + 1 | 0), ownerLayerInterface!.getZP());
 
 
         }
 
 
-        if(x <  -halfWidth) {
-            ownerLayerInterface!.setPosition(displayInfo!.getLastWidth() - halfWidth, y, ownerLayerInterface!.getZP());
+        if(x < ( -halfWidth | 0)) {
+            ownerLayerInterface!.setPosition((displayInfo!.getLastWidth() - halfWidth | 0), y, ownerLayerInterface!.getZP());
 
 
         }
 
 
-        if(y <  -halfHeight) {
-            ownerLayerInterface!.setPosition(x, displayInfo!.getLastHeight() - halfHeight, ownerLayerInterface!.getZP());
+        if(y < ( -halfHeight | 0)) {
+            ownerLayerInterface!.setPosition(x, (displayInfo!.getLastHeight() - halfHeight | 0), ownerLayerInterface!.getZP());
 
 
         }

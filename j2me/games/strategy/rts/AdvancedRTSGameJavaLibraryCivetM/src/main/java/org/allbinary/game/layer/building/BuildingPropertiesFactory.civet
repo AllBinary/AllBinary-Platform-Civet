@@ -85,6 +85,10 @@ type ABHashtable<T = any, U = any> = import('../../../util/ABHashtable.js').ABHa
 import { BuildingLayer } from './BuildingLayer.js';
 //sameFolderImports - not GWT import - same folder const BuildingLayer
 
+function jr$div(a: number, b: number): number { if (b === 0) jr$zero(); return a / b | 0; }
+function jr$rem(a: number, b: number): number { if (b === 0) jr$zero(); return a % b | 0; }
+function jr$zero(): never { const type: any = (globalThis as any).java?.lang?.ArithmeticException; if (type) throw new type("/ by zero"); const e: any = new Error("/ by zero"); e.name = "java.lang.ArithmeticException"; throw e; }
+
 export class BuildingPropertiesFactory
     extends Object {
 
@@ -106,7 +110,7 @@ export class BuildingPropertiesFactory
 
 
         //if statement needs to be on the same line and ternary does not work the same way.
-        return 10000 / buildingLayer!.getMaxLevel() + 10000 % buildingLayer!.getMaxLevel();
+        return jr$div(10000, buildingLayer!.getMaxLevel()) + jr$rem(10000, buildingLayer!.getMaxLevel()) | 0;
 
     }
 

@@ -61,7 +61,7 @@ export class OverScanColorFillPaintable extends ColorFillPaintable {
     public paint(graphics: Graphics){
         graphics.setColor(this.colorP);
 
-        graphics.fillRect( -graphics.getClipX(),  -graphics.getClipY(), this.displayInfoSingleton!.getLastWidth() + (graphics.getClipX() * 2), this.displayInfoSingleton!.getLastHeight() + (graphics.getClipY() * 2));
+        graphics.fillRect(( -graphics.getClipX() | 0), ( -graphics.getClipY() | 0), (this.displayInfoSingleton!.getLastWidth() + (graphics.getClipX() * 2) | 0), (this.displayInfoSingleton!.getLastHeight() + (graphics.getClipY() * 2) | 0));
 
     }
 

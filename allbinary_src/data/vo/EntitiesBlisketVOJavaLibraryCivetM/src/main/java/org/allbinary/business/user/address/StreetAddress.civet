@@ -97,6 +97,8 @@ import { LogConfigTypes } from '../../../../../org/allbinary/logic/communication
 import { StreetAddressData } from './StreetAddressData.js';
 //sameFolderImports - not GWT import - same folder const StreetAddressData
 
+function jr$scmp(a: any, b: any): number { const size = globalThis.Math.min(a.length, b.length); for (let i = 0; i < size; i++) { const c = a.charCodeAt(i) - b.charCodeAt(i); if (c !== 0) return c; }; return a.length - b.length; }
+
 export class StreetAddress
     extends Object {
 
@@ -117,7 +119,7 @@ export class StreetAddress
 
     country: string;
 
-    isDefault: boolean = false;
+    __f_isDefault: boolean = false;
 
     public constructor(...args: any[]) {
         super();if(args.length === 0) {
@@ -208,7 +210,7 @@ export class StreetAddress
 
         this.country= streetAddress!.getCountry();
 
-        this.isDefault= streetAddress!.isDefault();
+        this.__f_isDefault= streetAddress!.isDefault();
 
         this.log();
 
@@ -274,14 +276,14 @@ export class StreetAddress
 
         if(def != 
             null
-            && def.compareTo(StreetAddressData.DEFAULT) == 0) {
-            this.isDefault= true;
+            && jr$scmp(def, StreetAddressData.DEFAULT) == 0) {
+            this.__f_isDefault= true;
 
 
         }
 
         else {
-            this.isDefault= false;
+            this.__f_isDefault= false;
 
 
         }
@@ -419,7 +421,7 @@ export class StreetAddress
 
 
         //if statement needs to be on the same line and ternary does not work the same way.
-        return this.isDefault;
+        return this.__f_isDefault;
 
     }
 
@@ -431,17 +433,17 @@ export class StreetAddress
 
         if(this.getName() == 
             null
-            && this.getName()!.compareTo(EMPTY_STRING) == 0 && this.getStreet() == 
+            && jr$scmp(this.getName(), EMPTY_STRING) == 0 && this.getStreet() == 
             null
-            && this.getStreet()!.compareTo(EMPTY_STRING) == 0 && this.getCity() == 
+            && jr$scmp(this.getStreet(), EMPTY_STRING) == 0 && this.getCity() == 
             null
-            && this.getCity()!.compareTo(EMPTY_STRING) == 0 && this.getState() == 
+            && jr$scmp(this.getCity(), EMPTY_STRING) == 0 && this.getState() == 
             null
-            && this.getState()!.compareTo(EMPTY_STRING) == 0 && this.getCode() == 
+            && jr$scmp(this.getState(), EMPTY_STRING) == 0 && this.getCode() == 
             null
-            && this.getCode()!.compareTo(EMPTY_STRING) == 0 && this.getCountry() == 
+            && jr$scmp(this.getCode(), EMPTY_STRING) == 0 && this.getCountry() == 
             null
-            && this.getCountry()!.compareTo(EMPTY_STRING) == 0) {
+            && jr$scmp(this.getCountry(), EMPTY_STRING) == 0) {
 
 
 
@@ -467,17 +469,17 @@ export class StreetAddress
 
         if(this.getName() == 
             null
-            || this.getName()!.compareTo(EMPTY_STRING) == 0 || this.getStreet() == 
+            || jr$scmp(this.getName(), EMPTY_STRING) == 0 || this.getStreet() == 
             null
-            || this.getStreet()!.compareTo(EMPTY_STRING) == 0 || this.getCity() == 
+            || jr$scmp(this.getStreet(), EMPTY_STRING) == 0 || this.getCity() == 
             null
-            || this.getCity()!.compareTo(EMPTY_STRING) == 0 || this.getState() == 
+            || jr$scmp(this.getCity(), EMPTY_STRING) == 0 || this.getState() == 
             null
-            || this.getState()!.compareTo(EMPTY_STRING) == 0 || this.getCode() == 
+            || jr$scmp(this.getState(), EMPTY_STRING) == 0 || this.getCode() == 
             null
-            || this.getCode()!.compareTo(EMPTY_STRING) == 0 || this.getCountry() == 
+            || jr$scmp(this.getCode(), EMPTY_STRING) == 0 || this.getCountry() == 
             null
-            || this.getCountry()!.compareTo(EMPTY_STRING) == 0) {
+            || jr$scmp(this.getCountry(), EMPTY_STRING) == 0) {
 
 
 

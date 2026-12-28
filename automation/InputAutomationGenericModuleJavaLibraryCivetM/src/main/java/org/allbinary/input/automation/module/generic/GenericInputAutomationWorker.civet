@@ -100,6 +100,10 @@ import { GenericProfileCaptureWorkerFactory } from './GenericProfileCaptureWorke
 import { CaptureWorkerUtil } from './CaptureWorkerUtil.js';
 //sameFolderImports - not GWT import - same folder const CaptureWorkerUtil
 
+function jr$btext(a: any, unbox: any, text: any): string { return a == null ? 'null' : text ? text(unbox(a)) : String(unbox(a)); }
+function jr$null(): never { throw new TypeError('null'); }
+function jr$num(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.doubleValue ? a.doubleValue() : a.longValue ? a.longValue() : a.valueOf(); }
+
 export class GenericInputAutomationWorker extends AbstractInputAutomationWorker {
 
 
@@ -107,7 +111,7 @@ export class GenericInputAutomationWorker extends AbstractInputAutomationWorker 
 
     readonly PROCESS_DATA_WORKER_RESULTS: string = "processDataWorkerResults";
 
-    lastFrame: Long = new Long( -1);
+    lastFrame: Long = ( -1);
 
     frame: Long;
 
@@ -186,8 +190,8 @@ export class GenericInputAutomationWorker extends AbstractInputAutomationWorker 
             this.setFrame(keyArray[keyArray!.length - 1]! as unknown as Long);
 
 
-            if(this.getFrame() > this.lastFrame) {
-                this.logUtil!.putF("Processing new frame: " + this.getFrame(), this, this.PROCESS_DATA_WORKER_RESULTS);
+            if(jr$num(this.getFrame()) > jr$num(this.lastFrame)) {
+                this.logUtil!.putF("Processing new frame: " + jr$btext(this.getFrame(), jr$num, null), this, this.PROCESS_DATA_WORKER_RESULTS);
 
 
                 let hashMap: HashMap<any, any> = this.getGenericProfile()!.getGenericProfileActions()!.getHashMap()!;;

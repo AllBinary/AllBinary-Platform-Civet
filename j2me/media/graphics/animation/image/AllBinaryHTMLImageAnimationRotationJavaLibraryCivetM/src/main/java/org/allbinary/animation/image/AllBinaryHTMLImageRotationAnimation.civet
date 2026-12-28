@@ -90,9 +90,9 @@ export class AllBinaryHTMLImageRotationAnimation extends ImageBaseRotationAnimat
 
     readonly originalImage: Image;
 
-    readonly twoImages: Image[] = new Array(2);
+    readonly twoImages: Image[] = new Array(2).fill(null);
 
-    readonly canvasSurfaceArray: CanvasSurface[] = new Array(2);
+    readonly canvasSurfaceArray: CanvasSurface[] = new Array(2).fill(null);
 
     imageToShow: Image;
 
@@ -131,7 +131,7 @@ export class AllBinaryHTMLImageRotationAnimation extends ImageBaseRotationAnimat
 
         let canvasSurface: CanvasSurface = htmlImage!.getCanvasSurface(canvasImage)!;;
 
-        canvasSurface!.translate(this.originalImage!.getWidth() / 2, this.originalImage!.getHeight() / 2);
+        canvasSurface!.translate((this.originalImage!.getWidth() / 2 | 0), (this.originalImage!.getHeight() / 2 | 0));
 
 
 

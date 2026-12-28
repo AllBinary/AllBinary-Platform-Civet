@@ -102,7 +102,7 @@ export class GameInfo
 
     highestLevel: number= 0;
 
-    currentLevel: number;
+    currentLevel: number= 0;
 
     public constructor(gameType: GameType, gameMode: GameMode, playerType: PlayerType, highestLevel: number, currentLevel: number){
 
@@ -193,7 +193,7 @@ export class GameInfo
     public nextGameLevel(){
 
         if(this.getCurrentLevel() < this.getHighestLevel()) {
-            this.currentLevel++;
+            this.currentLevel= this.currentLevel + 1 | 0;
 
 
         }
@@ -206,7 +206,7 @@ export class GameInfo
     public previousGameLevel(){
 
         if(this.getCurrentLevel() > 1)
-            this.currentLevel--
+            this.currentLevel= this.currentLevel - 1 | 0
     }
 
 

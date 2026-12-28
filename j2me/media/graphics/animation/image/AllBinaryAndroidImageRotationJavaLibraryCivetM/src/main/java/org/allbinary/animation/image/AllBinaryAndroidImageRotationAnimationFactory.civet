@@ -76,6 +76,9 @@ import { AllBinaryFlickerAndroidImageRotationAnimation } from './AllBinaryFlicke
 import { AllBinaryAdjustedAndroidImageRotationAnimation } from './AllBinaryAdjustedAndroidImageRotationAnimation.js';
 //sameFolderImports - not GWT import - same folder const AllBinaryAdjustedAndroidImageRotationAnimation
 
+function jr$div(a: number, b: number): number { if (b === 0) jr$zero(); return a / b | 0; }
+function jr$zero(): never { const type: any = (globalThis as any).java?.lang?.ArithmeticException; if (type) throw new type("/ by zero"); const e: any = new Error("/ by zero"); e.name = "java.lang.ArithmeticException"; throw e; }
+
 export class AllBinaryAndroidImageRotationAnimationFactory extends BaseImageAnimationFactory {
 
 
@@ -86,7 +89,7 @@ export class AllBinaryAndroidImageRotationAnimationFactory extends BaseImageAnim
 
 
         //if statement needs to be on the same line and ternary does not work the same way.
-        return new AllBinaryAndroidImageRotationAnimationFactory(image, width, height, (AngleFactory.getInstance()!.TOTAL_ANGLE / GameConfigurationCentral.getInstance()!.getGameControlFidelity()), animationBehaviorFactory, false);
+        return new AllBinaryAndroidImageRotationAnimationFactory(image, width, height, ((jr$div(AngleFactory.getInstance()!.TOTAL_ANGLE, GameConfigurationCentral.getInstance()!.getGameControlFidelity())) << 16 >> 16), animationBehaviorFactory, false);
 
     }
 
@@ -107,7 +110,7 @@ export class AllBinaryAndroidImageRotationAnimationFactory extends BaseImageAnim
 
     public static createFactoryU(image: Image, animationBehaviorFactory: AnimationBehaviorFactory): AllBinaryAndroidImageRotationAnimationFactory{
 
-        let androidImageRotationAnimationFactory: AllBinaryAndroidImageRotationAnimationFactory = new AllBinaryAndroidImageRotationAnimationFactory(image, image.getWidth(), image.getHeight(), (AngleFactory.getInstance()!.TOTAL_ANGLE / GameConfigurationCentral.getInstance()!.getGameControlFidelity()), animationBehaviorFactory, false);;
+        let androidImageRotationAnimationFactory: AllBinaryAndroidImageRotationAnimationFactory = new AllBinaryAndroidImageRotationAnimationFactory(image, image.getWidth(), image.getHeight(), ((jr$div(AngleFactory.getInstance()!.TOTAL_ANGLE, GameConfigurationCentral.getInstance()!.getGameControlFidelity())) << 16 >> 16), animationBehaviorFactory, false);;
 
         androidImageRotationAnimationFactory!.init( -(image.getWidth()>>2),  -(image.getHeight()>>2));
 
@@ -124,7 +127,7 @@ export class AllBinaryAndroidImageRotationAnimationFactory extends BaseImageAnim
 
     public static createFactoryDXYU(image: Image, dx: number, dy: number, animationBehaviorFactory: AnimationBehaviorFactory): AllBinaryAndroidImageRotationAnimationFactory{
 
-        let androidImageRotationAnimationFactory: AllBinaryAndroidImageRotationAnimationFactory = new AllBinaryAndroidImageRotationAnimationFactory(image, image.getWidth(), image.getHeight(), (AngleFactory.getInstance()!.TOTAL_ANGLE / GameConfigurationCentral.getInstance()!.getGameControlFidelity()), animationBehaviorFactory, false);;
+        let androidImageRotationAnimationFactory: AllBinaryAndroidImageRotationAnimationFactory = new AllBinaryAndroidImageRotationAnimationFactory(image, image.getWidth(), image.getHeight(), ((jr$div(AngleFactory.getInstance()!.TOTAL_ANGLE, GameConfigurationCentral.getInstance()!.getGameControlFidelity())) << 16 >> 16), animationBehaviorFactory, false);;
 
         androidImageRotationAnimationFactory!.init(dx, dy);
 
@@ -190,12 +193,12 @@ export class AllBinaryAndroidImageRotationAnimationFactory extends BaseImageAnim
         let features: Features = Features.getInstance()!;;
 
 
-        if(this.resizeCanvasForRotation && !features.isDefault(OpenGLFeatureFactory.getInstance()!.OPENGL)) {
+        if(this.resizeCanvasForRotation &&  !features.isDefault(OpenGLFeatureFactory.getInstance()!.OPENGL)) {
 
 
 
             //if statement needs to be on the same line and ternary does not work the same way.
-            return ImageCopyUtil.getInstance()!.createImageScale(this.getImage(), 1.44, false);;
+            return ImageCopyUtil.getInstance()!.createImageScale(this.getImage(), 1.440000057220459, false);;
 
 
         }

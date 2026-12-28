@@ -73,6 +73,14 @@ type StringMaker<T = any, U = any> = import('../../../logic/string/StringMaker.j
 import { IdGeneratorEntityInterface } from './IdGeneratorEntityInterface.js';
 //sameFolderImports - not GWT import - same folder const IdGeneratorEntityInterface
 
+function jr$big(a: any): any { return (globalThis as any).BigInt(a); }
+function jr$btext(a: any, unbox: any, text: any): string { return a == null ? 'null' : text ? text(unbox(a)) : String(unbox(a)); }
+function jr$long(a: any): any { const b = (globalThis as any).BigInt.asIntN(64, a); return b >= -9007199254740991 && b <= 9007199254740991 ? Number(b) : b; }
+function jr$lparse(a: string): any { return /^[+-]?\d+$/.test(a) ? jr$long(jr$big(a.charAt(0) === '+' ? a.substring(1) : a)) : Number(a); }
+function jr$null(): never { throw new TypeError('null'); }
+function jr$num(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.doubleValue ? a.doubleValue() : a.longValue ? a.longValue() : a.valueOf(); }
+function jr$scmp(a: any, b: any): number { const size = globalThis.Math.min(a.length, b.length); for (let i = 0; i < size; i++) { const c = a.charCodeAt(i) - b.charCodeAt(i); if (c !== 0) return c; }; return a.length - b.length; }
+
 export class IdGeneratorEntity extends AbSqlBean implements IdGeneratorEntityInterface {
 
 
@@ -111,7 +119,7 @@ export class IdGeneratorEntity extends AbSqlBean implements IdGeneratorEntityInt
         let hashMap: HashMap<any, any> = super.getRow(keysAndValues)!;;
 
 
-        if((hashMap!.get(this.NAME) as string).compareTo(name) != 0) {
+        if(jr$scmp((hashMap!.get(this.NAME) as string), name) != 0) {
 
 
 
@@ -127,7 +135,7 @@ export class IdGeneratorEntity extends AbSqlBean implements IdGeneratorEntityInt
 
 
         //if statement needs to be on the same line and ternary does not work the same way.
-        return Number(value);;
+        return jr$lparse(value);
 
     }
 
@@ -188,7 +196,7 @@ export class IdGeneratorEntity extends AbSqlBean implements IdGeneratorEntityInt
 
         map.put(this.NAME, name);
 
-        map.put(this.VALUE, value.toString());
+        map.put(this.VALUE, jr$btext(jr$num(value), jr$num, null));
 
         this.update(map);
 

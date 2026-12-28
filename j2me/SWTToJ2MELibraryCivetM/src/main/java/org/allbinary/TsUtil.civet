@@ -27,11 +27,6 @@ import { InterruptedException } from '../../java/lang/InterruptedException.js';
 
 import { System } from '../../java/lang/System.js';
 
-import { Float } from '../../java/lang/Float.js';
-
-//import { Double } from '../../java/lang/Double.js';
-const Double = (globalThis.java?.lang?.Double ?? class {}) as typeof globalThis.java.lang.Double;
-
 import { Displayable } from '../../javax/microedition/lcdui/Displayable.js';
 //not GWT import const Displayable
 
@@ -72,6 +67,16 @@ type NullUtil<T = any, U = any> = import('./logic/NullUtil.js').NullUtil;
 
 
 //Current folder imports from return types, extended types, and scope (deduplicated)
+
+function jr$b2d(a: any): number { (jr$bits as any).setBigInt64(0, jr$big(a)); return jr$bits.getFloat64(0); }
+function jr$b2f(a: number): number { jr$bits.setInt32(0, a); return jr$bits.getFloat32(0); }
+function jr$big(a: any): any { return (globalThis as any).BigInt(a); }
+const jr$bits = new DataView(new ArrayBuffer(8));
+function jr$eq(a: any, b: any): boolean { if (a === null || a === undefined) jr$null(); if (typeof a === 'object') return typeof a.equals === 'function' ? a.equals(b) : a === b; return a === b || typeof a === 'number' && b !== null && typeof b === 'object' && typeof b.intValue === 'function' && b.intValue() === a; }
+function jr$hash(a: any): number { if (a === null || a === undefined) jr$null(); if (typeof a === 'string') { let h = 0; for (let i = 0; i < a.length; i++) h = globalThis.Math.imul(31, h) + a.charCodeAt(i) | 0; return h; }; return typeof a === 'number' ? a | 0 : typeof a === 'boolean' ? a ? 1231 : 1237 : typeof a.hashCode === 'function' ? a.hashCode() : -1; }
+function jr$null(): never { throw new TypeError('null'); }
+function jr$scmp(a: any, b: any): number { const size = globalThis.Math.min(a.length, b.length); for (let i = 0; i < size; i++) { const c = a.charCodeAt(i) - b.charCodeAt(i); if (c !== 0) return c; }; return a.length - b.length; }
+function jr$seqi(a: any, b: any): boolean { return b != null && a.length === b.length && (a === b || a.toUpperCase().toLowerCase() === b.toUpperCase().toLowerCase()); }
 //SWT
 export class TsUtil
     extends Object {
@@ -94,7 +99,7 @@ export class TsUtil
 
 
         //if statement needs to be on the same line and ternary does not work the same way.
-        return Double.longBitsToDouble(bits);;
+        return jr$b2d(bits);;
 
     }
 
@@ -104,7 +109,7 @@ export class TsUtil
 
 
         //if statement needs to be on the same line and ternary does not work the same way.
-        return Float.intBitsToFloat(bits);;
+        return jr$b2f(bits);;
 
     }
 
@@ -114,7 +119,7 @@ export class TsUtil
 
 
         //if statement needs to be on the same line and ternary does not work the same way.
-        return anyType!.hashCode();;
+        return jr$hash(anyType);
 
     }
 
@@ -125,7 +130,7 @@ export class TsUtil
 
         let anyType: any = any;;
 
-        anyType!.wait(timeoutMillis);
+        anyType!.wait(Number(timeoutMillis));
 
     }
 
@@ -166,7 +171,7 @@ export class TsUtil
 
 
         //if statement needs to be on the same line and ternary does not work the same way.
-        return a.compareTo(b);;
+        return jr$scmp(a, b);;
 
     }
 
@@ -176,7 +181,7 @@ export class TsUtil
 
 
         //if statement needs to be on the same line and ternary does not work the same way.
-        return a.equalsIgnoreCase(b);;
+        return jr$seqi(a, b);;
 
     }
 
@@ -186,7 +191,7 @@ export class TsUtil
 
 
         //if statement needs to be on the same line and ternary does not work the same way.
-        return (anyType === object2);;
+        return jr$eq(anyType, object2);
 
     }
 
@@ -206,7 +211,7 @@ export class TsUtil
 
 
         //if statement needs to be on the same line and ternary does not work the same way.
-        return globalThis.Math.trunc(value.charCodeAt(0));
+        return value.charCodeAt(0);
 
     }
 

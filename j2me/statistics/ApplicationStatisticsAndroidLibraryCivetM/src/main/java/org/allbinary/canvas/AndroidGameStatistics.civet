@@ -59,6 +59,13 @@ type StringUtil<T = any, U = any> = import('../logic/string/StringUtil.js').Stri
 import { BaseGameStatistics } from './BaseGameStatistics.js';
 //sameFolderImports - not GWT import - same folder const BaseGameStatistics
 
+function jr$big(a: any): any { return (globalThis as any).BigInt(a); }
+function jr$ladd(a: any, b: any): any { if (typeof a === 'number' && typeof b === 'number') { const c = a + b; if (jr$safe(c)) return c; }; return jr$long(jr$big(a) + jr$big(b)); }
+function jr$ldiv(a: any, b: any): any { if (b == 0) jr$zero(); return typeof a === 'number' && typeof b === 'number' ? globalThis.Math.trunc(a / b) + 0 : jr$long(jr$big(a) / jr$big(b)); }
+function jr$long(a: any): any { const b = (globalThis as any).BigInt.asIntN(64, a); return b >= -9007199254740991 && b <= 9007199254740991 ? Number(b) : b; }
+function jr$safe(a: number): boolean { return a >= -9007199254740991 && a <= 9007199254740991; }
+function jr$zero(): never { const type: any = (globalThis as any).java?.lang?.ArithmeticException; if (type) throw new type("/ by zero"); const e: any = new Error("/ by zero"); e.name = "java.lang.ArithmeticException"; throw e; }
+
 export class AndroidGameStatistics extends BaseGameStatistics {
 
 
@@ -66,7 +73,7 @@ export class AndroidGameStatistics extends BaseGameStatistics {
 
     totalOnDraws: number= 0;
 
-    readonly ANDROID_STRING_ARRAY: string[] = new Array(14);
+    readonly ANDROID_STRING_ARRAY: string[] = new Array(14).fill(null);
 
     public constructor(){
 
@@ -104,7 +111,7 @@ export class AndroidGameStatistics extends BaseGameStatistics {
 
 
     public nextOnDraw(){
-        this.totalOnDraws++;
+        this.totalOnDraws= jr$ladd(this.totalOnDraws, 1);
 
     }
 
@@ -130,7 +137,7 @@ export class AndroidGameStatistics extends BaseGameStatistics {
 
         let totalTime: number = this.getTimeDelayHelper()!.getElapsed(this.gameTickTimeDelayHelper!.startTime)!;;
 
-        totalTime= (globalThis.Math.trunc(totalTime / 10000));
+        totalTime= (jr$ldiv(totalTime, 10000));
 
         this.ANDROID_STRING_ARRAY[10]= this.TOTAL_ONDRAWS;
 
@@ -138,7 +145,7 @@ export class AndroidGameStatistics extends BaseGameStatistics {
 
         this.ANDROID_STRING_ARRAY[12]= this.ONDRAWS_RATE;
 
-        this.ANDROID_STRING_ARRAY[13]= (globalThis.Math.trunc(this.totalOnDraws / totalTime)).toString();
+        this.ANDROID_STRING_ARRAY[13]= (jr$ldiv(this.totalOnDraws, totalTime)).toString();
 
 
 
@@ -153,7 +160,7 @@ export class AndroidGameStatistics extends BaseGameStatistics {
 
         let totalTime: number = this.getTimeDelayHelper()!.getElapsed(this.gameTickTimeDelayHelper!.startTime)!;;
 
-        totalTime= (globalThis.Math.trunc(totalTime / 1000));
+        totalTime= (jr$ldiv(totalTime, 1000));
 
 
         if(totalTime > 0) {
@@ -171,7 +178,7 @@ export class AndroidGameStatistics extends BaseGameStatistics {
                 stringBuffer!.append(this.ONDRAWS_RATE);
 
 
-                let drawsOverTime: string = (globalThis.Math.trunc(this.totalOnDraws / totalTime)).toString()!;;
+                let drawsOverTime: string = (jr$ldiv(this.totalOnDraws, totalTime)).toString()!;;
 
                 stringBuffer!.append(drawsOverTime);
 

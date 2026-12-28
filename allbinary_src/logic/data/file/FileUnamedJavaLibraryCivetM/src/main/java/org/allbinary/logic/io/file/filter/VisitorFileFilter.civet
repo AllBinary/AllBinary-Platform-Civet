@@ -55,6 +55,9 @@ import { VisitorInterface } from '../../../../../../org/allbinary/logic/util/vis
 
 //Current folder imports from return types, extended types, and scope (deduplicated)
 
+function jr$bool(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.booleanValue ? a.booleanValue() : a.valueOf(); }
+function jr$null(): never { throw new TypeError('null'); }
+
 export class VisitorFileFilter
     extends Object
     implements FileFilter {
@@ -72,11 +75,7 @@ export class VisitorFileFilter
     accept(...args: any[]): any {
 
 
-        if (args.length === 1 && args[0] instanceof AbFile) return this.accept$overload2(args[0]);
-
         if (args.length === 1) return this.accept$overload1(args[0]);
-
-        if (args.length === 1 && args[0] == null) return this.accept$overload2(args[0]);
 
         if (args.length === 1) return this.accept$overload2(args[0]);
 
@@ -87,7 +86,7 @@ export class VisitorFileFilter
         let abFile: AbFile = FileWrapperUtil.wrapFile(file)!;;
 
 
-        let isFileAcceptable: boolean = (this.booleanVisitorInterface!.visit(abFile) as unknown as Boolean)..valueOf()!;;
+        let isFileAcceptable: boolean = jr$bool(this.booleanVisitorInterface!.visit(abFile) as unknown as Boolean);;
 
 
 
@@ -100,7 +99,7 @@ export class VisitorFileFilter
 
     public accept$overload2(file: AbFile): boolean{
 
-        let isFileAcceptable: boolean = (this.booleanVisitorInterface!.visit(file) as unknown as Boolean)..valueOf()!;;
+        let isFileAcceptable: boolean = jr$bool(this.booleanVisitorInterface!.visit(file) as unknown as Boolean);;
 
 
 

@@ -51,6 +51,8 @@ import { UrlGlobalsInterface } from './UrlGlobalsInterface.js';
 export class WebAppUrlGlobals extends UrlGlobalsInterface {
 
 
+    readonly lockObject: any = {};
+
     path: string;
 
     isWebappPathSet: boolean = false;
@@ -74,12 +76,20 @@ export class WebAppUrlGlobals extends UrlGlobalsInterface {
 
     }
 
-    //@Synchronized //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
 
     public setWebappPath(path: string){
+
+
+        //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
+        //synchronized(this.lockObject) 
+
+        //mutex.withLock
+
         path= path;
 
         this.isWebappPathSet= true;
+
+
 
     }
 

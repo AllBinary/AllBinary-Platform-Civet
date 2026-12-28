@@ -139,7 +139,7 @@ export class RaceTrackAdjacentDropCellPositionGenerator extends RaceTrackDropCel
 
     readonly groupCommonFactory: GroupCommonFactory = GroupCommonFactory.getInstance()!;
 
-    surroundingCellPositions: GeographicMapCellPosition[] = new Array(4);
+    surroundingCellPositions: GeographicMapCellPosition[] = new Array(4).fill(null);
 
     private constructor(){
 
@@ -156,13 +156,13 @@ export class RaceTrackAdjacentDropCellPositionGenerator extends RaceTrackDropCel
 
         let geographicMapCellPositionFactory: BasicGeographicMapCellPositionFactory = this.raceTrackGeographicMap!.getGeographicMapCellPositionFactory()!;;
 
-        this.surroundingCellPositions[0]= geographicMapCellPositionFactory!.getAt(column, row - 1);
+        this.surroundingCellPositions[0]= geographicMapCellPositionFactory!.getAt(column, (row - 1 | 0));
 
-        this.surroundingCellPositions[1]= geographicMapCellPositionFactory!.getAt(column, row + 1);
+        this.surroundingCellPositions[1]= geographicMapCellPositionFactory!.getAt(column, (row + 1 | 0));
 
-        this.surroundingCellPositions[2]= geographicMapCellPositionFactory!.getAt(column - 1, row);
+        this.surroundingCellPositions[2]= geographicMapCellPositionFactory!.getAt((column - 1 | 0), row);
 
-        this.surroundingCellPositions[3]= geographicMapCellPositionFactory!.getAt(column + 1, row);
+        this.surroundingCellPositions[3]= geographicMapCellPositionFactory!.getAt((column + 1 | 0), row);
 
 
         let baseRaceTrackGeographicMap: BaseRaceTrackGeographicMap = this.raceTrackGeographicMap as unknown as BaseRaceTrackGeographicMap;;

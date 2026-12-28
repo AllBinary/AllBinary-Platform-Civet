@@ -62,6 +62,9 @@ type ABHashtable<T = any, U = any> = import('../../../util/ABHashtable.js').ABHa
 
 //Current folder imports from return types, extended types, and scope (deduplicated)
 
+function jr$int(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.intValue(); }
+function jr$null(): never { throw new TypeError('null'); }
+
 export class KeyPressesAI extends BasicAI {
 
 
@@ -75,7 +78,7 @@ export class KeyPressesAI extends BasicAI {
 
         //For kotlin this is before the body of the constructor.
 
-        this.keys= new Array(hashtable.size());
+        this.keys= new Array(hashtable.size()).fill(null);
 
 
         let objectArray: any[] = HashtableUtil.getInstance()!.getKeysAsArray(hashtable)!;;
@@ -107,7 +110,7 @@ export class KeyPressesAI extends BasicAI {
 
             for (
                 let index: number = 0;index < this.keys.length; index++) {
-                super.processKeyAI(this.keys[index]!.intValue());
+                super.processKeyAI(jr$int(this.keys[index]));
 
             }
 

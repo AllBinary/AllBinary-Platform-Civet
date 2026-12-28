@@ -83,6 +83,10 @@ import { PaymentInterface } from './PaymentInterface.js';
 import { PaymentData } from './PaymentData.js';
 //sameFolderImports - not GWT import - same folder const PaymentData
 
+function jr$int(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.intValue(); }
+function jr$null(): never { throw new TypeError('null'); }
+function jr$scmp(a: any, b: any): number { const size = globalThis.Math.min(a.length, b.length); for (let i = 0; i < size; i++) { const c = a.charCodeAt(i) - b.charCodeAt(i); if (c !== 0) return c; }; return a.length - b.length; }
+
 export class Payment
     extends Object
     implements PaymentInterface, DomNodeInterface {
@@ -120,7 +124,7 @@ export class Payment
 
     magneticInkCheckReader: string;
 
-    isDefault: boolean = false;
+    __f_isDefault: boolean = false;
 
     public constructor(...args: any[]) {
         super();if(args.length === 1 && args[0] instanceof HashMap) {
@@ -150,7 +154,7 @@ export class Payment
 
         this.encryption= payment.get(EntryData.getInstance()!.ENCRYPTION) as string;
 
-        this.number= new SuperCrypt(new Integer(this.encryption).intValue()).decrypt(payment.get(PaymentData.NUMBER) as string) as string;
+        this.number= new SuperCrypt(jr$int(new Integer(this.encryption))).decrypt(payment.get(PaymentData.NUMBER) as string) as string;
 
         this.id= payment.get(PaymentData.ID) as string;
 
@@ -160,14 +164,14 @@ export class Payment
 
         if(def != 
             null
-            && def.compareTo(EntryData.getInstance()!.DEFAULT) == 0) {
-            this.isDefault= true;
+            && jr$scmp(def, EntryData.getInstance()!.DEFAULT) == 0) {
+            this.__f_isDefault= true;
 
 
         }
 
         else {
-            this.isDefault= false;
+            this.__f_isDefault= false;
 
 
         }
@@ -236,12 +240,12 @@ export class Payment
         let stringUtil: StringUtil = StringUtil.getInstance()!;;
 
 
-        let aFalse: Boolean = Boolean.FALSE;;
+        let aFalse: Boolean = false;;
 
 
         if(this.name == 
             null
-            || this.name.compareTo(stringUtil!.EMPTY_STRING) == 0) {
+            || jr$scmp(this.name, stringUtil!.EMPTY_STRING) == 0) {
 
 
 
@@ -254,7 +258,7 @@ export class Payment
 
         if(this.type == 
             null
-            || this.type.compareTo(stringUtil!.EMPTY_STRING) == 0) {
+            || jr$scmp(this.type, stringUtil!.EMPTY_STRING) == 0) {
 
 
 
@@ -267,7 +271,7 @@ export class Payment
 
         if(this.expiration == 
             null
-            || this.expiration.compareTo(stringUtil!.EMPTY_STRING) == 0) {
+            || jr$scmp(this.expiration, stringUtil!.EMPTY_STRING) == 0) {
 
 
 
@@ -280,7 +284,7 @@ export class Payment
 
         if(this.number == 
             null
-            || this.number.compareTo(stringUtil!.EMPTY_STRING) == 0) {
+            || jr$scmp(this.number, stringUtil!.EMPTY_STRING) == 0) {
 
 
 
@@ -555,7 +559,7 @@ export class Payment
 
 
             //if statement needs to be on the same line and ternary does not work the same way.
-            return this.number.substring(this.number.length - 4);;
+            return this.number.substring((this.number.length - 4 | 0));;
 
 
         }
@@ -578,7 +582,7 @@ export class Payment
 
 
         //if statement needs to be on the same line and ternary does not work the same way.
-        return this.isDefault;
+        return this.__f_isDefault;
 
     }
 
@@ -614,7 +618,7 @@ export class Payment
         hashMap!.put(PaymentData.MAGNETICINKCHECKREADER, this.magneticInkCheckReader);
 
 
-        if(this.isDefault) {
+        if(this.__f_isDefault) {
             hashMap!.put(EntryData.getInstance()!.DEFAULT, EntryData.getInstance()!.DEFAULT);
 
 

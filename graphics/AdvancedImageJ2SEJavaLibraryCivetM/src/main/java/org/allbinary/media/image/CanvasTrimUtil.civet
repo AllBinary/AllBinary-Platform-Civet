@@ -85,7 +85,7 @@ export class CanvasTrimUtil
         let bufferedImageArray: BufferedImage[] = imageProcessorInput!.getBufferedImageArray()!;;
 
 
-        let subBufferedImageArray: BufferedImage[] = new Array(bufferedImageArray!.length);;
+        let subBufferedImageArray: BufferedImage[] = new Array(bufferedImageArray!.length).fill(null);;
 
 
         let size: number = bufferedImageArray!.length;;
@@ -101,7 +101,7 @@ export class CanvasTrimUtil
             let index: number = 0;index < size; index++) {
             bufferedImage= bufferedImageArray[index]!;
 
-            subBufferedImageArray[index]= bufferedImage!.getSubimage(cutCanvasFromLeftReduction, cutCanvasFromTopReduction, bufferedImage!.getWidth() - cutCanvasFromLeftReduction - cutCanvasFromRightReduction, bufferedImage!.getHeight() - cutCanvasFromTopReduction - cutCanvasFromBottomReduction);
+            subBufferedImageArray[index]= bufferedImage!.getSubimage(cutCanvasFromLeftReduction, cutCanvasFromTopReduction, (bufferedImage!.getWidth() - cutCanvasFromLeftReduction - cutCanvasFromRightReduction | 0), (bufferedImage!.getHeight() - cutCanvasFromTopReduction - cutCanvasFromBottomReduction | 0));
 
             visitor.visit(subBufferedImageArray[index]!, this.stringUtil!.EMPTY_STRING, index);
 

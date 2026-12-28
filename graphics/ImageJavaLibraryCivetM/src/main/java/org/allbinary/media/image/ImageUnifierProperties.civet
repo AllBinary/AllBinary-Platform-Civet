@@ -44,6 +44,10 @@ import { Integer } from '../../../../java/lang/Integer.js';
 import { ImageUnifierCell } from './ImageUnifierCell.js';
 //sameFolderImports - not GWT import - same folder const ImageUnifierCell
 
+const jr$imul = globalThis.Math.imul;
+function jr$int(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.intValue(); }
+function jr$null(): never { throw new TypeError('null'); }
+
 export class ImageUnifierProperties
     extends Object {
 
@@ -65,7 +69,7 @@ export class ImageUnifierProperties
 
 
         //if statement needs to be on the same line and ternary does not work the same way.
-        return this.getColumns()!.intValue() * this.getImageUnifierCell()!.getWidth()!.intValue();
+        return jr$imul(jr$int(this.getColumns()), jr$int(this.getImageUnifierCell()!.getWidth()));
 
     }
 
@@ -75,7 +79,7 @@ export class ImageUnifierProperties
 
 
         //if statement needs to be on the same line and ternary does not work the same way.
-        return this.getRows()!.intValue() * this.getImageUnifierCell()!.getHeight()!.intValue();
+        return jr$imul(jr$int(this.getRows()), jr$int(this.getImageUnifierCell()!.getHeight()));
 
     }
 

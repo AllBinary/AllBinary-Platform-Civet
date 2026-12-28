@@ -93,6 +93,8 @@ import { CategoryModifierTree } from './CategoryModifierTree.js';
 import { CategoryLoaderInterface } from './CategoryLoaderInterface.js';
 //sameFolderImports - not GWT import - same folder const CategoryLoaderInterface
 
+function jr$scmp(a: any, b: any): number { const size = globalThis.Math.min(a.length, b.length); for (let i = 0; i < size; i++) { const c = a.charCodeAt(i) - b.charCodeAt(i); if (c !== 0) return c; }; return a.length - b.length; }
+
 export class CategoryLoader extends CategoryModifierTree implements CategoryLoaderInterface {
 
 
@@ -113,9 +115,15 @@ export class CategoryLoader extends CategoryModifierTree implements CategoryLoad
 
     }
 
-    //@Synchronized //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
 
     public getDoc(categoryInterface: CategoryInterface): Document{
+
+
+        //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
+        //synchronized(this.lockObject) 
+
+        //mutex.withLock
+
 
         try { 
             if(categoryInterface!.getProperties()!.getPath(categoryInterface!.getHierarchy()) != 
@@ -212,6 +220,8 @@ export class CategoryLoader extends CategoryModifierTree implements CategoryLoad
             }
         }
 
+
+
     }
 
     get(...args: any[]): any {
@@ -222,9 +232,15 @@ export class CategoryLoader extends CategoryModifierTree implements CategoryLoad
         if (args.length === 1) return this.get$overload2(args[0]);
 
         throw new TypeError('No matching overload: get'); }
-    //@Synchronized //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
 
     public get$overload1(categoryInterface: CategoryInterface): CategoryInterface{
+
+
+        //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
+        //synchronized(this.lockObject) 
+
+        //mutex.withLock
+
 
         try { 
             let document: Document = this.getDoc(categoryInterface)!;;
@@ -260,11 +276,19 @@ export class CategoryLoader extends CategoryModifierTree implements CategoryLoad
             }
         }
 
+
+
     }
 
-    //@Synchronized //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
 
     public get$overload2(document: Document): CategoryInterface{
+
+
+        //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
+        //synchronized(this.lockObject) 
+
+        //mutex.withLock
+
 
         try { 
             let categoryNode: Node = DomSearchHelper.getNode(CategoryData.getInstance()!.NAME, document.getChildNodes())!;;
@@ -300,6 +324,8 @@ export class CategoryLoader extends CategoryModifierTree implements CategoryLoad
             }
         }
 
+
+
     }
 
     getAll(...args: any[]): any {
@@ -312,9 +338,15 @@ export class CategoryLoader extends CategoryModifierTree implements CategoryLoad
         if (args.length === 2) return this.getAll$overload3(args[0], args[1]);
 
         throw new TypeError('No matching overload: getAll'); }
-    //@Synchronized //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
 
     public getAll$overload1(categoryInterface: CategoryInterface): CategoryInterface{
+
+
+        //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
+        //synchronized(this.lockObject) 
+
+        //mutex.withLock
+
 
         try { 
             let document: Document = this.getDoc(categoryInterface)!;;
@@ -347,11 +379,19 @@ export class CategoryLoader extends CategoryModifierTree implements CategoryLoad
             }
         }
 
+
+
     }
 
-    //@Synchronized //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
 
     getAll$overload2(document: Document): CategoryInterface{
+
+
+        //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
+        //synchronized(this.lockObject) 
+
+        //mutex.withLock
+
 
         try { 
             let categoryNode: Node = DomSearchHelper.getNode(CategoryData.getInstance()!.NAME, document.getChildNodes())!;;
@@ -387,11 +427,19 @@ export class CategoryLoader extends CategoryModifierTree implements CategoryLoad
             }
         }
 
+
+
     }
 
-    //@Synchronized //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
 
     getAll$overload3(parentCategoryInterface: CategoryInterface, categoryNodeList: NodeList): CategoryInterface{
+
+
+        //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
+        //synchronized(this.lockObject) 
+
+        //mutex.withLock
+
 
         try { 
             if(categoryNodeList != 
@@ -409,7 +457,7 @@ export class CategoryLoader extends CategoryModifierTree implements CategoryLoad
 
                     if(categoryNode != 
                         null
-                        && categoryNode!.getNodeName()!.compareTo(CategoryData.getInstance()!.NAME) == 0) {
+                        && jr$scmp(categoryNode!.getNodeName(), CategoryData.getInstance()!.NAME) == 0) {
 
                         let categoryInterface: CategoryInterface = this.categoryFactoryInterface!.getInstance(parentCategoryInterface!.getHierarchy()!.getRoot(), parentCategoryInterface, categoryNode) as unknown as CategoryInterface;;
 
@@ -451,11 +499,19 @@ export class CategoryLoader extends CategoryModifierTree implements CategoryLoad
             }
         }
 
+
+
     }
 
-    //@Synchronized //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
 
     addProperties(loadedCategoryInterface: CategoryInterface, categoryNodeList: NodeList): CategoryInterface{
+
+
+        //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
+        //synchronized(this.lockObject) 
+
+        //mutex.withLock
+
 
         try { 
             if(categoryNodeList != 
@@ -473,7 +529,7 @@ export class CategoryLoader extends CategoryModifierTree implements CategoryLoad
 
                     if(categoryNode != 
                         null
-                        && categoryNode!.getNodeName()!.compareTo(CategoryData.getInstance()!.NAME) == 0) {
+                        && jr$scmp(categoryNode!.getNodeName(), CategoryData.getInstance()!.NAME) == 0) {
 
                         let categoryPropertiesInterface: CategoryPropertiesInterface = new CategoryProperties(categoryNode) as unknown as CategoryPropertiesInterface;;
 
@@ -514,6 +570,8 @@ export class CategoryLoader extends CategoryModifierTree implements CategoryLoad
 
             }
         }
+
+
 
     }
 

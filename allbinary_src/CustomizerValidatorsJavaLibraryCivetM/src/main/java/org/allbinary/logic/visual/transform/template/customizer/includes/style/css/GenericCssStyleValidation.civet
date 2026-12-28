@@ -85,6 +85,10 @@ import { LogConfigTypes } from '../../../../../../../../../../org/allbinary/logi
 
 //Current folder imports from return types, extended types, and scope (deduplicated)
 
+function jr$bool(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.booleanValue ? a.booleanValue() : a.valueOf(); }
+function jr$btext(a: any, unbox: any, text: any): string { return a == null ? 'null' : text ? text(unbox(a)) : String(unbox(a)); }
+function jr$null(): never { throw new TypeError('null'); }
+
 export class GenericCssStyleValidation extends Validation implements DomNodeInterface {
 
 
@@ -135,7 +139,7 @@ export class GenericCssStyleValidation extends Validation implements DomNodeInte
     public isValid(): Boolean{
 
         try { 
-            let isValid: Boolean = Boolean.TRUE;;
+            let isValid: Boolean = true;;
 
 
             if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.VIEW)) {
@@ -146,7 +150,7 @@ export class GenericCssStyleValidation extends Validation implements DomNodeInte
 
 
             if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.VIEW)) {
-                this.logUtil!.putF("End: " + isValid, this, this.commonStrings!.IS_VALID);
+                this.logUtil!.putF("End: " + jr$btext(isValid, jr$bool, null), this, this.commonStrings!.IS_VALID);
 
 
             }

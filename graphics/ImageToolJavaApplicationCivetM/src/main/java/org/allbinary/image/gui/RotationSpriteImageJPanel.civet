@@ -19,11 +19,11 @@
 
 
 
+import { Object } from '../../../../java/lang/Object.js';
+
 import { Exception } from '../../../../java/lang/Exception.js';
 
 import { Integer } from '../../../../java/lang/Integer.js';
-
-const Short = (globalThis.java?.lang?.Short ?? class {}) as typeof globalThis.java.lang.Short;
 
 import { Thread } from '../../../../java/lang/Thread.js';
 
@@ -98,6 +98,12 @@ import { JLabel } from '../../../../javax/swing/JLabel.js';
 import { JPanel } from '../../../../javax/swing/JPanel.js';
 //not GWT import const JPanel
 
+import { GroupLayout } from '../../../../org/jdesktop/layout/GroupLayout.js';
+//not GWT import const GroupLayout
+
+import { LayoutStyle } from '../../../../org/jdesktop/layout/LayoutStyle.js';
+//not GWT import const LayoutStyle
+
 
 
 
@@ -118,8 +124,9 @@ import { JPanel } from '../../../../javax/swing/JPanel.js';
 //Current folder imports from return types, extended types, and scope (deduplicated)
 import { Graphics } from './Graphics.js';
 //sameFolderImports - not GWT import - same folder const Graphics
-import { GroupLayout } from './GroupLayout.js';
-//sameFolderImports - not GWT import - same folder const GroupLayout
+
+function jr$int(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.intValue(); }
+function jr$null(): never { throw new TypeError('null'); }
 
 export class RotationSpriteImageJPanel extends JPanel implements ImageProcessorInputCompositeInterface {
 
@@ -148,104 +155,104 @@ export class RotationSpriteImageJPanel extends JPanel implements ImageProcessorI
 
 
     public process(){
-        ((outer$RotationSpriteImageJPanel: RotationSpriteImageJPanel) => new class extends Thread {
+        ((outer$RotationSpriteImageJPanel: any) => ((outer$RotationSpriteImageJPanel: RotationSpriteImageJPanel) => new class extends Thread {
 
-                public run(){
+                    public run(){
 
-                    let logUtil: LogUtil = LogUtil.getInstance()!;;
-
-
-                    try { 
-                        let generatedBufferedImageArray: BufferedImage[];;
+                        let logUtil: LogUtil = LogUtil.getInstance()!;;
 
 
-                        let imageProcessorInput: ImageProcessorInput = outer$RotationSpriteImageJPanel.getImageProcessorInput()!;;
+                        try { 
+                            let generatedBufferedImageArray: BufferedImage[];;
 
 
-                        let bufferedImageArray: BufferedImage[] = imageProcessorInput!.getBufferedImageArray()!;;
+                            let imageProcessorInput: ImageProcessorInput = outer$RotationSpriteImageJPanel.getImageProcessorInput()!;;
 
 
+                            let bufferedImageArray: BufferedImage[] = imageProcessorInput!.getBufferedImageArray()!;;
 
 
 
-                        for (
-                            let index: number = 0;index < bufferedImageArray!.length; index++) {
-
-                            let totalFrames: Integer = Integer.valueOf(outer$RotationSpriteImageJPanel.totalFramesJComboBox!.getSelectedItem() as string)!;;
 
 
-                            let totalAngle: Integer = Integer.valueOf(outer$RotationSpriteImageJPanel.totalAngleJComboBox!.getSelectedItem() as string)!;;
+                            for (
+                                let index: number = 0;index < bufferedImageArray!.length; index++) {
 
-                            generatedBufferedImageArray= ImageJ2SERotationUtil.getInstance()!.getRotatedImages(bufferedImageArray[index]!, totalFrames, totalAngle);
-
-                            outer$RotationSpriteImageJPanel.result= ImageJ2SERotationUtil.getInstance()!.createSpriteImage(generatedBufferedImageArray);
-
-                            outer$RotationSpriteImageJPanel.getParent()!.repaint();
+                                let totalFrames: Integer = new Integer(outer$RotationSpriteImageJPanel.totalFramesJComboBox!.getSelectedItem() as string);;
 
 
-                            let file: File = imageProcessorInput!.getFiles()[index]!;;
+                                let totalAngle: Integer = new Integer(outer$RotationSpriteImageJPanel.totalAngleJComboBox!.getSelectedItem() as string);;
+
+                                generatedBufferedImageArray= ImageJ2SERotationUtil.getInstance()!.getRotatedImages(bufferedImageArray[index]!, jr$int(totalFrames), jr$int(totalAngle));
+
+                                outer$RotationSpriteImageJPanel.result= ImageJ2SERotationUtil.getInstance()!.createSpriteImage(generatedBufferedImageArray);
+
+                                outer$RotationSpriteImageJPanel.getParent()!.repaint();
 
 
-                            if(!outer$RotationSpriteImageJPanel.writeOverOriginalJCheckBox!.isSelected()) {
-
-                                let filePath: string = file.getAbsolutePath()!;;
+                                let file: File = imageProcessorInput!.getFiles()[index]!;;
 
 
-                                let extensionIndex: number = filePath!.indexOf(outer$RotationSpriteImageJPanel.imageStrings!.PNG_EXTENSION)!;;
+                                if(!outer$RotationSpriteImageJPanel.writeOverOriginalJCheckBox!.isSelected()) {
 
-                                filePath= new StringMaker().append(filePath!.substring(0, extensionIndex))!.append(CommonSeps.getInstance()!.UNDERSCORE)!.append("sprite")!.append(outer$RotationSpriteImageJPanel.imageStrings!.PNG_EXTENSION)!.toString();
+                                    let filePath: string = file.getAbsolutePath()!;;
 
-                                logUtil!.putF("New File Path: " + filePath, this, outer$RotationSpriteImageJPanel.commonStrings!.RUN);
 
-                                file= new File(filePath);
+                                    let extensionIndex: number = filePath!.indexOf(outer$RotationSpriteImageJPanel!.imageStrings!.PNG_EXTENSION)!;;
 
+                                    filePath= new StringMaker().append(filePath!.substring(0, extensionIndex))!.append(CommonSeps.getInstance()!.UNDERSCORE)!.append("sprite")!.append(outer$RotationSpriteImageJPanel!.imageStrings!.PNG_EXTENSION)!.toString();
+
+                                    logUtil!.putF("New File Path: " + filePath, this, outer$RotationSpriteImageJPanel!.commonStrings!.RUN);
+
+                                    file= new File(filePath);
+
+
+                                }
+
+
+                                let isWritten: boolean = ImageIO.write(outer$RotationSpriteImageJPanel.result as unknown as RenderedImage, outer$RotationSpriteImageJPanel!.imageStrings!.PNG, file)!;;
+
+                                logUtil!.putF("File: " + file + " Wrote: " + isWritten, this, outer$RotationSpriteImageJPanel!.commonStrings!.RUN);
 
                             }
 
+                        }
+                        catch (caught: any) {
+                            {
+                                const e = caught;
 
-                            let isWritten: boolean = ImageIO.write(outer$RotationSpriteImageJPanel.result as unknown as RenderedImage, outer$RotationSpriteImageJPanel.imageStrings!.PNG, file)!;;
+                                logUtil!.put(outer$RotationSpriteImageJPanel!.commonStrings!.EXCEPTION, this, outer$RotationSpriteImageJPanel!.commonStrings!.RUN, e);
 
-                            logUtil!.putF("File: " + file + " Wrote: " + isWritten, this, outer$RotationSpriteImageJPanel.commonStrings!.RUN);
 
+                            }
                         }
 
                     }
-                    catch (caught: any) {
-                        {
-                            const e = caught;
 
-                            logUtil!.put(outer$RotationSpriteImageJPanel.commonStrings!.EXCEPTION, this, outer$RotationSpriteImageJPanel.commonStrings!.RUN, e);
-
-
-                        }
-                    }
-
-                }
-
-            }())(this).start();
+                }())(this))(this).start();
 
     }
 
 
     initComponents(){
-        this.jPanel1= ((outer$RotationSpriteImageJPanel: RotationSpriteImageJPanel) => new class extends JPanel {
+        this.jPanel1= ((outer$RotationSpriteImageJPanel: any) => ((outer$RotationSpriteImageJPanel: RotationSpriteImageJPanel) => new class extends JPanel {
 
-                public paint(graphics: Graphics){
+                    public paint(graphics: Graphics){
 
-                    if(outer$RotationSpriteImageJPanel.result != 
-                        null
-                    ) {
-                        graphics.drawImage(outer$RotationSpriteImageJPanel.result, 0, 0, outer$RotationSpriteImageJPanel.result.getWidth(
-                                null), outer$RotationSpriteImageJPanel.result.getHeight(
-                                null), 
-                            null);
+                        if(outer$RotationSpriteImageJPanel.result != 
+                            null
+                        ) {
+                            graphics.drawImage(outer$RotationSpriteImageJPanel.result, 0, 0, outer$RotationSpriteImageJPanel.result.getWidth(
+                                    null), outer$RotationSpriteImageJPanel.result.getHeight(
+                                    null), 
+                                null);
 
+
+                        }
 
                     }
 
-                }
-
-            }())(this);
+                }())(this))(this);
 
         this.jPanel2= new JPanel();
 
@@ -266,13 +273,13 @@ export class RotationSpriteImageJPanel extends JPanel implements ImageProcessorI
         this.jLabel2= new JLabel();
 
 
-        let jPanel1Layout: org.jdesktop.layout.GroupLayout = new org.jdesktop.layout.GroupLayout(this.jPanel1);;
+        let jPanel1Layout: GroupLayout = new GroupLayout(this.jPanel1);;
 
         this.jPanel1!.setLayout(jPanel1Layout);
 
-        jPanel1Layout!.setHorizontalGroup(jPanel1Layout!.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING)!.add(0, 436, Short.MAX_VALUE));
+        jPanel1Layout!.setHorizontalGroup(jPanel1Layout!.createParallelGroup(GroupLayout.LEADING)!.add(0, 436, 32767));
 
-        jPanel1Layout!.setVerticalGroup(jPanel1Layout!.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING)!.add(0, 227, Short.MAX_VALUE));
+        jPanel1Layout!.setVerticalGroup(jPanel1Layout!.createParallelGroup(GroupLayout.LEADING)!.add(0, 227, 32767));
 
         this.totalFramesJComboBox!.setModel(new DefaultComboBoxModel([
                     CommonPhoneStrings.getInstance()!.FOUR,CommonPhoneStrings.getInstance()!.NINE,"18","20","36"
@@ -282,10 +289,10 @@ export class RotationSpriteImageJPanel extends JPanel implements ImageProcessorI
 
         this.generateJButton!.setText("Generate");
 
-        this.generateJButton!.addActionListener(((outer$RotationSpriteImageJPanel: RotationSpriteImageJPanel) => new class extends ActionListener {
+        this.generateJButton!.addActionListener(((outer$RotationSpriteImageJPanel: any) => new class extends Object  {
 
                     public actionPerformed(evt: ActionEvent){
-                        outer$RotationSpriteImageJPanel.generateJButtonActionPerformed(evt);
+                        outer$RotationSpriteImageJPanel!.generateJButtonActionPerformed(evt);
 
                     }
 
@@ -295,10 +302,10 @@ export class RotationSpriteImageJPanel extends JPanel implements ImageProcessorI
                     "360","90"
         ]));
 
-        this.totalAngleJComboBox!.addActionListener(((outer$RotationSpriteImageJPanel: RotationSpriteImageJPanel) => new class extends ActionListener {
+        this.totalAngleJComboBox!.addActionListener(((outer$RotationSpriteImageJPanel: any) => new class extends Object  {
 
                     public actionPerformed(evt: ActionEvent){
-                        outer$RotationSpriteImageJPanel.totalAngleJComboBoxActionPerformed(evt);
+                        outer$RotationSpriteImageJPanel!.totalAngleJComboBoxActionPerformed(evt);
 
                     }
 
@@ -309,33 +316,33 @@ export class RotationSpriteImageJPanel extends JPanel implements ImageProcessorI
         this.writeOverOriginalJCheckBox!.setText("Write Over Original");
 
 
-        let jPanel2Layout: org.jdesktop.layout.GroupLayout = new org.jdesktop.layout.GroupLayout(this.jPanel2);;
+        let jPanel2Layout: GroupLayout = new GroupLayout(this.jPanel2);;
 
         this.jPanel2!.setLayout(jPanel2Layout);
 
-        jPanel2Layout!.setHorizontalGroup(jPanel2Layout!.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING)!.add(jPanel2Layout!.createSequentialGroup()!.add(8, 8, 8)!.add(this.jLabel1)!.addPreferredGap(org.jdesktop.layout.LayoutStyle.RELATED)!.add(this.totalFramesJComboBox, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE)!.addPreferredGap(org.jdesktop.layout.LayoutStyle.RELATED)!.add(this.jLabel3)!.addPreferredGap(org.jdesktop.layout.LayoutStyle.RELATED)!.add(this.totalAngleJComboBox, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE)!.addPreferredGap(org.jdesktop.layout.LayoutStyle.RELATED)!.add(this.writeOverOriginalJCheckBox)!.addPreferredGap(org.jdesktop.layout.LayoutStyle.RELATED)!.add(this.generateJButton)!.addContainerGap(org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)));
+        jPanel2Layout!.setHorizontalGroup(jPanel2Layout!.createParallelGroup(GroupLayout.LEADING)!.add(jPanel2Layout!.createSequentialGroup()!.add(8, 8, 8)!.add(this.jLabel1)!.addPreferredGap(LayoutStyle.RELATED)!.add(this.totalFramesJComboBox, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)!.addPreferredGap(LayoutStyle.RELATED)!.add(this.jLabel3)!.addPreferredGap(LayoutStyle.RELATED)!.add(this.totalAngleJComboBox, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)!.addPreferredGap(LayoutStyle.RELATED)!.add(this.writeOverOriginalJCheckBox)!.addPreferredGap(LayoutStyle.RELATED)!.add(this.generateJButton)!.addContainerGap(GroupLayout.DEFAULT_SIZE, 32767)));
 
-        jPanel2Layout!.setVerticalGroup(jPanel2Layout!.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING)!.add(jPanel2Layout!.createParallelGroup(org.jdesktop.layout.GroupLayout.BASELINE)!.add(this.jLabel1)!.add(this.totalFramesJComboBox, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE)!.add(this.generateJButton)!.add(this.totalAngleJComboBox, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE)!.add(this.jLabel3)!.add(this.writeOverOriginalJCheckBox)));
+        jPanel2Layout!.setVerticalGroup(jPanel2Layout!.createParallelGroup(GroupLayout.LEADING)!.add(jPanel2Layout!.createParallelGroup(GroupLayout.BASELINE)!.add(this.jLabel1)!.add(this.totalFramesJComboBox, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)!.add(this.generateJButton)!.add(this.totalAngleJComboBox, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)!.add(this.jLabel3)!.add(this.writeOverOriginalJCheckBox)));
 
         this.jLabel2!.setText("Results:");
 
 
-        let jPanel3Layout: org.jdesktop.layout.GroupLayout = new org.jdesktop.layout.GroupLayout(this.jPanel3);;
+        let jPanel3Layout: GroupLayout = new GroupLayout(this.jPanel3);;
 
         this.jPanel3!.setLayout(jPanel3Layout);
 
-        jPanel3Layout!.setHorizontalGroup(jPanel3Layout!.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING)!.add(jPanel3Layout!.createSequentialGroup()!.add(this.jLabel2)!.addContainerGap(377, Short.MAX_VALUE)));
+        jPanel3Layout!.setHorizontalGroup(jPanel3Layout!.createParallelGroup(GroupLayout.LEADING)!.add(jPanel3Layout!.createSequentialGroup()!.add(this.jLabel2)!.addContainerGap(377, 32767)));
 
-        jPanel3Layout!.setVerticalGroup(jPanel3Layout!.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING)!.add(this.jLabel2));
+        jPanel3Layout!.setVerticalGroup(jPanel3Layout!.createParallelGroup(GroupLayout.LEADING)!.add(this.jLabel2));
 
 
-        let layout: org.jdesktop.layout.GroupLayout = new org.jdesktop.layout.GroupLayout(this);;
+        let layout: GroupLayout = new GroupLayout(this);;
 
         this.setLayout(layout);
 
-        layout.setHorizontalGroup(layout.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING)!.add(org.jdesktop.layout.GroupLayout.TRAILING, this.jPanel2, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)!.add(layout.createSequentialGroup()!.addContainerGap()!.add(this.jPanel3, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)!.addContainerGap())!.add(this.jPanel1, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE));
+        layout.setHorizontalGroup(layout.createParallelGroup(GroupLayout.LEADING)!.add(GroupLayout.TRAILING, this.jPanel2, GroupLayout.DEFAULT_SIZE, GroupLayout.DEFAULT_SIZE, 32767)!.add(layout.createSequentialGroup()!.addContainerGap()!.add(this.jPanel3, GroupLayout.DEFAULT_SIZE, GroupLayout.DEFAULT_SIZE, 32767)!.addContainerGap())!.add(this.jPanel1, GroupLayout.DEFAULT_SIZE, GroupLayout.DEFAULT_SIZE, 32767));
 
-        layout.setVerticalGroup(layout.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING)!.add(layout.createSequentialGroup()!.add(this.jPanel2, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE)!.addPreferredGap(org.jdesktop.layout.LayoutStyle.UNRELATED)!.add(this.jPanel3, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE)!.addPreferredGap(org.jdesktop.layout.LayoutStyle.RELATED)!.add(this.jPanel1, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)));
+        layout.setVerticalGroup(layout.createParallelGroup(GroupLayout.LEADING)!.add(layout.createSequentialGroup()!.add(this.jPanel2, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)!.addPreferredGap(LayoutStyle.UNRELATED)!.add(this.jPanel3, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)!.addPreferredGap(LayoutStyle.RELATED)!.add(this.jPanel1, GroupLayout.DEFAULT_SIZE, GroupLayout.DEFAULT_SIZE, 32767)));
 
     }
 

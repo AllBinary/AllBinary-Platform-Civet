@@ -59,14 +59,22 @@ export class BaseCircularPool
     extends Object {
 
 
+    readonly lockObject: any = {};
+
     circularIndexUtil: CircularIndexUtil = CircularIndexUtil.NULL_CIRCULAR_INDEX_UTIL;
 
     OBJECT_ARRAY: any[] = NullUtil.getInstance()!.NULL_OBJECT_ARRAY;
 
     //@Throws(Exception.constructor)
-    //@Synchronized //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
 
     public getNextInstance(): any{
+
+
+        //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
+        //synchronized(this.lockObject) 
+
+        //mutex.withLock
+
 
         let anyType: any = this.OBJECT_ARRAY[this.circularIndexUtil!.getIndex()]!;;
 
@@ -77,6 +85,8 @@ export class BaseCircularPool
 
         //if statement needs to be on the same line and ternary does not work the same way.
         return anyType;
+
+
 
     }
 

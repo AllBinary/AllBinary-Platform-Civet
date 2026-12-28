@@ -51,6 +51,9 @@ type CommonStrings<T = any, U = any> = import('../../../string/CommonStrings.js'
 import { RunnableInterface } from '../../../../../org/allbinary/thread/RunnableInterface.js';
 //not GWT import const RunnableInterface
 
+import { SynchObject } from '../../../../../org/allbinary/thread/SynchObject.js';
+//not GWT import const SynchObject
+
 import { TimeDelayHelper } from '../../../../../org/allbinary/time/TimeDelayHelper.js';
 //not GWT import const TimeDelayHelper
 
@@ -75,10 +78,17 @@ import { TimeDelayHelper } from '../../../../../org/allbinary/time/TimeDelayHelp
 import { InputAutomationActionInterface } from './InputAutomationActionInterface.js';
 //sameFolderImports - not GWT import - same folder const InputAutomationActionInterface
 
+function jr$big(a: any): any { return (globalThis as any).BigInt(a); }
+function jr$ladd(a: any, b: any): any { if (typeof a === 'number' && typeof b === 'number') { const c = a + b; if (jr$safe(c)) return c; }; return jr$long(jr$big(a) + jr$big(b)); }
+function jr$long(a: any): any { const b = (globalThis as any).BigInt.asIntN(64, a); return b >= -9007199254740991 && b <= 9007199254740991 ? Number(b) : b; }
+function jr$safe(a: number): boolean { return a >= -9007199254740991 && a <= 9007199254740991; }
+
 export class AbstractInputAutomationWorker
     extends Object
     implements RunnableInterface {
 
+
+    readonly lockObject: SynchObject = new SynchObject();
 
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
 
@@ -109,27 +119,49 @@ export class AbstractInputAutomationWorker
     public setThread(thread: Thread){
     }
 
-    //@Synchronized //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
 
     public isRunning(): boolean{
+
+
+        //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
+        //synchronized(this.lockObject) 
+
+        //mutex.withLock
+
 
 
 
         //if statement needs to be on the same line and ternary does not work the same way.
         return this.running;
 
+
+
     }
 
-    //@Synchronized //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
 
     public setRunning(running: boolean){
+
+
+        //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
+        //synchronized(this.lockObject) 
+
+        //mutex.withLock
+
         this.running= running;
+
+
 
     }
 
-    //@Synchronized //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
 
     isAnyDataWorkerRunning(): boolean{
+
+
+        //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
+        //synchronized(this.lockObject) 
+
+        //mutex.withLock
+
 
         if(this.captureThread != 
             null
@@ -149,13 +181,21 @@ export class AbstractInputAutomationWorker
         //if statement needs to be on the same line and ternary does not work the same way.
         return false;
 
+
+
     }
 
 
     //@Throws(Exception.constructor)
-    //@Synchronized //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
 
     startDataWorkers(){
+
+
+        //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
+        //synchronized(this.lockObject) 
+
+        //mutex.withLock
+
 
         if(!this.isAnyDataWorkerRunning()) {
             this.captureThread= new Thread(this.getCaptureWorker());
@@ -167,13 +207,21 @@ export class AbstractInputAutomationWorker
 
         }
 
+
+
     }
 
 
     //@Throws(Exception.constructor)
-    //@Synchronized //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
 
     waitForDataWorkers(){
+
+
+        //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
+        //synchronized(this.lockObject) 
+
+        //mutex.withLock
+
 
         while(this.isAnyDataWorkerRunning()) {
             this.logUtil!.putF("Waiting", this, this.commonStrings!.RUN);
@@ -181,6 +229,8 @@ export class AbstractInputAutomationWorker
             Thread.sleep(250);
 
         }
+
+
 
     }
 
@@ -220,7 +270,7 @@ export class AbstractInputAutomationWorker
 
                 this.process();
 
-                this.index++;
+                this.index= jr$ladd(this.index, 1);
 
                 this.logUtil!.putF(CommonLabels.getInstance()!.ELAPSED + timeHelper!.getElapsedTNT() + " Index: " + this.index, this, this.commonStrings!.RUN);
 

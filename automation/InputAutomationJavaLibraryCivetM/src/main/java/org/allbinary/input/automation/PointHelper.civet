@@ -49,6 +49,8 @@ import { Point } from './Point.js';
 import { Rectangle } from './Rectangle.js';
 //sameFolderImports - not GWT import - same folder const Rectangle
 
+function jr$d2i(a: number): number { return a > -2147483649 && a < 2147483648 ? a | 0 : a !== a ? 0 : a > 0 ? 2147483647 : -2147483648; }
+
 export class PointHelper
     extends Object {
 
@@ -66,7 +68,7 @@ export class PointHelper
 
 
         //if statement needs to be on the same line and ternary does not work the same way.
-        return PointFactory.getInstance(globalThis.Math.trunc(x), globalThis.Math.trunc(y));;
+        return PointFactory.getInstance(jr$d2i(x), jr$d2i(y));;
 
     }
 

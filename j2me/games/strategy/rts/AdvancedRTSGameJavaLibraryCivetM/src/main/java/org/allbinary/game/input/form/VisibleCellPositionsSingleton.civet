@@ -87,6 +87,9 @@ import { EventStrings } from '../../../../../org/allbinary/logic/util/event/Even
 
 //Current folder imports from return types, extended types, and scope (deduplicated)
 
+var jt$0: any;
+var jt$1: any;
+
 export class VisibleCellPositionsSingleton
     extends Object
     implements BuildingEventListenerInterface, ScrollMapEventListenerInterface {
@@ -178,11 +181,11 @@ export class VisibleCellPositionsSingleton
 
 
         for (
-            let index: number = list.size() - 1;index >= 0; index--) {
+            let index: number = list.size() - 1 | 0;index >= 0; index--) {
 
             let cellPosition: CellPosition = list.get(index) as unknown as CellPosition;;
 
-            this.stationaryVisibleCellPositions[cellPosition!.getRow()]![cellPosition!.getColumn()]++;
+            (jt$0 = this.stationaryVisibleCellPositions[cellPosition!.getRow()])[jt$1 = cellPosition!.getColumn()]= (jt$0[jt$1] + 1) << 16 >> 16;
 
         }
 
@@ -195,11 +198,11 @@ export class VisibleCellPositionsSingleton
 
 
         for (
-            let index: number = list.size() - 1;index >= 0; index--) {
+            let index: number = list.size() - 1 | 0;index >= 0; index--) {
 
             let cellPosition: CellPosition = list.get(index) as unknown as CellPosition;;
 
-            this.stationaryVisibleCellPositions[cellPosition!.getRow()]![cellPosition!.getColumn()]--;
+            (jt$0 = this.stationaryVisibleCellPositions[cellPosition!.getRow()])[jt$1 = cellPosition!.getColumn()]= (jt$0[jt$1] - 1) << 16 >> 16;
 
         }
 
@@ -237,7 +240,7 @@ export class VisibleCellPositionsSingleton
 
         }
 
-        this.currentIndex++;
+        this.currentIndex= this.currentIndex + 1 | 0;
 
 
         if(this.currentIndex > 10) {
@@ -280,11 +283,11 @@ export class VisibleCellPositionsSingleton
 
 
         for (
-            let index: number = list.size() - 1;index >= 0; index--) {
+            let index: number = list.size() - 1 | 0;index >= 0; index--) {
 
             let cellPosition: CellPosition = list.get(index) as unknown as CellPosition;;
 
-            this.visibleCellPositions[cellPosition!.getRow()]![cellPosition!.getColumn()]++;
+            (jt$0 = this.visibleCellPositions[cellPosition!.getRow()])[jt$1 = cellPosition!.getColumn()]= (jt$0[jt$1] + 1) << 16 >> 16;
 
         }
 

@@ -70,13 +70,16 @@ type CircularIndexUtil<T = any, U = any> = import('../../util/CircularIndexUtil.
 
 //Current folder imports from return types, extended types, and scope (deduplicated)
 
+function jr$div(a: number, b: number): number { if (b === 0) jr$zero(); return a / b | 0; }
+function jr$zero(): never { const type: any = (globalThis as any).java?.lang?.ArithmeticException; if (type) throw new type("/ by zero"); const e: any = new Error("/ by zero"); e.name = "java.lang.ArithmeticException"; throw e; }
+
 export class ImageBaseRotationAnimation extends RotationAnimation {
 
 
     readonly image: Image;
 
     public constructor(image: Image, angleInfo: AngleInfo, totalAngle: number, animationBehavior: AnimationBehavior){
-        super(angleInfo, CircularIndexUtil.createInstance(totalAngle / angleInfo!.getAngleIncrementInfo()!.getAngleIncrement()), animationBehavior);
+        super(angleInfo, CircularIndexUtil.createInstance(jr$div(totalAngle, angleInfo!.getAngleIncrementInfo()!.getAngleIncrement())), animationBehavior);
 
 
         //For kotlin this is before the body of the constructor.

@@ -82,9 +82,15 @@ export class GameNotificationEventHandler extends BasicEventHandler {
 
 
     public enabled: boolean = true;
-    //@Synchronized //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
 
     public removeAllListeners(){
+
+
+        //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
+        //synchronized(this.lockObject) 
+
+        //mutex.withLock
+
 
         let eventListenerInterface: EventListenerInterface = NullEventListener.NULL_EVENT_LISTENER;;
 
@@ -106,6 +112,8 @@ export class GameNotificationEventHandler extends BasicEventHandler {
 
 
         }
+
+
 
     }
 
