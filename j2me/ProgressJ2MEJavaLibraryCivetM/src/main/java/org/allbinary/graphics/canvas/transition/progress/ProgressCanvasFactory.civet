@@ -31,12 +31,12 @@ import { PaintableInterface } from '../../../../../../org/allbinary/graphics/pai
 //not GWT import const PaintableInterface
 
 //not plain js import { NullUtil } 
-const NullUtil: typeof import('../../../../logic/NullUtil.js').NullUtil = globalThis.org.allbinary.logic.NullUtil;
-type NullUtil<T = any, U = any> = import('../../../../logic/NullUtil.js').NullUtil;
+const NullUtil = globalThis.org.allbinary.logic.NullUtil;
+type NullUtil<T = any, U = any> = typeof NullUtil extends abstract new (...args: any[]) => infer Instance ? Instance : typeof NullUtil;
 
 //not plain js import { StringUtil } 
-const StringUtil: typeof import('../../../../logic/string/StringUtil.js').StringUtil = globalThis.org.allbinary.logic.string.StringUtil;
-type StringUtil<T = any, U = any> = import('../../../../logic/string/StringUtil.js').StringUtil;
+const StringUtil = globalThis.org.allbinary.logic.string.StringUtil;
+type StringUtil<T = any, U = any> = typeof StringUtil extends abstract new (...args: any[]) => infer Instance ? Instance : typeof StringUtil;
 
 
 
@@ -92,12 +92,4 @@ export class ProgressCanvasFactory
     }
 
 
-}//JSNI Expose so JSNI can access this class *** 
-globalThis.org.allbinary = globalThis.org.allbinary || {}; 
-globalThis.org.allbinary.graphics globalThis.org.allbinary.graphics || {}; 
-globalThis.org.allbinary.graphics.canvas = globalThis.org.allbinary.graphics.canvas || {}; 
-globalThis.org.allbinary.graphics.canvas.transition = globalThis.org.allbinary.graphics.canvas.transition || {}; 
-globalThis.org.allbinary.graphics.canvas.transition.progress = globalThis.org.allbinary.graphics.canvas.transition.progress || {}; 
-globalThis.org.allbinary.graphics.canvas.transition.progress.ProgressCanvasFactory = ProgressCanvasFactory; 
-console.log('Exported ProgressCanvasFactory as globalThis'); 
-
+}
