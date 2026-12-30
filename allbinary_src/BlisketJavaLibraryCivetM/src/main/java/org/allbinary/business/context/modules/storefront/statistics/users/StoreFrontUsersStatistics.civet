@@ -94,7 +94,7 @@ export class StoreFrontUsersStatistics
     implements StoreFrontUsersStatisticsInterface {
 
 
-    totalNumberOfUsers: Long;
+    totalNumberOfUsers: number;
 
     totalUsersByRoleHashMap: HashMap<any, any>;
 
@@ -127,7 +127,7 @@ export class StoreFrontUsersStatistics
             let nextUserRole: UserRole = userInterface!.getRole()!;;
 
 
-            let currentNumberOfUsersForRole: Long = this.getNewTotal(nextUserRole)!;;
+            let currentNumberOfUsersForRole: number = this.getNewTotal(nextUserRole)!;;
 
             this.totalUsersByRoleHashMap!.put(nextUserRole, currentNumberOfUsersForRole);
 
@@ -136,9 +136,9 @@ export class StoreFrontUsersStatistics
     }
 
 
-    getNewTotal(userRole: UserRole): Long{
+    getNewTotal(userRole: UserRole): number{
 
-        let numberOfUsersForRoleLong: Long = this.totalUsersByRoleHashMap!.get(userRole) as unknown as Long;;
+        let numberOfUsersForRoleLong: number = this.totalUsersByRoleHashMap!.get(userRole) as unknown as number;;
 
 
         if(numberOfUsersForRoleLong == null
@@ -157,7 +157,7 @@ export class StoreFrontUsersStatistics
     }
 
 
-    public getNumberOfUsers(): Long{
+    public getNumberOfUsers(): number{
 
 
 
@@ -167,9 +167,9 @@ export class StoreFrontUsersStatistics
     }
 
 
-    public getNumberOfUsersByRole(role: string): Long{
+    public getNumberOfUsersByRole(role: string): number{
 
-        let totalForRole: Long = this.totalUsersByRoleHashMap!.get(role) as unknown as Long;;
+        let totalForRole: number = this.totalUsersByRoleHashMap!.get(role) as unknown as number;;
 
 
 
@@ -207,7 +207,7 @@ export class StoreFrontUsersStatistics
             nextUserRole= userRoleArray[index]! as unknown as UserRole;
 
 
-            let totalForRole: Long = this.totalUsersByRoleHashMap!.get(nextUserRole) as unknown as Long;;
+            let totalForRole: number = this.totalUsersByRoleHashMap!.get(nextUserRole) as unknown as number;;
 
             hashMap!.put(nextUserRole!.toString(), jr$btext(jr$num(totalForRole), jr$num, null));
 

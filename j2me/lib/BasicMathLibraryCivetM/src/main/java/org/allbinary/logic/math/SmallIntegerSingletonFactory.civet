@@ -82,7 +82,7 @@ export class SmallIntegerSingletonFactory
 
     public readonly POSITIVE_MAX: number = 0x2D1;
 
-    readonly INTEGER_ARRAY: Integer[] = new Array(this.NEGATIVE_MAX + this.POSITIVE_MAX).fill(null);
+    readonly INTEGER_ARRAY: number[] = new Array(this.NEGATIVE_MAX + this.POSITIVE_MAX).fill(null);
 
     readonly STRING_ARRAY: string[] = new Array(this.NEGATIVE_MAX + this.POSITIVE_MAX).fill(null);
 
@@ -194,7 +194,7 @@ export class SmallIntegerSingletonFactory
 
         for (
             let index: number = value - 1 | 0;index >= this.lastMin; index--) {
-            this.INTEGER_ARRAY[index + this.NEGATIVE_MAX]= new Integer(index);
+            this.INTEGER_ARRAY[index + this.NEGATIVE_MAX]= Integer.valueOf(index);
 
         }
 
@@ -204,7 +204,7 @@ export class SmallIntegerSingletonFactory
 
         for (
             let index: number = negativeValue - 1 | 0;index >= this.lastNegativeMin; index--) {
-            this.INTEGER_ARRAY[index]= new Integer(( -index | 0));
+            this.INTEGER_ARRAY[index]= Integer.valueOf(( -index | 0));
 
         }
 
@@ -236,7 +236,7 @@ export class SmallIntegerSingletonFactory
 
             for (
                 let index: number = this.POSITIVE_MAX - 1;index >= this.lastMin; index--) {
-                this.INTEGER_ARRAY[index + this.NEGATIVE_MAX]= new Integer(index);
+                this.INTEGER_ARRAY[index + this.NEGATIVE_MAX]= Integer.valueOf(index);
 
             }
 
@@ -246,7 +246,7 @@ export class SmallIntegerSingletonFactory
 
             for (
                 let index: number = this.NEGATIVE_MAX - 1;index >= this.lastNegativeMin; index--) {
-                this.INTEGER_ARRAY[index]= new Integer(( -index | 0));
+                this.INTEGER_ARRAY[index]= Integer.valueOf(( -index | 0));
 
             }
 
@@ -270,7 +270,7 @@ export class SmallIntegerSingletonFactory
     }
 
 
-    public getAt(index: number): Integer{
+    public getAt(index: number): number{
 
 
 
@@ -280,7 +280,7 @@ export class SmallIntegerSingletonFactory
     }
 
 
-    public getAtNoThrow(index: number): Integer{
+    public getAtNoThrow(index: number): number{
 
         if((index + this.NEGATIVE_MAX | 0) > this.INTEGER_ARRAY.length - 1) {
 
@@ -301,14 +301,14 @@ export class SmallIntegerSingletonFactory
     }
 
 
-    public createInstance(index: number): Integer{
+    public createInstance(index: number): number{
 
-        let integer: Integer = this.getAt(index)!;;
+        let integer: number = this.getAt(index)!;;
 
 
         if(integer == null
         ) {
-            integer= new Integer(index);
+            integer= Integer.valueOf(index);
 
 
         }

@@ -77,15 +77,15 @@ function jr$null(): never { throw new TypeError('null'); }
 export class BasePatrolAI extends BasicAI {
 
 
-    public static readonly MAX_DISTANCE: Integer = SmallIntegerSingletonFactory.getInstance()!.getAt(2)!;
+    public static readonly MAX_DISTANCE: number = SmallIntegerSingletonFactory.getInstance()!.getAt(2)!;
 
-    public static readonly DIRECTION_ARRAY: Integer = SmallIntegerSingletonFactory.getInstance()!.getAt(3)!;
+    public static readonly DIRECTION_ARRAY: number = SmallIntegerSingletonFactory.getInstance()!.getAt(3)!;
 
-    public static readonly FIRING_DISTANCE: Integer = SmallIntegerSingletonFactory.getInstance()!.getAt(4)!;
+    public static readonly FIRING_DISTANCE: number = SmallIntegerSingletonFactory.getInstance()!.getAt(4)!;
 
-    public static SPEED: Integer = SmallIntegerSingletonFactory.getInstance()!.getAt(5)!;
+    public static SPEED: number = SmallIntegerSingletonFactory.getInstance()!.getAt(5)!;
 
-    maxDistance: Integer;
+    maxDistance: number;
 
     currentDistance: number= 0;
 
@@ -101,7 +101,7 @@ export class BasePatrolAI extends BasicAI {
 
         //For kotlin this is before the body of the constructor.
 
-        this.maxDistance= hashtable.get(BasePatrolAI.MAX_DISTANCE) as unknown as Integer;
+        this.maxDistance= hashtable.get(BasePatrolAI.MAX_DISTANCE) as unknown as number;
 
         this.currentDistance= jr$int(this.maxDistance);
 

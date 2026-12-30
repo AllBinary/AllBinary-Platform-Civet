@@ -122,7 +122,7 @@ export class StoreFrontInventoryStatistics
             let itemInterface: ItemInterface = itemVector!.get(index) as unknown as ItemInterface;;
 
 
-            let numberInStock: number = jr$int(new Integer(itemInterface!.getNumber()));;
+            let numberInStock: number = jr$int(Integer.valueOf(itemInterface!.getNumber()));;
 
             this.totalNumberOfItems= jr$ladd(this.totalNumberOfItems, numberInStock);
 
@@ -138,7 +138,7 @@ export class StoreFrontInventoryStatistics
     }
 
 
-    public getNumber(): Long{
+    public getNumber(): number{
 
 
 

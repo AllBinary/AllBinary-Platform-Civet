@@ -348,7 +348,7 @@ export class InventorySearchUtil
 
                 viewDocumentInterface!.getBaseNode()!.appendChild(inventoryNode);
 
-                inventoryNode!.appendChild(ModDomHelper.createNameValueNodes(viewDocumentInterface!.getDoc(), SearchData.PAGE, jr$btext(jr$int(new Integer(startPage)), jr$int, null)));
+                inventoryNode!.appendChild(ModDomHelper.createNameValueNodes(viewDocumentInterface!.getDoc(), SearchData.PAGE, jr$btext(jr$int(Integer.valueOf(startPage)), jr$int, null)));
 
 
                 if(searchRequest!.getFileBaseName() != null
@@ -403,7 +403,7 @@ export class InventorySearchUtil
                         if(lastPage < currentPage) {
 
                             if(currentPage >= startPage && currentPage <= endPage) {
-                                inventoryNode!.appendChild(ModDomHelper.createNameValueNodes(viewDocumentInterface!.getDoc(), SearchData.TOTAL_NUMBER_ITEMS_ON_THIS_PAGE, jr$btext(jr$int(new Integer(numberOfResultsOnCurrentPage)), jr$int, null)));
+                                inventoryNode!.appendChild(ModDomHelper.createNameValueNodes(viewDocumentInterface!.getDoc(), SearchData.TOTAL_NUMBER_ITEMS_ON_THIS_PAGE, jr$btext(jr$int(Integer.valueOf(numberOfResultsOnCurrentPage)), jr$int, null)));
 
                                 documents[currentPage]= viewDocumentInterface!.getDoc();
 
@@ -417,7 +417,7 @@ export class InventorySearchUtil
 
                                 viewDocumentInterface!.getBaseNode()!.appendChild(inventoryNode);
 
-                                inventoryNode!.appendChild(ModDomHelper.createNameValueNodes(viewDocumentInterface!.getDoc(), SearchData.PAGE, jr$btext(jr$int(new Integer((currentPage + 1 | 0))), jr$int, null)));
+                                inventoryNode!.appendChild(ModDomHelper.createNameValueNodes(viewDocumentInterface!.getDoc(), SearchData.PAGE, jr$btext(jr$int(Integer.valueOf((currentPage + 1 | 0))), jr$int, null)));
 
 
                                 if(searchRequest!.getFileBaseName() != null
@@ -454,7 +454,7 @@ export class InventorySearchUtil
 
 
                 if(numberOfResultsOnCurrentPage > 0 && ((currentPage + 1 | 0) >= startPage && (currentPage + 1 | 0) <= endPage)) {
-                    inventoryNode!.appendChild(ModDomHelper.createNameValueNodes(viewDocumentInterface!.getDoc(), SearchData.TOTAL_NUMBER_ITEMS_ON_THIS_PAGE, jr$btext(jr$int(new Integer((numberOfResultsOnCurrentPage - 1 | 0))), jr$int, null)));
+                    inventoryNode!.appendChild(ModDomHelper.createNameValueNodes(viewDocumentInterface!.getDoc(), SearchData.TOTAL_NUMBER_ITEMS_ON_THIS_PAGE, jr$btext(jr$int(Integer.valueOf((numberOfResultsOnCurrentPage - 1 | 0))), jr$int, null)));
 
                     documents[lastPage + 1]= viewDocumentInterface!.getDoc();
 
@@ -490,9 +490,9 @@ export class InventorySearchUtil
 
                         let tempDocument: Document = documents[index]!;;
 
-                        inventoryNodes[index]!.appendChild(ModDomHelper.createNameValueNodes(tempDocument, SearchData.TOTAL_NUMBER_PAGES, jr$btext(jr$int(new Integer((lastPage + 1 | 0))), jr$int, null)));
+                        inventoryNodes[index]!.appendChild(ModDomHelper.createNameValueNodes(tempDocument, SearchData.TOTAL_NUMBER_PAGES, jr$btext(jr$int(Integer.valueOf((lastPage + 1 | 0))), jr$int, null)));
 
-                        inventoryNodes[index]!.appendChild(ModDomHelper.createNameValueNodes(tempDocument, SearchData.TOTAL_NUMBER_ITEMS, jr$btext(jr$int(new Integer(numberOfResults)), jr$int, null)));
+                        inventoryNodes[index]!.appendChild(ModDomHelper.createNameValueNodes(tempDocument, SearchData.TOTAL_NUMBER_ITEMS, jr$btext(jr$int(Integer.valueOf(numberOfResults)), jr$int, null)));
 
 
 

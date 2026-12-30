@@ -416,7 +416,7 @@ export class UserEntity extends AbSqlBean implements UserEntityInterface {
 
             if(encryption != null
                 && jr$scmp(encryption, this.stringUtil!.EMPTY_STRING) != 0)
-                isUserNameAndPasswordCorrect= jr$scmp(result, new SuperCrypt(jr$int(new Integer(encryption))).encrypt(password))
+                isUserNameAndPasswordCorrect= jr$scmp(result, new SuperCrypt(jr$int(Integer.valueOf(encryption))).encrypt(password))
             else {
 
                 if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLLOGGING)) {
@@ -479,7 +479,7 @@ export class UserEntity extends AbSqlBean implements UserEntityInterface {
 
                     stringBuffer!.append(this.INVALID_PASSWORD_LABEL);
 
-                    stringBuffer!.append(new SuperCrypt(jr$int(new Integer(encryption))).encrypt(password));
+                    stringBuffer!.append(new SuperCrypt(jr$int(Integer.valueOf(encryption))).encrypt(password));
 
                     stringBuffer!.append(this.NOT_EQUAL);
 
@@ -560,7 +560,7 @@ export class UserEntity extends AbSqlBean implements UserEntityInterface {
     }
 
 
-    public createTable(): string{
+    public createTable(): any{
 
 
 

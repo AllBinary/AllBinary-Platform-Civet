@@ -111,9 +111,9 @@ export class GenericInputAutomationWorker extends AbstractInputAutomationWorker 
 
     readonly PROCESS_DATA_WORKER_RESULTS: string = "processDataWorkerResults";
 
-    lastFrame: Long = ( -1);
+    lastFrame: number = ( -1);
 
-    frame: Long;
+    frame: number;
 
     genericProfile: GenericProfile;
 
@@ -187,7 +187,7 @@ export class GenericInputAutomationWorker extends AbstractInputAutomationWorker 
         if(keyArray!.length > 0) {
             this.logUtil!.putF("Image Available", this, this.PROCESS_DATA_WORKER_RESULTS);
 
-            this.setFrame(keyArray[keyArray!.length - 1]! as unknown as Long);
+            this.setFrame(keyArray[keyArray!.length - 1]! as unknown as number);
 
 
             if(jr$num(this.getFrame()) > jr$num(this.lastFrame)) {
@@ -276,7 +276,7 @@ export class GenericInputAutomationWorker extends AbstractInputAutomationWorker 
     }
 
 
-    getFrame(): Long{
+    getFrame(): number{
 
 
 
@@ -286,7 +286,7 @@ export class GenericInputAutomationWorker extends AbstractInputAutomationWorker 
     }
 
 
-    setFrame(frame: Long){
+    setFrame(frame: number){
         this.frame= frame;
 
     }

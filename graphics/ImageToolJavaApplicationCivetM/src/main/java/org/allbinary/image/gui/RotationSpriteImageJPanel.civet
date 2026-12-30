@@ -178,10 +178,10 @@ export class RotationSpriteImageJPanel extends JPanel implements ImageProcessorI
                             for (
                                 let index: number = 0;index < bufferedImageArray!.length; index++) {
 
-                                let totalFrames: Integer = new Integer(outer$RotationSpriteImageJPanel.totalFramesJComboBox!.getSelectedItem() as string);;
+                                let totalFrames: number = Integer.valueOf(outer$RotationSpriteImageJPanel.totalFramesJComboBox!.getSelectedItem() as string);;
 
 
-                                let totalAngle: Integer = new Integer(outer$RotationSpriteImageJPanel.totalAngleJComboBox!.getSelectedItem() as string);;
+                                let totalAngle: number = Integer.valueOf(outer$RotationSpriteImageJPanel.totalAngleJComboBox!.getSelectedItem() as string);;
 
                                 generatedBufferedImageArray= ImageJ2SERotationUtil.getInstance()!.getRotatedImages(bufferedImageArray[index]!, jr$int(totalFrames), jr$int(totalAngle));
 

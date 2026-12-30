@@ -489,7 +489,7 @@ export class ShippingAddressHelper extends BasicTable {
         try { 
             let success: string = "Successfully Removed Shipping Address";;
 
-            ShippingAddressesEntityFactory.getInstance()!.getInstance(this.weblisketSession!.getUserName())!.remove(new Integer(this.streetAddress!.getId()));
+            ShippingAddressesEntityFactory.getInstance()!.getInstance(this.weblisketSession!.getUserName())!.remove(Integer.valueOf(this.streetAddress!.getId()));
 
 
             if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLTAGS)) {

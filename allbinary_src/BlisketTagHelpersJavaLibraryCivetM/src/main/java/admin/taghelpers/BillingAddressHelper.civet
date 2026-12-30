@@ -495,7 +495,7 @@ export class BillingAddressHelper extends Table {
         try { 
             let success: string = "Successfully Removed Billing Address";;
 
-            BillingAddressesEntityFactory.getInstance()!.getInstance(this.weblisketSession!.getUserName())!.remove(new Integer(this.streetAddress!.getId()));
+            BillingAddressesEntityFactory.getInstance()!.getInstance(this.weblisketSession!.getUserName())!.remove(Integer.valueOf(this.streetAddress!.getId()));
 
 
             if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLTAGS)) {

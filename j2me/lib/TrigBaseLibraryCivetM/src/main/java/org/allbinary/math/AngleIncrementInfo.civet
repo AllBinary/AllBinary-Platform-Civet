@@ -70,13 +70,13 @@ export class AngleIncrementInfo
 
     readonly angleIncrement: number;
 
-    public readonly DOWN_FRAME: Integer;
+    public readonly DOWN_FRAME: number;
 
-    public readonly UP_FRAME: Integer;
+    public readonly UP_FRAME: number;
 
-    public readonly LEFT_FRAME: Integer;
+    public readonly LEFT_FRAME: number;
 
-    public readonly RIGHT_FRAME: Integer;
+    public readonly RIGHT_FRAME: number;
 
     public constructor(angleIncrement: number){
 
@@ -134,7 +134,7 @@ export class AngleIncrementInfo
 
     public getClosestGeneralDirection(angle: number): number{
 
-        let closestDirection: Integer = SmallIntegerSingletonFactory.getInstance()!.getAt(360)!;;
+        let closestDirection: number = SmallIntegerSingletonFactory.getInstance()!.getAt(360)!;;
 
 
         if((jr$int(this.UP_FRAME) - angle | 0) < (jr$int(closestDirection) - angle | 0)) {

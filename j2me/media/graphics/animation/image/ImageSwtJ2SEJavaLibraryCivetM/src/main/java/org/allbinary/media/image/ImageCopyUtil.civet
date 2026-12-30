@@ -98,6 +98,7 @@ import { SwtMutableImage } from '../../../../org/microemu/device/swt/SwtMutableI
 
 //Current folder imports from return types, extended types, and scope (deduplicated)
 import { SwtOpenGLESImageBridge } from './SwtOpenGLESImageBridge.js';
+import { Image as org$eclipse$swt$graphics$Image } from '../../../eclipse/swt/graphics/Image.js';
 //sameFolderImports - not GWT import - same folder const SwtOpenGLESImageBridge
 
 function jr$d2i(a: number): number { return a > -2147483649 && a < 2147483648 ? a | 0 : a !== a ? 0 : a > 0 ? 2147483647 : -2147483648; }
@@ -626,7 +627,7 @@ export class ImageCopyUtil
 
         if(image.isMutable()) {
 
-            let originalImageData: ImageData = (originalImage!.getImage() as unknown as org.eclipse.swt.graphics.Image).getImageData()!;;
+            let originalImageData: ImageData = (originalImage!.getImage() as unknown as org$eclipse$swt$graphics$Image).getImageData()!;;
 
 
             let mutableImage2: SwtMutableImage = image as unknown as SwtMutableImage;;
@@ -677,7 +678,7 @@ export class ImageCopyUtil
 
             }
 
-            (mutableImage2!.getImage() as unknown as org.eclipse.swt.graphics.Image).getImageData()!.setPixels(0, 0, image.getWidth(), newPixelArray, 0);
+            (mutableImage2!.getImage() as unknown as org$eclipse$swt$graphics$Image).getImageData()!.setPixels(0, 0, image.getWidth(), newPixelArray, 0);
 
 
 
@@ -693,7 +694,7 @@ export class ImageCopyUtil
             let originalImmutableImage: SwtImmutableImage = image as unknown as SwtImmutableImage;;
 
 
-            let originalImageData: ImageData = (originalImage!.getImage() as unknown as org.eclipse.swt.graphics.Image).getImageData()!;;
+            let originalImageData: ImageData = (originalImage!.getImage() as unknown as org$eclipse$swt$graphics$Image).getImageData()!;;
 
 
             let halfWidthDelta: number = ((newWidth - originalImage!.getWidth() | 0) / 2 | 0);;
@@ -741,7 +742,7 @@ export class ImageCopyUtil
 
             }
 
-            (originalImmutableImage!.getImage() as unknown as org.eclipse.swt.graphics.Image).getImageData()!.setPixels(0, 0, image.getWidth(), newPixelArray, 0);
+            (originalImmutableImage!.getImage() as unknown as org$eclipse$swt$graphics$Image).getImageData()!.setPixels(0, 0, image.getWidth(), newPixelArray, 0);
 
 
 

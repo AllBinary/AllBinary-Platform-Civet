@@ -69,6 +69,7 @@ import { SwtMutableImage } from '../../../../org/microemu/device/swt/SwtMutableI
 import { ImageSwtRotationUtil } from './ImageSwtRotationUtil.js';
 //sameFolderImports - not GWT import - same folder const ImageSwtRotationUtil
 import { SwtOpenGLESImageBridge } from './SwtOpenGLESImageBridge.js';
+import { Image as org$eclipse$swt$graphics$Image } from '../../../eclipse/swt/graphics/Image.js';
 //sameFolderImports - not GWT import - same folder const SwtOpenGLESImageBridge
 
 export class ImageRotationUtil
@@ -129,20 +130,20 @@ export class ImageRotationUtil
         }
 
 
-        let originalSwtImage: org.eclipse.swt.graphics.Image = (originalImage2!.getImage() as unknown as org.eclipse.swt.graphics.Image);;
+        let originalSwtImage: org$eclipse$swt$graphics$Image = (originalImage2!.getImage() as unknown as org$eclipse$swt$graphics$Image);;
 
 
         let gc: GC = null;;
 
 
-        let copySwtImage: org.eclipse.swt.graphics.Image = null;;
+        let copySwtImage: org$eclipse$swt$graphics$Image = null;;
 
 
         if(image.isMutable()) {
 
             let swtImage: SwtMutableImage = image as unknown as SwtMutableImage;;
 
-            copySwtImage= swtImage!.getImage() as unknown as org.eclipse.swt.graphics.Image;
+            copySwtImage= swtImage!.getImage() as unknown as org$eclipse$swt$graphics$Image;
 
             gc= swtImage!.getGc();
 

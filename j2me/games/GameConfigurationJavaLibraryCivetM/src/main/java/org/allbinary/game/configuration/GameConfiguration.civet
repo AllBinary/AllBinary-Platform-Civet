@@ -74,21 +74,21 @@ export class GameConfiguration
     extends Object {
 
 
-    static readonly MIN_VALUE: Integer = new Integer(Integer.MIN_VALUE);
+    static readonly MIN_VALUE: number = Integer.valueOf(Integer.MIN_VALUE);
 
     name: string = StringUtil.getInstance()!.EMPTY_STRING;
 
-    defaultValue: Integer = SmallIntegerSingletonFactory.getInstance()!.getAt(0)!;
+    defaultValue: number = SmallIntegerSingletonFactory.getInstance()!.getAt(0)!;
 
-    value: Integer = GameConfiguration.MIN_VALUE;
+    value: number = GameConfiguration.MIN_VALUE;
 
-    minValue: Integer = this.defaultValue;
+    minValue: number = this.defaultValue;
 
-    maxValue: Integer = this.defaultValue;
+    maxValue: number = this.defaultValue;
 
     modifiable: Boolean = BooleanFactory.getInstance()!.TRUE;
 
-    public constructor(name: string, defaultValue: Integer, minValue: Integer, maxValue: Integer){
+    public constructor(name: string, defaultValue: number, minValue: number, maxValue: number){
 
         super();
         this.setName(name);
@@ -108,11 +108,11 @@ export class GameConfiguration
 
     //@Throws(Exception.constructor)
 
-    public setValue(value: Integer){
+    public setValue(value: number){
 
         if(this.value != value) {
 
-            let oldValue: Integer = this.value;;
+            let oldValue: number = this.value;;
 
             this.value= value;
 
@@ -124,7 +124,7 @@ export class GameConfiguration
     }
 
 
-    public getValue(): Integer{
+    public getValue(): number{
 
 
 
@@ -134,13 +134,13 @@ export class GameConfiguration
     }
 
 
-    public setMaxValue(maxValue: Integer){
+    public setMaxValue(maxValue: number){
         this.maxValue= maxValue;
 
     }
 
 
-    public getMaxValue(): Integer{
+    public getMaxValue(): number{
 
 
 
@@ -150,13 +150,13 @@ export class GameConfiguration
     }
 
 
-    public setMinValue(minValue: Integer){
+    public setMinValue(minValue: number){
         this.minValue= minValue;
 
     }
 
 
-    public getMinValue(): Integer{
+    public getMinValue(): number{
 
 
 
@@ -182,13 +182,13 @@ export class GameConfiguration
     }
 
 
-    public setDefaultValue(defaultValue: Integer){
+    public setDefaultValue(defaultValue: number){
         this.defaultValue= defaultValue;
 
     }
 
 
-    getDefaultValue(): Integer{
+    getDefaultValue(): number{
 
 
 

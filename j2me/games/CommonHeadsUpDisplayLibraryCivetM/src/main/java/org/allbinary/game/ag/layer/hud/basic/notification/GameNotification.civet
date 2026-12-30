@@ -74,7 +74,7 @@ export class GameNotification
     extends Object {
 
 
-    public static readonly NULL_GAME_NOTIFICATION_EVENT: GameNotificationEvent = new GameNotificationEvent(NullUtil.getInstance()!.NULL_OBJECT, StringUtil.getInstance()!.EMPTY_STRING, new Integer(0), BasicColorFactory.getInstance()!.RED, BooleanFactory.getInstance()!.FALSE);
+    public static readonly NULL_GAME_NOTIFICATION_EVENT: GameNotificationEvent = new GameNotificationEvent(NullUtil.getInstance()!.NULL_OBJECT, StringUtil.getInstance()!.EMPTY_STRING, Integer.valueOf(0), BasicColorFactory.getInstance()!.RED, BooleanFactory.getInstance()!.FALSE);
 
     public readonly stringList: BasicArrayList = new BasicArrayListD();
 
@@ -82,7 +82,7 @@ export class GameNotification
 
     public readonly colorList: BasicArrayList = new BasicArrayListD();
 
-    public add(string: string, seconds: Integer, basicColor: BasicColor){
+    public add(string: string, seconds: number, basicColor: BasicColor){
 
         if(!this.stringList!.contains(string)) {
             this.stringList!.add(string);

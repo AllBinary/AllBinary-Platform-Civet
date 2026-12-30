@@ -68,7 +68,7 @@ function jr$null(): never { throw new TypeError('null'); }
 export class NotificationBuilderAPI23 extends NotificationBuilder {
 
 
-    public build(context: Context, command: Command, message: string, integer: Integer, pendingIntent: PendingIntent): Parcelable{
+    public build(context: Context, command: Command, message: string, integer: number, pendingIntent: PendingIntent): Parcelable{
 
         let notification: Notification = new Builder(context).setSmallIcon(jr$int(integer))!.setTicker(message)!.setWhen(Date.now())!.setContentTitle(command.getLabel())!.setContentText(message)!.setContentIntent(pendingIntent)!.build()!;;
 

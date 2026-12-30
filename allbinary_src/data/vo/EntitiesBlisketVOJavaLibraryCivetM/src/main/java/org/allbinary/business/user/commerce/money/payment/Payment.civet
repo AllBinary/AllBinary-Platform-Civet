@@ -154,7 +154,7 @@ export class Payment
 
         this.encryption= payment.get(EntryData.getInstance()!.ENCRYPTION) as string;
 
-        this.number= new SuperCrypt(jr$int(new Integer(this.encryption))).decrypt(payment.get(PaymentData.NUMBER) as string) as string;
+        this.number= new SuperCrypt(jr$int(Integer.valueOf(this.encryption))).decrypt(payment.get(PaymentData.NUMBER) as string) as string;
 
         this.id= payment.get(PaymentData.ID) as string;
 

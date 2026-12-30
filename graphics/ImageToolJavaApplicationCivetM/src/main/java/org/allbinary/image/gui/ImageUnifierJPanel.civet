@@ -410,12 +410,12 @@ export class ImageUnifierJPanel extends JPanel implements ImageProcessorInputCom
         if(this.rowsJTextField!.getText()!.length() > 0 && this.columnsJTextField!.getText()!.length() > 0 && this.cellWidthJTextField!.getText()!.length() > 0 && this.cellHeightJTextField!.getText()!.length() > 0) {
             this.imageUnifierProperties= new ImageUnifierProperties();
 
-            this.imageUnifierProperties!.setRows(new Integer(this.rowsJTextField!.getText()));
+            this.imageUnifierProperties!.setRows(Integer.valueOf(this.rowsJTextField!.getText()));
 
-            this.imageUnifierProperties!.setColumns(new Integer(this.columnsJTextField!.getText()));
+            this.imageUnifierProperties!.setColumns(Integer.valueOf(this.columnsJTextField!.getText()));
 
 
-            let imageUnifierCell: ImageUnifierCell = new ImageUnifierCell(new Integer(this.cellWidthJTextField!.getText()), new Integer(this.cellHeightJTextField!.getText()));;
+            let imageUnifierCell: ImageUnifierCell = new ImageUnifierCell(Integer.valueOf(this.cellWidthJTextField!.getText()), Integer.valueOf(this.cellHeightJTextField!.getText()));;
 
             this.imageUnifierProperties!.setImageUnifierCell(imageUnifierCell);
 

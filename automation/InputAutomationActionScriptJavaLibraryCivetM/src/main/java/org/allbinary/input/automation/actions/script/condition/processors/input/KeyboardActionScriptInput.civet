@@ -125,7 +125,7 @@ export class KeyboardActionScriptInput extends BasicProfileActionScriptInput imp
 
         throw new TypeError('No matching overload: getText'); }
 
-    static getText$overload2(integerArray: Integer[]): string{
+    static getText$overload2(integerArray: number[]): string{
 
         let index: number = 0;;
 
@@ -135,7 +135,7 @@ export class KeyboardActionScriptInput extends BasicProfileActionScriptInput imp
 
         while(index < integerArray!.length) {
 
-            let nextInteger: Integer = integerArray[index]!;;
+            let nextInteger: number = integerArray[index]!;;
 
 
             if(KeyUtil.isNormallyDisplayed(jr$int(nextInteger))) {
@@ -165,7 +165,7 @@ export class KeyboardActionScriptInput extends BasicProfileActionScriptInput imp
 
     logUtil: LogUtil = LogUtil.getInstance()!;
 
-    keyArray: Integer[] = [
+    keyArray: number[] = [
         KeySingletonFactory.getInstance(KeyEvent.VK_0)
     ];
 
@@ -231,7 +231,7 @@ export class KeyboardActionScriptInput extends BasicProfileActionScriptInput imp
 
                     let keyString: string = DomNodeHelper.getTextNodeValue(childNode)!;;
 
-                    vector.add(new Integer(keyString));
+                    vector.add(Integer.valueOf(keyString));
 
 
                 }
@@ -240,7 +240,7 @@ export class KeyboardActionScriptInput extends BasicProfileActionScriptInput imp
 
                     let time: string = DomNodeHelper.getTextNodeValue(childNode)!;;
 
-                    this.setDelayBetweenKeys(jr$int(new Integer(time)));
+                    this.setDelayBetweenKeys(jr$int(Integer.valueOf(time)));
 
 
                 }
@@ -274,7 +274,7 @@ export class KeyboardActionScriptInput extends BasicProfileActionScriptInput imp
 
             }
 
-            this.setKeyArray(vector.toArrayType(new Array(vector.size()).fill(null)) as Integer[]);
+            this.setKeyArray(vector.toArrayType(new Array(vector.size()).fill(null)) as number[]);
 
 
         }
@@ -389,7 +389,7 @@ export class KeyboardActionScriptInput extends BasicProfileActionScriptInput imp
     }
 
 
-    public getKeyArray(): Integer[]{
+    public getKeyArray(): number[]{
 
 
 
@@ -399,7 +399,7 @@ export class KeyboardActionScriptInput extends BasicProfileActionScriptInput imp
     }
 
 
-    public setKeyArray(keyArray: Integer[]){
+    public setKeyArray(keyArray: number[]){
 
         if(keyArray != null
         )
@@ -435,14 +435,14 @@ export class KeyboardActionScriptInput extends BasicProfileActionScriptInput imp
         this.logUtil!.putF(CommonLabels.getInstance()!.START + text, this, "setText");
 
 
-        let integerArray: Integer[] = this.integerArrayValue(text)!;;
+        let integerArray: number[] = this.integerArrayValue(text)!;;
 
         this.setKeyArray(integerArray);
 
     }
 
 
-    integerArrayValue(text: string): Integer[]{
+    integerArrayValue(text: string): number[]{
         this.logUtil!.putF(CommonLabels.getInstance()!.START + text, this, "integerArrayValue");
 
 
@@ -470,7 +470,7 @@ export class KeyboardActionScriptInput extends BasicProfileActionScriptInput imp
 
                         this.logUtil!.putF(CommonLabels.getInstance()!.NEXT + " Char String: " + nextCharString, this, "integerArrayValue");
 
-                        vector.add(new Integer(nextCharString!.substring(index, nextCharString!.length)));
+                        vector.add(Integer.valueOf(nextCharString!.substring(index, nextCharString!.length)));
 
                         index= index + nextCharString!.length + 3 | 0;
 
@@ -493,7 +493,7 @@ export class KeyboardActionScriptInput extends BasicProfileActionScriptInput imp
         }
 
 
-        let integerArray: Integer[] = vector.toArrayType(new Array(vector.size()).fill(null)) as Integer[];;
+        let integerArray: number[] = vector.toArrayType(new Array(vector.size()).fill(null)) as number[];;
 
 
 
@@ -554,7 +554,7 @@ export class KeyboardActionScriptInput extends BasicProfileActionScriptInput imp
 
     //@Throws(Exception.constructor)
 
-    public process(frame: Long){
+    public process(frame: number){
         KeyboardInputAutomationProcessor.process(this);
 
     }

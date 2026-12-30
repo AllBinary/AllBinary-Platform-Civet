@@ -175,7 +175,7 @@ export class MusicManager
 
     nextSongSound: Sound = NoSound.getInstance()!;
 
-    reset: boolean= false;
+    __f_reset: boolean= false;
 
     noDuration: boolean= false;
 
@@ -218,7 +218,7 @@ export class MusicManager
 
 
     public reset(){
-        this.reset= true;
+        this.__f_reset= true;
 
     }
 
@@ -248,8 +248,8 @@ export class MusicManager
             }
 
 
-            if((this.timeDelayHelper!.isTime(this.gameTickTimeDelayHelper!.startTime) &&  !this.noDuration) || this.reset) {
-                this.reset= false;
+            if((this.timeDelayHelper!.isTime(this.gameTickTimeDelayHelper!.startTime) &&  !this.noDuration) || this.__f_reset) {
+                this.__f_reset= false;
 
                 this.noDuration= false;
 

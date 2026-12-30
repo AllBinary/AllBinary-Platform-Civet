@@ -391,7 +391,7 @@ export class WorkAreaJPanel extends JPanel implements WorkAreaJPanelInterface, M
 
             let canvasJPanel: CanvasJPanel = this.canvasJPanelList!.get(index) as unknown as CanvasJPanel;;
 
-            canvasJPanelHashMap!.put(canvasJPanel!.getTreeNode(), new Integer(index));
+            canvasJPanelHashMap!.put(canvasJPanel!.getTreeNode(), Integer.valueOf(index));
 
         }
 
@@ -582,7 +582,7 @@ export class WorkAreaJPanel extends JPanel implements WorkAreaJPanelInterface, M
 
         if(canvasJPanelHashMap!.containsKey(treeNode)) {
 
-            let frameInteger: Integer = canvasJPanelHashMap!.get(treeNode) as unknown as Integer;;
+            let frameInteger: number = canvasJPanelHashMap!.get(treeNode) as unknown as number;;
 
 
             let canvasJPanel: CanvasJPanel = this.canvasJPanelList!.get(jr$int(frameInteger)) as unknown as CanvasJPanel;;
@@ -723,7 +723,7 @@ export class WorkAreaJPanel extends JPanel implements WorkAreaJPanelInterface, M
         let canvasJPanelHashMap: HashMap<any, any> = this.getCanvasHashMap()!;;
 
 
-        let frameInteger: Integer = canvasJPanelHashMap!.get(treeNode) as unknown as Integer;;
+        let frameInteger: number = canvasJPanelHashMap!.get(treeNode) as unknown as number;;
 
 
         if(frameInteger != null
@@ -856,7 +856,7 @@ export class WorkAreaJPanel extends JPanel implements WorkAreaJPanelInterface, M
             this.canvasHolderJPanel!.removeAll();
 
 
-            let frameInt: Integer = canvasJPanelHashMap!.get(evt.getTreeNode()) as unknown as Integer;;
+            let frameInt: number = canvasJPanelHashMap!.get(evt.getTreeNode()) as unknown as number;;
 
             this.canvasJPanelList!.removeByIndex(jr$int(frameInt));
 
@@ -892,7 +892,7 @@ export class WorkAreaJPanel extends JPanel implements WorkAreaJPanelInterface, M
         let treeNode: MutableTreeNode = evt.getTreeNode()!;;
 
 
-        let frameInt: Integer = canvasJPanelHashMap!.get(evt.getTreeNode()) as unknown as Integer;;
+        let frameInt: number = canvasJPanelHashMap!.get(evt.getTreeNode()) as unknown as number;;
 
 
         let canvasJPanel: CanvasJPanel = this.canvasJPanelList!.get(jr$int(frameInt)) as unknown as CanvasJPanel;;

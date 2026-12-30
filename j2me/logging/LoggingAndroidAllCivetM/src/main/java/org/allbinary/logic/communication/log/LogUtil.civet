@@ -30,6 +30,7 @@ const NullUtil: typeof import('../../NullUtil.js').NullUtil = globalThis.org.all
 type NullUtil<T = any, U = any> = import('../../NullUtil.js').NullUtil;
 
 import { TsUtil } from '../../../../../org/allbinary/TsUtil.js';
+import { Log as android$util$Log } from '../../../../../android/util/Log.js';
 //not GWT import const TsUtil
 
 //not plain js import { StringMaker } 
@@ -135,7 +136,7 @@ export class LogUtil /*actual*/
 
         let message: string = this.logFormatUtil!.get(className, functionName, specialMessage, exception)!;;
 
-        hilog.info(0x0000, className, LogUtil.PUBLIC, message);
+        android$util$Log.i(this.LABEL, message);
 
     }
 
@@ -149,7 +150,7 @@ export class LogUtil /*actual*/
 
         let message: string = this.logFormatUtil!.get(className, functionName, specialMessage, exception)!;;
 
-        hilog.info(0x0000, className, LogUtil.PUBLIC, message);
+        android$util$Log.i(this.LABEL, message);
 
     }
 

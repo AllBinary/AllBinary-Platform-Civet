@@ -141,7 +141,7 @@ export class ImageCache extends ImageCacheBase {
 
             }
 
-            image= this.createImage(caller, width, height);
+            image= super.createImage(caller, width, height);
 
 
             if(foundIndex ==   -1) {
@@ -172,12 +172,12 @@ export class ImageCache extends ImageCacheBase {
 
     //@Throws(Exception.constructor)
 
-    public get$overload2(key: any): Image{
+    public get$overload2(key: any): any{
 
         let resourceUtil: ResourceUtil = ResourceUtil.getInstance()!;;
 
 
-        let resourceId: Integer = resourceUtil!.getResourceId(key as string)!;;
+        let resourceId: number = resourceUtil!.getResourceId(key as string)!;;
 
 
         let image: Image = this.getImage(resourceId)!;;
@@ -271,7 +271,7 @@ export class ImageCache extends ImageCacheBase {
 
     //@Throws(Exception.constructor)
 
-    createImage(key: any, inputStream: any): Image{
+    createImage(key: any, inputStream: any): any{
 
 
 

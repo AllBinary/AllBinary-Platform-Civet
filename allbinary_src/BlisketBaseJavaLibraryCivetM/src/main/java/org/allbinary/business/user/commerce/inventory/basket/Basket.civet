@@ -102,13 +102,13 @@ export class Basket
             let oldNumStr: string = (this.items.get(id) as string);;
 
 
-            let oldNumInt: Integer = new Integer(oldNumStr);;
+            let oldNumInt: number = Integer.valueOf(oldNumStr);;
 
 
-            let numInt: Integer = new Integer(num);;
+            let numInt: number = Integer.valueOf(num);;
 
 
-            let newNumInt: Integer = new Integer((jr$int(oldNumInt) + jr$int(numInt) | 0));;
+            let newNumInt: number = Integer.valueOf((jr$int(oldNumInt) + jr$int(numInt) | 0));;
 
             this.items.put(id, jr$btext(jr$int(newNumInt), jr$int, null));
 
@@ -132,7 +132,7 @@ export class Basket
 
     public adjustItem(id: string, num: string){
 
-        if(jr$int(new Integer(num)) > 0) {
+        if(jr$int(Integer.valueOf(num)) > 0) {
             this.items.put(id, num);
 
 
@@ -199,12 +199,12 @@ export class Basket
     }
 
 
-    public getNumberOfItems(): Integer{
+    public getNumberOfItems(): number{
 
 
 
         //if statement needs to be on the same line and ternary does not work the same way.
-        return new Integer(this.items.size());
+        return Integer.valueOf(this.items.size());
 
     }
 
@@ -232,7 +232,7 @@ export class Basket
     }
 
 
-    public getNumberOf(product: string): Integer{
+    public getNumberOf(product: string): number{
 
         let numStr: string = this.items.get(product) as string;;
 
@@ -240,7 +240,7 @@ export class Basket
 
 
         //if statement needs to be on the same line and ternary does not work the same way.
-        return new Integer(numStr);
+        return Integer.valueOf(numStr);
 
     }
 

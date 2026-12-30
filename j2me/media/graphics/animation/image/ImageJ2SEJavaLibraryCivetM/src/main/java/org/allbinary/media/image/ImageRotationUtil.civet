@@ -60,6 +60,7 @@ import { J2SEMutableImage } from '../../../../org/microemu/device/j2se/J2SEMutab
 import { ImageJ2SERotationUtil } from './ImageJ2SERotationUtil.js';
 //sameFolderImports - not GWT import - same folder const ImageJ2SERotationUtil
 import { ImageCreationUtil } from './ImageCreationUtil.js';
+import { Image as java$awt$Image } from '../../../../java/awt/Image.js';
 //sameFolderImports - not GWT import - same folder const ImageCreationUtil
 
 export class ImageRotationUtil
@@ -96,14 +97,14 @@ export class ImageRotationUtil
             let newBufferedImage: BufferedImage = j2seImage!.getImage() as unknown as BufferedImage;;
 
 
-            let originalAwtImage: java.awt.Image = null;;
+            let originalAwtImage: java$awt$Image = null;;
 
 
             if(originalImage!.isMutable()) {
 
                 let originalJ2SEImage: J2SEMutableImage = originalImage as unknown as J2SEMutableImage;;
 
-                originalAwtImage= originalJ2SEImage!.getImage() as unknown as java.awt.Image;
+                originalAwtImage= originalJ2SEImage!.getImage() as unknown as java$awt$Image;
 
 
             }
@@ -112,7 +113,7 @@ export class ImageRotationUtil
 
                 let originalJ2SEImage: J2SEImmutableImage = originalImage as unknown as J2SEImmutableImage;;
 
-                originalAwtImage= originalJ2SEImage!.getImage() as unknown as java.awt.Image;
+                originalAwtImage= originalJ2SEImage!.getImage() as unknown as java$awt$Image;
 
 
             }
@@ -140,14 +141,14 @@ export class ImageRotationUtil
 
         if(image.isMutable()) {
 
-            let originalAwtImage: java.awt.Image = null;;
+            let originalAwtImage: java$awt$Image = null;;
 
 
             if(originalImage!.isMutable()) {
 
                 let originalJ2SEImage: J2SEMutableImage = originalImage as unknown as J2SEMutableImage;;
 
-                originalAwtImage= originalJ2SEImage!.getImage() as unknown as java.awt.Image;
+                originalAwtImage= originalJ2SEImage!.getImage() as unknown as java$awt$Image;
 
 
             }
@@ -156,7 +157,7 @@ export class ImageRotationUtil
 
                 let originalJ2SEImage: J2SEImmutableImage = originalImage as unknown as J2SEImmutableImage;;
 
-                originalAwtImage= originalJ2SEImage!.getImage() as unknown as java.awt.Image;
+                originalAwtImage= originalJ2SEImage!.getImage() as unknown as java$awt$Image;
 
 
             }

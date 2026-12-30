@@ -148,7 +148,7 @@ export class TimeIntervalActionScriptCondition extends BasicProfileActionScriptC
 
                     let interval: string = DomNodeHelper.getTextNodeValue(childNode)!;;
 
-                    this.setTimeDelayHelper(new TimeDelayHelper(jr$int(new Integer(interval))));
+                    this.setTimeDelayHelper(new TimeDelayHelper(jr$int(Integer.valueOf(interval))));
 
 
                 }
@@ -263,7 +263,7 @@ export class TimeIntervalActionScriptCondition extends BasicProfileActionScriptC
 
     //@Throws(Exception.constructor)
 
-    public shouldProcess(frame: Long): boolean{
+    public shouldProcess(frame: number): boolean{
 
         let timeHelper: TimeDelayHelper = this.getTimeDelayHelper()!;;
 

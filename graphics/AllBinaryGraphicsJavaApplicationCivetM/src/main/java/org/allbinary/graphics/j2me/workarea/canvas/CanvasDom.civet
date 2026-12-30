@@ -187,7 +187,7 @@ export class CanvasDom
             let xTextNode: Node = xNode!.getFirstChild()!;;
 
 
-            let x: number = jr$int(new Integer(xTextNode!.getNodeValue()));;
+            let x: number = jr$int(Integer.valueOf(xTextNode!.getNodeValue()));;
 
 
             let yNode: Node = DomHelper.getInstance()!.searchNodeList(CanvasDom.Y, sizeNode!.getChildNodes())!;;
@@ -196,7 +196,7 @@ export class CanvasDom
             let yTextNode: Node = yNode!.getFirstChild()!;;
 
 
-            let y: number = jr$int(new Integer(yTextNode!.getNodeValue()));;
+            let y: number = jr$int(Integer.valueOf(yTextNode!.getNodeValue()));;
 
             this.setWorkArea(x, y);
 
@@ -206,7 +206,7 @@ export class CanvasDom
 
             let zoomTextNode: Node = zoomNode!.getFirstChild()!;;
 
-            this.grid.setZoom(jr$int(new Integer(zoomTextNode!.getNodeValue())));
+            this.grid.setZoom(jr$int(Integer.valueOf(zoomTextNode!.getNodeValue())));
 
 
             let gridNode: Node = DomHelper.getInstance()!.searchNodeList(CanvasDom.GRID, canvasNode!.getChildNodes())!;;
@@ -221,7 +221,7 @@ export class CanvasDom
             let gridXTextNode: Node = gridXNode!.getFirstChild()!;;
 
 
-            let gridX: number = jr$int(new Integer(gridXTextNode!.getNodeValue()));;
+            let gridX: number = jr$int(Integer.valueOf(gridXTextNode!.getNodeValue()));;
 
 
             let gridYNode: Node = DomHelper.getInstance()!.searchNodeList(CanvasDom.Y, gridSizeNode!.getChildNodes())!;;
@@ -230,7 +230,7 @@ export class CanvasDom
             let gridYTextNode: Node = gridYNode!.getFirstChild()!;;
 
 
-            let gridY: number = jr$int(new Integer(gridYTextNode!.getNodeValue()));;
+            let gridY: number = jr$int(Integer.valueOf(gridYTextNode!.getNodeValue()));;
 
             this.setGrid(gridX, gridY);
 
@@ -392,7 +392,7 @@ export class CanvasDom
         let zoomNode: Node = document.createElement(CanvasDom.ZOOM) as unknown as Node;;
 
 
-        let zoomTextNode: Node = document.createTextNode(jr$btext(jr$int(new Integer(this.getGrid()!.getZoom())), jr$int, null)) as unknown as Node;;
+        let zoomTextNode: Node = document.createTextNode(jr$btext(jr$int(Integer.valueOf(this.getGrid()!.getZoom())), jr$int, null)) as unknown as Node;;
 
         zoomNode!.appendChild(zoomTextNode);
 

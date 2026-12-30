@@ -77,7 +77,7 @@ import { WaypointInfoHudPaintable } from './WaypointInfoHudPaintable.js';
 export class WorkWaypoint extends Waypoint {
 
 
-    public static readonly ID: Integer = SmallIntegerSingletonFactory.getInstance()!.getAt(25)!;
+    public static readonly ID: number = SmallIntegerSingletonFactory.getInstance()!.getAt(25)!;
 
     public constructor(ownerLayer: PathFindingLayerInterface){
         super(ownerLayer, WorkSound.getInstance());
@@ -90,7 +90,7 @@ export class WorkWaypoint extends Waypoint {
 
     //@Throws(Exception.constructor)
 
-    public visit(unitLayer: any){
+    public visit(unitLayer: any): any{
 
         if(unitLayer!.getGroupInterface()[0] != this.ownerLayer!.getGroupInterface()[0]) {
 

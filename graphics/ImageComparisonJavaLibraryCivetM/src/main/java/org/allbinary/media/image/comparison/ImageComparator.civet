@@ -114,7 +114,7 @@ export class ImageComparator
             let automaticCacheInterface: AutomaticCacheInterface = ColorCacheFactory.getInstance()!;;
 
 
-            let colorInteger: Integer = new Integer(rgb1);;
+            let colorInteger: number = Integer.valueOf(rgb1);;
 
 
             let colorCacheable: ColorCacheable = automaticCacheInterface!.get(colorInteger) as unknown as ColorCacheable;;
@@ -123,7 +123,7 @@ export class ImageComparator
             let color: Color = colorCacheable!.getColor()!;;
 
 
-            let colorInteger2: Integer = new Integer(rgb2);;
+            let colorInteger2: number = Integer.valueOf(rgb2);;
 
 
             let colorCacheable2: ColorCacheable = automaticCacheInterface!.get(colorInteger) as unknown as ColorCacheable;;
@@ -171,7 +171,7 @@ export class ImageComparator
 
     //@Throws(Exception.constructor)
 
-    public compare$overload1(bufferedImage1: BufferedImage, bufferedImage2: BufferedImage, frameOne: Long, frameTwo: Long, tolerance: number): ImageComparisonResult{
+    public compare$overload1(bufferedImage1: BufferedImage, bufferedImage2: BufferedImage, frameOne: number, frameTwo: number, tolerance: number): ImageComparisonResult{
 
 
 
@@ -183,7 +183,7 @@ export class ImageComparator
 
     //@Throws(Exception.constructor)
 
-    public compare$overload2(bufferedImage1: BufferedImage, bufferedImage2: BufferedImage, frameOne: Long, frameTwo: Long, tolerance: number, name: string): ImageComparisonResult{
+    public compare$overload2(bufferedImage1: BufferedImage, bufferedImage2: BufferedImage, frameOne: number, frameTwo: number, tolerance: number, name: string): ImageComparisonResult{
 
         if(bufferedImage1 == null
             || bufferedImage2 == null

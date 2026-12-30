@@ -86,13 +86,13 @@ export class FrameLog
 
     static actions: number[] = Array.from(new TextEncoder().encode(("Actions: \n")), byte => (byte << 24) >> 24)!;
 
-    readonly frame: Long;
+    readonly frame: number;
 
     infoStringBuffer: StringMaker = new StringMaker();
 
     actionsStringBuffer: StringMaker = new StringMaker();
 
-    public constructor(frame: Long){
+    public constructor(frame: number){
 
         super();
         this.frame= frame;
@@ -170,7 +170,7 @@ export class FrameLog
     }
 
 
-    public getFrame(): Long{
+    public getFrame(): number{
 
 
 

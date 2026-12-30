@@ -155,7 +155,7 @@ export class UnitWaypointBehavior2 extends UnitWaypointBehavior {
 
     //inner= member=true isStatic=
     BuildingSteeringVisitor = (() => {
-            const outer$UnitWaypointBehavior2 = this; return class extends SteeringVisitor {
+            const outer$UnitWaypointBehavior2 = this; return class BuildingSteeringVisitor extends SteeringVisitor {
 
                 /*Static stuff is not allowed for TypeScript inner classes*//**/
 
@@ -523,7 +523,7 @@ export class UnitWaypointBehavior2 extends UnitWaypointBehavior {
 
     //@Throws(Exception.constructor)
 
-    setTarget(layerInterface: any, anotherTargetDistance?: any){
+    setTarget(layerInterface: any, anotherTargetDistance?: any): any{
         this.associatedAdvancedRTSGameLayer!.waypoint2LogHelperP!.setTarget(this.associatedAdvancedRTSGameLayer, this, layerInterface, anotherTargetDistance);
 
         this.associatedAdvancedRTSGameLayer!.getCaptionAnimationHelper()!.update(this.unitWaypointStrings!.TARGET, BasicColorFactory.getInstance()!.GREEN);

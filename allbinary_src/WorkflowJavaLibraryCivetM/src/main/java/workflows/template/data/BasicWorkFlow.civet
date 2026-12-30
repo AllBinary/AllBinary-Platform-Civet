@@ -158,7 +158,7 @@ export class BasicWorkFlow
 
     //@Throws(Exception.constructor)
 
-    public process(): Integer{
+    public process(): number{
 
         if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.WORKFLOW)) {
             this.logUtil!.putF(this.commonStrings!.START, this, this.commonStrings!.PROCESS);
@@ -174,7 +174,7 @@ export class BasicWorkFlow
 
 
             //if statement needs to be on the same line and ternary does not work the same way.
-            return new Integer(TagSupport.EVAL_BODY_INCLUDE);
+            return Integer.valueOf(TagSupport.EVAL_BODY_INCLUDE);
 
 
         }
@@ -186,7 +186,7 @@ export class BasicWorkFlow
 
 
             //if statement needs to be on the same line and ternary does not work the same way.
-            return new Integer(TagSupport.SKIP_BODY);
+            return Integer.valueOf(TagSupport.SKIP_BODY);
 
 
         }

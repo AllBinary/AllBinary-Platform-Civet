@@ -185,7 +185,7 @@ export class ColorAtActionScriptCondition extends BasicProfileActionScriptCondit
 
                     let locationX: string = DomNodeHelper.getTextNodeValue(childNode)!;;
 
-                    this.point.x= jr$int(new Integer(locationX));
+                    this.point.x= jr$int(Integer.valueOf(locationX));
 
 
                 }
@@ -194,7 +194,7 @@ export class ColorAtActionScriptCondition extends BasicProfileActionScriptCondit
 
                     let locationY: string = DomNodeHelper.getTextNodeValue(childNode)!;;
 
-                    this.point.y= jr$int(new Integer(locationY));
+                    this.point.y= jr$int(Integer.valueOf(locationY));
 
 
                 }
@@ -203,7 +203,7 @@ export class ColorAtActionScriptCondition extends BasicProfileActionScriptCondit
 
                     let string: string = DomNodeHelper.getTextNodeValue(childNode)!;;
 
-                    this.getColorRangeInterface()!.setMinRed(jr$int(new Integer(string)));
+                    this.getColorRangeInterface()!.setMinRed(jr$int(Integer.valueOf(string)));
 
 
                 }
@@ -212,7 +212,7 @@ export class ColorAtActionScriptCondition extends BasicProfileActionScriptCondit
 
                     let string: string = DomNodeHelper.getTextNodeValue(childNode)!;;
 
-                    this.getColorRangeInterface()!.setMaxRed(jr$int(new Integer(string)));
+                    this.getColorRangeInterface()!.setMaxRed(jr$int(Integer.valueOf(string)));
 
 
                 }
@@ -221,7 +221,7 @@ export class ColorAtActionScriptCondition extends BasicProfileActionScriptCondit
 
                     let string: string = DomNodeHelper.getTextNodeValue(childNode)!;;
 
-                    this.getColorRangeInterface()!.setMinGreen(jr$int(new Integer(string)));
+                    this.getColorRangeInterface()!.setMinGreen(jr$int(Integer.valueOf(string)));
 
 
                 }
@@ -230,7 +230,7 @@ export class ColorAtActionScriptCondition extends BasicProfileActionScriptCondit
 
                     let string: string = DomNodeHelper.getTextNodeValue(childNode)!;;
 
-                    this.getColorRangeInterface()!.setMaxGreen(jr$int(new Integer(string)));
+                    this.getColorRangeInterface()!.setMaxGreen(jr$int(Integer.valueOf(string)));
 
 
                 }
@@ -239,7 +239,7 @@ export class ColorAtActionScriptCondition extends BasicProfileActionScriptCondit
 
                     let string: string = DomNodeHelper.getTextNodeValue(childNode)!;;
 
-                    this.getColorRangeInterface()!.setMinBlue(jr$int(new Integer(string)));
+                    this.getColorRangeInterface()!.setMinBlue(jr$int(Integer.valueOf(string)));
 
 
                 }
@@ -248,7 +248,7 @@ export class ColorAtActionScriptCondition extends BasicProfileActionScriptCondit
 
                     let string: string = DomNodeHelper.getTextNodeValue(childNode)!;;
 
-                    this.getColorRangeInterface()!.setMaxBlue(jr$int(new Integer(string)));
+                    this.getColorRangeInterface()!.setMaxBlue(jr$int(Integer.valueOf(string)));
 
 
                 }
@@ -362,7 +362,7 @@ export class ColorAtActionScriptCondition extends BasicProfileActionScriptCondit
 
     //@Throws(Exception.constructor)
 
-    public shouldProcess(frame: any): boolean{
+    public shouldProcess(frame: any): any{
 
         let capturedBufferedImageCacheable: BufferedImageFrameCacheable = (CapturedBufferedImagesCacheSingleton.getInstance() as unknown as AutomaticCacheInterface).get((frame)) as unknown as BufferedImageFrameCacheable;;
 
@@ -373,7 +373,7 @@ export class ColorAtActionScriptCondition extends BasicProfileActionScriptCondit
         let automaticCacheInterface: AutomaticCacheInterface = ColorCacheFactory.getInstance()!;;
 
 
-        let colorInteger: Integer = new Integer(bufferedImage!.getRGB(this.getPoint()!.x, this.getPoint()!.y));;
+        let colorInteger: number = Integer.valueOf(bufferedImage!.getRGB(this.getPoint()!.x, this.getPoint()!.y));;
 
 
         let colorCacheable: ColorCacheable = automaticCacheInterface!.get(colorInteger) as unknown as ColorCacheable;;

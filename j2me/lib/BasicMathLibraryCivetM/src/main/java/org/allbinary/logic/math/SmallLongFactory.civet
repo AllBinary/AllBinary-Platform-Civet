@@ -71,7 +71,7 @@ export class SmallLongFactory
 
     public readonly POSITIVE_MAX: number = 0x2D1;
 
-    readonly INTEGER_ARRAY: Long[] = new Array(this.NEGATIVE_MAX + this.POSITIVE_MAX).fill(null);
+    readonly INTEGER_ARRAY: number[] = new Array(this.NEGATIVE_MAX + this.POSITIVE_MAX).fill(null);
 
     readonly STRING_ARRAY: string[] = new Array(this.NEGATIVE_MAX + this.POSITIVE_MAX).fill(null);
 
@@ -166,7 +166,7 @@ export class SmallLongFactory
     }
 
 
-    public getInstanceNoThrow(index: number): Long{
+    public getInstanceNoThrow(index: number): number{
 
         if(jr$ladd(index, this.NEGATIVE_MAX) > this.INTEGER_ARRAY.length - 1) {
 

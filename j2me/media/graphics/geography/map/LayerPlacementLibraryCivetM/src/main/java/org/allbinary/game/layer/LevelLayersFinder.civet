@@ -102,16 +102,16 @@ export class LevelLayersFinder
         let layerHashtableCanBeNull: ABHashtable<any, any>;;
 
 
-        let integerCanBeNull: Integer;;
+        let integerCanBeNull: number;;
 
 
-        let cachedIntegerCanBeNull: Integer;;
+        let cachedIntegerCanBeNull: number;;
 
 
         while(this.enumerationUtil!.hasMoreElements(enumeration)) {
             layerHashtableCanBeNull= hashtable.get(this.enumerationUtil!.nextElement(enumeration)!) as unknown as ABHashtable<any, any>;
 
-            integerCanBeNull= layerHashtableCanBeNull!.get(Layer.ID) as unknown as Integer;
+            integerCanBeNull= layerHashtableCanBeNull!.get(Layer.ID) as unknown as number;
 
             cachedIntegerCanBeNull= smallIntegerSingletonFactory!.getAt(jr$int(integerCanBeNull));
 

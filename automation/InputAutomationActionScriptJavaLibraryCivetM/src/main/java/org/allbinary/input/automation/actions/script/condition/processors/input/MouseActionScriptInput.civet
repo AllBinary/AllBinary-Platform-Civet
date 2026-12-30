@@ -168,7 +168,7 @@ export class MouseActionScriptInput extends BasicProfileActionScriptInput implem
 
                     let buttons: string = DomNodeHelper.getTextNodeValue(childNode)!;;
 
-                    this.setButtonClicks(jr$int(new Integer(buttons)));
+                    this.setButtonClicks(jr$int(Integer.valueOf(buttons)));
 
 
                 }
@@ -181,7 +181,7 @@ export class MouseActionScriptInput extends BasicProfileActionScriptInput implem
                     let mouseXString: string = DomNodeHelper.getTextNodeValue(mouseXNode)!;;
 
 
-                    let mouseXInteger: Integer = new Integer(mouseXString);;
+                    let mouseXInteger: number = Integer.valueOf(mouseXString);;
 
 
                     let mouseYNode: Node = DomSearchHelper.getNode(MouseActionScriptInputData.MOVE_Y, childNode!.getChildNodes())!;;
@@ -190,7 +190,7 @@ export class MouseActionScriptInput extends BasicProfileActionScriptInput implem
                     let mouseYString: string = DomNodeHelper.getTextNodeValue(mouseYNode)!;;
 
 
-                    let mouseYInteger: Integer = new Integer(mouseYString);;
+                    let mouseYInteger: number = Integer.valueOf(mouseYString);;
 
 
                     let newPoint: Point = new Point(jr$int(mouseXInteger), jr$int(mouseYInteger));;
@@ -330,7 +330,7 @@ export class MouseActionScriptInput extends BasicProfileActionScriptInput implem
 
     //@Throws(Exception.constructor)
 
-    public process(frame: Long){
+    public process(frame: number){
         MouseInputAutomationProcessor.process(this);
 
     }

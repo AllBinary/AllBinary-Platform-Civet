@@ -191,7 +191,7 @@ export class ResizeImageJPanel extends JPanel implements ImageProcessorInputComp
                             let imageUtil: ImageUtil = ImageUtil.getInstance()!;;
 
 
-                            let percent: Integer = new Integer(outer$ResizeImageJPanel.jComboBox1!.getSelectedItem() as string);;
+                            let percent: number = Integer.valueOf(outer$ResizeImageJPanel.jComboBox1!.getSelectedItem() as string);;
 
 
                             let percentAsFloat: number = jr$fround(jr$pd(outer$ResizeImageJPanel.floatPercentJTextField!.getText()));;
@@ -220,10 +220,10 @@ export class ResizeImageJPanel extends JPanel implements ImageProcessorInputComp
 
                             else {
 
-                                let width: Integer = new Integer(outer$ResizeImageJPanel.jTextField1!.getText() as string);;
+                                let width: number = Integer.valueOf(outer$ResizeImageJPanel.jTextField1!.getText() as string);;
 
 
-                                let height: Integer = new Integer(outer$ResizeImageJPanel.jTextField2!.getText() as string);;
+                                let height: number = Integer.valueOf(outer$ResizeImageJPanel.jTextField2!.getText() as string);;
 
                                 generatedBufferedImageArray= imageUtil!.createBufferedImage3(imageProcessorInput!.getBufferedImageArray(), jr$int(width), jr$int(height), true);
 

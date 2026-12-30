@@ -25,6 +25,7 @@ import { Integer } from '../../../../../../java/lang/Integer.js';
 
 //import { Double } from '../../../../../../java/lang/Double.js';
 const Double = (globalThis.java?.lang?.Double ?? class {}) as typeof globalThis.java.lang.Double;
+type Double = any;
 
 import { awt } from '../../../../../../java/awt.js';
 //not GWT import const awt
@@ -348,7 +349,7 @@ export class CanvasJPanel extends JPanel implements MouseListener, MouseMotionLi
     //@Throws(Exception.constructor)
 
     initMyComponents(){
-        this.frameLabel= new CanvasTreeLabel("FrameLabel" + jr$btext(jr$int(new Integer(CanvasJPanel.frame)), jr$int, null));
+        this.frameLabel= new CanvasTreeLabel("FrameLabel" + jr$btext(jr$int(Integer.valueOf(CanvasJPanel.frame)), jr$int, null));
 
         this.canvasTreeNode= new DefaultMutableTreeNode(this.frameLabel);
 

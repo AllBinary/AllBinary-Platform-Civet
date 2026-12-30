@@ -29,6 +29,7 @@ import { Integer } from '../../../../../../java/lang/Integer.js';
 
 //import { Double } from '../../../../../../java/lang/Double.js';
 const Double = (globalThis.java?.lang?.Double ?? class {}) as typeof globalThis.java.lang.Double;
+type Double = any;
 
 import { awt } from '../../../../../../java/awt.js';
 //not GWT import const awt
@@ -413,7 +414,7 @@ export class LinesGraphicItem
         let xTextNode: Node = xNode!.getFirstChild()!;;
 
 
-        let xInteger: Integer = new Integer(xTextNode!.getNodeValue());;
+        let xInteger: number = Integer.valueOf(xTextNode!.getNodeValue());;
 
 
         let yNode: Node = DomHelper.getInstance()!.searchNodeList(PositionStrings.getInstance()!.Y, list)!;;
@@ -422,7 +423,7 @@ export class LinesGraphicItem
         let yTextNode: Node = yNode!.getFirstChild()!;;
 
 
-        let yInteger: Integer = new Integer(yTextNode!.getNodeValue());;
+        let yInteger: number = Integer.valueOf(yTextNode!.getNodeValue());;
 
 
         let point: GPoint = PointFactory.getInstance()!.createXY(jr$int(xInteger), jr$int(yInteger))!;;

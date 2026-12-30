@@ -219,7 +219,7 @@ export class PlayerGameNotificationHud extends GameNotificationHud implements Up
     }
 
 
-    add(string: string, seconds: Integer, basicColor: BasicColor, permanent: Boolean){
+    add(string: string, seconds: number, basicColor: BasicColor, permanent: Boolean){
 
         if(jr$bool(permanent)) {
 
@@ -315,7 +315,7 @@ export class PlayerGameNotificationHud extends GameNotificationHud implements Up
         this.point.setY(this.getY());
 
 
-        let time: Integer = this.gameNotification!.timeList!.removeAt(0) as unknown as Integer;;
+        let time: number = this.gameNotification!.timeList!.removeAt(0) as unknown as number;;
 
 
         let iTime: number = jr$int(time) * 1000 | 0;;
@@ -362,7 +362,7 @@ export class PlayerGameNotificationHud extends GameNotificationHud implements Up
         this.point.setY(this.getY());
 
 
-        let time: Integer = this.permanentGameNotification!.timeList!.objectArray[index]! as unknown as Integer;;
+        let time: number = this.permanentGameNotification!.timeList!.objectArray[index]! as unknown as number;;
 
         this.timeDelayHelper!.delay= jr$int(time) * 1000 | 0;
 

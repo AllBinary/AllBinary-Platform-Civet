@@ -236,7 +236,7 @@ export class KeyboardActionScriptInputJPanel extends JPanel {
     }
 
 
-    getSelectedKey(): Integer{
+    getSelectedKey(): number{
 
         let comboBoxModel: ComboBoxModel = this.keyNameJComboBox!.getModel()!;;
 
@@ -249,7 +249,7 @@ export class KeyboardActionScriptInputJPanel extends JPanel {
 
 
             //if statement needs to be on the same line and ternary does not work the same way.
-            return KeySingletonFactory.getHashtable()!.get(selectedItem) as unknown as Integer;
+            return KeySingletonFactory.getHashtable()!.get(selectedItem) as unknown as number;
 
 
         }
@@ -279,7 +279,7 @@ export class KeyboardActionScriptInputJPanel extends JPanel {
 
         this.updateKeys();
 
-        this.keyActionScriptInputInterface!.setTime(jr$int(new Integer(this.timeJTextField!.getText())));
+        this.keyActionScriptInputInterface!.setTime(jr$int(Integer.valueOf(this.timeJTextField!.getText())));
 
         this.keyActionScriptInputInterface!.log();
 
@@ -517,7 +517,7 @@ export class KeyboardActionScriptInputJPanel extends JPanel {
     }
 
 
-    prependText(integer: Integer){
+    prependText(integer: number){
 
         if(integer != null
         ) {
@@ -568,7 +568,7 @@ export class KeyboardActionScriptInputJPanel extends JPanel {
 
     keyNameJComboBoxActionPerformed(evt: ActionEvent){
 
-        let integer: Integer = this.getSelectedKey()!;;
+        let integer: number = this.getSelectedKey()!;;
 
         this.prependText(integer);
 

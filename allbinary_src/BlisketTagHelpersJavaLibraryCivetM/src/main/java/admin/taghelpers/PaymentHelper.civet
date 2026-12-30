@@ -133,7 +133,7 @@ export class PaymentHelper extends Table {
 
             paymentEntity!.add(this.weblisketSession!.getUserName(), paymentInterface);
 
-            paymentEntity!.setDefault(this.weblisketSession!.getUserName(), new Integer(paymentEntity!.getLastId(this.weblisketSession!.getUserName())));
+            paymentEntity!.setDefault(this.weblisketSession!.getUserName(), Integer.valueOf(paymentEntity!.getLastId(this.weblisketSession!.getUserName())));
 
 
             if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLTAGS)) {
@@ -184,7 +184,7 @@ export class PaymentHelper extends Table {
 
             let paymentEntity: PaymentEntity = PaymentEntityFactory.getInstance()!.getPaymentEntityInstance()!;;
 
-            paymentEntity!.setDefault(this.weblisketSession!.getUserName(), new Integer(this.value));
+            paymentEntity!.setDefault(this.weblisketSession!.getUserName(), Integer.valueOf(this.value));
 
 
             if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLTAGS)) {
@@ -235,7 +235,7 @@ export class PaymentHelper extends Table {
 
             let paymentEntity: PaymentEntity = PaymentEntityFactory.getInstance()!.getPaymentEntityInstance()!;;
 
-            paymentEntity!.remove(this.weblisketSession!.getUserName(), new Integer(this.value));
+            paymentEntity!.remove(this.weblisketSession!.getUserName(), Integer.valueOf(this.value));
 
 
             let paymentInterface: PaymentInterface = paymentEntity!.getDefault(this.weblisketSession!.getUserName())!;;
@@ -243,7 +243,7 @@ export class PaymentHelper extends Table {
 
             if(paymentInterface == null
             ) {
-                paymentEntity!.setDefault(this.weblisketSession!.getUserName(), new Integer(paymentEntity!.getLastId(this.weblisketSession!.getUserName())));
+                paymentEntity!.setDefault(this.weblisketSession!.getUserName(), Integer.valueOf(paymentEntity!.getLastId(this.weblisketSession!.getUserName())));
 
 
             }

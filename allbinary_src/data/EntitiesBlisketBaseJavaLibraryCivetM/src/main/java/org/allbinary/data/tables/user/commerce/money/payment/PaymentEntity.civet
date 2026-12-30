@@ -143,7 +143,7 @@ export class PaymentEntity extends AbSqlBean implements PaymentEntityInterface {
     }
 
 
-    public setDefault(userName: string, index: Integer){
+    public setDefault(userName: string, index: number){
 
         try { 
             let updateKeyAndValue: HashMap<any, any> = StdUtil.getInstance()!.createHashMap()!;;
@@ -340,7 +340,7 @@ export class PaymentEntity extends AbSqlBean implements PaymentEntityInterface {
     }
 
 
-    public remove(userName: string, index: Integer){
+    public remove(userName: string, index: number){
 
         try { 
             let whereHashMap: HashMap<any, any> = StdUtil.getInstance()!.createHashMap()!;;
@@ -399,7 +399,7 @@ export class PaymentEntity extends AbSqlBean implements PaymentEntityInterface {
 
             vector.add(new SuperCrypt(random).encrypt(paymentInterface!.getNumber()));
 
-            vector.add(jr$btext(jr$int(new Integer(random)), jr$int, null));
+            vector.add(jr$btext(jr$int(Integer.valueOf(random)), jr$int, null));
 
 
             let calendar: Calendar = Calendar.getInstance()!;;
@@ -455,7 +455,7 @@ export class PaymentEntity extends AbSqlBean implements PaymentEntityInterface {
     }
 
 
-    public createTable(): string{
+    public createTable(): any{
 
 
 

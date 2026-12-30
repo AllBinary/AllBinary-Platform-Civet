@@ -27,6 +27,7 @@ import { Integer } from '../../../../../../java/lang/Integer.js';
 
 //import { Double } from '../../../../../../java/lang/Double.js';
 const Double = (globalThis.java?.lang?.Double ?? class {}) as typeof globalThis.java.lang.Double;
+type Double = any;
 
 import { BufferedImage } from '../../../../../../java/awt/image/BufferedImage.js';
 //not GWT import const BufferedImage
@@ -79,13 +80,13 @@ export class MeteredGameObject
 
     dropping: boolean = false;
 
-    minX: Integer;
+    minX: number;
 
-    maxX: Integer;
+    maxX: number;
 
-    y: Integer;
+    y: number;
 
-    size: Integer;
+    size: number;
 
     readonly RATIOS_LABEL: string = "Ratios: ";
 
@@ -93,7 +94,7 @@ export class MeteredGameObject
 
     readonly IS_DROPPPING_LABEL: string = "isDropping: ";
 
-    public constructor(bufferedImage: BufferedImage[], minX: Integer, maxX: Integer, y: Integer){
+    public constructor(bufferedImage: BufferedImage[], minX: number, maxX: number, y: number){
 
         super();
         this.setRatios(new Array(bufferedImage!.length).fill(null));
@@ -245,7 +246,7 @@ export class MeteredGameObject
     }
 
 
-    public getMinX(): Integer{
+    public getMinX(): number{
 
 
 
@@ -255,13 +256,13 @@ export class MeteredGameObject
     }
 
 
-    public setMinX(minX: Integer){
+    public setMinX(minX: number){
         this.minX= minX;
 
     }
 
 
-    public getMaxX(): Integer{
+    public getMaxX(): number{
 
 
 
@@ -271,13 +272,13 @@ export class MeteredGameObject
     }
 
 
-    public setMaxX(maxX: Integer){
+    public setMaxX(maxX: number){
         this.maxX= maxX;
 
     }
 
 
-    public getY(): Integer{
+    public getY(): number{
 
 
 
@@ -287,13 +288,13 @@ export class MeteredGameObject
     }
 
 
-    public setY(y: Integer){
+    public setY(y: number){
         this.y= y;
 
     }
 
 
-    public getSize(): Integer{
+    public getSize(): number{
 
 
 
@@ -303,7 +304,7 @@ export class MeteredGameObject
     }
 
 
-    public setSize(size: Integer){
+    public setSize(size: number){
         this.size= size;
 
     }

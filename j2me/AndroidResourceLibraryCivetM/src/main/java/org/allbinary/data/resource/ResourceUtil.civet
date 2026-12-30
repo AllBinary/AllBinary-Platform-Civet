@@ -164,9 +164,9 @@ export class ResourceUtil
     }
 
 
-    public getResourceId(resource: string): Integer{
+    public getResourceId(resource: string): number{
 
-        let value: Integer = this.hashMap!.get(resource) as unknown as Integer;;
+        let value: number = this.hashMap!.get(resource) as unknown as number;;
 
 
         if(DebugFactory.getInstance() != NoDebug.getInstance()) {
@@ -184,7 +184,7 @@ export class ResourceUtil
     }
 
 
-    public addResource(resource: string, value: Integer){
+    public addResource(resource: string, value: number){
 
         if(DebugFactory.getInstance() != NoDebug.getInstance()) {
             PreLogUtil.put(new StringMaker().append(resource)!.append(CommonSeps.getInstance()!.COLON)!.append(jr$btext(jr$int(value), jr$int, null))!.toString(), this, "addResource");
@@ -204,7 +204,7 @@ export class ResourceUtil
     }
 
 
-    containsDuplicate(resource: string, value: Integer): boolean{
+    containsDuplicate(resource: string, value: number): boolean{
 
         let objectArray: any[] = HashtableUtil.getInstance()!.getKeysAsArray(this.hashMap)!;;
 
@@ -215,7 +215,7 @@ export class ResourceUtil
         for (
             let index: number = objectArray!.length;--index >= 0; ) {
 
-            let integer: Integer = this.hashMap!.get(objectArray[index]!) as unknown as Integer;;
+            let integer: number = this.hashMap!.get(objectArray[index]!) as unknown as number;;
 
 
             if(resource != objectArray[index]) {
@@ -261,7 +261,7 @@ export class ResourceUtil
 
     public getResourceAsStream(resource: string): InputStream{
 
-        let integer: Integer = this.hashMap!.get(resource) as unknown as Integer;;
+        let integer: number = this.hashMap!.get(resource) as unknown as number;;
 
 
         let id: number = jr$int(integer);;

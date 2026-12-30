@@ -140,7 +140,7 @@ export class AuthenticationHelper extends TagHelper {
 
     timeout: string;
 
-    attemptsInteger: Integer;
+    attemptsInteger: number;
 
     public constructor(...args: any[]) {
         super();if(args.length === 2 && args[0] instanceof HashMap && args[1] instanceof PageContext) {
@@ -199,7 +199,7 @@ export class AuthenticationHelper extends TagHelper {
 
     //@Throws(Exception.constructor)
 
-    public invalidateSession(): Integer{
+    public invalidateSession(): number{
 
         try {
             this.weblisketSession!.clear();
@@ -208,7 +208,7 @@ export class AuthenticationHelper extends TagHelper {
 
 
             //if statement needs to be on the same line and ternary does not work the same way.
-            return new Integer(TagSupport.EVAL_BODY_INCLUDE);
+            return Integer.valueOf(TagSupport.EVAL_BODY_INCLUDE);
 
         }
         catch (caught: any) {
@@ -609,13 +609,13 @@ export class AuthenticationHelper extends TagHelper {
 
         if(this.attemptsInteger != null
             && jr$int(this.attemptsInteger) > 0) {
-            this.weblisketSession!.setAttempts(new Integer((jr$int(this.attemptsInteger) + 1 | 0)));
+            this.weblisketSession!.setAttempts(Integer.valueOf((jr$int(this.attemptsInteger) + 1 | 0)));
 
 
         }
 
         else {
-            this.weblisketSession!.setAttempts(new Integer(1));
+            this.weblisketSession!.setAttempts(Integer.valueOf(1));
 
 
         }
@@ -651,7 +651,7 @@ export class AuthenticationHelper extends TagHelper {
 
 
                     if(jr$bool(userInterface!.isSessionValid())) {
-                        this.weblisketSession!.setAttempts(new Integer(0));
+                        this.weblisketSession!.setAttempts(Integer.valueOf(0));
 
 
 

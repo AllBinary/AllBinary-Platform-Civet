@@ -129,7 +129,7 @@ export class FileAuthenticationTag extends CustomTagSupport {
 
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
 
-    attemptsInteger: Integer;
+    attemptsInteger: number;
 
     weblisketSession: BasicWeblisketSession;
 
@@ -221,13 +221,13 @@ export class FileAuthenticationTag extends CustomTagSupport {
 
         if(this.attemptsInteger != null
             && jr$int(this.attemptsInteger) > 0) {
-            this.weblisketSession!.setAttempts(new Integer((jr$int(this.attemptsInteger) + 1 | 0)));
+            this.weblisketSession!.setAttempts(Integer.valueOf((jr$int(this.attemptsInteger) + 1 | 0)));
 
 
         }
 
         else {
-            this.weblisketSession!.setAttempts(new Integer(1));
+            this.weblisketSession!.setAttempts(Integer.valueOf(1));
 
 
         }
@@ -334,7 +334,7 @@ export class FileAuthenticationTag extends CustomTagSupport {
 
 
             //if statement needs to be on the same line and ternary does not work the same way.
-            return jr$int(new Integer(TagSupport.EVAL_BODY_INCLUDE));
+            return jr$int(Integer.valueOf(TagSupport.EVAL_BODY_INCLUDE));
 
         }
         catch (caught: any) {
@@ -759,7 +759,7 @@ export class FileAuthenticationTag extends CustomTagSupport {
 
 
                 if(jr$scmp(login, GLOBALS2.LOGINSUCCESS) == 0) {
-                    this.weblisketSession!.setAttempts(new Integer(0));
+                    this.weblisketSession!.setAttempts(Integer.valueOf(0));
 
 
 

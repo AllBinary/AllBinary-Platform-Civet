@@ -21,7 +21,11 @@
 # - no sources: a pom whose source folder holds no .civet file fails the module (it checked nothing); a missing source
 #   folder passes only for a resource-only module (its Java counterpart folder exists with no .java file).
 # This project's sources are written to <output>/src.
-# Arguments: source_dir output_dir object_dir dependency_dir runtime_dir compiler "flags" artifactId fail_on_error
+# Arguments: source_dir output_dir object_dir dependency_dir runtime_dir compiler "flags" artifactId fail_on_error [check_mode]
+# check_mode (optional, Civet integration s5 2026-12-28): "syntax" checks the Civet compile only (every project file
+# compiles, coverage and key lines as always) and does not run tsc; only the swt win32 library module sets it (the
+# TypeScript integration, Tier 0, does not build or type check that module; the web language precedent CoffeeScript /
+# LiveScript / ClojureScript / Squint compiles it without a type check). Every other module: full tsc.
 # compiler: node.exe; flags: the check's timeout in seconds
 
 set -uo pipefail
@@ -147,6 +151,12 @@ while IFS= read -r own_file; do
 done < "$short_tree/jown.txt"
 if [ "$own_ts" != "$own_total" ]; then
     failed "$own_ts TypeScript files for $own_total project files"
+fi
+
+if [ "${10:-}" = "syntax" ]; then
+    echo "Civet check mode: syntax ($own_total project files compiled by Civet; no tsc type check)"
+    echo "Civet checked: $artifact ($own_total files compiled, syntax only, key ok)"
+    exit 0
 fi
 
 # tsc: the whole tree as one program; only diagnostics of this project's files count

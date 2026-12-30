@@ -159,7 +159,7 @@ export class ImageCache extends ImageCacheBase {
 
     //inner= member=true isStatic=
     NotHTMLProcessor = (() => {
-            const outer$ImageCache = this; return class extends Processor {
+            const outer$ImageCache = this; return class NotHTMLProcessor extends Processor {
 
                 /*Static stuff is not allowed for TypeScript inner classes*//**/
 
@@ -173,7 +173,7 @@ export class ImageCache extends ImageCacheBase {
             }; })();
     //inner= member=true isStatic=
     NotHTMLEndProcessor = (() => {
-            const outer$ImageCache = this; return class extends Processor {
+            const outer$ImageCache = this; return class NotHTMLEndProcessor extends Processor {
 
                 /*Static stuff is not allowed for TypeScript inner classes*//**/
 
@@ -190,7 +190,7 @@ export class ImageCache extends ImageCacheBase {
             }; })();
     //inner= member=true isStatic=
     HTMLEndProcessor = (() => {
-            const outer$ImageCache = this; return class extends Processor {
+            const outer$ImageCache = this; return class HTMLEndProcessor extends Processor {
 
                 /*Static stuff is not allowed for TypeScript inner classes*//**/
 
@@ -225,7 +225,7 @@ export class ImageCache extends ImageCacheBase {
             }; })();
     //inner= member=true isStatic=
     FirstProcessor = (() => {
-            const outer$ImageCache = this; return class extends Processor {
+            const outer$ImageCache = this; return class FirstProcessor extends Processor {
 
                 /*Static stuff is not allowed for TypeScript inner classes*//**/
 
@@ -717,7 +717,7 @@ export class ImageCache extends ImageCacheBase {
 
     //@Throws(Exception.constructor)
 
-    init(image: any, image2?: any){
+    init(image: any, image2?: any): any{
         image.init(image2.getImage());
 
     }
