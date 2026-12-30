@@ -31,8 +31,8 @@ import { BasicLayerProcessor } from '../../../../../org/allbinary/layer/BasicLay
 //not GWT import const BasicLayerProcessor
 
 //not plain js import { BasicArrayList } 
-const BasicArrayList: typeof import('../../../util/BasicArrayList.js').BasicArrayList = globalThis.org.allbinary.util.BasicArrayList;
-type BasicArrayList<T = any, U = any> = import('../../../util/BasicArrayList.js').BasicArrayList;
+const BasicArrayList = globalThis.org.allbinary.util.BasicArrayList;
+type BasicArrayList<T = any, U = any> = typeof BasicArrayList extends abstract new (...args: any[]) => infer Instance ? Instance : typeof BasicArrayList;
 
 
 
@@ -113,4 +113,3 @@ export class DropLayerProcessor extends BasicLayerProcessor {
 
 
 }
-

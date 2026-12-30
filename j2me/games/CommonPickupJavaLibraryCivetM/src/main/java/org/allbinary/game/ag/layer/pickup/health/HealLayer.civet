@@ -40,8 +40,8 @@ import { AllBinaryLayer } from '../../../../../../../org/allbinary/layer/AllBina
 //not GWT import const AllBinaryLayer
 
 //not plain js import { StringUtil } 
-const StringUtil: typeof import('../../../../../logic/string/StringUtil.js').StringUtil = globalThis.org.allbinary.logic.string.StringUtil;
-type StringUtil<T = any, U = any> = import('../../../../../logic/string/StringUtil.js').StringUtil;
+const StringUtil = globalThis.org.allbinary.logic.string.StringUtil;
+type StringUtil<T = any, U = any> = typeof StringUtil extends abstract new (...args: any[]) => infer Instance ? Instance : typeof StringUtil;
 
 import { ViewPosition } from '../../../../../../../org/allbinary/view/ViewPosition.js';
 //not GWT import const ViewPosition
@@ -81,7 +81,7 @@ export class HealLayer extends AllBinaryLayer implements HealthVisitorInterface 
     }
 
 
-    public visit(healthInterface: HealthInterface){
+    public visit(healthInterface: any): any{
 
         if(healthInterface!.isAlive()) {
             healthInterface!.healMax();
@@ -99,4 +99,3 @@ export class HealLayer extends AllBinaryLayer implements HealthVisitorInterface 
 
 
 }
-
