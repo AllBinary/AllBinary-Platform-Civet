@@ -90,7 +90,7 @@ export class TechnologyRTSInterfaceImageItem extends ABCustomImageItem implement
 
     readonly DOLLAR: string = "$";
 
-    myFontProcessor: MyFontProcessor = new UpdateMyFontProcessor(this);
+    myFontProcessor$TechnologyRTSInterfaceImageItem: MyFontProcessor = new UpdateMyFontProcessor(this);
 
     costString: string[] = CharArrayFactory.getInstance()!.getZeroCharArray()!;
 
@@ -153,7 +153,7 @@ export class TechnologyRTSInterfaceImageItem extends ABCustomImageItem implement
 
         this.adjustedLevelX= 2 + (jr$imul(this.LEVEL.length, (fontHeight - 1))) | 0;
 
-        this.myFontProcessor= MyFontProcessor.getInstance();
+        this.myFontProcessor$TechnologyRTSInterfaceImageItem= MyFontProcessor.getInstance();
 
     }
 
@@ -177,7 +177,7 @@ export class TechnologyRTSInterfaceImageItem extends ABCustomImageItem implement
 
 
     public paintXY(graphics: Graphics, x: number, y: number){
-        this.myFontProcessor!.process(graphics);
+        this.myFontProcessor$TechnologyRTSInterfaceImageItem!.process(graphics);
 
         super.paintXY(graphics, x, y);
 

@@ -87,7 +87,7 @@ export class InitInfoEntity extends InitSql {
 
     readonly NOTHING: string = "NOTHING";
 
-    readonly tableName: string = "initdata";
+    readonly tableName$InitInfoEntity: string = "initdata";
 
     readonly tableData: string;
 
@@ -114,7 +114,7 @@ export class InitInfoEntity extends InitSql {
 
         stringBuffer!.append(this.sqlStrings!.CREATE_TABLE);
 
-        stringBuffer!.append(this.tableName);
+        stringBuffer!.append(this.tableName$InitInfoEntity);
 
         stringBuffer!.append(this.sqlStrings!.START);
 
@@ -142,7 +142,7 @@ export class InitInfoEntity extends InitSql {
 
         this.tableData= stringBuffer!.toString();
 
-        this.setTable(this.tableName);
+        this.setTable(this.tableName$InitInfoEntity);
 
     }
 
@@ -324,7 +324,7 @@ export class InitInfoEntity extends InitSql {
 
 
             //if statement needs to be on the same line and ternary does not work the same way.
-            return this.tableName + this.CREATED_SUCCESS;
+            return this.tableName$InitInfoEntity + this.CREATED_SUCCESS;
 
 
         }

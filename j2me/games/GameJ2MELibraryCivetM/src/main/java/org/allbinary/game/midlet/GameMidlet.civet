@@ -505,7 +505,7 @@ export class GameMidlet extends ProgressMidlet implements CommandListener {
         let gameCanvasRunnableInterface: GameCanvasRunnableInterface = this.allbinaryGameCanvasRunnableInterface;;
 
 
-        if(gameCanvasRunnableInterface != NullGameCanvasRunnable.NULL_GAME_CANVAS_RUNNABLE) {
+        if((gameCanvasRunnableInterface as any) != NullGameCanvasRunnable.NULL_GAME_CANVAS_RUNNABLE) {
             gameCanvasRunnableInterface!.unPause();
 
 
@@ -1395,7 +1395,7 @@ export class GameMidlet extends ProgressMidlet implements CommandListener {
         let gameCanvasRunnableInterface: GameCanvasRunnableInterface = this.allbinaryGameCanvasRunnableInterface;;
 
 
-        if(gameCanvasRunnableInterface != NullGameCanvasRunnable.NULL_GAME_CANVAS_RUNNABLE) {
+        if((gameCanvasRunnableInterface as any) != NullGameCanvasRunnable.NULL_GAME_CANVAS_RUNNABLE) {
             this.logUtil!.putF(new StringMaker().append("Set Running False: ")!.append(gameCanvasRunnableInterface!.toString())!.toString(), this, this.gameStrings!.STOP_GAME_CANVAS_RUNNABLE_INTERFACE);
 
             gameCanvasRunnableInterface!.setRunning(false);

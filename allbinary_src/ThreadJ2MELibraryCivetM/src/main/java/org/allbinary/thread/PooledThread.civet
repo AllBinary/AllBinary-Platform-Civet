@@ -105,7 +105,7 @@ export class PooledThread extends Thread {
                 task2= this.threadPool!.getTask();
 
 
-                if(task2 == this.threadPool!.NULL_RUNNABLE) {
+                if((task2 as any) == this.threadPool!.NULL_RUNNABLE) {
 
 
 
@@ -137,7 +137,7 @@ export class PooledThread extends Thread {
                 else { throw caught; } }
 
 
-            if(task2 == this.threadObjectUtil!.NULL_PRIORITY_RUNNABLE) {
+            if((task2 as any) == this.threadObjectUtil!.NULL_PRIORITY_RUNNABLE) {
                 break;
 
 

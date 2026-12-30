@@ -125,7 +125,7 @@ export class PaymentGatewayEntity extends AbSqlBean implements PaymentGatewayEnt
 
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
 
-    readonly tableName: string = "paymentgateways";
+    readonly tableName$PaymentGatewayEntity: string = "paymentgateways";
 
     public constructor(){
         super(new UserDbInitInfo());
@@ -133,7 +133,7 @@ export class PaymentGatewayEntity extends AbSqlBean implements PaymentGatewayEnt
 
         //For kotlin this is before the body of the constructor.
 
-        this.setTableName(this.tableName);
+        this.setTableName(this.tableName$PaymentGatewayEntity);
 
 
         if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLLOGGING)) {
@@ -513,7 +513,7 @@ export class PaymentGatewayEntity extends AbSqlBean implements PaymentGatewayEnt
 
         stringBuffer!.append(this.sqlStrings!.CREATE_TABLE);
 
-        stringBuffer!.append(this.tableName);
+        stringBuffer!.append(this.tableName$PaymentGatewayEntity);
 
         stringBuffer!.append(this.sqlStrings!.START);
 

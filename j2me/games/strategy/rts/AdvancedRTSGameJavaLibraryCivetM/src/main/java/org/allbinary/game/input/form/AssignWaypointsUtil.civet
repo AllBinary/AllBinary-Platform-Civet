@@ -124,7 +124,7 @@ export class AssignWaypointsUtil
             let waypointLayer: PathFindingLayerInterface = PrimaryWaypointHelper.getInstance()!.getWaypointLayer()!;;
 
 
-            if(waypointLayer != NullPathFindingLayer.NULL_PATH_FINDING_LAYER) {
+            if((waypointLayer as any) != NullPathFindingLayer.NULL_PATH_FINDING_LAYER) {
                 this.WAYPOINT_EVENT.setRtsLayer(waypointLayer);
 
                 unitWaypointBehavior!.onWaypointEvent(this.WAYPOINT_EVENT);

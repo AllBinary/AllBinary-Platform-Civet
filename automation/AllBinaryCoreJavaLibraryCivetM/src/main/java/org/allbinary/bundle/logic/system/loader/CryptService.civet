@@ -163,7 +163,7 @@ export class CryptService
                 let abeLicenseInterface: AbeLicenseInterface = AbeLicenseInterfaceFactory.getInstance()!.getLicenseInstance(abeClientInformation)!;;
 
 
-                if(abeLicenseInterface != AbeNoLicense.getInstance()) {
+                if((abeLicenseInterface as any) != AbeNoLicense.getInstance()) {
 
                     if(abeLicenseInterface!.isValid()) {
                         basicTextJDialog!.setText("Subscription Invalid");

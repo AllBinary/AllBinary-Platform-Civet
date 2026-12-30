@@ -141,7 +141,7 @@ export class UpdateFileValidationView extends DownloadableInventoryItemView impl
 
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
 
-    readonly commonStrings: CommonStrings = CommonStrings.getInstance()!;
+    readonly commonStrings$UpdateFileValidationView: CommonStrings = CommonStrings.getInstance()!;
 
     public constructor(transformInfoInterface: TransformInfoInterface){
         super(transformInfoInterface);
@@ -166,10 +166,10 @@ export class UpdateFileValidationView extends DownloadableInventoryItemView impl
             let command: string = this.getRequestHashMap()!.get(GLOBALS2.ADMINCOMMAND) as string;;
 
 
-            if(StringValidationUtil.getInstance()!.isEmpty(command) || jr$scmp(command, this.commonStrings!.UPDATE) != 0) {
+            if(StringValidationUtil.getInstance()!.isEmpty(command) || jr$scmp(command, this.commonStrings$UpdateFileValidationView!.UPDATE) != 0) {
 
                 if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.VIEW)) {
-                    this.logUtil!.putF("Invalid AdminCommand=" + command, this, this.commonStrings!.IS_VALID);
+                    this.logUtil!.putF("Invalid AdminCommand=" + command, this, this.commonStrings$UpdateFileValidationView!.IS_VALID);
 
 
                 }
@@ -196,7 +196,7 @@ export class UpdateFileValidationView extends DownloadableInventoryItemView impl
 
 
                     if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.VIEW)) {
-                        this.logUtil!.put("Existing Item With MoneyException", this, this.commonStrings!.IS_VALID, e);
+                        this.logUtil!.put("Existing Item With MoneyException", this, this.commonStrings$UpdateFileValidationView!.IS_VALID, e);
 
 
                     }
@@ -210,7 +210,7 @@ export class UpdateFileValidationView extends DownloadableInventoryItemView impl
             ) {
 
                 if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.VIEW)) {
-                    this.logUtil!.putF("Item Does Not Exist", this, this.commonStrings!.IS_VALID);
+                    this.logUtil!.putF("Item Does Not Exist", this, this.commonStrings$UpdateFileValidationView!.IS_VALID);
 
 
                 }
@@ -228,7 +228,7 @@ export class UpdateFileValidationView extends DownloadableInventoryItemView impl
             if(jr$bool(new BasicItemValidation(this.itemInterface).isValid()) == false) {
 
                 if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.VIEW)) {
-                    this.logUtil!.putF("BasicItem is not valid", this, this.commonStrings!.IS_VALID);
+                    this.logUtil!.putF("BasicItem is not valid", this, this.commonStrings$UpdateFileValidationView!.IS_VALID);
 
 
                 }
@@ -255,7 +255,7 @@ export class UpdateFileValidationView extends DownloadableInventoryItemView impl
             if(!categoryFile!.isDirectory()) {
 
                 if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.VIEW)) {
-                    this.logUtil!.putF("Category Does Not Exist: " + fullCategory, this, this.commonStrings!.IS_VALID);
+                    this.logUtil!.putF("Category Does Not Exist: " + fullCategory, this, this.commonStrings$UpdateFileValidationView!.IS_VALID);
 
 
                 }
@@ -435,7 +435,7 @@ export class UpdateFileValidationView extends DownloadableInventoryItemView impl
             if(jr$bool(downloadableItemValidation!.isValid()) == false) {
 
                 if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.VIEW)) {
-                    this.logUtil!.putF("DownloadableItem is not valid", this, this.commonStrings!.IS_VALID);
+                    this.logUtil!.putF("DownloadableItem is not valid", this, this.commonStrings$UpdateFileValidationView!.IS_VALID);
 
 
                 }
@@ -462,7 +462,7 @@ export class UpdateFileValidationView extends DownloadableInventoryItemView impl
 
 
                 if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.VIEWERROR)) {
-                    this.logUtil!.put("Exception in validation", this, this.commonStrings!.IS_VALID, e);
+                    this.logUtil!.put("Exception in validation", this, this.commonStrings$UpdateFileValidationView!.IS_VALID, e);
 
 
                 }
@@ -517,7 +517,7 @@ export class UpdateFileValidationView extends DownloadableInventoryItemView impl
             let command: string = this.getRequestHashMap()!.get(GLOBALS2.ADMINCOMMAND) as string;;
 
 
-            if(StringValidationUtil.getInstance()!.isEmpty(command) || jr$scmp(command, this.commonStrings!.UPDATE) != 0) {
+            if(StringValidationUtil.getInstance()!.isEmpty(command) || jr$scmp(command, this.commonStrings$UpdateFileValidationView!.UPDATE) != 0) {
 
 
 
@@ -676,7 +676,7 @@ export class UpdateFileValidationView extends DownloadableInventoryItemView impl
 
 
                     if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.VIEW)) {
-                        this.logUtil!.putF(log, this, this.commonStrings!.IS_VALID);
+                        this.logUtil!.putF(log, this, this.commonStrings$UpdateFileValidationView!.IS_VALID);
 
 
                     }
@@ -743,7 +743,7 @@ export class UpdateFileValidationView extends DownloadableInventoryItemView impl
 
                         stringBuffer!.append(fileName);
 
-                        this.logUtil!.putF(stringBuffer!.toString(), this, this.commonStrings!.IS_VALID);
+                        this.logUtil!.putF(stringBuffer!.toString(), this, this.commonStrings$UpdateFileValidationView!.IS_VALID);
 
 
                     }
@@ -778,7 +778,7 @@ export class UpdateFileValidationView extends DownloadableInventoryItemView impl
 
                     stringBuffer!.appendint(fileData!.MAXDOWNLOADABLEFILESIZE);
 
-                    this.logUtil!.putF(stringBuffer!.toString(), this, this.commonStrings!.IS_VALID);
+                    this.logUtil!.putF(stringBuffer!.toString(), this, this.commonStrings$UpdateFileValidationView!.IS_VALID);
 
 
                 }
@@ -809,7 +809,7 @@ export class UpdateFileValidationView extends DownloadableInventoryItemView impl
 
                 stringBuffer!.appendint(fileData!.MINDOWNLOADABLEFILESIZE);
 
-                this.logUtil!.putF(stringBuffer!.toString(), this, this.commonStrings!.IS_VALID);
+                this.logUtil!.putF(stringBuffer!.toString(), this, this.commonStrings$UpdateFileValidationView!.IS_VALID);
 
 
             }

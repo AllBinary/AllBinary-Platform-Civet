@@ -104,7 +104,7 @@ export class TransactionEntity extends AbSqlBean implements TransactionEntityInt
 
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
 
-    readonly tableName: string = "vtrans";
+    readonly tableName$TransactionEntity: string = "vtrans";
 
     public constructor(){
         super(new UserDbInitInfo());
@@ -112,7 +112,7 @@ export class TransactionEntity extends AbSqlBean implements TransactionEntityInt
 
         //For kotlin this is before the body of the constructor.
 
-        this.setTableName(this.tableName);
+        this.setTableName(this.tableName$TransactionEntity);
 
     }
 
@@ -212,7 +212,7 @@ export class TransactionEntity extends AbSqlBean implements TransactionEntityInt
 
         stringBuffer!.append(this.sqlStrings!.CREATE_TABLE);
 
-        stringBuffer!.append(this.tableName);
+        stringBuffer!.append(this.tableName$TransactionEntity);
 
         stringBuffer!.append(this.sqlStrings!.START);
 

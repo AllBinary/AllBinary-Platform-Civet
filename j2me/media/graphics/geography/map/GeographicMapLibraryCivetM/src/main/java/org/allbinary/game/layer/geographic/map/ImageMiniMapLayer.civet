@@ -66,7 +66,7 @@ import { MiniMapLayer } from './MiniMapLayer.js';
 export class ImageMiniMapLayer extends MiniMapLayer {
 
 
-    image: Image = NullImage.NULL_IMAGE;
+    image$ImageMiniMapLayer: Image = NullImage.NULL_IMAGE;
 
     public constructor(geographicMapInterface: BasicGeographicMap, viewPosition: ViewPositionBase){
         super(geographicMapInterface, viewPosition);
@@ -86,7 +86,7 @@ export class ImageMiniMapLayer extends MiniMapLayer {
 
         let aHeight: number = this.allBinaryTiledLayer!.getHeight()!;;
 
-        this.image= PaintableToImageUtil.getImage(this.allBinaryTiledLayer, aWidth, aHeight);
+        this.image$ImageMiniMapLayer= PaintableToImageUtil.getImage(this.allBinaryTiledLayer, aWidth, aHeight);
 
     }
 
@@ -94,7 +94,7 @@ export class ImageMiniMapLayer extends MiniMapLayer {
     anchor: number = Anchor.TOP_LEFT;
 
     public paint(graphics: Graphics){
-        graphics.drawImage(this.image, this.x, this.y, this.anchor);
+        graphics.drawImage(this.image$ImageMiniMapLayer, this.x, this.y, this.anchor);
 
         this.paintDots(graphics);
 

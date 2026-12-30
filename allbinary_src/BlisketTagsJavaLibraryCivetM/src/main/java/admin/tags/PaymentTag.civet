@@ -93,7 +93,7 @@ export class PaymentTag extends TableTag {
 
     storeName: string;
 
-    propertiesHashMap: HashMap<any, any>;
+    propertiesHashMap$PaymentTag: HashMap<any, any>;
 
     public constructor(){
 
@@ -179,9 +179,9 @@ export class PaymentTag extends TableTag {
 
         try { 
             if(this.isEnabled()) {
-                this.propertiesHashMap= StdUtil.getInstance()!.createHashMap();
+                this.propertiesHashMap$PaymentTag= StdUtil.getInstance()!.createHashMap();
 
-                this.propertiesHashMap!.put(StoreFrontData.getInstance()!.NAME, this.storeName);
+                this.propertiesHashMap$PaymentTag!.put(StoreFrontData.getInstance()!.NAME, this.storeName);
 
 
                 if(this.getCommand() != null

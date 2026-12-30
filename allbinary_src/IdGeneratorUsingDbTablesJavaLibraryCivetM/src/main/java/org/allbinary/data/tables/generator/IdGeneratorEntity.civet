@@ -86,7 +86,7 @@ export class IdGeneratorEntity extends AbSqlBean implements IdGeneratorEntityInt
 
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
 
-    readonly tableName: string = "idgenerator";
+    readonly tableName$IdGeneratorEntity: string = "idgenerator";
 
     readonly tableData: string;
 
@@ -100,9 +100,9 @@ export class IdGeneratorEntity extends AbSqlBean implements IdGeneratorEntityInt
 
         //For kotlin this is before the body of the constructor.
 
-        this.tableData= new StringMaker().append(this.sqlStrings!.CREATE_TABLE)!.append(this.tableName)!.append(this.sqlStrings!.START)!.append(this.NAME)!.append(this.sqlTypeStrings!.MAX_CHAR_COLUMN_NOT_NULL)!.append(this.VALUE)!.append(this.sqlTypeStrings!.MAX_BIG_INT_UNSIGNED_NOT_NULL)!.append(this.sqlStrings!.PRIMARY_KEY)!.append(this.NAME)!.append(this.sqlStrings!.END)!.toString();
+        this.tableData= new StringMaker().append(this.sqlStrings!.CREATE_TABLE)!.append(this.tableName$IdGeneratorEntity)!.append(this.sqlStrings!.START)!.append(this.NAME)!.append(this.sqlTypeStrings!.MAX_CHAR_COLUMN_NOT_NULL)!.append(this.VALUE)!.append(this.sqlTypeStrings!.MAX_BIG_INT_UNSIGNED_NOT_NULL)!.append(this.sqlStrings!.PRIMARY_KEY)!.append(this.NAME)!.append(this.sqlStrings!.END)!.toString();
 
-        super.setTableName(this.tableName);
+        super.setTableName(this.tableName$IdGeneratorEntity);
 
     }
 

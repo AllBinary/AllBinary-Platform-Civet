@@ -125,7 +125,7 @@ export class PlayerGameNotificationHud extends GameNotificationHud implements Up
 
     readonly EMPTY_STRING: string = StringUtil.getInstance()!.EMPTY_STRING;
 
-    readonly displayInfo: DisplayInfoSingleton = DisplayInfoSingleton.getInstance()!;
+    readonly displayInfo$PlayerGameNotificationHud: DisplayInfoSingleton = DisplayInfoSingleton.getInstance()!;
 
     readonly timeDelayHelper: TimeDelayHelper = new TimeDelayHelper(0);
 
@@ -308,7 +308,7 @@ export class PlayerGameNotificationHud extends GameNotificationHud implements Up
     //@Throws(Exception.constructor)
 
     setAndRemoveProcess(){
-        this.setX((this.displayInfo!.getLastWidth() - this.width)>>1);
+        this.setX((this.displayInfo$PlayerGameNotificationHud!.getLastWidth() - this.width)>>1);
 
         this.point.setX(this.getX());
 
@@ -355,7 +355,7 @@ export class PlayerGameNotificationHud extends GameNotificationHud implements Up
 
         let index: number = this.circularIndexUtil!.getIndex()!;;
 
-        this.setX((this.displayInfo!.getLastWidth() - this.width)>>1);
+        this.setX((this.displayInfo$PlayerGameNotificationHud!.getLastWidth() - this.width)>>1);
 
         this.point.setX(this.getX());
 

@@ -109,6 +109,15 @@ echo "Civet files: $own_total"
 if [ "$own_total" = "0" ]; then
     failed "no .civet file in $source_dir"
 fi
+# Civet integration s6 (2026-12-29, marker audit): the converter's fallback writes an "Otherwise - <kind> - <JavaType>"
+# comment where it could not convert the Java (the code is dropped). A project file with such a marker fails the module,
+# in the full and the syntax only mode alike.
+markers="$(cd "$source_dir" && grep -rlI --include='*.civet' -e 'Otherwise - ' . 2>/dev/null | sed 's|^\./||')"
+if [ -n "$markers" ]; then
+    echo "$markers" | head -20 | sed 's/^/Civet unconverted Java marker: /'
+    failed "$(echo "$markers" | wc -l) project files with an 'Otherwise - ' unconverted Java marker"
+fi
+echo "Civet unconverted Java markers: 0"
 
 # A deep project folder plus a deep package can pass the Windows 260 character path limit, so the check runs in a short
 # temporary copy of the tree

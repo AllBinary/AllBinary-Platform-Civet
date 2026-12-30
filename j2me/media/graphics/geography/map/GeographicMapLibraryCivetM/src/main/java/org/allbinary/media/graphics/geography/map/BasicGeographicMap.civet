@@ -92,7 +92,7 @@ export class BasicGeographicMap extends SimpleGeographicMap implements Geographi
 
     readonly geographicMapCellPositionFactoryInterface: GeographicMapCellPositionFactoryInterface;
 
-    readonly geographicMapCellTypeFactory: GeographicMapCellTypeFactory;
+    readonly geographicMapCellTypeFactory$BasicGeographicMap: GeographicMapCellTypeFactory;
 
     public constructor(id: number, name: string, cellTypeIdToGeographicMapCellType: number[], tiledLayer: AllBinaryTiledLayer, foregroundBasicColor: BasicColor, backgroundBasicColor: BasicColor, geographicMapCellPositionFactoryInterface: GeographicMapCellPositionFactoryInterface, geographicMapCellPositionBaseFactory: GeographicMapCellPositionBaseFactory, geographicMapCellTypeFactory: GeographicMapCellTypeFactory){
         super(id, name, cellTypeIdToGeographicMapCellType, tiledLayer, foregroundBasicColor, backgroundBasicColor);
@@ -104,7 +104,7 @@ export class BasicGeographicMap extends SimpleGeographicMap implements Geographi
 
         this.geographicMapCellPositionFactory= geographicMapCellPositionBaseFactory!.getInstance(this);
 
-        this.geographicMapCellTypeFactory= geographicMapCellTypeFactory;
+        this.geographicMapCellTypeFactory$BasicGeographicMap= geographicMapCellTypeFactory;
 
     }
 
@@ -564,7 +564,7 @@ export class BasicGeographicMap extends SimpleGeographicMap implements Geographi
 
 
         //if statement needs to be on the same line and ternary does not work the same way.
-        return this.geographicMapCellTypeFactory;
+        return this.geographicMapCellTypeFactory$BasicGeographicMap;
 
     }
 

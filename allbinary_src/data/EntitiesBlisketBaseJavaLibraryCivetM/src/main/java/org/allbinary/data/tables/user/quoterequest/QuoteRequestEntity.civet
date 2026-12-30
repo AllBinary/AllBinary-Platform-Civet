@@ -96,7 +96,7 @@ export class QuoteRequestEntity extends AbSqlBean implements QuoteRequestEntityI
 
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
 
-    readonly tableName: string = "quoterequest";
+    readonly tableName$QuoteRequestEntity: string = "quoterequest";
 
     public constructor(){
         super(new UserDbInitInfo());
@@ -104,7 +104,7 @@ export class QuoteRequestEntity extends AbSqlBean implements QuoteRequestEntityI
 
         //For kotlin this is before the body of the constructor.
 
-        this.setTableName(this.tableName);
+        this.setTableName(this.tableName$QuoteRequestEntity);
 
     }
 
@@ -226,7 +226,7 @@ export class QuoteRequestEntity extends AbSqlBean implements QuoteRequestEntityI
 
         let stringBuffer: StringMaker = new StringMaker();;
 
-        stringBuffer!.append(this.sqlStrings!.CREATE_TABLE)!.append(this.tableName)!.append(this.sqlStrings!.START);
+        stringBuffer!.append(this.sqlStrings!.CREATE_TABLE)!.append(this.tableName$QuoteRequestEntity)!.append(this.sqlStrings!.START);
 
         stringBuffer!.append(quoteRequestData!.ID)!.append(this.sqlTypeStrings!.MAX_BIG_INT_UNSIGNED_NOT_NULL);
 

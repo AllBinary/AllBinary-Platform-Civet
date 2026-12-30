@@ -120,7 +120,7 @@ export class ThreadPool
             let runnable: Runnable = this.getTask()!;;
 
 
-            if(runnable == this.NULL_RUNNABLE) {
+            if((runnable as any) == this.NULL_RUNNABLE) {
 
 
 
@@ -225,7 +225,7 @@ export class ThreadPool
             }
 
 
-            if(lowerPriorityRunnable == this.threadObjectUtil!.NULL_PRIORITY_RUNNABLE) {
+            if((lowerPriorityRunnable as any) == this.threadObjectUtil!.NULL_PRIORITY_RUNNABLE) {
                 this.taskQueue!.add(task);
 
 

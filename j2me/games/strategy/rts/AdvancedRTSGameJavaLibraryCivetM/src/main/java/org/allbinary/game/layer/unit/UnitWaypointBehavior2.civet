@@ -244,7 +244,7 @@ export class UnitWaypointBehavior2 extends UnitWaypointBehavior {
             }; })();
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
 
-    readonly unitWaypointStrings: UnitWaypointStrings = UnitWaypointStrings.getInstance()!;
+    readonly unitWaypointStrings$UnitWaypointBehavior2: UnitWaypointStrings = UnitWaypointStrings.getInstance()!;
 
     readonly basicColorFactory: BasicColorFactory = BasicColorFactory.getInstance()!;
 
@@ -526,7 +526,7 @@ export class UnitWaypointBehavior2 extends UnitWaypointBehavior {
     setTarget(layerInterface: any, anotherTargetDistance?: any): any{
         this.associatedAdvancedRTSGameLayer!.waypoint2LogHelperP!.setTarget(this.associatedAdvancedRTSGameLayer, this, layerInterface, anotherTargetDistance);
 
-        this.associatedAdvancedRTSGameLayer!.getCaptionAnimationHelper()!.update(this.unitWaypointStrings!.TARGET, BasicColorFactory.getInstance()!.GREEN);
+        this.associatedAdvancedRTSGameLayer!.getCaptionAnimationHelper()!.update(this.unitWaypointStrings$UnitWaypointBehavior2!.TARGET, BasicColorFactory.getInstance()!.GREEN);
 
         this.associatedAdvancedRTSGameLayer!.setLoad(0);
 
@@ -583,7 +583,7 @@ export class UnitWaypointBehavior2 extends UnitWaypointBehavior {
             if(this.currentTargetLayerInterfaceP!.isDestroyed()) {
                 this.associatedAdvancedRTSGameLayer!.waypoint2LogHelperP!.setTargetPath(this.associatedAdvancedRTSGameLayer);
 
-                this.associatedAdvancedRTSGameLayer!.getCaptionAnimationHelper()!.update(this.unitWaypointStrings!.KILL, this.basicColorFactory!.ORANGE);
+                this.associatedAdvancedRTSGameLayer!.getCaptionAnimationHelper()!.update(this.unitWaypointStrings$UnitWaypointBehavior2!.KILL, this.basicColorFactory!.ORANGE);
 
                 this.clearTarget();
 
@@ -597,7 +597,7 @@ export class UnitWaypointBehavior2 extends UnitWaypointBehavior {
             }
 
 
-            if(this.currentTargetLayerInterfaceP == this.waypointPathRunnable!.getTargetLayer()) {
+            if((this.currentTargetLayerInterfaceP as any) == this.waypointPathRunnable!.getTargetLayer()) {
                 this.associatedAdvancedRTSGameLayer!.waypoint2LogHelperP!.setTargetPathIgnoreNewPath(this.associatedAdvancedRTSGameLayer, this);
 
                 this.insertWaypoint(0, this.currentTargetLayerInterfaceP);
@@ -640,9 +640,9 @@ export class UnitWaypointBehavior2 extends UnitWaypointBehavior {
 
 
             if(targetLayer!.isDestroyed()) {
-                this.associatedAdvancedRTSGameLayer!.getCaptionAnimationHelper()!.update(this.unitWaypointStrings!.WAYPOINT_DESTROYED_SHORT, this.basicColorFactory!.YELLOW);
+                this.associatedAdvancedRTSGameLayer!.getCaptionAnimationHelper()!.update(this.unitWaypointStrings$UnitWaypointBehavior2!.WAYPOINT_DESTROYED_SHORT, this.basicColorFactory!.YELLOW);
 
-                this.removeWaypoint(targetLayer, this.unitWaypointStrings!.WAYPOINT_DESTROYED);
+                this.removeWaypoint(targetLayer, this.unitWaypointStrings$UnitWaypointBehavior2!.WAYPOINT_DESTROYED);
 
 
             }
@@ -669,9 +669,9 @@ export class UnitWaypointBehavior2 extends UnitWaypointBehavior {
 
                         oldWaypointLayer!.getWaypointBehavior()!.getWaypoint()!.visit(this.associatedAdvancedRTSGameLayer);
 
-                        this.associatedAdvancedRTSGameLayer!.getCaptionAnimationHelper()!.update(this.unitWaypointStrings!.ALL_VISITED_SHORT, this.basicColorFactory!.GREEN);
+                        this.associatedAdvancedRTSGameLayer!.getCaptionAnimationHelper()!.update(this.unitWaypointStrings$UnitWaypointBehavior2!.ALL_VISITED_SHORT, this.basicColorFactory!.GREEN);
 
-                        this.removeWaypoint(this.currentTargetLayerInterfaceP as unknown as AdvancedRTSGameLayer, this.unitWaypointStrings!.ALL_VISITED);
+                        this.removeWaypoint(this.currentTargetLayerInterfaceP as unknown as AdvancedRTSGameLayer, this.unitWaypointStrings$UnitWaypointBehavior2!.ALL_VISITED);
 
 
                     }
@@ -691,7 +691,7 @@ export class UnitWaypointBehavior2 extends UnitWaypointBehavior {
                     ) {
                         this.waitingOnWaypointPath= true;
 
-                        this.associatedAdvancedRTSGameLayer!.getCaptionAnimationHelper()!.update(this.unitWaypointStrings!.THINKING, this.basicColorFactory!.GREEN);
+                        this.associatedAdvancedRTSGameLayer!.getCaptionAnimationHelper()!.update(this.unitWaypointStrings$UnitWaypointBehavior2!.THINKING, this.basicColorFactory!.GREEN);
 
                         this.runWaypointPathTask(targetLayer);
 
@@ -725,7 +725,7 @@ export class UnitWaypointBehavior2 extends UnitWaypointBehavior {
         if(this.currentGeographicMapCellHistoryP!.isAllVisited2()) {
             this.associatedAdvancedRTSGameLayer!.waypoint2LogHelperP!.wander(this.associatedAdvancedRTSGameLayer);
 
-            this.associatedAdvancedRTSGameLayer!.getCaptionAnimationHelper()!.update(this.unitWaypointStrings!.WANDERING, this.basicColorFactory!.RED);
+            this.associatedAdvancedRTSGameLayer!.getCaptionAnimationHelper()!.update(this.unitWaypointStrings$UnitWaypointBehavior2!.WANDERING, this.basicColorFactory!.RED);
 
             this.wanderPathsList!.clear();
 
@@ -740,7 +740,7 @@ export class UnitWaypointBehavior2 extends UnitWaypointBehavior {
 
         this.updateCurrentPathGeographicMapCellPosition();
 
-        this.associatedAdvancedRTSGameLayer!.trackTo(this.unitWaypointStrings!.NEXT_PATH_NODE);
+        this.associatedAdvancedRTSGameLayer!.trackTo(this.unitWaypointStrings$UnitWaypointBehavior2!.NEXT_PATH_NODE);
 
     }
 
@@ -870,7 +870,7 @@ export class UnitWaypointBehavior2 extends UnitWaypointBehavior {
         if(this.targetWithoutCachedPathLayerInterface != CollidableDestroyableDamageableLayer.getNullInstance()) {
             this.waitingOnTargetPath= true;
 
-            this.associatedAdvancedRTSGameLayer!.getCaptionAnimationHelper()!.update(this.unitWaypointStrings!.THINKING_ABOUT_TARGET, this.basicColorFactory!.GREEN);
+            this.associatedAdvancedRTSGameLayer!.getCaptionAnimationHelper()!.update(this.unitWaypointStrings$UnitWaypointBehavior2!.THINKING_ABOUT_TARGET, this.basicColorFactory!.GREEN);
 
             this.runWaypointPathTask(this.currentTargetLayerInterfaceP as unknown as AdvancedRTSGameLayer);
 
@@ -891,7 +891,7 @@ export class UnitWaypointBehavior2 extends UnitWaypointBehavior {
             if(this.currentTargetLayerInterfaceP!.isDestroyed()) {
                 this.associatedAdvancedRTSGameLayer!.waypoint2LogHelperP!.targetDestroyed(this.associatedAdvancedRTSGameLayer);
 
-                this.associatedAdvancedRTSGameLayer!.getCaptionAnimationHelper()!.update(this.unitWaypointStrings!.KILL, this.basicColorFactory!.ORANGE);
+                this.associatedAdvancedRTSGameLayer!.getCaptionAnimationHelper()!.update(this.unitWaypointStrings$UnitWaypointBehavior2!.KILL, this.basicColorFactory!.ORANGE);
 
                 this.clearTarget();
 
@@ -952,7 +952,7 @@ export class UnitWaypointBehavior2 extends UnitWaypointBehavior {
             else {
 
                 if(this.associatedAdvancedRTSGameLayer!.showMoreCaptionStates) {
-                    this.associatedAdvancedRTSGameLayer!.getCaptionAnimationHelper()!.update(this.unitWaypointStrings!.STOP, this.basicColorFactory!.YELLOW);
+                    this.associatedAdvancedRTSGameLayer!.getCaptionAnimationHelper()!.update(this.unitWaypointStrings$UnitWaypointBehavior2!.STOP, this.basicColorFactory!.YELLOW);
 
 
                 }
@@ -1007,9 +1007,9 @@ export class UnitWaypointBehavior2 extends UnitWaypointBehavior {
         else {
             waypointLayer!.getWaypointBehavior()!.getWaypoint()!.visit(this.associatedAdvancedRTSGameLayer);
 
-            this.associatedAdvancedRTSGameLayer!.getCaptionAnimationHelper()!.update(this.unitWaypointStrings!.ALREADY_THERE_SHORT, this.basicColorFactory!.YELLOW);
+            this.associatedAdvancedRTSGameLayer!.getCaptionAnimationHelper()!.update(this.unitWaypointStrings$UnitWaypointBehavior2!.ALREADY_THERE_SHORT, this.basicColorFactory!.YELLOW);
 
-            this.removeWaypoint(waypointLayer, this.unitWaypointStrings!.ALREADY_THERE);
+            this.removeWaypoint(waypointLayer, this.unitWaypointStrings$UnitWaypointBehavior2!.ALREADY_THERE);
 
 
         }

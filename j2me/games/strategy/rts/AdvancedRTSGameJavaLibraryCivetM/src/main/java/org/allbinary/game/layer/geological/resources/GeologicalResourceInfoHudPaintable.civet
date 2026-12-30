@@ -64,14 +64,14 @@ export class GeologicalResourceInfoHudPaintable extends WaypointInfoHudPaintable
 
     static readonly RESOURCES: string = "Resources: ";
 
-    readonly keyvalueDrawString: KeyValueDrawCharArray;
+    readonly keyvalueDrawString$GeologicalResourceInfoHudPaintable: KeyValueDrawCharArray;
 
     fontHeight: number = 0;
 
     public constructor(){
 
         super();
-        this.keyvalueDrawString= new KeyValueDrawCharArray(GeologicalResourceInfoHudPaintable.RESOURCES, this.textX);
+        this.keyvalueDrawString$GeologicalResourceInfoHudPaintable= new KeyValueDrawCharArray(GeologicalResourceInfoHudPaintable.RESOURCES, this.textX);
 
     }
 
@@ -112,7 +112,7 @@ export class GeologicalResourceInfoHudPaintable extends WaypointInfoHudPaintable
 
         }
 
-        this.keyvalueDrawString!.update(this.getPrimitiveLongUtil()!.getCharArray(total), this.getPrimitiveLongUtil()!.getCurrentTotalDigits());
+        this.keyvalueDrawString$GeologicalResourceInfoHudPaintable!.update(this.getPrimitiveLongUtil()!.getCharArray(total), this.getPrimitiveLongUtil()!.getCurrentTotalDigits());
 
     }
 
@@ -120,7 +120,7 @@ export class GeologicalResourceInfoHudPaintable extends WaypointInfoHudPaintable
     public paint(graphics: Graphics){
         super.paint(graphics);
 
-        this.keyvalueDrawString!.paint(graphics, (this.y + this.fontHeight | 0));
+        this.keyvalueDrawString$GeologicalResourceInfoHudPaintable!.paint(graphics, (this.y + this.fontHeight | 0));
 
     }
 

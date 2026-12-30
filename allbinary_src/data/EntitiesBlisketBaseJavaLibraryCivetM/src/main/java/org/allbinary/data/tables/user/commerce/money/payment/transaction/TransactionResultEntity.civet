@@ -107,7 +107,7 @@ export class TransactionResultEntity extends AbSqlBean implements TransactionRes
 
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
 
-    readonly tableName: string = "vresults";
+    readonly tableName$TransactionResultEntity: string = "vresults";
 
     public constructor(){
         super(new UserDbInitInfo());
@@ -115,7 +115,7 @@ export class TransactionResultEntity extends AbSqlBean implements TransactionRes
 
         //For kotlin this is before the body of the constructor.
 
-        this.setTableName(this.tableName);
+        this.setTableName(this.tableName$TransactionResultEntity);
 
     }
 
@@ -282,7 +282,7 @@ export class TransactionResultEntity extends AbSqlBean implements TransactionRes
 
         let stringBuffer: StringMaker = new StringMaker();;
 
-        stringBuffer!.append(this.sqlStrings!.CREATE_TABLE)!.append(this.tableName)!.append(this.sqlStrings!.START)!.append(OrderData.ID)!.append(this.sqlTypeStrings!.MAX_CHAR_COLUMN_NOT_NULL)!.append(UserData.USERNAME)!.append(this.sqlTypeStrings!.MAX_CHAR_COLUMN_NOT_NULL);
+        stringBuffer!.append(this.sqlStrings!.CREATE_TABLE)!.append(this.tableName$TransactionResultEntity)!.append(this.sqlStrings!.START)!.append(OrderData.ID)!.append(this.sqlTypeStrings!.MAX_CHAR_COLUMN_NOT_NULL)!.append(UserData.USERNAME)!.append(this.sqlTypeStrings!.MAX_CHAR_COLUMN_NOT_NULL);
 
         stringBuffer!.append(paymentTransactionKeysFactory!.RESULT.toString())!.append(this.sqlTypeStrings!.MAX_INT_NOT_NULL)!.append(paymentTransactionKeysFactory!.PNREF.toString())!.append(this.sqlTypeStrings!.TWELVE_CHAR_COLUMN_NOT_NULL);
 

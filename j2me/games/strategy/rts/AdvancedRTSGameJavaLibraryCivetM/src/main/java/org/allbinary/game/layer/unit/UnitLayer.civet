@@ -430,7 +430,7 @@ export class UnitLayer extends AdvancedRTSGameLayer implements BuildingEventList
 
     readonly layerPartialCellPositionsUtil: LayerPartialCellPositionsUtil = LayerPartialCellPositionsUtil.getInstance()!;
 
-    readonly layerDistanceUtil: LayerDistanceUtil = LayerDistanceUtil.getInstance()!;
+    readonly layerDistanceUtil$UnitLayer: LayerDistanceUtil = LayerDistanceUtil.getInstance()!;
 
     readonly angleFactory: AngleFactory = AngleFactory.getInstance()!;
 
@@ -801,7 +801,7 @@ export class UnitLayer extends AdvancedRTSGameLayer implements BuildingEventList
 
             let geographicMapCellPosition: GeographicMapCellPosition = geographicMapCellPositionBasicArrayList!.get((geographicMapCellPositionBasicArrayList!.size() - 1 | 0)) as unknown as GeographicMapCellPosition;;
 
-            currentDistance= this.layerDistanceUtil!.getDistanceAt(this, geographicMapCellPosition!.getMidPoint());
+            currentDistance= this.layerDistanceUtil$UnitLayer!.getDistanceAt(this, geographicMapCellPosition!.getMidPoint());
 
 
             if(currentDistance < shortestDistance) {
